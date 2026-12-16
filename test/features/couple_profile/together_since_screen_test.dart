@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -378,7 +379,8 @@ void main() {
     expect(t.getSize(dot).width, 5);
     stripPosition(t).jumpTo((today - 2) * extent(t));
     await t.pumpAndSettle();
-    expect(t.getSize(dot).width, 9);
+    // Owner 2026-12-11: bigger when centred (was 9).
+    expect(t.getSize(dot).width, 14);
     // Moved on: back to its size.
     stripPosition(t).jumpTo((today - 1) * extent(t));
     await t.pumpAndSettle();
@@ -479,10 +481,29 @@ void main() {
     await t.tap(find.byKey(const ValueKey('together-heart')));
     await t.pump();
     expect(haptics.mediumCount, 1);
-    expect(chimes(), hasLength(1));
+    // The hearts come out at once, so the chime does too.
+    expect(chimes(), hasLength(2));
     await t.pumpAndSettle();
     expect(chimes(), [AppSound.togetherHearts, AppSound.togetherHearts]);
     expect((haptics.lightCount, haptics.selectionCount, haptics.mediumCount), (0, 0, 1));
+  });
+
+  testWidgets('a tap plays only the hearts coming out: the big heart stays '
+      '(owner 2026-12-12)', (t) async {
+    await _pump(t);
+    double scale() =>
+        t.widget<Transform>(find.byKey(const ValueKey('together-heart-scale'))).transform.getMaxScaleOnAxis();
+    expect(scale(), closeTo(1, 0.001));
+    await t.tap(find.byKey(const ValueKey('together-heart')));
+    var lowest = double.infinity;
+    for (var i = 0; i < 30; i++) {
+      await t.pump(const Duration(milliseconds: 40));
+      lowest = math.min(lowest, scale());
+    }
+    expect(lowest, greaterThan(0.95), reason: 'never vanishes to pop in again');
+    expect(find.byKey(const ValueKey('together-hearts-fx')), findsOneWidget);
+    await t.pumpAndSettle();
+    expect(scale(), closeTo(1, 0.001));
   });
 
   testWidgets('the count ticks as each number changes (owner 2026-12-10)',

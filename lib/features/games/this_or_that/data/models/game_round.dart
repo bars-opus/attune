@@ -86,17 +86,29 @@ class GameRound {
       optionB:
           customQuestionData?['option_b'] as String? ??
           questionData?['option_b'] as String?,
-      emojiA:
-          customQuestionData?['emoji_a'] as String? ??
-          questionData?['emoji_a'] as String?,
-      emojiB:
-          customQuestionData?['emoji_b'] as String? ??
-          questionData?['emoji_b'] as String?,
+      emojiA: _emojiOrNull(
+        customQuestionData?['emoji_a'] as String? ??
+            questionData?['emoji_a'] as String?,
+      ),
+      emojiB: _emojiOrNull(
+        customQuestionData?['emoji_b'] as String? ??
+            questionData?['emoji_b'] as String?,
+      ),
       isInteresting:
           customQuestionData?['is_interesting'] as bool? ??
           questionData?['is_interesting'] as bool? ??
           false,
     );
+  }
+
+  /// [value] when it is an emoji. Some seeded questions carry an icon's
+  /// name ('golf', 'game') where the emoji goes; drawn, it read "golf Mini
+  /// golf" (owner 2026-12-13). Plain letters and digits are no emoji.
+  static String? _emojiOrNull(String? value) {
+    final trimmed = value?.trim();
+    if (trimmed == null || trimmed.isEmpty) return null;
+    if (RegExp(r'^[\x00-\x7F]+$').hasMatch(trimmed)) return null;
+    return trimmed;
   }
 
   bool get hasUserAAnswered =>

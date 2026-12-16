@@ -5,23 +5,23 @@ import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
-import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/data/repositories/this_or_that_repository.dart';
 import 'package:attune/features/games/this_or_that/data/services/this_or_that_answer_outbox.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/answer_flow_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/end_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/question_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/question_source_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/reveal_reel.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/reveal_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_detail_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_history_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
-import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_tab_card.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
@@ -76,16 +76,7 @@ void _usePhoneViewport(WidgetTester tester) {
 /// The waiting screen under test, with the fields every case shares.
 WaitingScreen _waiting() => const WaitingScreen(
   sessionId: 'session-1',
-  roundId: 'round-3',
-  questionText: 'Stay in or go out?',
-  userChoice: 'a',
-  userChoiceText: 'Stay in',
-  userChoiceEmoji: '🛋️',
-  optionA: 'Stay in',
-  optionB: 'Go out',
-  roundNumber: 3,
   totalRounds: 10,
-  isPartnerA: true,
   partnerName: 'Ama',
 );
 
@@ -124,7 +115,7 @@ Widget _wrap({
   );
 }
 
-QuestionScreen _question({VoidCallback? onSubmitted}) => QuestionScreen(
+QuestionScreen _question() => QuestionScreen(
   roundId: 'round-3',
   questionText: 'Friday night: stay in or go out?',
   optionA: 'Stay in',
@@ -134,9 +125,33 @@ QuestionScreen _question({VoidCallback? onSubmitted}) => QuestionScreen(
   roundNumber: 3,
   totalRounds: 10,
   tone: 'playful',
-  isPartnerA: true,
   partnerName: 'Ama',
-  onAnswerSubmitted: onSubmitted,
+  picked: null,
+  onPick: (_) {},
+  partnerLockedIn: false,
+);
+
+/// The answering flow (all at once, owner 2026-12-13) on rounds 3 and 4.
+ThisOrThatAnswerFlow _flow() => ThisOrThatAnswerFlow(
+  sessionId: 'session-1',
+  rounds: [
+    for (final n in [3, 4])
+      GameRound(
+        id: 'round-$n',
+        sessionId: 'session-1',
+        roundNumber: n,
+        questionText: 'Friday night: stay in or go out?',
+        optionA: 'Stay in',
+        optionB: 'Go out',
+        emojiA: '🛋️',
+        emojiB: '✨',
+        bothAnswered: false,
+      ),
+  ],
+  isPartnerA: true,
+  tone: 'playful',
+  partnerName: 'Ama',
+  playState: null,
 );
 
 void main() {
@@ -159,23 +174,10 @@ void main() {
         isPartnerA: any(named: 'isPartnerA'),
       ),
     ).thenAnswer((_) async {});
+    when(() => repository.lockIn(any())).thenAnswer((_) async => false);
     when(
-      () => repository.prepareNextRound(
-        sessionId: any(named: 'sessionId'),
-        roundNumber: any(named: 'roundNumber'),
-        source: any(named: 'source'),
-        customOwnerId: any(named: 'customOwnerId'),
-      ),
-    ).thenAnswer((_) async => false);
-    when(
-      () => repository.advanceSession(
-        sessionId: any(named: 'sessionId'),
-        nextRound: any(named: 'nextRound'),
-        matchCount: any(named: 'matchCount'),
-        totalRoundsCompleted: any(named: 'totalRoundsCompleted'),
-        isCompleted: any(named: 'isCompleted'),
-      ),
-    ).thenAnswer((_) async {});
+      () => repository.markRevealSeen(any()),
+    ).thenAnswer((_) async => true);
   });
 
   testWidgets('question reads as a two-sided game and shows round progress', (
@@ -189,22 +191,18 @@ void main() {
     // lives INSIDE it, and the options are the left and right tabs. The
     // behaviour under test is unchanged -- the round reads as a
     // two-sided game and shows its progress -- so only the hooks move.
-    // The round now reads in the games shell's header (the screen's body
-    // also names it, under the question's own heading).
-    expect(
-      find.descendant(
-        of: find.byWidgetPredicate(
-          (widget) => widget is Semantics && widget.properties.header == true,
-        ),
-        matching: find.text('Round 3 of 10'),
-      ),
-      findsOneWidget,
-    );
+    // The round rolls under the gear, read out whole (owner 2026-12-13:
+    // as in Truth or Dare, no progress bar).
+    expect(find.byKey(const Key('tot-round-count')), findsOneWidget);
+    expect(find.bySemanticsLabel('Round 3 of 10'), findsOneWidget);
     expect(find.text('Friday night: stay in or go out?'), findsOneWidget);
-    expect(find.byType(ThisOrThatTabCard), findsOneWidget);
+    expect(find.byType(ThisOrThatPickCards), findsOneWidget);
     expect(find.text('THIS'), findsOneWidget);
     expect(find.text('THAT'), findsOneWidget);
-    expect(find.text('Choose your side'), findsOneWidget);
+    expect(
+      find.text('Your answers stay hidden until you have both locked in.'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -214,10 +212,9 @@ void main() {
     _usePhoneViewport(tester);
     final sounds = FakeSoundService();
     final haptics = FakeHaptics();
-    var submitted = false;
     await tester.pumpWidget(
       _wrap(
-        child: _question(onSubmitted: () => submitted = true),
+        child: _flow(),
         repository: repository,
         sounds: sounds,
         haptics: haptics,
@@ -225,20 +222,12 @@ void main() {
     );
     await tester.pump();
 
-    // Option B is the THAT tab now. Its text appears only AFTER the
-    // choice, which is the point of the design, so the tap targets the
-    // tab rather than the answer.
+    // All at once: the tap is the pick; it is sent at once.
     await tester.tap(find.text('THAT'));
     await tester.pump();
-    expect(find.text('Go out'), findsOneWidget);
-    expect(find.text('Lock in That'), findsOneWidget);
     expect(sounds.played, [AppSound.gameTap]);
     expect(haptics.selectionCount, 1);
-
-    await tester.tap(find.text('Lock in That'));
     await tester.pump();
-    await tester.pump();
-    expect(submitted, isTrue);
     verify(
       () => repository.submitAnswer(
         roundId: 'round-3',
@@ -264,16 +253,13 @@ void main() {
     ).thenThrow(const SocketException('offline'));
 
     await tester.pumpWidget(
-      _wrap(child: _question(), repository: repository, answerOutbox: outbox),
+      _wrap(child: _flow(), repository: repository, answerOutbox: outbox),
     );
     await tester.pump();
-    // Option A is the THIS tab now; its text appears only after the pick.
     await tester.tap(find.text('THIS'));
-    await tester.pump();
-    await tester.tap(find.text('Lock in This'));
-    await tester.pump();
-    await tester.pump();
+    await tester.pumpAndSettle();
 
+    // Kept on the phone, and said on the next question.
     expect(outbox.pending['user-a:round-3']?.choice, 'a');
     expect(find.byKey(const Key('answer-waiting-to-connect')), findsOneWidget);
     expect(find.textContaining('saved on this device'), findsOneWidget);
@@ -284,18 +270,12 @@ void main() {
     _usePhoneViewport(tester);
     final outbox = _MemoryAnswerOutbox();
     await outbox.save(userId: 'user-a', roundId: 'round-3', choice: 'b');
-    var submitted = false;
 
     await tester.pumpWidget(
-      _wrap(
-        child: _question(onSubmitted: () => submitted = true),
-        repository: repository,
-        answerOutbox: outbox,
-      ),
+      _wrap(child: _flow(), repository: repository, answerOutbox: outbox),
     );
     await tester.pumpAndSettle();
 
-    expect(submitted, isTrue);
     expect(outbox.pending, isEmpty);
     verify(
       () => repository.submitAnswer(
@@ -316,7 +296,6 @@ void main() {
     final outbox = _MemoryAnswerOutbox();
     var offline = true;
     var attempts = 0;
-    var submitted = false;
     when(
       () => repository.submitAnswer(
         roundId: any(named: 'roundId'),
@@ -330,16 +309,10 @@ void main() {
     });
 
     await tester.pumpWidget(
-      _wrap(
-        child: _question(onSubmitted: () => submitted = true),
-        repository: repository,
-        answerOutbox: outbox,
-      ),
+      _wrap(child: _flow(), repository: repository, answerOutbox: outbox),
     );
     await tester.pump();
     await tester.tap(find.text('THIS'));
-    await tester.pump();
-    await tester.tap(find.text('Lock in This'));
     await tester.pump();
     await tester.pump();
     expect(attempts, 1);
@@ -354,7 +327,6 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(attempts, 2);
-    expect(submitted, isTrue);
     expect(outbox.pending, isEmpty);
   });
 
@@ -397,7 +369,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('host'), findsNothing);
 
-    // Still there a moment later: the pick is not swallowed.
+    // Still there a moment later: the wait is not swallowed.
     await tester.pump(const Duration(seconds: 5));
     expect(find.text('host'), findsNothing);
 
@@ -408,99 +380,6 @@ void main() {
       findsOneWidget,
       reason: 'the round never handed off to the chat',
     );
-  });
-
-  testWidgets('waiting stays put while a pick is being changed', (
-    tester,
-  ) async {
-    // Changing your pick is the one thing this screen is FOR beyond
-    // waiting. Closing it under someone's fingers would discard the
-    // change they were making.
-    _usePhoneViewport(tester);
-    await tester.pumpWidget(
-      _wrap(
-        repository: repository,
-        child: Navigator(
-          onGenerateRoute:
-              (_) => MaterialPageRoute<void>(
-                builder:
-                    (context) => Scaffold(
-                      body: Center(
-                        child: ElevatedButton(
-                          onPressed:
-                              () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => _waiting(),
-                                ),
-                              ),
-                          child: const Text('host'),
-                        ),
-                      ),
-                    ),
-              ),
-        ),
-      ),
-    );
-    await tester.tap(find.text('host'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Change my pick'));
-    await tester.pump(const Duration(milliseconds: 300));
-
-    await tester.pump(const Duration(seconds: 25));
-    await tester.pump();
-    expect(
-      find.text('host'),
-      findsNothing,
-      reason: 'the edit in progress was closed under the player',
-    );
-  });
-
-  testWidgets('waiting lets a player reopen and change their saved pick', (
-    tester,
-  ) async {
-    _usePhoneViewport(tester);
-    await tester.pumpWidget(
-      _wrap(
-        repository: repository,
-        child: WaitingScreen(
-          sessionId: 'session-1',
-          roundId: 'round-3',
-          questionText: 'Friday night: stay in or go out?',
-          userChoice: 'a',
-          userChoiceText: 'Stay in',
-          userChoiceEmoji: '🛋️',
-          optionA: 'Stay in',
-          optionB: 'Go out',
-          emojiA: '🛋️',
-          emojiB: '✨',
-          roundNumber: 3,
-          totalRounds: 10,
-          isPartnerA: true,
-          partnerName: 'Ama',
-        ),
-      ),
-    );
-    await tester.pump();
-
-    expect(find.text('Ama is choosing'), findsOneWidget);
-    await tester.tap(find.text('Change my pick'));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.ensureVisible(find.text('Go out'));
-    await tester.tap(find.text('Go out'));
-    await tester.pump();
-    await tester.pump();
-
-    verify(
-      () => repository.submitAnswer(
-        roundId: 'round-3',
-        userId: 'user-a',
-        choice: 'b',
-        isPartnerA: true,
-      ),
-    ).called(1);
-    expect(find.text('✨ Go out'), findsOneWidget);
-    expect(tester.takeException(), isNull);
   });
 
   testWidgets('match reveal stages both named picks without phone overflow', (
@@ -533,85 +412,6 @@ void main() {
     expect(find.text('AMA'), findsOneWidget);
     expect(find.text('Same wavelength'), findsOneWidget);
     expect(find.text('Next round'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('next-card chooser can open either personal deck', (
-    tester,
-  ) async {
-    _usePhoneViewport(tester);
-    await tester.pumpWidget(
-      _wrap(
-        repository: repository,
-        child: const QuestionSourceScreen(
-          sessionId: 'session-1',
-          nextRound: 4,
-          totalRounds: 10,
-          isChooser: true,
-          chooserName: 'You',
-          currentUserId: 'user-a',
-          partnerUserId: 'user-b',
-          partnerName: 'Ama',
-        ),
-      ),
-    );
-    await tester.pump();
-
-    expect(find.text('Preset deck'), findsOneWidget);
-    expect(find.text('Our questions'), findsOneWidget);
-    await tester.tap(find.text('Our questions'));
-    await tester.pump();
-
-    expect(find.text('My deck'), findsOneWidget);
-    expect(find.text("Ama's deck"), findsOneWidget);
-    expect(find.text('Choose another source'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('next-card chooser submits one server-authoritative choice', (
-    tester,
-  ) async {
-    _usePhoneViewport(tester);
-    final pending = Completer<bool>();
-    when(
-      () => repository.prepareNextRound(
-        sessionId: 'session-1',
-        roundNumber: 4,
-        source: 'preset',
-        customOwnerId: null,
-      ),
-    ).thenAnswer((_) => pending.future);
-    await tester.pumpWidget(
-      _wrap(
-        repository: repository,
-        child: const QuestionSourceScreen(
-          sessionId: 'session-1',
-          nextRound: 4,
-          totalRounds: 10,
-          isChooser: true,
-          chooserName: 'You',
-          currentUserId: 'user-a',
-          partnerUserId: 'user-b',
-          partnerName: 'Ama',
-        ),
-      ),
-    );
-    await tester.pump();
-
-    await tester.tap(find.text('Preset deck'));
-    await tester.tap(find.text('Preset deck'));
-    await tester.pump();
-    verify(
-      () => repository.prepareNextRound(
-        sessionId: 'session-1',
-        roundNumber: 4,
-        source: 'preset',
-        customOwnerId: null,
-      ),
-    ).called(1);
-
-    pending.complete(false);
-    await tester.pump();
     expect(tester.takeException(), isNull);
   });
 
@@ -656,12 +456,11 @@ void main() {
   });
 
   testWidgets(
-    'past reveal exposes previous navigation without replaying feedback',
+    'a reveal watched again replays no feedback',
     (tester) async {
       _usePhoneViewport(tester);
       final sounds = FakeSoundService();
       final haptics = FakeHaptics();
-      var previousCount = 0;
       await tester.pumpWidget(
         _wrap(
           repository: repository,
@@ -680,9 +479,7 @@ void main() {
             totalRounds: 10,
             isMatch: true,
             celebrate: false,
-            hasPrevious: true,
-            onPrevious: () => previousCount++,
-            nextLabel: 'Current round',
+            nextLabel: 'Next answer',
             onNext: () {},
           ),
         ),
@@ -691,13 +488,7 @@ void main() {
 
       expect(sounds.played, isEmpty);
       expect(haptics.mediumCount, 0);
-      expect(find.text('Current round'), findsOneWidget);
-      // The shell's Back button leaves the screen; the previous round is
-      // the quieter pill in the round's own action row.
-      await tester.tap(
-        find.widgetWithText(GameSecondaryButton, 'Previous round'),
-      );
-      expect(previousCount, 1);
+      expect(find.text('Next answer'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -774,6 +565,16 @@ void main() {
     final yourPick = tester.getTopLeft(find.text('Dinner together'));
     final partnerPick = tester.getTopLeft(find.text('Breakfast together'));
     expect(yourPick.dx, lessThan(partnerPick.dx));
+    // Each pick is the game's playing card, on its own side: partner B
+    // chose THAT, partner A THIS (owner 2026-12-13).
+    expect(find.byType(ThisOrThatCard), findsNWidgets(2));
+    expect(find.text('THAT'), findsOneWidget);
+    expect(find.text('THIS'), findsOneWidget);
+    expect(
+      tester.getCenter(find.text('THAT')).dx,
+      lessThan(tester.getCenter(find.text('THIS')).dx),
+    );
+    expect(find.bySemanticsLabel('You: Dinner together'), findsOneWidget);
     expect(find.text('A game worth talking about'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -809,7 +610,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('overdue waiting round offers a reminder immediately', (
+  testWidgets('a long wait after locking in offers a reminder at once', (
     tester,
   ) async {
     _usePhoneViewport(tester);
@@ -818,18 +619,9 @@ void main() {
         repository: repository,
         child: WaitingScreen(
           sessionId: 'session-1',
-          roundId: 'round-3',
-          questionText: 'Friday night: stay in or go out?',
-          userChoice: 'a',
-          userChoiceText: 'Stay in',
-          userChoiceEmoji: '🛋️',
-          optionA: 'Stay in',
-          optionB: 'Go out',
-          roundNumber: 3,
           totalRounds: 10,
-          isPartnerA: true,
           partnerName: 'Ama',
-          answeredAt: DateTime.now().subtract(const Duration(hours: 3)),
+          lockedAt: DateTime.now().subtract(const Duration(hours: 3)),
         ),
       ),
     );
@@ -871,77 +663,164 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('final answered round reveals before session completion', (
-    tester,
-  ) async {
-    _usePhoneViewport(tester);
-    final session = ThisOrThatSession(
+  // The router, all at once (owner 2026-12-13).
+  group('the router', () {
+    ThisOrThatSession session(String status) => ThisOrThatSession(
       id: 'session-final',
       relationshipId: 'relationship-1',
       initiatorId: 'user-a',
       tone: 'connecting',
-      status: 'active',
-      totalRounds: 1,
+      status: status,
+      totalRounds: 2,
       currentRound: 1,
       matchCount: 0,
       totalRoundsCompleted: 0,
       createdAt: DateTime(2026, 9, 1),
     );
-    final round = GameRound(
-      id: 'round-final',
-      sessionId: session.id,
-      roundNumber: 1,
-      answerA: 'a',
-      answerB: 'b',
-      bothAnswered: true,
-      questionText: 'Sunrise or sunset?',
-      optionA: 'Sunrise',
-      optionB: 'Sunset',
-    );
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          // The reveal's feedback reads the games' sound and vibration
-          // switches from the device's preferences.
-          sharedPreferencesProvider.overrideWithValue(_prefs),
-          thisOrThatRepositoryProvider.overrideWithValue(repository),
-          currentUserIdProvider.overrideWithValue('user-a'),
-          soundServiceProvider.overrideWithValue(FakeSoundService()),
-          hapticsProvider.overrideWithValue(FakeHaptics()),
-          sessionProvider.overrideWith((_, __) async => session),
-          sessionRoundsProvider.overrideWith((_, __) async => [round]),
-          partnerNameProvider.overrideWith((_) async => 'Ama'),
-          relationshipMembersProvider.overrideWith(
-            (_, __) async => (userA: 'user-a', userB: 'user-b'),
-          ),
-          gameSessionLiveProvider.overrideWith(
-            (_, __) => const Stream<void>.empty(),
-          ),
-        ],
-        child: MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const ThisOrThatSessionRouterScreen(sessionId: 'session-final'),
+    List<GameRound> rounds({required bool revealed}) => [
+      for (final n in [1, 2])
+        GameRound(
+          id: 'round-$n',
+          sessionId: 'session-final',
+          roundNumber: n,
+          answerA: revealed ? 'a' : null,
+          answerB: revealed ? (n == 1 ? 'a' : 'b') : null,
+          bothAnswered: revealed,
+          questionText: 'Sunrise or sunset $n?',
+          optionA: 'Sunrise',
+          optionB: 'Sunset',
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+    ];
 
-    expect(find.text('A new thing to know'), findsOneWidget);
-    expect(find.text('See our result'), findsOneWidget);
-    expect(find.text('THE REVEAL'), findsOneWidget);
-    await tester.tap(find.text('See our result'));
-    await tester.pump();
-    await tester.pump();
-    verify(
-      () => repository.advanceSession(
-        sessionId: 'session-final',
-        nextRound: 1,
-        matchCount: 0,
-        totalRoundsCompleted: 1,
-        isCompleted: true,
-      ),
-    ).called(1);
-    expect(tester.takeException(), isNull);
+    Future<void> open(
+      WidgetTester tester, {
+      required String status,
+      required ThisOrThatPlayState playState,
+      bool settle = true,
+    }) async {
+      _usePhoneViewport(tester);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(_prefs),
+            thisOrThatRepositoryProvider.overrideWithValue(repository),
+            thisOrThatAnswerOutboxProvider.overrideWithValue(
+              _MemoryAnswerOutbox(),
+            ),
+            currentUserIdProvider.overrideWithValue('user-a'),
+            soundServiceProvider.overrideWithValue(FakeSoundService()),
+            hapticsProvider.overrideWithValue(FakeHaptics()),
+            sessionProvider.overrideWith((_, __) async => session(status)),
+            sessionRoundsProvider.overrideWith(
+              (_, __) async => rounds(revealed: status == 'completed'),
+            ),
+            thisOrThatPlayStateProvider.overrideWith(
+              (_, __) async => playState,
+            ),
+            partnerNameProvider.overrideWith((_) async => 'Ama'),
+            relationshipMembersProvider.overrideWith(
+              (_, __) async => (userA: 'user-a', userB: 'user-b'),
+            ),
+            gameSessionLiveProvider.overrideWith(
+              (_, __) => const Stream<void>.empty(),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const ThisOrThatSessionRouterScreen(
+              sessionId: 'session-final',
+            ),
+          ),
+        ),
+      );
+      if (settle) {
+        await tester.pumpAndSettle();
+      } else {
+        // The waiting mark breathes for as long as the wait lasts: frames
+        // enough for the reads, never a settle.
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      }
+    }
+
+    testWidgets('active and not locked opens the answering', (tester) async {
+      await open(
+        tester,
+        status: 'active',
+        playState: const ThisOrThatPlayState(
+          myAnsweredCount: 0,
+          partnerAnsweredCount: 0,
+        ),
+      );
+
+      expect(find.byType(ThisOrThatAnswerFlow), findsOneWidget);
+      expect(find.text('Sunrise or sunset 1?'), findsOneWidget);
+    });
+
+    testWidgets('locked opens waiting', (tester) async {
+      await open(
+        tester,
+        status: 'active',
+        playState: ThisOrThatPlayState(
+          myAnsweredCount: 2,
+          partnerAnsweredCount: 1,
+          myLockedAt: DateTime.now(),
+        ),
+        settle: false,
+      );
+
+      expect(find.byType(WaitingScreen), findsOneWidget);
+      expect(find.textContaining('The reveal opens'), findsOneWidget);
+      expect(find.textContaining('has answered'), findsNothing);
+    });
+
+    testWidgets('completed and unseen opens the reel and marks it seen once', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        status: 'completed',
+        playState: ThisOrThatPlayState(
+          myAnsweredCount: 2,
+          partnerAnsweredCount: 2,
+          myLockedAt: DateTime.now(),
+          partnerLockedAt: DateTime.now(),
+        ),
+      );
+
+      expect(find.byType(ThisOrThatRevealReel), findsOneWidget);
+      expect(find.text('Sunrise or sunset 1?'), findsOneWidget);
+      await tester.tap(find.text('Next answer'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sunrise or sunset 2?'), findsOneWidget);
+      verify(() => repository.markRevealSeen('session-final')).called(1);
+
+      await tester.tap(find.text('See our result'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(find.byType(ThisOrThatRevealReel), findsNothing);
+      verifyNever(() => repository.markRevealSeen(any()));
+    });
+
+    testWidgets('completed and seen opens the end without the reel', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        status: 'completed',
+        playState: ThisOrThatPlayState(
+          myAnsweredCount: 2,
+          partnerAnsweredCount: 2,
+          myLockedAt: DateTime.now(),
+          partnerLockedAt: DateTime.now(),
+          myRevealSeenAt: DateTime.now(),
+        ),
+      );
+
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(find.byType(ThisOrThatRevealReel), findsNothing);
+      verifyNever(() => repository.markRevealSeen(any()));
+    });
   });
 }

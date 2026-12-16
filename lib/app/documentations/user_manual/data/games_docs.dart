@@ -1,6 +1,6 @@
 // lib/app/documentations/user_manual/data/games_docs.dart
 //
-// Documents Games as built: the five games, the hub, a page for each game,
+// Documents Games as built: the seven games, the hub, a page for each game,
 // the settings, leaving and the notifications. Sourced from the games
 // platform plans (phases 2 to 5) and the games' own strings. The individual
 // games (This or That, Truth or Dare, 36 Questions, Word Hunt, Snakes and
@@ -51,7 +51,7 @@ class GamesDocs implements DocumentationModule {
         ),
         ManualContent(
           id: 'games_list',
-          title: 'Five games',
+          title: 'Seven games',
           content: '',
           numberPrefix: '2',
           type: ManualContentType.bulletList,
@@ -61,6 +61,8 @@ class GamesDocs implements DocumentationModule {
             '**36 Questions:** A slow, guided way to feel closer.',
             '**Word Hunt:** One hidden word. Find it your own way.',
             '**Snakes and Ladders:** No questions, just a die.',
+            '**Chess:** A real game of chess, at your own pace.',
+            '**Pool:** 8-ball, one shot at a time.',
           ],
         ),
         ManualContent(
@@ -135,6 +137,8 @@ class GamesDocs implements DocumentationModule {
             '**36 Questions:** End journey asks first, then ends the journey for you and your partner.',
             '**Word Hunt:** during your hunt, Stop looking ends only your own looking. Before anyone has started, End this hunt asks first, then ends the hunt for you and your partner.',
             '**Snakes and Ladders:** End this game asks first, then ends the game for you and your partner.',
+            '**Chess:** until you have each made your first move, End game asks first, then ends the game with no result. After that, Resign asks first, then ends the game and your partner wins.',
+            '**Pool:** until two shots have been taken, End game asks first, then ends the game with no result. After that, Resign asks first, then ends the game and your partner wins.',
           ],
         ),
       ],
@@ -159,7 +163,7 @@ class GamesDocs implements DocumentationModule {
           id: 'games_history',
           title: 'Looking back',
           content:
-              'Finished games are listed under Past games on the pages of This or That, Truth or Dare, Word Hunt and Snakes and Ladders. In 36 Questions, Your journey and each chapter\'s answers hold what you wrote.',
+              'Finished games are listed under Past games on the pages of This or That, Truth or Dare, Word Hunt, Snakes and Ladders, Chess and Pool. In 36 Questions, Your journey and each chapter\'s answers hold what you wrote.',
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -236,7 +240,7 @@ class GamesDocs implements DocumentationModule {
         id: 'faq_games_coming_soon',
         question: 'Why can\'t I start some of the games?',
         answer:
-            'Those are marked Coming soon. For now you can play This or That, Truth or Dare, 36 Questions, Word Hunt and Snakes and Ladders.',
+            'Those are marked Coming soon. For now you can play This or That, Truth or Dare, 36 Questions, Word Hunt, Snakes and Ladders, Chess and Pool.',
         category: 'Games',
         order: 2,
       ),

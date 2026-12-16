@@ -201,8 +201,9 @@ int daysTogether(DateTime now, {DateTime? since}) {
 }
 
 /// Together: how many days they've been together (the card opens the
-/// calendar), then the dates they asked to be reminded of — anniversaries,
-/// birthdays — at most three. Plans, to-dos and moments stay in Together.
+/// calendar), then what's coming up, at most three: everything in the next
+/// 7 days, and birthdays and anniversaries up to 3 months out
+/// ([homeUpcomingItems]). Moments stay in Together.
 class TogetherCard extends ConsumerWidget {
   const TogetherCard({super.key});
 
@@ -213,21 +214,26 @@ class TogetherCard extends ConsumerWidget {
     if (relationshipId == null) return const SizedBox.shrink();
     final now = DateTime.now();
     final range = togetherUpcomingRange(now);
-    final items = upcomingTogetherItems(
-      [
-        for (final i
-            in ref
-                    .watch(
-                      togetherRangeProvider((
-                        relationshipId: relationshipId,
-                        start: range.start,
-                        end: range.end,
-                      )),
-                    )
-                    .valueOrNull ??
-                const <TogetherItem>[])
-          if (i.kind == TogetherItemKind.reminder) i,
-      ],
+    final inRange =
+        ref
+            .watch(
+              togetherRangeProvider((
+                relationshipId: relationshipId,
+                start: range.start,
+                end: range.end,
+              )),
+            )
+            .valueOrNull ??
+        const <TogetherItem>[];
+    // One more than shown: is there more than the card lists?
+    final upcoming = homeUpcomingItems(
+      inRange,
+      now,
+      count: conversationsUpcomingShown + 1,
+    );
+    final more = upcoming.length > conversationsUpcomingShown;
+    final items = homeUpcomingItems(
+      inRange,
       now,
       count: conversationsUpcomingShown,
     );
@@ -324,9 +330,10 @@ class TogetherCard extends ConsumerWidget {
                             ),
                   ),
                 ),
+                // More than the card lists: See all (owner 2026-12-12).
                 TextButton(
                   onPressed: () => context.pushNamed('together'),
-                  child: const Text('Calendar'),
+                  child: Text(more ? 'See all' : 'Calendar'),
                 ),
               ],
             ),

@@ -24,6 +24,7 @@ import '../../domain/planning_todos.dart' show planningFirstName;
 import '../screens/planning_shop_screen.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
+import 'planning_contact_widgets.dart';
 import 'planning_doc_scope.dart';
 import 'planning_item_details_sheet.dart';
 import 'planning_item_meta.dart';
@@ -420,6 +421,12 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
             ),
           ),
           if (trailing != null) trailing,
+          // Contacts phase 3: call the item's contact in one tap.
+          if (!item.isChecked && PlanningContactCallButton.shows(item))
+            PlanningContactCallButton(
+              key: ValueKey('planning-item-call-${item.id}'),
+              card: item.details.contact,
+            ),
           if (partnerTicked)
             PlanningCheerButton(
               sent: item.cheeredBy.contains(me),

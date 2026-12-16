@@ -23,6 +23,8 @@ import '../../data/planning_repository.dart' show PlanningRepository;
 import '../../domain/planning_date_nights.dart';
 import '../../domain/date_idea_library.dart';
 import '../widgets/link_block_view.dart' show PlanningPreviewImage;
+import '../planning_contact_share.dart'
+    show planningPlanSendEnabledProvider, sendPlanningPlanInChat;
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
@@ -221,7 +223,7 @@ class _PlanningCategoryScreenState
         case _Menu.closed:
           await Navigator.of(context).push(
             planningRoute(
-              _ClosedEntriesScreen(args: _closed, onOpen: _openEntry),
+              _ClosedEntriesScreen(args: _closed, category: _category, onOpen: _openEntry),
             ),
           );
         case _Menu.editTemplate:
@@ -397,7 +399,7 @@ class _PlanningCategoryScreenState
                           onOpen: _openEntry,
                         ),
                       ),
-                    ..._entryTiles(s, _open, _openEntry, hideBank: r7, empty: [
+                    ..._entryTiles(s, _open, _category, _openEntry, hideBank: r7, empty: [
                     if ([...s.entries, ...s.pinned].every((e) => r7 && e.isDateBank))
                       // The app's empty state, centred in the screen.
                       ConstrainedBox(
@@ -467,8 +469,9 @@ class _PlanningCategoryScreenState
 
 /// Done and archived plans, grouped the same way. Opened from the app bar menu.
 class _ClosedEntriesScreen extends ConsumerWidget {
-  const _ClosedEntriesScreen({required this.args, required this.onOpen});
+  const _ClosedEntriesScreen({required this.args, required this.category, required this.onOpen});
   final PlanningEntriesArgs args;
+  final PlanningCategory category;
   final void Function(String) onOpen;
 
   @override
@@ -499,7 +502,7 @@ class _ClosedEntriesScreen extends ConsumerWidget {
                 ),
                 sliver: SliverMainAxisGroup(
                 slivers: [
-                  ..._entryTiles(s, args, onOpen, hideBank: r7, empty: [
+                  ..._entryTiles(s, args, category, onOpen, hideBank: r7, empty: [
                   if ([...s.entries, ...s.pinned].every((e) => r7 && e.isDateBank))
                     const Padding(
                       key: ValueKey('planning-empty'),
@@ -530,6 +533,7 @@ class _ClosedEntriesScreen extends ConsumerWidget {
 List<Widget> _entryTiles(
   PlanningEntriesState s,
   PlanningEntriesArgs args,
+  PlanningCategory category,
   void Function(String) onOpen, {
   List<Widget> empty = const [],
   bool hideBank = false,
@@ -547,6 +551,7 @@ List<Widget> _entryTiles(
           key: ValueKey('plan-${entries[i].id}'),
           entry: entries[i],
           args: args,
+          category: category,
           now: now,
           last: i == entries.length - 1,
           onTap: () => onOpen(entries[i].id),
@@ -573,12 +578,16 @@ class _EntryTile extends ConsumerWidget {
     super.key,
     required this.entry,
     required this.args,
+    required this.category,
     required this.now,
     required this.last,
     required this.onTap,
   });
   final PlanningEntrySummary entry;
   final PlanningEntriesArgs args;
+
+  /// The plan card in the chat shows it (Send in chat).
+  final PlanningCategory category;
   final DateTime now;
 
   /// The last row in its section card: no divider under it.
@@ -601,6 +610,17 @@ class _EntryTile extends ConsumerWidget {
       onTogglePin: () => ctl.togglePin(entry),
       onDelete: () => ctl.delete(entry),
       onRestore: () => ctl.restore(entry.id),
+      // Owner 2026-12-12: Send in chat sits in the long-press menu too.
+      onSendInChat:
+          (ref.watch(planningPlanSendEnabledProvider).valueOrNull ?? false)
+              ? () => sendPlanningPlanInChat(context, ref, args.relationshipId, (
+                entryId: entry.id,
+                title: entry.title,
+                categoryName: category.name,
+                categoryIcon: category.icon,
+                categoryColor: category.color,
+              ))
+              : null,
       child: InfoRowWidget(
             // No leading icon: like Notes, the title and date carry the row.
             leadingWidget: const SizedBox.shrink(),

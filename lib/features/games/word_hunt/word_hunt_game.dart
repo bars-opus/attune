@@ -14,6 +14,7 @@ import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart'
     show WordHuntApiError;
 import 'package:attune/features/games/word_hunt/presentation/state/word_hunt_provider.dart'
     show wordHuntGatewayProvider;
+import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_artwork.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_past_games_sheet.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_sample.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
@@ -35,6 +36,7 @@ final GameDefinition wordHuntGame = GameDefinition(
   icon: gameGlyphFor('word_hunt'),
   // The landing page's hero slot is 220 high: four tiles of 42.
   heroBuilder: (context, theme) => const WordHuntSample(side: 168),
+  artworkBuilder: wordHuntArtwork,
   howToPlay: WordHuntStrings.howToPlay,
   controller: const WordHuntController(),
   // At most three rows, each named for what it opens (decision 29).

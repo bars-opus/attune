@@ -219,23 +219,15 @@ class _AnonymousProfileScreenState extends ConsumerState<AnonymousProfileScreen>
                   ),
                 ),
                 Gap(Spacing.xs.h),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AnimatedRollingCounter(
-                      count: count,
-                      compact: true,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.6),
-                      ),
-                    ),
-                    Text(
-                      ' follower${count != 1 ? 's' : ''}',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ],
+                // The word rides on the counter, so it sits on the
+                // digits' line (owner 2026-12-12).
+                AnimatedRollingCounter(
+                  count: count,
+                  compact: true,
+                  suffix: ' follower${count != 1 ? 's' : ''}',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurface.withValues(alpha: 0.6),
+                  ),
                 ),
                 Gap(Spacing.xs.h),
                 // Always reserves its row height (Visibility.maintain), even

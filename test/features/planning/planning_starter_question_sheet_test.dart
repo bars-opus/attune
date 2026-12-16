@@ -374,7 +374,13 @@ void main() {
       await t.pump();
       await t.pump();
       expect(find.text('What are you working toward?'), findsOneWidget);
-      expect(_sheetHeight(t), lessThan(title - 50));
+      // Already at the choices' height: nothing left to ease into. (The
+      // title step hugs its field and the keyboard's room since
+      // 2026-12-12, so the two are closer than they were.)
+      final now = _sheetHeight(t);
+      await t.pumpAndSettle();
+      expect(now, closeTo(_sheetHeight(t), 1));
+      expect(now, lessThan(title));
     });
   });
 

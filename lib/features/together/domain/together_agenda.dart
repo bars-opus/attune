@@ -126,6 +126,40 @@ List<TogetherItem> upcomingTogetherItems(
   return upcoming.take(count).toList();
 }
 
+/// The Conversations home card's few rows (owner 2026-12-12): everything
+/// in the next 7 days (today and the 6 after), and past that only the dates
+/// to be reminded of (birthdays, anniversaries) up to 3 months out. At most
+/// [count], soonest first; when a busy week fills them, the next reminder
+/// takes the last row so a birthday is never crowded out.
+List<TogetherItem> homeUpcomingItems(
+  List<TogetherItem> items,
+  DateTime now, {
+  int count = 3,
+}) {
+  final today = _dayOf(now);
+  final weekEnd = DateTime(today.year, today.month, today.day + 6);
+  final range = togetherUpcomingRange(now);
+  final all = upcomingTogetherItems(
+    [
+      for (final i in items)
+        if (i.kind == TogetherItemKind.reminder
+            ? !i.day.isAfter(range.end)
+            : !i.day.isAfter(weekEnd))
+          i,
+    ],
+    now,
+    count: items.length,
+  );
+  final shown = all.take(count).toList();
+  if (shown.isEmpty || shown.any((i) => i.kind == TogetherItemKind.reminder)) {
+    return shown;
+  }
+  final reminder =
+      all.skip(count).where((i) => i.kind == TogetherItemKind.reminder).firstOrNull;
+  if (reminder != null) shown[shown.length - 1] = reminder;
+  return shown;
+}
+
 TogetherItem? nextTogetherItem(List<TogetherItem> items, DateTime now) =>
     upcomingTogetherItems(items, now, count: 1).firstOrNull;
 

@@ -70,7 +70,10 @@ String reminderSummary(AppLocalizations loc, JournalReminder reminder) {
 /// J3's row in Your space. An unreadable reminder shows no summary and is
 /// read again when the app comes back (B7 review I-1).
 class JournalReminderRow extends ConsumerStatefulWidget {
-  const JournalReminderRow({super.key});
+  const JournalReminderRow({super.key, this.divider = false});
+
+  /// A line under it, when another row follows in its card.
+  final bool divider;
 
   @override
   ConsumerState<JournalReminderRow> createState() => _JournalReminderRowState();
@@ -106,6 +109,8 @@ class _JournalReminderRowState extends ConsumerState<JournalReminderRow>
       title: loc.flow_reminderTitle,
       subtitle: reminder == null ? '' : reminderSummary(loc, reminder),
       icon: Icons.alarm_outlined,
+      tone: 'amber',
+      divider: widget.divider,
       onTap: () => showJournalReminderSheet(context),
     );
   }
@@ -310,6 +315,8 @@ class _JournalReminderSheetState extends ConsumerState<JournalReminderSheet> {
                       header: true,
                       child: Text(
                         loc.flow_reminderSheetTitle,
+                        // Centred (owner 2026-12-16).
+                        textAlign: TextAlign.center,
                         style: theme.textTheme.titleLarge?.copyWith(
                           color: scheme.onSurface,
                           fontWeight: FontWeight.w600,

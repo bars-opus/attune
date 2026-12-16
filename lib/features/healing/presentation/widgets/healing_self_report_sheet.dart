@@ -27,7 +27,12 @@ import 'package:intl/intl.dart';
 /// .superpowers/sdd/2026-08-03-healing-self-report-entry/task-2-brief.md
 /// for why.
 class HealingSelfReportSheet extends ConsumerStatefulWidget {
-  const HealingSelfReportSheet({super.key});
+  const HealingSelfReportSheet({super.key, this.embedded = false});
+
+  /// Inside another sheet's scrolling column (the Healing question's
+  /// second step, owner 2026-12-16): as tall as its content, the outer
+  /// sheet scrolls.
+  final bool embedded;
 
   @override
   ConsumerState<HealingSelfReportSheet> createState() =>
@@ -75,6 +80,9 @@ class _HealingSelfReportSheetState
     final textTheme = Theme.of(context).textTheme;
 
     return ListView(
+      shrinkWrap: widget.embedded,
+      physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
+      padding: widget.embedded ? EdgeInsets.zero : null,
       children: [
         Gap(Spacing.xxl.h),
         Text(

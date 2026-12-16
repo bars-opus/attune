@@ -86,7 +86,7 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           id: 'tsq_waiting',
           title: 'Waiting and the reveal',
           content:
-              'After you answer, you wait for your partner. Once they\'ve answered, the wait says so and offers the answers: you see each other\'s answers once you have each answered, never before.',
+              'You answer at your own pace: after an answer, Next question takes you straight on, without waiting for your partner. Each question\'s answers open as soon as you have both answered it, never before. Answers that opened while you were on a later question are shown first, one at a time, the next time you play.',
           numberPrefix: '2',
           type: ManualContentType.text,
         ),

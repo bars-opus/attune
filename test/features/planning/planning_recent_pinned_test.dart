@@ -259,7 +259,7 @@ void main() {
     testWidgets('with reduce motion, the pin lands at once', (t) async {
       await t.pumpWidget(
         MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
+          data: MediaQueryData.fromView(t.view).copyWith(disableAnimations: true),
           child: planningTestApp(_gateway(4), _seeAll),
         ),
       );

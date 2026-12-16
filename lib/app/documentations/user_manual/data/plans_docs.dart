@@ -43,7 +43,7 @@ class PlansDocs implements DocumentationModule {
           title: 'Free, always',
           numberPrefix: '1',
           content:
-              "Chat and everything in it, the weekly check-in and this week's Pulse score, Planning and the calendar, writing in your journal and searching it, and games in the Connecting, Romantic and Playful tones, plus Word Hunt and Snakes and Ladders.",
+              "Chat and everything in it, the weekly check-in and this week's Pulse score, Planning and the calendar, writing in your journal and searching it, and games in the Connecting, Romantic and Playful tones, plus Word Hunt, Snakes and Ladders, Chess and Pool.",
         ),
         ManualContent(
           id: 'plans_couples',

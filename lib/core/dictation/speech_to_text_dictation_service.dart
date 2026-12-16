@@ -38,10 +38,25 @@ DictationErrorKind dictationErrorKindOf(String errorMsg) => switch (errorMsg) {
   'error_server' ||
   'error_server_disconnected' ||
   'error_too_many_requests' => DictationErrorKind.network,
-  'error_busy' || 'error_client' => DictationErrorKind.busy,
+  // iOS 203: the recogniser had nothing it could use.
+  'error_retry' => DictationErrorKind.noSpeech,
+  // A passing hiccup: the session retries once before any words, and keeps
+  // the words after them. iOS: the audio engine didn't start, or the
+  // recogniser's connection dropped (1100, 1101, 1107).
+  'error_busy' ||
+  'error_client' ||
+  'error_listen_failed' ||
+  'error_speech_recognizer_already_active' ||
+  'error_speech_recognizer_connection_invalidated' ||
+  'error_speech_recognizer_connection_interrupted' => DictationErrorKind.busy,
   'error_audio_error' => DictationErrorKind.audio,
   'error_permission' ||
-  'error_insufficient_permissions' => DictationErrorKind.permission,
+  'error_insufficient_permissions' ||
+  // iOS 201: Siri & Dictation is off; 1700: not authorised. Both are
+  // turned on in Settings, never "busy".
+  'error_speech_recognizer_disabled' ||
+  'error_speech_recognizer_request_not_authorized' =>
+    DictationErrorKind.permission,
   'error_language_not_supported' ||
   'error_language_unavailable' ||
   // iOS 102: the on-device model for the language isn't downloaded.
@@ -79,6 +94,10 @@ class SpeechToTextDictationService implements DictationService {
 
   /// The latest attempt has had its final result.
   bool _finalSeen = false;
+
+  /// The latest attempt has heard words, so its quiet clock is the short
+  /// one ([kDictationPauseFor]).
+  bool _heard = false;
 
   /// An end with no final result, waiting [kDictationEndGrace] for the
   /// error that may explain it.
@@ -156,6 +175,7 @@ class SpeechToTextDictationService implements DictationService {
     _clearBackstop();
     _clearEndGrace();
     _finalSeen = false;
+    _heard = false;
     _meter.reset();
     _open = true;
     try {
@@ -171,7 +191,8 @@ class SpeechToTextDictationService implements DictationService {
           cancelOnError: false,
           autoPunctuation: true,
           enableHapticFeedback: true,
-          pauseFor: kDictationPauseFor,
+          // A long first pause; shortened once the words come (_onResult).
+          pauseFor: kDictationLeadIn,
           listenFor: kDictationListenFor,
           localeId: localeId,
         ),
@@ -265,6 +286,14 @@ class SpeechToTextDictationService implements DictationService {
 
   void _onResult(SpeechRecognitionResult result) {
     if (_settle != null) return _settleEvent();
+    if (!_heard && result.recognizedWords.trim().isNotEmpty) {
+      _heard = true;
+      try {
+        _speech.changePauseFor(kDictationPauseFor);
+      } catch (_) {
+        // Already stopped: nothing left to shorten.
+      }
+    }
     if (result.finalResult) {
       _finalSeen = true;
       _clearBackstop();

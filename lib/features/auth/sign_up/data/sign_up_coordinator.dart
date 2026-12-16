@@ -641,7 +641,19 @@ class SignUpCoordinator {
     } catch (_) {
       return const VerifiedUnresolved();
     }
-    if (!state.hasAccount) {
+    // Owner 2026-12-15: a row left by a sign-up that never finished (no
+    // date of birth yet) is not an account to welcome back. The name and
+    // date just typed for this number finish it, as for a new one, so the
+    // gate never asks them a second time. complete_sign_up keeps a real
+    // stored name and writes the date once.
+    final halfMade =
+        state.hasAccount &&
+        !state.hold &&
+        state.needs.contains(HomeNeed.birthDate) &&
+        _draft.entry != SignUpEntry.returning &&
+        _draft.name != null &&
+        _draft.birthDate != null;
+    if (!state.hasAccount || halfMade) {
       // Final review M-1: under X1's block a number with no account creates
       // none (no N1, no A1/A2): X1, as at A2, with the block as it is.
       if (_ageGate.isBlocked) {

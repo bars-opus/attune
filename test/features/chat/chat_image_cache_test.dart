@@ -64,7 +64,7 @@ void main() {
 
       expect(manager.emptied, 1);
       expect(
-        ChatPosterPrewarmer.readyPosterPathFor('chat-media/p.jpg'),
+        ChatPosterPrewarmer.readyPathFor('chat-media/p.jpg'),
         isNull,
       );
     },
@@ -96,7 +96,7 @@ void main() {
     ).removeKeys(const ['chat-media/v.mp4', 'chat-media/p.jpg', '']);
 
     expect(manager.removed, ['chat-media/v.mp4', 'chat-media/p.jpg']);
-    expect(ChatPosterPrewarmer.readyPosterPathFor('chat-media/p.jpg'), isNull);
+    expect(ChatPosterPrewarmer.readyPathFor('chat-media/p.jpg'), isNull);
   });
 
   test('one key that cannot be removed never stops the others', () async {

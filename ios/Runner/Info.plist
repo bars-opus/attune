@@ -96,6 +96,7 @@
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>remote-notification</string>
+			<string>location</string>
 		</array>
 		<key>NSCalendarsUsageDescription</key>
 		<string>Attune adds a Together event to your calendar when you ask; with Free time together on, reads only when you're busy (never titles) to find time you're both free; and with Copy our plans on, keeps a calendar called Plans with the plans you're in.</string>

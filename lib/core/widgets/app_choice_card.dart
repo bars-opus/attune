@@ -25,6 +25,7 @@ class AppChoiceCard extends StatelessWidget {
     this.centered = false,
     this.leading,
     this.pill = false,
+    this.indicator = true,
   });
 
   final String label;
@@ -55,6 +56,11 @@ class AppChoiceCard extends StatelessWidget {
   /// Fully rounded ends (owner 2026-12-08), instead of the card's corners.
   final bool pill;
 
+  /// False: no radio or tick box, and no space kept for one (owner
+  /// 2026-12-16): a tap moves straight on, so there is nothing to show
+  /// as chosen. Read as a plain button.
+  final bool indicator;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -73,8 +79,8 @@ class AppChoiceCard extends StatelessWidget {
         container: true,
         button: true,
         enabled: enabled,
-        inMutuallyExclusiveGroup: multiple ? null : true,
-        checked: selected,
+        inMutuallyExclusiveGroup: multiple || !indicator ? null : true,
+        checked: indicator ? selected : null,
         label: [label, if (helper != null) helper].join('. '),
         // A screen reader can choose it too.
         onTap: enabled ? tap : null,
@@ -102,7 +108,7 @@ class AppChoiceCard extends StatelessWidget {
                     if (leading != null) ...[
                       leading!,
                       const SizedBox(width: Spacing.smMd),
-                    ] else if (centered)
+                    ] else if (centered && indicator)
                       SizedBox(width: (multiple ? 22 : 18) + Spacing.sm),
                     Expanded(
                       // A tick box is smaller than the radio, so its text
@@ -147,8 +153,10 @@ class AppChoiceCard extends StatelessWidget {
                       ),
                       ),
                     ),
-                    const SizedBox(width: Spacing.sm),
-                    if (multiple)
+                    if (indicator) const SizedBox(width: Spacing.sm),
+                    if (!indicator)
+                      const SizedBox.shrink()
+                    else if (multiple)
                       Icon(
                         selected
                             ? Icons.check_box_rounded

@@ -14,6 +14,7 @@ import 'package:attune/features/auth/sign_up/presentation/screens/welcome_screen
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_typed_text.dart';
 import 'package:attune/features/onboarding/data/onboarding_store.dart';
+import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/documentations/user_manual/widgets/drawer_section.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -205,6 +206,24 @@ void main() {
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(h.location, '/start');
+  });
+
+  // Owner 2026-12-15: Back from the name step comes back to Welcome with
+  // the path still chosen, not cleared.
+  testWidgets('a path handed back to Welcome is still chosen', (tester) async {
+    await pumpFlowScreen(
+      tester,
+      () => const WelcomeScreen(path: AppPath.dating),
+    );
+    final continueButton = tester.widget<FilledButton>(
+      find.ancestor(of: find.text('Continue'), matching: find.byType(FilledButton)),
+    );
+    expect(continueButton.onPressed, isNotNull, reason: 'the path is chosen');
+    expect(
+      find.textContaining("A few introductions a day. Only when it's mutual."),
+      findsOneWidget,
+      reason: 'the chosen card is open',
+    );
   });
 
   testWidgets('a card selects without leaving; another card changes it', (

@@ -345,6 +345,16 @@ class ThirtySixQuestionRepository {
     return ThirtySixQuestionAnswer.fromJson(response);
   }
 
+  /// Answer ahead (20270113100600): the viewer has seen [roundId]'s
+  /// reveal. True only the first time.
+  Future<bool> markRevealSeen(String roundId) async {
+    final result = await _supabase.rpc(
+      'mark_thirty_six_reveal_seen',
+      params: {'p_round_id': roundId},
+    );
+    return result == true;
+  }
+
   Future<ThirtySixQuestionAnswer?> getAnswer({
     required String roundId,
     required String userId,

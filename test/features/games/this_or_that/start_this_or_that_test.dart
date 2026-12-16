@@ -1,4 +1,4 @@
-import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/start_this_or_that.dart';
 import 'package:flutter/material.dart';
@@ -166,103 +166,55 @@ void main() {
     expect(createdTones(repository), ['playful']);
   });
 
-  group('the nudge', () {
-    final answered = DateTime.utc(2026, 11, 19, 10);
+  group('the nudge (all at once: after locking in)', () {
+    final locked = DateTime.utc(2026, 11, 19, 10);
 
-    /// Round 1 is over; round 2 is the current one. Partner A is the viewer.
-    List<GameRound> rounds({
-      bool viewerAnswered = true,
-      bool partnerAnswered = false,
-    }) {
-      return [
-        GameRound(
-          id: 'r1',
-          sessionId: 's1',
-          roundNumber: 1,
-          hasAnswerA: true,
-          hasAnswerB: true,
-          answerASubmittedAt: answered.subtract(const Duration(days: 1)),
-          answerBSubmittedAt: answered.subtract(const Duration(days: 1)),
-          bothAnswered: true,
-        ),
-        GameRound(
-          id: 'r2',
-          sessionId: 's1',
-          roundNumber: 2,
-          hasAnswerA: viewerAnswered,
-          hasAnswerB: partnerAnswered,
-          answerASubmittedAt: viewerAnswered ? answered : null,
-          answerBSubmittedAt: partnerAnswered ? answered : null,
-          bothAnswered: viewerAnswered && partnerAnswered,
-        ),
-      ];
-    }
+    ThisOrThatPlayState play({
+      bool viewerLocked = true,
+      bool partnerLocked = false,
+    }) => ThisOrThatPlayState(
+      myAnsweredCount: viewerLocked ? 10 : 6,
+      partnerAnsweredCount: partnerLocked ? 10 : 4,
+      myLockedAt: viewerLocked ? locked : null,
+      partnerLockedAt: partnerLocked ? locked : null,
+    );
 
-    test('a nudge is offered two hours after answering, not before', () {
+    test('a nudge is offered two hours after locking in, not before', () {
       expect(
         thisOrThatCanRemind(
-          rounds: rounds(),
-          viewerIsPartnerA: true,
-          now: answered.add(const Duration(minutes: 119)),
+          playState: play(),
+          now: locked.add(const Duration(minutes: 119)),
         ),
         isFalse,
       );
       expect(
         thisOrThatCanRemind(
-          rounds: rounds(),
-          viewerIsPartnerA: true,
-          now: answered.add(const Duration(hours: 2)),
+          playState: play(),
+          now: locked.add(const Duration(hours: 2)),
         ),
         isTrue,
       );
     });
 
-    test('no nudge when the partner has answered, or the viewer has not', () {
-      final later = answered.add(const Duration(hours: 3));
-      // The control: answered, partner not, long enough ago.
+    test('no nudge when the partner has locked in, or the viewer has not', () {
+      final later = locked.add(const Duration(hours: 3));
+      // The control: locked in, partner not, long enough ago.
+      expect(thisOrThatCanRemind(playState: play(), now: later), isTrue);
+      // Both locked in: the reveal is open, nobody to nudge.
       expect(
-        thisOrThatCanRemind(
-          rounds: rounds(),
-          viewerIsPartnerA: true,
-          now: later,
-        ),
-        isTrue,
+        thisOrThatCanRemind(playState: play(partnerLocked: true), now: later),
+        isFalse,
       );
-      // Both answered: the round is over, nobody to nudge.
+      // The viewer has not locked in: it is their move, not the partner's.
       expect(
         thisOrThatCanRemind(
-          rounds: rounds(partnerAnswered: true),
-          viewerIsPartnerA: true,
+          playState: play(viewerLocked: false, partnerLocked: true),
           now: later,
         ),
         isFalse,
       );
-      // The viewer has not answered: it is their move, not the partner's.
-      expect(
-        thisOrThatCanRemind(
-          rounds: rounds(viewerAnswered: false, partnerAnswered: true),
-          viewerIsPartnerA: true,
-          now: later,
-        ),
-        isFalse,
-      );
-      // The same rounds seen by partner B: B answered and A has not.
-      expect(
-        thisOrThatCanRemind(
-          rounds: rounds(viewerAnswered: false, partnerAnswered: true),
-          viewerIsPartnerA: false,
-          now: later,
-        ),
-        isTrue,
-      );
-      expect(
-        thisOrThatCanRemind(
-          rounds: const [],
-          viewerIsPartnerA: true,
-          now: later,
-        ),
-        isFalse,
-      );
+      // A play state that could not be read offers nothing.
+      expect(thisOrThatCanRemind(playState: null, now: later), isFalse);
     });
   });
 }

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The requests a round's screens make -- the truth, the dare and the
@@ -36,68 +35,37 @@ final truthOrDareSubmitAnswerProvider = Provider<
   };
 });
 
-/// The swap's direct update of the round row to a truth.
-final truthOrDareSwapRoundProvider = Provider<
-  Future<void> Function({
-    required String roundId,
-    required Map<String, dynamic> values,
-  })
+/// Calls mark_truth_or_dare_dare_done: the doer says the dare is done
+/// (20270113100100). Returns the RPC's map: `{ok: true, existing: bool}`
+/// or `{error: true, code: ...}`.
+final truthOrDareMarkDareDoneProvider = Provider<
+  Future<Map<String, dynamic>> Function({required String roundId})
 >((ref) {
-  return ({
-    required String roundId,
-    required Map<String, dynamic> values,
-  }) async {
-    await ref
+  return ({required String roundId}) async {
+    final result = await ref
         .read(supabaseClientProvider)
-        .from('game_session_rounds')
-        .update(values)
-        .eq('id', roundId);
+        .rpc('mark_truth_or_dare_dare_done', params: {'p_round_id': roundId});
+    return Map<String, dynamic>.from(result as Map);
   };
 });
 
-/// Emits the round row as it changes, for the watcher.
-///
-/// Subscribes with a single callback, as the watching screen did: a
-/// realtime stream of the one row, an empty event skipped. Its errors are
-/// handed on into this stream rather than left uncaught; the watcher lets
-/// them be, and the router's own live update still covers the round.
-final truthOrDareRoundStreamProvider = StreamProvider.autoDispose
-    .family<Map<String, dynamic>, String>((ref, roundId) {
-      final rows = StreamController<Map<String, dynamic>>();
-      final subscription = ref
-          .read(supabaseClientProvider)
-          .from('game_session_rounds')
-          .stream(primaryKey: ['id'])
-          .eq('id', roundId)
-          .listen((event) {
-            if (event.isNotEmpty) rows.add(event.first);
-          });
-      // Set on the subscription, not passed to listen: the one-callback
-      // listen is what the realtime client is asked, and stays so.
-      subscription.onError(rows.addError);
-      ref.onDispose(() {
-        subscription.cancel();
-        rows.close();
-      });
-      return rows.stream;
-    });
-
-/// How many swaps the player has used in the game: the session's
-/// `skips_used_a` or `skips_used_b`.
-final truthOrDareSkipsUsedProvider = Provider<
-  Future<int> Function({required String sessionId, required bool isPartnerA})
+/// Calls confirm_truth_or_dare_dare: the partner's "Yes, they did it"
+/// ([didIt] true: the round ends and the game moves on) or "Not yet" (the
+/// dare is open again). Returns the RPC's map.
+final truthOrDareConfirmDareProvider = Provider<
+  Future<Map<String, dynamic>> Function({
+    required String roundId,
+    required bool didIt,
+  })
 >((ref) {
-  return ({required String sessionId, required bool isPartnerA}) async {
-    final session =
-        await ref
-            .read(supabaseClientProvider)
-            .from('game_sessions')
-            .select('skips_used_a, skips_used_b')
-            .eq('id', sessionId)
-            .single();
-    return isPartnerA
-        ? (session['skips_used_a'] as int? ?? 0)
-        : (session['skips_used_b'] as int? ?? 0);
+  return ({required String roundId, required bool didIt}) async {
+    final result = await ref
+        .read(supabaseClientProvider)
+        .rpc(
+          'confirm_truth_or_dare_dare',
+          params: {'p_round_id': roundId, 'p_did_it': didIt},
+        );
+    return Map<String, dynamic>.from(result as Map);
   };
 });
 
@@ -131,9 +99,10 @@ void markTruthOrDareWriteLanded(ProviderContainer container, String sessionId) {
   markGameWriteLanded(container, sessionId);
 }
 
-/// Marks a preset prompt seen once its round is answered, best-effort.
+/// Marks a preset prompt seen once its round is saved (the envelope has
+/// opened to it), best-effort.
 ///
-/// The answer is already saved by the time this runs, so a failure here
+/// The round is already saved by the time this runs, so a failure here
 /// changes nothing the player sees: the prompt may come up again in a
 /// later game, which is all "seen" guards against.
 Future<void> markTruthOrDarePromptSeen(
@@ -171,14 +140,6 @@ bool truthOrDareRoundRereading(ProviderContainer container, String sessionId) {
   return gameRereading(
     container.read(truthOrDareSessionRoundsProvider(sessionId)),
   );
-}
-
-/// Whether [context]'s screen was opened as its own route, by name, rather
-/// than drawn by the session router: only then does a round's screen hand
-/// back to the router itself once the round has moved on.
-bool openedAsOwnTruthOrDareRoute(BuildContext context) {
-  final name = ModalRoute.of(context)?.settings.name;
-  return name == 'truthReveal' || name == 'dareReveal';
 }
 
 /// The round's question id, read back for marking a preset prompt seen:

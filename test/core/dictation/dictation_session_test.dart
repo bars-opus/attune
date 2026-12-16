@@ -412,14 +412,48 @@ void main() {
     expect(h.claim.holder, isNull);
   });
 
-  test('a listen that fails to start says busy', () async {
+  test('a listen that fails to start twice says busy', () async {
+    h = _Harness();
+    h.fake.listenThrows.addAll(const [
+      DictationStartException(DictationErrorKind.busy),
+      DictationStartException(DictationErrorKind.busy),
+    ]);
+    await h.tap(t1);
+    await pumpEventQueue();
+    expect(h.fake.listenCalls, hasLength(2));
+    expect(h.ui.message, DictationMessage.busy);
+    expect(h.phase, DictationPhase.idle);
+  });
+
+  // Owner 2026-12-12: "it always says busy". A passing hiccup (the audio
+  // engine not starting, iOS dropping the recogniser's connection) gets one
+  // quiet retry before any words. After words, Open question 5 stands: the
+  // field is left as it was.
+  test('a listen that fails to start once is retried quietly', () async {
     h = _Harness();
     h.fake.listenThrows.add(
       const DictationStartException(DictationErrorKind.busy),
     );
     await h.tap(t1);
     await pumpEventQueue();
-    expect(h.fake.listenCalls, hasLength(1));
+    expect(h.fake.listenCalls, hasLength(2));
+    expect(h.ui.message, isNull);
+    h.fake.emitStarted();
+    expect(h.phase, DictationPhase.listening);
+  });
+
+  test('a hiccup before any words is retried quietly, once', () async {
+    h = _Harness();
+    await listening(t1);
+    h.fake.emitFailed(DictationErrorKind.busy);
+    await pumpEventQueue();
+    expect(h.fake.listenCalls, hasLength(2));
+    expect(h.ui.message, isNull);
+    expect(h.phase, DictationPhase.listening);
+    // A second hiccup is real: the calm message.
+    h.fake.emitFailed(DictationErrorKind.busy);
+    await pumpEventQueue();
+    expect(h.fake.listenCalls, hasLength(2));
     expect(h.ui.message, DictationMessage.busy);
     expect(h.phase, DictationPhase.idle);
   });

@@ -1,3 +1,5 @@
+import 'package:attune/core/contacts/contact_card.dart';
+
 enum MessageStatus { queued, sending, sent, delivered, read, failed }
 
 /// Sentinel distinguishing "argument omitted" from "argument explicitly
@@ -47,9 +49,25 @@ class Message {
   /// revealed. The distinction is the whole feature.
   bool get isPlace => mediaType == 'place';
 
+  /// A place sent with a photo (owner 2026-12-12): the photo is this
+  /// message's media, shown beside the place and in the photo viewer.
+  bool get hasPlacePhoto => isPlace && mediaKey != null;
+
+  /// A live location share's card (send location phase 2): its times and
+  /// latest point live in live_location_shares, never in the message.
+  bool get isLiveLocation => mediaType == 'live_location';
+
+  /// A location request's card (send location phase 3): a soft ask, with
+  /// fixed words; no seen tick, never edited.
+  bool get isLocationRequest => mediaType == 'location_request';
+
   /// An "I noticed…" note (Spec 7, research 06 B1): an ordinary message in a
   /// fixed form, shown with a leaf; never edited.
   bool get isAppreciation => mediaType == 'appreciation';
+
+  /// A shared win (owner 2026-12-16): share_a_win posts its title with a
+  /// trophy; the words are the calendar's, so never edited.
+  bool get isWin => mediaType == 'win';
 
   /// "Take a pause" (Spec 8, research 06 B3 (a)): one of three fixed
   /// messages, and the partner's one fixed reply; never edited.
@@ -60,6 +78,10 @@ class Message {
   /// side. Not a card: it carries no session and never opens a game.
   bool get isGameTrail => mediaType == 'game_trail';
   final String? mediaThumbnailKey;
+
+  /// A photo's or video's BlurHash (owner 2026-12-12): the soft colour
+  /// preview drawn while the picture loads. Null for anything else.
+  final String? mediaBlurhash;
   final String? signedMediaUrl;
   final String? localMediaPath;
   final int? mediaDurationMs;
@@ -67,6 +89,22 @@ class Message {
   final String? signedThumbnailUrl;
   final int? mediaWidth;
   final int? mediaHeight;
+
+  /// A shared file's name as it was sent, and its size in bytes (the
+  /// server's, from the stored object). Null for every other type.
+  final String? fileName;
+  final int? fileSizeBytes;
+
+  /// A plan shared in the chat (owner 2026-12-11): the plan it opens, and
+  /// the server's card (category_name, category_icon, category_color);
+  /// its title is [content]. The link is null once the plan is gone.
+  final String? planningEntryId;
+  final Map<String, dynamic>? planCard;
+
+  /// A contact shared in the chat (Contacts phase 1, 2026-12-11); its
+  /// name is [content] (server-set). Null for every other type and once
+  /// the message is deleted.
+  final ContactCard? contactCard;
   final bool isViewOnce;
 
   /// Views the recipient has left on a streak. Null for every other
@@ -101,6 +139,23 @@ class Message {
   /// (`AttuneAssistBubble`), matching how `AssistDraftModel` already
   /// keeps that typed shape out of this entity.
   final Map<String, dynamic>? assistantPayload;
+
+  /// What a system notice is about, so tapping it in the chat opens that
+  /// (migration 20270110100500): `{"kind": "planning_entry", "entry_id":
+  /// …}` for "🎉 Goal reached". Written only by the server; null for every
+  /// other message and for notices about nothing to open.
+  final Map<String, dynamic>? noticeTarget;
+
+  /// The plan a notice opens, when it is about one.
+  String? get noticeEntryId {
+    final target = noticeTarget;
+    if (!isSystemNotice || target == null) return null;
+    final id = target['entry_id'];
+    return target['kind'] == 'planning_entry' && id is String && id.isNotEmpty
+        ? id
+        : null;
+  }
+
   final DateTime? deliveredAt;
   final DateTime? readAt;
   final MessageStatus status;
@@ -174,6 +229,7 @@ class Message {
     DateTime? presentationSortAt,
     this.gameSessionId,
     this.mediaThumbnailKey,
+    this.mediaBlurhash,
     this.signedMediaUrl,
     this.localMediaPath,
     this.mediaDurationMs,
@@ -181,6 +237,11 @@ class Message {
     this.signedThumbnailUrl,
     this.mediaWidth,
     this.mediaHeight,
+    this.fileName,
+    this.fileSizeBytes,
+    this.planningEntryId,
+    this.planCard,
+    this.contactCard,
     this.isViewOnce = false,
     this.streakViewsRemaining,
     this.viewedAt,
@@ -188,6 +249,7 @@ class Message {
     this.source = 'native',
     this.messageOrigin = 'user',
     this.assistantPayload,
+    this.noticeTarget,
     this.deliveredAt,
     this.readAt,
     this.replyToMessageId,
@@ -231,6 +293,7 @@ class Message {
           DateTime.parse(row['created_at'] as String).toLocal(),
       gameSessionId: row['game_session_id'] as String?,
       mediaThumbnailKey: row['media_thumbnail_url'] as String?,
+      mediaBlurhash: row['media_blurhash'] as String?,
       mediaDurationMs: (row['media_duration_ms'] as num?)?.toInt(),
       waveform:
           (row['media_waveform'] as List<dynamic>?)
@@ -238,6 +301,14 @@ class Message {
               .toList(),
       mediaWidth: (row['media_width'] as num?)?.toInt(),
       mediaHeight: (row['media_height'] as num?)?.toInt(),
+      fileName: row['file_name'] as String?,
+      fileSizeBytes: (row['file_size_bytes'] as num?)?.toInt(),
+      planningEntryId: row['planning_entry_id'] as String?,
+      planCard:
+          row['plan_card'] is Map
+              ? Map<String, dynamic>.from(row['plan_card'] as Map)
+              : null,
+      contactCard: ContactCard.tryParse(row['contact_card']),
       isViewOnce: (row['is_view_once'] as bool?) ?? false,
       streakViewsRemaining: (row['streak_views_remaining'] as num?)?.toInt(),
       viewedAt: _parseDateTime(row['viewed_at']),
@@ -248,6 +319,10 @@ class Message {
           row['assistant_payload'] == null
               ? null
               : Map<String, dynamic>.from(row['assistant_payload'] as Map),
+      noticeTarget:
+          row['notice_target'] is Map
+              ? Map<String, dynamic>.from(row['notice_target'] as Map)
+              : null,
       deliveredAt: deliveredAt,
       readAt: readAt,
       isMine: senderId == currentUserId,
@@ -281,6 +356,11 @@ class Message {
     List<int>? waveform,
     int? mediaWidth,
     int? mediaHeight,
+    String? fileName,
+    int? fileSizeBytes,
+    String? planningEntryId,
+    Map<String, dynamic>? planCard,
+    ContactCard? contactCard,
     bool isViewOnce = false,
     int? streakViewsRemaining,
     String? replyToMessageId,
@@ -305,6 +385,11 @@ class Message {
       waveform: waveform,
       mediaWidth: mediaWidth,
       mediaHeight: mediaHeight,
+      fileName: fileName,
+      fileSizeBytes: fileSizeBytes,
+      planningEntryId: planningEntryId,
+      planCard: planCard,
+      contactCard: contactCard,
       isViewOnce: isViewOnce,
       streakViewsRemaining: streakViewsRemaining,
       source: 'native',
@@ -333,6 +418,7 @@ class Message {
     String? mediaKey,
     String? mediaType,
     String? mediaThumbnailKey,
+    String? mediaBlurhash,
     String? signedMediaUrl,
     String? localMediaPath,
     int? mediaDurationMs,
@@ -340,6 +426,13 @@ class Message {
     String? signedThumbnailUrl,
     int? mediaWidth,
     int? mediaHeight,
+    String? fileName,
+    int? fileSizeBytes,
+    String? planningEntryId,
+    // Object? so a delete can clear them (Contacts final review M-5): pass
+    // null to clear, omit to keep (the same sentinel as [assistantPayload]).
+    Object? planCard = _unset,
+    Object? contactCard = _unset,
     bool? isViewOnce,
     DateTime? viewedAt,
     int? streakViewsRemaining,
@@ -378,6 +471,7 @@ class Message {
       mediaKey: mediaKey ?? this.mediaKey,
       mediaType: mediaType ?? this.mediaType,
       mediaThumbnailKey: mediaThumbnailKey ?? this.mediaThumbnailKey,
+      mediaBlurhash: mediaBlurhash ?? this.mediaBlurhash,
       signedMediaUrl: signedMediaUrl ?? this.signedMediaUrl,
       localMediaPath: localMediaPath ?? this.localMediaPath,
       mediaDurationMs: mediaDurationMs ?? this.mediaDurationMs,
@@ -385,6 +479,17 @@ class Message {
       signedThumbnailUrl: signedThumbnailUrl ?? this.signedThumbnailUrl,
       mediaWidth: mediaWidth ?? this.mediaWidth,
       mediaHeight: mediaHeight ?? this.mediaHeight,
+      fileName: fileName ?? this.fileName,
+      fileSizeBytes: fileSizeBytes ?? this.fileSizeBytes,
+      planningEntryId: planningEntryId ?? this.planningEntryId,
+      planCard:
+          identical(planCard, _unset)
+              ? this.planCard
+              : planCard as Map<String, dynamic>?,
+      contactCard:
+          identical(contactCard, _unset)
+              ? this.contactCard
+              : contactCard as ContactCard?,
       isViewOnce: isViewOnce ?? this.isViewOnce,
       viewedAt: viewedAt ?? this.viewedAt,
       streakViewsRemaining: streakViewsRemaining ?? this.streakViewsRemaining,
@@ -395,6 +500,7 @@ class Message {
           identical(assistantPayload, _unset)
               ? this.assistantPayload
               : assistantPayload as Map<String, dynamic>?,
+      noticeTarget: noticeTarget,
       deliveredAt: deliveredAt ?? this.deliveredAt,
       readAt: readAt ?? this.readAt,
       status: status ?? this.status,
@@ -429,6 +535,8 @@ class Message {
       'mediaKey': mediaKey,
       'mediaType': mediaType,
       'mediaThumbnailKey': mediaThumbnailKey,
+      // Deleted for everyone: its colours go with it, as on the server.
+      'mediaBlurhash': deletedAt == null ? mediaBlurhash : null,
       'localMediaPath': !isViewOnce && !isStreak ? localMediaPath : null,
       'localThumbnailPath':
           !isViewOnce && !isStreak ? localThumbnailPath : null,
@@ -436,6 +544,11 @@ class Message {
       'waveform': waveform,
       'mediaWidth': mediaWidth,
       'mediaHeight': mediaHeight,
+      'fileName': fileName,
+      'fileSizeBytes': fileSizeBytes,
+      'planningEntryId': planningEntryId,
+      'planCard': planCard,
+      'contactCard': contactCard?.toJson(),
       'isViewOnce': isViewOnce,
       'viewedAt': viewedAt?.toIso8601String(),
       'streakViewsRemaining': streakViewsRemaining,
@@ -443,6 +556,7 @@ class Message {
       'source': source,
       'messageOrigin': messageOrigin,
       'assistantPayload': assistantPayload,
+      'noticeTarget': noticeTarget,
       'deliveredAt': deliveredAt?.toIso8601String(),
       'readAt': readAt?.toIso8601String(),
       'deletedAt': deletedAt?.toIso8601String(),
@@ -472,6 +586,7 @@ class Message {
       mediaKey: json['mediaKey'] as String?,
       mediaType: json['mediaType'] as String?,
       mediaThumbnailKey: json['mediaThumbnailKey'] as String?,
+      mediaBlurhash: json['mediaBlurhash'] as String?,
       localMediaPath: json['localMediaPath'] as String?,
       mediaDurationMs: (json['mediaDurationMs'] as num?)?.toInt(),
       waveform:
@@ -480,6 +595,14 @@ class Message {
               .toList(),
       mediaWidth: (json['mediaWidth'] as num?)?.toInt(),
       mediaHeight: (json['mediaHeight'] as num?)?.toInt(),
+      fileName: json['fileName'] as String?,
+      fileSizeBytes: (json['fileSizeBytes'] as num?)?.toInt(),
+      planningEntryId: json['planningEntryId'] as String?,
+      planCard:
+          json['planCard'] is Map
+              ? Map<String, dynamic>.from(json['planCard'] as Map)
+              : null,
+      contactCard: ContactCard.tryParse(json['contactCard']),
       localThumbnailPath: json['localThumbnailPath'] as String?,
       isViewOnce: (json['isViewOnce'] as bool?) ?? false,
       viewedAt: _parseDateTime(json['viewedAt']),
@@ -491,6 +614,10 @@ class Message {
           json['assistantPayload'] == null
               ? null
               : Map<String, dynamic>.from(json['assistantPayload'] as Map),
+      noticeTarget:
+          json['noticeTarget'] is Map
+              ? Map<String, dynamic>.from(json['noticeTarget'] as Map)
+              : null,
       deliveredAt: _parseDateTime(json['deliveredAt']),
       readAt: _parseDateTime(json['readAt']),
       deletedAt: _parseDateTime(json['deletedAt']),
@@ -528,6 +655,24 @@ class Message {
       (mediaKey != null || signedMediaUrl != null || localMediaPath != null);
   bool get hasVideo =>
       mediaType == 'video' &&
+      (mediaKey != null || signedMediaUrl != null || localMediaPath != null);
+
+  /// A plan shared in the chat (owner 2026-12-11).
+  bool get isPlanShare => mediaType == 'plan';
+
+  /// A shared plan's title, from its card (the server writes it from the
+  /// plan; 20270110101200). The message text is the sender's caption.
+  String? get planTitle {
+    final title = planCard?['title'];
+    return title is String && title.trim().isNotEmpty ? title : null;
+  }
+
+  /// A contact shared in the chat (Contacts phase 1, 2026-12-11).
+  bool get isContactShare => mediaType == 'contact';
+
+  /// A shared document (owner 2026-12-11).
+  bool get hasFile =>
+      mediaType == 'file' &&
       (mediaKey != null || signedMediaUrl != null || localMediaPath != null);
   bool get isEphemeralVideoAvailable =>
       isViewOnce &&
@@ -589,11 +734,29 @@ class Message {
     if (isSystemNotice) return false;
     // Spec 7 (plan review I4): never rewritten under its leaf.
     if (isAppreciation) return false;
+    // A win's words live on its calendar item; the guard refuses a rewrite.
+    if (isWin) return false;
     // Spec 8 (plan review I4): nor a pause or its reply.
     if (isPause || isPauseReply) return false;
     // Games review M-1: a game card is the game's live record and its
     // trail is a move; edit_message refuses both.
     if (isGame || isGameTrail) return false;
+    // Contacts phase 1: a contact's text is its card's name (server-set);
+    // editing it would part the two. Send a new card instead.
+    if (isContactShare) return false;
+    // Send location phase 2: a live card's text is fixed words; the server
+    // refuses a rewrite (messages_live_location_guard).
+    if (isLiveLocation) return false;
+    // Send location phase 3: a request's text is fixed words; the server
+    // refuses a rewrite (messages_location_request_guard).
+    if (isLocationRequest) return false;
+    // Send location fix pass (final review M-2): a place's text is its name,
+    // set with its point; the server refuses a rewrite
+    // (messages_place_text_guard). Delete and send again instead.
+    if (isPlace) return false;
+    // A shared plan's caption edits like a photo's (20270110101200); with
+    // no caption there is nothing to edit (edit_message refuses it).
+    if (isPlanShare && content.trim().isEmpty) return false;
     return _withinEditDeleteWindow(currentUserId: currentUserId, now: now);
   }
 

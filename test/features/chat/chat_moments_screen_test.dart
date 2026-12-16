@@ -8,6 +8,7 @@ import 'package:attune/features/chat/presentation/screens/chat_screen.dart';
 import 'package:attune/features/conflict_toolkit/data/pause_service.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/features/wins/presentation/win_providers.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_scrim.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_quick_actions_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,12 +21,13 @@ import 'support/chat_test_harness.dart';
 /// The couple's moments live in the chat's details (owner 2026-12-09), not
 /// in the attachment sheet, which keeps only things to send.
 void main() {
+  // Owner 2026-12-16: the conversation tools, then Quick actions, which
+  // opens the calendar's + menu (I noticed… and Share a win are in it).
   const moments = [
     'Ask Attune',
-    'I noticed…',
-    'Share a win',
     'Ask for support',
     'In a hard moment',
+    'Quick actions',
   ];
 
   List<Override> allOn() => [
@@ -134,15 +136,57 @@ void main() {
       tester.getTopLeft(find.byKey(const ValueKey('chat-quick-actions-close'))).dy,
       greaterThan(tester.getTopLeft(find.text('In a hard moment')).dy),
     );
+    // In this order, Quick actions last.
+    final ys = [for (final m in moments) tester.getTopLeft(find.text(m)).dy];
+    expect(ys, [...ys]..sort());
+    // I noticed… and Share a win are no longer pills of their own.
+    expect(find.text('I noticed…'), findsNothing);
+    expect(find.text('Share a win'), findsNothing);
     await tearDownChat(tester, c);
   });
 
-  testWidgets('no actions on: no heart at all', (tester) async {
+  testWidgets('no actions on: the heart still has Quick actions', (
+    tester,
+  ) async {
     final c = await pumpChat(tester);
-    expect(find.byTooltip('Quick actions'), findsNothing);
-    for (final m in moments) {
+    await openDetails(tester);
+    expect(find.byType(ChatMomentPill), findsOneWidget);
+    expect(find.byKey(const ValueKey('chat-moment-quick_actions')), findsOneWidget);
+    for (final m in moments.take(3)) {
       expect(find.text(m), findsNothing, reason: m);
     }
+    await tearDownChat(tester, c);
+  });
+
+  testWidgets('Quick actions puts the pills away and opens the calendar\'s '
+      '+ menu over the same blurred backdrop, with I noticed… and Share a '
+      'win in it; closing the menu clears the backdrop', (tester) async {
+    final c = await pumpChat(tester, extraOverrides: allOn());
+    await openDetails(tester);
+    await tester.tap(find.byKey(const ValueKey('chat-moment-quick_actions')));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    // Owner 2026-12-16: the backdrop stays, fully, under the menu; the
+    // pills are gone.
+    expect(find.byType(ChatQuickActionsOverlay), findsOneWidget);
+    expect(tester.widget<ChatBlurScrim>(find.byType(ChatBlurScrim)).progress, 1);
+    expect(find.byKey(const ValueKey('chat-moment-support')), findsNothing);
+    for (final row in [
+      'Add to the calendar',
+      'Start a plan',
+      'Log a moment',
+      'Add a reminder',
+      'I noticed…',
+      'Share a win',
+    ]) {
+      expect(find.text(row), findsOneWidget, reason: row);
+    }
+    // Dismissed: the menu and the backdrop both go.
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Add to the calendar'), findsNothing);
+    expect(find.byType(ChatQuickActionsOverlay), findsNothing);
     await tearDownChat(tester, c);
   });
 
@@ -205,7 +249,7 @@ void main() {
       ],
     );
     await openDetails(tester);
-    expect(find.text('Share a win'), findsOneWidget);
+    expect(find.text('Quick actions'), findsOneWidget);
     expect(find.text('Latest insight'), findsNothing);
     expect(find.text('Next reminder'), findsNothing);
     expect(find.textContaining('Pulse'), findsNothing);

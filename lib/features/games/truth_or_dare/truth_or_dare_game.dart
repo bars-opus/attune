@@ -15,6 +15,7 @@ import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_dare.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_artwork.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,10 +34,13 @@ final GameDefinition truthOrDareGame = GameDefinition(
   theme: truthOrDareTheme,
   icon: gameGlyphFor('truth_or_dare'),
   heroBuilder: (context, theme) => const _TruthOrDareHero(),
+  artworkBuilder: truthOrDareArtwork,
   howToPlay: const [
-    'Take turns. On your turn, flip the card: it gives you a truth or a dare.',
-    'Answer the truth, or do the dare and say it is done.',
-    'Once a game, each of you can swap a dare for a truth.',
+    'Take turns. Whoever accepted the invite goes first.',
+    'On your turn, choose an envelope: Truth or Dare. It opens to your '
+        'question or your dare.',
+    'Answer the truth, or do the dare and tap Done. Your partner confirms '
+        'it before the next round.',
     'Ten rounds. There is no score.',
   ],
   controller: const TruthOrDareController(),

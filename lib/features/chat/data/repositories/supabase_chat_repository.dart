@@ -99,6 +99,116 @@ Future<List<Map<String, dynamic>>> collectChangedSincePages({
   return collected;
 }
 
+/// Keeps the conversations list's realtime channel joined for as long as
+/// the list watches it.
+///
+/// That channel lives for the whole session (a per-chat channel is rebuilt
+/// with every chat open), and only its `subscribed` status was acted on.
+/// realtime_client 2.7.3 has states it never leaves by itself: a join the
+/// server answers with an error is reported once and not retried
+/// (RealtimeChannel.subscribe's 'error' hook only calls back; the channel
+/// stays `joining`), and a channel that closed (a server close, or the
+/// client's own leaveOpenTopic on a rejoin that overlaps a pending join) is
+/// removed from the socket for good. The list then heard nothing until the
+/// app restarted, beside a chat — on its own, newer channel — that did.
+///
+/// After any status other than `subscribed` this waits: [closedWait] for a
+/// closed channel, otherwise [stuckWaits] (longer than the client's own
+/// rejoin steps of 1, 2, 5 and 10 s, and growing while replacements fail
+/// too). If the channel has not joined again by then and the socket is up,
+/// the channel is closed and a new one opened; its join is reported through
+/// [onJoined] like any other, so the list refetches what it missed. While
+/// the socket is down nothing is replaced: the client reconnects and
+/// rejoins by itself, and a replacement could only queue.
+@visibleForTesting
+class InboxChannelKeeper<C> {
+  InboxChannelKeeper({
+    required this.open,
+    required this.close,
+    required this.socketUp,
+    required this.onJoined,
+    this.closedWait = const Duration(seconds: 2),
+    this.stuckWaits = const [
+      Duration(seconds: 15),
+      Duration(seconds: 30),
+      Duration(seconds: 60),
+    ],
+  });
+
+  /// Opens and subscribes channel number [generation] (from 1); the channel
+  /// reports every subscribe status through the callback.
+  final C Function(
+    int generation,
+    void Function(RealtimeSubscribeStatus status) onStatus,
+  )
+  open;
+  final void Function(C channel) close;
+  final bool Function() socketUp;
+  final void Function() onJoined;
+  final Duration closedWait;
+  final List<Duration> stuckWaits;
+
+  C? _channel;
+  int _generation = 0;
+  int _replacements = 0;
+  bool _stopped = false;
+  Timer? _wait;
+
+  void start() {
+    if (_stopped || _channel != null) return;
+    _open();
+  }
+
+  void stop() {
+    _stopped = true;
+    _wait?.cancel();
+    _wait = null;
+    final channel = _channel;
+    _channel = null;
+    if (channel != null) close(channel);
+  }
+
+  void _open() {
+    final generation = ++_generation;
+    _channel = open(generation, (status) {
+      // A replaced channel still reports its own close.
+      if (_stopped || generation != _generation) return;
+      if (status == RealtimeSubscribeStatus.subscribed) {
+        _wait?.cancel();
+        _wait = null;
+        _replacements = 0;
+        onJoined();
+        return;
+      }
+      final wait =
+          status == RealtimeSubscribeStatus.closed
+              ? closedWait
+              : stuckWaits[_replacements < stuckWaits.length
+                  ? _replacements
+                  : stuckWaits.length - 1];
+      // A closed channel never comes back: its shorter wait replaces a
+      // longer one already running.
+      if (_wait != null && status != RealtimeSubscribeStatus.closed) return;
+      _wait?.cancel();
+      _wait = Timer(wait, () => _replaceIfStillOut(wait));
+    });
+  }
+
+  void _replaceIfStillOut(Duration wait) {
+    _wait = null;
+    if (_stopped) return;
+    if (!socketUp()) {
+      _wait = Timer(wait, () => _replaceIfStillOut(wait));
+      return;
+    }
+    final dead = _channel;
+    _channel = null;
+    if (dead != null) close(dead);
+    _replacements++;
+    _open();
+  }
+}
+
 class SupabaseChatRepository implements ChatRepository {
   SupabaseChatRepository(
     this._supabase, {
@@ -129,14 +239,17 @@ class SupabaseChatRepository implements ChatRepository {
   /// `updated_at` (migration 20261019100000, which must be live before a
   /// build with this ships) rides every read, so a first page seeds the sync
   /// cursor from the exact server change time (final-review M7).
+  /// `notice_target` (20270110100500/100510) names what a notice opens.
   static const _messageColumns =
       'id,relationship_id,sender_id,client_message_id,content,created_at,'
       'sort_at,updated_at,game_session_id,'
       'delivered_at,read_receipt_at,media_url,media_thumbnail_url,media_type,'
-      'media_duration_ms,media_waveform,media_width,media_height,source,'
+      'media_duration_ms,media_waveform,media_width,media_height,file_name,'
+      'media_blurhash,'
+      'file_size_bytes,planning_entry_id,plan_card,contact_card,source,'
       'reply_to_message_id,quoted_text,deleted_at,edited_at,'
       'is_view_once,viewed_at,is_system_notice,streak_views_remaining,'
-      'story_item_id,message_origin,assistant_payload';
+      'story_item_id,message_origin,assistant_payload,notice_target';
 
   /// Test-only: the columns every message read selects.
   @visibleForTesting
@@ -513,8 +626,12 @@ class SupabaseChatRepository implements ChatRepository {
     int? mediaDurationMs,
     List<int>? waveform,
     String? mediaThumbnailKey,
+    String? mediaBlurhash,
     int? mediaWidth,
     int? mediaHeight,
+    String? fileName,
+    String? planningEntryId,
+    Map<String, dynamic>? contactCard,
     String? replyToMessageId,
     String? quotedText,
     bool isViewOnce = false,
@@ -541,8 +658,22 @@ class SupabaseChatRepository implements ChatRepository {
               'media_duration_ms': mediaDurationMs,
               'media_waveform': waveform,
               'media_thumbnail_url': mediaThumbnailKey,
+              // A picture's preview code (20270110101700); omitted when
+              // there is none.
+              if (mediaBlurhash != null) 'media_blurhash': mediaBlurhash,
               'media_width': mediaWidth,
               'media_height': mediaHeight,
+              // A shared file's name; its size is the server's
+              // (validate_message_media_before_insert, 20270110100600).
+              if (fileName != null) 'file_name': fileName,
+              // A shared plan: the server checks it is this couple's and
+              // writes its title and card (20270110100700).
+              if (planningEntryId != null)
+                'planning_entry_id': planningEntryId,
+              // A shared contact: the server checks the card
+              // (contact_card_ok) and sets the text to its name
+              // (20270110100800).
+              if (contactCard != null) 'contact_card': contactCard,
               'reply_to_message_id': replyToMessageId,
               // A story reply's quoted_text is never sent by this client
               // (spec §5.4): validate_message_story_reply_before_insert
@@ -1023,6 +1154,7 @@ class SupabaseChatRepository implements ChatRepository {
     if (relationshipIds.isEmpty) return const Stream<void>.empty();
 
     final controller = StreamController<void>.broadcast();
+    final userId = _currentUser.id;
 
     // One channel for the inbox, with a filter per relationship. Supabase
     // filters postgres_changes server-side on a single column, and
@@ -1032,56 +1164,77 @@ class SupabaseChatRepository implements ChatRepository {
     //
     // A user has one relationship today and a small number at most, so
     // the handler count stays tiny.
-    var channel = _supabase.channel('inbox:${_currentUser.id}');
+    RealtimeChannel open(
+      int generation,
+      void Function(RealtimeSubscribeStatus status) onStatus,
+    ) {
+      // A replacement (see InboxChannelKeeper) gets its own topic: the
+      // channel it replaces is still leaving, and the client routes frames
+      // by topic.
+      var channel = _supabase.channel(
+        generation == 1 ? 'inbox:$userId' : 'inbox:$userId:$generation',
+      );
 
-    for (final id in relationshipIds) {
-      channel = channel
-          .onPostgresChanges(
-            event: PostgresChangeEvent.all,
-            schema: 'public',
-            table: 'messages',
-            filter: PostgresChangeFilter(
-              type: PostgresChangeFilterType.eq,
-              column: 'relationship_id',
-              value: id,
-            ),
-            // The payload is ignored: the list refetches, because the
-            // preview and unread count are derived from several rows and
-            // reproducing that here would be a second, drifting copy.
-            callback: (_) {
-              if (!controller.isClosed) controller.add(null);
-            },
-          )
-          .onPostgresChanges(
-            event: PostgresChangeEvent.update,
-            schema: 'public',
-            table: 'relationships',
-            filter: PostgresChangeFilter(
-              type: PostgresChangeFilterType.eq,
-              column: 'id',
-              value: id,
-            ),
-            callback: (_) {
-              if (!controller.isClosed) controller.add(null);
-            },
+      for (final id in relationshipIds) {
+        channel = channel
+            .onPostgresChanges(
+              event: PostgresChangeEvent.all,
+              schema: 'public',
+              table: 'messages',
+              filter: PostgresChangeFilter(
+                type: PostgresChangeFilterType.eq,
+                column: 'relationship_id',
+                value: id,
+              ),
+              // The payload is ignored: the list refetches, because the
+              // preview and unread count are derived from several rows and
+              // reproducing that here would be a second, drifting copy.
+              callback: (_) {
+                if (!controller.isClosed) controller.add(null);
+              },
+            )
+            .onPostgresChanges(
+              event: PostgresChangeEvent.update,
+              schema: 'public',
+              table: 'relationships',
+              filter: PostgresChangeFilter(
+                type: PostgresChangeFilterType.eq,
+                column: 'id',
+                value: id,
+              ),
+              callback: (_) {
+                if (!controller.isClosed) controller.add(null);
+              },
+            );
+      }
+
+      channel.subscribe((status, error) {
+        if (status != RealtimeSubscribeStatus.subscribed) {
+          ChatLog.d(
+            '[CHAT] inbox channel ${status.name} #$generation ${error ?? ''}',
           );
+        }
+        onStatus(status);
+      });
+      return channel;
     }
 
     // Same reconnect handling as the per-chat channel: a resubscribe after
     // a dropped network emits one event, and the listener refetches the
     // list -- which is what makes a message sent while the receiver was
     // offline show up in their conversation list on reconnect instead of
-    // only when they open the chat.
-    channel.subscribe((status, error) {
-      if (status == RealtimeSubscribeStatus.subscribed &&
-          !controller.isClosed) {
-        controller.add(null);
-      }
-    });
+    // only when they open the chat. A channel that does not come back is
+    // replaced (InboxChannelKeeper), and the replacement's join emits too.
+    final keeper = InboxChannelKeeper<RealtimeChannel>(
+      open: open,
+      close: (channel) => unawaited(_supabase.removeChannel(channel)),
+      socketUp: () => _supabase.realtime.isConnected,
+      onJoined: () {
+        if (!controller.isClosed) controller.add(null);
+      },
+    )..start();
 
-    controller.onCancel = () {
-      unawaited(_supabase.removeChannel(channel));
-    };
+    controller.onCancel = keeper.stop;
 
     return controller.stream;
   }
@@ -1496,9 +1649,11 @@ class SupabaseChatRepository implements ChatRepository {
         .eq('relationship_id', relationshipId)
         .ilike('content', '%$escaped%')
         // Trails repeat the game's name at every move; only the card should
-        // match. `.or` with `is.null` keeps plain-text rows (NULL media_type),
-        // which a bare `.neq` would silently drop.
-        .or('media_type.is.null,media_type.neq.game_trail')
+        // match. A shared place's text is a place name, and location never
+        // reaches search (send location 2026-12-11). `.or` with `is.null`
+        // keeps plain-text rows (NULL media_type), which a bare `.not`
+        // would silently drop.
+        .or('media_type.is.null,media_type.not.in.(game_trail,place,live_location,location_request)')
         // A deleted message's content is gone (delete_message RPC clears
         // it) — excluded here since there is nothing to show/highlight in
         // a search result for a tombstoned message.

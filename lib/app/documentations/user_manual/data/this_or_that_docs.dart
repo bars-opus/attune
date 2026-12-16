@@ -32,24 +32,24 @@ class ThisOrThatDocs implements DocumentationModule {
     ManualSection(
       id: 'tot_how_it_works',
       title: 'How it works',
-      subtitle: 'Ten quick rounds, no wrong answers',
+      subtitle: 'Ten quick questions, no wrong answers',
       icon: Icons.swap_horiz,
       category: 'This or That',
       order: 1,
       contents: [
         ManualContent(
           id: 'tot_intro',
-          title: 'Pick one, see if you match',
+          title: 'Answer all ten, then see if you match',
           numberPrefix: '1',
           content:
-              'Each round shows a simple either-or question — like "Pizza or Pasta?" You and your partner each pick independently, without seeing the other\'s choice first. Once you\'ve both answered, the reveal shows both picks side by side, with a simple indicator if you matched.',
+              'A game is ten simple either-or questions, like "Pizza or Pasta?" You each answer all ten on your own phone, in your own time, then lock your answers in. Neither of you sees the other\'s picks until you have both locked in. Then the reveal turns every answer over, one question at a time, and shows where you matched.',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tot_length',
           title: 'Quick by design',
           content:
-              'A full session is 10 rounds, usually around 5 minutes — short enough to play during a coffee break, with no pressure to get things "right." There are no wrong answers here.',
+              'A full game is 10 questions, usually around 5 minutes — short enough to play during a coffee break, with no pressure to get things "right." There are no wrong answers here.',
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -57,7 +57,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_change_answer',
           title: '',
           content:
-              'You can change your answer any time before your partner has also submitted theirs for that round.',
+              'Before you lock in, you can change any answer: the review lists all ten, and tapping one takes you back to it. Once you have locked in, your answers stay as they are.',
           type: ManualContentType.tip,
         ),
       ],
@@ -104,26 +104,19 @@ class ThisOrThatDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tot_choosing_source',
-      title: 'Choosing what\'s next',
-      subtitle: 'Preset questions or your own',
+      title: 'Your questions in a game',
+      subtitle: 'Shared questions join the ten',
       icon: Icons.shuffle,
       category: 'This or That',
       order: 3,
       contents: [
         ManualContent(
           id: 'tot_source_turn',
-          title: 'Taking turns choosing',
+          title: 'How the ten are chosen',
           content:
-              'After each reveal, one of you picks the next deck, and you take turns. The chooser sees "Your turn to choose" and picks the Preset deck or Our questions — something one of you wrote and shared. Meanwhile the other sees that their partner is picking the next deck.',
+              'When your partner accepts a game, the ten questions are dealt for the tone you picked. Up to three of them can be questions one of you wrote and shared for that tone; the rest come from the preset deck.',
           numberPrefix: '1',
           type: ManualContentType.text,
-        ),
-        ManualContent(
-          id: 'tot_source_fallback',
-          title: '',
-          content:
-              'If you pick "custom" but there aren\'t any custom questions available for that choice, the app quietly falls back to a preset question and lets you know why — nothing gets stuck.',
-          type: ManualContentType.tip,
         ),
       ],
     ),
@@ -165,7 +158,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_end_screen',
           title: 'The end screen',
           content:
-              'After all 10 rounds, you\'ll see how many times you matched, plus one "most interesting pick" — usually the round where your answers differed most, or an especially memorable one. From there you can play again or try another game.',
+              'After the reveal, you\'ll see how many times you matched, plus one "most interesting pick" — usually the question where your answers differed most, or an especially memorable one. From there you can play again or try another game.',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -190,7 +183,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_reminder_when',
           title: 'When you can send one',
           content:
-              'This or That is the only game with a reminder. When you\'ve picked and your partner hasn\'t, Send a reminder appears on This or That\'s page two hours after your pick; the waiting screen offers the same nudge. Once one is sent, it isn\'t offered again for four hours.',
+              'This or That is the only game with a reminder. When you\'ve locked in your answers and your partner hasn\'t, Send a reminder appears on This or That\'s page two hours after you locked in; the waiting screen offers the same nudge. Once one is sent, it isn\'t offered again for four hours.',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -212,7 +205,7 @@ class ThisOrThatDocs implements DocumentationModule {
         id: 'faq_tot_see_partner_first',
         question: 'Can I see my partner\'s answer before I pick mine?',
         answer:
-            'No — you each answer independently, and the reveal only happens once you\'ve both submitted. That keeps your pick genuinely your own.',
+            'No — you each answer all ten on your own, and your partner\'s answers stay hidden until you have both locked in. That keeps your picks genuinely your own.',
         category: 'This or That',
         order: 1,
       ),
@@ -220,7 +213,7 @@ class ThisOrThatDocs implements DocumentationModule {
         id: 'faq_tot_change_mind',
         question: 'Can I change my answer after picking?',
         answer:
-            'Yes, as long as your partner hasn\'t submitted their answer yet for that round. Once you\'ve both answered, the round locks in and reveals.',
+            'Yes, until you lock in. The review lists all ten answers; tap one to change it. Once you lock in, your answers stay as they are.',
         category: 'This or That',
         order: 2,
       ),

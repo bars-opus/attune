@@ -44,6 +44,19 @@ typedef GameHeroBuilder =
     Widget Function(BuildContext context, GameTheme theme);
 typedef GameSettingsBuilder = Widget Function(BuildContext context);
 
+/// Paints a game's scene: the artwork on its hub card and across the top of
+/// its landing page.
+///
+/// It fills whatever box it is given (no fixed size) and is decorative only:
+/// the caller wraps it in ExcludeSemantics. [animate] is false under Reduce
+/// Motion and in small thumbnails, where the scene must hold still.
+typedef GameArtworkBuilder =
+    Widget Function(
+      BuildContext context,
+      GameTheme theme, {
+      required bool animate,
+    });
+
 /// What the shell needs from a game to show its landing page and get a
 /// player into it.
 abstract class GameController {
@@ -110,6 +123,7 @@ class GameDefinition {
     required this.theme,
     required this.icon,
     required this.heroBuilder,
+    this.artworkBuilder,
     this.howToPlay = const [],
     this.settingsBuilder,
     this.controller,
@@ -133,6 +147,10 @@ class GameDefinition {
 
   /// Draws the tile art at the top of the landing page.
   final GameHeroBuilder heroBuilder;
+
+  /// The game's drawn scene, for its hub card and the top of its landing
+  /// page. Null shows a placeholder: [heroBuilder]'s sample, or [icon].
+  final GameArtworkBuilder? artworkBuilder;
 
   /// The rules, a sentence each, for the "?" button.
   final List<String> howToPlay;

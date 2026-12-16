@@ -370,6 +370,11 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
             'Tap a count above the guest list, such as Coming, to see just those guests.',
         needs: {PlanningGuideFlag.r6},
       ),
+      (
+        text:
+            'Add your caterer, your venue and your other suppliers to Suppliers, so you or your partner can call or text them from your event plan in one tap.',
+        needs: {},
+      ),
     ],
     faqs: [
       (
@@ -404,6 +409,146 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
         question: 'Can I skip the questions?',
         answer:
             'Yes, tap Skip, and your event plan then starts from the template as it is.',
+        needs: {},
+      ),
+      planningTemplatePlusFaq,
+    ],
+  ),
+  // Baby and Family (owner 2026-12-11): gallery ideas, so a couple adds them
+  // from the category gallery; both start with a Contacts block.
+  'baby': PlanningTemplateGuide(
+    key: 'baby',
+    title: 'Baby',
+    heading: 'How planning for your baby works',
+    thing: 'baby plan',
+    note:
+        'Get ready for your baby together, with the due date, the hospital bag and the nursery in one place.',
+    about:
+        'Baby is for the months before your baby arrives, and it keeps the due date, what to pack, who to call and the names you like in one plan.',
+    steps: [
+      (
+        text:
+            'When you create a baby plan, add the due date if you know it, and the countdown counts to it.',
+        needs: {},
+      ),
+      (
+        text:
+            'Tick off the hospital bag as you pack it, starting with what you need for mum.',
+        needs: {},
+      ),
+      (
+        text:
+            'Add your midwife, your hospital and anyone else you may need to call to Midwife & hospital.',
+        needs: {},
+      ),
+      (
+        text: 'Work through the Nursery list as you get each thing ready.',
+        needs: {},
+      ),
+      (
+        text:
+            'Add names to Names we like, and heart the ones you love.',
+        needs: {PlanningGuideFlag.r6},
+      ),
+    ],
+    tips: [
+      (
+        text:
+            'Pack the hospital bag a few weeks before the due date, so it is ready if your baby comes early.',
+        needs: {},
+      ),
+      (
+        text:
+            'Put the hospital and the midwife in first, so you or your partner can call them in one tap when the day comes.',
+        needs: {},
+      ),
+    ],
+    faqs: [
+      (
+        question: 'Can my partner see the names I heart?',
+        answer:
+            'No, your hearts are private, and a name shows as loved only when you both heart it.',
+        needs: {PlanningGuideFlag.r6},
+      ),
+      (
+        question: 'What if the due date changes?',
+        answer:
+            'Tap the due date and change it, and the countdown changes with it.',
+        needs: {},
+      ),
+      (
+        question: 'Can I add things to the hospital bag?',
+        answer:
+            'Yes, tap Add item at the bottom of the list, and you can delete the things you do not need.',
+        needs: {},
+      ),
+      (
+        question: 'Will the due date show on my calendar?',
+        answer: 'Yes, the due date shows in the Calendar tab.',
+        needs: {},
+      ),
+      planningTemplatePlusFaq,
+    ],
+  ),
+  'family': PlanningTemplateGuide(
+    key: 'family',
+    title: 'Family',
+    heading: 'How planning for your family works',
+    thing: 'family plan',
+    note:
+        "Keep track of the kids' visits, fees and activities, and who to call, in one place.",
+    about:
+        "Family is for running family life together, such as the kids' appointments, school fees and activities, and the people you call for them.",
+    steps: [
+      (
+        text: 'Tap + and give your family plan a title, such as This term.',
+        needs: {},
+      ),
+      (
+        text:
+            "Tick off the Kids list as you go, and add each child's own things to it.",
+        needs: {},
+      ),
+      (
+        text:
+            'Set the next appointment, such as the doctor or the dentist, and it shows in the Calendar tab.',
+        needs: {},
+      ),
+      (
+        text:
+            'Add the school, the doctor, the babysitter and anyone else you call to Who to call.',
+        needs: {},
+      ),
+    ],
+    tips: [
+      (
+        text:
+            'Start a new family plan each term, so each one keeps only what is happening now.',
+        needs: {},
+      ),
+      (
+        text:
+            'Add a contact to a to-do, such as Pay the school fees, so the school is one tap away when you need it.',
+        needs: {PlanningGuideFlag.r1},
+      ),
+    ],
+    faqs: [
+      (
+        question: 'Can my partner add to it too?',
+        answer:
+            'Yes, plans are shared, so your partner can add, change or tick things off.',
+        needs: {},
+      ),
+      (
+        question: 'How do I call someone in Who to call?',
+        answer:
+            'Tap the call button next to their name, or tap their name to text, email or save them to your phone.',
+        needs: {},
+      ),
+      (
+        question: 'Can I have more than one appointment?',
+        answer:
+            'Yes, tap Insert and then Date to add another date, and each one shows in the Calendar tab.',
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -692,6 +837,12 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
             'A top-up is for things you pay ahead, such as electricity or data, so it has no due date, and you swipe it left to top it up and then say how much and who paid.',
         needs: {PlanningGuideFlag.r6, PlanningGuideFlag.billsV2},
       ),
+      (
+        question: 'Where can I keep the number for our landlord or a plumber?',
+        answer:
+            'Add them to Useful numbers in your home and bills plan, and you or your partner can then call or text them in one tap.',
+        needs: {},
+      ),
       planningTemplatePlusFaq,
     ],
   ),
@@ -871,6 +1022,11 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
       (
         text: 'Tap Add to this day to add a plan to that day.',
         needs: {PlanningGuideFlag.r7},
+      ),
+      (
+        text:
+            'Add your hotel, your driver or your guide to Trip contacts, so you or your partner can call or text them from your trip plan in one tap.',
+        needs: {},
       ),
     ],
     faqs: [

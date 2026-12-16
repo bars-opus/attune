@@ -1,23 +1,26 @@
+import 'dart:async';
+
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/domain/services/truth_or_dare_scoring_service.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_turns.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_watcher_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_dare.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
@@ -43,6 +46,14 @@ class _TruthOrDareSessionRouterScreenState
   /// Asks once and ends once: a second tap on the sheet's row asks
   /// nothing more, and a second confirm cannot end the game twice.
   final GameLeaveGate _leave = GameLeaveGate();
+
+  /// Dares of this player's this route saw open: only those get the
+  /// "confirmed your dare" moment when the partner's Yes arrives. A game
+  /// opened later shows no moment for a dare confirmed while away.
+  final Set<String> _openDaresSeen = {};
+
+  /// The confirmed dares whose moment has been shown.
+  final Set<String> _confirmedShown = {};
 
   /// Whether this route saw the game before it finished: the end celebrates
   /// once, and only then. One per session and account.
@@ -180,6 +191,8 @@ class _TruthOrDareSessionRouterScreenState
                     return _InviteSentScreen(
                       sessionId: session.id,
                       partnerName: resolvedPartnerName,
+                      tone: session.tone,
+                      totalRounds: session.totalRounds,
                       onCancel: () async {
                         // Read before the await: the session is read again
                         // after a cancel that went through, even if this
@@ -219,6 +232,7 @@ class _TruthOrDareSessionRouterScreenState
                     sessionId: session.id,
                     partnerName: resolvedPartnerName,
                     tone: session.tone,
+                    totalRounds: session.totalRounds,
                     onAccept: () async {
                       // Read before the await: the session is read again
                       // after an accept that went through, even if this
@@ -344,24 +358,24 @@ class _TruthOrDareSessionRouterScreenState
                   round.answerB != kTruthOrDareRevealed,
             )
             .length;
+    // A dare counts once the partner confirmed it.
     final daresForA =
         rounds
             .where(
               (round) =>
                   round.questionType == 'dare' &&
                   round.activePartnerId == members.userA &&
-                  (round.answerA?.isNotEmpty ?? false) &&
-                  round.answerA != kTruthOrDareRevealed,
+                  round.dareConfirmedAt != null,
             )
             .length;
+    // A dare counts once the partner confirmed it.
     final daresForB =
         rounds
             .where(
               (round) =>
                   round.questionType == 'dare' &&
                   round.activePartnerId == members.userB &&
-                  (round.answerB?.isNotEmpty ?? false) &&
-                  round.answerB != kTruthOrDareRevealed,
+                  round.dareConfirmedAt != null,
             )
             .length;
 
@@ -374,7 +388,11 @@ class _TruthOrDareSessionRouterScreenState
         userDares: isPartnerA ? daresForA : daresForB,
         partnerTruths: isPartnerA ? truthsForB : truthsForA,
         partnerDares: isPartnerA ? daresForB : daresForA,
-        mostInterestingPick: _buildMostInterestingPick(rounds),
+        mostInterestingPick: _buildMostInterestingPick(
+          rounds,
+          userId: currentUserId,
+          partnerName: partnerName,
+        ),
         partnerName: partnerName,
         witness: _witness,
         // Drawn from the round count too: only a game the server reads
@@ -391,32 +409,48 @@ class _TruthOrDareSessionRouterScreenState
       }
     }
 
-    final activeTurnUserId = _resolveActiveTurnUserId(
-      session: session,
-      members: members,
-    );
-
-    if (currentRound == null) {
-      if (currentUserId == activeTurnUserId) {
-        return CardFlipScreen(
-          sessionId: session.id,
-          roundNumber: session.currentRound,
-          totalRounds: session.totalRounds,
-          tone: session.tone,
-          isPartnerA: isPartnerA,
-          partnerName: partnerName,
-          activePartnerId: currentUserId,
+    // A saved round names its player, and the server checks that name:
+    // it wins over the order (a round saved before the order changed).
+    // Unsaved, the turn is the other partner's from the round before
+    // (20270113100200), as the server reads it.
+    final activeTurnUserId =
+        currentRound?.activePartnerId ??
+        _resolveActiveTurnUserId(
+          session: session,
+          members: members,
+          rounds: rounds,
         );
-      }
 
-      return _WaitingForRevealScreen(
+    // The partner just confirmed this player's dare: a short moment, then
+    // the next turn. Its full time even when the partner's next envelope is
+    // already in: that turn then opens with its paper out.
+    TruthOrDareRound? previous;
+    for (final round in rounds) {
+      if (round.roundNumber == session.currentRound - 1) previous = round;
+    }
+    if (previous != null &&
+        previous.activePartnerId == currentUserId &&
+        previous.dareConfirmedAt != null &&
+        _openDaresSeen.contains(previous.id) &&
+        !_confirmedShown.contains(previous.id)) {
+      final id = previous.id;
+      return _DareConfirmedMoment(
+        key: ValueKey('tod-dare-confirmed-$id'),
         partnerName: partnerName,
-        roundNumber: session.currentRound,
-        totalRounds: session.totalRounds,
+        session: session,
+        onDone: () {
+          if (mounted) setState(() => _confirmedShown.add(id));
+        },
       );
     }
 
-    if (currentRound.bothAnswered) {
+    // A truth answered: the reader reads it and moves the game on. Only a
+    // truth: a confirmed dare is closed too, and read a moment before the
+    // move to the next round it showed here, then crumpled its paper a
+    // second time as the game moved on (owner 2026-12-14).
+    if (currentRound != null &&
+        currentRound.bothAnswered &&
+        currentRound.questionType != 'dare') {
       final answerText =
           currentRound.activePartnerId == members.userA
               ? (currentRound.answerA == kTruthOrDareRevealed
@@ -427,138 +461,95 @@ class _TruthOrDareSessionRouterScreenState
                   : currentRound.answerB);
 
       // Named for whoever answered: the player looking, or their partner.
-      // Whoever answered waits while the partner reads; a round with no
-      // turn player is nobody's, and both can move on.
       final byYou = currentRound.activePartnerId == currentUserId;
+      final roundId = currentRound.id;
       return TruthOrDareRoundResultScreen(
-        key: ValueKey('truth-or-dare-result-${currentRound.id}'),
+        key: ValueKey('truth-or-dare-result-$roundId'),
         questionType: currentRound.questionType,
         questionText: currentRound.questionText,
         partnerName: partnerName,
         byYou: byYou,
         sessionId: session.id,
-        // Passed for both kinds now: a dare stores 'completed', which the
-        // result screen renders as "They did it." Nulling it here meant a
-        // finished dare read as "they kept this one to themselves".
         answerText: answerText,
         roundNumber: currentRound.roundNumber,
         totalRounds: session.totalRounds,
         tone: session.tone,
         onNext: () async {
-          final nextRound = currentRound!.roundNumber + 1;
-          final advance = advanceTruthOrDareSessionProvider((
-            sessionId: session.id,
-            nextRound:
-                nextRound > session.totalRounds
-                    ? session.totalRounds + 1
-                    : nextRound,
-            isCompleted: currentRound.roundNumber >= session.totalRounds,
-          ));
+          final advance = advanceTruthOrDareSessionProvider(roundId);
           // Cached for the app run: dropped first, so an advance that failed
-          // once is asked again, not replayed. On success it refreshes the
-          // session and rounds itself (and the router is told the re-read is
-          // the player's own); on a failure nothing here is refreshed, and
-          // the result says so in place.
+          // once is asked again, not replayed. On a failure nothing here is
+          // refreshed, and the result says so in place.
           final container = ProviderScope.containerOf(context, listen: false);
           ref.invalidate(advance);
           await ref.read(advance.future);
           markTruthOrDareWriteLanded(container, session.id);
+          container
+            ..invalidate(truthOrDareSessionProvider(session.id))
+            ..invalidate(truthOrDareSessionRoundsProvider(session.id));
         },
       );
     }
 
-    if (currentUserId == currentRound.activePartnerId) {
-      if (currentRound.questionType == 'truth') {
-        return TruthRevealScreen(
-          sessionId: session.id,
-          roundId: currentRound.id,
-          roundNumber: currentRound.roundNumber,
-          totalRounds: session.totalRounds,
-          tone: session.tone,
-          isPartnerA: isPartnerA,
-          partnerName: partnerName,
-          questionText: currentRound.questionText,
-          isCustom: currentRound.isCustom,
-          customQuestionId: currentRound.customQuestionId,
-        );
+    // The turn: the same screen from no round to the round saved, so its
+    // envelope opens in place (keyed by the round number).
+    final turnKey = ValueKey('tod-turn-${session.currentRound}');
+    if (currentUserId == activeTurnUserId) {
+      if (currentRound != null && currentRound.questionType == 'dare') {
+        _openDaresSeen.add(currentRound.id);
       }
-
-      return DareRevealScreen(
-        sessionId: session.id,
-        roundId: currentRound.id,
-        roundNumber: currentRound.roundNumber,
-        totalRounds: session.totalRounds,
-        tone: session.tone,
-        isPartnerA: isPartnerA,
+      return TruthOrDarePlayerTurnScreen(
+        key: turnKey,
+        session: session,
+        round: currentRound,
         partnerName: partnerName,
-        dareText: currentRound.questionText,
-        isCustom: currentRound.isCustom,
-        customQuestionId: currentRound.customQuestionId,
       );
     }
-
-    return PartnerWatchingScreen(
-      sessionId: session.id,
-      roundId: currentRound.id,
-      roundNumber: currentRound.roundNumber,
-      totalRounds: session.totalRounds,
-      tone: session.tone,
-      isPartnerA: isPartnerA,
+    return TruthOrDareWatcherTurnScreen(
+      key: turnKey,
+      session: session,
+      round: currentRound,
       partnerName: partnerName,
-      questionType: currentRound.questionType,
-      content: currentRound.questionText,
-      hasAnswered: false,
     );
   }
 
   String _resolveActiveTurnUserId({
     required GameSession session,
     required ({String userA, String userB}) members,
+    required List<TruthOrDareRound> rounds,
   }) {
-    if (session.currentRound <= 1) {
-      return session.initiatorId;
+    String? previousPlayer;
+    for (final round in rounds) {
+      if (round.roundNumber == session.currentRound - 1) {
+        previousPlayer = round.activePartnerId;
+        break;
+      }
     }
-
-    final otherUserId =
-        session.initiatorId == members.userA ? members.userB : members.userA;
-    return session.currentRound.isOdd ? session.initiatorId : otherUserId;
+    return truthOrDareTurnPlayer(
+      initiatorId: session.initiatorId,
+      userA: members.userA,
+      userB: members.userB,
+      round: session.currentRound,
+      previousPlayer: previousPlayer,
+    );
   }
 
   // Delegated so the end screen and its tests share one implementation.
+  // A confirmed dare's doer becomes "You" or the partner's name.
   Map<String, dynamic> _buildMostInterestingPick(
-    List<TruthOrDareRound> rounds,
-  ) => const TruthOrDareScoringService().mostInterestingPick(rounds);
-}
-
-class _WaitingForRevealScreen extends StatelessWidget {
-  const _WaitingForRevealScreen({
-    required this.partnerName,
-    required this.roundNumber,
-    required this.totalRounds,
-  });
-
-  final String partnerName;
-  final int roundNumber;
-  final int totalRounds;
-
-  @override
-  Widget build(BuildContext context) {
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
-    return TruthOrDareScaffold(
-      roundNumber: roundNumber,
-      totalRounds: totalRounds,
-      child: GameMessage(
-        icon: Icons.visibility_outlined,
-        title: '$partner is up',
-        message:
-            '$partner is about to flip the card and see '
-            'whether they got a truth or a dare.',
-        // White: with no tone handed down, the mark would take Playful's.
-        below: TruthOrDareWaitingMark(
-          color: TruthOrDarePalette.of(context).ink,
-        ),
-      ),
-    );
+    List<TruthOrDareRound> rounds, {
+    required String? userId,
+    required String? partnerName,
+  }) {
+    final pick = const TruthOrDareScoringService().mostInterestingPick(rounds);
+    final doer = pick['doer'];
+    if (doer == null) return pick;
+    return {
+      ...pick,
+      'dareBy':
+          doer == userId
+              ? 'You'
+              : GameStrings.partnerLabel(partnerName, sentenceStart: true),
+    };
   }
 }
 
@@ -655,11 +646,15 @@ class _InviteSentScreen extends StatefulWidget {
   const _InviteSentScreen({
     required this.sessionId,
     required this.partnerName,
+    required this.tone,
+    required this.totalRounds,
     required this.onCancel,
   });
 
   final String sessionId;
   final String partnerName;
+  final String tone;
+  final int totalRounds;
   final Future<void> Function() onCancel;
 
   @override
@@ -680,9 +675,12 @@ class _InviteSentScreenState extends State<_InviteSentScreen>
   Widget build(BuildContext context) {
     final partnerName = widget.partnerName;
     final quiet = _cancel.quiet;
-    return TruthOrDareScaffold(
-      title: 'Invitation sent',
-      bottom: Column(
+    return _InviteFrame(
+      tone: widget.tone,
+      status: 'Not joined yet',
+      heading: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
+      totalRounds: widget.totalRounds,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -692,14 +690,6 @@ class _InviteSentScreenState extends State<_InviteSentScreen>
             onTap: quiet ? null : () => _cancel.run(widget.onCancel),
           ),
         ],
-      ),
-      child: GameMessage(
-        icon: Icons.send_rounded,
-        title: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
-        // White: with no tone handed down, the mark would take Playful's.
-        below: TruthOrDareWaitingMark(
-          color: TruthOrDarePalette.of(context).ink,
-        ),
       ),
     );
   }
@@ -712,6 +702,7 @@ class _InvitationDecisionScreen extends StatefulWidget {
     required this.sessionId,
     required this.partnerName,
     required this.tone,
+    required this.totalRounds,
     required this.onAccept,
     required this.onDecline,
   });
@@ -719,6 +710,7 @@ class _InvitationDecisionScreen extends StatefulWidget {
   final String sessionId;
   final String partnerName;
   final String tone;
+  final int totalRounds;
   final Future<void> Function() onAccept;
   final Future<void> Function() onDecline;
 
@@ -751,10 +743,16 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen>
       sentenceStart: true,
     );
     final idle = !_answer.quiet;
-    return TruthOrDareScaffold(
-      title: 'Game invite',
+    return _InviteFrame(
       tone: tone,
-      bottom: Column(
+      status: 'Waiting for you',
+      heading: '$partner invited you to play',
+      totalRounds: widget.totalRounds,
+      note:
+          isIntimate
+              ? 'This tone contains adult content. Do you want to play at this level?'
+              : null,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -784,16 +782,65 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen>
           ),
         ],
       ),
-      child: GameMessage(
-        icon:
-            isIntimate
-                ? Icons.nights_stay_rounded
-                : Icons.local_fire_department_rounded,
-        title: '$partner invited you to play',
-        message:
-            isIntimate
-                ? 'This tone contains adult content. Do you want to play at this level?'
-                : 'Truth or Dare • ${truthOrDareToneLabel(tone)} tone • ~15 minutes',
+    );
+  }
+}
+
+/// Both ends of an invite, on the games' shared invite screen: Truth or
+/// Dare's art and name, who is waiting, and the game on offer (its tone,
+/// how long, how many rounds) as chips. The gear opens the game's
+/// settings, as on every other Truth or Dare screen.
+class _InviteFrame extends StatelessWidget {
+  const _InviteFrame({
+    required this.tone,
+    required this.status,
+    required this.heading,
+    required this.totalRounds,
+    required this.actions,
+    this.note,
+  });
+
+  final String tone;
+  final String status;
+  final String heading;
+  final int totalRounds;
+  final Widget actions;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final intimate = tone == 'intimate';
+    return TruthOrDareToneScope(
+      tone: tone,
+      child: Builder(
+        builder:
+            (context) => GameInviteScreen(
+              definition: truthOrDareGame,
+              status: status,
+              heading: heading,
+              facts: [
+                (
+                  icon:
+                      intimate
+                          ? Icons.nights_stay_rounded
+                          : Icons.local_fire_department_rounded,
+                  label: '${truthOrDareToneLabel(tone)} tone',
+                ),
+                (icon: Icons.schedule_rounded, label: '~15 minutes'),
+                (
+                  icon: Icons.layers_rounded,
+                  label: totalRounds == 1 ? '1 round' : '$totalRounds rounds',
+                ),
+              ],
+              note: note,
+              actions: actions,
+              onSettings:
+                  () => openGameSettings(
+                    context,
+                    definition: truthOrDareGame,
+                    onLeaveGame: TruthOrDareLeaveGame.maybeOf(context)?.onLeave,
+                  ),
+            ),
       ),
     );
   }
@@ -872,6 +919,66 @@ class _StatusScreen extends StatelessWidget {
                 onPressed: onAction,
               ),
       child: GameMessage(icon: icon, title: title, message: message),
+    );
+  }
+}
+
+/// "Ama confirmed your dare": the doer's short moment after the partner's
+/// Yes, about 1.5 s or until tapped, then the next turn.
+class _DareConfirmedMoment extends StatefulWidget {
+  const _DareConfirmedMoment({
+    super.key,
+    required this.partnerName,
+    required this.session,
+    required this.onDone,
+  });
+
+  final String partnerName;
+  final GameSession session;
+  final VoidCallback onDone;
+
+  @override
+  State<_DareConfirmedMoment> createState() => _DareConfirmedMomentState();
+}
+
+class _DareConfirmedMomentState extends State<_DareConfirmedMoment> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(milliseconds: 1500), widget.onDone);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final partner = GameStrings.partnerLabel(
+      widget.partnerName,
+      sentenceStart: true,
+    );
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        _timer?.cancel();
+        widget.onDone();
+      },
+      child: TruthOrDareScaffold(
+        roundNumber: widget.session.currentRound - 1,
+        totalRounds: widget.session.totalRounds,
+        tone: widget.session.tone,
+        child: GameMessage(
+          key: const Key('tod-dare-confirmed'),
+          icon: Icons.check_circle_rounded,
+          title: '$partner confirmed your dare',
+          message: 'On to the next round.',
+        ),
+      ),
     );
   }
 }

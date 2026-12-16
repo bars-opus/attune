@@ -1,4 +1,4 @@
-import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:flutter/material.dart';
@@ -101,39 +101,16 @@ Future<String?> startThisOrThat(
   }
 }
 
-/// When the player may nudge: they have answered the current round, their
-/// partner has not, and their answer is at least two hours old.
-///
-/// The current round is the first one not yet answered by both. The two
-/// hours are the waiting screen's: it offers the nudge once that long has
-/// passed since the answer, and never for an answer with no time on it.
+/// When the player may nudge (all at once, 20270113100500): they have
+/// locked their answers in, their partner has not, and the lock-in is at
+/// least two hours old -- the server's rule, and the waiting screen's.
+/// A play state that could not be read offers nothing.
 bool thisOrThatCanRemind({
-  required List<GameRound> rounds,
-  required bool viewerIsPartnerA,
+  required ThisOrThatPlayState? playState,
   required DateTime now,
 }) {
-  final ordered = [...rounds]
-    ..sort((a, b) => a.roundNumber.compareTo(b.roundNumber));
-  GameRound? current;
-  for (final round in ordered) {
-    if (!round.bothAnswered) {
-      current = round;
-      break;
-    }
-  }
-  if (current == null) return false;
-
-  final viewerAnswered =
-      viewerIsPartnerA ? current.hasUserAAnswered : current.hasUserBAnswered;
-  final partnerAnswered =
-      viewerIsPartnerA ? current.hasUserBAnswered : current.hasUserAAnswered;
-  if (!viewerAnswered || partnerAnswered) return false;
-
-  final answeredAt =
-      viewerIsPartnerA
-          ? current.answerASubmittedAt
-          : current.answerBSubmittedAt;
-  if (answeredAt == null) return false;
-  final reminderDelay = const Duration(hours: 2) - now.difference(answeredAt);
-  return reminderDelay <= Duration.zero;
+  final lockedAt = playState?.myLockedAt;
+  if (playState == null || lockedAt == null) return false;
+  if (playState.partnerLockedIn) return false;
+  return now.difference(lockedAt) >= const Duration(hours: 2);
 }

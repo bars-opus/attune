@@ -1,4 +1,6 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
+    show partnerNameProvider;
 import 'package:attune/features/together/presentation/together_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,6 +13,8 @@ Future<bool?> showShareWinSheet(
 }) => showModalBottomSheet<bool>(
   context: context,
   isScrollControlled: true,
+  // The drag handle, as other sheets (owner 2026-12-12).
+  showDragHandle: true,
   builder:
       (context) => Padding(
         padding: EdgeInsets.only(
@@ -93,7 +97,10 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
             ),
             Gap(Spacing.xs.h),
             Text(
-              'It goes on your timeline, and they can ask you about it.',
+              // The calendar, and the partner by name (owner 2026-12-16).
+              'It goes on your calendar, and '
+              '${ref.watch(partnerNameProvider).valueOrNull ?? 'your partner'} '
+              'can ask you about it.',
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Gap(Spacing.md.h),

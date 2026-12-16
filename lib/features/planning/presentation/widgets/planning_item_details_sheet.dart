@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/contacts/contact_card.dart';
 import 'package:attune/core/dictation/dictation_machine.dart'
     show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
@@ -32,6 +33,7 @@ import '../../domain/planning_item_details.dart';
 import '../../domain/planning_todos.dart' show planningFirstName;
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
+import 'planning_contact_widgets.dart';
 
 /// What Save answers. [askPartner]: the caller asks the partner (Task 2's
 /// ask) after saving, instead of assigning them outright.
@@ -188,6 +190,9 @@ class _PlanningItemDetailsSheetState
   late PlanningReminder _reminder = _base.reminder;
   late TimeOfDay? _time = _base.reminderTime;
   late List<PlanningSubitem> _steps = [..._base.subitems];
+
+  /// Contacts phase 3: who to call for it.
+  late ContactCard? _contact = _base.contact;
   bool _askPartner = false;
 
   /// The due date was set to today because a repeat needs one.
@@ -284,6 +289,7 @@ class _PlanningItemDetailsSheetState
       // Shown only for a shopping list; elsewhere the stored price is kept.
       priceMinor:
           widget.currency == null ? _base.priceMinor : (_price.text.trim().isEmpty ? null : _priceValue),
+      contact: _contact,
     );
   }
 
@@ -950,6 +956,19 @@ class _PlanningItemDetailsSheetState
                         title: 'Steps',
                         hint: 'Break it into smaller steps and tick each off as you go.',
                         children: [_stepsField()],
+                      ),
+                      // Contacts phase 3: one contact, added from the phone
+                      // or typed in; the item then shows a call button.
+                      FormSectionCard(
+                        icon: Icons.contact_phone_outlined,
+                        title: 'Contact',
+                        hint: 'Who to call about it, like the plumber. When they have a number, the item shows a call button.',
+                        children: [
+                          PlanningContactField(
+                            contact: _contact,
+                            onChanged: (c) => setState(() => _contact = c),
+                          ),
+                        ],
                       ),
                       FormSectionCard(
                         icon: Icons.sticky_note_2_outlined,

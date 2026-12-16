@@ -4,6 +4,8 @@ import 'dart:async';
 
 import 'package:attune/features/auth/providers/auth_provider.dart'
     show authStateProvider;
+import 'package:attune/features/games/platform/game_play_stats.dart'
+    show gamePlayStatsProvider;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -79,6 +81,8 @@ final gameSessionEventsProvider = StreamProvider<void>((ref) async* {
               // same query.
               ref.invalidate(activeGamesProvider);
               ref.invalidate(recentGamesProvider);
+              // A game started or ended: the landing page's played count.
+              ref.invalidate(gamePlayStatsProvider);
               if (!controller.isClosed) controller.add(null);
             },
           )
@@ -120,6 +124,8 @@ String gameTypeDisplayName(String gameType) {
     'paint_ball': 'Paint Ball',
     // The fallback would title-case this to "Snakes And Ladders".
     'snakes_and_ladders': 'Snakes and Ladders',
+    'chess': 'Chess',
+    'pool': 'Pool',
     'word_hunt': 'Word Hunt',
   };
 
@@ -131,6 +137,19 @@ String gameTypeDisplayName(String gameType) {
       .where((word) => word.isNotEmpty)
       .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
       .join(' ');
+}
+
+/// The game type whose display name is [name], among [gameTypes]; null
+/// when none matches. A game card's message names its game (the trigger
+/// writes the display name), so the card can show that game's picture
+/// before its session loads (owner 2026-12-12).
+String? gameTypeForDisplayName(String? name, Iterable<String> gameTypes) {
+  final wanted = name?.trim();
+  if (wanted == null || wanted.isEmpty) return null;
+  for (final type in gameTypes) {
+    if (gameTypeDisplayName(type) == wanted) return type;
+  }
+  return null;
 }
 
 final activeGamesProvider = FutureProvider<List<Map<String, dynamic>>>((

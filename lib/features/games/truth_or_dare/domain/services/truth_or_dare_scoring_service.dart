@@ -11,8 +11,8 @@ const String kTruthOrDareRevealed = '__revealed__';
 /// Picks the round to feature on the end screen.
 ///
 /// Deterministic and AI-free, per TRUTH_OR_DARE.md §"Most interesting
-/// pick": the longest Truth answer, else the first Dare, else the round a
-/// skip happened in, else the first round. Longer answers stand in for
+/// pick": the longest Truth answer, else the first confirmed Dare, else
+/// the first round (there is no skip since the envelope game). Longer answers stand in for
 /// engagement, which is why length decides rather than recency.
 ///
 /// Extracted from TruthOrDareSessionRouterScreen so it can be tested
@@ -51,15 +51,11 @@ class TruthOrDareScoringService {
       return {'text': round.questionText, 'answer': roundAnswer(round) ?? ''};
     }
 
+    // Only a dare the partner confirmed was done; `doer` lets the end
+    // screen say who did it.
     for (final round in rounds) {
-      if (round.questionType == 'dare') {
-        return {'text': round.questionText};
-      }
-    }
-
-    for (final round in rounds) {
-      if (round.isSkip) {
-        return {'text': round.questionText};
+      if (round.questionType == 'dare' && round.dareConfirmedAt != null) {
+        return {'text': round.questionText, 'doer': round.activePartnerId};
       }
     }
 

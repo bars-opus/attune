@@ -115,6 +115,10 @@ class SentTextMessageArgs {
     this.replyToMessageId,
     this.quotedText,
     this.storyItemId,
+    this.mediaType,
+    this.fileName,
+    this.planningEntryId,
+    this.contactCard,
   });
 
   final String relationshipId;
@@ -124,6 +128,10 @@ class SentTextMessageArgs {
   final String? replyToMessageId;
   final String? quotedText;
   final String? storyItemId;
+  final String? mediaType;
+  final String? fileName;
+  final String? planningEntryId;
+  final Map<String, dynamic>? contactCard;
 }
 
 /// A hand-written, fully controllable fake [ChatRepository] for controller and
@@ -165,6 +173,9 @@ class FakeChatRepository implements ChatRepository {
   /// call order.
   final List<String?> sentMediaKeys = [];
   final List<String?> sentThumbnailKeys = [];
+
+  /// Each insert's picture preview code, in order (owner 2026-12-12).
+  final List<String?> sentBlurhashes = [];
 
   /// Models the server's insert trigger (validate_message_media_before_
   /// insert): returns the error to throw for these keys, or null to accept.
@@ -383,8 +394,12 @@ class FakeChatRepository implements ChatRepository {
     int? mediaDurationMs,
     List<int>? waveform,
     String? mediaThumbnailKey,
+    String? mediaBlurhash,
     int? mediaWidth,
     int? mediaHeight,
+    String? fileName,
+    String? planningEntryId,
+    Map<String, dynamic>? contactCard,
     String? replyToMessageId,
     String? quotedText,
     bool isViewOnce = false,
@@ -400,9 +415,14 @@ class FakeChatRepository implements ChatRepository {
       replyToMessageId: replyToMessageId,
       quotedText: quotedText,
       storyItemId: storyItemId,
+      mediaType: mediaType,
+      fileName: fileName,
+      planningEntryId: planningEntryId,
+      contactCard: contactCard,
     );
     sentMediaKeys.add(mediaKey);
     sentThumbnailKeys.add(mediaThumbnailKey);
+    sentBlurhashes.add(mediaBlurhash);
     if (sendDelay > Duration.zero) await Future<void>.delayed(sendDelay);
 
     final refusal = insertGuard?.call(mediaKey, mediaThumbnailKey);
@@ -466,7 +486,10 @@ class FakeChatRepository implements ChatRepository {
       'relationship_id': relationshipId,
       'sender_id': senderId,
       'client_message_id': clientMessageId,
-      'content': content,
+      'content':
+          mediaType == 'contact' && contactCard != null
+              ? (contactCard['name'] as String).trim()
+              : content,
       'created_at':
           DateTime.now().add(sendCreatedAtOffset).toUtc().toIso8601String(),
       'delivered_at': null,
@@ -476,8 +499,25 @@ class FakeChatRepository implements ChatRepository {
       'media_duration_ms': mediaDurationMs,
       'media_waveform': waveform,
       'media_thumbnail_url': mediaThumbnailKey,
+      'media_blurhash': mediaBlurhash,
       'media_width': mediaWidth,
       'media_height': mediaHeight,
+      'file_name': fileName,
+      'planning_entry_id': planningEntryId,
+      // The server writes the card, title included, and keeps the text as
+      // the caption (validate_message_plan_share, 20270110101200).
+      'plan_card':
+          planningEntryId == null
+              ? null
+              : {
+                'title': 'Trip to Accra',
+                'category_name': 'Trips',
+                'category_icon': 'plane',
+                'category_color': 'blue',
+              },
+      // The server keeps a contact's card and sets the text to its name
+      // (validate_message_contact_share); other types carry no card.
+      'contact_card': mediaType == 'contact' ? contactCard : null,
       'source': 'native',
       'reply_to_message_id': replyToMessageId,
       'quoted_text': effectiveQuotedText,

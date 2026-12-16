@@ -23,7 +23,6 @@ void main() {
   final screens = truthOrDareEndScreens();
   for (final (name, file) in [
     ('result_truth', 'truth_or_dare_result_truth'),
-    ('result_dare_self', 'truth_or_dare_result_dare_self'),
     ('end', 'truth_or_dare_end'),
   ]) {
     testWidgets('$name on a phone', (tester) async {

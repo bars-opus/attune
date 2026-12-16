@@ -1,4 +1,5 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -60,13 +61,14 @@ Future<T?> showPlanningRowMenu<T>(
       ),
 );
 
-enum _EntryAction { pin, delete }
+enum _EntryAction { sendInChat, pin, delete }
 
 /// A plan row's hidden actions, shared by a category's plans and Recent.
 /// Swipe RIGHT deletes (with Undo); swipe LEFT pins or unpins and leaves the
 /// plan on screen. Long-press and screen-reader actions offer the same two
 /// choices, since swipes are neither discoverable nor available to
-/// assistive technology.
+/// assistive technology. Long-press opens the glass menu at the finger
+/// (owner 2026-12-12), with Send in chat first when [onSendInChat] is set.
 ///
 /// The caller owns the list: [onTogglePin] and [onDelete] change it (and
 /// put it back when the server refuses, rethrowing); [onRestore] is Undo.
@@ -80,7 +82,12 @@ class PlanningEntryActions extends StatelessWidget {
     required this.child,
     this.swipe = true,
     this.canDelete = true,
+    this.onSendInChat,
   });
+
+  /// Sends this plan to the couple chat as a card; null hides the choice
+  /// (plan sharing off).
+  final Future<void> Function()? onSendInChat;
 
   /// False for the Date nights ideas bank (Round 7): no delete by swipe,
   /// long-press or screen reader; pinning stays.
@@ -132,23 +139,37 @@ class PlanningEntryActions extends StatelessWidget {
     );
   }
 
-  Future<void> _menu(BuildContext context) async {
-    final action = await showPlanningRowMenu<_EntryAction>(context, [
-      PlanningRowMenuItem(
-        value: _EntryAction.pin,
-        icon: entry.pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
-        label: _pinLabel,
-      ),
-      if (canDelete)
-        const PlanningRowMenuItem(
-          value: _EntryAction.delete,
-          icon: Icons.delete_outline_rounded,
-          label: 'Delete',
-          destructive: true,
+  Future<void> _menu(BuildContext context, Offset at) async {
+    final action = await showGlassMenu<_EntryAction>(
+      context: context,
+      // Grown from the finger, as a long-press menu should be.
+      anchorRect: Rect.fromCenter(center: at, width: 44, height: 44),
+      items: [
+        if (onSendInChat != null)
+          const GlassMenuItem(
+            value: _EntryAction.sendInChat,
+            icon: Icons.send_rounded,
+            label: 'Send in chat',
+          ),
+        GlassMenuItem(
+          value: _EntryAction.pin,
+          icon: entry.pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
+          label: _pinLabel,
         ),
-    ]);
+        if (canDelete)
+          const GlassMenuItem(
+            value: _EntryAction.delete,
+            icon: Icons.delete_outline_rounded,
+            label: 'Delete',
+            destructive: true,
+            dividerAbove: true,
+          ),
+      ],
+    );
     if (!context.mounted || action == null) return;
     switch (action) {
+      case _EntryAction.sendInChat:
+        await onSendInChat?.call();
       case _EntryAction.pin:
         await _togglePin(context);
       case _EntryAction.delete:
@@ -189,11 +210,17 @@ class PlanningEntryActions extends StatelessWidget {
     final actions = MergeSemantics(
       child: Semantics(
         customSemanticsActions: {
+          if (onSendInChat != null)
+            const CustomSemanticsAction(label: 'Send in chat'): () =>
+                onSendInChat!(),
           CustomSemanticsAction(label: _pinLabel): () => _togglePin(context),
           if (canDelete)
             const CustomSemanticsAction(label: 'Delete'): () => _delete(context),
         },
-        child: GestureDetector(onLongPress: () => _menu(context), child: child),
+        child: GestureDetector(
+          onLongPressStart: (d) => _menu(context, d.globalPosition),
+          child: child,
+        ),
       ),
     );
     if (!swipe) return actions;

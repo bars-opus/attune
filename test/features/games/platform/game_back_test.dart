@@ -627,6 +627,12 @@ void main() {
         if (name == 'game_leave.dart' && line.trimLeft().startsWith('///')) {
           continue;
         }
+        // The hub shown in a sheet over the chat (owner 2026-12-10, a
+        // trial): its round button is the sheet's own Close, and only there.
+        if (name == 'games_hub_screen.dart' &&
+            line.trim() == '? () => Navigator.of(context).maybePop()') {
+          continue;
+        }
         found.add('${file.path}:${i + 1}: ${line.trim()}');
       }
     }
@@ -741,11 +747,6 @@ const List<({String file, String line, String reason})> _allowedPops = [
     file: 'custom_question_card.dart',
     line: 'Navigator.pop(context,',
     reason: 'a dialog\'s own answers',
-  ),
-  (
-    file: 'question_source_screen.dart',
-    line: 'Navigator.of(context).pop(',
-    reason: 'a pageless chooser over the game returns its answer',
   ),
   (
     file: 'this_or_that_custom_create_screen.dart',

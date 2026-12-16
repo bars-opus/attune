@@ -46,7 +46,8 @@ BEGIN
   SELECT array_to_string(array_agg(b.block_type ORDER BY b.sort_key), ',') INTO v_t
   FROM public.planning_blocks b JOIN public.planning_entries e ON e.id = b.entry_id
   WHERE e.category_id = v_trips AND e.is_template AND b.deleted_at IS NULL;
-  IF v_t <> 'countdown,photo,date_poll,place,budget,expenses,link,table,checklist,text' THEN
+  -- Trip contacts after Places to stay (20270110101100).
+  IF v_t <> 'countdown,photo,date_poll,place,budget,expenses,link,contacts,table,checklist,text' THEN
     RAISE EXCEPTION 'EXPLOIT: trips template is %', v_t;
   END IF;
   SELECT array_to_string(array_agg(b.block_type ORDER BY b.sort_key), ',') INTO v_t

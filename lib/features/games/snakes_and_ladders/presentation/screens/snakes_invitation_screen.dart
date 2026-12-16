@@ -1,8 +1,7 @@
-import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
-import 'package:attune/features/games/platform/shell/game_message.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
@@ -11,7 +10,6 @@ import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.da
 import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/state/snakes_provider.dart'
     show snakesGatewayProvider;
-import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_game_ui.dart';
 import 'package:attune/features/games/snakes_and_ladders/snakes_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -176,8 +174,12 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
 
   Widget _receivedFace() {
     final quiet = _quiet;
-    return SnakesScaffold(
-      bottom: Column(
+    return GameInviteScreen(
+      definition: snakesGame,
+      status: 'Waiting for you',
+      heading: SnakesStrings.invitationTitle(widget.partnerName),
+      message: SnakesStrings.invitationBody,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -200,18 +202,17 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
           ),
         ],
       ),
-      child: GameMessage(
-        icon: snakesGame.icon,
-        title: SnakesStrings.invitationTitle(widget.partnerName),
-        message: SnakesStrings.invitationBody,
-      ),
     );
   }
 
   Widget _sentFace() {
     final quiet = _quiet;
-    return SnakesScaffold(
-      bottom: Column(
+    return GameInviteScreen(
+      definition: snakesGame,
+      status: 'Invitation sent',
+      heading: SnakesStrings.sentTitle(widget.partnerName),
+      message: SnakesStrings.sentBody(widget.partnerName),
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -226,12 +227,6 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
             onTap: quiet ? null : _declineGame,
           ),
         ],
-      ),
-      child: GameMessage(
-        icon: Icons.send_rounded,
-        title: SnakesStrings.sentTitle(widget.partnerName),
-        message: SnakesStrings.sentBody(widget.partnerName),
-        below: const GameWaitingMark(),
       ),
     );
   }

@@ -70,7 +70,12 @@ class ScrollToLatestPill extends StatelessWidget {
   Widget _circle(ThemeData theme) {
     final badge = count > 99 ? '99+' : '$count';
     return Material(
-      color: theme.chatControlSurface,
+      // White in light mode (owner 2026-12-12), not the translucent
+      // control surface the wallpaper tints; dark keeps its surface.
+      color:
+          theme.brightness == Brightness.dark
+              ? theme.chatControlSurface
+              : Colors.white,
       shape: const CircleBorder(),
       shadowColor: Colors.transparent,
       child: Ink(

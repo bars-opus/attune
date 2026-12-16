@@ -83,25 +83,25 @@ GameLandingAction landingAction(GameLandingState state) {
       return const GameLandingAction(
         label: GameStrings.play,
         enabled: false,
-        icon: Icons.play_arrow_rounded,
+        icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.fresh:
       return const GameLandingAction(
         label: GameStrings.play,
         enabled: true,
-        icon: Icons.play_arrow_rounded,
+        icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.invited:
       return const GameLandingAction(
         label: GameStrings.join,
         enabled: true,
-        icon: Icons.play_arrow_rounded,
+        icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.yourTurn:
       return GameLandingAction(
         label: state.moveKnown ? GameStrings.yourTurn : GameStrings.openGame,
         enabled: true,
-        icon: Icons.play_arrow_rounded,
+        icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.waiting:
       final name = state.partnerName?.trim();

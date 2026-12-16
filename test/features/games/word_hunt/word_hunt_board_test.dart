@@ -692,6 +692,191 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
 
+  group('the shake and the wave (owner 2026-12-14)', () {
+    double left(_Shapes shapes, int row, int col) =>
+        _tile(shapes, row, col).face.outerRect.left -
+        _place(row, col).raised.left;
+    double lift(_Shapes shapes, int row, int col) =>
+        _place(row, col).raised.top - _tile(shapes, row, col).face.outerRect.top;
+
+    testWidgets('a miss shakes its head: the shake travels down the dragged '
+        'word, damped, and comes to rest', (tester) async {
+      final host = await _pump(tester);
+      final miss = _line(5, 1, 0, 1, 5);
+
+      host.board.value = _copy(host.board.value, missed: miss, misses: 1);
+      await tester.pump();
+      // At its start, every tile is in place.
+      expect(left(_paint(tester), 5, 1).abs(), lessThan(0.01));
+
+      await tester.pump(const Duration(milliseconds: 70));
+      final mid = _paint(tester);
+      // The first letter dragged is already swaying...
+      expect(left(mid, 5, 1).abs(), greaterThan(0.5));
+      // ...the shake has not reached the last yet...
+      expect(left(mid, 5, 5).abs(), lessThan(0.01));
+      // ...a tile not in the guess never moves, and nothing moves up.
+      expect(left(mid, 5, 6).abs(), lessThan(0.001));
+      expect(lift(mid, 5, 1).abs(), lessThan(0.001));
+
+      // Done: back exactly in place while the grey still shows.
+      await tester.pump(const Duration(milliseconds: 360));
+      final done = _paint(tester);
+      for (final cell in miss) {
+        expect(left(done, cell.row, cell.col).abs(), lessThan(0.01));
+      }
+      expect(_faceOf(tester, miss.first), isSameColorAs(GameTheme.mutedOnGround));
+    });
+
+    testWidgets('under reduce motion a miss goes grey without moving', (
+      tester,
+    ) async {
+      final host = await _pump(tester, reduceMotion: true);
+      final miss = _line(5, 1, 0, 1, 5);
+      host.board.value = _copy(host.board.value, missed: miss, misses: 1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 70));
+      expect(left(_paint(tester), 5, 1).abs(), lessThan(0.001));
+      expect(_faceOf(tester, miss.first), isSameColorAs(GameTheme.mutedOnGround));
+    });
+
+    testWidgets('the found word hops along its letters as the green lands', (
+      tester,
+    ) async {
+      final host = await _pump(tester);
+
+      host.board.value = _copy(host.board.value, word: _heart, celebrate: 1);
+      await tester.pump();
+      expect(lift(_paint(tester), 0, 1).abs(), lessThan(0.01));
+
+      await tester.pump(const Duration(milliseconds: 160));
+      final mid = _paint(tester);
+      // The first letter is up in its hop; the wave has not reached the
+      // last; the rest of the board is still.
+      expect(lift(mid, 0, 1), greaterThan(1));
+      expect(lift(mid, 0, 5).abs(), lessThan(0.01));
+      expect(lift(mid, 1, 1).abs(), lessThan(0.001));
+      expect(left(mid, 0, 1).abs(), lessThan(0.001));
+
+      await tester.pump(const Duration(milliseconds: 180));
+      final late_ = _paint(tester);
+      // The first has landed; the last is up now.
+      expect(lift(late_, 0, 1).abs(), lessThan(0.01));
+      expect(lift(late_, 0, 5), greaterThan(1));
+
+      await tester.pump(const Duration(milliseconds: 260));
+      final done = _paint(tester);
+      for (final cell in _heart) {
+        expect(lift(done, cell.row, cell.col).abs(), lessThan(0.01));
+      }
+      // Idle once the hop and the burst are over.
+      await tester.pump(GameMotion.burst);
+      await tester.pump();
+      expect(tester.binding.hasScheduledFrame, isFalse);
+    });
+
+    testWidgets('a miss is heard and felt: the wrong sound as the shake '
+        'starts, a second beat on its return swing', (tester) async {
+      late _RecordingFeedback feedback;
+      final host = await _pump(
+        tester,
+        overrides: [
+          gameFeedbackProvider.overrideWith(
+            (ref) => feedback = _RecordingFeedback(ref),
+          ),
+        ],
+      );
+      host.board.value = _copy(
+        host.board.value,
+        missed: _line(5, 1, 0, 1, 5),
+        misses: 1,
+      );
+      await tester.pump();
+      expect(feedback.said, ['wrong']);
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(feedback.said, ['wrong']);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(feedback.said, ['wrong', 'tick']);
+      await tester.pump(GameMotion.burst);
+      expect(feedback.said, ['wrong', 'tick']);
+    });
+
+    testWidgets('under reduce motion a miss is still heard and felt, once', (
+      tester,
+    ) async {
+      late _RecordingFeedback feedback;
+      final host = await _pump(
+        tester,
+        reduceMotion: true,
+        overrides: [
+          gameFeedbackProvider.overrideWith(
+            (ref) => feedback = _RecordingFeedback(ref),
+          ),
+        ],
+      );
+      host.board.value = _copy(
+        host.board.value,
+        missed: _line(5, 1, 0, 1, 5),
+        misses: 1,
+      );
+      await tester.pump();
+      await tester.pump(GameMotion.burst);
+      expect(feedback.said, ['wrong']);
+    });
+
+    testWidgets('the found word ripples under the finger: a tick as each '
+        'letter after the first hops', (tester) async {
+      _RecordingFeedback? feedback;
+      final host = await _pump(
+        tester,
+        overrides: [
+          gameFeedbackProvider.overrideWith(
+            (ref) => feedback = _RecordingFeedback(ref),
+          ),
+        ],
+      );
+      host.board.value = _copy(host.board.value, word: _heart, celebrate: 1);
+      await tester.pump();
+      // The first letter's beat is the screen's found sound.
+      expect(feedback?.said ?? const <String>[], isEmpty);
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(feedback!.said, ['tick']);
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(feedback!.said, ['tick', 'tick', 'tick', 'tick']);
+      await tester.pump(GameMotion.burst);
+      expect(feedback!.said, ['tick', 'tick', 'tick', 'tick']);
+    });
+
+    testWidgets('under reduce motion the found word does not ripple', (
+      tester,
+    ) async {
+      _RecordingFeedback? feedback;
+      final host = await _pump(
+        tester,
+        reduceMotion: true,
+        overrides: [
+          gameFeedbackProvider.overrideWith(
+            (ref) => feedback = _RecordingFeedback(ref),
+          ),
+        ],
+      );
+      host.board.value = _copy(host.board.value, word: _heart, celebrate: 1);
+      await tester.pump();
+      await tester.pump(GameMotion.burst);
+      // Nothing fired means nothing built it.
+      expect(feedback?.said ?? const <String>[], isEmpty);
+    });
+
+    testWidgets('under reduce motion the word simply lands', (tester) async {
+      final host = await _pump(tester, reduceMotion: true);
+      host.board.value = _copy(host.board.value, word: _heart, celebrate: 1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(lift(_paint(tester), 0, 1).abs(), lessThan(0.001));
+      expect(_faceOf(tester, _heart.first), isSameColorAs(GameColors.wordHunt));
+    });
+  });
+
   testWidgets('the same cells missed twice are marked twice', (tester) async {
     final host = await _pump(tester);
     final miss = _line(8, 0, 0, 1, 5);

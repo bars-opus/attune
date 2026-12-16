@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_art_panel.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,9 @@ Color gameBackdropAt(GameTheme theme, double y, double height) {
 /// it -- its nearest filled box or Material, laid over whatever is under
 /// that, down to the backdrop at the top of its line. A white button or
 /// tile face is a surface like any other.
+///
+/// Words on a [GameArtPanel] (a landing page, an invite) are judged on the
+/// panel's colour at its lightest, its top edge, over the backdrop.
 ///
 /// [needed] is the WCAG bar for the text's size. Straight on the backdrop
 /// it is lowered to what white reaches at that spot: just under the header
@@ -74,6 +78,21 @@ List<InkPiece> inkWhereItSits(
       return true;
     });
 
+    // Words on a landing page's or an invite's panel, above the body's own
+    // fills: the panel's colour is under them, a gradient the walk above
+    // cannot read. Judged at its lightest, its top edge.
+    GameArtPanel? panel;
+    if (fills.every((fill) => fill.a < 1)) {
+      element.visitAncestorElements((ancestor) {
+        final widget = ancestor.widget;
+        if (widget is GameArtPanel) {
+          panel = widget;
+          return false;
+        }
+        return true;
+      });
+    }
+
     final rich = element.widget as RichText;
     final text = rich.text.toPlainText();
     if (text.trim().isEmpty) continue;
@@ -86,6 +105,10 @@ List<InkPiece> inkWhereItSits(
     // The lighter end of the line's height is the harder one to read on.
     final backdrop = gameBackdropAt(theme, rect.top, height);
     var surface = backdrop;
+    final under = panel;
+    if (under != null) {
+      surface = Color.alphaBlend(GameArtPanel.topFill(under.theme), surface);
+    }
     for (final fill in fills.reversed) {
       surface = Color.alphaBlend(fill, surface);
     }
@@ -98,7 +121,7 @@ List<InkPiece> inkWhereItSits(
     final large = size >= 24 || (size >= 18.66 && bold);
     final bar = large ? 3.0 : 4.5;
     final best = contrast(GameTheme.onGround, backdrop);
-    final needed = fills.isEmpty && best < bar ? best : bar;
+    final needed = fills.isEmpty && panel == null && best < bar ? best : bar;
     found.add((
       text: text,
       contrast: seen,

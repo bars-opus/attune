@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_play_stats.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
@@ -131,6 +132,11 @@ void main() {
     hub.gameSessionEventsProvider.overrideWith((ref) => events.stream),
     gameCardProvider.overrideWith((ref, id) => Stream.value(cards[id])),
     gamePartnerNameProvider.overrideWith((ref) async => 'Ama'),
+    // The landing page's stats row reads the relationship too; answered
+    // here, so the reads counted above are the controller's own.
+    gamePlayStatsProvider.overrideWith(
+      (ref, gameType) async => const GamePlayStats(played: 0),
+    ),
   ];
 
   void listenToEvents() {
@@ -143,6 +149,8 @@ void main() {
     listenToEvents();
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Probe((state, context, ref) {
           seen = state;
           probeContext = context;
@@ -164,6 +172,8 @@ void main() {
     listenToEvents();
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'truth_or_dare'),
         prefs: await testPrefs(),
         overrides: overrides(),

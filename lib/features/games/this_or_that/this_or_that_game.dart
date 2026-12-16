@@ -18,6 +18,7 @@ import 'package:attune/features/games/this_or_that/data/models/this_or_that_sess
 import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/start_this_or_that.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_artwork.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,10 +37,12 @@ final GameDefinition thisOrThatGame = GameDefinition(
   theme: thisOrThatTheme,
   icon: gameGlyphFor('this_or_that'),
   heroBuilder: (context, theme) => const _ThisOrThatHero(),
+  artworkBuilder: thisOrThatArtwork,
   howToPlay: const [
-    'Pull THIS or THAT forward to choose, then lock it in.',
-    'Your pick stays hidden until your partner has answered too.',
-    'When you have both picked, the two answers turn over together.',
+    'Tap THIS or THAT to answer each of the ten questions.',
+    'Check your answers, then lock them in.',
+    'Your answers stay hidden until you have both locked in.',
+    'Then every answer turns over, one question at a time.',
     'There are no wrong answers.',
   ],
   controller: const ThisOrThatController(),
@@ -66,7 +69,10 @@ class ThisOrThatController extends GameController {
     // The session is fetched once; a session event (the partner inviting,
     // answering or finishing) fetches it again.
     ref.listen<AsyncValue<void>>(gameSessionEventsProvider, (_, next) {
-      if (next.hasValue) ref.invalidate(activeThisOrThatSessionProvider);
+      if (next.hasValue) {
+        ref.invalidate(activeThisOrThatSessionProvider);
+        ref.invalidate(thisOrThatPlayStateProvider);
+      }
     });
 
     final active = ref.watch(activeThisOrThatSessionProvider);
@@ -104,13 +110,23 @@ class ThisOrThatController extends GameController {
       initiatorId: session.initiatorId,
     );
     final total = session.totalRounds;
+    // All at once: the round number stays at 1 until the reveal, so the
+    // caption counts answers instead, once the play state is read.
+    final play =
+        session.status == 'active'
+            ? ref.watch(thisOrThatPlayStateProvider(session.id)).valueOrNull
+            : null;
     return GameLandingState(
       status: live.status,
       sessionId: live.sessionId,
       partnerName: live.partnerName,
       moveKnown: live.moveKnown,
       caption:
-          total > 0
+          play != null && total > 0
+              ? (play.iLockedIn
+                  ? 'Your answers are locked in'
+                  : '${play.myAnsweredCount} of $total answered')
+              : total > 0
               ? GameStrings.roundOf(session.currentRound.clamp(1, total), total)
               : live.caption,
       // Only a game under way has a round to nudge about: an invitation
@@ -129,16 +145,9 @@ class ThisOrThatController extends GameController {
     if (sent != null && DateTime.now().difference(sent) < _nudgeGap) {
       return false;
     }
-    final viewerId = ref.watch(currentUserIdProvider);
-    final members =
-        ref
-            .watch(relationshipMembersProvider(session.relationshipId))
-            .valueOrNull;
-    final rounds = ref.watch(sessionRoundsProvider(session.id)).valueOrNull;
-    if (viewerId == null || members == null || rounds == null) return false;
     return thisOrThatCanRemind(
-      rounds: rounds,
-      viewerIsPartnerA: viewerId == members.userA,
+      playState:
+          ref.watch(thisOrThatPlayStateProvider(session.id)).valueOrNull,
       now: DateTime.now(),
     );
   }
@@ -148,6 +157,7 @@ class ThisOrThatController extends GameController {
     // A game started, played or finished from the screens this page opened
     // may not have sent an event: fetch where it stands again.
     ref.invalidate(activeThisOrThatSessionProvider);
+    ref.invalidate(thisOrThatPlayStateProvider);
     ref.invalidate(recentGamesProvider);
   }
 

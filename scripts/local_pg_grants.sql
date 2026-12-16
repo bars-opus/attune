@@ -561,3 +561,25 @@ DROP TABLE pg_temp.harness_stubs;
 \i supabase/migrations/20270110100210_premium_allows_grants.sql
 -- Subscriptions phase 3: premium start locks.
 \i supabase/migrations/20270110100230_premium_start_locks_grants.sql
+-- Chat notices that open what they are about.
+\i supabase/migrations/20270110100510_chat_notice_targets_grants.sql
+
+-- Chat file sharing: file_name insert + both columns readable.
+\i supabase/migrations/20270110100610_chat_files_grants.sql
+
+-- Plans shared in the chat: the plan link insert + link and card readable.
+\i supabase/migrations/20270110100710_chat_plan_shares_grants.sql
+
+-- Contacts shared in the chat: the card insert + readable.
+\i supabase/migrations/20270110100810_contacts_chat_grants.sql
+
+-- Contacts phase 3: a table contact column and a checklist item contact.
+\i supabase/migrations/20270110101010_planning_contacts_tables_items_grants.sql
+
+-- Send location phase 2: live shares are RPC-written; members read the times
+-- only (never a point from the table).
+\i supabase/migrations/20270110101410_live_location_grants.sql
+
+-- Send location phase 3: the location request ledger is readable by no
+-- client; the RPCs answer the hour and the private check.
+\i supabase/migrations/20270110101510_location_request_grants.sql

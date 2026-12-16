@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:attune/core/ui/text/large_text.dart';
 
 /// A count of days the couple's way: a big bold number in primary, with two
@@ -24,6 +25,9 @@ class AppDaysCount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Thousands grouped, as the days together screen shows them ("1,234",
+    // owner 2026-12-12).
+    final format = NumberFormat.decimalPattern().format;
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
     final big = theme.textTheme.headlineMedium?.copyWith(
@@ -36,7 +40,7 @@ class AppDaysCount extends StatelessWidget {
       height: 1.0,
     );
     return Semantics(
-      label: '$count $top $bottom',
+      label: '${format(count)} $top $bottom',
       excludeSemantics: true,
       child: ScaleDownToFit(
         child: Row(
@@ -46,12 +50,13 @@ class AppDaysCount extends StatelessWidget {
               ? AnimatedRollingCounter(
                 count: count,
                 style: big,
+                format: format,
                 fromZero: true,
                 settleAsText: true,
                 duration: const Duration(milliseconds: 700),
                 curve: const Cubic(0.05, 0.7, 0.1, 1.0),
               )
-              : Text('$count', style: big),
+              : Text(format(count), style: big),
           const Gap(Spacing.sm),
           // The two words, small and tight, left-aligned against the number.
           Column(

@@ -2,6 +2,8 @@
 
 import 'dart:convert';
 
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_kind.dart';
+
 class CustomTruthOrDareQuestion {
   final String id;
   final String userId;
@@ -82,6 +84,20 @@ class TruthOrDareRound {
   final bool safetyTriggered;
   final Map<String, dynamic>? customQuestionData;
 
+  /// A dare's state (20270113100100): the doer tapped Done; the partner
+  /// confirmed it (the round is over); the partner said Not yet (the dare
+  /// is open again until the next Done).
+  final DateTime? dareDoneAt;
+  final DateTime? dareConfirmedAt;
+  final DateTime? dareNotYetAt;
+
+  /// The envelope chosen for this round.
+  TruthOrDareKind get kind => TruthOrDareKind.fromWire(questionType);
+
+  /// A dare whose Done is waiting on the partner's Yes or Not yet.
+  bool get dareAwaitingConfirm =>
+      questionType == 'dare' && dareDoneAt != null && dareConfirmedAt == null;
+
   const TruthOrDareRound({
     required this.id,
     required this.sessionId,
@@ -106,6 +122,9 @@ class TruthOrDareRound {
     this.skipReplacedType,
     this.safetyTriggered = false,
     this.customQuestionData,
+    this.dareDoneAt,
+    this.dareConfirmedAt,
+    this.dareNotYetAt,
   });
 
   factory TruthOrDareRound.fromJson(
@@ -163,6 +182,12 @@ class TruthOrDareRound {
       skipReplacedType: json['skip_replaced_type'],
       safetyTriggered: json['safety_triggered'] ?? false,
       customQuestionData: customData,
+      dareDoneAt: _readTime(json['dare_done_at']),
+      dareConfirmedAt: _readTime(json['dare_confirmed_at']),
+      dareNotYetAt: _readTime(json['dare_not_yet_at']),
     );
   }
 }
+
+DateTime? _readTime(Object? value) =>
+    value is String ? DateTime.parse(value) : null;

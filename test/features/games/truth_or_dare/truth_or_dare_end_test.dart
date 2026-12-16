@@ -14,9 +14,9 @@ import 'package:attune/features/games/presentation/providers/game_session_live_p
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +29,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
+import 'support/written.dart';
 
 /// Truth or Dare's round result and end, and where the session router's
 /// buttons lead.
@@ -45,37 +46,18 @@ void main() {
     createSessionAnswers(repository);
     when(() => repository.abandonSession(any())).thenAnswer((_) async {});
     when(
-      () => repository.advanceSession(
-        sessionId: any(named: 'sessionId'),
-        nextRound: any(named: 'nextRound'),
-        isCompleted: any(named: 'isCompleted'),
-      ),
+      () => repository.advanceRound(any()),
     ).thenAnswer((_) async {});
   });
 
-  /// Every advance asked of the repository, as (nextRound, isCompleted).
-  List<(int, bool)> advances() {
-    final captured =
-        verify(
-          () => repository.advanceSession(
-            sessionId: 's1',
-            nextRound: captureAny(named: 'nextRound'),
-            isCompleted: captureAny(named: 'isCompleted'),
-          ),
-        ).captured;
-    return [
-      for (var i = 0; i < captured.length; i += 2)
-        (captured[i] as int, captured[i + 1] as bool),
-    ];
-  }
+  /// Every advance asked of the repository: the round ids moved on from.
+  List<String> advances() =>
+      verify(
+        () => repository.advanceRound(captureAny()),
+      ).captured.cast<String>();
 
-  void verifyNoAdvance() => verifyNever(
-    () => repository.advanceSession(
-      sessionId: any(named: 'sessionId'),
-      nextRound: any(named: 'nextRound'),
-      isCompleted: any(named: 'isCompleted'),
-    ),
-  );
+  void verifyNoAdvance() =>
+      verifyNever(() => repository.advanceRound(any()));
 
   /// What the router reads: [session] and [rounds] are asked again on every
   /// read, so a test can move the game on between reads.
@@ -110,6 +92,7 @@ void main() {
     String userId = 'user-a',
     String? relationshipId = 'rel-1',
     List<Override> more = const [],
+    bool still = true,
   }) async {
     useSurface(tester, phone);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -149,7 +132,7 @@ void main() {
                   // Still: the waiting marks would never settle.
                   data: MediaQuery.of(
                     context,
-                  ).copyWith(disableAnimations: true),
+                  ).copyWith(disableAnimations: still),
                   child: const TruthOrDareSessionRouterScreen(sessionId: 's1'),
                 ),
           ),
@@ -158,7 +141,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('open the game'));
-    await tester.pumpAndSettle();
+    if (still) {
+      await tester.pumpAndSettle();
+    } else {
+      // Moving: the waiting marks never settle. In frames, long enough
+      // for the route and the result to be in.
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
     // Control for every "came from here" below: it is out of sight now.
     expect(find.text('came from here'), findsNothing);
   }
@@ -178,16 +169,11 @@ void main() {
         activePartnerId: 'user-a',
         answer: 'The way you laughed at breakfast.',
       );
-      final dare = finishedRound(
-        questionType: 'dare',
-        activePartnerId: 'user-a',
-        answer: 'completed',
-      );
+      // A dare has no result screen: its Yes moves the game on in the
+      // same step (owner 2026-12-14).
       for (final (viewer, round, name, said) in [
         ('user-a', truth, 'YOU', 'The way you laughed at breakfast.'),
         ('user-b', truth, 'AMA', 'The way you laughed at breakfast.'),
-        ('user-a', dare, 'YOU', 'You did it.'),
-        ('user-b', dare, 'AMA', 'Ama did it.'),
       ]) {
         await pumpRouter(
           tester,
@@ -230,22 +216,24 @@ void main() {
       }
     });
 
-    testWidgets('the answer is on a tile', (tester) async {
+    testWidgets('the answer is written on the paper, under the question', (
+      tester,
+    ) async {
       await pumpRouter(
         tester,
         session: () => truthOrDareSession(),
         rounds: () => [finishedRound()],
       );
+      final sheet = find.byKey(const Key('tod-paper-sheet'));
       final answer = find.text('The way you hum when you cook.');
       expect(answer, findsOneWidget);
+      expect(find.ancestor(of: answer, matching: sheet), findsOneWidget);
       expect(
-        find.ancestor(of: answer, matching: find.byType(GameTile)),
+        find.ancestor(of: find.text('AMA'), matching: sheet),
         findsOneWidget,
       );
-      expect(
-        find.ancestor(of: find.text('AMA'), matching: find.byType(GameTile)),
-        findsOneWidget,
-      );
+      // Read, not written: the result has no field.
+      expect(find.byType(TextField), findsNothing);
     });
 
     testWidgets('the answer arriving sounds once, as a reveal', (tester) async {
@@ -286,21 +274,336 @@ void main() {
       expect(haptics.lightCount, 1);
     });
 
+    group('the answer is written out for its reader (owner 2026-12-13)', () {
+      const said = 'Your note on the fridge, the one with the little drawing.';
+      late FakeSoundService sound;
+
+      Future<void> pumpResult(
+        WidgetTester tester, {
+        String type = 'truth',
+        String? answer = said,
+        bool byYou = false,
+        bool reduceMotion = false,
+      }) async {
+        sound = FakeSoundService();
+        useSurface(tester, phone);
+        await tester.pumpWidget(
+          gameHost(
+            TruthOrDareRoundResultScreen(
+              questionType: type,
+              questionText: 'What made you smile today?',
+              partnerName: 'Ama',
+              answerText: answer,
+              roundNumber: 3,
+              totalRounds: 10,
+              tone: 'connecting',
+              byYou: byYou,
+              onNext: () {},
+            ),
+            prefs: await testPrefs(),
+            sound: sound,
+            reduceMotion: reduceMotion,
+          ),
+        );
+      }
+
+      int pens() =>
+          sound.played.where((clip) => clip == AppSound.gamePenWrite).length;
+
+      testWidgets('letter by letter, with the pen heard, and done within '
+          'two seconds', (tester) async {
+        await pumpResult(tester);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(truthOrDareWritten(tester), isEmpty);
+        expect(pens(), 0);
+
+        var last = 0;
+        var grew = 0;
+        for (var i = 0; i < 40; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+          final key = find.byKey(const Key('tod-paper-said'));
+          if (tester.widget<Text>(key).textSpan == null) break;
+          final now = truthOrDareWritten(tester).length;
+          expect(now, greaterThanOrEqualTo(last));
+          if (now > last) grew++;
+          last = now;
+        }
+        expect(grew, greaterThan(8), reason: 'it came in steps');
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text(said), findsOneWidget);
+        expect(pens(), inInclusiveRange(2, 6));
+        // Written: the pen is down.
+        final heard = pens();
+        await tester.pump(const Duration(seconds: 2));
+        expect(pens(), heard);
+        // Next round was there throughout.
+        expect(find.text('Next round'), findsOneWidget);
+      });
+
+      testWidgets('a tap on the paper finishes it', (tester) async {
+        await pumpResult(tester);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(truthOrDareWritten(tester).length, lessThan(said.length));
+        await tester.tap(find.byKey(const Key('tod-paper-sheet')));
+        await tester.pump();
+        final heard = pens();
+        await tester.pump(const Duration(seconds: 2));
+        expect(
+          tester
+              .widget<Text>(find.byKey(const Key('tod-paper-said')))
+              .textSpan,
+          isNull,
+        );
+        expect(find.text(said), findsOneWidget);
+        expect(pens(), heard);
+      });
+
+      for (final (name, type, answer, byYou, reduce) in [
+        ('whoever wrote it', 'truth', said, true, false),
+        ('a dare done', 'dare', 'completed', false, false),
+        ('a truth kept back', 'truth', '  ', false, false),
+        ('Reduce Motion', 'truth', said, false, true),
+      ]) {
+        testWidgets('not written out for $name', (tester) async {
+          await pumpResult(
+            tester,
+            type: type,
+            answer: answer,
+            byYou: byYou,
+            reduceMotion: reduce,
+          );
+          for (var i = 0; i < 30; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+            expect(
+              tester
+                  .widget<Text>(find.byKey(const Key('tod-paper-said')))
+                  .textSpan,
+              isNull,
+            );
+          }
+          expect(pens(), 0);
+        });
+      }
+    });
+
+    group('Next round crumples the paper and throws it out '
+        '(owner 2026-12-13)', () {
+      late FakeSoundService sound;
+      late int moved;
+      final crumple = find.byKey(const Key('tod-crumple'));
+      bool paperShown(WidgetTester tester) =>
+          tester
+              .widget<Visibility>(find.byKey(const Key('tod-result-paper')))
+              .visible;
+      int crumples() =>
+          sound.played
+              .where((clip) => clip == AppSound.gamePaperCrumple)
+              .length;
+
+      Future<void> pumpResult(
+        WidgetTester tester, {
+        bool reduceMotion = false,
+        bool fails = false,
+      }) async {
+        sound = FakeSoundService();
+        moved = 0;
+        useSurface(tester, phone);
+        await tester.pumpWidget(
+          gameHost(
+            TruthOrDareRoundResultScreen(
+              questionType: 'truth',
+              questionText: 'What made you smile today?',
+              partnerName: 'Ama',
+              answerText: 'Your note.',
+              roundNumber: 3,
+              totalRounds: 10,
+              tone: 'connecting',
+              onNext: () async {
+                moved++;
+                if (fails) throw Exception('offline');
+              },
+            ),
+            prefs: await testPrefs(),
+            sound: sound,
+            reduceMotion: reduceMotion,
+          ),
+        );
+        // In, and written out.
+        for (var i = 0; i < 30; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      testWidgets('the paper is balled up, heard, then the game moves on '
+          'as it is thrown out', (tester) async {
+        await pumpResult(tester);
+        expect(crumple, findsNothing);
+        expect(paperShown(tester), isTrue);
+
+        await tester.tap(find.text('Next round'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        // The sheet itself is in the hand now: its place is kept, empty.
+        expect(crumple, findsOneWidget);
+        expect(paperShown(tester), isFalse);
+        expect(crumples(), 1);
+        expect(moved, 0, reason: 'not before it is balled up');
+        expect(primary(tester, 'Next round').busy, isTrue);
+
+        for (var i = 0; i < 14; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(moved, 1);
+        expect(crumple, findsOneWidget, reason: 'still in the air');
+
+        for (var i = 0; i < 14; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(crumple, findsNothing);
+        expect(crumples(), 1);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a second tap while it crumples moves on once', (
+        tester,
+      ) async {
+        await pumpResult(tester);
+        await tester.tap(find.text('Next round'));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tap(find.text('Next round'), warnIfMissed: false);
+        for (var i = 0; i < 30; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(moved, 1);
+        expect(crumples(), 1);
+      });
+
+      testWidgets('a move that fails puts the paper back', (tester) async {
+        await pumpResult(tester, fails: true);
+        await tester.tap(find.text('Next round'));
+        for (var i = 0; i < 30; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(moved, 1);
+        expect(find.text(failed), findsOneWidget);
+        expect(paperShown(tester), isTrue);
+        expect(find.text('Your note.'), findsOneWidget);
+        expect(primary(tester, 'Next round').busy, isFalse);
+      });
+
+      testWidgets('under Reduce Motion it moves on at once, with no crumple', (
+        tester,
+      ) async {
+        await pumpResult(tester, reduceMotion: true);
+        await tester.tap(find.text('Next round'));
+        await tester.pump();
+        expect(moved, 1);
+        expect(crumple, findsNothing);
+        expect(paperShown(tester), isTrue);
+        expect(crumples(), 0);
+      });
+
+      testWidgets('the partner who answered sees it too, when the reader '
+          'moves the game on', (tester) async {
+        final sound = FakeSoundService();
+        var current = 3;
+        // Round 3 is user-a's, and user-a is looking: the reader is Ama.
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(currentRound: current),
+          rounds: () => [finishedRound(activePartnerId: 'user-a')],
+          more: [soundServiceProvider.overrideWithValue(sound)],
+          still: false,
+        );
+        expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+        expect(find.text('Next round'), findsNothing);
+        expect(crumple, findsNothing);
+
+        // Ama taps Next round on her phone: the game is read again here.
+        current = 4;
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(TruthOrDareRoundResultScreen)),
+        );
+        container.invalidate(truthOrDareSessionProvider('s1'));
+        for (var i = 0; i < 4; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(crumple, findsOneWidget);
+        expect(
+          sound.played.where((clip) => clip == AppSound.gamePaperCrumple),
+          hasLength(1),
+        );
+        verifyNoAdvance();
+
+        // Thrown out, and the next turn is there.
+        for (var i = 0; i < 30; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(crumple, findsNothing);
+        expect(find.byType(TruthOrDareRoundResultScreen), findsNothing);
+        expect(
+          sound.played.where((clip) => clip == AppSound.gamePaperCrumple),
+          hasLength(1),
+        );
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a game that only reads again, on the same round, keeps '
+          'its paper', (tester) async {
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(),
+          rounds: () => [finishedRound(activePartnerId: 'user-a')],
+          still: false,
+        );
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(TruthOrDareRoundResultScreen)),
+        );
+        container.invalidate(truthOrDareSessionProvider('s1'));
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(crumple, findsNothing);
+        expect(paperShown(tester), isTrue);
+      });
+
+      testWidgets('the screen going while it is in the air leaves nothing '
+          'behind', (tester) async {
+        await pumpResult(tester);
+        await tester.tap(find.text('Next round'));
+        for (var i = 0; i < 15; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(moved, 1);
+        // The router shows the next turn in the result's place.
+        await tester.pumpWidget(
+          gameHost(
+            const Scaffold(body: Text('next turn')),
+            prefs: await testPrefs(),
+            sound: sound,
+          ),
+        );
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(crumple, findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    });
+
     testWidgets('Next round moves on, and a failure can be tried again', (
       tester,
     ) async {
       var current = 3;
       var calls = 0;
       when(
-        () => repository.advanceSession(
-          sessionId: any(named: 'sessionId'),
-          nextRound: any(named: 'nextRound'),
-          isCompleted: any(named: 'isCompleted'),
-        ),
+        () => repository.advanceRound(any()),
       ).thenAnswer((invocation) async {
         calls++;
         if (calls == 1) throw Exception('offline');
-        current = invocation.namedArguments[#nextRound] as int;
+        current = 4;
       });
       await pumpRouter(
         tester,
@@ -323,20 +626,16 @@ void main() {
       await tester.tap(find.text('Next round'));
       await tester.pumpAndSettle();
 
-      expect(advances(), [(4, false), (4, false)]);
-      // Round 4 has no card yet, and it is user-b's turn.
+      expect(advances(), ['r3', 'r3']);
+      // Round 4 has no round yet; even rounds are the starter's (user-a).
       expect(find.byType(TruthOrDareRoundResultScreen), findsNothing);
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Choose an envelope'), findsOneWidget);
     });
 
     testWidgets('two taps on Next round advance once', (tester) async {
       final advancing = Completer<void>();
       when(
-        () => repository.advanceSession(
-          sessionId: any(named: 'sessionId'),
-          nextRound: any(named: 'nextRound'),
-          isCompleted: any(named: 'isCompleted'),
-        ),
+        () => repository.advanceRound(any()),
       ).thenAnswer((_) => advancing.future);
       await pumpRouter(
         tester,
@@ -355,7 +654,7 @@ void main() {
 
       expect(primary(tester, 'Next round').busy, isTrue);
       expect(ring(), findsOneWidget);
-      expect(advances(), [(4, false)]);
+      expect(advances(), ['r3']);
 
       advancing.complete();
       await tester.pumpAndSettle();
@@ -377,7 +676,7 @@ void main() {
       await tester.tap(find.text('Next round'));
       await tester.pump();
       await tester.pump();
-      expect(advances(), [(4, false)]);
+      expect(advances(), ['r3']);
 
       // In, and the game is being read again: busy, and a tap writes
       // nothing.
@@ -396,7 +695,7 @@ void main() {
       expect(primary(tester, 'Next round').busy, isFalse);
       await tester.tap(find.text('Next round'));
       await tester.pumpAndSettle();
-      expect(advances(), [(4, false)]);
+      expect(advances(), ['r3']);
     });
 
     group('Next round is the reader\'s', () {
@@ -458,7 +757,7 @@ void main() {
 
         await tester.tap(find.text('Next round'));
         await tester.pumpAndSettle();
-        expect(advances(), [(4, false)]);
+        expect(advances(), ['r3']);
       });
 
       testWidgets('on the last round, See how it went is the reader\'s too', (
@@ -521,11 +820,7 @@ void main() {
     testWidgets('the last round leads to the end', (tester) async {
       var completed = false;
       when(
-        () => repository.advanceSession(
-          sessionId: any(named: 'sessionId'),
-          nextRound: any(named: 'nextRound'),
-          isCompleted: any(named: 'isCompleted'),
-        ),
+        () => repository.advanceRound(any()),
       ).thenAnswer((_) async => completed = true);
       await pumpRouter(
         tester,
@@ -542,11 +837,10 @@ void main() {
                 id: 'r5',
                 roundNumber: 5,
                 activePartnerId: 'user-a',
-                questionType: 'dare',
-                answer: 'completed',
+                answer: 'Your note on the fridge.',
               ),
             ],
-        // The reader: user-a did the dare, and moving on is user-b's.
+        // The reader: user-a answered, and moving on is user-b's.
         userId: 'user-b',
       );
       expect(find.text('Next round'), findsNothing);
@@ -554,7 +848,7 @@ void main() {
       await tester.tap(find.text('See how it went'));
       await tester.pumpAndSettle();
 
-      expect(advances(), [(6, true)]);
+      expect(advances(), ['r5']);
       expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
       expect(find.text('That was the game'), findsOneWidget);
     });
@@ -667,6 +961,20 @@ void main() {
       expect(find.byKey(pickTile), findsNothing);
     });
 
+    testWidgets('a dare as the pick says who did it', (tester) async {
+      await pumpEnd(
+        tester,
+        end(pick: const {'text': 'Sing me a song.', 'dareBy': 'Ama'}),
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(pickTile),
+          matching: find.text('Ama did the dare'),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('the end does not rank the players', (tester) async {
       // One player far ahead of the other: where a ranking would show.
       await pumpEnd(
@@ -755,6 +1063,43 @@ void main() {
       relationshipId: relationshipId,
     );
 
+    testWidgets('the end names who did a confirmed dare, and counts only '
+        'confirmed dares', (tester) async {
+      TruthOrDareRound dare(int n, String doer, {bool confirmed = true}) =>
+          TruthOrDareRound(
+            id: 'r$n',
+            sessionId: 's1',
+            roundNumber: n,
+            questionId: 'q-r$n',
+            questionType: 'dare',
+            questionText: 'Dare $n',
+            activePartnerId: doer,
+            bothAnswered: confirmed,
+            dareDoneAt: DateTime(2026, 12, 13),
+            dareConfirmedAt: confirmed ? DateTime(2026, 12, 13) : null,
+          );
+      await pumpRouter(
+        tester,
+        session: () => finished,
+        rounds:
+            () => [
+              dare(1, 'user-b'),
+              dare(2, 'user-a', confirmed: false),
+            ],
+      );
+      expect(find.text('You: 0 truths, 0 dares.'), findsOneWidget);
+      expect(find.text('Ama: 0 truths, 1 dare.'), findsOneWidget);
+      expect(find.text('Ama did the dare'), findsOneWidget);
+
+      await pumpRouter(
+        tester,
+        session: () => finished,
+        rounds: () => [dare(1, 'user-b')],
+        userId: 'user-b',
+      );
+      expect(find.text('You did the dare'), findsOneWidget);
+    });
+
     testWidgets('a finished game ends on the completion screen, with the '
         'tallies for whoever is looking', (tester) async {
       await pumpFinished(tester);
@@ -840,11 +1185,7 @@ void main() {
       // went, then the end.
       var completed = false;
       when(
-        () => repository.advanceSession(
-          sessionId: any(named: 'sessionId'),
-          nextRound: any(named: 'nextRound'),
-          isCompleted: any(named: 'isCompleted'),
-        ),
+        () => repository.advanceRound(any()),
       ).thenAnswer((_) async => completed = true);
       await pumpRouter(
         tester,
@@ -861,8 +1202,7 @@ void main() {
                 id: 'r5',
                 roundNumber: 5,
                 activePartnerId: 'user-a',
-                questionType: 'dare',
-                answer: 'completed',
+                answer: 'Your note on the fridge.',
               ),
             ],
         userId: 'user-b',
@@ -1198,8 +1538,8 @@ void main() {
           fallbackTone: null,
         ),
       ).called(2);
-      // The game began: the initiator, Ama, is up on round 1.
-      expect(find.text('Ama is up'), findsOneWidget);
+      // The game began: whoever accepted (you) plays round 1.
+      expect(find.text('Choose an envelope'), findsOneWidget);
     });
 
     testWidgets('accepting shows it is working', (tester) async {
@@ -1455,7 +1795,7 @@ void main() {
       await tester.tap(find.text('open the game'));
       await tester.pumpAndSettle();
       expect(find.text('Ama invited you to play'), findsNothing);
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Choose an envelope'), findsOneWidget);
     });
 
     testWidgets('declining Intimate still starts the game in Spicy', (
@@ -1489,7 +1829,7 @@ void main() {
         ),
       ).called(1);
       verifyNever(() => repository.abandonSession(any()));
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Choose an envelope'), findsOneWidget);
     });
 
     testWidgets('Maybe later still ends the invitation', (tester) async {
@@ -1524,13 +1864,13 @@ void main() {
       expect(find.text('Something went wrong.'), findsOneWidget);
       expect(find.textContaining('offline'), findsNothing);
       // The control: the game is not shown yet.
-      expect(find.text('Ama is up'), findsNothing);
+      expect(find.text('Choose an envelope'), findsNothing);
 
       await tester.tap(find.widgetWithText(GamePrimaryButton, 'Try again'));
       await tester.pumpAndSettle();
 
       expect(find.text('Something went wrong.'), findsNothing);
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Choose an envelope'), findsOneWidget);
     });
 
     testWidgets('Try again shows it is working while the game is read '
@@ -1565,7 +1905,7 @@ void main() {
       await tester.pump();
       held.complete(truthOrDareSession(initiatorId: 'user-b'));
       await tester.pumpAndSettle();
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Choose an envelope'), findsOneWidget);
     });
 
     testWidgets('from a failed read, Back still leaves', (tester) async {
@@ -1580,6 +1920,7 @@ void main() {
     testWidgets('a round left open by the old rule shows the turn player '
         'the prompt, not the result', (tester) async {
       // The turn player's answer is in, but the round is not closed.
+      // Ama started, so round 3 is user-a's.
       final open = TruthOrDareRound(
         id: 'r3',
         sessionId: 's1',
@@ -1592,16 +1933,16 @@ void main() {
       );
       await pumpRouter(
         tester,
-        session: () => truthOrDareSession(),
+        session: () => truthOrDareSession(initiatorId: 'user-b'),
         rounds: () => [open],
       );
-      expect(find.byType(TruthRevealScreen), findsOneWidget);
+      expect(find.byType(TruthOrDarePlayerTurnScreen), findsOneWidget);
       expect(find.byType(TruthOrDareRoundResultScreen), findsNothing);
 
       // The control: the same round, closed, is the result.
       await pumpRouter(
         tester,
-        session: () => truthOrDareSession(),
+        session: () => truthOrDareSession(initiatorId: 'user-b'),
         rounds:
             () => [
               finishedRound(
@@ -1611,7 +1952,7 @@ void main() {
             ],
       );
       expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
-      expect(find.byType(TruthRevealScreen), findsNothing);
+      expect(find.byType(TruthOrDarePlayerTurnScreen), findsNothing);
     });
 
     testWidgets('a partner whose name is not known is never "Partner"', (
@@ -1621,18 +1962,13 @@ void main() {
       // sentence starts with them, and none where it does not.
       const said = <String, List<String>>{
         'the result': ['YOUR PARTNER'],
-        'a dare result': ['YOUR PARTNER', 'Your partner did it.'],
         'the end': ['You & your partner', 'Your partner: 1 truth, 1 dare.'],
-        'their turn': ['Your partner is up'],
+        'their turn': ['Your partner is choosing…'],
         'the invitation': ['Your partner invited you to play'],
         'the invitation sent': ['Invitation sent to your partner'],
       };
       final screens = <String, (GameSession, List<TruthOrDareRound>)>{
         'the result': (truthOrDareSession(), [finishedRound()]),
-        'a dare result': (
-          truthOrDareSession(),
-          [finishedRound(questionType: 'dare', answer: 'completed')],
-        ),
         'the end': (
           truthOrDareSession(
             status: 'completed',
@@ -1641,7 +1977,8 @@ void main() {
           ),
           finishedGameRounds(),
         ),
-        'their turn': (truthOrDareSession(initiatorId: 'user-b'), const []),
+        // user-a started, so round 3 is the partner's.
+        'their turn': (truthOrDareSession(), const []),
         'the invitation': (
           truthOrDareSession(
             initiatorId: 'user-b',
@@ -1697,7 +2034,7 @@ void main() {
     test('every screen is judged', () {
       expect(
         screens.keys,
-        containsAll(['result_truth', 'result_dare_self', 'end']),
+        containsAll(['result_truth', 'end']),
       );
     });
     for (final (themeName, theme, name, screen) in [

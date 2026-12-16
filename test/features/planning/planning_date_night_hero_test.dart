@@ -1,7 +1,9 @@
-// A date's hero (owner 2026-12-08): the idea's icon in a big circle of its
-// colour, hearts floating up once, the name under it
-// (tap to rename), then the pills centred. After the date, its first
-// Memories photo fills the circle. No category name by back.
+// A date's hero. Owner 2026-12-10: a short banner from the top of the
+// screen, faint copies of the idea's icon in its colour drifting behind the
+// clear bar and the name (once on opening), the name (tap to rename), then
+// the pills centred. The circle, its hearts and its Memories photo are
+// gone; a pull at the top grows the name and lets blossoms fall. No
+// category name by back.
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_idea_icon.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
@@ -80,7 +82,18 @@ Future<void> _open(WidgetTester t, FakePlanningGateway g) async {
 }
 
 Finder get _hero => find.byType(DateNightHero);
-final _circle = find.byKey(const ValueKey('date-hero-circle'));
+final _icons = find.byKey(const ValueKey('date-hero-icons'));
+final _title = find.byKey(const ValueKey('date-hero-title'));
+final _blossoms = find.byKey(const ValueKey('date-hero-blossoms'));
+
+/// The name's pull scale (1 at rest).
+double _titleScale(WidgetTester t) =>
+    t
+        .widget<Transform>(
+          find.descendant(of: _title, matching: find.byType(Transform)),
+        )
+        .transform
+        .getMaxScaleOnAxis();
 
 void main() {
   test('the look: the idea\'s icon and colour; their own date, a night out in rose', () {
@@ -105,29 +118,25 @@ void main() {
   testWidgets('a date opens on its hero: the icon, the name, the pills centred', (t) async {
     await _open(t, _gateway());
     expect(_hero, findsOneWidget);
-    expect(t.getSize(_circle).width, dateHeroCircle);
+    expect(_icons, findsOneWidget, reason: "the idea's icon, drifting faintly");
+    expect(find.byKey(const ValueKey('date-hero-circle')), findsNothing, reason: 'no circle');
     expect(find.byKey(const ValueKey('date-hero-glow')), findsNothing, reason: 'no glow');
-    expect(
-      find.descendant(of: _circle, matching: find.byIcon(planningIdeaIcon('Beach day'))),
-      findsOneWidget,
-    );
     expect(find.text('Date nights'), findsNothing, reason: 'no category name by back');
     expect(find.text('Beach day'), findsOneWidget, reason: 'the name once, on the hero');
     final mid = t.view.physicalSize.width / t.view.devicePixelRatio / 2;
-    expect(t.getCenter(_circle).dx, moreOrLessEquals(mid, epsilon: 1));
-    expect(t.getCenter(find.byKey(const ValueKey('date-hero-title'))).dx, moreOrLessEquals(mid, epsilon: 1));
+    expect(t.getCenter(_title).dx, moreOrLessEquals(mid, epsilon: 1));
     final pill = find.byKey(const ValueKey('pill-in-date'));
     expect(t.getCenter(pill).dx, moreOrLessEquals(mid, epsilon: 1), reason: 'the only pill, centred');
-    expect(t.getTopLeft(pill).dy, greaterThan(t.getBottomLeft(find.byKey(const ValueKey('date-hero-title'))).dy));
+    expect(t.getTopLeft(pill).dy, greaterThan(t.getBottomLeft(_title).dy));
   });
 
-  testWidgets('the page runs up behind a clear bar, the hero just under it', (t) async {
+  testWidgets('the page runs up behind a clear bar: the banner from the top, the name just under the bar', (t) async {
     await _open(t, _gateway());
     final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
-    expect(scaffold.extendBodyBehindAppBar, isTrue, reason: 'hearts rise into the bar');
+    expect(scaffold.extendBodyBehindAppBar, isTrue, reason: 'the icons drift behind the bar');
     final bar = t.getRect(find.byType(AppBar).first);
-    expect(t.getTopLeft(_circle).dy, greaterThan(bar.bottom), reason: 'the circle starts under the bar');
-    expect(t.getSize(_circle).width, 80);
+    expect(t.getRect(_icons).top, lessThanOrEqualTo(bar.top), reason: 'the banner starts at the top');
+    expect(t.getTopLeft(_title).dy, greaterThan(bar.bottom), reason: 'the name starts under the bar');
   });
 
   testWidgets('the bar stays clear as the page scrolls under it', (t) async {
@@ -138,44 +147,47 @@ void main() {
     expect(t.widget<AppBar>(find.byType(AppBar).first).backgroundColor, Colors.transparent);
   });
 
-  testWidgets('pulling down at the top: the circle grows with the pull, its '
-      'top in place, and settles back on letting go', (t) async {
+  testWidgets('pulling down at the top: the name grows with the pull, '
+      'blossoms fall, and it settles back on letting go', (t) async {
     await _open(t, _gateway());
-    final rest = t.getRect(_circle);
+    expect(_titleScale(t), 1);
     final g = await t.startGesture(t.getCenter(find.text('Beach day')) + const Offset(0, 200));
     await g.moveBy(const Offset(0, kTouchSlop + 1));
     await g.moveBy(const Offset(0, 40));
     await t.pump();
-    final some = t.getRect(_circle);
-    expect(some.width, greaterThan(rest.width));
+    final some = _titleScale(t);
+    expect(some, greaterThan(1));
     await g.moveBy(const Offset(0, 80));
     await t.pump();
-    final more = t.getRect(_circle);
-    expect(more.width, greaterThan(some.width));
-    expect(more.center.dx, moreOrLessEquals(rest.center.dx, epsilon: 0.5));
-    expect(more.top, moreOrLessEquals(rest.top, epsilon: 0.5), reason: 'never up into the bar');
+    expect(_titleScale(t), greaterThan(some));
+    expect(_blossoms, findsOneWidget, reason: 'a pull at the top sets them off');
     await g.up();
     await t.pumpAndSettle();
-    expect(t.getRect(_circle), rest);
+    expect(_titleScale(t), 1);
+    expect(_blossoms, findsNothing);
   });
 
-  testWidgets('hearts float up once, then everything rests', (t) async {
+  testWidgets('the icons drift once, then everything rests', (t) async {
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     await t.pumpWidget(planningTestApp(_gateway(), _screen));
     await t.pump();
     await t.pump(const Duration(milliseconds: 900));
-    expect(find.byKey(const ValueKey('date-hero-hearts')), findsOneWidget);
+    expect(_icons, findsOneWidget);
+    expect(t.binding.hasScheduledFrame, isTrue, reason: 'drifting');
     await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('date-hero-hearts')), findsNothing);
+    expect(_icons, findsOneWidget);
+    expect(_blossoms, findsNothing);
     expect(t.binding.hasScheduledFrame, isFalse);
   });
 
-  testWidgets('after the date: its Memories photo fills the circle', (t) async {
+  testWidgets('after the date: still the banner, no photo (the circle and '
+      'its Memories photo are gone)', (t) async {
     await _open(t, _gateway(day: '2020-01-04', memories: ['m/1.jpg']));
-    expect(find.byKey(const ValueKey('date-hero-photo')), findsOneWidget);
-    expect(find.descendant(of: _circle, matching: find.byType(Icon)), findsNothing);
+    expect(_icons, findsOneWidget);
+    expect(find.byKey(const ValueKey('date-hero-photo')), findsNothing);
+    expect(find.descendant(of: _hero, matching: find.byType(Image)), findsNothing);
   });
 
   testWidgets('tapping the name renames the date', (t) async {
@@ -206,7 +218,7 @@ void main() {
     expect(t.binding.hasScheduledFrame, isFalse);
   });
 
-  testWidgets('reduce motion: still, no hearts', (t) async {
+  testWidgets('reduce motion: still, no blossoms', (t) async {
     t.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -214,10 +226,15 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     await t.pumpWidget(planningTestApp(_gateway(), _screen));
+    await t.pumpAndSettle();
+    expect(_icons, findsOneWidget);
+    final g = await t.startGesture(t.getCenter(find.text('Beach day')) + const Offset(0, 200));
+    await g.moveBy(const Offset(0, kTouchSlop + 1));
+    await g.moveBy(const Offset(0, 120));
     await t.pump();
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const ValueKey('date-hero-hearts')), findsNothing);
-    expect(t.getSize(_circle).width, dateHeroCircle);
+    expect(_blossoms, findsNothing);
+    await g.up();
+    await t.pumpAndSettle();
   });
 
   testWidgets('large text: nothing spills', (t) async {

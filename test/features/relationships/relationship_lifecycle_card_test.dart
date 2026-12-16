@@ -245,8 +245,8 @@ void main() {
         'Either of you can resume or end it within 30 days. '
         // Only the live games end on a pause (their relationship-change
         // triggers); the rest wait until you resume.
-        'Paint Ball, Word Hunt and Snakes and Ladders end; other games '
-        'wait. '
+        'Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool end; other '
+        'games wait. '
         "Your partner won't get a notification.",
       ),
       findsOneWidget,

@@ -152,7 +152,8 @@ END $$;
 DO $$
 DECLARE v_rel uuid := pg_temp.couple('tc3'); v_cols text;
 BEGIN
-  PERFORM pg_temp.want('events v3', (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'events'), '3');
+  -- v4 (20270110101100): Suppliers added.
+  PERFORM pg_temp.want('events v4', (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'events'), '4');
   PERFORM pg_temp.want('no wedding starter', (SELECT count(*)::text FROM public.planning_starter_templates WHERE seed_key = 'wedding'), '0');
   SELECT string_agg(c ->> 'key' || ':' || (c ->> 'label'), ',' ORDER BY o) INTO v_cols
     FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) b,
@@ -161,7 +162,7 @@ BEGIN
   PERFORM pg_temp.want('starter guests', v_cols, 'c0:Name,c4:RSVP,c5:Meal,c3:Plus one');
   PERFORM pg_temp.want('starter other blocks', (SELECT string_agg(b ->> 'type', ',' ORDER BY o)
     FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) WITH ORDINALITY x(b, o) WHERE t.seed_key = 'events'),
-    'date,countdown,budget,expenses,checklist,table,link');
+    'date,countdown,budget,expenses,checklist,contacts,table,link');
 END $$;
 
 ROLLBACK;

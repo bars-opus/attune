@@ -59,6 +59,12 @@ abstract final class GameColors {
   static const Color wordHunt = Color(0xFF1FA463);
   static const Color snakesAndLadders = Color(0xFF4C7CF0);
 
+  /// Teal (owner 2026-12-14): white on it is 3.86:1.
+  static const Color chess = Color(0xFF0E8F9E);
+
+  /// Brass (Pool, Spec §2): white on it is 4.06:1.
+  static const Color pool = Color(0xFFA8741A);
+
   /// Every game not yet playable. Grey, so a listed game never borrows a
   /// launch game's colour; not in [all], which holds the launch colours.
   static const Color comingSoon = Color(0xFF3A3A40);
@@ -69,5 +75,7 @@ abstract final class GameColors {
     thirtySixQuestions,
     wordHunt,
     snakesAndLadders,
+    chess,
+    pool,
   ];
 }

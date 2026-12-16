@@ -70,7 +70,7 @@ class ChatColorScheme extends ThemeExtension<ChatColorScheme> {
   static const startDark = ChatColorScheme(
     background: Color(0xFF080808),
     backgroundAccent: Color(0xFF12372F),
-    pattern: Color(0xFFE5E5E5),
+    pattern: Color(0xFFD2DCF2), // Ramadan's dark tint, a little brighter (owner 2026-12-10)
     patternOpacity: 0.16,
     senderBubble: Color(0xFFDCFFC2),
     onSenderBubble: Color(0xFF14200F),
@@ -113,7 +113,7 @@ class ChatColorScheme extends ThemeExtension<ChatColorScheme> {
   static const attuneDark = ChatColorScheme(
     background: Color(0xFF080808),
     backgroundAccent: Color(0xFF12372F),
-    pattern: Color(0xFFE5E5E5),
+    pattern: Color(0xFFD2DCF2), // Ramadan's dark tint, a little brighter (owner 2026-12-10)
     patternOpacity: 0.16,
     senderBubble: Color(0xFF2F6F22),
     onSenderBubble: Color(0xFFFFFFFF),
@@ -156,13 +156,17 @@ class ChatColorScheme extends ThemeExtension<ChatColorScheme> {
 
   /// Neutral, dark: on DarkColors.neutral.
   static const neutralDark = ChatColorScheme(
+    // The app's own black, DarkColors.background (owner 2026-12-11, after
+    // trying greenish, pure black and dark greens).
     background: Color(0xFF121212),
     // No green gradient (owner 2026-12-10): the accent is the
-    // background itself, so dark mode is a flat neutral.
+    // background itself, so dark mode is one flat colour.
     backgroundAccent: Color(0xFF121212),
+    // The neutral pattern colour (owner 2026-12-11, after trying Ramadan's
+    // tint, greys, gold and green).
     pattern: Color(0xFFE5E5E5),
-    // Quieter in dark mode (owner 2026-12-10): 0.16 before.
-    patternOpacity: 0.10,
+    // Owner 2026-12-11: 0.16, 0.10, 0.16, 0.12, then down to 0.08.
+    patternOpacity: 0.08,
     senderBubble: Color(0xFFDCFFC2),
     onSenderBubble: Color(0xFF14200F),
     receiverBubble: Color(0xFF303030),
@@ -203,7 +207,7 @@ class ChatColorScheme extends ThemeExtension<ChatColorScheme> {
   static const sageDark = ChatColorScheme(
     background: Color(0xFF0A0B0A),
     backgroundAccent: Color(0xFF1C2E22),
-    pattern: Color(0xFFE5E5E5),
+    pattern: Color(0xFFD2DCF2), // Ramadan's dark tint, a little brighter (owner 2026-12-10)
     patternOpacity: 0.14,
     senderBubble: Color(0xFF2C4A33),
     onSenderBubble: Color(0xFFEAF3E5),
@@ -245,7 +249,7 @@ class ChatColorScheme extends ThemeExtension<ChatColorScheme> {
   static const blushDark = ChatColorScheme(
     background: Color(0xFF0B0A0A),
     backgroundAccent: Color(0xFF341C25),
-    pattern: Color(0xFFE5E5E5),
+    pattern: Color(0xFFD2DCF2), // Ramadan's dark tint, a little brighter (owner 2026-12-10)
     patternOpacity: 0.14,
     senderBubble: Color(0xFF4A2633),
     onSenderBubble: Color(0xFFFBEAF0),
@@ -287,7 +291,7 @@ class ChatColorScheme extends ThemeExtension<ChatColorScheme> {
   static const apricotDark = ChatColorScheme(
     background: Color(0xFF0B0A09),
     backgroundAccent: Color(0xFF33261A),
-    pattern: Color(0xFFE5E5E5),
+    pattern: Color(0xFFD2DCF2), // Ramadan's dark tint, a little brighter (owner 2026-12-10)
     patternOpacity: 0.14,
     senderBubble: Color(0xFF4A3522),
     onSenderBubble: Color(0xFFFBEFE3),

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:attune/features/games/platform/feel/game_board_frame.dart';
 import 'package:attune/features/games/platform/feel/game_burst.dart';
-import 'package:attune/features/games/platform/feel/game_tile_paint.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
@@ -19,6 +19,10 @@ abstract final class SnakesColors {
   static const Color you = Color(0xFFFFC53D);
   static const Color partner = GameColors.snakesAndLadders;
   static const Color edge = GameTheme.tileInk;
+
+  /// The lines that rule the white sheet into squares: quiet enough that a
+  /// ladder, a snake or a numeral always reads over them.
+  static const Color grid = Color(0xFFD2D2D8);
 }
 
 /// A token between squares.
@@ -31,121 +35,209 @@ class SnakesMovingToken {
   final SnakesFeatureMotion motion;
 }
 
-/// The squares that carry a numeral on a board [side] wide: under 400, 1,
-/// every multiple of 10, and both ends of every ladder and snake; from 400,
-/// all hundred.
-Set<int> snakesNumberedSquares(SnakesBoard board, double side) {
-  if (side >= 400) return {for (var i = 1; i <= kSnakesCells; i++) i};
-  bool onBoard(int square) => square >= 1 && square <= kSnakesCells;
-  return {
-    1,
-    for (var i = 10; i <= kSnakesCells; i += 10) i,
-    for (final entry in [...board.ladders.entries, ...board.snakes.entries])
-      ...[entry.key, entry.value].where(onBoard),
-  };
+/// The squares that carry a numeral on a board [side] wide: all hundred, at
+/// every width (owner 2026-12-14; under 400 wide only some were numbered).
+Set<int> snakesNumberedSquares(SnakesBoard board, double side) => {
+  for (var i = 1; i <= kSnakesCells; i++) i,
+};
+
+/// The board landing when the game opens (owner 2026-12-14), as shares of
+/// one run of [length]: the frame comes up, the lines rule themselves
+/// across the sheet, the numbers count in from 1 along the path, the
+/// ladders grow from their feet, the snakes slither up from under the
+/// bottom edge, and the tokens come last. A board given no run, or one at
+/// its end, is drawn exactly as it always was.
+abstract final class SnakesBoardIntro {
+  static const Duration length = Duration(milliseconds: _ms);
+
+  /// The whole landing, in milliseconds; every time below is one of these.
+  static const int _ms = 2600;
+
+  /// The frame scales and fades in, over the first 380 ms.
+  static const Interval frame = Interval(
+    0,
+    380 / _ms,
+    curve: Curves.easeOutCubic,
+  );
+
+  /// Line [i] of the eleven each way: ruled over 266 ms, each 30 ms after
+  /// the one before; all done by 722 ms.
+  static double ruled(double t, int i) =>
+      Curves.easeOutCubic.transform(_span(t, 152 + 30.4 * i, 266));
+
+  /// Square [square]'s numeral is in: 1 at 456 ms, 100 at 988 ms.
+  static bool numbered(double t, int square) =>
+      t * _ms >= 456 + 532 * (square - 1) / (kSnakesCells - 1);
+
+  /// Ladder [i] of [count]: grown over 304 ms, the first from 798 ms, the
+  /// last from 988 ms.
+  static double grown(double t, int i, int count) => Curves.easeOutCubic
+      .transform(_span(t, 798 + 190 * _share(i, count), 304));
+
+  /// Snake [i] of [count]: crawls in over 1100 ms, the first from 900 ms,
+  /// the last from 1300 ms (in place by 2400 ms). Not eased here:
+  /// [snakesCrawling] slows it as it settles.
+  static double crawled(double t, int i, int count) =>
+      _span(t, 900 + 400 * _share(i, count), 1100);
+
+  /// The tokens fade in, over the last 300 ms.
+  static const Interval tokens = Interval(2300 / _ms, 1, curve: Curves.easeOut);
+
+  static double _share(int i, int count) => count <= 1 ? 0 : i / (count - 1);
+
+  /// How far [t] (0 to 1 of the whole) is through the [length] ms from [from].
+  static double _span(double t, double from, double length) =>
+      ((t * _ms - from) / length).clamp(0.0, 1.0);
 }
 
 // ---- The painting, shared by the board, the sample and the token marks.
 
-/// The tiles of a square board of [perRow] x [perRow] squares, [pitch] each.
-void _paintTiles(Canvas canvas, double pitch, int perRow) {
-  final inset = pitch * 0.04;
-  final depth = pitch * 0.08;
-  final face = pitch - 2 * inset - depth;
-  for (var row = 0; row < perRow; row++) {
-    for (var col = 0; col < perRow; col++) {
-      paintGameTile(
-        canvas,
-        Rect.fromLTWH(col * pitch + inset, row * pitch + inset, face, face),
-        color: GameTheme.tile,
-        shadowColor: GameTheme.tileShadow,
-        radius: pitch * 0.2,
-        depth: depth,
-      );
-    }
+/// A square board of [perRow] x [perRow] squares, [pitch] each, flat
+/// (owner 2026-12-14): one white sheet, square-cornered, ruled into squares
+/// by straight lines down and across, the outer ones inside the sheet. Each
+/// line is a thin fill rather than a stroke, so it never mixes with a
+/// ladder's lines or a snake's curve.
+/// [ruled] says how much of line i is drawn yet (the board landing); null:
+/// all of every line.
+void _paintTiles(
+  Canvas canvas,
+  double pitch,
+  int perRow, {
+  double Function(int i)? ruled,
+}) {
+  final side = pitch * perRow;
+  canvas.drawRect(
+    Offset.zero & Size.square(side),
+    Paint()..color = GameTheme.tile,
+  );
+  final width = math.max(1.0, pitch * 0.03);
+  final line = Paint()..color = SnakesColors.grid;
+  double at(int i) => (i * pitch - width / 2).clamp(0.0, side - width);
+  for (var i = 0; i <= perRow; i++) {
+    final part = ruled?.call(i) ?? 1.0;
+    if (part <= 0) continue;
+    canvas.drawRect(Rect.fromLTWH(at(i), 0, width, side * part), line);
+  }
+  for (var i = 0; i <= perRow; i++) {
+    final part = ruled?.call(i) ?? 1.0;
+    if (part <= 0) continue;
+    canvas.drawRect(Rect.fromLTWH(0, at(i), side * part, width), line);
   }
 }
 
-/// A tile's face, unpressed, for a square whose centre is [centre].
-Rect _faceAround(Offset centre, double pitch) {
-  final col = (centre.dx / pitch).floor();
-  final row = (centre.dy / pitch).floor();
-  final inset = pitch * 0.04;
-  final face = pitch - 2 * inset - pitch * 0.08;
-  return Rect.fromLTWH(col * pitch + inset, row * pitch + inset, face, face);
-}
+/// A numeral's font size on a square of [pitch]: a third of the face a
+/// raised tile once had, so the numerals kept their size when the board
+/// went flat.
+double _numeralSize(double pitch) =>
+    (pitch - 2 * pitch * 0.04 - pitch * 0.08) * 0.34;
 
-double _edgeWidth(double pitch) => math.max(1.0, pitch * 0.035);
+/// Ladders and snakes are drawn in black alone, like a printed board
+/// (owner 2026-12-14): told apart by their shapes, never by a colour.
+const Color _featureInk = GameTheme.tileInk;
 
-/// Two rails either side of the line from [foot] to [top], and a rung about
-/// every half a square along it (one at least): first all of it in the edge
-/// colour, wider, then all of it in the ladder's.
-void _paintLadder(Canvas canvas, Offset foot, Offset top, double pitch) {
+/// Two thin rails either side of the line from [foot] to [top], then close
+/// rungs across them, about every fifth of a square (one at least). With
+/// [grown] under 1 (the board landing) the rails reach only that share of
+/// the way up, and only the rungs they have passed are drawn.
+void _paintLadder(
+  Canvas canvas,
+  Offset foot,
+  Offset top,
+  double pitch, {
+  double grown = 1,
+}) {
   final along = top - foot;
   final length = along.distance;
   if (length == 0) return;
   final normal = Offset(-along.dy, along.dx) / length;
-  final half = normal * (pitch * 0.14);
-  final rungs = math.max(1, (length / (pitch * 0.5)).floor() - 1);
-  final lines = <(Offset, Offset)>[
-    (foot + half, top + half),
-    (foot - half, top - half),
-    for (var i = 1; i <= rungs; i++)
-      (
-        Offset.lerp(foot, top, i / (rungs + 1))! + half,
-        Offset.lerp(foot, top, i / (rungs + 1))! - half,
-      ),
-  ];
-  final core = math.max(2.0, pitch * 0.09);
-  final edge = _edgeWidth(pitch);
-  for (final (width, color) in [
-    (core + 2 * edge, SnakesColors.edge),
-    (core, SnakesColors.ladder),
-  ]) {
-    final paint =
-        Paint()
-          ..color = color
-          ..strokeWidth = width
-          ..strokeCap = StrokeCap.round;
-    for (final (from, to) in lines) {
-      canvas.drawLine(from, to, paint);
-    }
+  final half = normal * (pitch * 0.13);
+  final rails =
+      Paint()
+        ..color = _featureInk
+        ..strokeWidth = math.max(1.0, pitch * 0.05)
+        ..strokeCap = StrokeCap.butt;
+  final reach = Offset.lerp(foot, top, grown)!;
+  canvas
+    ..drawLine(foot + half, reach + half, rails)
+    ..drawLine(foot - half, reach - half, rails);
+  final rungs = math.max(1, (length / (pitch * 0.18)).floor() - 1);
+  final rung =
+      Paint()
+        ..color = _featureInk
+        ..strokeWidth = math.max(1.0, pitch * 0.035)
+        ..strokeCap = StrokeCap.butt;
+  for (var i = 1; i <= rungs; i++) {
+    if (i / (rungs + 1) > grown) break;
+    final at = Offset.lerp(foot, top, i / (rungs + 1))!;
+    canvas.drawLine(at + half, at - half, rung);
   }
 }
 
-/// One curve through [points], head first: in the edge colour, wider, then
-/// in the snake's; then the head, a disc on the first point, with one eye.
+/// A snake along [points], head first: a forked tongue out of the head, a
+/// black body thick at the head and tapering to a point at the tail, the
+/// head a black disc on the first point, and two white eyes.
 void _paintSnake(Canvas canvas, List<Offset> points, double pitch) {
   if (points.length < 2) return;
-  final path = Path()..moveTo(points.first.dx, points.first.dy);
-  for (final point in points.skip(1)) {
-    path.lineTo(point.dx, point.dy);
+  final n = points.length;
+  final head = points.first;
+  // Thinner 2026-12-14 (owner); the head stays wider than the neck.
+  final radius = pitch * 0.13;
+
+  Offset unit(Offset v) => v.distance == 0 ? Offset.zero : v / v.distance;
+  final forward = unit(points[0] - points[1]);
+  final across = Offset(-forward.dy, forward.dx);
+
+  // The tongue, drawn first so the head covers its root.
+  final base = head + forward * (radius * 0.9);
+  final tip = base + forward * (pitch * 0.10);
+  final fork = tip + forward * (pitch * 0.05);
+  canvas.drawPath(
+    Path()
+      ..moveTo(base.dx, base.dy)
+      ..lineTo(tip.dx, tip.dy)
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo((fork + across * (pitch * 0.035)).dx,
+          (fork + across * (pitch * 0.035)).dy)
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo((fork - across * (pitch * 0.035)).dx,
+          (fork - across * (pitch * 0.035)).dy),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..color = _featureInk
+      ..strokeWidth = math.max(1.0, pitch * 0.025)
+      ..strokeCap = StrokeCap.butt,
+  );
+
+  // The body: each point pushed out either side by a half-width that
+  // narrows from the head to nothing at the tail.
+  final left = <Offset>[];
+  final right = <Offset>[];
+  for (var i = 0; i < n; i++) {
+    final s = i / (n - 1);
+    final tangent = unit(points[math.min(i + 1, n - 1)] - points[math.max(i - 1, 0)]);
+    final normal = Offset(-tangent.dy, tangent.dx);
+    final halfWidth = pitch * 0.10 * math.pow(1 - s, 0.6);
+    left.add(points[i] + normal * halfWidth);
+    right.add(points[i] - normal * halfWidth);
   }
-  final body = math.max(3.0, pitch * 0.13);
-  final edge = _edgeWidth(pitch);
-  for (final (width, color) in [
-    (body + 2 * edge, SnakesColors.edge),
-    (body, SnakesColors.snake),
-  ]) {
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..color = color
-        ..strokeWidth = width
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
+  final body = Path()..moveTo(left.first.dx, left.first.dy);
+  for (final point in [...left.skip(1), ...right.reversed]) {
+    body.lineTo(point.dx, point.dy);
+  }
+  body.close();
+  canvas
+    ..drawPath(body, Paint()..color = _featureInk)
+    ..drawCircle(head, radius, Paint()..color = _featureInk);
+
+  // The eyes, a little forward of the head's centre.
+  final eyes = Paint()..color = GameTheme.tile;
+  for (final side in [1.0, -1.0]) {
+    canvas.drawCircle(
+      head + forward * (pitch * 0.035) + across * (pitch * 0.055 * side),
+      pitch * 0.028,
+      eyes,
     );
   }
-  final head = points.first;
-  final radius = pitch * 0.17;
-  canvas.drawCircle(head, radius, Paint()..color = SnakesColors.edge);
-  canvas.drawCircle(
-    head,
-    math.max(0.0, radius - edge),
-    Paint()..color = SnakesColors.snake,
-  );
-  canvas.drawCircle(head, pitch * 0.04, Paint()..color = SnakesColors.edge);
 }
 
 /// How many points a snake's curve is drawn through.
@@ -247,7 +339,8 @@ TextStyle _numeralStyle(double size, TextStyle family) => TextStyle(
   fontFamilyFallback: family.fontFamilyFallback,
   color: GameTheme.tileInk,
   fontSize: size,
-  fontWeight: FontWeight.w700,
+  // Plain, like a printed board (owner 2026-12-14).
+  fontWeight: FontWeight.w400,
   height: 1.0,
 );
 
@@ -276,7 +369,13 @@ class SnakesTileBoard extends StatefulWidget {
     this.burstAt,
     this.burst = 0,
     this.burstColor = SnakesColors.ladder,
+    this.intro,
   });
+
+  /// The board landing: one run from 0 to 1, see [SnakesBoardIntro]. Null,
+  /// or at 1: the board at rest. The owner runs it (and skips it under
+  /// Reduce Motion).
+  final Animation<double>? intro;
 
   final SnakesBoard board;
 
@@ -357,8 +456,7 @@ class _SnakesTileBoardState extends State<SnakesTileBoard> {
     if (identical(kept, _numerals) && setEquals(kept.keys.toSet(), wanted)) {
       return _numerals;
     }
-    final face = pitch - 2 * pitch * 0.04 - pitch * 0.08;
-    final style = _numeralStyle(face * 0.34, family);
+    final style = _numeralStyle(_numeralSize(pitch), family);
     final next = <int, TextPainter>{
       for (final square in wanted)
         square:
@@ -418,18 +516,26 @@ class _SnakesTileBoardState extends State<SnakesTileBoard> {
                         board: widget.board,
                         pitch: pitch,
                         numerals: numerals,
+                        intro: widget.intro,
                       ),
                     ),
                   ),
                 ),
                 Positioned.fill(
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      painter: _TokensPainter(
-                        mine: widget.mine.clamp(0, kSnakesCells),
-                        theirs: widget.theirs.clamp(0, kSnakesCells),
-                        moving: widget.moving,
-                        pitch: pitch,
+                  // The tokens come last as the board lands; at rest the
+                  // fade is whole and costs nothing.
+                  child: FadeTransition(
+                    opacity: (widget.intro ?? kAlwaysCompleteAnimation).drive(
+                      CurveTween(curve: SnakesBoardIntro.tokens),
+                    ),
+                    child: RepaintBoundary(
+                      child: CustomPaint(
+                        painter: _TokensPainter(
+                          mine: widget.mine.clamp(0, kSnakesCells),
+                          theirs: widget.theirs.clamp(0, kSnakesCells),
+                          moving: widget.moving,
+                          pitch: pitch,
+                        ),
                       ),
                     ),
                   ),
@@ -467,65 +573,107 @@ class _StillPainter extends CustomPainter {
     required this.board,
     required this.pitch,
     required this.numerals,
-  });
+    this.intro,
+  }) : super(repaint: intro);
 
   final SnakesBoard board;
   final double pitch;
   final Map<int, TextPainter> numerals;
+
+  /// The board landing; null or at 1: at rest.
+  final Animation<double>? intro;
 
   @override
   void paint(Canvas canvas, Size size) {
     SnakesTileBoard.debugStillPaints++;
     if (pitch <= 0) return;
     final board = Size.square(pitch * kSnakesPerRow);
-    _paintTiles(canvas, pitch, kSnakesPerRow);
+    // Landing: every piece asks how far in it is. At rest (no run, or a run
+    // at its end) every answer is "all of it" and nothing below differs
+    // from a board that never moved: no clip, no save.
+    final t = intro?.value ?? 1.0;
+    final landing = t < 1;
+    _paintTiles(
+      canvas,
+      pitch,
+      kSnakesPerRow,
+      ruled: landing ? (i) => SnakesBoardIntro.ruled(t, i) : null,
+    );
 
     bool onBoard(int square) => square >= 1 && square <= kSnakesCells;
-    for (final MapEntry(key: foot, value: top) in this.board.ladders.entries) {
+    final ladders = this.board.ladders.entries.toList();
+    for (final (i, MapEntry(key: foot, value: top)) in ladders.indexed) {
       if (!onBoard(foot) || !onBoard(top)) continue;
+      final grown =
+          landing ? SnakesBoardIntro.grown(t, i, ladders.length) : 1.0;
+      if (grown <= 0) continue;
       _paintLadder(
         canvas,
         snakesCellCentre(foot, board),
         snakesCellCentre(top, board),
         pitch,
+        grown: grown,
       );
     }
-    for (final MapEntry(key: head, value: tail) in this.board.snakes.entries) {
+    // A snake crawling in is under the bottom edge at first: kept to the
+    // board, so it comes out of the edge and never crosses the frame.
+    if (landing) {
+      canvas
+        ..save()
+        ..clipRect(Offset.zero & board);
+    }
+    final snakes = this.board.snakes.entries.toList();
+    for (final (i, MapEntry(key: head, value: tail)) in snakes.indexed) {
       if (!onBoard(head) || !onBoard(tail) || head == tail) continue;
-      _paintSnake(canvas, [
-        for (var i = 0; i < _snakeSamples; i++)
+      final crawled =
+          landing ? SnakesBoardIntro.crawled(t, i, snakes.length) : 1.0;
+      if (crawled <= 0) continue;
+      final points = [
+        for (var k = 0; k < _snakeSamples; k++)
           snakesFeaturePoint(
             SnakesFeatureMotion(
               from: head,
               to: tail,
-              progress: i / (_snakeSamples - 1),
+              progress: k / (_snakeSamples - 1),
               movement: SnakesMovement.snake,
             ),
             board,
           ),
-      ], pitch);
+      ];
+      _paintSnake(
+        canvas,
+        crawled < 1 ? snakesCrawling(points, crawled, board) : points,
+        pitch,
+      );
     }
+    if (landing) canvas.restore();
 
     // The numerals last, each on a plate of the tile's white the size of its
     // ink and a pixel more: a ladder or snake passing its corner never cuts
     // one down to another number.
     for (final MapEntry(key: square, value: numeral) in numerals.entries) {
-      final face = _faceAround(snakesCellCentre(square, board), pitch);
-      final fontSize = face.width * 0.34;
+      if (landing && !SnakesBoardIntro.numbered(t, square)) continue;
+      final centre = snakesCellCentre(square, board);
+      final cell = Rect.fromLTWH(
+        (centre.dx / pitch).floor() * pitch,
+        (centre.dy / pitch).floor() * pitch,
+        pitch,
+        pitch,
+      );
+      final fontSize = _numeralSize(pitch);
       final baseline = numeral.computeDistanceToActualBaseline(
         TextBaseline.alphabetic,
       );
-      // The digits' ink, not the text box, has its top left there.
-      final inkTop = face.top + face.width * 0.08;
-      final at = Offset(
-        face.left + face.width * 0.10,
-        inkTop - (baseline - _digitHeight * fontSize),
-      );
+      // At the square's bottom left, like a printed board (owner
+      // 2026-12-14): the digits sit on a line pitch * 0.08 above the
+      // square's bottom, pitch * 0.08 in from its left.
+      final inkBottom = cell.bottom - pitch * 0.08;
+      final at = Offset(cell.left + pitch * 0.08, inkBottom - baseline);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(
             at.dx,
-            inkTop,
+            inkBottom - _digitHeight * fontSize,
             numeral.width,
             _digitHeight * fontSize,
           ).inflate(1),
@@ -540,9 +688,41 @@ class _StillPainter extends CustomPainter {
   @override
   bool shouldRepaint(_StillPainter old) =>
       old.pitch != pitch ||
+      !identical(old.intro, intro) ||
       !identical(old.numerals, numerals) ||
       !mapEquals(old.board.ladders, board.ladders) ||
       !mapEquals(old.board.snakes, board.snakes);
+}
+
+/// The board's thick frame, like a chess or ludo board's (owner 2026-12-14):
+/// a thin white rim, so it stands off the dark game background, then a
+/// black band, then [child] (the squares) inside, square-cornered. Takes
+/// the largest square it is given; the squares get that less the band on
+/// each side, so their geometry is their own and nothing inside changes.
+class SnakesBoardFrame extends StatelessWidget {
+  const SnakesBoardFrame({super.key, required this.child, this.intro});
+
+  final Widget child;
+
+  /// The board landing ([SnakesBoardIntro]): the frame scales up and fades
+  /// in first. Null, or at 1: at rest.
+  final Animation<double>? intro;
+
+  /// The white rim's width, inside the band's.
+  static const double rim = GameBoardFrame.rim;
+
+  /// The whole border, rim included, on a board [side] wide: see
+  /// [GameBoardFrame.thickness] (the squares keep the 280 a small phone
+  /// needs).
+  static double thickness(double side) => GameBoardFrame.thickness(side);
+
+  /// The platform's printed frame (lifted there for Chess, 2026-12-14).
+  @override
+  Widget build(BuildContext context) => GameBoardFrame(
+    intro: intro,
+    introCurve: SnakesBoardIntro.frame,
+    child: child,
+  );
 }
 
 /// The two tokens: the partner's, the viewer's, then the one in motion.
@@ -604,16 +784,18 @@ class _TokensPainter extends CustomPainter {
     if (inMotion?.mine != false) paintAtRest(theirs, false);
     if (inMotion?.mine != true) paintAtRest(mine, true);
     if (inMotion != null) {
+      // Hopping square to square, climbing its ladder, or sliding through
+      // its snake (and smaller while inside it): owner 2026-12-14.
       _paintToken(
         canvas,
         _keepInside(
-          snakesFeaturePoint(inMotion.motion, board),
+          snakesTokenPoint(inMotion.motion, board),
           inMotion.mine,
           pitch,
           board,
         ),
         mine: inMotion.mine,
-        pitch: pitch,
+        pitch: pitch * snakesTokenScale(inMotion.motion),
       );
     }
   }

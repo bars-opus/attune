@@ -113,26 +113,34 @@ class SnakesMoveTimes {
     required this.climb,
   });
 
-  /// Each through [GameMotion.of]: the tumble's [lead] (what is left of
-  /// [SnakesTiming.tumbleMin] since the tap, held to 0 to 600 ms; zero for
-  /// the partner's move), [GameMotion.press] a square,
-  /// [SnakesTiming.featurePause] before a feature and [GameMotion.burst]
-  /// along it. All zero under reduce motion.
+  /// Each through [GameMotion.of]: the tumble's [lead] (what is left of the
+  /// throw's tumble since the die was let go, held to 0 to [most]; zero for
+  /// the partner's move), [SnakesTiming.step] a square,
+  /// [SnakesTiming.featurePause] before a feature and, along it,
+  /// [SnakesTiming.featureFor] the ladder or snake of [path] (the shortest
+  /// one's when no path is given). All zero under reduce motion.
   factory SnakesMoveTimes.of(
     BuildContext context, {
     Duration lead = Duration.zero,
+    Duration most = SnakesTiming.tumbleMin,
+    SnakesMovePath? path,
   }) {
     final held =
         lead < Duration.zero
             ? Duration.zero
-            : lead > SnakesTiming.tumbleMin
-            ? SnakesTiming.tumbleMin
+            : lead > most
+            ? most
             : lead;
     return SnakesMoveTimes(
       lead: GameMotion.of(context, held),
-      step: GameMotion.of(context, GameMotion.press),
+      step: GameMotion.of(context, SnakesTiming.step),
       pause: GameMotion.of(context, SnakesTiming.featurePause),
-      climb: GameMotion.of(context, GameMotion.burst),
+      climb: GameMotion.of(
+        context,
+        path == null
+            ? SnakesTiming.featureFor(1, 1)
+            : SnakesTiming.featureFor(path.rolledTo, path.landsOn),
+      ),
     );
   }
 

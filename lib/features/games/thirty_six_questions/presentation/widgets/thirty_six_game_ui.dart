@@ -139,6 +139,82 @@ class ThirtySixQuestionCard extends StatelessWidget {
   }
 }
 
+/// The question laid down (owner 2026-12-14): 36 Questions' own deal, not
+/// the other games'. Slow and quiet, like a letter set on the table: it
+/// comes in from a little below, turned a touch, and settles flat. No
+/// bounce; nothing else on the screen moves. Once, as it first shows; under
+/// Reduce Motion it is simply there.
+class ThirtySixLaidDown extends StatefulWidget {
+  const ThirtySixLaidDown({super.key, required this.child});
+
+  final Widget child;
+
+  /// Slower than the games' [GameMotion.enter]: this game is not in a hurry.
+  static const Duration length = Duration(milliseconds: 680);
+
+  @override
+  State<ThirtySixLaidDown> createState() => _ThirtySixLaidDownState();
+}
+
+class _ThirtySixLaidDownState extends State<ThirtySixLaidDown>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: ThirtySixLaidDown.length,
+    value: 1,
+  );
+  late final Animation<double> _settle = CurvedAnimation(
+    parent: _clock,
+    curve: Curves.easeOutCubic,
+  );
+  late final Animation<double> _show = CurvedAnimation(
+    parent: _clock,
+    curve: const Interval(0, 0.6, curve: Curves.easeOut),
+  );
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (!MediaQuery.disableAnimationsOf(context)) _clock.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _clock,
+      child: widget.child,
+      builder: (context, child) {
+        final away = 1 - _settle.value;
+        return Opacity(
+          key: const Key('thirty-six-laid-down'),
+          opacity: _show.value,
+          child: Transform(
+            key: const Key('thirty-six-laid-down-move'),
+            alignment: Alignment.center,
+            transform:
+                away == 0
+                    ? Matrix4.identity()
+                    : (Matrix4.identity()
+                      ..translate(0.0, 28 * away)
+                      ..rotateZ(-0.03 * away)
+                      ..scale(1 - 0.03 * away)),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// One person's answer on a dark panel: [label] over [text]; [muted] for a
 /// line that is not an answer.
 class ThirtySixAnswerPanel extends StatelessWidget {
@@ -310,5 +386,109 @@ mixin ThirtySixLegacyRoute<T extends ConsumerStatefulWidget>
         context,
       ).pushReplacementNamed('thirtySixSession', extra: legacySessionId);
     });
+  }
+}
+
+/// The old question set aside (owner 2026-12-14; restored 2026-12-16): a
+/// copy of the card on the app's top overlay lifts away from where it lay
+/// ([from], on [overlay]), up and a little left, turning a touch and
+/// fading, while the next screen comes in under it. The caller takes the
+/// overlay and the place before the write, checks Reduce Motion, and calls
+/// this only once the write has landed.
+void showThirtySixCardLeaving(
+  OverlayState overlay, {
+  required Rect from,
+  required String question,
+  required ThemeData theme,
+}) {
+  if (!overlay.mounted) return;
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder:
+        (context) => _ThirtySixCardLeaving(
+          from: from,
+          question: question,
+          theme: theme,
+          onDone: () {
+            entry.remove();
+            entry.dispose();
+          },
+        ),
+  );
+  overlay.insert(entry);
+}
+
+class _ThirtySixCardLeaving extends StatefulWidget {
+  const _ThirtySixCardLeaving({
+    required this.from,
+    required this.question,
+    required this.theme,
+    required this.onDone,
+  });
+
+  final Rect from;
+  final String question;
+  final ThemeData theme;
+  final VoidCallback onDone;
+
+  /// As the architecture note has it: a little quicker than laying down.
+  static const Duration length = Duration(milliseconds: 560);
+
+  @override
+  State<_ThirtySixCardLeaving> createState() => _ThirtySixCardLeavingState();
+}
+
+class _ThirtySixCardLeavingState extends State<_ThirtySixCardLeaving>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: _ThirtySixCardLeaving.length,
+  )..forward().whenCompleteOrCancel(() {
+    if (mounted) widget.onDone();
+  });
+  late final Animation<double> _lift = CurvedAnimation(
+    parent: _clock,
+    curve: Curves.easeInCubic,
+  );
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned.fromRect(
+      rect: widget.from,
+      child: IgnorePointer(
+        child: Theme(
+          data: widget.theme,
+          child: AnimatedBuilder(
+            animation: _clock,
+            builder: (context, child) {
+              final t = _lift.value;
+              return Opacity(
+                opacity: (1 - _clock.value).clamp(0.0, 1.0),
+                child: Transform(
+                  alignment: Alignment.center,
+                  transform:
+                      Matrix4.identity()
+                        ..translate(-18.0 * t, -42.0 * t)
+                        ..rotateZ(-0.035 * t)
+                        ..scale(1 - 0.03 * t),
+                  child: child,
+                ),
+              );
+            },
+            child: Material(
+              key: const Key('thirty-six-card-leaving'),
+              type: MaterialType.transparency,
+              child: ThirtySixQuestionCard(question: widget.question),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

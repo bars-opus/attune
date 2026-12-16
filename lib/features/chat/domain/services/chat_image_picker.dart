@@ -206,7 +206,13 @@ class ChatImagePicker {
       throw const ChatImagePickException(ChatImagePickFailure.unreadable);
     }
     if (picked == null) return null;
+    return _stage(picked);
+  }
 
+  /// Copies one picked photo into the chat's own folder, ready for the
+  /// preparer. Throws [ChatImagePickException] (unreadable), with nothing
+  /// left staged.
+  Future<String> _stage(XFile picked) async {
     String? target;
     try {
       final dir = await _ownedFolder(folderName);
@@ -216,11 +222,13 @@ class ChatImagePicker {
         Directory(p.join(p.dirname(dir.path), preparedFolderName)),
       ]);
       final extension = p.extension(picked.path);
-      target = p.join(
-        dir.path,
-        'pick_${_clock().microsecondsSinceEpoch}'
-        '${extension.isEmpty ? '.jpg' : extension}',
-      );
+      final stamp = _clock().microsecondsSinceEpoch;
+      final suffix = extension.isEmpty ? '.jpg' : extension;
+      target = p.join(dir.path, 'pick_$stamp$suffix');
+      // Several photos staged in the same instant each keep their own file.
+      for (var n = 1; File(target!).existsSync(); n++) {
+        target = p.join(dir.path, 'pick_${stamp}_$n$suffix');
+      }
       await picked.saveTo(target);
       // A copy may carry the source's timestamp; the sweep ages from now.
       await File(target).setLastModified(_clock());
@@ -234,6 +242,97 @@ class ChatImagePicker {
       await _dropPluginCopy(picked.path, target);
       throw const ChatImagePickException(ChatImagePickFailure.unreadable);
     }
+  }
+
+  /// Copies a picked document (ChatFilePicker) into the chat's own folder,
+  /// as a photo is staged: the same stale sweep, sign-out wipe and
+  /// ownership rules, so a file queued offline still sends after a restart.
+  /// The copy keeps [extension]; its name is the picker's to keep. Throws
+  /// [ChatImagePickException] (unreadable), with nothing left staged.
+  Future<String> stageDocument(String sourcePath, String extension) async {
+    String? target;
+    try {
+      final dir = await _ownedFolder(folderName);
+      await _sweepStale([
+        dir,
+        Directory(p.join(p.dirname(dir.path), preparedFolderName)),
+      ]);
+      final stamp = _clock().microsecondsSinceEpoch;
+      target = p.join(dir.path, 'doc_$stamp.$extension');
+      for (var n = 1; File(target!).existsSync(); n++) {
+        target = p.join(dir.path, 'doc_${stamp}_$n.$extension');
+      }
+      await File(sourcePath).copy(target);
+      await File(target).setLastModified(_clock());
+      if (await File(target).length() <= 0) {
+        throw const FileSystemException('empty pick');
+      }
+      return target;
+    } catch (_) {
+      if (target != null) await _deleteQuietly(target);
+      throw const ChatImagePickException(ChatImagePickFailure.unreadable);
+    }
+  }
+
+  /// Photos and videos together, several at once, from the phone's own
+  /// gallery (owner 2026-12-11, as WhatsApp and iMessage do). Each photo is
+  /// staged as [pickFromGallery] stages one; a video is handed over as the
+  /// plugin gives it, as the single video pick always did. Empty when the
+  /// person backed out. A photo that can't be read is left out and counted
+  /// in [ChatMediaPick.skipped]; throws [ChatImagePickException] only when
+  /// the gallery itself can't be opened.
+  Future<ChatMediaPick> pickMediaFromGallery({int limit = maxMediaPick}) async {
+    final List<XFile> picked;
+    try {
+      picked = await _picker.pickMultipleMedia(
+        limit: limit,
+        // As [_pickOriginal]: no size, so the preparer gets the original.
+        imageQuality: _isIOS ? 92 : null,
+        requestFullMetadata: false,
+      );
+    } on PlatformException catch (error) {
+      if (error.code == 'already_active') return const ChatMediaPick([]);
+      throw ChatImagePickException(
+        error.code.contains('access_denied')
+            ? ChatImagePickFailure.accessDenied
+            : ChatImagePickFailure.unreadable,
+      );
+    } catch (_) {
+      throw const ChatImagePickException(ChatImagePickFailure.unreadable);
+    }
+    final items = <ChatPickedMedia>[];
+    var skipped = 0;
+    // A gallery that ignores the limit (an older Android) still sends no
+    // more than [limit].
+    for (final file in picked.take(limit)) {
+      if (isVideoPick(file)) {
+        items.add(ChatPickedMedia(path: file.path, isVideo: true));
+        continue;
+      }
+      try {
+        items.add(ChatPickedMedia(path: await _stage(file), isVideo: false));
+      } on ChatImagePickException {
+        skipped++;
+      }
+    }
+    for (final extra in picked.skip(limit)) {
+      await _dropPluginCopy(extra.path, null);
+    }
+    return ChatMediaPick(items, skipped: skipped);
+  }
+
+  /// The most photos and videos sent at once.
+  static const int maxMediaPick = 10;
+
+  /// Whether a gallery pick is a video: by its type when the platform
+  /// gives one, else by its extension.
+  @visibleForTesting
+  static bool isVideoPick(XFile file) {
+    final mime = file.mimeType;
+    if (mime != null && mime.isNotEmpty) return mime.startsWith('video/');
+    return const {
+      '.mp4', '.mov', '.m4v', '.3gp', '.webm', '.mkv', '.avi', '.hevc',
+    }.contains(p.extension(file.path).toLowerCase());
   }
 
   Future<XFile?> _pickOriginal() {
@@ -448,3 +547,20 @@ final chatImagePickerProvider = Provider<ChatImagePicker>(
     },
   ),
 );
+
+/// One photo or video from [ChatImagePicker.pickMediaFromGallery].
+class ChatPickedMedia {
+  const ChatPickedMedia({required this.path, required this.isVideo});
+
+  final String path;
+  final bool isVideo;
+}
+
+/// What a photos-and-videos pick gave: the items in the order chosen, and
+/// how many photos couldn't be read.
+class ChatMediaPick {
+  const ChatMediaPick(this.items, {this.skipped = 0});
+
+  final List<ChatPickedMedia> items;
+  final int skipped;
+}

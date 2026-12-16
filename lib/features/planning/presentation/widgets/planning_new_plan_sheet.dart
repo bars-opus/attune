@@ -13,6 +13,7 @@
 // back arrow goes a step back. Skip sits under the question and makes the
 // plan from the template as it is. The server fills the plan from the
 // answer in the same create call.
+import 'package:attune/features/planning/domain/planning_title_hint.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/dictation/dictation_machine.dart'
     show DictationStopReason;
@@ -326,8 +327,13 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
     final steps = <SheetStep>[
       SheetStep(
         id: 'title',
-        title: 'New plan',
-        tall: true,
+        // No title on the first step (owner 2026-12-12): the sheet opens
+        // from New plan, so it says itself.
+        title: '',
+        // As tall as the title and the template choice, with the keyboard's
+        // room under them from the start, like the chat's plan caption
+        // (owner 2026-12-12): the keyboard never changes its height.
+        keyboardRoom: true,
         onNext: _titleNext,
         child: _titlePage(context),
       ),
@@ -378,6 +384,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
             id: st.id,
             title: st.title,
             tall: st.tall,
+            keyboardRoom: st.keyboardRoom,
             onNext: st.onNext,
             onArrive: st.onArrive,
             actionLabel: i == last && !waitsForKind ? 'Create' : 'Next',
@@ -396,8 +403,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
         dictation: true,
         autofocus: true,
         label: 'Title',
-        hintText:
-            widget.templateKey == 'events' ? "Ama's 30th" : 'Lisbon in May',
+        // An example that fits this kind of plan (owner 2026-12-12).
+        hintText: planningTitleHint(widget.templateKey),
         labelColor: Theme.of(
           context,
         ).colorScheme.onSurface.withValues(alpha: 0.6),

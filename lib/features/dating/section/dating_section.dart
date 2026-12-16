@@ -11,6 +11,11 @@
 // /dating/away (Me has no FLAG_SECURE or capture cover).
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/app/documentations/user_manual/data/dating_mode_docs.dart';
+import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
+import 'package:attune/core/utils/bottom_sheet_utils.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/line_with_read_more.dart';
 import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/utils/constants.dart';
@@ -33,6 +38,7 @@ import 'package:attune/features/dating/report/restricted_screen.dart'
 import 'package:attune/features/dating/routes/dating_routes.dart';
 import 'package:attune/features/dating/routes/dating_setup_steps.dart'
     show datingStepLocation;
+import 'package:attune/features/dating/section/dating_faces_art.dart';
 import 'package:attune/features/dating/section/dating_why_sheet.dart';
 import 'package:attune/features/dating/setup/dating_list_names.dart';
 import 'package:attune/features/dating/verify/dating_reverify_line.dart';
@@ -375,14 +381,38 @@ class _DatingSectionState extends ConsumerState<DatingSection>
         );
       case DatingHomeState.notStarted:
         return _SectionCard(
-          title: loc.flow_slotDatingTitle,
-          lines: [loc.dating_sectionNotStarted],
+          centered: true,
+          // In one card again (owner 2026-12-16).
+          // Taller than the other states' cards (owner 2026-12-15).
+          vertical: Spacing.xl,
+          // Three drawn faces over the heading (owner 2026-12-15).
+          art: const DatingFacesArt(),
+          title: loc.flow_slotReadyToDate,
+          lead: LineWithReadMore(
+            line: loc.flow_slotDatingHow,
+            ownLine: true,
+            textAlign: TextAlign.center,
+            onReadMore: () => BottomSheetUtils.showDocumentationBottomSheet<
+              void
+            >(
+              context: context,
+              showButtons: false,
+              widget: DocumentationTabView(module: DatingModeDocs()),
+            ),
+          ),
           children: [
             FlowPrimaryButton(
               label: loc.flow_slotSetUp,
               onPressed: () => context.push(DatingPaths.step('how')),
             ),
-            notReady,
+            // The outlined twin of the button above (owner 2026-12-15).
+            FlowSecondaryButton(
+              label: loc.flow_slotNotReady,
+              textStyle: Theme.of(context).textTheme.labelLarge,
+              onPressed: _notReady,
+            ),
+            // Room under "Not ready?" (owner 2026-12-16).
+            const SizedBox(height: Spacing.lg),
             if (settings != null) settings,
           ],
         );
@@ -804,7 +834,27 @@ class _SectionCard extends StatelessWidget {
     this.lines = const [],
     this.children = const [],
     this.onTap,
+    this.centered = false,
+    this.vertical = Spacing.lg,
+    this.lead,
+    this.bare = false,
+    this.art,
   });
+
+  /// A picture over the heading (decorative: it brings no semantics).
+  final Widget? art;
+
+  /// No card around it: it sits on the page.
+  final bool bare;
+
+  /// The card's top and bottom padding.
+  final double vertical;
+
+  /// A line under the heading that is more than text (Read more).
+  final Widget? lead;
+
+  /// The heading and its lines centred (owner 2026-12-15: Set up Dating).
+  final bool centered;
 
   final String title;
   final List<String> lines;
@@ -814,27 +864,40 @@ class _SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Spacing.md),
-      child: Card(
-        margin: EdgeInsets.zero,
-        elevation: 0,
-        clipBehavior: Clip.antiAlias,
-        color: theme.colorScheme.surfaceContainerLow,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(Spacing.md),
-            child: Column(
+    final padding = EdgeInsets.symmetric(
+      horizontal: Spacing.lg,
+      vertical: vertical,
+    );
+    final body = Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (art != null) ...[
+                  // Room above the heads, inside the card (owner
+                  // 2026-12-16).
+                  Padding(
+                    padding: const EdgeInsets.only(top: Spacing.lg),
+                    child: art!,
+                  ),
+                  const SizedBox(height: Spacing.md),
+                ],
                 Semantics(
                   header: true,
                   child: Text(
                     title,
-                    style: theme.textTheme.titleMedium?.copyWith(
+                    textAlign: centered ? TextAlign.center : null,
+                    // Centred, it is 34 (owner 2026-12-16; was the Me
+                    // title's size, 2026-12-15).
+                    style: (centered
+                            ? theme.textTheme.headlineSmall?.copyWith(
+                              fontSize: 34,
+                              height: 1.1,
+                            )
+                            : theme.textTheme.titleMedium)
+                        ?.copyWith(
                       color: theme.colorScheme.onSurface,
-                      fontWeight: FontWeight.w600,
+                      // Bold when centred (owner 2026-12-16).
+                      fontWeight:
+                          centered ? FontWeight.bold : FontWeight.w600,
                     ),
                   ),
                 ),
@@ -842,20 +905,42 @@ class _SectionCard extends StatelessWidget {
                   const SizedBox(height: Spacing.xs),
                   Text(
                     line,
+                    textAlign: centered ? TextAlign.center : null,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
-                for (final child in children) ...[
+                if (lead != null) ...[
                   const SizedBox(height: Spacing.sm),
+                  lead!,
+                ],
+                for (final (i, child) in children.indexed) ...[
+                  // A larger gap between Read more and the first button
+                  // (owner 2026-12-16).
+                  SizedBox(
+                    height: i == 0 && lead != null ? Spacing.lg : Spacing.sm,
+                  ),
                   child,
                 ],
               ],
-            ),
-          ),
-        ),
-      ),
+            );
+    // Bare on the page (owner 2026-12-15: Ready to meet someone?).
+    // Its own node, as the card is, so the section's "Dating" region keeps
+    // its label.
+    if (bare) {
+      return Semantics(
+        container: true,
+        child: Padding(padding: padding, child: body),
+      );
+    }
+    // The curved white card of the homes (owner 2026-12-15).
+    return CardInkWell(
+      borderRadius: BorderRadiusTokens.floatingNavAll,
+      onTap: onTap,
+      enableFeedback: onTap != null,
+      padding: padding,
+      child: body,
     );
   }
 }

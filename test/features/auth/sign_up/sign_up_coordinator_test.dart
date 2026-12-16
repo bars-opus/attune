@@ -217,6 +217,38 @@ void main() {
     expect(rig.gateway.calls.last.$1, 'record_eula_acceptance');
   });
 
+  test('a half-made account (a row from an unfinished sign-up, no date of '
+      'birth yet) keeps the typed name and date and finishes as new '
+      '(owner 2026-12-15)', () async {
+    final rig = _Rig(
+      prefs,
+      home: FakeAccountGateway.account(
+        needs: ['consent', 'birth_date', 'name', 'path'],
+      ),
+    );
+    final c = await throughCode(rig);
+    final outcome = await c.verify('123456');
+    expect(outcome, isA<VerifiedNew>());
+    expect((outcome as VerifiedNew).next, SignUpStepId.consent);
+    expect(c.draft.name, 'Ɛsi');
+    expect(c.draft.birthDate, _adult);
+
+    expect(await c.complete(), CompleteOutcome.done);
+    expect(rig.gateway.count('complete_sign_up'), 1);
+  });
+
+  test('a full account that only owes consent is still "Welcome back"',
+      () async {
+    final rig = _Rig(
+      prefs,
+      home: FakeAccountGateway.account(needs: ['consent', 'path']),
+      name: 'Kofi Mensah',
+    );
+    final c = await throughCode(rig);
+    expect(await c.verify('123456'), isA<VerifiedExisting>());
+    expect(rig.gateway.count('complete_sign_up'), 0);
+  });
+
   test('a stored phone number is never used as a first name', () async {
     final rig = _Rig(
       prefs,

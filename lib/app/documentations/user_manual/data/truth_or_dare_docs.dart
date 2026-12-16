@@ -32,24 +32,24 @@ class TruthOrDareDocs implements DocumentationModule {
     ManualSection(
       id: 'tod_how_it_works',
       title: 'How it works',
-      subtitle: 'The app decides — not you',
+      subtitle: 'You choose the envelope',
       icon: Icons.style_outlined,
       category: 'Truth or Dare',
       order: 1,
       contents: [
         ManualContent(
           id: 'tod_intro',
-          title: 'The card decides',
+          title: 'Choose an envelope',
           numberPrefix: '1',
           content:
-              'Each round, you tap a face-down card. The app then randomly picks Truth or Dare for you — a genuine 50/50 chance, with no way to choose or re-roll. That unpredictability is the whole point: no more always picking Truth to play it safe.',
+              'On your turn you see two envelopes, Truth and Dare, and you choose one. It opens to your question or your dare, and your partner watches it open on their phone at the same moment.',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_turns',
           title: 'Taking turns',
           content:
-              'You and your partner alternate — one of you gets a card, completes it, then it\'s the other\'s turn. Ten rounds make up a full session, about 15 minutes.',
+              'Whoever accepted the invite goes first, and then you take turns. Ten rounds make up a full game, which takes about 15 minutes.',
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -65,7 +65,7 @@ class TruthOrDareDocs implements DocumentationModule {
           id: 'tod_dare',
           title: 'If you get a Dare',
           content:
-              'You\'ll see an instruction to complete in real life. Once you\'ve done it, tap "Done" — your partner sees that you completed it, not a video or photo proof.',
+              'You\'ll see something to do in real life. Once you\'ve done it, tap Done, and your partner confirms it with Yes, they did it, or Not yet. A dare your partner hasn\'t confirmed stays open, and you can tap Done again once you\'ve done it.',
           numberPrefix: '4',
           type: ManualContentType.text,
         ),
@@ -73,7 +73,7 @@ class TruthOrDareDocs implements DocumentationModule {
           id: 'tod_reading',
           title: 'One answers, the other reads',
           content:
-              'Only the player whose card it is answers. The other reads the result and taps Next round, and until then the one who answered sees that their partner is reading it.',
+              'Only the player whose turn it is answers a truth. The other reads the answer and taps Next round, and until then the one who answered sees that their partner is reading it.',
           numberPrefix: '5',
           type: ManualContentType.text,
         ),
@@ -123,24 +123,6 @@ class TruthOrDareDocs implements DocumentationModule {
           content:
               'Your prompts holds the truths and dares you write yourself. Past games lists your finished games.',
           numberPrefix: '2',
-          type: ManualContentType.text,
-        ),
-      ],
-    ),
-    ManualSection(
-      id: 'tod_skip',
-      title: 'The swap',
-      subtitle: 'A dare you\'d rather not do',
-      icon: Icons.skip_next_outlined,
-      category: 'Truth or Dare',
-      order: 3,
-      contents: [
-        ManualContent(
-          id: 'tod_swap_what',
-          title: 'Once a game, swap a dare for a truth',
-          content:
-              'Once a game, each of you can swap a dare for a truth. On a dare, tap Swap this for a truth. Once you\'ve used it, a dare tells you "You have used your swap for this game."',
-          numberPrefix: '1',
           type: ManualContentType.text,
         ),
       ],
@@ -231,15 +213,15 @@ class TruthOrDareDocs implements DocumentationModule {
         id: 'faq_tod_choose_type',
         question: 'Can I choose Truth or Dare myself?',
         answer:
-            'No — the app picks randomly, 50/50, every time you tap the card. That\'s intentional: it removes the easy habit of always picking Truth and keeps things genuinely surprising.',
+            'Yes. On your turn you choose the Truth envelope or the Dare envelope, and it opens to a question or a dare in the game\'s tone.',
         category: 'Truth or Dare',
         order: 1,
       ),
       FAQModel(
-        id: 'faq_tod_skip_count',
-        question: 'How many swaps do I get?',
+        id: 'faq_tod_dare_confirm',
+        question: 'What happens after I tap Done on a dare?',
         answer:
-            'One each, once a game. A swap can only be used on a dare, and it gives you a truth instead.',
+            'Your partner is asked whether you did it. If they tap Yes, they did it, the game moves on to their turn. If they tap Not yet, the dare stays open until you tap Done again.',
         category: 'Truth or Dare',
         order: 2,
       ),
@@ -263,7 +245,7 @@ class TruthOrDareDocs implements DocumentationModule {
         id: 'faq_tod_dare_proof',
         question: 'Do I need to send proof I completed a Dare?',
         answer:
-            'No. You just tap "Done" once you\'ve completed it in real life. Your partner sees a completion confirmation, not a required photo or video.',
+            'No. You tap Done once you\'ve done it in real life, and your partner, who was there, confirms it. No photo or video is needed.',
         category: 'Truth or Dare',
         order: 5,
       ),

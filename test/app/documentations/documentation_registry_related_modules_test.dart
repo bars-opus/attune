@@ -3,7 +3,7 @@ import 'package:attune/app/documentations/user_manual/data/manual_documentation_
 
 void main() {
   group('DocumentationRegistry.getRelatedModuleIds', () {
-    test('returns the five games for "games"', () {
+    test('returns the seven games for "games"', () {
       expect(
         DocumentationRegistry.getRelatedModuleIds('games'),
         [
@@ -12,12 +12,14 @@ void main() {
           'thirtySixQuestions',
           'wordHunt',
           'snakesAndLadders',
+          'chess',
+          'pool',
         ],
       );
     });
 
     test(
-      'Word Hunt and Snakes and Ladders are topics, and Paint Ball is not listed while it is coming soon',
+      'Word Hunt, Snakes and Ladders, Chess and Pool are topics, and Paint Ball is not listed while it is coming soon',
       () {
         final ids = [
           for (final module in DocumentationRegistry.getAllModules()) module.id,
@@ -27,6 +29,8 @@ void main() {
         expect(ids, contains('games'));
         expect(ids, contains('wordHunt'));
         expect(ids, contains('snakesAndLadders'));
+        expect(ids, contains('chess'));
+        expect(ids, contains('pool'));
         expect(ids, isNot(contains('paintBall')));
       },
     );

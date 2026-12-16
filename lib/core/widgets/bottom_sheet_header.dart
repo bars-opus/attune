@@ -26,6 +26,19 @@ class BottomSheetHeader extends StatelessWidget {
   /// decides it: a plain "Done" that only closes the sheet becomes the
   /// close. True forces it ([onPressed] then closes, as the sheet needs).
   final bool? close;
+
+  /// False greys the action and ignores taps until there is something to
+  /// save (Contacts 2026-12-11). True by default: unchanged elsewhere.
+  final bool actionEnabled;
+
+  /// With the close only: a button on the right in place of the empty
+  /// space (e.g. the location picker's refresh, 2026-12-11). Keep it a
+  /// 44 dp target so the header is no taller.
+  final Widget? trailing;
+
+  /// An icon before the title, in the primary colour (as Share a win and
+  /// I noticed draw theirs, owner 2026-12-12).
+  final IconData? icon;
   const BottomSheetHeader({
     super.key,
     required this.title,
@@ -33,6 +46,9 @@ class BottomSheetHeader extends StatelessWidget {
     this.actionLabel = 'Done',
     this.showAction = true,
     this.close,
+    this.actionEnabled = true,
+    this.trailing,
+    this.icon,
   });
 
   /// Whether the header shows the close in place of its word.
@@ -69,6 +85,10 @@ class BottomSheetHeader extends StatelessWidget {
             ),
             SizedBox(width: Spacing.sm.w),
           ],
+          if (icon case final icon?) ...[
+            ExcludeSemantics(child: Icon(icon, color: colorScheme.primary)),
+            SizedBox(width: Spacing.sm.w),
+          ],
           Expanded(
             child: Text(
               title,
@@ -81,10 +101,11 @@ class BottomSheetHeader extends StatelessWidget {
           // as the round back button (owner 2026-12-06); 44 dp at least.
           // The close keeps the header's height on its own.
           if (closes)
-            const SizedBox(height: 44)
+            trailing ?? const SizedBox(height: 44)
           else if (showAction)
             PillTextButton(
               label: actionLabel,
+              enabled: actionEnabled,
               onPressed: onPressed ?? () => Navigator.pop(context),
             )
           else

@@ -4,6 +4,8 @@ import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/couple_map/data/couple_map_device_data.dart';
+import 'package:attune/features/location/live_location_device_wipes.dart'
+    show liveLocationStopBeforeSignOutProvider;
 import 'package:attune/features/stories/data/story_device_wipe.dart';
 import 'package:attune/features/stories/data/story_outbox_wipe.dart';
 import 'package:attune/features/together/data/together_device_surfaces.dart';
@@ -31,9 +33,25 @@ Future<void> safetySignOut(Ref ref) async {
   if (ref.read(currentUserProvider) != null) {
     // Chat review #18: this fallback skips AuthOperations, so release the
     // device here too (bounded by its owner; a repeat is a no-op).
-    try {
-      await ref.read(signOutHooksProvider).beforeSignOut?.call();
-    } catch (_) {}
+    // Send location fix pass (final review I-3): end any live share while
+    // the session can still prove whose it is (the registry below runs only
+    // after the sign-out). Side by side with the release, and bounded, so
+    // sign-out is never held long; what misses the server is owed.
+    Future<void> stopLiveLocation() async {
+      try {
+        await ref
+            .read(liveLocationStopBeforeSignOutProvider)()
+            .timeout(const Duration(seconds: 2));
+      } catch (_) {}
+    }
+
+    Future<void> release() async {
+      try {
+        await ref.read(signOutHooksProvider).beforeSignOut?.call();
+      } catch (_) {}
+    }
+
+    await Future.wait([stopLiveLocation(), release()]);
     try {
       await Supabase.instance.client.auth.signOut();
     } catch (_) {}

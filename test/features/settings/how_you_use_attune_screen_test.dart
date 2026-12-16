@@ -29,6 +29,7 @@ Future<(GoRouter, FakeHomeStateGateway)> _pump(
   Map<String, dynamic> server, {
   bool signedIn = true,
   bool push = true,
+  bool offerDating = true,
 }) async {
   tester.view.physicalSize = const Size(390, 1200);
   tester.view.devicePixelRatio = 1;
@@ -44,7 +45,7 @@ Future<(GoRouter, FakeHomeStateGateway)> _pump(
       if (!push)
         GoRoute(
           path: RouteNames.howYouUseAttune,
-          builder: (_, __) => const HowYouUseAttuneScreen(),
+          builder: (_, __) => HowYouUseAttuneScreen(offerDating: offerDating),
         ),
       GoRoute(
         path: '/settings',
@@ -53,7 +54,7 @@ Future<(GoRouter, FakeHomeStateGateway)> _pump(
           if (push)
             GoRoute(
               path: 'how-you-use-attune',
-              builder: (_, __) => const HowYouUseAttuneScreen(),
+              builder: (_, __) => HowYouUseAttuneScreen(offerDating: offerDating),
             ),
         ],
       ),
@@ -101,6 +102,26 @@ Future<void> _switchTo(WidgetTester tester, Finder card) async {
 }
 
 void main() {
+  // Me's "More ways to use Attune" opens this screen (owner 2026-12-16);
+  // inside an ending window it offers no Dating (ruling M-4), as Me's own
+  // sheet did.
+  testWidgets('from Me inside an ending window: no Dating to pick', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      homeJson(
+        path: 'just_me',
+        link: 'ended_window',
+        windowEndsAt: '2026-11-20T10:00:00Z',
+      ),
+      offerDating: false,
+    );
+    expect(find.text('With my partner'), findsOneWidget);
+    expect(find.text('Just for me'), findsOneWidget);
+    expect(find.text('To meet someone'), findsNothing);
+  });
+
   testWidgets('three ways, the current one chosen, the silent footer', (
     tester,
   ) async {

@@ -7,11 +7,20 @@
 //   flutter test --update-goldens test/features/safety/w7/support_hooks_test.dart
 import 'dart:io';
 
+import 'package:attune/app/theme/app_theme.dart';
+
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/core/widgets/circular_documentation_container.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/under_age_stop_screen.dart';
+import 'package:attune/features/healing/data/models/healing_journey.dart';
+import 'package:attune/features/healing/data/repositories/healing_repository.dart';
 import 'package:attune/features/healing/presentation/providers/healing_providers.dart';
+import 'package:attune/features/healing/presentation/widgets/healing_self_report_sheet.dart';
+import 'package:attune/core/widgets/buttons/app_button.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
+import 'package:attune/core/widgets/app_radio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:attune/features/me/presentation/widgets/healing_choice_sheet.dart';
 import 'package:attune/features/me/presentation/widgets/your_space_section.dart';
 import 'package:attune/features/safety/presentation/providers/support_resources_providers.dart';
@@ -29,16 +38,46 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 import '../../../helpers/flow_harness.dart';
 import '../../../helpers/tap_in_reach.dart';
 
-Future<FlowHarness> _space(WidgetTester tester, {required bool v2}) =>
-    pumpFlowScreen(
-      tester,
-      () => const Scaffold(body: YourSpaceSection()),
-      overrides: [
-        supportResourcesV2Provider.overrideWithValue(v2),
-        // An active journey: "A breakup" goes straight to it, as today.
-        hasActiveSoloHealingJourneyProvider.overrideWith((ref) async => true),
-      ],
-    );
+Future<FlowHarness> _space(
+  WidgetTester tester, {
+  required bool v2,
+  bool activeJourney = true,
+  bool reduceMotion = false,
+}) => pumpFlowScreen(
+  tester,
+  () => const Scaffold(body: YourSpaceSection()),
+  reduceMotion: reduceMotion,
+  overrides: [
+    supportResourcesV2Provider.overrideWithValue(v2),
+    // An active journey: "A breakup" goes straight to it, as today.
+    hasActiveSoloHealingJourneyProvider.overrideWith(
+      (ref) async => activeJourney,
+    ),
+    healingRepositoryProvider.overrideWithValue(_FakeHealingRepository()),
+  ],
+);
+
+/// Starts a journey without a network.
+class _FakeHealingRepository implements HealingRepository {
+  @override
+  Future<HealingJourney> getOrCreateJourney({
+    String? relationshipId,
+    required DateTime breakupAt,
+    required String breakupAtSource,
+  }) async => HealingJourney.fromJson({
+    'id': 'j1',
+    'user_id': 'u1',
+    'breakup_at': breakupAt.toIso8601String(),
+    'breakup_at_source': breakupAtSource,
+    'status': 'active',
+    'created_at': '2026-12-16T00:00:00Z',
+    'updated_at': '2026-12-16T00:00:00Z',
+  });
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      super.noSuchMethod(invocation);
+}
 
 /// Records what was opened; answers yes to canLaunch (X1's flag-off path
 /// is UrlLauncherUtils, which asks first).
@@ -240,8 +279,8 @@ void main() {
     expect(on, isNot(contains('Every other line')));
   });
 
-  // W7 ruling PF-M1: the question is never animated (§2.2), and keeps the
-  // app's sheet chrome (the drag handle, the rounded top, the surface).
+  // W7 ruling PF-M1: the question opens still (§2.2), and keeps the app's
+  // sheet chrome (the drag handle, the rounded top, the surface).
   testWidgets('Healing, flag on: the question is whole in its first frame', (
     tester,
   ) async {
@@ -269,6 +308,102 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/healing_choice_presented.png'),
     );
+  });
+
+  // Owner 2026-12-16: the Healing sheet sits on the app's neutral.
+  testWidgets('the Healing sheet is on the neutral background', (
+    tester,
+  ) async {
+    await _space(tester, v2: true);
+    await tester.tap(find.text('Healing'));
+    await tester.pumpAndSettle();
+    final box = tester.widget<CircularDocumentationContainer>(
+      find.byType(CircularDocumentationContainer),
+    );
+    final context = tester.element(find.byType(HealingChoiceSheet));
+    expect(box.color, Theme.of(context).colorScheme.neutral);
+  });
+
+  // Owner 2026-12-16: the question is centred, its answers are the app's
+  // pill choice cards with no radio (a tap moves on).
+  testWidgets('the Healing question: centred, pill cards, no radio', (
+    tester,
+  ) async {
+    await _space(tester, v2: true);
+    await tester.tap(find.text('Healing'));
+    await tester.pumpAndSettle();
+    final title = tester.widget<Text>(find.text('What happened?'));
+    expect(title.textAlign, TextAlign.center);
+    final cards = tester.widgetList<AppChoiceCard>(find.byType(AppChoiceCard));
+    expect(cards.map((c) => c.label), ['A breakup', 'Someone I love died']);
+    for (final c in cards) {
+      expect(c.pill, isTrue);
+      expect(c.centered, isTrue);
+      expect(c.indicator, isFalse);
+    }
+    expect(find.byType(AppRadio), findsNothing);
+  });
+
+  // Owner 2026-12-16 (§2.2 override, calm only): with no journey yet, "A
+  // breakup" turns the same sheet into the date step. Its height grows
+  // gently and the steps crossfade: nothing slides or bounces.
+  testWidgets('Healing: a breakup grows the same sheet into the date step', (
+    tester,
+  ) async {
+    await _space(tester, v2: true, activeJourney: false);
+    await tester.tap(find.text('Healing'));
+    await tester.pumpAndSettle();
+    final container = find.byType(CircularDocumentationContainer);
+    final before = tester.getRect(container);
+    await tester.tap(find.text('A breakup'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+    final mid = tester.getRect(container);
+    final title = find.text('Healing from a breakup?');
+    expect(title, findsOneWidget);
+    final titleMid = tester.getTopLeft(title);
+    await tester.pumpAndSettle();
+    final after = tester.getRect(container);
+    expect(container, findsOneWidget, reason: 'one sheet, not a second');
+    expect(find.byKey(const ValueKey('healing_choice_handle')), findsOneWidget);
+    expect(find.text('What happened?'), findsNothing);
+    expect(after.height, greaterThan(before.height));
+    expect(mid.height, greaterThan(before.height));
+    expect(mid.height, lessThan(after.height), reason: 'the height eases');
+    expect(tester.getTopLeft(title).dx, titleMid.dx, reason: 'no slide');
+    expect(find.byType(SlideTransition), findsNothing);
+  });
+
+  testWidgets('Healing, reduce motion: the date step is there at once', (
+    tester,
+  ) async {
+    await _space(tester, v2: true, activeJourney: false, reduceMotion: true);
+    await tester.tap(find.text('Healing'));
+    await tester.pumpAndSettle();
+    final container = find.byType(CircularDocumentationContainer);
+    await tester.tap(find.text('A breakup'));
+    await tester.pump();
+    final first = tester.getRect(container);
+    expect(find.text('What happened?'), findsNothing);
+    expect(find.text('Healing from a breakup?'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(container), first, reason: 'nothing moved after');
+  });
+
+  testWidgets('Healing: starting from the date step opens the journey', (
+    tester,
+  ) async {
+    await _space(tester, v2: true, activeJourney: false);
+    await tester.tap(find.text('Healing'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('A breakup'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HealingSelfReportSheet), findsOneWidget);
+    await tester.drag(find.byType(CupertinoDatePicker), const Offset(0, -50));
+    await tester.pumpAndSettle();
+    await tapInReach(tester, find.byType(AppButton));
+    await tester.pumpAndSettle();
+    expect(find.text('at /healingJourney'), findsOneWidget);
   });
 
   // Batch 3 review M-2: the Healing sheet's handle is a copy of

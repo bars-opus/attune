@@ -74,6 +74,23 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
       parent: _rise,
       curve: const Interval(0.25, 1, curve: GameMotion.enterCurve),
     );
+    // Answer ahead: the reveal is seen, once per screen. A failure is let
+    // go (Future.sync: a throw before the call's future exists too); the
+    // reveal then shows again on a later visit, without harm.
+    final repository = ref.read(thirtySixQuestionRepositoryProvider);
+    Future<bool>.sync(
+      () => repository.markRevealSeen(widget.roundId),
+    ).then<void>((_) {}, onError: (_) {});
+    // This visit is looking at this reveal: a re-read of the chapter (the
+    // mark above moves the session row; the partner may answer another
+    // round) keeps it on screen until Next. After the frame: the router is
+    // drawing this.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _left) return;
+      final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+      if (visit.state.lookingAtRoundId == widget.roundId) return;
+      visit.state = visit.state.lookingAt(widget.roundId);
+    });
   }
 
   @override
@@ -112,7 +129,9 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
     _left = true;
     ref.read(gameFeedbackProvider).fire(GameEvent.tap);
     final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
-    visit.state = visit.state.lookingAt(null);
+    // Read on this visit: not shown again while the chapter read still
+    // calls it unseen.
+    visit.state = visit.state.lookingAt(null).read(widget.roundId);
   }
 
   /// [child] rising in along [curve].

@@ -19,6 +19,7 @@ Message _message({
   String content = '',
   String? mediaType,
   DateTime? deletedAt,
+  Map<String, dynamic>? planCard,
 }) => Message(
   id: 'm1',
   clientMessageId: 'cm1',
@@ -30,6 +31,7 @@ Message _message({
   isMine: true,
   mediaType: mediaType,
   deletedAt: deletedAt,
+  planCard: planCard,
 );
 
 void main() {
@@ -108,12 +110,83 @@ void main() {
     );
   });
 
-  test('a place previews as a place', () {
+  test('a place previews as a location, never its name', () {
     expect(
       conversationPreviewText(
         _withLast(_message(mediaType: 'place', content: 'Checked in at Osu')),
       ),
-      'Place: Checked in at Osu',
+      'Location',
+    );
+  });
+
+  test('a live share previews as live location, never where', () {
+    expect(
+      conversationPreviewText(
+        _withLast(
+          _message(mediaType: 'live_location', content: 'Osu 5.6037,-0.1870'),
+        ),
+      ),
+      'Live location',
+    );
+  });
+
+  test('a location request reads from each side, never its text', () {
+    final mine = _message(
+      mediaType: 'location_request',
+      content: 'Where are you? Osu',
+    );
+    expect(conversationPreviewText(_withLast(mine)), 'You asked where they are');
+    final theirs = mine.copyWith(isMine: false, senderId: 'user-b');
+    expect(conversationPreviewText(_withLast(theirs)), 'Asked where you are');
+  });
+
+  // Owner 2026-12-12: "Files" is now "Documents".
+  test('a shared document reads as its name (owner 2026-12-11)', () {
+    final file = _message(mediaType: 'file').copyWith(fileName: 'Lease.pdf');
+    expect(conversationPreviewText(_withLast(file)), 'Document: Lease.pdf');
+    expect(
+      conversationPreviewText(_withLast(_message(mediaType: 'file'))),
+      'Document',
+    );
+  });
+
+  // 20270110101200: the title is the card's, the text the caption.
+  test('a shared plan reads as its title with no caption', () {
+    expect(
+      conversationPreviewText(
+        _withLast(
+          _message(mediaType: 'plan', planCard: {'title': 'Trip to Accra'}),
+        ),
+      ),
+      'Plan: Trip to Accra',
+    );
+  });
+
+  test('a shared plan with a caption reads as the caption, like a photo', () {
+    expect(
+      conversationPreviewText(
+        _withLast(
+          _message(
+            mediaType: 'plan',
+            content: 'Shall we book this?',
+            planCard: {'title': 'Trip to Accra'},
+          ),
+        ),
+      ),
+      'Plan: Shall we book this?',
+    );
+  });
+
+  test('a shared contact reads as its name, never a number', () {
+    expect(
+      conversationPreviewText(
+        _withLast(_message(mediaType: 'contact', content: 'Kofi Mensah')),
+      ),
+      'Contact: Kofi Mensah',
+    );
+    expect(
+      conversationPreviewText(_withLast(_message(mediaType: 'contact'))),
+      'Contact',
     );
   });
 }

@@ -175,16 +175,63 @@ void main() {
       _otherGame(),
     ];
 
+    // The page's own words, not the other game's card under More games.
+    Finder ownText(String text) => find.byElementPredicate((element) {
+      final widget = element.widget;
+      if (widget is! Text || widget.data != text) return false;
+      var inMore = false;
+      element.visitAncestorElements((ancestor) {
+        inMore =
+            ancestor.widget.key == const ValueKey('game-landing-more-games');
+        return !inMore;
+      });
+      return !inMore;
+    });
+
     await _pumpPage(tester, gameType: 'other', games: games);
-    expect(find.text('Another Game'), findsOneWidget);
-    expect(find.text('Not the tile tutorial.'), findsOneWidget);
-    expect(find.text('Tile Tutorial'), findsNothing);
+    expect(ownText('Another Game'), findsOneWidget);
+    expect(ownText('Not the tile tutorial.'), findsOneWidget);
+    expect(ownText('Tile Tutorial'), findsNothing);
+    // The other game is offered under More games instead.
+    expect(
+      find.byKey(const ValueKey('game-landing-more-demo'), skipOffstage: false),
+      findsOneWidget,
+    );
 
     // The control: the other game's route shows that game instead.
     await _pumpPage(tester, gameType: 'demo', games: games);
-    expect(find.text('Tile Tutorial'), findsOneWidget);
-    expect(find.text('Learn how the shell fits together.'), findsOneWidget);
-    expect(find.text('Another Game'), findsNothing);
+    expect(ownText('Tile Tutorial'), findsOneWidget);
+    expect(ownText('Learn how the shell fits together.'), findsOneWidget);
+    expect(ownText('Another Game'), findsNothing);
+  });
+
+  testWidgets('More games opens the other game\'s landing page', (
+    tester,
+  ) async {
+    final games = [
+      demoGame(
+        controller: _FakeController(
+          const GameLandingState(status: GameLandingStatus.fresh),
+        ),
+      ),
+      _otherGame(),
+    ];
+    await _pumpPage(tester, gameType: 'demo', games: games);
+
+    final card = find.byKey(const ValueKey('game-landing-more-other'));
+    await tester.scrollUntilVisible(
+      card,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(card);
+    await tester.tap(card, warnIfMissed: false);
+    await _settleRoute(tester);
+
+    expect(
+      find.text('opened:gameLanding:other', skipOffstage: false),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the button and rows come from the game\'s controller', (

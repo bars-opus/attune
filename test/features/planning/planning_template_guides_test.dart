@@ -6,8 +6,11 @@ import 'package:attune/features/planning/presentation/widgets/planning_template_
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Every starter category's seed key (planning_categories.seed_key).
+/// Every starter category's seed key (planning_categories.seed_key), plus
+/// the gallery ideas that have a guide (Baby, Family: owner 2026-12-11).
 const _templates = [
+  'baby',
+  'family',
   'date_nights',
   'diet',
   'events',
@@ -74,6 +77,28 @@ void main() {
         expect(s.toLowerCase(), isNot(contains('both of you')), reason: s);
         expect(s.trim(), isNotEmpty, reason: g.key);
       }
+    }
+  });
+
+  // Contacts phase 4: the templates that start with a Contacts block say
+  // so, by the block's name, in a line that needs no switch.
+  test('every template with a Contacts block names it', () {
+    const blocks = {
+      'baby': 'Midwife & hospital',
+      'family': 'Who to call',
+      'events': 'Suppliers',
+      'trips': 'Trip contacts',
+      'home_bills': 'Useful numbers',
+    };
+    for (final MapEntry(key: key, value: title) in blocks.entries) {
+      final g = planningTemplateGuides[key]!;
+      final lines = [
+        for (final l in [...g.steps, ...g.tips])
+          if (l.needs.isEmpty) l.text,
+        for (final f in g.faqs)
+          if (f.needs.isEmpty) f.answer,
+      ];
+      expect(lines.where((l) => l.contains(title)), hasLength(1), reason: key);
     }
   });
 

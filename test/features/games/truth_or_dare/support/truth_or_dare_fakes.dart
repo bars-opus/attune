@@ -49,16 +49,24 @@ TruthOrDareRound truthOrDareRound({
   String questionText = 'What made you smile today?',
   String? activePartnerId = 'user-a',
   bool bothAnswered = false,
+  bool isCustom = false,
+  DateTime? dareDoneAt,
+  DateTime? dareConfirmedAt,
+  DateTime? dareNotYetAt,
 }) {
   return TruthOrDareRound(
     id: id,
     sessionId: sessionId,
     roundNumber: roundNumber,
-    questionId: 'q-$id',
+    questionId: isCustom ? null : 'q-$id',
     questionType: questionType,
     questionText: questionText,
+    isCustom: isCustom,
     activePartnerId: activePartnerId,
     bothAnswered: bothAnswered,
+    dareDoneAt: dareDoneAt,
+    dareConfirmedAt: dareConfirmedAt,
+    dareNotYetAt: dareNotYetAt,
   );
 }
 
@@ -292,12 +300,6 @@ void flipAnswers(
   MockTruthOrDareRepository repository, {
   List<String> types = const ['truth'],
 }) {
-  var draws = 0;
-  when(() => repository.selectRandomType()).thenAnswer((_) {
-    final type = types[draws < types.length ? draws : types.length - 1];
-    draws++;
-    return type;
-  });
   when(
     () => repository.selectQuestionForRound(
       relationshipId: any(named: 'relationshipId'),
@@ -341,13 +343,33 @@ Map<String, dynamic> truthOrDareAnswerSent({bool existing = false}) => {
 /// Stands in for the requests a round's screens make
 /// (`truth_or_dare_round_calls.dart`), and remembers what they were asked.
 class FakeTruthOrDareRoundCalls {
-  FakeTruthOrDareRoundCalls({this.skipsUsed = 0});
+  FakeTruthOrDareRoundCalls();
 
   /// Every send, in order.
   final List<({String roundId, String answer})> sent = [];
 
-  /// Every swap's update of a round row, in order.
-  final List<({String roundId, Map<String, dynamic> values})> swaps = [];
+  /// Every dare Done, by round id, in order.
+  final List<String> doneCalls = [];
+
+  /// Every confirm, in order.
+  final List<({String roundId, bool didIt})> confirmCalls = [];
+
+  /// What each Done and each confirm answers, the last one repeating.
+  List<Map<String, dynamic>> doneResults = [
+    {'ok': true, 'existing': false},
+  ];
+  List<Map<String, dynamic>> confirmResults = [
+    {'ok': true, 'existing': false},
+  ];
+
+  /// Held open while a test looks at the screen mid-write; completed by
+  /// the test.
+  Completer<void>? holdDone;
+  Completer<void>? holdConfirm;
+
+  /// Runs after a Done or a confirm the server took.
+  void Function()? onDone;
+  void Function(bool didIt)? onConfirmed;
 
   /// Every round whose question id was read back.
   final List<String> questionIdReads = [];
@@ -355,20 +377,14 @@ class FakeTruthOrDareRoundCalls {
   /// What each send answers, the last one repeating.
   List<Map<String, dynamic>> results = [truthOrDareAnswerSent()];
 
-  /// How many sends, and swap updates, fail before one goes through.
+  /// How many sends, Dones and confirms fail before one goes through.
   int failSends = 0;
-  int failSwaps = 0;
-
-  /// What the session says this player has used of their swap.
-  int skipsUsed;
+  int failDones = 0;
+  int failConfirms = 0;
 
   /// Runs after a send the server took, before the screen hears back: a
   /// test moves its rounds on here.
   void Function()? onSent;
-
-  /// Runs after a swap's update went through: a test moves its rounds on
-  /// here.
-  void Function()? onSwapped;
 
   final StreamController<Map<String, dynamic>> _round =
       StreamController<Map<String, dynamic>>.broadcast();
@@ -394,24 +410,41 @@ class FakeTruthOrDareRoundCalls {
       if (result['error'] != true) onSent?.call();
       return result;
     }),
-    truthOrDareSwapRoundProvider.overrideWithValue(({
+    truthOrDareMarkDareDoneProvider.overrideWithValue(({
       required String roundId,
-      required Map<String, dynamic> values,
     }) async {
-      swaps.add((roundId: roundId, values: values));
-      if (failSwaps > 0) {
-        failSwaps--;
-        throw Exception('update failed');
+      doneCalls.add(roundId);
+      await holdDone?.future;
+      if (failDones > 0) {
+        failDones--;
+        throw Exception('network down');
       }
-      onSwapped?.call();
+      final index = doneCalls.length - 1;
+      final result =
+          doneResults[index < doneResults.length
+              ? index
+              : doneResults.length - 1];
+      if (result['error'] != true) onDone?.call();
+      return result;
     }),
-    truthOrDareRoundStreamProvider.overrideWith(
-      (ref, roundId) => _round.stream,
-    ),
-    truthOrDareSkipsUsedProvider.overrideWithValue(({
-      required String sessionId,
-      required bool isPartnerA,
-    }) async => skipsUsed),
+    truthOrDareConfirmDareProvider.overrideWithValue(({
+      required String roundId,
+      required bool didIt,
+    }) async {
+      confirmCalls.add((roundId: roundId, didIt: didIt));
+      await holdConfirm?.future;
+      if (failConfirms > 0) {
+        failConfirms--;
+        throw Exception('network down');
+      }
+      final index = confirmCalls.length - 1;
+      final result =
+          confirmResults[index < confirmResults.length
+              ? index
+              : confirmResults.length - 1];
+      if (result['error'] != true) onConfirmed?.call(didIt);
+      return result;
+    }),
     truthOrDareRoundQuestionIdProvider.overrideWithValue((roundId) async {
       questionIdReads.add(roundId);
       return 'q-$roundId';
@@ -419,8 +452,8 @@ class FakeTruthOrDareRoundCalls {
   ];
 }
 
-/// Answers what a round's screens ask the repository: marking a preset
-/// prompt seen, using the swap, and drawing the truth it swaps to.
+/// Answers what a round's screens ask the repository: drawing a prompt and
+/// marking a preset prompt seen.
 void roundAnswers(MockTruthOrDareRepository repository) {
   flipAnswers(repository);
   when(
@@ -430,7 +463,4 @@ void roundAnswers(MockTruthOrDareRepository repository) {
       isCustom: any(named: 'isCustom'),
     ),
   ).thenAnswer((_) async {});
-  when(
-    () => repository.useSkip(any(), any(), any()),
-  ).thenAnswer((_) async => true);
 }

@@ -216,7 +216,7 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
 
     return Column(
       children: [
-        _SwitchCard(
+        GameSwitchCard(
           title: GameStrings.soundEffects,
           hint: GameStrings.soundEffectsHint,
           value: prefs.sound,
@@ -224,7 +224,15 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
           onChanged: notifier.setSound,
         ),
         const SizedBox(height: 12),
-        _SwitchCard(
+        GameSwitchCard(
+          title: GameStrings.music,
+          hint: GameStrings.musicHint,
+          value: prefs.music,
+          accent: accent,
+          onChanged: notifier.setMusic,
+        ),
+        const SizedBox(height: 12),
+        GameSwitchCard(
           title: GameStrings.haptics,
           hint: GameStrings.hapticsHint,
           value: prefs.haptics,
@@ -334,8 +342,11 @@ class _TabLabel extends StatelessWidget {
   }
 }
 
-class _SwitchCard extends StatelessWidget {
-  const _SwitchCard({
+/// One setting that is on or off: its name, a line on what it does, and
+/// a switch. The General tab's rows, and a game's own tab's.
+class GameSwitchCard extends StatelessWidget {
+  const GameSwitchCard({
+    super.key,
     required this.title,
     required this.hint,
     required this.value,

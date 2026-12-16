@@ -1,6 +1,8 @@
 // lib/core/documentation/documentation_registry.dart
 import 'package:attune/app/documentations/user_manual/data/about_attune_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/appreciation_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/chess_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/contacts_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/couple_map_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/couples_journal_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/hard_moment_docs.dart';
@@ -8,6 +10,7 @@ import 'package:attune/app/documentations/user_manual/data/how_you_use_attune_do
 import 'package:attune/app/documentations/user_manual/data/about_us_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/planning_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/plans_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/pool_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/privacy_data_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/quiet_states_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/relationship_lifecycle_docs.dart';
@@ -123,6 +126,8 @@ class DocumentationRegistry {
     // Subscriptions phase 3: what Plus adds in Pulse and the journal.
     'pulsePlus': ['subscriptions_enabled'],
     'journalPlus': ['subscriptions_enabled'],
+    // Contacts phase 1: sharing a contact in the chat (the Contacts topic).
+    'contactSharing': [ChatFeatureFlags.contactSharing],
   };
 
   static bool passageVisible(String passageId, Set<String> enabledFlags) =>
@@ -148,6 +153,8 @@ class DocumentationRegistry {
           'thirtySixQuestions',
           'wordHunt',
           'snakesAndLadders',
+          'chess',
+          'pool',
         ];
       case 'safety':
         return const ['safetyCheck', 'privacyData', 'relationshipLifecycle'];
@@ -172,7 +179,9 @@ class DocumentationRegistry {
           'relationshipLifecycle',
         ];
       case 'planning':
-        return const ['together', 'coupleMap'];
+        return const ['together', 'coupleMap', 'contacts'];
+      case 'contacts':
+        return const ['planning', 'chat', 'privacyData'];
       default:
         return const [];
     }
@@ -195,6 +204,8 @@ class DocumentationRegistry {
       ThirtySixQuestionsDocs(),
       WordHuntDocs(),
       SnakesAndLaddersDocs(),
+      ChessDocs(),
+      PoolDocs(),
       HealingDocs(),
       ReflectionJournalDocs(),
       PulseDocs(),
@@ -220,6 +231,7 @@ class DocumentationRegistry {
       QuietStatesDocs(),
       CouplesJournalDocs(),
       PlanningDocs(),
+      ContactsDocs(),
       TogetherDocs(),
       CoupleMapDocs(),
       HowYouUseAttuneDocs(),

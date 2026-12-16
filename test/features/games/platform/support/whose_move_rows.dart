@@ -9,16 +9,14 @@ const whoseMoveContractFile = 'supabase/tests/whose_move_contracts.sql';
 /// - not_active_as_before: every member reads no row.
 /// - tod_past_last_round: every member reads no row.
 /// - outsider_no_row: answers only an outsider and no user at all.
-/// - this_or_that_last_revealed: every member reads no row.
 /// - closed_chapter_silent: what it pins is no row to former members; its
 ///   control repeats rows of tod_answered, word_hunt_one_finished and
-///   this_or_that_revealed, which have entries of their own.
+///   this_or_that_locked, which have entries of their own.
 const whoseMoveBlocksWithNoMemberRow = {
   'wrapper_intact',
   'not_active_as_before',
   'tod_past_last_round',
   'outsider_no_row',
-  'this_or_that_last_revealed',
   'closed_chapter_silent',
 };
 
@@ -395,33 +393,16 @@ const whoseMoveRows = <WhoseMoveRow>[
     status: GameLandingStatus.yourTurn,
     moveKnown: true,
   ),
-  // this_or_that_one_picked: nobody picked, a (f,f), b (f,f); a picked (and
-  // then changed the pick), a (t,f), b (f,t).
+  // All at once (20270113100500): whoever has not locked in is waited on.
+  // this_or_that_one_picked: nobody locked in, before and after a pick (and
+  // a changed one): a (f,t), b (f,t). Both owe a move: Your turn.
   (
     block: 'this_or_that_one_picked',
     gameType: 'this_or_that',
     sessionStatus: 'active',
     viewer: false,
-    partner: false,
+    partner: true,
     status: GameLandingStatus.yourTurn,
-    moveKnown: true,
-  ),
-  (
-    block: 'this_or_that_one_picked',
-    gameType: 'this_or_that',
-    sessionStatus: 'active',
-    viewer: false,
-    partner: false,
-    status: GameLandingStatus.yourTurn,
-    moveKnown: true,
-  ),
-  (
-    block: 'this_or_that_one_picked',
-    gameType: 'this_or_that',
-    sessionStatus: 'active',
-    viewer: true,
-    partner: false,
-    status: GameLandingStatus.waiting,
     moveKnown: true,
   ),
   (
@@ -433,10 +414,30 @@ const whoseMoveRows = <WhoseMoveRow>[
     status: GameLandingStatus.yourTurn,
     moveKnown: true,
   ),
-  // this_or_that_revealed, rounds 1 and 2, in P and in Q: the chooser of
-  // the next card (f,t), the other (t,f).
+  // this_or_that_locked, in P and in Q: the one who locked in (t,f), the
+  // other (f,t).
   (
-    block: 'this_or_that_revealed',
+    block: 'this_or_that_locked',
+    gameType: 'this_or_that',
+    sessionStatus: 'active',
+    viewer: true,
+    partner: false,
+    status: GameLandingStatus.waiting,
+    moveKnown: true,
+  ),
+  (
+    block: 'this_or_that_locked',
+    gameType: 'this_or_that',
+    sessionStatus: 'active',
+    viewer: false,
+    partner: true,
+    status: GameLandingStatus.yourTurn,
+    moveKnown: true,
+  ),
+  // this_or_that_all_picked: both picked every card, nobody locked in:
+  // a (f,t), b (f,t).
+  (
+    block: 'this_or_that_all_picked',
     gameType: 'this_or_that',
     sessionStatus: 'active',
     viewer: false,
@@ -445,31 +446,11 @@ const whoseMoveRows = <WhoseMoveRow>[
     moveKnown: true,
   ),
   (
-    block: 'this_or_that_revealed',
-    gameType: 'this_or_that',
-    sessionStatus: 'active',
-    viewer: true,
-    partner: false,
-    status: GameLandingStatus.waiting,
-    moveKnown: true,
-  ),
-  // this_or_that_round_begun: the next card chosen, nobody picked: a
-  // (f,f), b (f,f). As every other game's (f,f): Your turn.
-  (
-    block: 'this_or_that_round_begun',
+    block: 'this_or_that_all_picked',
     gameType: 'this_or_that',
     sessionStatus: 'active',
     viewer: false,
-    partner: false,
-    status: GameLandingStatus.yourTurn,
-    moveKnown: true,
-  ),
-  (
-    block: 'this_or_that_round_begun',
-    gameType: 'this_or_that',
-    sessionStatus: 'active',
-    viewer: false,
-    partner: false,
+    partner: true,
     status: GameLandingStatus.yourTurn,
     moveKnown: true,
   ),

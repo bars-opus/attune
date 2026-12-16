@@ -3,8 +3,7 @@ import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
 import 'package:attune/features/games/invites/state/game_invite_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
-import 'package:attune/features/games/presentation/widgets/game_icon.dart';
-import 'package:attune/features/games/presentation/widgets/game_palette.dart';
+import 'package:attune/features/games/platform/shell/game_artwork_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -106,11 +105,13 @@ class GameComposerBar extends ConsumerWidget {
                     pinAvatar: true,
                     title: title,
                     subtitle: 'Invite them to play',
-                    icon: gameGlyphFor(gameType),
-                    iconColor: Colors.white,
-                    backgroundColor: GamePalette.of(gameType).end,
+                    // The game's own scene, as its hub card shows it.
+                    leadingWidget: GameArtworkTile(
+                      gameType: gameType,
+                      size: 40.h,
+                      radius: 12.r,
+                    ),
                     avatarRadius: 40.h,
-                    iconSize: 20.h,
                     circularRadius: 12.r,
                     showAvatar: true,
                     showDivider: false,

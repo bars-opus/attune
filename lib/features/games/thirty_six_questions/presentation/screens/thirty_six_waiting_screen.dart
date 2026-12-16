@@ -177,6 +177,13 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     _readChapterAgain();
   }
 
+  /// Answer ahead: stops looking at this round; the router shows the next
+  /// question.
+  void _goOn() {
+    final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+    visit.state = visit.state.lookingAt(null);
+  }
+
   /// The router draws the reveal from the chapter read again.
   ///
   /// Not a write (no refreshThirtySixChapter): a read that fails keeps the
@@ -287,6 +294,8 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     if (chapter == null || round == null) {
       return const ThirtySixLoadingScreen();
     }
+    final open = chapter.openRound;
+    final canGoOn = open != null && open.id != round.id;
     // Never waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
     final partner = GameStrings.partnerLabel(partnerName);
@@ -304,12 +313,22 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
       // tomorrow, so the wait always has a way out, asked first.
       onBack: _confirmExit,
       bottom:
-          !_answeredByEach && !chapter.anyRevealed
+          !_answeredByEach && !chapter.anyRevealed && !canGoOn
               ? null
               : Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // Answer ahead (2026-12-13): another question is open, so
+                  // the player goes on without waiting. The router opens it
+                  // once this visit stops looking at this round.
+                  if (canGoOn && !_answeredByEach) ...[
+                    GamePrimaryButton(
+                      label: 'Next question',
+                      onTap: _goOn,
+                    ),
+                    if (chapter.anyRevealed) const SizedBox(height: 10),
+                  ],
                   // Seen answered by each, and the chapter read again still
                   // says otherwise: asked again from here. The one button
                   // then: "See answers so far" beside it would read the same.

@@ -22,7 +22,7 @@ void main() {
       'lib/features/planning/presentation/widgets/category_editor_sheet.dart',
       // The New plan sheet is a stepped sheet (2026-12-08), which does it.
       'lib/core/widgets/stepped_sheet.dart',
-      'lib/features/location/presentation/widgets/share_place_sheet.dart',
+      'lib/features/location/presentation/widgets/send_location_sheet.dart',
       'lib/core/utils/bottom_sheet_utils.dart',
     ];
     for (final f in files) {

@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:async';
 
 import 'package:attune/features/settings/data/chat_background_photo.dart';
+import 'package:attune/core/contacts/contact_card_files.dart';
 import 'package:attune/app/device_wipes.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/device/device_wipe_registry.dart';
@@ -171,9 +172,13 @@ void main() {
     // The chat photo wipe reads the same support folder: none here.
     final photoRoot = chatBackgroundPhotoRoot;
     chatBackgroundPhotoRoot = () => Future.error(const FileSystemException());
+    // And the contact cards' temp folder (the .vcf sweep at sign-out).
+    final vcfRoot = ContactCardFiles.tempRoot;
+    ContactCardFiles.tempRoot = () => Future.error(const FileSystemException());
     addTearDown(() {
       JournalOutboxStore.instance = journalOutbox;
       chatBackgroundPhotoRoot = photoRoot;
+      ContactCardFiles.tempRoot = vcfRoot;
       DatingSurface.stopwatch = Stopwatch.new;
       QuickExitService.clearStories = clearStoryDeviceCaches;
       QuickExitService.exitOverride = null;

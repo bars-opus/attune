@@ -3,6 +3,8 @@
 /// device. Pure; nothing here is saved.
 library;
 
+import 'package:attune/core/contacts/contact_card.dart';
+
 import '../data/planning_models.dart';
 
 /// One count chip. [value] is the choice it filters to (null: "No answer");
@@ -82,8 +84,8 @@ List<PlanningTableCount> planningTableCounts(
   return out;
 }
 
-/// [rows] that match every filter given: [query] in any text cell (case and
-/// accents ignored), the [choice] (a null value: no answer, given
+/// [rows] that match every filter given: [query] in any text cell or a
+/// contact's name or role (case and accents ignored), the [choice] (a null value: no answer, given
 /// [choiceOptions] for that column), and ticked in [checkKey].
 List<PlanningItem> planningTableFilter(
   List<PlanningItem> rows, {
@@ -112,6 +114,15 @@ bool _matches(PlanningItem r, String q, List<String> textKeys) {
   for (final k in keys) {
     final v = r.cells[k];
     if (v is String && planningFoldText(v).contains(q)) return true;
+    // Contacts phase 3: a contact cell by its name and role, never a
+    // number or an address.
+    if (v is Map) {
+      final card = ContactCard.tryParse(v);
+      if (card != null &&
+          planningFoldText('${card.name} ${card.role ?? ''}').contains(q)) {
+        return true;
+      }
+    }
   }
   return planningFoldText(r.text).contains(q);
 }

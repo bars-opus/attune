@@ -56,17 +56,17 @@ DECLARE
 BEGIN
   -- uses_recorded_in_trial: a Spicy game started by A.
   PERFORM pg_temp.ok('spicy start in trial', pg_temp.as_user(A, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''spicy'')', REL, A)));
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''spicy'', 10, 1)', REL, A)));
   IF pg_temp.uses(A, 'game_tones') <> 1 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: uses_recorded_in_trial'; END IF;
   -- A second start keeps one row (first use only).
   DELETE FROM public.game_sessions WHERE relationship_id = REL::uuid;
   PERFORM pg_temp.ok('second spicy start', pg_temp.as_user(A, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''intimate'')', REL, A)));
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''intimate'', 10, 1)', REL, A)));
   IF pg_temp.uses(A, 'game_tones') <> 1 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: uses_one_row_per_feature'; END IF;
   -- A light tone is not premium: nothing noted for B.
   DELETE FROM public.game_sessions WHERE relationship_id = REL::uuid;
   PERFORM pg_temp.ok('playful start', pg_temp.as_user(B, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''playful'')', REL, B)));
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''playful'', 10, 1)', REL, B)));
   IF pg_temp.uses(B, 'game_tones') <> 0 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: light_tone_not_noted'; END IF;
 
   -- journey_use_recorded

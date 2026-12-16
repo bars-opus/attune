@@ -4,6 +4,7 @@ import 'package:attune/features/auth/providers/auth_provider.dart'
     show authStateProvider;
 import 'package:attune/features/games/this_or_that/data/models/custom_question.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/data/repositories/this_or_that_repository.dart';
 import 'package:attune/features/games/this_or_that/data/services/this_or_that_answer_outbox.dart';
@@ -346,42 +347,23 @@ final hideSessionProvider = FutureProvider.autoDispose.family<void, String>((
   ref.invalidate(completedSessionsProvider);
 });
 
-final advanceSessionProvider = FutureProvider.autoDispose.family<
-  void,
-  ({
-    String sessionId,
-    int nextRound,
-    int matchCount,
-    int totalRoundsCompleted,
-    bool isCompleted,
-  })
->((ref, params) async {
-  final repository = ref.read(thisOrThatRepositoryProvider);
-  await repository.advanceSession(
-    sessionId: params.sessionId,
-    nextRound: params.nextRound,
-    matchCount: params.matchCount,
-    totalRoundsCompleted: params.totalRoundsCompleted,
-    isCompleted: params.isCompleted,
-  );
-  ref.invalidate(activeThisOrThatSessionProvider);
-  ref.invalidate(sessionProvider(params.sessionId));
-  ref.invalidate(sessionRoundsProvider(params.sessionId));
-});
+// Counts and lock-ins of an all-at-once game (20270113100500).
+final thisOrThatPlayStateProvider =
+    FutureProvider.family<ThisOrThatPlayState?, String>((ref, sessionId) {
+      return ref.read(thisOrThatRepositoryProvider).getPlayState(sessionId);
+    });
 
-final chooseNextQuestionProvider = FutureProvider.autoDispose.family<
-  bool,
-  ({String sessionId, int nextRound, String source, String? customOwnerId})
->((ref, params) async {
-  final repository = ref.read(thisOrThatRepositoryProvider);
-  final usedPresetFallback = await repository.prepareNextRound(
-    sessionId: params.sessionId,
-    roundNumber: params.nextRound,
-    source: params.source,
-    customOwnerId: params.customOwnerId,
-  );
+// Locks in the caller's ten answers; true when every answer turned over.
+final lockInAnswersProvider = FutureProvider.autoDispose.family<bool, String>((
+  ref,
+  sessionId,
+) async {
+  final revealed = await ref
+      .read(thisOrThatRepositoryProvider)
+      .lockIn(sessionId);
+  ref.invalidate(thisOrThatPlayStateProvider(sessionId));
+  ref.invalidate(sessionProvider(sessionId));
+  ref.invalidate(sessionRoundsProvider(sessionId));
   ref.invalidate(activeThisOrThatSessionProvider);
-  ref.invalidate(sessionProvider(params.sessionId));
-  ref.invalidate(sessionRoundsProvider(params.sessionId));
-  return usedPresetFallback;
+  return revealed;
 });

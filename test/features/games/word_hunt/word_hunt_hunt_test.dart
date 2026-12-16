@@ -601,7 +601,9 @@ void main() {
       expect(board(tester).onGuess, isNotNull);
       expect(find.text(WordHuntStrings.guessFailed), findsNothing);
       expect(find.text(GameStrings.notThrough), findsNothing);
-      expect(sound.played, isNot(contains(AppSound.gameMatch)));
+      expect(sound.played, isNot(contains(AppSound.gameWordFound)));
+      // A miss is heard as one (owner 2026-12-14).
+      expect(sound.played, contains(AppSound.gameWordWrong));
       expect(reads(), before);
       expect(marks(tester), 0);
 
@@ -856,7 +858,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(gateway.calls, ['getState', 'submit', 'getState']);
-      expect(sound.played, contains(AppSound.gameMatch));
+      expect(sound.played, contains(AppSound.gameWordFound));
       expect(find.text(waitingStep), findsOneWidget);
       expect(find.text(WordHuntStrings.guessFailed), findsNothing);
       expect(marks(tester), 1);
@@ -896,7 +898,7 @@ void main() {
       expect(board(tester).sent, isNull);
       expect(board(tester).onGuess, isNull);
       expect(stop(tester).onTap, isNull);
-      expect(sound.played, contains(AppSound.gameMatch));
+      expect(sound.played, contains(AppSound.gameWordFound));
       expect(said, contains(WordHuntStrings.foundAnnounced));
 
       await tester.pump(const Duration(milliseconds: 450));
@@ -928,7 +930,7 @@ void main() {
       await pump(tester, sound: sound);
       guess(tester, wordHuntPlacement);
       await tester.pump();
-      expect(sound.played, contains(AppSound.gameMatch));
+      expect(sound.played, contains(AppSound.gameWordFound));
       expect(find.text(waitingStep), findsOneWidget);
     });
 

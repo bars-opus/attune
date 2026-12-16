@@ -1,18 +1,18 @@
-import 'dart:async';
-import 'dart:io';
-
-import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
-import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
-import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_tab_card.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// One question of the all-at-once game (owner 2026-12-13): tapping a card
+/// picks it and hands the pick to [onPick]. The answer flow
+/// (ThisOrThatAnswerFlow) saves and sends it and moves on; there is no
+/// lock per question. [onPick] null shows [picked] fixed: a round already
+/// revealed under the old rules.
 class QuestionScreen extends ConsumerStatefulWidget {
   const QuestionScreen({
     super.key,
@@ -25,11 +25,13 @@ class QuestionScreen extends ConsumerStatefulWidget {
     required this.roundNumber,
     required this.totalRounds,
     required this.tone,
-    required this.isPartnerA,
     this.partnerName = 'Partner',
-    this.partnerAnswered = false,
     this.isCustom = false,
-    this.onAnswerSubmitted,
+    required this.picked,
+    required this.onPick,
+    this.onPrevious,
+    required this.partnerLockedIn,
+    this.waitingToConnect = false,
   });
 
   final String roundId;
@@ -41,11 +43,21 @@ class QuestionScreen extends ConsumerStatefulWidget {
   final int roundNumber;
   final int totalRounds;
   final String tone;
-  final bool isPartnerA;
   final String partnerName;
-  final bool partnerAnswered;
   final bool isCustom;
-  final VoidCallback? onAnswerSubmitted;
+
+  /// The viewer's pick of this round, 'a' or 'b', or null.
+  final String? picked;
+  final ValueChanged<String>? onPick;
+
+  /// Back to the question before; null on the first.
+  final VoidCallback? onPrevious;
+
+  /// The partner has locked in their ten.
+  final bool partnerLockedIn;
+
+  /// A pick is saved on this phone and waiting to be sent.
+  final bool waitingToConnect;
 
   @override
   ConsumerState<QuestionScreen> createState() => _QuestionScreenState();
@@ -53,15 +65,12 @@ class QuestionScreen extends ConsumerStatefulWidget {
 
 class _QuestionScreenState extends ConsumerState<QuestionScreen>
     with SingleTickerProviderStateMixin {
-  String? _selectedChoice;
-  bool _isSubmitting = false;
-  bool _queuedOffline = false;
+  late String? _selectedChoice = widget.picked;
   bool _startedEntrance = false;
-  Timer? _retryTimer;
 
-  /// What the tutorial points at: the card's tabs and the lock button.
-  final GlobalKey _tabRowKey = GlobalKey();
-  final GlobalKey _lockKey = GlobalKey();
+  /// What the tutorial points at: the heads of the two cards (THIS, OR,
+  /// THAT).
+  final GlobalKey _headsKey = GlobalKey();
 
   /// Raised by How to play, to show the tutorial again.
   int _coachReplay = 0;
@@ -71,14 +80,9 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
   );
 
   @override
-  void initState() {
-    super.initState();
-    unawaited(_restorePendingAnswer());
-    // Kept mounted behind the privacy cover (stories Wave 3): a queued
-    // pick waits while Attune is not on screen, then retries at once.
-    ref.listenManual<bool>(appContentVisibleProvider, (prev, next) {
-      if (next && prev == false) unawaited(_retryPendingAnswer());
-    });
+  void didUpdateWidget(covariant QuestionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.picked != oldWidget.picked) _selectedChoice = widget.picked;
   }
 
   @override
@@ -95,123 +99,18 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
 
   @override
   void dispose() {
-    _retryTimer?.cancel();
     _entranceController.dispose();
     super.dispose();
   }
 
-  Future<void> _submitAnswer({bool automatic = false}) async {
-    final selected = _selectedChoice;
-    if (selected == null || _isSubmitting) return;
-
-    setState(() => _isSubmitting = true);
-    if (!automatic) ref.read(gameFeedbackProvider).fire(GameEvent.place);
-
-    final userId = ref.read(currentUserIdProvider);
-    if (userId == null) {
-      setState(() => _isSubmitting = false);
-      return;
-    }
-
-    var savedLocally = false;
-    try {
-      await ref
-          .read(thisOrThatAnswerOutboxProvider)
-          .save(userId: userId, roundId: widget.roundId, choice: selected);
-      savedLocally = true;
-    } catch (_) {
-      // The network request can still succeed even if secure storage is
-      // temporarily unavailable; only claim local safety when it was written.
-    }
-
-    try {
-      final request = (
-        roundId: widget.roundId,
-        choice: selected,
-        isPartnerA: widget.isPartnerA,
-      );
-      ref.invalidate(submitAnswerProvider(request));
-      await ref.read(submitAnswerProvider(request).future);
-      await _removePendingAnswer(userId);
-      if (mounted) widget.onAnswerSubmitted?.call();
-    } catch (error) {
-      if (!mounted) return;
-      if (savedLocally && _isRetryable(error)) {
-        setState(() => _queuedOffline = true);
-        _startRetryTimer();
-      } else {
-        if (savedLocally) await _removePendingAnswer(userId);
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Your pick was not saved. Try again.')),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _isSubmitting = false);
-    }
-  }
-
-  Future<void> _restorePendingAnswer() async {
-    final userId = ref.read(currentUserIdProvider);
-    if (userId == null) return;
-    try {
-      final pending = await ref
-          .read(thisOrThatAnswerOutboxProvider)
-          .read(userId: userId, roundId: widget.roundId);
-      if (!mounted || pending == null) return;
-      setState(() {
-        _selectedChoice = pending.choice;
-        _queuedOffline = true;
-      });
-      _startRetryTimer();
-      unawaited(_retryPendingAnswer());
-    } catch (_) {
-      // A cache miss must never prevent the live question from rendering.
-    }
-  }
-
-  void _startRetryTimer() {
-    _retryTimer ??= Timer.periodic(
-      const Duration(seconds: 30),
-      (_) => unawaited(_retryPendingAnswer()),
-    );
-  }
-
-  Future<void> _retryPendingAnswer() async {
-    if (!mounted || !_queuedOffline || _isSubmitting) return;
-    if (!ref.read(appContentVisibleProvider)) return;
-    await _submitAnswer(automatic: true);
-  }
-
-  Future<void> _removePendingAnswer(String userId) async {
-    _retryTimer?.cancel();
-    _retryTimer = null;
-    try {
-      await ref
-          .read(thisOrThatAnswerOutboxProvider)
-          .remove(userId: userId, roundId: widget.roundId);
-    } catch (_) {
-      // The server is authoritative once submission succeeds. A stale local
-      // entry is discarded on its next permanent rejection.
-    }
-    if (mounted) setState(() => _queuedOffline = false);
-  }
-
-  bool _isRetryable(Object error) {
-    if (error is TimeoutException || error is SocketException) return true;
-    if (error is PostgrestException || error is AuthException) return false;
-    final message = error.toString().toLowerCase();
-    return message.contains('connection') ||
-        message.contains('network') ||
-        message.contains('socket') ||
-        message.contains('failed host lookup') ||
-        message.contains('timed out');
-  }
-
   void _selectChoice(String choice) {
-    if (_isSubmitting || _selectedChoice == choice) return;
+    final onPick = widget.onPick;
+    if (onPick == null) return;
     ref.read(gameFeedbackProvider).fire(GameEvent.tap);
-    setState(() => _selectedChoice = choice);
+    // The pick already made, tapped again, moves on too (owner
+    // 2026-12-14): back on a question, it is how to go forward.
+    if (_selectedChoice != choice) setState(() => _selectedChoice = choice);
+    onPick(choice);
   }
 
   /// The partner's name, or null when the router found none and passed
@@ -235,13 +134,6 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
   @override
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
-    final selectedText =
-        _selectedChoice == 'a'
-            ? widget.optionA
-            : _selectedChoice == 'b'
-            ? widget.optionB
-            : null;
-
     final partner = _partnerName;
 
     return ThisOrThatGameScaffold(
@@ -250,21 +142,24 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
       onHowToPlay: _replayCoach,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ThisOrThatPrimaryAction(
-            key: _lockKey,
-            label:
-                selectedText == null
-                    ? 'Choose your side'
-                    : 'Lock in ${_selectedChoice == 'a' ? 'This' : 'That'}',
-            onPressed: selectedText == null ? null : _submitAnswer,
-            loading: _isSubmitting,
-            icon: Icons.lock_rounded,
-          ),
-          const SizedBox(height: 10),
+          if (widget.onPrevious != null) ...[
+            GameSecondaryButton(label: 'Previous', onTap: widget.onPrevious),
+            const SizedBox(height: 10),
+          ],
+          // Under Previous, just above the hidden line (owner 2026-12-14).
           Text(
-            'Your pick stays hidden until ${partner ?? 'your partner'} has '
-            'answered too.',
+            'No wrong answer. Pick the one that feels true first.',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: GameTheme.onGround,
+              letterSpacing: 0,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Your answers stay hidden until you have both locked in.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: palette.mutedInk,
@@ -274,7 +169,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 180),
             child:
-                _queuedOffline
+                widget.waitingToConnect
                     ? Container(
                       key: const ValueKey('answer-waiting-to-connect'),
                       width: double.infinity,
@@ -300,7 +195,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Waiting to connect. Your pick is saved on this device.',
+                              'Waiting to connect. Your picks are saved on this device.',
                               style: Theme.of(
                                 context,
                               ).textTheme.bodySmall?.copyWith(
@@ -318,48 +213,48 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
         ],
       ),
       // Around the body, not the screen: the bubble sits under the header.
-      // The lock button is outside it, under the body, and is pointed at
-      // all the same.
       child: GameCoach(
         gameType: 'this_or_that',
         replay: _coachReplay,
         steps: [
           GameCoachStep(
-            text: 'Pull THIS or THAT forward to choose.',
-            target: _tabRowKey,
+            text: 'Tap the THIS card or the THAT card to choose.',
+            target: _headsKey,
+            ring: false,
           ),
           GameCoachStep(
             text:
-                'Then lock it in. ${partner ?? 'Your partner'} will not see '
-                'your pick until they have answered too.',
-            target: _lockKey,
+                'Answer all ten, then lock them in. ${partner ?? 'Your '
+                    'partner'} sees nothing until you have both locked in.',
+            target: _headsKey,
+            ring: false,
           ),
-          // Back at the tabs: a step that pointed at nothing would put its
-          // bubble at the top, over the tabs on a small phone.
+          // Back at the cards: a step that pointed at nothing would put its
+          // bubble at the top, over the question on a small phone.
           GameCoachStep(
-            text:
-                'When you have both picked, the two answers turn over '
-                'together.',
-            target: _tabRowKey,
+            text: 'When you have both locked in, every answer turns over.',
+            target: _headsKey,
+            ring: false,
           ),
         ],
         child: Column(
           children: [
-            Row(
-              children: [
-                // White, like the header: this row sits on the game's
-                // orange, where the coral and the muted grey do not read.
-                ThisOrThatStageLabel(
-                  text: widget.tone,
-                  icon: _toneIcon(widget.tone),
-                  color: GameTheme.onGround,
-                ),
-                const Spacer(),
-                ThisOrThatPartnerPresence(
+            // No tone label here (owner 2026-12-14): the tone was chosen at
+            // the start, and "Connecting" read as the network.
+            // Only once the partner has locked in (owner 2026-12-14):
+            // nothing about their progress before, so nobody feels watched.
+            // It keeps its room, so the cards never move; hidden from a
+            // screen reader too. Centred under the counter.
+            Center(
+              child: Visibility(
+                visible: widget.partnerLockedIn,
+                maintainState: true,
+                maintainAnimation: true,
+                maintainSize: true,
+                child: ThisOrThatPartnerPresence(
                   partnerName: widget.partnerName,
-                  answered: widget.partnerAnswered,
                 ),
-              ],
+              ),
             ),
             // The round is in the header; the body does not repeat it.
             const SizedBox(height: 12),
@@ -384,18 +279,13 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
                     ),
                   );
                 },
-                // One card that BECOMES the answer, rather than two cards
-                // to compare. Pulling a tab forward floods the card with
-                // that option's colour, and the colour arriving is the
-                // confirmation -- there is no separate submit.
+                // Two playing cards, THIS and THAT, under the question
+                // (owner 2026-12-13). Tapping one picks it: it lifts and
+                // takes its colour, and the flow moves on.
                 //
-                // The card, with the line under it, is centred in the
-                // space it has, so the tabs sit above the middle of the
-                // screen. The tutorial's bubble then goes below them, over
-                // empty space and the card's lower half, and the tabs stay
-                // free to pull while it shows -- on a small phone too, where
-                // there is no room for the bubble above them. It still
-                // scrolls where a long question does not fit.
+                // The question and the cards, with the line under them,
+                // are centred in the space they have. It scrolls where a
+                // long question or large text does not fit.
                 child: LayoutBuilder(
                   builder:
                       (context, constraints) => SingleChildScrollView(
@@ -403,46 +293,30 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
                           constraints: BoxConstraints(
                             minHeight: constraints.maxHeight,
                           ),
-                          child: Center(
+                          // Centred where there is room; on a short
+                          // screen from the top, so the cards sit as high
+                          // as they can and a tutorial's bubble under them
+                          // leaves their heads free.
+                          child: Align(
+                            alignment:
+                                constraints.maxHeight < 400
+                                    ? Alignment.topCenter
+                                    : Alignment.center,
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                ThisOrThatTabRowTarget(
-                                  target: _tabRowKey,
-                                  child: ThisOrThatTabCard(
-                                    questionText: widget.questionText,
-                                    optionA: widget.optionA,
-                                    optionB: widget.optionB,
-                                    emojiA: widget.emojiA,
-                                    emojiB: widget.emojiB,
-                                    active: switch (_selectedChoice) {
-                                      'a' => ThisOrThatTab.thisOption,
-                                      'b' => ThisOrThatTab.thatOption,
-                                      _ => ThisOrThatTab.question,
-                                    },
-                                    // Null while submitting, so a committed
-                                    // answer cannot be changed mid-flight.
-                                    onSelect:
-                                        _isSubmitting
-                                            ? null
-                                            : (tab) => _selectChoice(
-                                              tab == ThisOrThatTab.thisOption
-                                                  ? 'a'
-                                                  : 'b',
-                                            ),
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  'No wrong answer. Pick the one that feels '
-                                  'true first.',
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.bodyMedium?.copyWith(
-                                    color: GameTheme.onGround,
-                                    letterSpacing: 0,
-                                  ),
+                                ThisOrThatPickCards(
+                                  headsKey: _headsKey,
+                                  questionText: widget.questionText,
+                                  optionA: widget.optionA,
+                                  optionB: widget.optionB,
+                                  emojiA: widget.emojiA,
+                                  emojiB: widget.emojiB,
+                                  picked: _selectedChoice,
+                                  onPick:
+                                      widget.onPick == null
+                                          ? null
+                                          : _selectChoice,
                                 ),
                               ],
                             ),
@@ -456,20 +330,5 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
         ),
       ),
     );
-  }
-
-  IconData _toneIcon(String tone) {
-    switch (tone.toLowerCase()) {
-      case 'romantic':
-        return Icons.favorite_rounded;
-      case 'playful':
-        return Icons.celebration_rounded;
-      case 'spicy':
-        return Icons.local_fire_department_rounded;
-      case 'intimate':
-        return Icons.nights_stay_rounded;
-      default:
-        return Icons.people_alt_rounded;
-    }
   }
 }

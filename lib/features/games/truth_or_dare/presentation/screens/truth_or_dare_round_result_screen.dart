@@ -2,23 +2,39 @@ import 'dart:async';
 
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_crumple.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The payoff: the prompt, and what was said to it.
 ///
 /// The one screen in the game where you learn something, so the answer
-/// arrives rather than simply being present: its tile rises and fades in a
-/// beat after the prompt, once, and the reveal sounds as it lands.
+/// arrives rather than simply being present: it is written on the prompt's
+/// own paper, its ink coming up a beat after the paper, once, and the
+/// reveal sounds as it lands.
+///
+/// For its reader a written answer is written out (owner 2026-12-13):
+/// letter by letter in at most a second and a half, the pen heard as it
+/// goes, and a tap on the paper finishes it. Whoever wrote it knows it
+/// already, and a dare done or a truth kept back is not anyone's words:
+/// those come up at once. Under Reduce Motion nothing is written out.
+///
+/// Next round balls the paper up and throws it out (owner 2026-12-13):
+/// the game moves on as it is thrown, and the next turn's envelopes come
+/// in under it. A move that fails puts the paper back. Under Reduce
+/// Motion the game simply moves on. The partner who answered sees the
+/// same: when the game is read moved on from the other phone, the paper
+/// here is balled up and thrown out too.
 ///
 /// [partnerName] is the partner's name (or nothing, for "your partner"):
 /// the answer is theirs, unless the player looking answered ([byYou]) --
@@ -68,10 +84,57 @@ class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
 class _TruthOrDareRoundResultScreenState
     extends ConsumerState<TruthOrDareRoundResultScreen>
     with
-        SingleTickerProviderStateMixin,
+        TickerProviderStateMixin,
         GameWriteGates<TruthOrDareRoundResultScreen> {
   late final AnimationController _controller = AnimationController(
     vsync: this,
+  );
+
+  /// The answer written out for its reader.
+  late final AnimationController _write = AnimationController(vsync: this)
+    ..addListener(_pen)
+    ..addStatusListener((status) {
+      if (status == AnimationStatus.completed && mounted) setState(() {});
+    });
+
+  /// A letter's time; the whole answer is never more than [_longest].
+  static const Duration _letter = Duration(milliseconds: 45);
+  static const Duration _shortest = Duration(milliseconds: 500);
+  static const Duration _longest = Duration(milliseconds: 1500);
+
+  /// From one burst of pen strokes to the next: the clip's own length.
+  static const Duration _penEvery = Duration(milliseconds: 340);
+
+  /// The paper, as one picture the crumple can take.
+  final GlobalKey _paper = GlobalKey();
+
+  /// The paper is balled up and out of its place.
+  bool _crumpled = false;
+
+  /// The game moved on from the other phone, and the paper went with it:
+  /// it does not come back.
+  bool _thrownOut = false;
+
+  /// Pen bursts heard so far.
+  int _pens = 0;
+
+  /// The answer is being written out, or is about to be.
+  bool _writing = false;
+
+  String? get _answer {
+    final answer = widget.answerText?.trim();
+    return answer == null || answer.isEmpty ? null : answer;
+  }
+
+  /// A dare stores the literal string 'completed', which is bookkeeping
+  /// rather than something anyone said. Showing it as their answer would
+  /// be a lie about what happened.
+  bool get _didDare =>
+      widget.questionType == 'dare' && _answer == 'completed';
+
+  late final Animation<double> _reveal = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0.4, 1, curve: Curves.easeOut),
   );
 
   /// The advance. Once it went through, until the game has been read again
@@ -97,9 +160,46 @@ class _TruthOrDareRoundResultScreenState
     _controller.duration = duration;
     if (duration == Duration.zero) {
       _controller.value = 1;
+      _write.value = 1;
+      _writing = false;
     } else if (!_controller.isAnimating && _controller.value == 0) {
+      final answer = _answer;
+      if (!widget.byYou && answer != null && !_didDare) {
+        _writing = true;
+        final time = _letter * answer.characters.length;
+        _write.duration =
+            time < _shortest
+                ? _shortest
+                : time > _longest
+                ? _longest
+                : time;
+        // Once the paper is in: the pen starts on a sheet that is there.
+        _controller.addListener(_startWriting);
+      }
       _controller.forward();
     }
+  }
+
+  void _startWriting() {
+    if (_controller.value < 0.5) return;
+    _controller.removeListener(_startWriting);
+    if (_write.value == 0 && !_write.isAnimating) _write.forward();
+  }
+
+  /// The pen is heard for as long as it writes: a burst of strokes as it
+  /// starts and another each [_penEvery], none once the answer is down.
+  void _pen() {
+    if (!_write.isAnimating || _write.value >= 1) return;
+    final at = _write.duration! * _write.value;
+    if (at < _penEvery * _pens) return;
+    _pens++;
+    ref.read(gameFeedbackProvider).fire(GameEvent.write);
+  }
+
+  /// A tap on the paper while the answer is written out: all of it, now.
+  void _finishWriting() {
+    _controller.removeListener(_startWriting);
+    _write.value = 1;
   }
 
   /// Whether the session or its rounds are still being read again. A
@@ -118,13 +218,29 @@ class _TruthOrDareRoundResultScreenState
   @override
   void dispose() {
     _controller.dispose();
+    _write.dispose();
     super.dispose();
   }
 
   /// A failure is said above the button, which still works; once in, the
   /// button shows busy until the router shows what is next.
   Future<void> _advance() async {
-    await _advancing.run(() => Future<void>.sync(widget.onNext));
+    if (_advancing.quiet) return;
+    final crumple = !MediaQuery.disableAnimationsOf(context);
+    final feedback = ref.read(gameFeedbackProvider);
+    await _advancing.run(() async {
+      if (crumple) {
+        final balled = crumpleTruthOrDarePaper(context, _paper);
+        if (balled != null) {
+          feedback.fire(GameEvent.crumple);
+          setState(() => _crumpled = true);
+          // Balled up first: the paper is in the hand, not half gone,
+          // when the next turn comes in under it.
+          await balled;
+        }
+      }
+      await Future<void>.sync(widget.onNext);
+    });
   }
 
   /// Next round, or See how it went on the last; a failure said above it.
@@ -134,7 +250,7 @@ class _TruthOrDareRoundResultScreenState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (_advancing.failed) ...[
-          const TruthOrDareRoundFailure(
+          const GameFailureLine(
             text: 'That did not go through. Try again.',
           ),
           const SizedBox(height: 10),
@@ -149,9 +265,36 @@ class _TruthOrDareRoundResultScreenState
     );
   }
 
+  /// The game was read again and is past this round: the partner moved
+  /// it on. The paper goes as it does for whoever tapped, before the
+  /// router puts the next turn in this screen's place.
+  void _movedOn() {
+    if (!mounted || _crumpled || _thrownOut) return;
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    // Mid-frame there is no adding to the screen: the game just moves on.
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      return;
+    }
+    if (crumpleTruthOrDarePaper(context, _paper) == null) return;
+    ref.read(gameFeedbackProvider).fire(GameEvent.crumple);
+    setState(() => _thrownOut = true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final isLast = widget.roundNumber >= widget.totalRounds;
+    final sessionId = widget.sessionId;
+    if (sessionId != null) {
+      ref.listen(truthOrDareSessionProvider(sessionId), (_, next) {
+        final session = next.valueOrNull;
+        if (session == null) return;
+        if (session.currentRound > widget.roundNumber ||
+            session.status == 'completed') {
+          _movedOn();
+        }
+      });
+    }
 
     return TruthOrDareScaffold(
       roundNumber: widget.roundNumber,
@@ -169,37 +312,58 @@ class _TruthOrDareRoundResultScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TruthOrDarePromptCard(
-            kind: widget.questionType,
-            prompt: widget.questionText,
-            compact: true,
-          ),
-          const SizedBox(height: 20),
-          FadeTransition(
-            opacity: CurvedAnimation(
-              parent: _controller,
-              curve: const Interval(0.4, 1, curve: Curves.easeOut),
-            ),
-            child: SlideTransition(
-              position: Tween(
-                begin: const Offset(0, 0.08),
-                end: Offset.zero,
-              ).animate(
-                CurvedAnimation(
-                  parent: _controller,
-                  curve: const Interval(0.4, 1, curve: GameMotion.enterCurve),
+          // The same paper the turn was played on, with what was said
+          // written where the answer went (owner 2026-12-13).
+          Visibility(
+            key: const Key('tod-result-paper'),
+            // Out of its place while it is balled up and the game moves
+            // on; back if the move failed, or left the game on this round.
+            visible: !(_thrownOut || (_crumpled && _advancing.quiet)),
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: RepaintBoundary(
+              key: _paper,
+              child: GestureDetector(
+                // Not an action to read out: a screen reader has the
+                // whole answer already.
+                excludeFromSemantics: true,
+                behavior: HitTestBehavior.opaque,
+                onTap: _writing && !_write.isCompleted ? _finishWriting : null,
+                child: TruthOrDarePromptCard(
+                  kind: widget.questionType,
+                  prompt: widget.questionText,
+                  said: _said(),
                 ),
-              ),
-              child: _AnswerTile(
-                questionType: widget.questionType,
-                who: widget.byYou ? 'You' : widget.partnerName,
-                byYou: widget.byYou,
-                answerText: widget.answerText,
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  /// Whoever answered, and what they said or did. Its ink comes up a beat
+  /// after the paper.
+  TruthOrDarePaperSaid _said() {
+    final who = widget.byYou ? 'You' : widget.partnerName;
+    final name = GameStrings.partnerLabel(who, sentenceStart: true);
+    final answer = _answer;
+    final hasAnswer = answer != null;
+    final didDare = _didDare;
+
+    return TruthOrDarePaperSaid(
+      who: name,
+      text:
+          didDare
+              ? '$name did it.'
+              : hasAnswer
+              ? answer
+              : '$name kept this one to '
+                  '${widget.byYou ? 'yourself' : 'themselves'}.',
+      aside: !hasAnswer && !didDare,
+      reveal: _reveal,
+      written: _writing && !_write.isCompleted ? _write : null,
     );
   }
 }
@@ -229,76 +393,6 @@ class _Reading extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Whoever answered, and what they said or did, on a white tile.
-class _AnswerTile extends StatelessWidget {
-  const _AnswerTile({
-    required this.questionType,
-    required this.who,
-    required this.byYou,
-    required this.answerText,
-  });
-
-  final String questionType;
-
-  /// "You", a name, or nothing for "your partner".
-  final String who;
-  final bool byYou;
-  final String? answerText;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final name = GameStrings.partnerLabel(who, sentenceStart: true);
-    final answer = answerText?.trim();
-    final hasAnswer = answer != null && answer.isNotEmpty;
-
-    // A dare stores the literal string 'completed', which is bookkeeping
-    // rather than something anyone said. Showing it as their answer would
-    // be a lie about what happened.
-    final didDare = questionType == 'dare' && answer == 'completed';
-
-    final said =
-        didDare
-            ? '$name did it.'
-            : hasAnswer
-            ? answer
-            : '$name kept this one to ${byYou ? 'yourself' : 'themselves'}.';
-
-    return GameTile(
-      radius: 22,
-      depth: 6,
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TruthOrDareStageLabel(
-              text: name,
-              icon:
-                  didDare
-                      ? Icons.check_circle_rounded
-                      : Icons.format_quote_rounded,
-              color: GameTheme.tileInk,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              said,
-              style: textTheme.titleLarge?.copyWith(
-                color: GameTheme.tileInk,
-                fontWeight: FontWeight.w600,
-                height: 1.35,
-                fontStyle:
-                    hasAnswer || didDare ? FontStyle.normal : FontStyle.italic,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

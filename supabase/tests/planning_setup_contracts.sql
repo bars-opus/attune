@@ -188,7 +188,8 @@ BEGIN
   -- Templates applied: each plan carries its category template's blocks.
   v_e := pg_temp.plan(v_rel, 'Our wedding');
   PERFORM pg_temp.want('T2 wedding: template blocks, the day set',
-    pg_temp.blocks(v_e), 'countdown,date:The day@2027-06-12,budget,expenses,checklist:To book,table:Guests,link:Inspiration');
+    -- Suppliers after To book (20270110101100).
+    pg_temp.blocks(v_e), 'countdown,date:The day@2027-06-12,budget,expenses,checklist:To book,contacts:Suppliers,table:Guests,link:Inspiration');
   PERFORM pg_temp.want('T2 wedding countdown counts to the day',
     (SELECT public.planning_v2_countdown_target(b)::text FROM public.planning_blocks b
      WHERE b.entry_id = v_e AND b.block_type = 'countdown'), '2027-06-12');
@@ -273,7 +274,7 @@ BEGIN
   PERFORM pg_temp.want('T3d bills plan', pg_temp.plans(v_rel), 'home_bills:This month');
   PERFORM pg_temp.want('T3d picked bills, template order', pg_temp.items(v_e, 'expenses', 'Bills'), 'Rent|Internet|TV');
   PERFORM pg_temp.want('T3d the rest of the template stays',
-    pg_temp.blocks(v_e), 'expenses:Bills,budget:Monthly budget,text');
+    pg_temp.blocks(v_e), 'expenses:Bills,budget:Monthly budget,contacts:Useful numbers,text');
   PERFORM pg_temp.want('T3d the category template is untouched',
     pg_temp.items((SELECT e.id FROM public.planning_entries e JOIN public.planning_categories c ON c.id = e.category_id
                    WHERE c.relationship_id = v_rel AND c.seed_key = 'home_bills' AND e.is_template), 'expenses'),

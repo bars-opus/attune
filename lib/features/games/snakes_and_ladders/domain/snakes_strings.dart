@@ -26,7 +26,7 @@ abstract final class SnakesStrings {
     'There is no clock. Roll whenever you like.',
   ];
   static const List<String> coach = [
-    'Tap the die to roll.',
+    'Pull the die down and let go to roll. The further you pull, the more it tumbles.',
     'A ladder carries you up. A snake carries you down.',
     'Land exactly on 100 to finish.',
   ];
@@ -86,7 +86,7 @@ abstract final class SnakesStrings {
   static String partnersRoll(String? name) =>
       '${_startName(name)}\'s\u00A0roll';
   static const String rollFailed =
-      'The roll did not go through. Tap the die\u00A0again.';
+      'The roll did not go through. Pull the die\u00A0again.';
   static const String notSetUp =
       'This game could not be set up. End it, then start a new\u00A0one.';
   static const String endThisGame = 'End this game';

@@ -120,6 +120,9 @@ Future<void> _pump(
   VoidCallback? onAttachImage,
   VoidCallback? onAttachVideo,
   VoidCallback? onAttachFile,
+  VoidCallback? onAttachCamera,
+  VoidCallback? onSharePlan,
+  VoidCallback? onShareContact,
   VoidCallback? onSendLongPress,
   VoidCallback? onCaptureVideo,
   VoidCallback? onOpenGames,
@@ -139,6 +142,9 @@ Future<void> _pump(
     onAttachImage: onAttachImage,
     onAttachVideo: onAttachVideo,
     onAttachFile: onAttachFile,
+    onAttachCamera: onAttachCamera,
+    onSharePlan: onSharePlan,
+    onShareContact: onShareContact,
     onSendLongPress: onSendLongPress,
     onCaptureVideo: onCaptureVideo,
     onOpenGames: onOpenGames,
@@ -415,7 +421,7 @@ void main() {
     );
     await tester.tap(find.byIcon(Icons.attach_file_rounded));
     await tester.pumpAndSettle();
-    expect(find.text('Photos'), findsOneWidget);
+    expect(find.text('Photos & videos'), findsOneWidget);
     for (final moment in [
       'I noticed…',
       'Share a win',
@@ -424,6 +430,46 @@ void main() {
     ]) {
       expect(find.text(moment), findsNothing, reason: moment);
     }
+  });
+
+  // Owner 2026-12-12: the attach menu threw ("Invalid argument") when it
+  // was taller than the room above the composer — a short screen, large
+  // text, or every option on. It now opens without error.
+  testWidgets('the attach menu opens on a short screen with every option', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(844 * 3, 390 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      showAttachVideo: true,
+      onAttachImage: () {},
+      onAttachVideo: () {},
+      onAttachFile: () {},
+      onAttachCamera: () {},
+      onSharePlan: () {},
+      onShareContact: () {},
+    );
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Photos & videos'), findsOneWidget);
+    // Every row stays on the screen: the list scrolls rather than running
+    // off the top, the nearest rows showing first.
+    final rows = find.byType(LiquidGrow);
+    final list = find.ancestor(
+      of: rows.first,
+      matching: find.byType(SingleChildScrollView),
+    );
+    expect(list, findsOneWidget);
+    // The list itself sits below the status bar; rows above it scroll in.
+    expect(tester.getRect(list).top, greaterThanOrEqualTo(0));
+    await tester.drag(list, const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(rows.first).top, greaterThanOrEqualTo(0));
   });
 
   testWidgets('attach rows cascade up from the paperclip, as Quick actions', (
@@ -501,8 +547,111 @@ void main() {
     expect(controller.text, 'draft');
   });
 
+  testWidgets('Camera sits right under Photos & videos (owner 2026-12-11)', (
+    tester,
+  ) async {
+    var cameraCalled = 0;
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      onAttachImage: () {},
+      onAttachCamera: () => cameraCalled++,
+      onAttachFile: () {},
+    );
+
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pumpAndSettle();
+
+    final photos = tester.getTopLeft(find.text('Photos & videos'));
+    final camera = tester.getTopLeft(find.text('Camera'));
+    final files = tester.getTopLeft(find.text('Documents'));
+    // The rows cascade up from the paperclip: the first entry is on top.
+    expect(photos.dy, lessThan(camera.dy));
+    expect(camera.dy, lessThan(files.dy));
+
+    await tester.tap(find.text('Camera'));
+    await tester.pumpAndSettle();
+    expect(cameraCalled, 1);
+  });
+
+  testWidgets('Plans opens the plan picker (owner 2026-12-11)', (
+    tester,
+  ) async {
+    var plans = 0;
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      onAttachImage: () {},
+      onSharePlan: () => plans++,
+    );
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Plans'));
+    await tester.pumpAndSettle();
+    expect(plans, 1);
+  });
+
+  testWidgets('Contact sits right after Plans and opens the contact flow', (
+    tester,
+  ) async {
+    var contacts = 0;
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      onAttachImage: () {},
+      onSharePlan: () {},
+      onShareContact: () => contacts++,
+    );
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pumpAndSettle();
+    final plans = tester.getTopLeft(find.text('Plans'));
+    final contact = tester.getTopLeft(find.text('Contact'));
+    final location = tester.getTopLeft(find.text('Location'));
+    // The menu runs in one direction; Contact is between Plans and
+    // Location whichever way that is.
+    expect(
+      (contact.dy - plans.dy).sign,
+      (location.dy - contact.dy).sign,
+      reason: 'Contact comes right after Plans',
+    );
+    await tester.tap(find.text('Contact'));
+    await tester.pumpAndSettle();
+    expect(contacts, 1);
+  });
+
+  testWidgets('no contact callback (flag off), no Contact entry', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      onAttachImage: () {},
+      onSharePlan: () {},
+    );
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Plans'), findsOneWidget);
+    expect(find.text('Contact'), findsNothing);
+  });
+
+  testWidgets('no camera callback, no Camera entry', (tester) async {
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      onAttachImage: () {},
+    );
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Camera'), findsNothing);
+  });
+
   testWidgets(
-    'attach ("+") icon opens a sheet with just Photos + Files when only showAttachImage is true (video off)',
+    'one Photos & videos entry opens the gallery (owner 2026-12-11)',
     (tester) async {
       var attachImageCalled = 0;
       await _pump(
@@ -510,33 +659,6 @@ void main() {
         controller: TextEditingController(),
         showAttachImage: true,
         onAttachImage: () => attachImageCalled++,
-        onAttachFile: () {},
-        showAttachVideo: false,
-      );
-
-      await tester.tap(find.byIcon(Icons.attach_file_rounded));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Photos'), findsOneWidget);
-      expect(find.text('Files'), findsOneWidget);
-      expect(find.text('Video'), findsNothing);
-      expect(find.text('Games'), findsNothing);
-
-      await tester.tap(find.text('Photos'));
-      await tester.pumpAndSettle();
-
-      expect(attachImageCalled, 1);
-    },
-  );
-
-  testWidgets(
-    'attach icon opens a Photos/Video sheet when both showAttachImage and showAttachVideo are true',
-    (tester) async {
-      await _pump(
-        tester,
-        controller: TextEditingController(),
-        showAttachImage: true,
-        onAttachImage: () {},
         showAttachVideo: true,
         onAttachVideo: () {},
         onAttachFile: () {},
@@ -545,22 +667,27 @@ void main() {
       await tester.tap(find.byIcon(Icons.attach_file_rounded));
       await tester.pumpAndSettle();
 
-      expect(find.text('Photos'), findsOneWidget);
-      expect(find.text('Video'), findsOneWidget);
-      expect(find.text('Files'), findsOneWidget);
+      expect(find.text('Photos & videos'), findsOneWidget);
+      expect(find.text('Photos'), findsNothing);
+      expect(find.text('Video'), findsNothing);
+      expect(find.text('Documents'), findsOneWidget);
       expect(find.text('Games'), findsNothing);
+
+      await tester.tap(find.text('Photos & videos'));
+      await tester.pumpAndSettle();
+
+      expect(attachImageCalled, 1);
+      expect(find.text('Photos & videos'), findsNothing);
     },
   );
 
   testWidgets(
-    'tapping Video in the sheet calls onAttachVideo and dismisses the sheet',
+    'with photos off, Photos & videos opens the video pick',
     (tester) async {
       var attachVideoCalled = 0;
       await _pump(
         tester,
         controller: TextEditingController(),
-        showAttachImage: true,
-        onAttachImage: () {},
         showAttachVideo: true,
         onAttachVideo: () => attachVideoCalled++,
         onAttachFile: () {},
@@ -568,11 +695,10 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.attach_file_rounded));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Video'));
+      await tester.tap(find.text('Photos & videos'));
       await tester.pumpAndSettle();
 
       expect(attachVideoCalled, 1);
-      expect(find.text('Video'), findsNothing);
     },
   );
 

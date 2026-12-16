@@ -7,13 +7,14 @@ import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.d
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -113,46 +114,86 @@ void main() {
     ]);
   });
 
-  testWidgets('with a round, the header reads the round over the game\'s '
-      'name', (tester) async {
+  testWidgets('with a round, the round is counted under the settings '
+      'button, with no progress bar (owner 2026-12-13)', (tester) async {
     useSurface(tester, phone);
-    await tester.pumpWidget(
-      await host(
-        const TruthOrDareScaffold(
-          roundNumber: 3,
-          totalRounds: 10,
-          child: SizedBox(),
+    Future<void> pumpRound(int round) async {
+      await tester.pumpWidget(
+        await host(
+          TruthOrDareScaffold(
+            roundNumber: round,
+            totalRounds: 10,
+            child: const SizedBox(),
+          ),
         ),
-      ),
-    );
+      );
+    }
 
-    expect(find.text('Round 3 of 10'), findsOneWidget);
+    await pumpRound(3);
+    await tester.pumpAndSettle();
+
+    // The header is the game's name alone.
     expect(find.text('Truth or Dare'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('Truth or Dare')).dy,
-      lessThan(tester.getTopLeft(find.text('Round 3 of 10')).dy),
+    expect(find.textContaining(' of 10'), findsNothing);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+
+    // "Round 3/10", read out whole, on the app's rolling counter.
+    final count = find.byKey(const Key('tod-round-count'));
+    expect(count, findsOneWidget);
+    expect(find.bySemanticsLabel('Round 3 of 10'), findsOneWidget);
+    final counter = find.descendant(
+      of: count,
+      matching: find.byType(AnimatedRollingCounter),
     );
-    // The progress track is under the header.
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.byType(LinearProgressIndicator)).dy,
-      greaterThan(tester.getBottomLeft(find.text('Round 3 of 10')).dy),
+    final rolling = tester.widget<AnimatedRollingCounter>(counter);
+    expect(rolling.count, 3);
+    // The words are the counter's own, so they share the digit's line.
+    // Just the numbers (owner 2026-12-14); read out in full.
+    expect(rolling.prefix, '');
+    expect(rolling.suffix, '/10');
+
+    // Just under the header, centred (owner 2026-12-14, as This or That).
+    final gear = tester.getRect(find.byIcon(Icons.settings_rounded));
+    final where = tester.getRect(count);
+    expect(where.top, greaterThan(gear.bottom));
+    expect(where.top - gear.bottom, lessThan(40));
+    expect(where.center.dx, closeTo(phone.width / 2, 1));
+
+    // The next round rolls to its number.
+    await pumpRound(4);
+    await tester.pumpAndSettle();
+    expect(tester.widget<AnimatedRollingCounter>(counter).count, 4);
+    expect(find.bySemanticsLabel('Round 4 of 10'), findsOneWidget);
+  });
+
+  testWidgets('a screen opened on the next round rolls from the round '
+      'before', (tester) async {
+    useSurface(tester, phone);
+    Widget round(int number) => TruthOrDareScaffold(
+      key: ValueKey(number),
+      roundNumber: number,
+      totalRounds: 10,
+      child: const SizedBox(),
     );
-    // The track is drawn without an Opacity widget. The control: the
-    // track itself is found inside the scaffold, so the search below runs
-    // over it.
-    final scaffold = find.byType(TruthOrDareScaffold);
-    expect(
-      find.descendant(
-        of: scaffold,
-        matching: find.byType(LinearProgressIndicator),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: scaffold, matching: find.byType(Opacity)),
-      findsNothing,
-    );
+    // Moving: under Reduce Motion the counter is simply the round.
+    final prefs = await testPrefs();
+    await tester.pumpWidget(gameHost(round(6), prefs: prefs));
+    await tester.pumpAndSettle();
+    // The result's screen gives way to the next turn's: a new scaffold.
+    await tester.pumpWidget(gameHost(round(7), prefs: prefs));
+    final counter = find.byType(AnimatedRollingCounter);
+    // Opened on the round before, then handed this one: its digit rolls.
+    expect(tester.widget<AnimatedRollingCounter>(counter).count, 6);
+    await tester.pump();
+    expect(tester.widget<AnimatedRollingCounter>(counter).count, 7);
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpAndSettle();
+    expect(tester.widget<AnimatedRollingCounter>(counter).count, 7);
+
+    // The same round on a new screen has nothing to roll.
+    await tester.pumpWidget(gameHost(round(7), prefs: prefs));
+    await tester.pump();
+    expect(tester.hasRunningAnimations, isFalse);
   });
 
   testWidgets('without a round, the header is the screen\'s title alone', (
@@ -403,54 +444,6 @@ void main() {
     });
   }
 
-  testWidgets('leaving the watching screen still asks first', (tester) async {
-    useSurface(tester, phone);
-    final watching = PartnerWatchingScreen(
-      sessionId: 's1',
-      roundId: 'r3',
-      roundNumber: 3,
-      totalRounds: 10,
-      tone: 'playful',
-      isPartnerA: true,
-      partnerName: 'Ama',
-      questionType: 'truth',
-      content: 'What made you smile today?',
-      hasAnswered: false,
-    );
-    await tester.pumpWidget(
-      await host(
-        // The screen still sizes its gaps with ScreenUtil, as the app
-        // sets it up.
-        pushedOverHost(
-          ScreenUtilInit(designSize: phone, builder: (_, __) => watching),
-        ),
-        overrides: [
-          supabaseClientProvider.overrideWithValue(silentRoundStreamClient()),
-        ],
-      ),
-    );
-    await tester.tap(find.text('host'));
-    await tester.pumpAndSettle();
-    expect(find.text('host'), findsNothing);
-
-    await tester.tap(find.bySemanticsLabel('Back'));
-    await tester.pumpAndSettle();
-    expect(find.text('Leave for now?'), findsOneWidget);
-
-    await tester.tap(find.text('Stay'));
-    await tester.pumpAndSettle();
-    expect(find.text('Leave for now?'), findsNothing);
-    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
-    expect(find.text('host'), findsNothing);
-
-    await tester.tap(find.bySemanticsLabel('Back'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Leave'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PartnerWatchingScreen), findsNothing);
-    expect(find.text('host'), findsOneWidget);
-  });
-
   group('a failed load says so in plain words', () {
     Future<void> expectPlain(WidgetTester tester) async {
       expect(find.textContaining('Exception'), findsNothing);
@@ -527,7 +520,7 @@ void main() {
         partnerName: null,
       ),
       'partner_up': routerScreen(
-        truthOrDareSession(initiatorId: 'user-b'),
+        truthOrDareSession(),
         partnerName: null,
       ),
       'prompt_list': (
@@ -784,12 +777,13 @@ void main() {
   });
 
   group('the waiting mark is white, whatever the tone', () {
-    for (final name in ['invite_sent', 'partner_up']) {
+    for (final name in ['invite_sent']) {
       testWidgets(name, (tester) async {
         await pumpTruthOrDareScreen(tester, truthOrDareShellScreens()[name]!);
-        // Under reduced motion the mark is a still icon.
+        // Under reduced motion the mark is a still icon. The invite's is
+        // the shared one in its status pill (owner 2026-12-12).
         final mark = find.descendant(
-          of: find.byType(TruthOrDareWaitingMark),
+          of: find.byType(GameWaitingMark),
           matching: find.byType(Icon),
         );
         expect(mark, findsOneWidget);
@@ -957,5 +951,78 @@ void main() {
         ]);
       });
     });
+  });
+
+  testWidgets('a tap outside a field hides the keyboard', (tester) async {
+    await tester.pumpWidget(
+      await host(
+        const TruthOrDareScaffold(
+          child: Column(
+            children: [
+              TextField(key: Key('tod-field')),
+              SizedBox(height: 300, width: 300),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('tod-field')));
+    await tester.pump();
+    final field = tester.widget<EditableText>(find.byType(EditableText));
+    expect(field.focusNode.hasFocus, isTrue);
+
+    await tester.tapAt(
+      tester.getBottomLeft(find.byKey(const Key('tod-field'))) +
+          const Offset(10, 100),
+    );
+    await tester.pump();
+    expect(field.focusNode.hasFocus, isFalse);
+  });
+
+  testWidgets('the round count sits on one line, with room above it', (
+    tester,
+  ) async {
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameHost(
+        const TruthOrDareScaffold(
+          roundNumber: 3,
+          totalRounds: 10,
+          child: SizedBox.shrink(),
+        ),
+        prefs: await testPrefs(),
+        reduceMotion: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final count = find.byKey(const Key('tod-round-count'));
+    // Where the letters stand: each text's baseline on screen. Box
+    // centres always agree in a centred row; the letters inside did not.
+    double baseline(String text) {
+      // The tight box spans the font's ascent to descent: same font and
+      // size, so its top lines up exactly when the baselines do.
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: count, matching: find.text(text)),
+      );
+      final box =
+          paragraph
+              .getBoxesForSelection(
+                TextSelection(baseOffset: 0, extentOffset: text.length),
+              )
+              .first;
+      return paragraph.localToGlobal(Offset(0, box.top)).dy;
+    }
+
+    // The digit rolls in a fixed slot; the words either side sit in the
+    // same slot, so all three stand on one line (the voice note's fix).
+    expect(baseline('/10'), moreOrLessEquals(baseline('3'), epsilon: 0.01));
+
+    final room = tester.widget<Padding>(
+      find.ancestor(of: count, matching: find.byType(Padding)).first,
+    );
+    expect(room.padding.resolve(TextDirection.ltr).top, 16);
   });
 }

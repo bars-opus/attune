@@ -117,4 +117,51 @@ void main() {
     expect(togetherCountdown(DateTime(2026, 11, 3), now), 'Tomorrow');
     expect(togetherCountdown(DateTime(2026, 11, 12), now), 'In 10 days');
   });
+
+  group('the home card\'s upcoming (owner 2026-12-12)', () {
+    DateTime d(int n) => DateTime(now.year, now.month, now.day + n);
+
+    test('everything in the next 7 days, soonest first; moments never', () {
+      final items = [
+        _i('m', now, kind: TogetherItemKind.moment),
+        _i('plan', d(1), kind: TogetherItemKind.planningItem),
+        _i('ev', d(0)),
+        _i('date', d(6), kind: TogetherItemKind.planningDate),
+      ];
+      expect(homeUpcomingItems(items, now).map((i) => i.id), ['ev', 'plan', 'date']);
+    });
+
+    test('past the week only reminders (birthdays, anniversaries), up to 3 months', () {
+      final items = [
+        _i('ev8', d(7)),
+        _i('plan20', d(20), kind: TogetherItemKind.planningDate),
+        _i('bday', d(40), kind: TogetherItemKind.reminder),
+        _i('anniv', d(85), kind: TogetherItemKind.reminder),
+        _i('far', d(95), kind: TogetherItemKind.reminder),
+      ];
+      expect(homeUpcomingItems(items, now).map((i) => i.id), ['bday', 'anniv']);
+    });
+
+    test('at most three; a busy week still keeps the next birthday in sight', () {
+      final items = [
+        _i('a', d(0)),
+        _i('b', d(1)),
+        _i('c', d(2)),
+        _i('e', d(3)),
+        _i('bday', d(30), kind: TogetherItemKind.reminder),
+      ];
+      expect(homeUpcomingItems(items, now).map((i) => i.id), ['a', 'b', 'bday']);
+    });
+
+    test('a reminder already among the three takes no extra row', () {
+      final items = [
+        _i('a', d(0)),
+        _i('anniv', d(1), kind: TogetherItemKind.reminder),
+        _i('b', d(2)),
+        _i('c', d(3)),
+        _i('bday', d(30), kind: TogetherItemKind.reminder),
+      ];
+      expect(homeUpcomingItems(items, now).map((i) => i.id), ['a', 'anniv', 'b']);
+    });
+  });
 }

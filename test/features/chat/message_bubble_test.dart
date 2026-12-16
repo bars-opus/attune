@@ -833,4 +833,86 @@ void main() {
     expect(find.bySemanticsLabel('Remove'), findsOneWidget);
     handle.dispose();
   });
+
+  group('a notice about a plan (owner 2026-12-11)', () {
+    Message notice({Map<String, dynamic>? target}) => Message(
+      id: 'n1',
+      clientMessageId: 'cn1',
+      relationshipId: 'r1',
+      senderId: 'me',
+      content: '🎉 Goal reached: Trip to Accra',
+      createdAt: DateTime(2026, 12, 11, 10),
+      status: MessageStatus.delivered,
+      isMine: true,
+      isSystemNotice: true,
+      noticeTarget: target,
+    );
+
+    testWidgets('is a button that opens the plan', (tester) async {
+      await _pump(
+        tester,
+        MessageBubble(
+          message: notice(
+            target: {'kind': 'planning_entry', 'entry_id': 'e1'},
+          ),
+        ),
+      );
+      expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('Goal reached')),
+        findsOneWidget,
+      );
+      final semantics = tester.getSemantics(
+        find.ancestor(
+          of: find.textContaining('Goal reached'),
+          matching: find.byType(Semantics),
+        ).first,
+      );
+      expect(semantics.hint, 'Opens the plan');
+    });
+
+    testWidgets('without a target stays plain text', (tester) async {
+      await _pump(tester, MessageBubble(message: notice()));
+      expect(find.textContaining('Goal reached'), findsOneWidget);
+      expect(find.byIcon(Icons.chevron_right_rounded), findsNothing);
+    });
+  });
+
+  group('an I noticed note (owner 2026-12-11)', () {
+    Message note() => Message(
+      id: 'a1',
+      clientMessageId: 'ca1',
+      relationshipId: 'r1',
+      senderId: 'partner',
+      content: 'I noticed you made tea',
+      createdAt: DateTime(2026, 12, 11, 10),
+      status: MessageStatus.delivered,
+      isMine: false,
+      mediaType: 'appreciation',
+    );
+
+    testWidgets('kept in the jar, a tap opens the jar', (tester) async {
+      var opened = 0;
+      await _pump(
+        tester,
+        MessageBubble(
+          message: note(),
+          isInJar: true,
+          onOpenJar: () => opened++,
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('appreciation-open-jar')));
+      expect(opened, 1);
+    });
+
+    testWidgets('not kept, it is not a button', (tester) async {
+      await _pump(
+        tester,
+        MessageBubble(message: note(), onOpenJar: () {}),
+      );
+      expect(find.byKey(const ValueKey('appreciation-open-jar')), findsNothing);
+      expect(find.text('I noticed you made tea'), findsOneWidget);
+    });
+  });
+
 }

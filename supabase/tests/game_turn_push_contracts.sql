@@ -496,7 +496,7 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------
--- 8  This or That, tone spicy: the Join, the next card, the end; the
+-- 8  This or That, tone spicy: the Join, the first lock-in, the end; the
 --    words never name the tone; a reminder stamp or a version bump fires
 --    nothing.
 -- ---------------------------------------------------------------------
@@ -540,41 +540,31 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): a push names the game''s tone: %', r.metadata;
   END IF;
 
-  -- Both pick round 1 (their rows are File B's business).
-  SELECT id INTO v_round1 FROM public.game_session_rounds
-   WHERE session_id = sid AND round_number = 1;
-  PERFORM pg_temp.act(a);
-  PERFORM public.submit_this_or_that_answer(v_round1, 'a');
+  -- b answers every card and locks in first (all at once, 20270113100500):
+  -- a, still answering, is told.
   PERFORM pg_temp.act(b);
-  PERFORM public.submit_this_or_that_answer(v_round1, 'b');
-  IF NOT (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round1) THEN
-    RAISE EXCEPTION 'fixture (8): round 1 is not both answered';
-  END IF;
-
-  -- Round 2's card is a's to choose (user_a chooses even rounds).
-  PERFORM pg_temp.act(a);
-  PERFORM public.choose_this_or_that_next_question(sid, 2, 'preset', NULL);
-  IF (SELECT current_round FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 2 THEN
-    RAISE EXCEPTION 'fixture (8): the next card was not chosen';
-  END IF;
+  FOR v_round1 IN SELECT id FROM public.game_session_rounds WHERE session_id = sid LOOP
+    PERFORM public.submit_this_or_that_answer(v_round1, 'b');
+  END LOOP;
+  PERFORM public.lock_in_this_or_that_answers(sid);
   SELECT count(*) INTO n FROM pg_temp.pending(sid);
   IF n <> 1 THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): choosing the next card left % pending pushes, expected one', n;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the first lock-in left % pending pushes, expected one', n;
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
-  IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
+  IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
      OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the next card''s push is wrong (for %): %', r.user_id, r.metadata;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the lock-in''s push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
   IF position('spicy' IN lower(r.metadata::text)) > 0 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the turn push names the game''s tone: %', r.metadata;
   END IF;
 
   -- The reminder stamp and a version bump move nothing a push is about:
-  -- b's own pending push stays, and nothing is added.
+  -- a's own pending push stays, and nothing is added.
   SELECT count(*) INTO n_all FROM pg_temp.turn_rows(sid);
-  PERFORM pg_temp.act(b);
+  PERFORM pg_temp.act(a);
   UPDATE public.game_sessions SET remind_last_sent_at = now() WHERE id = sid;
   UPDATE public.game_sessions SET state_version = state_version + 1 WHERE id = sid;
   IF (SELECT status FROM public.scheduled_notifications WHERE id = r.id) IS DISTINCT FROM 'pending' THEN
@@ -584,11 +574,13 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): a reminder stamp or a version bump queued a push';
   END IF;
 
-  -- Played through (rounds closed as the owner), then b completes it.
-  PERFORM pg_temp.act(NULL);
-  UPDATE public.game_session_rounds SET both_answered = true WHERE session_id = sid;
-  PERFORM pg_temp.act(b);
-  PERFORM public.complete_this_or_that_session(sid);
+  -- a answers every card and locks in second: the game ends, and b (who
+  -- did not make the last move) is told.
+  PERFORM pg_temp.act(a);
+  FOR v_round1 IN SELECT id FROM public.game_session_rounds WHERE session_id = sid LOOP
+    PERFORM public.submit_this_or_that_answer(v_round1, 'a');
+  END LOOP;
+  PERFORM public.lock_in_this_or_that_answers(sid);
   IF (SELECT status FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 'completed' THEN
     RAISE EXCEPTION 'fixture (8): the game did not complete';
   END IF;
@@ -597,7 +589,7 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the end left % pending pushes, expected one', n;
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
-  IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
+  IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
      OR r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the end push is wrong (for %): %', r.user_id, r.metadata;
@@ -624,13 +616,13 @@ BEGIN
   VALUES (rel, a, 'truth_or_dare', 'playful', 'invited', 3, 1)
   RETURNING id INTO sid;
 
-  -- Join, as b, under the authenticated role.
+  -- Join, as b (owner role with b's sub: 20270113100100 refuses a
+  -- phone's direct write to a Truth or Dare session; the push triggers
+  -- still see b).
   PERFORM pg_temp.act(b);
-  SET LOCAL ROLE authenticated;
   UPDATE public.game_sessions
      SET status = 'active', current_round = 1, started_at = now()
    WHERE id = sid;
-  RESET ROLE;
   IF (SELECT status FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 'active' THEN
     RAISE EXCEPTION 'fixture (9): b''s Join did not reach the row';
   END IF;
@@ -654,9 +646,7 @@ BEGIN
       'session_id', sid, 'game_type', 'truth_or_dare'))
   RETURNING id INTO v_hand;
   SELECT count(*) INTO n_all FROM pg_temp.turn_rows(sid);
-  SET LOCAL ROLE authenticated;
   UPDATE public.game_sessions SET current_round = 2 WHERE id = sid;
-  RESET ROLE;
   IF (SELECT current_round FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 2 THEN
     RAISE EXCEPTION 'fixture (9): b''s Next did not reach the row';
   END IF;
@@ -669,11 +659,9 @@ BEGIN
   END IF;
 
   -- Next on the last round ends the game: a is told.
-  SET LOCAL ROLE authenticated;
   UPDATE public.game_sessions
      SET current_round = 3, status = 'completed', completed_at = now()
    WHERE id = sid;
-  RESET ROLE;
   IF (SELECT status FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 'completed' THEN
     RAISE EXCEPTION 'fixture (9): the last Next did not reach the row';
   END IF;

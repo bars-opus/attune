@@ -3,7 +3,7 @@
 -- These contracts pin 20261201100060_whose_move_between_moves.sql, which
 -- restates the real body session_game_round_state__ungated so that it names
 -- who is waited on between Truth or Dare moves, for a Word Hunt player who
--- has finished, after a This or That pick and after a This or That reveal.
+-- has finished, after a This or That pick and after a This or That lock-in.
 -- The wrapper clients call is not restated, and a closed chapter still
 -- answers its former members nothing.
 --
@@ -216,64 +216,22 @@ BEGIN
   END IF;
 END $$;
 
--- Both members pick in round p_round: it is revealed.
-CREATE FUNCTION pg_temp.tot_reveal(p_session uuid, p_round int) RETURNS void
+-- p_user picks every card of the game (all at once, 20270113100500).
+CREATE FUNCTION pg_temp.tot_answer_all(p_session uuid, p_user uuid) RETURNS void
 LANGUAGE plpgsql AS $$
-DECLARE v_rel uuid := (SELECT relationship_id FROM public.game_sessions WHERE id = p_session);
+DECLARE n int := (SELECT total_rounds FROM public.game_sessions WHERE id = p_session);
 BEGIN
-  PERFORM pg_temp.tot_pick(p_session, p_round, pg_temp.ua(v_rel), 'a');
-  PERFORM pg_temp.tot_pick(p_session, p_round, pg_temp.ub(v_rel), 'b');
-  IF NOT (SELECT both_answered FROM public.game_session_rounds
-           WHERE id = pg_temp.round_of(p_session, p_round)) THEN
-    RAISE EXCEPTION 'fixture: round % is not revealed', p_round;
-  END IF;
+  FOR i IN 1..n LOOP
+    PERFORM pg_temp.tot_pick(p_session, i, p_user, CASE WHEN i % 2 = 0 THEN 'a' ELSE 'b' END);
+  END LOOP;
 END $$;
 
--- p_user chooses the card of round p_round (the RPC refuses anyone but the
--- round's chooser).
-CREATE FUNCTION pg_temp.tot_choose(p_session uuid, p_round int, p_user uuid) RETURNS void
+-- p_user locks in their answers (they must all be picked).
+CREATE FUNCTION pg_temp.tot_lock(p_session uuid, p_user uuid) RETURNS jsonb
 LANGUAGE plpgsql AS $$
 BEGIN
   PERFORM pg_temp.act(p_user);
-  PERFORM public.choose_this_or_that_next_question(p_session, p_round, 'preset', NULL);
-  IF (SELECT current_round FROM public.game_sessions WHERE id = p_session) IS DISTINCT FROM p_round THEN
-    RAISE EXCEPTION 'fixture: round % was not chosen', p_round;
-  END IF;
-END $$;
-
--- The chooser of round p_round as the server decides it (tot:481-486):
--- user_a on even rounds, user_b on odd. Asked of the RPC itself: the other
--- member is refused.
-CREATE FUNCTION pg_temp.tot_chooser(p_session uuid, p_round int) RETURNS uuid
-LANGUAGE plpgsql AS $$
-DECLARE
-  v_rel uuid := (SELECT relationship_id FROM public.game_sessions WHERE id = p_session);
-  v_ua uuid := pg_temp.ua(v_rel);
-  v_ub uuid := pg_temp.ub(v_rel);
-  v_ok_a boolean := false;
-  v_ok_b boolean := false;
-BEGIN
-  BEGIN
-    PERFORM pg_temp.act(v_ua);
-    PERFORM public.choose_this_or_that_next_question(p_session, p_round, 'preset', NULL);
-    v_ok_a := true;
-    RAISE EXCEPTION 'probe_rollback';
-  EXCEPTION WHEN OTHERS THEN
-    IF SQLERRM <> 'probe_rollback' AND SQLERRM <> 'It is not your turn to choose' THEN RAISE; END IF;
-  END;
-  BEGIN
-    PERFORM pg_temp.act(v_ub);
-    PERFORM public.choose_this_or_that_next_question(p_session, p_round, 'preset', NULL);
-    v_ok_b := true;
-    RAISE EXCEPTION 'probe_rollback';
-  EXCEPTION WHEN OTHERS THEN
-    IF SQLERRM <> 'probe_rollback' AND SQLERRM <> 'It is not your turn to choose' THEN RAISE; END IF;
-  END;
-  IF v_ok_a = v_ok_b THEN
-    RAISE EXCEPTION 'fixture: the server lets % member(s) choose round %',
-      CASE WHEN v_ok_a THEN 'both' ELSE 'no' END, p_round;
-  END IF;
-  RETURN CASE WHEN v_ok_a THEN v_ua ELSE v_ub END;
+  RETURN public.lock_in_this_or_that_answers(p_session);
 END $$;
 
 -- ---- Truth or Dare fixtures (the app writes these tables itself) -----
@@ -562,12 +520,10 @@ BEGIN
   PERFORM public.accept_this_or_that_session(sid, false, NULL);
   SELECT total_rounds INTO n FROM public.game_sessions WHERE id = sid;
   IF n IS DISTINCT FROM 10 THEN RAISE EXCEPTION 'fixture [not_active_as_before]: % rounds, expected 10', n; END IF;
-  FOR i IN 1..n LOOP
-    IF i > 1 THEN PERFORM pg_temp.tot_choose(sid, i, pg_temp.tot_chooser(sid, i)); END IF;
-    PERFORM pg_temp.tot_reveal(sid, i);
-  END LOOP;
-  PERFORM pg_temp.act(a);
-  PERFORM public.complete_this_or_that_session(sid);
+  PERFORM pg_temp.tot_answer_all(sid, a);
+  PERFORM pg_temp.tot_answer_all(sid, b);
+  PERFORM pg_temp.tot_lock(sid, a);
+  PERFORM pg_temp.tot_lock(sid, b);
   IF (SELECT status FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 'completed' THEN
     RAISE EXCEPTION 'fixture [not_active_as_before]: the This or That game did not complete';
   END IF;
@@ -628,8 +584,8 @@ BEGIN
 END $$;
 
 -- BLOCK other_games_after_pick
--- Both members of P now hold This or That picks (a game in play, round 1
--- revealed). The 36 Questions, Mirror and Sliding Scale sessions of the
+-- Both members of P now hold This or That picks (a game in play, nobody
+-- locked in). The 36 Questions, Mirror and Sliding Scale sessions of the
 -- blocks above answer exactly what they answered without them: a pick is
 -- read only for its own round of a This or That game.
 DO $$
@@ -639,7 +595,8 @@ DECLARE
   sid uuid;
 BEGIN
   sid := pg_temp.tot_new(pg_temp.p(), a, 'whose-move-tot-alongside');
-  PERFORM pg_temp.tot_reveal(sid, 1);
+  PERFORM pg_temp.tot_pick(sid, 1, a, 'a');
+  PERFORM pg_temp.tot_pick(sid, 1, b, 'b');
   IF (SELECT count(DISTINCT user_id) FROM public.this_or_that_round_answers x
         JOIN public.game_session_rounds r ON r.id = x.round_id
        WHERE r.session_id = sid) <> 2 THEN
@@ -673,8 +630,8 @@ END $$;
 -- =====================================================================
 
 -- BLOCK tod_card_not_turned_first
--- Just joined: no round, current_round 1. The inviter turns the first card;
--- here the inviter is P's user_b.
+-- Just joined: no round, current_round 1. The partner who accepted picks
+-- the first envelope (20270113100100); here the inviter is P's user_b.
 DO $$
 DECLARE
   a uuid := pg_temp.ua(pg_temp.p());
@@ -682,12 +639,12 @@ DECLARE
   sid uuid;
 BEGIN
   sid := pg_temp.tod_new(pg_temp.p(), b, 'active', 10);
-  PERFORM pg_temp.both('tod_card_not_turned_first', sid, b, '(f,t)', a, '(t,f)');
+  PERFORM pg_temp.both('tod_card_not_turned_first', sid, a, '(f,t)', b, '(t,f)');
 END $$;
 
 -- BLOCK tod_answered
--- Round 1 turned and answered by the inviter (Q's user_b), current_round
--- still 1: the other reads it and taps Next.
+-- Round 1 turned and answered by the acceptor (Q's user_a; the inviter is
+-- Q's user_b), current_round still 1: the inviter reads it and taps Next.
 DO $$
 DECLARE
   qa uuid := pg_temp.ua(pg_temp.q());
@@ -695,14 +652,14 @@ DECLARE
   sid uuid;
 BEGIN
   sid := pg_temp.tod_new(pg_temp.q(), qb, 'active', 10);
-  PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, 1, qb), qb);
+  PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, 1, qa), qa);
   INSERT INTO ctx VALUES ('closed_tod_answered', sid);
-  PERFORM pg_temp.both('tod_answered', sid, qa, '(f,t)', qb, '(t,f)');
+  PERFORM pg_temp.both('tod_answered', sid, qb, '(f,t)', qa, '(t,f)');
 END $$;
 
 -- BLOCK tod_card_not_turned_next
--- Next tapped: current_round 2, no round 2. The member who is NOT the
--- inviter turns it. Built with the inviter as user_a (couple P) and as
+-- Next tapped: current_round 2, no round 2. The inviter picks it (the
+-- acceptor played round 1). Built with the inviter as user_a (couple P) and as
 -- user_b (couple Q).
 DO $$
 DECLARE
@@ -715,9 +672,9 @@ BEGIN
     v_inviter := CASE WHEN v_rel = pg_temp.p() THEN pg_temp.ua(v_rel) ELSE pg_temp.ub(v_rel) END;
     v_other := pg_temp.other(v_rel, v_inviter);
     sid := pg_temp.tod_new(v_rel, v_inviter, 'active', 10);
-    PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, 1, v_inviter), v_inviter);
+    PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, 1, v_other), v_other);
     PERFORM pg_temp.tod_next(sid, 2);
-    PERFORM pg_temp.both('tod_card_not_turned_next', sid, v_other, '(f,t)', v_inviter, '(t,f)');
+    PERFORM pg_temp.both('tod_card_not_turned_next', sid, v_inviter, '(f,t)', v_other, '(t,f)');
   END LOOP;
 END $$;
 
@@ -736,7 +693,7 @@ BEGIN
   sid := pg_temp.tod_new(pg_temp.p(), a, 'active', 5);
   FOR i IN 1..5 LOOP
     IF i > 1 THEN PERFORM pg_temp.tod_next(sid, i); END IF;
-    v_turn := CASE WHEN i % 2 = 1 THEN a ELSE b END;  -- a is the inviter
+    v_turn := CASE WHEN i % 2 = 1 THEN b ELSE a END;  -- a is the inviter; b accepted
     v_other := pg_temp.other(pg_temp.p(), v_turn);
     PERFORM pg_temp.both('tod_last_answered', sid, v_turn, '(f,t)', v_other, '(t,f)');
     PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, i, v_turn), v_turn);
@@ -801,9 +758,9 @@ BEGIN
 END $$;
 
 -- BLOCK this_or_that_one_picked
--- One picked in round 1: the picker (true, false), the other (false, true).
--- Which side was picked is not said: the other's row is the same for
--- either side.
+-- All at once (20270113100500): whoever has not locked in is waited on.
+-- Nobody locked in: each is waited on, (false, true) to both, and a pick
+-- (or a changed pick) moves nothing. Which side was picked is never said.
 DO $$
 DECLARE
   a uuid := pg_temp.ua(pg_temp.p());
@@ -811,71 +768,58 @@ DECLARE
   sid uuid;
 BEGIN
   sid := pg_temp.tot_new(pg_temp.p(), a, 'whose-move-tot-picked');
-  PERFORM pg_temp.both('this_or_that_one_picked', sid, a, '(f,f)', b, '(f,f)');
+  -- Both owe a move (each answers their own ten): not an opposite pair.
+  PERFORM pg_temp.expect('this_or_that_one_picked', sid, a, '(f,t)');
+  PERFORM pg_temp.expect('this_or_that_one_picked', sid, b, '(f,t)');
   PERFORM pg_temp.tot_pick(sid, 1, a, 'a');
-  PERFORM pg_temp.both('this_or_that_one_picked', sid, a, '(t,f)', b, '(f,t)');
+  -- Both owe a move (each answers their own ten): not an opposite pair.
+  PERFORM pg_temp.expect('this_or_that_one_picked', sid, a, '(f,t)');
+  PERFORM pg_temp.expect('this_or_that_one_picked', sid, b, '(f,t)');
   PERFORM pg_temp.tot_pick(sid, 1, a, 'b');  -- a changes the pick
   IF (SELECT choice FROM public.this_or_that_round_answers
        WHERE round_id = pg_temp.round_of(sid, 1) AND user_id = a) <> 'b' THEN
     RAISE EXCEPTION 'fixture [this_or_that_one_picked]: the changed pick did not land';
   END IF;
-  PERFORM pg_temp.both('this_or_that_one_picked', sid, a, '(t,f)', b, '(f,t)');
+  -- Both owe a move (each answers their own ten): not an opposite pair.
+  PERFORM pg_temp.expect('this_or_that_one_picked', sid, a, '(f,t)');
+  PERFORM pg_temp.expect('this_or_that_one_picked', sid, b, '(f,t)');
 END $$;
 
--- BLOCK this_or_that_revealed
--- Both picked, round 1 of 10 revealed: the chooser of round 2 (user_a: 2 is
--- even) is waited on; round 2 revealed: user_b. In both couples, with the
--- inviter as user_a (P) and as user_b (Q); the server's own chooser rule
--- (the RPC) is asked who may choose, and the read must name that member.
+-- BLOCK this_or_that_locked
+-- user_a answers every card and locks in: user_a (true, false), user_b
+-- (false, true). In both couples, with the inviter as user_a (P) and as
+-- user_b (Q).
 DO $$
 DECLARE
   v_rel uuid;
   a uuid;
   b uuid;
+  v_inviter uuid;
   sid uuid;
-  v_chooser uuid;
 BEGIN
   FOREACH v_rel IN ARRAY ARRAY[pg_temp.p(), pg_temp.q()] LOOP
     a := pg_temp.ua(v_rel);
     b := pg_temp.ub(v_rel);
-    sid := pg_temp.tot_new(v_rel, CASE WHEN v_rel = pg_temp.p() THEN a ELSE b END,
-                           'whose-move-tot-revealed-' || v_rel::text);
-    PERFORM pg_temp.tot_reveal(sid, 1);
-    v_chooser := pg_temp.tot_chooser(sid, 2);
-    IF v_chooser IS DISTINCT FROM a THEN
-      RAISE EXCEPTION 'fixture [this_or_that_revealed]: round 2''s chooser is not user_a';
+    v_inviter := CASE WHEN v_rel = pg_temp.p() THEN a ELSE b END;
+    sid := pg_temp.tot_new(v_rel, v_inviter,
+                           'whose-move-tot-locked-' || v_rel::text);
+    PERFORM pg_temp.tot_answer_all(sid, a);
+    -- Both owe a move (each answers their own ten): not an opposite pair.
+  PERFORM pg_temp.expect('this_or_that_locked', sid, a, '(f,t)');
+  PERFORM pg_temp.expect('this_or_that_locked', sid, b, '(f,t)');
+    IF (pg_temp.tot_lock(sid, a)->>'revealed')::boolean THEN
+      RAISE EXCEPTION 'fixture [this_or_that_locked]: the first lock-in revealed';
     END IF;
-    PERFORM pg_temp.both('this_or_that_revealed', sid, a, '(f,t)', b, '(t,f)');
-
-    PERFORM pg_temp.tot_choose(sid, 2, v_chooser);
-    PERFORM pg_temp.tot_reveal(sid, 2);
-    v_chooser := pg_temp.tot_chooser(sid, 3);
-    IF v_chooser IS DISTINCT FROM b THEN
-      RAISE EXCEPTION 'fixture [this_or_that_revealed]: round 3''s chooser is not user_b';
-    END IF;
-    PERFORM pg_temp.both('this_or_that_revealed', sid, b, '(f,t)', a, '(t,f)');
+    PERFORM pg_temp.both('this_or_that_locked', sid, a, '(t,f)', b, '(f,t)');
     IF v_rel = pg_temp.q() THEN
       INSERT INTO ctx VALUES ('closed_tot_revealed', sid);
     END IF;
   END LOOP;
 END $$;
 
--- BLOCK this_or_that_round_begun
--- The next card chosen, nobody has picked: (false, false) to both.
-DO $$
-DECLARE
-  a uuid := pg_temp.ua(pg_temp.p());
-  b uuid := pg_temp.ub(pg_temp.p());
-  sid uuid;
-BEGIN
-  sid := pg_temp.tot_new(pg_temp.p(), b, 'whose-move-tot-begun');
-  PERFORM pg_temp.tot_reveal(sid, 1);
-  PERFORM pg_temp.tot_choose(sid, 2, pg_temp.tot_chooser(sid, 2));
-  PERFORM pg_temp.both('this_or_that_round_begun', sid, a, '(f,f)', b, '(f,f)');
-END $$;
-
--- BLOCK this_or_that_last_revealed
--- The last round revealed (the game not yet completed): no row for either.
+-- BLOCK this_or_that_all_picked
+-- Both picked every card, nobody locked in: the game is in play and each is
+-- still waited on.
 DO $$
 DECLARE
   a uuid := pg_temp.ua(pg_temp.p());
@@ -883,20 +827,20 @@ DECLARE
   sid uuid;
 BEGIN
   sid := pg_temp.tot_new(pg_temp.p(), a, 'whose-move-tot-last');
-  FOR i IN 1..10 LOOP
-    IF i > 1 THEN PERFORM pg_temp.tot_choose(sid, i, pg_temp.tot_chooser(sid, i)); END IF;
-    PERFORM pg_temp.tot_reveal(sid, i);
-  END LOOP;
+  PERFORM pg_temp.tot_answer_all(sid, a);
+  PERFORM pg_temp.tot_answer_all(sid, b);
   IF (SELECT status FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 'active' THEN
-    RAISE EXCEPTION 'fixture [this_or_that_last_revealed]: the game is no longer in play';
+    RAISE EXCEPTION 'fixture [this_or_that_all_picked]: the game is no longer in play';
   END IF;
-  PERFORM pg_temp.both('this_or_that_last_revealed', sid, a, 'none', b, 'none');
+  -- Both owe a move (each answers their own ten): not an opposite pair.
+  PERFORM pg_temp.expect('this_or_that_all_picked', sid, a, '(f,t)');
+  PERFORM pg_temp.expect('this_or_that_all_picked', sid, b, '(f,t)');
 END $$;
 
 -- BLOCK closed_chapter_silent
 -- Q's chapter closes as chapter_canary_contracts.sql closes one (Q ends; its
 -- user_a starts R with someone new, which archives Q). For the sessions of
--- tod_answered, word_hunt_one_finished and this_or_that_revealed the public
+-- tod_answered, word_hunt_one_finished and this_or_that_locked the public
 -- function then answers NO row to either former member. Control: before
 -- the chapter closed, each answered one, to both.
 DO $$
@@ -918,7 +862,7 @@ BEGIN
   PERFORM set_config('request.jwt.claims', '', true);
   UPDATE public.game_sessions SET status = 'active', abandoned_at = NULL WHERE id = s_tod;
   -- Control.
-  PERFORM pg_temp.both('closed_chapter_silent', s_tod, qa, '(f,t)', qb, '(t,f)');
+  PERFORM pg_temp.both('closed_chapter_silent', s_tod, qb, '(f,t)', qa, '(t,f)');
   PERFORM pg_temp.expect('closed_chapter_silent', s_wh, qa, '(t,f)');
   PERFORM pg_temp.expect('closed_chapter_silent', s_wh, qb, '(f,f)');
   PERFORM pg_temp.both('closed_chapter_silent', s_tot, qb, '(f,t)', qa, '(t,f)');
@@ -960,9 +904,9 @@ BEGIN
   -- for it too. That the silence is the wrapper's is shown for the Truth or
   -- Dare and This or That sessions, put back in play above: the real body,
   -- which no client can call, still names who is waited on.
-  IF pg_temp.rs_ungated(s_tod, qa) <> '(f,t)' OR pg_temp.rs_ungated(s_tot, qb) <> '(f,t)' THEN
+  IF pg_temp.rs_ungated(s_tod, qb) <> '(f,t)' OR pg_temp.rs_ungated(s_tot, qb) <> '(f,t)' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED [closed_chapter_silent]: the real body no longer answers the closed games (tod %, tot %): the block proves nothing about the wrapper',
-      pg_temp.rs_ungated(s_tod, qa), pg_temp.rs_ungated(s_tot, qb);
+      pg_temp.rs_ungated(s_tod, qb), pg_temp.rs_ungated(s_tot, qb);
   END IF;
 END $$;
 

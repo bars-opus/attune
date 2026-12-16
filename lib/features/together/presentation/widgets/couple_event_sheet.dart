@@ -828,6 +828,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
             // 2026-12-08): Planning has an Events category of its own.
             BottomSheetHeader(
               title: _editing ? 'Edit' : 'Add to the calendar',
+              icon: Icons.event_rounded,
               actionLabel: 'Save',
               onPressed: _busy ? null : _save,
             ),

@@ -2046,13 +2046,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flow_spaceHealingLine => 'After a breakup or a loss';
 
   @override
-  String get flow_firstStartHere => 'Start here';
+  String get flow_firstStartHere => 'Personal journal';
 
   @override
   String get flow_firstWriteNote => 'Write your first note';
 
   @override
+  String get flow_firstWriteNoteLine => 'A private place to put your day and your thoughts into words.';
+
+  @override
   String get flow_firstQuiz => 'Take a 3-minute look at how you connect';
+
+  @override
+  String get flow_firstQuizLine => 'A short, private quiz on how you tend to love and lean on people.';
 
   @override
   String get flow_firstSaved => 'Saved, just for you.';
@@ -2100,6 +2106,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get flow_slotDatingTitle => 'Dating';
+
+  @override
+  String get flow_slotReadyToDate => 'Ready to\nmeet someone?';
+
+  @override
+  String get flow_slotDatingHow => 'Attune introduces you to up to 3 people a day, at a time you choose, and tells you why you two were introduced. There is no swiping and no browsing, and you can only talk when you both say yes.';
 
   @override
   String get flow_slotDatingBody => 'Up to 3 introductions a day. A match only when you both say yes.';

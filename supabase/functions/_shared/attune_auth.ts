@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
+import { rpcScalar } from "./rpc_scalar.ts";
 
 export interface AuthenticatedUser {
   id: string;
@@ -115,10 +116,7 @@ export async function claimProviderStart(
   if (result.error) {
     throw new Error(`claim_ai_assistant_provider_start failed: ${result.error.message}`);
   }
-  // RETURNS boolean (not TABLE) -- supabase-js/PostgREST wraps a scalar
-  // RPC return in [{ <function_name>: value }], and this test suite's
-  // pg_rls_client.ts RpcCaller mirrors that exact shape (see its own
-  // doc comment on why RPC results are always an array of rows).
-  const row = result.data?.[0] as Record<string, unknown> | undefined;
-  return row?.claim_ai_assistant_provider_start === true;
+  // RETURNS boolean (not TABLE): bare from PostgREST, wrapped as
+  // [{ <function_name>: value }] by pg_rls_client.ts. rpcScalar reads both.
+  return rpcScalar(result.data, "claim_ai_assistant_provider_start") === true;
 }

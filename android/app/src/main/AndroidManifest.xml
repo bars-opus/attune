@@ -39,6 +39,15 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 
+    <!-- Live location (send location phase 2): while a person shares their
+         live location with their partner (15 minutes, 1 hour or 8 hours,
+         started by their own tap), geolocator's GeolocatorLocationService
+         runs as a location foreground service with an ongoing notification
+         ("Sharing your location with <chat> until 9:40"). Started only from
+         the foreground, so ACCESS_BACKGROUND_LOCATION is NOT requested. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+
     <!-- Networking (Supabase, media upload/download, Claude API). -->
     <uses-permission android:name="android.permission.INTERNET"/>
 

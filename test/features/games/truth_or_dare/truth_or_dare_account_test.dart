@@ -1,8 +1,8 @@
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_watcher_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,8 +93,8 @@ void main() {
       'the first named as its partner', (tester) async {
     await pumpGame(tester);
     // The control: the first account watches its partner's truth.
-    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
-    expect(find.byType(TruthRevealScreen), findsNothing);
+    expect(find.byType(TruthOrDareWatcherTurnScreen), findsOneWidget);
+    expect(find.byType(TruthOrDarePlayerTurnScreen), findsNothing);
     expect(containerOf(tester).read(partnerNameProvider).value, 'Ben');
 
     gameShown.value = false;
@@ -109,9 +109,9 @@ void main() {
     expect(tester.takeException(), isNull);
     final container = containerOf(tester);
     expect(container.read(currentUserIdProvider), 'user-b');
-    // Its own turn is its own: the truth to answer, not the watching.
-    expect(find.byType(TruthRevealScreen), findsOneWidget);
-    expect(find.byType(PartnerWatchingScreen), findsNothing);
+    // Its own turn is its own: the player's screen, not the watching.
+    expect(find.byType(TruthOrDarePlayerTurnScreen), findsOneWidget);
+    expect(find.byType(TruthOrDareWatcherTurnScreen), findsNothing);
     expect(container.read(partnerNameProvider).value, 'Ama');
     expect(find.textContaining('Ben'), findsNothing);
   });
@@ -120,7 +120,7 @@ void main() {
     tester,
   ) async {
     await pumpGame(tester);
-    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    expect(find.byType(TruthOrDareWatcherTurnScreen), findsOneWidget);
     final relationshipReads =
         verify(() => repository.getRelationshipId(any())).callCount;
     final nameReads =
@@ -134,7 +134,7 @@ void main() {
 
     verifyNever(() => repository.getRelationshipId(any()));
     verifyNever(() => repository.getPartnerName(any(), any()));
-    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    expect(find.byType(TruthOrDareWatcherTurnScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

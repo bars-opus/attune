@@ -13,6 +13,8 @@ import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.d
 import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_tile_board.dart';
 import 'package:attune/features/games/snakes_and_ladders/snakes_game.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
+import 'package:attune/features/games/platform/shell/game_art_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -172,6 +174,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'snakes_and_ladders'),
         prefs: await testPrefs(),
         overrides: [
@@ -188,6 +192,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Probe((state, context, ref) {
           seen = state;
           probeContext = context;
@@ -616,6 +622,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const _Opener(),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -660,6 +668,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'snakes_and_ladders'),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -786,6 +796,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const _Opener(),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -997,10 +1009,19 @@ void main() {
     },
   );
 
-  testWidgets('the hero is the sample board, whole in its box', (tester) async {
+  testWidgets('the top of the page is the game\'s drawn scene', (tester) async {
+    // The approved scene (owner 2026-12-11) stands in for the old sample
+    // board: the landing page draws the game's artwork, not its hero.
     await pumpPage(tester);
-    expect(find.byType(SnakesSample), findsOneWidget);
-    expect(tester.getSize(find.byType(SnakesSample)), const Size(168, 168));
+    // The first artwork is the page's own; More games' thumbnails follow.
+    final top = find.byType(GameArtwork).first;
+    final art = tester.widget<GameArtwork>(top);
+    expect(art.definition, same(snakesGame));
+    expect(
+      find.descendant(of: top, matching: find.byType(GameArtScene)),
+      findsOneWidget,
+    );
+    expect(find.byType(SnakesSample), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

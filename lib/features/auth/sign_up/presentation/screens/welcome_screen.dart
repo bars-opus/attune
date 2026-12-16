@@ -24,12 +24,16 @@ import 'package:go_router/go_router.dart';
 /// path, never asked again (A6). Nothing is preselected and nothing here
 /// touches the network. Back returns to the intro, or to [backTo].
 class WelcomeScreen extends ConsumerStatefulWidget {
-  const WelcomeScreen({super.key, this.backTo});
+  const WelcomeScreen({super.key, this.backTo, this.path});
 
   /// Where A1's Back goes (passed on as sign-up's `back`), and Welcome's
   /// own when nothing is under it: the guest tab opens Welcome with its
   /// own (fix round I-2). Null: Welcome, and the intro.
   final String? backTo;
+
+  /// The path chosen before, handed back by sign-up's Back (owner
+  /// 2026-12-15): Welcome opens with it still chosen.
+  final AppPath? path;
 
   /// Any button marks first launch done, exactly as IntroScreen does, so
   /// the router doesn't bounce the next route back here. Both providers are
@@ -127,6 +131,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   /// The card picked so far (owner 2026-11-27): it opens up; nothing moves
   /// until Continue.
   AppPath? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.path;
+  }
 
   /// A path card: counted (the keys keep their server names), then A1 for
   /// that path.

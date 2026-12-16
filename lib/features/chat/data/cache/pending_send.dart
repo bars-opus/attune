@@ -15,6 +15,10 @@ class PendingSend {
   final String? localThumbnailPath;
   final String? thumbnailMimeType;
 
+  /// The picture's BlurHash, made once before the insert (owner
+  /// 2026-12-12). Null for anything without a picture, or if it failed.
+  final String? mediaBlurhash;
+
   /// Stable storage keys for files whose upload already completed but whose
   /// message row has not been acknowledged yet. Persisting these prevents a
   /// retry/restart after a later failure from uploading the same bytes again
@@ -23,6 +27,23 @@ class PendingSend {
   final String? uploadedThumbnailKey;
   final int? mediaWidth;
   final int? mediaHeight;
+
+  /// A shared file's name as picked, and its size for the bubble until
+  /// the server's row lands. Null for every other type.
+  final String? fileName;
+  final int? fileSizeBytes;
+
+  /// A shared plan's id (owner 2026-12-11); null for every other type.
+  final String? planningEntryId;
+
+  /// A shared contact's card, as ContactCard.toJson (Contacts phase 1,
+  /// 2026-12-11); null for every other type.
+  final Map<String, dynamic>? contactCard;
+
+  /// A shared plan's card (title, category) as the sender saw it
+  /// (20270110101200): only redraws the bubble after a restart. Never sent:
+  /// the server writes the card from the plan.
+  final Map<String, dynamic>? planCard;
   final bool isViewOnce;
 
   /// True while [localMediaPath] still points at the original picked file
@@ -67,10 +88,16 @@ class PendingSend {
     this.waveform,
     this.localThumbnailPath,
     this.thumbnailMimeType,
+    this.mediaBlurhash,
     this.uploadedMediaKey,
     this.uploadedThumbnailKey,
     this.mediaWidth,
     this.mediaHeight,
+    this.fileName,
+    this.fileSizeBytes,
+    this.planningEntryId,
+    this.contactCard,
+    this.planCard,
     this.isViewOnce = false,
     this.requiresPreparation = false,
     this.trimStartMs,
@@ -93,6 +120,7 @@ class PendingSend {
     List<int>? waveform,
     String? localThumbnailPath,
     String? thumbnailMimeType,
+    String? mediaBlurhash,
     // Object? so a refused key can be cleared: pass null to clear, omit to
     // keep (the same sentinel as [nextAttemptAt]).
     Object? uploadedMediaKey = _notProvided,
@@ -118,6 +146,7 @@ class PendingSend {
       waveform: waveform ?? this.waveform,
       localThumbnailPath: localThumbnailPath ?? this.localThumbnailPath,
       thumbnailMimeType: thumbnailMimeType ?? this.thumbnailMimeType,
+      mediaBlurhash: mediaBlurhash ?? this.mediaBlurhash,
       uploadedMediaKey:
           identical(uploadedMediaKey, _notProvided)
               ? this.uploadedMediaKey
@@ -128,6 +157,11 @@ class PendingSend {
               : uploadedThumbnailKey as String?,
       mediaWidth: mediaWidth ?? this.mediaWidth,
       mediaHeight: mediaHeight ?? this.mediaHeight,
+      fileName: fileName,
+      fileSizeBytes: fileSizeBytes,
+      planningEntryId: planningEntryId,
+      contactCard: contactCard,
+      planCard: planCard,
       isViewOnce: isViewOnce,
       requiresPreparation: requiresPreparation ?? this.requiresPreparation,
       trimStartMs: trimStartMs,
@@ -163,10 +197,16 @@ class PendingSend {
       'waveform': waveform,
       'localThumbnailPath': localThumbnailPath,
       'thumbnailMimeType': thumbnailMimeType,
+      'mediaBlurhash': mediaBlurhash,
       'uploadedMediaKey': uploadedMediaKey,
       'uploadedThumbnailKey': uploadedThumbnailKey,
       'mediaWidth': mediaWidth,
       'mediaHeight': mediaHeight,
+      'fileName': fileName,
+      'fileSizeBytes': fileSizeBytes,
+      'planningEntryId': planningEntryId,
+      'contactCard': contactCard,
+      'planCard': planCard,
       'isViewOnce': isViewOnce,
       'requiresPreparation': requiresPreparation,
       'trimStartMs': trimStartMs,
@@ -199,10 +239,22 @@ class PendingSend {
               .toList(),
       localThumbnailPath: json['localThumbnailPath'] as String?,
       thumbnailMimeType: json['thumbnailMimeType'] as String?,
+      mediaBlurhash: json['mediaBlurhash'] as String?,
       uploadedMediaKey: json['uploadedMediaKey'] as String?,
       uploadedThumbnailKey: json['uploadedThumbnailKey'] as String?,
       mediaWidth: (json['mediaWidth'] as num?)?.toInt(),
       mediaHeight: (json['mediaHeight'] as num?)?.toInt(),
+      fileName: json['fileName'] as String?,
+      fileSizeBytes: (json['fileSizeBytes'] as num?)?.toInt(),
+      planningEntryId: json['planningEntryId'] as String?,
+      contactCard:
+          json['contactCard'] is Map
+              ? Map<String, dynamic>.from(json['contactCard'] as Map)
+              : null,
+      planCard:
+          json['planCard'] is Map
+              ? Map<String, dynamic>.from(json['planCard'] as Map)
+              : null,
       isViewOnce: (json['isViewOnce'] as bool?) ?? false,
       requiresPreparation: (json['requiresPreparation'] as bool?) ?? false,
       trimStartMs: (json['trimStartMs'] as num?)?.toInt(),

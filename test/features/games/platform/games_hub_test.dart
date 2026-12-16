@@ -1,24 +1,33 @@
 import 'dart:async';
 
 import 'package:attune/features/games/invites/state/game_invite_provider.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_registry.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
 import 'package:attune/features/games/platform/legacy/legacy_game_opener.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
 import 'package:attune/features/games/platform/shell/game_hub_card.dart';
+import 'package:attune/features/games/platform/shell/game_hub_carousel.dart';
 import 'package:attune/features/games/platform/shell/games_hub_screen.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
+import 'package:attune/features/games/platform/game_play_stats.dart';
+import 'package:attune/features/games/pool/presentation/pool_calls.dart';
+import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
+import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../chess/support/chess_fakes.dart';
+import '../chess/support/chess_landing_support.dart';
+import '../pool/support/pool_fakes.dart';
 import '../snakes_and_ladders/support/snakes_fakes.dart';
 import '../snakes_and_ladders/support/snakes_landing_support.dart';
 import '../thirty_six_questions/support/thirty_six_landing_support.dart';
@@ -32,13 +41,14 @@ import 'support/ink_on_ground.dart';
 import 'support/route_recorder.dart';
 import 'support/whose_move_rows.dart';
 
-const List<String> _launchTitles = [
-  'This or That',
-  'Truth or Dare',
-  '36 Questions',
-  'Word Hunt',
-  'Snakes and Ladders',
+/// Every launch game, in the catalogue's order: Chess and Pool joined the
+/// first five.
+final List<GameDefinition> _launch = [
+  for (final definition in gameCatalogue)
+    if (definition.availability == GameAvailability.launch) definition,
 ];
+
+final List<String> _launchTitles = [for (final d in _launch) d.title];
 
 Map<String, dynamic> _row(String id, String gameType) => {
   'id': id,
@@ -91,6 +101,19 @@ class _OutsideAccountReader extends ConsumerWidget {
       textDirection: TextDirection.ltr,
     );
   }
+}
+
+/// [child] with the OS asking for reduced motion.
+class _ReduceMotion extends StatelessWidget {
+  const _ReduceMotion({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(disableAnimations: true),
+    child: child,
+  );
 }
 
 /// A redrawn game's controller: records the sessions it is asked to open.
@@ -151,6 +174,7 @@ void main() {
     List<Override> overrides = const [],
     ThemeData? theme,
     List<RouteBase> routes = const [],
+    Map<String, DateTime> played = const {},
   }) async {
     useSurface(tester, surface);
     events = StreamController<void>();
@@ -178,6 +202,13 @@ void main() {
           gamePartnerNameProvider.overrideWith(
             (ref) async =>
                 partnerNameNow != null ? partnerNameNow() : partnerName,
+          ),
+          // Previously played: the games in [played], when last played.
+          gamePlayStatsProvider.overrideWith(
+            (ref, gameType) async => switch (played[gameType]) {
+              final last? => GamePlayStats(played: 1, lastPlayed: last),
+              null => const GamePlayStats(played: 0),
+            },
           ),
           if (recordOpens)
             legacyGameOpenerProvider.overrideWithValue((
@@ -217,54 +248,426 @@ void main() {
   Finder sessionRow(String sessionId) =>
       find.byKey(ValueKey('games-hub-session-$sessionId'));
 
-  for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
-    testWidgets('lists the five launch games under Play together'
-        '${fitThemeSuffix(themeName, theme)}', (tester) async {
-      await pumpHub(tester, theme: theme);
+  /// A game's art card in Previously played.
+  Finder hubCard(String gameType) =>
+      find.byKey(ValueKey('game-hub-card-$gameType'), skipOffstage: false);
 
-      final heading = tester.getRect(find.text('Play together'));
-      for (final title in _launchTitles) {
-        expect(find.text(title), findsOneWidget, reason: title);
+  /// A game's row under its category.
+  Finder tile(String gameType) =>
+      find.byKey(ValueKey('game-hub-tile-$gameType'), skipOffstage: false);
+
+  /// Every launch game played, the first in the catalogue most recently:
+  /// Previously played lists them all, in the catalogue's order.
+  final everyLaunchPlayed = <String, DateTime>{
+    for (final (i, definition) in _launch.indexed)
+      definition.gameType: DateTime(2026, 12, 10).subtract(Duration(days: i)),
+  };
+
+  /// Brings a launch game's row into view, down the page and along its
+  /// category, settled, and taps it.
+  Future<void> tapCard(WidgetTester tester, String gameType) async {
+    await tester.scrollUntilVisible(
+      tile(gameType),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await reveal(tester, tile(gameType));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(tile(gameType));
+  }
+
+  double scaleOf(WidgetTester tester, String gameType) => tester
+      .widget<Transform>(
+        find.byKey(
+          ValueKey('game-hub-card-scale-$gameType'),
+          skipOffstage: false,
+        ),
+      )
+      .transform
+      .entry(0, 0);
+
+  Offset artOffset(WidgetTester tester, String gameType) {
+    final matrix =
+        tester
+            .widget<Transform>(
+              find.byKey(
+                ValueKey('game-hub-card-art-$gameType'),
+                skipOffstage: false,
+              ),
+            )
+            .transform;
+    return Offset(matrix.getTranslation().x, matrix.getTranslation().y);
+  }
+
+  final launchTypes = [for (final d in _launch) d.gameType];
+
+  for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+    testWidgets('lists every launch game under its category'
+        '${fitThemeSuffix(themeName, theme)}', (tester) async {
+      // Tall enough that every category is built.
+      await pumpHub(tester, theme: theme, surface: tablet);
+
+      expect(_launch, hasLength(7));
+      for (final definition in _launch) {
+        final row = tile(definition.gameType);
+        expect(row, findsOneWidget, reason: definition.title);
         expect(
-          tester.getRect(find.text(title)).top,
-          greaterThan(heading.top),
-          reason: '$title is under Play together',
+          find.descendant(of: row, matching: find.text(definition.title)),
+          findsOneWidget,
+          reason: definition.title,
+        );
+        // Each row carries its tagline.
+        expect(
+          find.descendant(of: row, matching: find.text(definition.tagline)),
+          findsOneWidget,
+          reason: definition.title,
+        );
+        final heading = find.descendant(
+          of: find.byKey(
+            ValueKey('game-hub-category-${definition.collectionLabel}'),
+          ),
+          matching: find.text(definition.collectionLabel),
+        );
+        expect(heading, findsOneWidget, reason: definition.title);
+        expect(
+          tester.getRect(row).top,
+          greaterThan(tester.getRect(heading).bottom),
+          reason: '${definition.title} is under ${definition.collectionLabel}',
         );
       }
-
-      // This or That's card is the featured one: above the others, and wider.
-      Finder cardOf(String title) =>
-          find.ancestor(of: find.text(title), matching: find.byType(GameHubCard));
-      final featured = tester.getRect(cardOf('This or That'));
-      expect(tester.widget<GameHubCard>(cardOf('This or That')).featured, isTrue);
-      final others = _launchTitles.skip(1).toList();
-      expect(others, isNotEmpty);
-      for (final title in others) {
-        final rect = tester.getRect(cardOf(title));
-        expect(tester.widget<GameHubCard>(cardOf(title)).featured, isFalse);
-        expect(rect.top, greaterThan(featured.bottom), reason: title);
-        expect(featured.width, greaterThan(rect.width), reason: title);
-        expect(featured.height, greaterThan(rect.height), reason: title);
-      }
-      expect(find.text('Quick choices, shared reveals'), findsOneWidget);
-
-      // Two to a row at the usual text size.
-      expect(
-        tester.getRect(cardOf('Truth or Dare')).top,
-        tester.getRect(cardOf('36 Questions')).top,
-      );
-      expect(
-        tester.getRect(cardOf('Truth or Dare')).height,
-        tester.getRect(cardOf('36 Questions')).height,
-      );
+      // Nothing played yet: no Previously played.
+      expect(find.text(GameStrings.previouslyPlayed), findsNothing);
+      expect(find.byType(GameHubCarousel), findsNothing);
     });
   }
+
+  group('Previously played', () {
+    testWidgets('lists the games played, most recent first, and only those', (
+      tester,
+    ) async {
+      await pumpHub(
+        tester,
+        played: {
+          'word_hunt': DateTime(2026, 12, 1),
+          'truth_or_dare': DateTime(2026, 12, 9),
+        },
+      );
+
+      expect(find.text(GameStrings.previouslyPlayed), findsOneWidget);
+      final carousel = find.byType(GameHubCarousel);
+      expect(carousel, findsOneWidget);
+      expect(
+        [
+          for (final definition in tester.widget<GameHubCarousel>(carousel).games)
+            definition.gameType,
+        ],
+        ['truth_or_dare', 'word_hunt'],
+      );
+      // Under Continue playing's place, above the categories.
+      expect(
+        tester.getRect(find.text(GameStrings.previouslyPlayed)).bottom,
+        lessThan(tester.getRect(find.text(thisOrThatGame.collectionLabel)).top),
+      );
+    });
+
+    testWidgets('the launch games sit in a carousel with every card '
+        'reachable', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpHub(tester, played: everyLaunchPlayed);
+
+      expect(find.byType(GameHubCarousel), findsOneWidget);
+      // Every launch card is built and announced, off screen ones too, so a
+      // screen reader reaches each without the list being scrolled first.
+      for (final MapEntry(key: i, value: title) in _launchTitles.asMap().entries) {
+        // Off screen cards are in the semantics tree too (flagged hidden),
+        // which is what lets a screen reader move on to them.
+        expect(
+          find.bySemanticsLabel(
+            RegExp(
+              '^${RegExp.escape(title)}, '
+              '${RegExp.escape(_launch[i].tagline)}\$',
+            ),
+            skipOffstage: false,
+          ),
+          findsOneWidget,
+          reason: title,
+        );
+        expect(hubCard(launchTypes[i]), findsOneWidget, reason: title);
+      }
+      // One button each, named with its tagline.
+      expect(
+        tester.getSemantics(hubCard('word_hunt')),
+        matchesSemantics(
+          label: 'Word Hunt, ${wordHuntGame.tagline}',
+          isButton: true,
+          hasTapAction: true,
+          // Hidden: in the tree, off screen. Moving to it scrolls the row.
+          isHidden: true,
+        ),
+      );
+      // The first card rests on the hub's edge (owner 2026-12-14), full
+      // size; the next peeks in smaller.
+      final first = tester.getRect(hubCard('this_or_that'));
+      expect(first.left, closeTo(16, 1));
+      expect(scaleOf(tester, 'this_or_that'), 1.0);
+      expect(scaleOf(tester, 'truth_or_dare'), closeTo(0.9, 0.001));
+      final second = tester.getRect(hubCard('truth_or_dare'));
+      expect(second.left, lessThan(phone.width));
+      // Page dots, decorative.
+      expect(find.byKey(const ValueKey('games-hub-dots')), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('swiping moves to the next card', (tester) async {
+      await pumpHub(tester, played: everyLaunchPlayed);
+      final carousel = find.byType(GameHubCarousel);
+
+      await tester.drag(carousel, const Offset(-200, 0));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 800));
+
+      expect(scaleOf(tester, 'truth_or_dare'), closeTo(1.0, 0.001));
+      expect(scaleOf(tester, 'this_or_that'), closeTo(0.9, 0.001));
+      // It rests on the hub's edge, as the first did.
+      expect(tester.getRect(hubCard('truth_or_dare')).left, closeTo(16, 1));
+      // The art shifts against the swipe on the cards beside the centre.
+      expect(artOffset(tester, 'truth_or_dare').dx, closeTo(0, 0.01));
+      expect(artOffset(tester, 'this_or_that').dx, closeTo(24, 0.01));
+      expect(artOffset(tester, '36_questions').dx, closeTo(-24, 0.01));
+    });
+
+    testWidgets('tapping a card or its play button opens the landing page', (
+      tester,
+    ) async {
+      await pumpHub(tester, played: everyLaunchPlayed);
+
+      await tester.tap(hubCard('this_or_that'));
+      await settleRoute(tester);
+      expect(find.text('opened:gameLanding:this_or_that'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await settleBack(tester);
+
+      await tester.tap(
+        find.byKey(const ValueKey('game-hub-card-play-this_or_that')),
+      );
+      await settleRoute(tester);
+      expect(find.text('opened:gameLanding:this_or_that'), findsOneWidget);
+    });
+
+    testWidgets('reduce motion: no parallax', (tester) async {
+      await pumpHub(
+        tester,
+        home: const _ReduceMotion(child: GamesHubScreen()),
+        played: everyLaunchPlayed,
+      );
+
+      // Part-way through a drag, held: with motion, the art would have
+      // shifted and the cards changed size.
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(GameHubCarousel)),
+      );
+      await gesture.moveBy(const Offset(-30, 0));
+      await gesture.moveBy(const Offset(-60, 0));
+      await tester.pump();
+      for (final type in launchTypes) {
+        expect(artOffset(tester, type), Offset.zero, reason: type);
+      }
+      // Cards sit at their resting sizes.
+      expect(scaleOf(tester, 'this_or_that'), 1.0);
+      expect(scaleOf(tester, 'truth_or_dare'), closeTo(0.9, 0.001));
+      await gesture.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 800));
+      for (final type in launchTypes) {
+        expect(artOffset(tester, type), Offset.zero, reason: type);
+      }
+      // The art is still, under reduce motion.
+      for (final art in tester.widgetList<GameArtwork>(
+        find.byType(GameArtwork, skipOffstage: false),
+      )) {
+        expect(art.animate, isFalse);
+      }
+    });
+
+    testWidgets('reduce motion: the control, with motion the art shifts', (
+      tester,
+    ) async {
+      await pumpHub(tester, played: everyLaunchPlayed);
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(GameHubCarousel)),
+      );
+      await gesture.moveBy(const Offset(-30, 0));
+      await gesture.moveBy(const Offset(-60, 0));
+      await tester.pump();
+      expect(artOffset(tester, 'this_or_that').dx, isNot(0));
+      expect(scaleOf(tester, 'this_or_that'), lessThan(1.0));
+      await gesture.up();
+      await tester.pump(const Duration(milliseconds: 800));
+    });
+
+    for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+      testWidgets('large text shows the games as a list'
+          '${fitThemeSuffix(themeName, theme)}', (tester) async {
+        const size = Size(320, 568);
+        await pumpHub(
+          tester,
+          textScale: 2,
+          surface: size,
+          theme: theme,
+          played: everyLaunchPlayed,
+        );
+        expect(tester.takeException(), isNull);
+
+        expect(find.byType(GameHubCarousel), findsNothing);
+        for (final type in launchTypes) {
+          final card = hubCard(type);
+          await tester.scrollUntilVisible(
+            card,
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          expect(tester.takeException(), isNull);
+          final rect = tester.getRect(card);
+          expect(rect.width, closeTo(size.width - 32, 0.5), reason: type);
+          for (final words in find
+              .descendant(of: card, matching: find.byType(RichText))
+              .evaluate()) {
+            final box = tester.getRect(
+              find.byElementPredicate((e) => e == words),
+            );
+            expect(
+              rect.inflate(0.5).contains(box.topLeft) &&
+                  rect.inflate(0.5).contains(box.bottomRight),
+              isTrue,
+              reason: '$type: a label is cut off',
+            );
+          }
+        }
+      });
+    }
+
+    testWidgets('the usual text size on the smallest phone keeps the '
+        'carousel', (tester) async {
+      // The control for the test above.
+      await pumpHub(
+        tester,
+        surface: const Size(320, 568),
+        played: everyLaunchPlayed,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byType(GameHubCarousel), findsOneWidget);
+    });
+  });
+
+  group('Continue', () {
+    testWidgets('shows a your-turn pill for my move and a muted pill '
+        'otherwise', (tester) async {
+      activeRows = [_row('s1', 'truth_or_dare'), _row('s2', 'this_or_that')];
+      cards['s1'] = _card(status: 'active', turn: 'me');
+      cards['s2'] = _card(
+        status: 'active',
+        viewerAnswered: true,
+        partnerAnswered: false,
+      );
+      await pumpHub(tester);
+
+      expect(find.text(GameStrings.continuePlaying), findsOneWidget);
+      expect(find.text('In play'), findsNothing);
+      BoxDecoration pill(String id) =>
+          tester
+                  .widget<DecoratedBox>(
+                    find.byKey(ValueKey('games-hub-pill-$id')),
+                  )
+                  .decoration
+              as BoxDecoration;
+      expect(pill('s1').color, GameTheme.tile);
+      expect(
+        tester
+            .widget<Text>(
+              find.descendant(
+                of: find.byKey(const ValueKey('games-hub-pill-s1')),
+                matching: find.text('Your turn'),
+              ),
+            )
+            .style
+            ?.color,
+        GameTheme.tileInk,
+      );
+      // Waiting: no fill and no outline, an hourglass in a ring before
+      // the words.
+      expect(pill('s2').color, isNull);
+      expect(pill('s2').border, isNull);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('games-hub-pill-s2')),
+          matching: find.byIcon(Icons.hourglass_top_rounded),
+        ),
+        findsOneWidget,
+      );
+      // The control: my move has no hourglass.
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('games-hub-pill-s1')),
+          matching: find.byIcon(Icons.hourglass_top_rounded),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('games-hub-pill-s2')),
+          matching: find.text('Waiting for Ama'),
+        ),
+        findsOneWidget,
+      );
+      // Each card shows the game's art, small and still.
+      final thumb = tester.widget<GameArtwork>(
+        find.descendant(of: sessionRow('s1'), matching: find.byType(GameArtwork)),
+      );
+      expect(thumb.animate, isFalse);
+      expect(
+        tester.getSize(
+          find.descendant(
+            of: sessionRow('s1'),
+            matching: find.byType(GameArtwork),
+          ),
+        ),
+        const Size(64, 64),
+      );
+    });
+
+    testWidgets('an unknown game in progress still shows and opens', (
+      tester,
+    ) async {
+      activeRows = [_row('s9', 'future_game')];
+      cards['s9'] = _card(status: 'active', turn: 'me');
+      await pumpHub(tester, recordOpens: false);
+
+      expect(
+        find.descendant(of: sessionRow('s9'), matching: find.text('Future Game')),
+        findsOneWidget,
+      );
+      // A grey placeholder with a glyph.
+      final art = tester.widget<GameArtwork>(
+        find.descendant(of: sessionRow('s9'), matching: find.byType(GameArtwork)),
+      );
+      expect(art.definition, isNull);
+      expect(art.gameType, 'future_game');
+      expect(
+        find.descendant(of: sessionRow('s9'), matching: find.byType(Icon)),
+        findsWidgets,
+      );
+
+      await tester.tap(sessionRow('s9'));
+      await settleRoute(tester);
+      expect(find.text('opened:gameLanding:future_game'), findsOneWidget);
+    });
+  });
 
   testWidgets('a launch game opens its landing page', (tester) async {
     // Stands in for the sheet's "a built game still selects".
     await pumpHub(tester);
 
-    await tester.tap(find.text('Truth or Dare'));
+    await tapCard(tester, 'truth_or_dare');
     await settleRoute(tester);
 
     expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
@@ -281,10 +684,7 @@ void main() {
 
     // Aimed at the card itself, brought fully on screen: a tap that missed
     // it would pass the check below for the wrong reason.
-    final card = find.ancestor(
-      of: find.text('Mirror'),
-      matching: find.byType(GameHubCard),
-    );
+    final card = tile('mirror');
     await tester.scrollUntilVisible(
       card,
       200,
@@ -317,7 +717,7 @@ void main() {
     cards['s1'] = _card(status: 'active', turn: 'me');
     await pumpHub(tester);
 
-    expect(find.text('In play'), findsOneWidget);
+    expect(find.text(GameStrings.continuePlaying), findsOneWidget);
     expect(
       find.descendant(of: sessionRow('s1'), matching: find.text('Paint Ball')),
       findsOneWidget,
@@ -528,6 +928,8 @@ void main() {
       '36_questions': 'opened:thirtySixSession:${id('36_questions')}',
       'word_hunt': wordHuntOpened(id('word_hunt')),
       'snakes_and_ladders': snakesOpened(id('snakes_and_ladders')),
+      'chess': chessOpened(id('chess')),
+      'pool': 'opened:poolGame:$poolRelationship:${id('pool')}',
       'mirror': null,
       'sliding_scale': null,
       'scenario': null,
@@ -543,23 +945,35 @@ void main() {
         ...thirtySixStandIns(),
         ...wordHuntStandIns(),
         ...snakesStandIns(),
+        ...chessStandIns(),
+        _poolStandIn,
       ],
       overrides: [
         ...wordHuntOverrides(
           gateway: FakeWordHuntGateway(hunt: const WordHuntFacts(started: true)),
         ),
         ...snakesOverrides(gateway: FakeSnakesGateway()),
+        ...chessOverrides(gateway: FakeChessGateway()),
+        poolSignedInNowProvider.overrideWithValue(() => poolMe),
+        poolCoupleProvider.overrideWith(
+          (ref, userId) async => const PoolCouple(
+            relationshipId: poolRelationship,
+            partnerId: poolPartner,
+          ),
+        ),
       ],
     );
     await pumpCard(tester);
 
     for (final gameType in kInvitableGameTypes) {
       final row = sessionRow(id(gameType));
+      // Down the page, then along Continue playing's columns.
       await tester.scrollUntilVisible(
         row,
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      await reveal(tester, row);
       final route = routeFor[gameType];
       final legacyBefore = opened.length;
       await tester.tap(row);
@@ -580,7 +994,7 @@ void main() {
       } else {
         expect(find.text(route), findsOneWidget, reason: gameType);
         expect(opened, hasLength(legacyBefore), reason: gameType);
-        await tester.tap(find.byType(BackButton));
+        await tester.tap(find.byType(BackButton).last);
         await settleBack(tester);
         expect(row, findsOneWidget, reason: gameType);
       }
@@ -593,9 +1007,9 @@ void main() {
     tester,
   ) async {
     await pumpHub(tester, partnerName: null);
-    // Only the section heading: no subtitle repeating it a few lines above.
-    // The control is "says who to play with".
-    expect(find.text('Play together'), findsOneWidget);
+    // The title alone: its line is held empty. The control is "says who to
+    // play with".
+    expect(find.text(GameStrings.games), findsOneWidget);
     expect(find.textContaining('Play with'), findsNothing);
   });
 
@@ -604,19 +1018,20 @@ void main() {
     // arriving does not push the games down under a finger.
     await pumpHub(tester, partnerName: null);
     expect(find.textContaining('Play with'), findsNothing);
-    final unknown = tester.getTopLeft(find.text('Play together')).dy;
+    final firstCategory = find.text(thisOrThatGame.collectionLabel);
+    final unknown = tester.getTopLeft(firstCategory).dy;
 
     await tester.pumpWidget(const SizedBox());
     await pumpHub(tester);
     // The control: the name is drawn this time.
     expect(find.text('Play with Ama'), findsOneWidget);
-    expect(tester.getTopLeft(find.text('Play together')).dy, unknown);
+    expect(tester.getTopLeft(firstCategory).dy, unknown);
   });
 
   testWidgets('says who to play with', (tester) async {
     await pumpHub(tester);
     expect(find.text('Play with Ama'), findsOneWidget);
-    expect(find.text('Play together'), findsOneWidget);
+    expect(find.text(GameStrings.games), findsOneWidget);
   });
 
   testWidgets('In play is not shown when nothing is in progress', (
@@ -625,8 +1040,9 @@ void main() {
     // Stands in for the sheet's "neither section appears when both lists
     // are empty".
     await pumpHub(tester);
-    expect(find.text('In play'), findsNothing);
-    expect(find.text('Play together'), findsOneWidget);
+    expect(find.text(GameStrings.continuePlaying), findsNothing);
+    // The games are there all the same.
+    expect(find.text(thisOrThatGame.collectionLabel), findsOneWidget);
 
     // The control: a game the partner starts arrives with its event.
     activeRows = [_row('s1', 'truth_or_dare')];
@@ -634,7 +1050,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     await tester.pump();
-    expect(find.text('In play'), findsOneWidget);
+    expect(find.text(GameStrings.continuePlaying), findsOneWidget);
   });
 
   testWidgets('says whose turn it is, live', (tester) async {
@@ -661,11 +1077,19 @@ void main() {
 
   group('whose move on an In play row', () {
     /// The words drawn inside [row], its name included.
+    /// The artwork thumbnail's own letters (a hero sample) are art, not
+    /// words of the row.
     List<String> wordsIn(WidgetTester tester, Finder row) => [
-      for (final text in tester.widgetList<Text>(
-        find.descendant(of: row, matching: find.byType(Text)),
-      ))
-        text.data ?? '',
+      for (final element
+          in find.descendant(of: row, matching: find.byType(Text)).evaluate())
+        if (find
+            .ancestor(
+              of: find.byElementPredicate((e) => e == element),
+              matching: find.byType(GameArtwork),
+            )
+            .evaluate()
+            .isEmpty)
+          (element.widget as Text).data ?? '',
     ];
 
     testWidgets('an In play row says Your turn only when the server names the '
@@ -789,6 +1213,8 @@ void main() {
       expect(find.textContaining('Waiting'), findsNothing);
 
       for (final MapEntry(key: id, value: (_, opened)) in opens.entries) {
+        // Along Continue playing's columns, two rows to a column.
+        await reveal(tester, sessionRow(id));
         await tester.tap(sessionRow(id));
         await settleRoute(tester);
         await tester.pump();
@@ -865,6 +1291,9 @@ void main() {
           final rows = ['s1', 's2', 's3'];
           expect(rows, isNotEmpty);
           for (final id in rows) {
+            // Two rows to a column; the third is in the next column, which
+            // peeks in from the right until the row is scrolled to it.
+            await reveal(tester, sessionRow(id));
             final rect = tester.getRect(sessionRow(id));
             expect(rect.left, greaterThanOrEqualTo(0), reason: id);
             expect(rect.right, lessThanOrEqualTo(size.width), reason: id);
@@ -884,29 +1313,27 @@ void main() {
           }
           expect(find.text('Waiting for Bartholomew-James'), findsOneWidget);
 
-          // A row with no line keeps the height its icon gives every row,
-          // its name centred on that icon. A row with a line is that height
-          // too, or a few pixels more where the theme's line height makes
-          // the two lines taller than the icon (the app's theme: 3 px, as a
-          // row whose state is loading is today).
+          // A row with no line keeps the height its artwork gives every
+          // row, its name centred on that art. A row with a line and its
+          // pill is that height too: the name and pill fit beside the art.
           expect(wordsIn(tester, sessionRow('s2')), ['This or That']);
           final silent = tester.getRect(sessionRow('s2')).height;
           final lined = tester.getRect(sessionRow('s1')).height;
-          expect(silent, 44 + 2 * 12);
-          expect(lined, greaterThanOrEqualTo(silent));
-          expect(lined - silent, lessThanOrEqualTo(4));
-          if (theme == null) expect(lined, silent);
+          expect(silent, 64 + 2 * 12);
+          expect(lined, silent);
           final name = tester.getRect(
             find.descendant(
               of: sessionRow('s2'),
               matching: find.text('This or That'),
             ),
           );
-          final icon = tester.getRect(
-            find.descendant(of: sessionRow('s2'), matching: find.byType(Icon))
-                .first,
+          final art = tester.getRect(
+            find.descendant(
+              of: sessionRow('s2'),
+              matching: find.byType(GameArtwork),
+            ),
           );
-          expect((name.center.dy - icon.center.dy).abs(), lessThan(1));
+          expect((name.center.dy - art.center.dy).abs(), lessThan(1));
         });
       }
     }
@@ -948,10 +1375,14 @@ void main() {
 
     expect(tester.takeException(), isNull);
     for (final title in _launchTitles) {
-      expect(find.text(title), findsOneWidget, reason: title);
+      expect(
+        find.text(title, skipOffstage: false),
+        findsOneWidget,
+        reason: title,
+      );
     }
     // The control for its absence is "a game in progress is listed".
-    expect(find.text('In play'), findsNothing);
+    expect(find.text(GameStrings.continuePlaying), findsNothing);
   });
 
   for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
@@ -967,7 +1398,10 @@ void main() {
       await pumpHub(tester, textScale: 2, theme: theme);
       expect(tester.takeException(), isNull);
       // The control: the guidelines below have targets to measure.
-      expect(find.bySemanticsLabel('This or That'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(r'^This or That(, Plus feature)?$')),
+        findsOneWidget,
+      );
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 
@@ -981,31 +1415,6 @@ void main() {
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       handle.dispose();
-    });
-  }
-
-  for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
-    testWidgets('at the largest text size cards go one to a row, so no name '
-        'breaks mid-word${fitThemeSuffix(themeName, theme)}', (tester) async {
-      Rect cardRect(String title) => tester.getRect(
-        find.ancestor(of: find.text(title), matching: find.byType(GameHubCard)),
-      );
-
-      // The control, at the usual size two to a row, is in "lists the five
-      // launch games under Play together".
-      await pumpHub(tester, textScale: 2, theme: theme);
-      final featured = cardRect('This or That');
-      expect(cardRect('Truth or Dare').width, featured.width);
-      expect(
-        cardRect('36 Questions').top,
-        greaterThan(cardRect('Truth or Dare').bottom),
-      );
-      await tester.scrollUntilVisible(
-        find.text('Scenario'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(cardRect('Scenario').width, featured.width);
     });
   }
 
@@ -1024,61 +1433,81 @@ void main() {
     }
   });
 
-  testWidgets('every card\'s words can be read on its colour', (tester) async {
-    // Tall enough that every card is built: the list builds lazily.
-    await pumpHub(tester, surface: tablet);
+  testWidgets('every card\'s words can be read on its fade, over the '
+      'brightest art', (tester) async {
+    // Tall enough that every card is built; every game played, so
+    // Previously played draws each one's art card.
+    await pumpHub(tester, surface: tablet, played: everyLaunchPlayed);
 
-    final blocks = find.byKey(
-      const ValueKey('game-hub-card-block'),
+    final fades = find.byKey(
+      const ValueKey('game-hub-card-scrim'),
       skipOffstage: false,
     );
-    expect(blocks, findsNWidgets(11));
+    expect(fades, findsNWidgets(_launch.length));
     var pieces = 0;
-    for (final block in blocks.evaluate()) {
-      final colour =
-          ((block.widget as DecoratedBox).decoration as BoxDecoration).color!;
+    for (final fade in fades.evaluate()) {
+      // The fade is solid under the words (its soft top is the padding
+      // above them). Judged over white: the brightest any art can be.
+      expect(fade.widget, isA<CustomPaint>());
+      final under = Color.alphaBlend(GameHubCard.scrim, GameTheme.tile);
       final words = find.descendant(
-        of: find.byWidget(block.widget),
-        matching: find.byType(RichText),
+        of: find.byElementPredicate((e) => e == fade, skipOffstage: false),
+        matching: find.byType(RichText, skipOffstage: false),
         skipOffstage: false,
       );
       for (final element in words.evaluate()) {
-        var onTile = false;
-        element.visitAncestorElements((ancestor) {
-          if (ancestor.widget is DecoratedBox &&
-              ancestor.widget.key == const ValueKey('game-hub-card-block')) {
-            return false;
-          }
-          if (ancestor.widget is GameTile) {
-            onTile = true;
-            return false;
-          }
-          return true;
-        });
-        if (onTile) continue;
         final rich = element.widget as RichText;
         final text = rich.text.toPlainText();
-        final ink = Color.alphaBlend(rich.text.style!.color!, colour);
+        final isIcon = text.runes.every(
+          (rune) => (rune >= 0xE000 && rune <= 0xF8FF) || rune >= 0xF0000,
+        );
+        // The round play button's glyph sits on its own white disc.
+        if (isIcon) continue;
+        final ink = Color.alphaBlend(rich.text.style!.color!, under);
         pieces++;
         expect(
-          contrast(ink, colour),
+          contrast(ink, under),
           greaterThanOrEqualTo(4.5),
-          reason: '"$text" on ${colour.toARGB32().toRadixString(16)}',
+          reason: '"$text" on ${under.toARGB32().toRadixString(16)}',
         );
       }
     }
-    // Eleven titles and the featured tagline.
-    expect(pieces, 12);
+    // A title and a tagline on each card.
+    expect(pieces, 2 * _launch.length);
+    // The words start below the fade's soft top: none sits on the ramp.
+    // Measured inside the fade, as the cards beside the centre are scaled.
+    for (final fade in fades.evaluate()) {
+      final fadeBox = fade.renderObject! as RenderBox;
+      final title = find.descendant(
+        of: find.byElementPredicate((e) => e == fade, skipOffstage: false),
+        matching: find.byType(RichText, skipOffstage: false),
+        skipOffstage: false,
+      );
+      final titleBox = tester.renderObject<RenderBox>(title.first);
+      final inFade = fadeBox.globalToLocal(
+        titleBox.localToGlobal(Offset.zero),
+      );
+      expect(inFade.dy, greaterThanOrEqualTo(56));
+    }
   });
 
   testWidgets('every card can be activated by a screen reader', (tester) async {
     final handle = tester.ensureSemantics();
-    await pumpHub(tester);
+    await pumpHub(tester, played: everyLaunchPlayed);
 
-    final node = tester.getSemantics(find.bySemanticsLabel('Word Hunt'));
+    // Word Hunt's card is off screen: it is reached all the same.
+    final node = tester.getSemantics(
+      find.bySemanticsLabel(RegExp('^Word Hunt, '), skipOffstage: false),
+    );
     expect(
       node,
-      matchesSemantics(label: 'Word Hunt', isButton: true, hasTapAction: true),
+      matchesSemantics(
+        label: 'Word Hunt, ${wordHuntGame.tagline}',
+        isButton: true,
+        hasTapAction: true,
+        // Hidden: in the tree, off screen. Moving to it scrolls the row.
+        isHidden: true,
+      ),
     );
     tester.binding.performSemanticsAction(
       SemanticsActionEvent(
@@ -1099,7 +1528,7 @@ void main() {
       // The control: read once, and covering the hub does not read it.
       expect(listReads, 1);
 
-      await tester.tap(find.text('Truth or Dare'));
+      await tapCard(tester, 'truth_or_dare');
       await settleRoute(tester);
       expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
       expect(listReads, 1, reason: 'covered, not back yet');
@@ -1109,7 +1538,10 @@ void main() {
       await settleBack(tester);
 
       expect(listReads, 2);
-      expect(find.text('In play'), findsOneWidget);
+      // Reaching the game's row scrolled the page: back at its top, the
+      // game in progress is listed.
+      await toTop(tester);
+      expect(find.text(GameStrings.continuePlaying), findsOneWidget);
     });
 
     testWidgets('a relationship read that failed is read again, and the games '
@@ -1152,13 +1584,13 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(relationshipReads, 1);
-      expect(find.text('In play'), findsNothing);
+      expect(find.text(GameStrings.continuePlaying), findsNothing);
 
       // The network is back, and a game is under way.
       relationshipFails = false;
       activeRows = [_row('s1', 'truth_or_dare')];
       cards['s1'] = _card(status: 'active', turn: 'me');
-      await tester.tap(find.text('Truth or Dare'));
+      await tapCard(tester, 'truth_or_dare');
       await settleRoute(tester);
       expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
       await tester.tap(find.byType(BackButton));
@@ -1168,7 +1600,8 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(relationshipReads, 2);
       expect(listReads, 2);
-      expect(find.text('In play'), findsOneWidget);
+      await toTop(tester);
+      expect(find.text(GameStrings.continuePlaying), findsOneWidget);
       expect(
         find.descendant(of: sessionRow('s1'), matching: find.text('Your turn')),
         findsOneWidget,
@@ -1188,7 +1621,7 @@ void main() {
       );
       expect(find.text('outside:0'), findsOneWidget);
 
-      await tester.tap(find.text('Truth or Dare'));
+      await tapCard(tester, 'truth_or_dare');
       await settleRoute(tester);
       activeRows = [_row('s1', 'truth_or_dare')];
       await tester.tap(find.byType(BackButton));
@@ -1205,7 +1638,7 @@ void main() {
       await pumpHub(tester, partnerNameNow: () => name);
       expect(find.text('Play with Ama'), findsOneWidget);
 
-      await tester.tap(find.text('Truth or Dare'));
+      await tapCard(tester, 'truth_or_dare');
       await settleRoute(tester);
       expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
       name = 'Amara';
@@ -1214,6 +1647,7 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+      await toTop(tester);
       expect(find.text('Play with Amara'), findsOneWidget);
       expect(find.text('Play with Ama'), findsNothing);
     });
@@ -1330,7 +1764,7 @@ void main() {
         await pumpSwitchingHub(tester);
         // The control: the first account's hub, with no game in progress.
         expect(find.text('Play with Bea'), findsOneWidget);
-        expect(find.text('In play'), findsNothing);
+        expect(find.text(GameStrings.continuePlaying), findsNothing);
 
         await switchAccount(tester);
 
@@ -1479,8 +1913,8 @@ void main() {
     ) async {
       await pumpHub(tester);
 
-      await tester.tap(find.text('Truth or Dare'));
-      await tester.tap(find.text('Truth or Dare'));
+      await tapCard(tester, 'truth_or_dare');
+      await tester.tap(tile('truth_or_dare'));
       await settleRoute(tester);
 
       expect(
@@ -1496,9 +1930,9 @@ void main() {
       // pushed screen takes the tap.
       await pumpHub(tester);
 
-      await tester.tap(find.text('Truth or Dare'));
+      await tapCard(tester, 'truth_or_dare');
       await tester.pump();
-      await tester.tap(find.text('Truth or Dare'), warnIfMissed: false);
+      await tester.tap(tile('truth_or_dare'), warnIfMissed: false);
       await settleRoute(tester);
 
       expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
@@ -1539,4 +1973,42 @@ void main() {
     }
     expect(hubCardInk(GameColors.comingSoon), GameTheme.onGround);
   });
+}
+
+/// Pool's session route, as a stand-in: the controller pushes `poolGame`
+/// with the relationship in the path and the session in the query.
+final GoRoute _poolStandIn = GoRoute(
+  path: '/stand-in/pool/:relationshipId',
+  name: 'poolGame',
+  builder:
+      (context, state) => Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: Text(
+            'opened:poolGame:${state.pathParameters['relationshipId']}:'
+            '${state.uri.queryParameters['session'] ?? ''}',
+          ),
+        ),
+      ),
+);
+
+/// Scrolls [target] fully into view, as little as it takes: along its row
+/// of columns, and down the page only if its end is below the screen.
+/// (ensureVisible would bring it to the top, scrolling the page's headings
+/// away.)
+Future<void> reveal(WidgetTester tester, Finder target) async {
+  await Scrollable.ensureVisible(
+    tester.element(target),
+    alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+  );
+  await tester.pump();
+}
+
+/// Back to the top of the hub's page.
+Future<void> toTop(WidgetTester tester) async {
+  tester
+      .state<ScrollableState>(find.byType(Scrollable).first)
+      .position
+      .jumpTo(0);
+  await tester.pump();
 }

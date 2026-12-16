@@ -1,8 +1,8 @@
 // lib/features/games/this_or_that/data/repositories/this_or_that_repository.dart
 
-import 'dart:convert';
 import 'package:attune/features/games/this_or_that/data/models/custom_question.dart';
 import 'package:attune/features/games/this_or_that/data/models/custom_this_or_that_question.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_question.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -146,26 +146,34 @@ class ThisOrThatRepository {
     );
   }
 
-  Future<bool> prepareNextRound({
-    required String sessionId,
-    required int roundNumber,
-    required String source,
-    String? customOwnerId,
-  }) async {
-    if (source != 'preset' && source != 'custom') {
-      throw ArgumentError.value(source, 'source', 'Must be preset or custom');
-    }
-
+  /// Locks in the caller's ten answers (all at once, 20270113100500).
+  /// True when this lock-in was the second and every answer turned over.
+  Future<bool> lockIn(String sessionId) async {
     final result = await _supabase.rpc(
-      'choose_this_or_that_next_question',
-      params: {
-        'p_session_id': sessionId,
-        'p_round_number': roundNumber,
-        'p_source': source,
-        'p_custom_owner_id': customOwnerId,
-      },
+      'lock_in_this_or_that_answers',
+      params: {'p_session_id': sessionId},
     );
-    return result == 'preset_fallback';
+    return result is Map && result['revealed'] == true;
+  }
+
+  /// Records that the caller has watched the reveal. True only the first
+  /// time, on any phone, so the celebration plays once.
+  Future<bool> markRevealSeen(String sessionId) async {
+    final result = await _supabase.rpc(
+      'mark_this_or_that_reveal_seen',
+      params: {'p_session_id': sessionId},
+    );
+    return result == true;
+  }
+
+  /// Counts and lock-ins for the caller; null for a game they cannot read.
+  Future<ThisOrThatPlayState?> getPlayState(String sessionId) async {
+    final result = await _supabase.rpc(
+      'this_or_that_play_state',
+      params: {'p_session_id': sessionId},
+    );
+    if (result is! Map) return null;
+    return ThisOrThatPlayState.fromJson(Map<String, dynamic>.from(result));
   }
 
   // ============================================================
@@ -244,11 +252,8 @@ class ThisOrThatRepository {
         .eq('relationship_id', relationshipId)
         .eq('game_type', 'this_or_that')
         .eq('status', 'completed')
-        .not(
-          'hidden_by_user_ids',
-          'cs',
-          jsonEncode([userId]),
-        ); // ✅ .not() works on PostgrestFilterBuilder
+        // A uuid[]: an array literal, never JSON (malformed array literal).
+        .not('hidden_by_user_ids', 'cs', '{$userId}');
 
     // Apply cursor pagination using .lt() (also on PostgrestFilterBuilder)
     if (cursor != null) {
@@ -273,24 +278,6 @@ class ThisOrThatRepository {
   Future<void> abandonSession(String sessionId) async {
     await _supabase.rpc(
       'abandon_session_game',
-      params: {'p_session_id': sessionId},
-    );
-  }
-
-  Future<void> advanceSession({
-    required String sessionId,
-    required int nextRound,
-    required int matchCount,
-    required int totalRoundsCompleted,
-    required bool isCompleted,
-  }) async {
-    if (!isCompleted) {
-      throw StateError(
-        'Intermediate rounds advance through question-source selection.',
-      );
-    }
-    await _supabase.rpc(
-      'complete_this_or_that_session',
       params: {'p_session_id': sessionId},
     );
   }

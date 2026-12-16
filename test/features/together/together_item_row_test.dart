@@ -296,4 +296,66 @@ void main() {
     );
     expect(end.style!.foreground!.style, PaintingStyle.stroke);
   });
+
+  group('both of you (owner 2026-12-12)', () {
+    Widget row(TogetherItem item) => TogetherItemRow(
+      item: item,
+      me: 'ama',
+      partnerName: 'Kofi',
+      coupleName: 'The Harolds',
+    );
+
+    testWidgets('an event that is both of yours ends with the two-person mark', (t) async {
+      await _pump(t, row(_event()));
+      expect(find.byIcon(Icons.people_rounded), findsOneWidget);
+      expect(find.bySemanticsLabel('With The Harolds'), findsOneWidget);
+    });
+
+    testWidgets('mine alone, Kofi\'s alone or a masked busy block: no mark', (t) async {
+      for (final item in [
+        _event(who: const ['ama']),
+        _event(who: const ['kofi'], createdBy: 'kofi'),
+        _event(visibility: TogetherVisibility.busyOnly, createdBy: 'kofi'),
+      ]) {
+        await _pump(t, row(item));
+        expect(find.byIcon(Icons.people_rounded), findsNothing, reason: item.participantIds.join());
+      }
+    });
+
+    testWidgets('plans and reminders are always both of yours: no mark', (t) async {
+      await _pump(t, row(_planningItem(const {})));
+      expect(find.byIcon(Icons.people_rounded), findsNothing);
+    });
+  });
+
+  group('today (owner 2026-12-12)', () {
+    Widget row(String? lead) => TogetherItemRow(
+      item: _event(),
+      me: 'ama',
+      partnerName: 'Kofi',
+      coupleName: 'The Harolds',
+      lead: lead,
+    );
+
+    testWidgets('today: a faint primary Today pill starts the second line', (t) async {
+      await _pump(t, row('Today'));
+      final pill = find.byKey(const ValueKey('together-today-pill'));
+      expect(pill, findsOneWidget);
+      expect(find.descendant(of: pill, matching: find.text('Today')), findsOneWidget);
+      final box = t.widget<Container>(pill).decoration! as BoxDecoration;
+      expect((box.border! as Border).top.color.a, closeTo(0.3, 0.01), reason: 'a very faint outline');
+      expect(box.color!.a, closeTo(0.12, 0.01), reason: 'a faint primary fill');
+      // Said once: the line after the pill doesn't repeat it.
+      expect(find.textContaining('Today -'), findsNothing);
+      expect(find.textContaining('7:00'), findsOneWidget);
+      // Under the title.
+      expect(t.getTopLeft(pill).dy, greaterThan(t.getBottomLeft(find.text('Dinner')).dy));
+    });
+
+    testWidgets('any other day: no pill, the countdown stays words', (t) async {
+      await _pump(t, row('Tomorrow'));
+      expect(find.byKey(const ValueKey('together-today-pill')), findsNothing);
+      expect(find.textContaining('Tomorrow'), findsOneWidget);
+    });
+  });
 }

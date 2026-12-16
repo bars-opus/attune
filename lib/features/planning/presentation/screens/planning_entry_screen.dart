@@ -23,6 +23,8 @@ import 'package:uuid/uuid.dart';
 import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
 import '../planning_providers.dart';
+import '../planning_contact_share.dart'
+    show planningPlanSendEnabledProvider, sendPlanningPlanInChat;
 import '../planning_ui.dart';
 import '../../data/planning_error.dart';
 import '../../domain/planning_money.dart';
@@ -49,6 +51,7 @@ import '../../domain/planning_countdown.dart';
 import '../widgets/place_block_view.dart';
 import '../widgets/table_block_view.dart';
 import '../widgets/pick_list_block_view.dart';
+import '../widgets/contacts_block_view.dart';
 import '../widgets/planning_block_picker.dart';
 import '../widgets/wishlist_block_view.dart';
 import '../widgets/inline_text_block.dart';
@@ -62,7 +65,7 @@ import '../../domain/planning_todos.dart' show planningFirstName;
 import '../../domain/delta_sanitizer.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
-enum _EntryMenu { done, reopen, putAway, next, splitOn, splitOff, activity }
+enum _EntryMenu { sendInChat, done, reopen, putAway, next, splitOn, splitOff, activity, delete }
 
 enum _BlockMenu { edit, kind, checkin, up, down, delete }
 
@@ -362,6 +365,19 @@ class _EntryBody extends ConsumerWidget {
   Future<void> _menu(BuildContext context, WidgetRef ref, PlanningEntryDetail d, _EntryMenu m) async {
     final ctl = ref.read(planningEntryProvider(_args).notifier);
     switch (m) {
+      case _EntryMenu.sendInChat:
+        final category = ref
+            .read(planningHomeProvider(relationshipId))
+            .valueOrNull
+            ?.where((c) => c.id == d.entry.categoryId)
+            .firstOrNull;
+        await sendPlanningPlanInChat(context, ref, relationshipId, (
+          entryId: d.entry.id,
+          title: d.entry.title,
+          categoryName: category?.name ?? '',
+          categoryIcon: category?.icon ?? '',
+          categoryColor: category?.color ?? '',
+        ));
       case _EntryMenu.done:
         await _guard(context, () => ctl.setStatus('done'));
       case _EntryMenu.reopen:
@@ -382,6 +398,8 @@ class _EntryBody extends ConsumerWidget {
       case _EntryMenu.activity:
         // Ticked = told; a tap flips it (muted on the server per person).
         await _guard(context, () => ctl.setActivityMuted(!d.activityMuted));
+      case _EntryMenu.delete:
+        await _delete(context, ref, d);
       case _EntryMenu.next:
         await _guard(context, () async {
           final copy = await ref
@@ -394,6 +412,42 @@ class _EntryBody extends ConsumerWidget {
           }
         });
     }
+  }
+
+  /// Deletes the plan, closes it, and says so on the screen under it with
+  /// Undo. The lists it sits in refetch, both ways, through the container:
+  /// this screen is gone by the time Undo is tapped.
+  Future<void> _delete(BuildContext context, WidgetRef ref, PlanningEntryDetail d) async {
+    final repo = ref.read(planningRepositoryProvider);
+    final container = ProviderScope.containerOf(context, listen: false);
+    final host = Navigator.of(context).context;
+    void refresh() => container
+      ..invalidate(planningRecentProvider(relationshipId))
+      ..invalidate(planningRecentListProvider(relationshipId))
+      ..invalidate(planningHomeProvider(relationshipId))
+      ..invalidate(planningTodosProvider(relationshipId))
+      ..invalidate(planningEntriesProvider);
+    try {
+      await repo.deleteEntry(d.entry.id);
+    } catch (e) {
+      if (context.mounted) showPlanningError(context, e);
+      return;
+    }
+    refresh();
+    if (context.mounted) await Navigator.of(context).maybePop();
+    if (!host.mounted) return;
+    host.showInfoSnackbar(
+      'Deleted ${d.entry.title}',
+      actionLabel: 'Undo',
+      onAction: () async {
+        try {
+          await repo.restoreEntry(d.entry.id);
+          refresh();
+        } catch (e) {
+          if (host.mounted) showPlanningError(host, e);
+        }
+      },
+    );
   }
 
   /// A block's entrance and exit on the page (see [PlanningBlockMotion]).
@@ -580,6 +634,7 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.link, // beside its address, so its preview spans the note
     PlanningBlockType.wishlist,
     PlanningBlockType.pickList,
+    PlanningBlockType.contacts,
     // "Counts to" beside the menu, the panel full width under both.
     PlanningBlockType.countdown,
     // Its title beside the menu; the goal, its note and chart full width.
@@ -598,6 +653,8 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.budget,
     // As a checklist (owner 2026-12-07).
     PlanningBlockType.pickList,
+    // Contacts phase 2: rows as a checklist's.
+    PlanningBlockType.contacts,
     // A date night's Memories, and every photo block with it (owner 2026-12-07).
     PlanningBlockType.photo,
   };
@@ -646,6 +703,7 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.dualClock => DualClockBlockView(args: _args, block: b),
     PlanningBlockType.wishlist => WishlistBlockView(args: _args, block: b, detail: d, menu: menu),
     PlanningBlockType.pickList => PickListBlockView(args: _args, block: b, detail: d, menu: menu),
+    PlanningBlockType.contacts => ContactsBlockView(args: _args, block: b, menu: menu),
     PlanningBlockType.unsupported => const Padding(
       padding: EdgeInsets.symmetric(vertical: Spacing.sm),
       child: Text('This block needs a newer version of Attune.'),
@@ -654,6 +712,9 @@ class _EntryBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Watched here, not in the menu's builder, so it has loaded by the
+    // time the menu opens.
+    final planSendOn = ref.watch(planningPlanSendEnabledProvider).valueOrNull ?? false;
     // The page's context. Blocks' own contexts go away when a block is
     // deleted, so anything that runs after (the Undo snackbar) uses this.
     final page = context;
@@ -750,6 +811,11 @@ class _EntryBody extends ConsumerWidget {
                 onSelected: (m) => _menu(context, ref, d, m),
                 itemBuilder:
                     (_) => [
+                      // The plan as a card in the couple chat, no caption
+                      // (owner 2026-12-11); Attach > Plans in the chat
+                      // takes one.
+                      if (!d.entry.isTemplate && planSendOn)
+                        const GlassMenuItem(value: _EntryMenu.sendInChat, label: 'Send in chat'),
                       // Round 7: the Date nights ideas bank is never done,
                       // put away or repeated; it is the couple's list.
                       if (!d.entry.isTemplate && !bank && d.entry.status == 'active')
@@ -771,6 +837,16 @@ class _EntryBody extends ConsumerWidget {
                           value: _EntryMenu.activity,
                           label: 'Tell me when ${_partnerFirst(ref, d)} changes this plan',
                           checked: !d.activityMuted,
+                          dividerAbove: true,
+                        ),
+                      // Owner 2026-12-12: delete from inside the plan too,
+                      // with Undo, as a long-pressed row does. Never the
+                      // ideas bank (Round 7).
+                      if (!d.entry.isTemplate && !bank)
+                        const GlassMenuItem(
+                          value: _EntryMenu.delete,
+                          label: 'Delete',
+                          destructive: true,
                           dividerAbove: true,
                         ),
                     ],

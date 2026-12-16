@@ -1,9 +1,11 @@
+import 'dart:io' show File;
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:attune/app/routing/app_route_observer.dart';
 import 'package:attune/app/theme/chat_color_scheme.dart';
+import 'package:attune/core/contacts/contact_form_sheet.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
@@ -14,11 +16,10 @@ import 'package:attune/core/ui/motion/payload_flight.dart';
 import 'package:attune/core/ui/motion/reaction_landing_effect.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/conflict_translator/presentation/providers/translator_register_preference.dart';
-import 'package:attune/features/wins/presentation/share_win_sheet.dart';
+import 'package:attune/features/timeline/presentation/widgets/add_moment_or_reminder_sheet.dart'
+    show globalRectOf, openAddFlow;
 import 'package:attune/features/wins/presentation/support_chips_sheet.dart';
-import 'package:attune/features/wins/presentation/win_providers.dart';
-import 'package:attune/features/appreciation/data/thankful_phrasing_preference.dart';
-import 'package:attune/features/appreciation/presentation/appreciation_sheet.dart';
+import 'package:attune/features/wins/domain/win_card.dart' show winDraft;
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/features/conflict_toolkit/data/pause_service.dart';
@@ -57,6 +58,13 @@ import 'package:attune/features/chat/data/cache/chat_cache_service.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/domain/services/chat_image_picker.dart';
+import 'package:attune/features/chat/domain/services/chat_file_picker.dart';
+import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
+import 'package:attune/features/chat/presentation/screens/media_review_screen.dart';
+import 'package:attune/features/chat/presentation/screens/chat_camera_screen.dart';
+import 'package:attune/features/chat/presentation/screens/share_plan_screen.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_plan_card.dart';
+import 'package:attune/features/stories/domain/captured_media.dart';
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:attune/features/chat/presentation/state/typing_controller.dart';
@@ -83,6 +91,7 @@ import 'package:attune/features/chat/presentation/widgets/reply_composer_preview
 import 'package:attune/features/conflict_translator/presentation/providers/translator_providers.dart'
     as translator_providers;
 import 'package:attune/features/conflict_translator/presentation/screens/translator_sheet.dart';
+import 'package:attune/features/games/platform/shell/games_hub_screen.dart';
 import 'package:attune/features/games/invites/presentation/game_composer_bar.dart';
 import 'package:attune/features/games/invites/state/game_invite_provider.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
@@ -90,6 +99,8 @@ import 'package:attune/features/games/presentation/providers/game_partner_name_p
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
     show gameTypeDisplayName;
 import 'package:attune/features/games/platform/game_destinations.dart';
+import 'package:attune/features/games/platform/shell/game_artwork_tile.dart';
+import 'package:attune/features/chat/presentation/widgets/reply_media_thumb.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
 import 'package:attune/features/settings/data/chat_feel_preference.dart';
@@ -107,7 +118,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:video_compress/video_compress.dart';
 import 'package:attune/features/chat/presentation/providers/partner_presence_provider.dart';
-import 'package:attune/features/location/presentation/widgets/share_place_sheet.dart';
+import 'package:attune/features/location/presentation/widgets/frequent_request_note.dart';
+import 'package:attune/features/location/presentation/widgets/live_location_banner.dart';
+import 'package:attune/features/location/presentation/widgets/send_location_sheet.dart';
+import 'package:attune/features/location/presentation/widgets/request_location_row.dart';
+import 'package:attune/features/location/presentation/widgets/share_live_location_row.dart';
 import 'package:attune/features/chat/presentation/widgets/linkified_message_text.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_list_scroll_controller.dart';
 import 'package:attune/features/chat/presentation/widgets/scroll_to_latest_pill.dart';
@@ -153,6 +168,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   // exactly once per screen lifetime.
   final Set<String> _animatedMessageIds = <String>{};
   bool _headerExpanded = false;
+
+  /// Quick actions' + menu is open over the kept backdrop (owner
+  /// 2026-12-16): the pills are away, the blur stays.
+  bool _quickActionsMenuOpen = false;
   bool _headerOverlayMounted = false;
 
   /// The heart: Quick actions drop out of it and return into it.
@@ -180,6 +199,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   String _replyingToLabel = 'you';
   ReplyPreviewKind _replyPreviewKind = ReplyPreviewKind.text;
   String? _replyPreviewGameType;
+
+  /// The photo or video being replied to, drawn beside "Replying to…"
+  /// instead of its icon (owner 2026-12-11). Null for anything else,
+  /// view-once videos and streaks included.
+  Message? _replyPreviewPhoto;
+
+  /// The replied-to plan's card, for its category icon (owner 2026-12-11).
+  Map<String, dynamic>? _replyPreviewPlanCard;
   Rect? _replyOriginRect;
   bool _replyPreviewHidden = false;
   bool _replyFlightInProgress = false;
@@ -605,6 +632,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       _replyingToLabel = 'you';
       _replyPreviewKind = ReplyPreviewKind.text;
       _replyPreviewGameType = null;
+      _replyPreviewPhoto = null;
+      _replyPreviewPlanCard = null;
       _replyOriginRect = null;
       _replyPreviewHidden = false;
       _replyFlightInProgress = false;
@@ -627,6 +656,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     if (message.hasAudio || message.mediaType == 'audio') {
       return ReplyPreviewKind.audio;
     }
+    if (message.hasFile || message.mediaType == 'file') {
+      return ReplyPreviewKind.file;
+    }
+    if (message.isPlanShare) return ReplyPreviewKind.plan;
+    if (message.isContactShare) return ReplyPreviewKind.contact;
     return ReplyPreviewKind.text;
   }
 
@@ -671,6 +705,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       ReplyPreviewKind.audio => 'Voice message',
       ReplyPreviewKind.streak => 'Streak',
       ReplyPreviewKind.streakOpened => 'Opened',
+      // The file's own name, as its bubble shows it.
+      ReplyPreviewKind.file => message.fileName ?? 'File',
+      ReplyPreviewKind.plan => message.planTitle ?? 'Plan',
+      ReplyPreviewKind.contact => 'Contact',
       ReplyPreviewKind.text => '',
     };
     final text = content.isEmpty ? fallback : content;
@@ -713,6 +751,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       _replyingToLabel = replyingToLabel;
       _replyPreviewKind = replyKind;
       _replyPreviewGameType = replyGameType;
+      _replyPreviewPhoto = ReplyMediaThumb.canShow(message) ? message : null;
+      _replyPreviewPlanCard = message.isPlanShare ? message.planCard : null;
       _replyOriginRect = sourceRect;
       _replyPreviewHidden = shouldAnimate;
       _replyFlightInProgress = shouldAnimate;
@@ -738,6 +778,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             replyingToLabel: replyingToLabel,
             kind: replyKind,
             gameType: replyGameType,
+            photo: ReplyMediaThumb.canShow(message) ? message : null,
             morphProgress: progress,
           ),
     );
@@ -761,6 +802,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     final replyingToLabel = _replyingToLabel;
     final replyKind = _replyPreviewKind;
     final replyGameType = _replyPreviewGameType;
+    final replyPhoto = _replyPreviewPhoto;
+    final replyPlanCard = _replyPreviewPlanCard;
     final shouldAnimate =
         previewRect != null && destination != null && !reduceMotionOf(context);
     if (!shouldAnimate) {
@@ -790,6 +833,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             replyingToLabel: replyingToLabel,
             kind: replyKind,
             gameType: replyGameType,
+            photo: replyPhoto,
+            planCard: replyPlanCard,
             morphProgress: 1 - progress,
           ),
     );
@@ -804,6 +849,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       _replyingToLabel = 'you';
       _replyPreviewKind = ReplyPreviewKind.text;
       _replyPreviewGameType = null;
+      _replyPreviewPhoto = null;
+      _replyPreviewPlanCard = null;
       _replyOriginRect = null;
       _replyPreviewHidden = false;
       _replyFlightInProgress = false;
@@ -1219,33 +1266,131 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     );
   }
 
-  Future<void> _attachImage() async {
-    // Chat-only picker: original bytes, staged under <support>/chat_picks, no
-    // crop/compress pass before ChatImagePreparer (chat review #20, #27).
-    final String? pickedPath;
+  /// The ordinary camera (owner 2026-12-11): tap for a photo, hold for a
+  /// video, then the same caption or trim screen as a gallery pick, sent as
+  /// an ordinary message (never a streak or view-once). With video sharing
+  /// off, a video taken is not sent and says so.
+  Future<void> _attachCamera({required bool allowVideos}) async {
+    final media = await Navigator.of(context).push<CapturedMedia>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => const ChatCameraScreen(),
+      ),
+    );
+    if (media == null || !mounted) return;
+    if (media.type == CapturedMediaType.video) {
+      if (!allowVideos) {
+        unawaited(_deleteQuietly(media.path));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              "Videos can't be sent here yet. Tap the shutter for a photo.",
+            ),
+          ),
+        );
+        return;
+      }
+      await _sendOneVideo(media.path);
+      return;
+    }
+    // Staged like a gallery photo, so a send queued offline survives a
+    // restart; the camera's own temporary file goes.
+    final String staged;
     try {
-      pickedPath = await ref.read(chatImagePickerProvider).pickFromGallery();
-    } on ChatImagePickException catch (error) {
-      // The picker has already deleted anything it staged.
+      staged = await ref
+          .read(chatImagePickerProvider)
+          .stageDocument(media.path, 'jpg');
+    } on ChatImagePickException {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            error.failure == ChatImagePickFailure.accessDenied
-                ? 'Attune needs access to your photos. You can allow it in Settings.'
-                : 'That photo could not be opened. Try a different one.',
-          ),
-        ),
+        const SnackBar(content: Text('That photo could not be saved.')),
       );
       return;
+    } finally {
+      unawaited(_deleteQuietly(media.path));
     }
-    if (pickedPath == null) return;
     if (!mounted) {
-      // Picked after the chat closed: nothing will send it.
-      unawaited(ChatImagePicker.discard(pickedPath));
+      unawaited(ChatImagePicker.discard(staged));
       return;
     }
+    await _sendOnePhoto(staged);
+  }
 
+  static Future<void> _deleteQuietly(String path) async {
+    try {
+      final file = File(path);
+      if (await file.exists()) await file.delete();
+    } catch (_) {}
+  }
+
+  /// Plans (owner 2026-12-11): one of the couple's plans, sent as a card
+  /// that opens it.
+  Future<void> _sharePlan() async {
+    // One sheet over the chat (owner 2026-12-11/12): pick a plan, then it
+    // slides on to the caption, the way a photo takes one. Putting the
+    // sheet away cancels the send.
+    final shared = await showSharePlanSheet(
+      context,
+      relationshipId: widget.conversation.relationshipId,
+      // The chevron becomes the sheet's close (owner 2026-12-11).
+      preview:
+          (plan, close) => ChatPlanCard(
+            message: Message.optimistic(
+              id: '_preview',
+              clientMessageId: '_preview',
+              relationshipId: widget.conversation.relationshipId,
+              senderId: '',
+              content: '',
+              createdAt: DateTime.now(),
+              mediaType: 'plan',
+              planningEntryId: plan.entry.id,
+              planCard: {
+                'title': plan.entry.title,
+                'category_name': plan.categoryName,
+                'category_icon': plan.categoryIcon,
+                'category_color': plan.categoryColor,
+              },
+            ),
+            color: Theme.of(context).colorScheme.onSurface,
+            onClose: close,
+          ),
+    );
+    if (shared == null || !mounted) return;
+    final picked = shared.plan;
+    final caption = shared.caption;
+    await ref
+        .read(chatControllerProvider(widget.conversation).notifier)
+        .sendPlanMessage(
+          planningEntryId: picked.entry.id,
+          title: picked.entry.title,
+          categoryName: picked.categoryName,
+          categoryIcon: picked.categoryIcon,
+          categoryColor: picked.categoryColor,
+          caption: caption,
+          onOptimisticMessage: (_) => _scrollToLatest(),
+        );
+  }
+
+  /// Contacts phase 1 (2026-12-11): one sheet to pick someone from the
+  /// phone (no Contacts permission) or type them in, check the details,
+  /// then send the card.
+  Future<void> _shareContact() async {
+    final card = await showContactFormSheet(
+      context,
+      title: 'Share a contact',
+      saveLabel: 'Send',
+    );
+    if (card == null || !mounted) return;
+    await ref
+        .read(chatControllerProvider(widget.conversation).notifier)
+        .sendContactMessage(
+          card,
+          onOptimisticMessage: (_) => _scrollToLatest(),
+        );
+  }
+
+  /// One picked photo: its preview and caption, then sent.
+  Future<void> _sendOnePhoto(String pickedPath) async {
     // Full-screen preview + caption, shown unconditionally after every
     // pick — matches WhatsApp/iMessage's pick-then-caption flow. Null
     // means the user backed out (closed the screen) rather than sending.
@@ -1280,15 +1425,25 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   Future<void> _attachVideo() async {
     final picked = await _imagePicker.pickVideo(fromCamera: false);
     if (picked == null || !mounted) return;
+    await _sendOneVideo(picked.path);
+  }
 
-    MediaInfo? sourceInfo;
+  /// A picked video's length, or null when it can't be read.
+  Future<Duration?> _videoLength(String path) async {
     try {
-      sourceInfo = await VideoCompress.getMediaInfo(picked.path);
+      final ms = (await VideoCompress.getMediaInfo(path)).duration?.round();
+      return ms == null ? null : Duration(milliseconds: ms);
     } catch (_) {
-      sourceInfo = null;
+      return null;
     }
+  }
+
+  /// One picked video: its trim, then sent.
+  Future<void> _sendOneVideo(String path) async {
+    final picked = (path: path);
+    final sourceLength = await _videoLength(path);
     if (!mounted) return;
-    final sourceDurationMs = sourceInfo?.duration?.round();
+    final sourceDurationMs = sourceLength?.inMilliseconds;
     if (sourceDurationMs == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -1309,7 +1464,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
     _controller.clear();
     await _clearDraft();
-    // Mirrors _attachImage's identical reasoning: sendVideoMessageFromTrim
+    // Mirrors _sendOnePhoto's identical reasoning: sendVideoMessageFromTrim
     // has no replyToMessageId/quotedText params (video replies are equally
     // out of scope per the design spec), so clear any pending reply target
     // here.
@@ -1319,10 +1474,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // ChatVideoPreparer's compression itself — no more blocking
     // VideoPrepareProgressDialog in between; the bubble appears instantly
     // and the compression progress renders inline on it instead, matching
-    // _attachImage's identical "show first, prepare in the background"
+    // _sendOnePhoto's identical "show first, prepare in the background"
     // ordering above. Rejection (too large/long/etc.) is handled inside
     // sendVideoMessageFromTrim itself (surfaces via state.error), same as
-    // sendImageMessage/_attachImage's existing convention.
+    // sendImageMessage/_sendOnePhoto's existing convention.
     await ref
         .read(chatControllerProvider(widget.conversation).notifier)
         .sendVideoMessageFromTrim(
@@ -1331,6 +1486,173 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           trimEnd: window.end,
           onOptimisticMessage: (_) => _scrollToLatest(),
         );
+  }
+
+  /// Photos & videos (owner 2026-12-11): the phone's gallery with both,
+  /// several at once. One photo or one video keeps its own screen (caption,
+  /// trim); several open the review screen and go as one album. With
+  /// [allowVideos] off, videos picked are left out.
+  Future<void> _attachMedia({required bool allowVideos}) async {
+    final ChatMediaPick pick;
+    try {
+      pick = await ref.read(chatImagePickerProvider).pickMediaFromGallery();
+    } on ChatImagePickException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error.failure == ChatImagePickFailure.accessDenied
+                ? 'Attune needs access to your photos. You can allow it in Settings.'
+                : 'That photo could not be opened. Try a different one.',
+          ),
+        ),
+      );
+      return;
+    }
+    final photos = [
+      for (final item in pick.items)
+        if (!item.isVideo) item.path,
+    ];
+    if (!mounted) {
+      // Picked after the chat closed: nothing will send them.
+      for (final path in photos) {
+        unawaited(ChatImagePicker.discard(path));
+      }
+      return;
+    }
+    final videosLeftOut =
+        allowVideos ? 0 : pick.items.where((item) => item.isVideo).length;
+    final picked = [
+      for (final item in pick.items)
+        if (allowVideos || !item.isVideo) item,
+    ];
+    final notes = <String>[
+      if (pick.skipped > 0)
+        pick.skipped == 1
+            ? 'One photo could not be opened.'
+            : '${pick.skipped} photos could not be opened.',
+      if (videosLeftOut > 0)
+        videosLeftOut == 1
+            ? "Videos can't be sent here yet, so the video was left out."
+            : "Videos can't be sent here yet, so the videos were left out.",
+    ];
+    if (notes.isNotEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notes.join(' '))));
+    }
+    if (picked.isEmpty) return;
+    if (picked.length == 1) {
+      final only = picked.single;
+      return only.isVideo ? _sendOneVideo(only.path) : _sendOnePhoto(only.path);
+    }
+
+    // Several: each video's length, for its trim; one that can't be read
+    // is left out.
+    final items = <ReviewedMedia>[];
+    var unreadableVideos = 0;
+    for (final item in picked) {
+      if (!item.isVideo) {
+        items.add(ReviewedMedia.photo(item.path));
+        continue;
+      }
+      final length = await _videoLength(item.path);
+      if (length == null) {
+        unreadableVideos++;
+        continue;
+      }
+      items.add(
+        ReviewedMedia.video(
+          item.path,
+          duration: length,
+          start: Duration.zero,
+          end:
+              length > ChatVideoPreparer.maxDuration
+                  ? ChatVideoPreparer.maxDuration
+                  : length,
+        ),
+      );
+    }
+    if (!mounted) {
+      for (final path in photos) {
+        unawaited(ChatImagePicker.discard(path));
+      }
+      return;
+    }
+    if (unreadableVideos > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            unreadableVideos == 1
+                ? 'One video could not be read, so it was left out.'
+                : '$unreadableVideos videos could not be read, so they were left out.',
+          ),
+        ),
+      );
+    }
+    if (items.isEmpty) return;
+
+    final result = await Navigator.of(context).push<MediaReviewResult>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => MediaReviewScreen(items: items),
+      ),
+    );
+    // Photos taken out, or the whole pick abandoned: their staged copies go.
+    final sending = {...?result?.items.map((item) => item.path)};
+    for (final path in photos) {
+      if (!sending.contains(path)) unawaited(ChatImagePicker.discard(path));
+    }
+    if (result == null || result.items.isEmpty || !mounted) return;
+    await _sendAlbum(result);
+  }
+
+  /// Sends a reviewed pick as one album: every bubble at once, in the order
+  /// chosen; the work behind them is queued in the controller. The caption
+  /// rides on the last photo, so it shows at once under the album and
+  /// keeps its place (a separate message is stamped by the server when it
+  /// lands, ahead of uploads still running). A pick that ends in a video,
+  /// which can't carry one, sends it as a message once the uploads are done.
+  Future<void> _sendAlbum(MediaReviewResult result) async {
+    _controller.clear();
+    await _clearDraft();
+    // As for one photo or video: a reply target would otherwise ride on
+    // the next text message.
+    _clearReplyTarget();
+    if (!mounted) return;
+    final chat = ref.read(chatControllerProvider(widget.conversation).notifier);
+    final caption = result.caption;
+    final hasCaption = caption.trim().isNotEmpty;
+    final captionOnLast = hasCaption && !result.items.last.isVideo;
+    final sends = <Future<void>>[];
+    for (var i = 0; i < result.items.length; i++) {
+      final item = result.items[i];
+      final last = i == result.items.length - 1;
+      sends.add(
+        item.isVideo
+            ? chat.sendVideoMessageFromTrim(
+              localPath: item.path,
+              trimStart: item.start,
+              trimEnd: item.end,
+              onOptimisticMessage: (_) => _scrollToLatest(),
+            )
+            : chat.sendImageMessage(
+              localPath: item.path,
+              caption: captionOnLast && last ? caption : '',
+              onOptimisticMessage: (_) => _scrollToLatest(),
+            ),
+      );
+    }
+    if (!hasCaption || captionOnLast) {
+      unawaited(Future.wait(sends));
+      return;
+    }
+    await Future.wait(sends);
+    if (!mounted) return;
+    await chat.sendMessage(
+      caption,
+      onOptimisticMessage: (_) => _scrollToLatest(),
+    );
   }
 
   Future<void> _attachEphemeralCamera() async {
@@ -1342,12 +1664,79 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     if (mounted) _scrollToLatest();
   }
 
-  // Placeholder — file attach is not built yet. Wired now so the composer's
-  // '+' sheet has somewhere to go; swap this for the real flow when it ships.
-  void _attachFile() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('File sharing is coming soon.')),
+  /// Documents (owner 2026-12-11; several at once, reviewed and captioned
+  /// like photos, 2026-12-12): picked from the phone's files, shown on the
+  /// review screen to take any out and add a caption or skip it, then sent
+  /// in the order picked. The caption rides on the last document, as an
+  /// album's does on its last photo. What can't be sent (a type the chat
+  /// doesn't take, over 25 MB, unreadable) is said plainly.
+  Future<void> _attachFile() async {
+    final ChatFilePick? pick;
+    try {
+      pick = await ref.read(chatFilePickerProvider).pick();
+    } on ChatFilePickException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
+      return;
+    }
+    if (pick == null) return;
+    final staged = [for (final file in pick.files) file.path];
+    if (!mounted) {
+      // Picked after the chat closed: nothing will send them.
+      for (final path in staged) {
+        unawaited(ChatImagePicker.discard(path));
+      }
+      return;
+    }
+    final note = pick.note;
+    if (note != null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(note)));
+    }
+    if (pick.files.isEmpty) return;
+
+    final result = await Navigator.of(context).push<MediaReviewResult>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder:
+            (_) => MediaReviewScreen(
+              items: [
+                for (final file in pick!.files) ReviewedMedia.document(file),
+              ],
+            ),
+      ),
     );
+    // Documents taken out, or the whole pick abandoned: their staged
+    // copies go.
+    final sending = {...?result?.items.map((item) => item.path)};
+    for (final path in staged) {
+      if (!sending.contains(path)) unawaited(ChatImagePicker.discard(path));
+    }
+    if (result == null || result.items.isEmpty || !mounted) return;
+
+    final chat = ref.read(chatControllerProvider(widget.conversation).notifier);
+    final documents = [
+      for (final item in result.items)
+        if (item.document case final document?) document,
+    ];
+    final sends = <Future<void>>[];
+    for (var i = 0; i < documents.length; i++) {
+      final file = documents[i];
+      sends.add(
+        chat.sendFileMessage(
+          localPath: file.path,
+          fileName: file.name,
+          mimeType: file.mimeType,
+          sizeBytes: file.sizeBytes,
+          caption: i == documents.length - 1 ? result.caption : '',
+          onOptimisticMessage: (_) => _scrollToLatest(),
+        ),
+      );
+    }
+    unawaited(Future.wait(sends));
   }
 
   /// Sends the game staged in the composer.
@@ -1429,7 +1818,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   void _openGames() {
     FocusScope.of(context).unfocus();
     _closeHeaderExpanded();
-    unawaited(context.pushNamed('gamesHub'));
+    // A trial (owner 2026-12-10): the hub in a sheet over the chat. The
+    // route stays for pushes and "Back to games".
+    unawaited(showGamesHubSheet(context));
   }
 
   void _toggleHeaderExpanded() {
@@ -1455,23 +1846,33 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     });
   }
 
-  /// Opens the sheet for sharing where you are.
+  /// Opens the location picker (send location 2026-12-11): search, a map
+  /// with a pin, nearby places, then a note step.
   ///
   /// A deliberate act, always: the app has no way to reveal a location on
   /// someone's behalf, so this is the only path by which a precise place
   /// ever reaches the chat.
-  Future<void> _sharePlace() async {
-    final shared = await showModalBottomSheet<Object?>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder:
-          (_) => SharePlaceSheet(
+  ///
+  /// [answeringRequest]: opened from a location request's "Share my
+  /// location" (send location phase 3): one place or live for a set time,
+  /// without a request row of their own.
+  Future<void> _sharePlace({bool answeringRequest = false}) async {
+    final shared = await showSendLocationSheet(
+      context,
+      relationshipId: widget.conversation.relationshipId,
+      // Send location phase 2: live location, started from the picker.
+      leadingRows: [
+        ShareLiveLocationRow(
+          relationshipId: widget.conversation.relationshipId,
+          chatName: _liveShareChatName(),
+        ),
+        // Send location phase 3: a soft ask, once an hour.
+        if (!answeringRequest)
+          RequestLocationRow(
             relationshipId: widget.conversation.relationshipId,
+            partnerName: widget.conversation.partnerName,
           ),
+      ],
     );
 
     if (shared == null || !mounted) return;
@@ -1480,17 +1881,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       chatControllerProvider(widget.conversation).notifier,
     );
 
-    // A photo goes through the ordinary image pipeline, which strips EXIF
-    // (chat spec 8.1). That matters more here than anywhere else: a photo
-    // taken at the place would otherwise carry its exact coordinates past
-    // every coarsening decision this feature makes.
-    if (shared is String && shared.isNotEmpty) {
-      await notifier.sendImageMessage(localPath: shared);
-    }
+    // A photo added to the place went in the place message itself (owner
+    // 2026-12-12), through the chat's image preparation, which strips EXIF
+    // (chat spec 8.1): a photo taken there would otherwise carry its exact
+    // coordinates past every choice this feature makes.
 
     // The place message arrives through the normal realtime path; this
     // pulls it in immediately for the sender rather than waiting.
     unawaited(notifier.loadMessages(silent: true));
+  }
+
+  /// Who sees a live share, for Android's notification while sharing: the
+  /// chat's name, else the partner's.
+  String _liveShareChatName() {
+    final name = widget.conversation.name.trim();
+    if (name.isNotEmpty) return name;
+    return _actualPartnerName(widget.conversation.partnerName) ?? 'your partner';
   }
 
   Future<void> _onVoiceMessageRecorded(VoiceRecording recording) async {
@@ -1539,32 +1945,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           icon: Icons.auto_awesome,
           onTap: _openAiSession,
         ),
-      // Spec 7 (B1).
-      if (ref.watch(appreciationEnabledProvider).valueOrNull ?? false)
-        ChatMoment(
-          id: 'noticed',
-          title: 'I noticed…',
-          subtitle: 'Tell them something you appreciated',
-          icon: Icons.eco_outlined,
-          onTap: closingFirst(
-            () => showAppreciationSheet(
-              context,
-              relationshipId: relationshipId,
-              offerThankful: ref.read(thankfulPhrasingProvider),
-            ),
-          ),
-        ),
-      // Spec 7 (B2).
-      if (ref.watch(winsEnabledProvider).valueOrNull ?? false)
-        ChatMoment(
-          id: 'win',
-          title: 'Share a win',
-          subtitle: 'Celebrate something good',
-          icon: Icons.emoji_events_outlined,
-          onTap: closingFirst(
-            () => showShareWinSheet(context, relationshipId: relationshipId),
-          ),
-        ),
+      // I noticed… and Share a win moved into Quick actions below, the
+      // calendar's + menu, which has them both (owner 2026-12-16).
       // Spec 7 (B9 (b)): a fixed, editable line; never sent by itself.
       if (ref.watch(quietStatesEnabledProvider).valueOrNull ?? false)
         ChatMoment(
@@ -1583,6 +1965,35 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           icon: Icons.self_improvement_outlined,
           onTap: closingFirst(() => unawaited(_openHardMoment())),
         ),
+      // Owner 2026-12-16: the calendar's + menu, grown from the heart, with
+      // everything it adds (a time, a plan, a moment, a reminder, I
+      // noticed…, a win). Always there: a couple can always add.
+      ChatMoment(
+        id: 'quick_actions',
+        title: 'Quick actions',
+        subtitle: 'Add to the calendar, a note or a win',
+        icon: Icons.add_rounded,
+        // The pills go back into the heart while the backdrop stays under
+        // the menu (owner 2026-12-16); it clears when the menu closes.
+        onTap: () {
+          setState(() => _quickActionsMenuOpen = true);
+          unawaited(
+            openAddFlow(
+              context,
+              relationshipId: relationshipId,
+              anchor: switch (_quickActionsButtonKey.currentContext) {
+                final heart? => globalRectOf(heart),
+                null => null,
+              },
+              onMenuClosed: () {
+                if (!mounted) return;
+                setState(() => _quickActionsMenuOpen = false);
+                _closeHeaderExpanded();
+              },
+            ),
+          );
+        },
+      ),
     ];
   }
 
@@ -1741,6 +2152,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     final conversation = state.conversation;
     final imageSharingEnabled = ref.watch(chatImageSharingEnabledProvider);
     final videoSharingEnabled = ref.watch(chatVideoSharingEnabledProvider);
+    final fileSharingEnabled = ref.watch(chatFileSharingEnabledProvider);
+    final planSharingEnabled = ref.watch(chatPlanSharingEnabledProvider);
+    final contactSharingEnabled = ref.watch(
+      chatContactSharingEnabledProvider,
+    );
     // create_chat_media_upload_intent (see the 20260815130000 migration)
     // requires BOTH chat_video_sharing AND chat_image_sharing to be enabled
     // for a video upload intent to succeed — every video send also uploads
@@ -1916,6 +2332,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           ),
                           onRetry: () => notifier.loadMessages(),
                         ),
+                        // Send location phase 2: "You're sharing your
+                        // location until …" with Stop, for the sender only.
+                        LiveLocationBanner(
+                          relationshipId: widget.conversation.relationshipId,
+                          chatName: _liveShareChatName(),
+                        ),
+                        // Send location phase 3: the private note for
+                        // someone asked where they are 3+ times in a day.
+                        // Only they see it; the server decides it about
+                        // the caller alone.
+                        FrequentLocationRequestNote(
+                          relationshipId: widget.conversation.relationshipId,
+                          receivedCount:
+                              state.messages
+                                  .where((m) => m.isLocationRequest && !m.isMine)
+                                  .length,
+                        ),
                         // Today's day-pattern greeting, first visit only.
                         ChatPatternGreeting(
                           choice: _patternChoice(),
@@ -1948,6 +2381,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                             onReply: _setReplyTarget,
                             onJumpToParent: _jumpToMessage,
                             onReactionFlight: _startReactionFlight,
+                            onShareLocation:
+                                () => unawaited(
+                                  _sharePlace(answeringRequest: true),
+                                ),
+                            onAskAboutWin:
+                                (win) => _appendToComposer(
+                                  winDraft(win.content),
+                                ),
                           ),
                           ),
                         ),
@@ -2172,6 +2613,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                 replyingToLabel: _replyingToLabel,
                                 kind: _replyPreviewKind,
                                 gameType: _replyPreviewGameType,
+                                photo: _replyPreviewPhoto,
+                                planCard: _replyPreviewPlanCard,
                                 onClose: () => unawaited(_cancelReplyTarget()),
                               ),
                             ),
@@ -2214,10 +2657,42 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                             // the payload, the text is an optional note.
                             gameStaged: stagedGame != null,
                             focusNode: _composerFocusNode,
+                            // Photos & videos (owner 2026-12-11): the
+                            // gallery with both, several at once.
                             onAttachImage:
                                 imageSharingEnabled.valueOrNull == true
                                     ? () {
-                                      unawaited(_attachImage());
+                                      unawaited(
+                                        _attachMedia(
+                                          allowVideos: videoAttachEnabled,
+                                        ),
+                                      );
+                                    }
+                                    : null,
+                            // The ordinary camera (owner 2026-12-11),
+                            // under Photos & videos.
+                            onAttachCamera:
+                                imageSharingEnabled.valueOrNull == true
+                                    ? () {
+                                      unawaited(
+                                        _attachCamera(
+                                          allowVideos: videoAttachEnabled,
+                                        ),
+                                      );
+                                    }
+                                    : null,
+                            // Plans (owner 2026-12-11), behind its flag.
+                            onSharePlan:
+                                planSharingEnabled.valueOrNull == true
+                                    ? () {
+                                      unawaited(_sharePlan());
+                                    }
+                                    : null,
+                            // Contacts phase 1, behind its flag.
+                            onShareContact:
+                                contactSharingEnabled.valueOrNull == true
+                                    ? () {
+                                      unawaited(_shareContact());
                                     }
                                     : null,
                             onAttachVideo:
@@ -2238,7 +2713,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                       unawaited(_openTranslator());
                                     }
                                     : null,
-                            onAttachFile: _attachFile,
+                            // Files (owner 2026-12-11), behind its flag.
+                            onAttachFile:
+                                fileSharingEnabled.valueOrNull == true
+                                    ? () {
+                                      unawaited(_attachFile());
+                                    }
+                                    : null,
                             onSharePlace: _sharePlace,
                             onSendLongPress:
                                 toolkitOn
@@ -2303,6 +2784,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
               child: ChatQuickActionsOverlay(
                 moments: chatMoments,
                 closing: !_headerExpanded,
+                holdBackdrop: _quickActionsMenuOpen,
                 originKey: _quickActionsButtonKey,
                 onDismiss: _closeHeaderExpanded,
               ),
@@ -2802,6 +3284,8 @@ class _ReplyPayloadFlight extends StatelessWidget {
     required this.replyingToLabel,
     required this.kind,
     this.gameType,
+    this.photo,
+    this.planCard,
     required this.morphProgress,
   });
 
@@ -2810,6 +3294,12 @@ class _ReplyPayloadFlight extends StatelessWidget {
   final String replyingToLabel;
   final ReplyPreviewKind kind;
   final String? gameType;
+
+  /// The photo or video being replied to, shown in place of its icon.
+  final Message? photo;
+
+  /// A replied-to plan's card, for its category icon.
+  final Map<String, dynamic>? planCard;
   final double morphProgress;
 
   @override
@@ -2884,7 +3374,18 @@ class _ReplyPayloadFlight extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     if (kind != ReplyPreviewKind.text) ...[
-                      _ReplyFlightTypeIcon(kind: kind, gameType: gameType),
+                      if (photo case final photo?)
+                        ReplyMediaThumb(
+                          message: photo,
+                          fallback: _ReplyFlightTypeIcon(
+                            kind: kind,
+                            gameType: gameType,
+                          ),
+                        )
+                      else if (planCard case final card?)
+                        ReplyPlanIcon(card: card)
+                      else
+                        _ReplyFlightTypeIcon(kind: kind, gameType: gameType),
                       const SizedBox(width: 10),
                     ],
                     Expanded(
@@ -2951,6 +3452,11 @@ class _ReplyFlightTypeIcon extends StatelessWidget {
             ? Colors.white
             : adaptiveForeground;
 
+    // A game's reply shows the game's own scene, as its hub card does.
+    if (kind == ReplyPreviewKind.game && resolvedGameType != null) {
+      return GameArtworkTile(gameType: resolvedGameType, size: 34, radius: 11);
+    }
+
     if (kind == ReplyPreviewKind.streakOpened) {
       return SizedBox(
         width: 34,
@@ -3013,6 +3519,12 @@ class _ReplyFlightTypeIcon extends StatelessWidget {
         return Icons.play_arrow_rounded;
       case ReplyPreviewKind.streakOpened:
         return Icons.check_box_outline_blank_rounded;
+      case ReplyPreviewKind.file:
+        return Icons.description_outlined;
+      case ReplyPreviewKind.plan:
+        return Icons.event_note_outlined;
+      case ReplyPreviewKind.contact:
+        return Icons.person_outline;
       case ReplyPreviewKind.text:
         return Icons.chat_bubble_outline_rounded;
     }
@@ -3116,8 +3628,6 @@ class _OutgoingGameFlight extends StatelessWidget {
           chatColors.senderBubble,
           morph,
         )!;
-    final palette = GamePalette.of(gameType);
-
     return DecoratedBox(
       decoration: BoxDecoration(
         color: surface,
@@ -3134,19 +3644,8 @@ class _OutgoingGameFlight extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
           children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: palette.end,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                gameGlyphFor(gameType),
-                color: Colors.white,
-                size: 22,
-              ),
-            ),
+            // The game's own scene, as its hub card shows it.
+            GameArtworkTile(gameType: gameType, size: 42, radius: 12),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -3201,7 +3700,13 @@ class _MessageList extends ConsumerStatefulWidget {
     required this.onReply,
     required this.onJumpToParent,
     required this.onReactionFlight,
+    this.onShareLocation,
+    this.onAskAboutWin,
   });
+
+  /// "What was the best part?" under the partner's win (owner 2026-12-16):
+  /// fills the composer to edit or send; nothing sends by itself.
+  final void Function(Message win)? onAskAboutWin;
 
   /// The screen's own widget.conversation — NOT state.conversation.
   /// chatControllerProvider is a .family<..., Conversation> keyed by
@@ -3268,6 +3773,10 @@ class _MessageList extends ConsumerStatefulWidget {
 
   final void Function(Message message, String emoji, Rect sourceRect)
   onReactionFlight;
+
+  /// Opens the location picker from a location request's "Share my
+  /// location" (send location phase 3).
+  final VoidCallback? onShareLocation;
 
   @override
   ConsumerState<_MessageList> createState() => _MessageListState();
@@ -4122,6 +4631,12 @@ class _MessageListState extends ConsumerState<_MessageList>
 
                   Widget bubble = MessageBubble(
                           message: message,
+                          // Send location phase 3: the one asked answers
+                          // from the card, while the chat can send.
+                          onShareLocation:
+                              state.conversation.canSend
+                                  ? widget.onShareLocation
+                                  : null,
                           // RULING 23: §12's `ai_assist_enabled`, the
                           // base spec's own missing gate on Ask
                           // Attune. Read here, at the one site that
@@ -4158,9 +4673,11 @@ class _MessageListState extends ConsumerState<_MessageList>
                             // order to swipe forward through a photo history the same
                             // direction a user reads the conversation, so reverse the
                             // filtered subset here.
+                            // A place's photo (owner 2026-12-12) swipes
+                            // with the chat's photos.
                             final images =
                                 state.messages
-                                    .where((m) => m.hasImage)
+                                    .where((m) => m.hasImage || m.hasPlacePhoto)
                                     .toList()
                                     .reversed
                                     .toList();
@@ -4309,6 +4826,11 @@ class _MessageListState extends ConsumerState<_MessageList>
                             (p) => p.id == message.id,
                           ),
                           isInJar: jarIds.contains(message.id),
+                          // A kept note opens the jar (owner 2026-12-11).
+                          onOpenJar:
+                              appreciationOn
+                                  ? () => context.pushNamed('appreciationJar')
+                                  : null,
                           onSaveToJar:
                               appreciationOn
                                   ? () => _keepNote(context, message.id, true)
@@ -4487,6 +5009,30 @@ class _MessageListState extends ConsumerState<_MessageList>
                       children: [
                         bubble,
                         PauseReplyChip(pauseMessageId: message.id),
+                      ],
+                    );
+                  }
+                  if (message.isWin &&
+                      !message.isMine &&
+                      state.conversation.canSend &&
+                      widget.onAskAboutWin != null) {
+                    bubble = Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        bubble,
+                        Padding(
+                          padding: EdgeInsets.only(top: Spacing.xs.h),
+                          child: ActionChip(
+                            key: ValueKey('win-ask-${message.id}'),
+                            avatar: const Icon(
+                              Icons.emoji_events_outlined,
+                              size: 16,
+                            ),
+                            label: const Text('What was the best part?'),
+                            onPressed: () => widget.onAskAboutWin!(message),
+                          ),
+                        ),
                       ],
                     );
                   }

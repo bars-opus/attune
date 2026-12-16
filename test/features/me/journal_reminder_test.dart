@@ -85,6 +85,14 @@ void main() {
 
   // Owner 2026-12-02: no Save button; the switch, a day or the time saves
   // as it changes.
+  // Owner 2026-12-16: the sheet's question sits in the middle.
+  testWidgets('"When should we remind you?" is centred', (tester) async {
+    await _pump(tester);
+    await open(tester);
+    final title = tester.widget<Text>(find.text('When should we remind you?'));
+    expect(title.textAlign, TextAlign.center);
+  });
+
   testWidgets('switching it on saves at once; each day saves too', (
     tester,
   ) async {

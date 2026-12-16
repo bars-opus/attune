@@ -1,6 +1,7 @@
 // lib/features/quiz/presentation/screens/quiz_entry_screen.dart
 
-import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/core/intro/presentation/widgets/intro_brief_layout.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -56,104 +57,102 @@ class QuizEntryScreen extends ConsumerWidget {
     }
   }
 
+  /// The big icon on its first page.
+  IconData get _icon {
+    switch (quizType) {
+      case 'love_language':
+        return Icons.volunteer_activism_outlined;
+      case 'communication':
+        return Icons.forum_outlined;
+      case 'conflict':
+        return Icons.handshake_outlined;
+      case 'attachment':
+      default:
+        return Icons.all_inclusive;
+    }
+  }
+
+  void _start(BuildContext context) {
+    switch (quizType) {
+      case 'love_language':
+        context.pushNamed('loveLanguageQuiz');
+        break;
+      case 'communication':
+        context.pushNamed('communicationStyleQuiz');
+        break;
+      case 'conflict':
+        context.pushNamed('conflictStyleQuiz');
+        break;
+      case 'attachment':
+      default:
+        context.pushNamed('attachmentQuiz', extra: quizType);
+    }
+  }
+
+  // The intro's first page (owner 2026-12-16), the shared IntroBriefLayout,
+  // and Start quiz at the bottom; no Docs or FAQs.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final quiet = textTheme.bodySmall?.copyWith(
+      color: colorScheme.onSurface.withValues(alpha: 0.7),
+    );
 
     return Scaffold(
+      backgroundColor: colorScheme.neutral,
       appBar: CircleAppBar(
-        leading: CircleBackButton(
-          onPressed: () => Navigator.pop(context),
-        ),
+        backgroundColor: colorScheme.neutral,
+        leading: CircleBackButton(onPressed: () => Navigator.pop(context)),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _title,
-              style: textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Gap(Spacing.sm.h),
-            Text(
-              _questionCount,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.primary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            Gap(Spacing.xl.h),
-            Text(_description, style: textTheme.bodyLarge),
-            Gap(Spacing.lg.h),
-            SemanticContainerWidget(
- title: '',
- content: '',
- icon: Icons.lock_outline,
- backgroundColor: colorScheme.primary.withValues(alpha: 0.05),
- borderColor: Colors.transparent,
- iconColor: colorScheme.primary,
- textTheme: textTheme,
- child: Text(
-                      'Your result is private. You choose whether to share it.',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.7),
+      body: Column(
+        children: [
+          Expanded(
+            child: IntroBriefLayout(
+              icon: _icon,
+              title: _title,
+              subtitle: _questionCount,
+              subtitleColor: colorScheme.primary,
+              paragraph:
+                  '$_description\n\nThere are no right or wrong answers. '
+                  'Answer how you actually feel, not how you think you '
+                  'should feel.',
+              footer: [
+                Gap(Spacing.lg.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.lock_outline,
+                      size: 16,
+                      color: colorScheme.primary,
+                    ),
+                    const SizedBox(width: Spacing.xs),
+                    Flexible(
+                      child: Text(
+                        'Your result is private. You choose whether to share it.',
+                        style: quiet,
+                        textAlign: TextAlign.center,
                       ),
                     ),
-),
-            Gap(Spacing.lg.h),
-            Container(
-              padding: EdgeInsets.all(Spacing.md.w),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.3,
+                  ],
                 ),
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'There are no right or wrong answers.',
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Gap(Spacing.xs.h),
-                  Text(
-                    'Answer how you actually feel, not how you think you should feel.',
-                    style: textTheme.bodyMedium,
-                  ),
-                ],
+              ],
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.all(Spacing.lg.w),
+              child: AppButton(
+                label: 'Start quiz →',
+                onPressed: () => _start(context),
+                size: ButtonSize.large,
+                width: double.infinity,
               ),
             ),
-            const Spacer(),
-            AppButton(
-              label: 'Start quiz →',
-              onPressed: () {
-                switch (quizType) {
-                  case 'love_language':
-                    context.pushNamed('loveLanguageQuiz');
-                    break;
-                  case 'communication':
-                    context.pushNamed('communicationStyleQuiz');
-                    break;
-                  case 'conflict':
-                    context.pushNamed('conflictStyleQuiz');
-                    break;
-                  case 'attachment':
-                  default:
-                    context.pushNamed('attachmentQuiz', extra: quizType);
-                }
-              },
-              size: ButtonSize.large,
-              width: double.infinity,
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -17,10 +17,10 @@
 `ATTUNE_THESIS.md` §6.11 names this document's drift as a known process
 failure and makes the reconciliation sweep law. This is that sweep.
 
-**This spec describes three games. Ten shipped.** Read §§1–13 below as the
+**This spec describes three games. Twelve shipped.** Read §§1–13 below as the
 v1 contract for This or That, Truth or Dare and 36 Questions — the shared
 architecture in §5 (session lifecycle, idempotency, authorisation, rate
-limits, observability) still governs all ten and is still accurate. What is
+limits, observability) still governs all twelve and is still accurate. What is
 stale is the game list and the roadmap.
 
 | Game | Status | Note |
@@ -35,6 +35,8 @@ stale is the game list and the roadmap.
 | Paint Ball | coming soon: listed, not startable; a game in progress still opens | Not mentioned; Arcade tier, no disclosure |
 | Snakes and Ladders | launch, on the games shell | Not mentioned; Arcade tier |
 | Word Hunt | launch, on the games shell | Not mentioned; Arcade tier |
+| Chess | launch, on the games shell | Arcade tier; server-refereed; see CHESS.md |
+| Pool | launch, on the games shell | Arcade tier; 8-ball, the shooter's phone simulates and records each shot, the server referees the rules from the recording; see POOL.md |
 | Dots and Boxes | prototype | Pass-and-play, quarantined in the catalogue |
 | Constellation | prototype | Pass-and-play, quarantined in the catalogue |
 | Never Have I Ever | listed, unbuilt | Shows as "coming soon"; no route |

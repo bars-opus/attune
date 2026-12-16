@@ -90,6 +90,41 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.scheduled_notifications WHERE source_key LIKE 'moment:' || v_win || '%') THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: a win sent a push';
   END IF;
+  -- 1b. The win is also a bubble in the chat (owner 2026-12-16): the
+  -- sharer's, the title as its words, kept out of analysis, and still no
+  -- push (no notification outbox row).
+  SELECT * INTO r FROM public.messages
+   WHERE relationship_id = v_rel AND media_type = 'win';
+  IF r.id IS NULL OR r.sender_id <> v_a OR r.content <> 'Got the grant!'
+     OR NOT r.message_analysis_skipped OR r.is_system_notice THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the win''s chat bubble: %', row_to_json(r);
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.message_notification_outbox WHERE message_id = r.id) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the win''s bubble queued a chat push';
+  END IF;
+  -- Only share_a_win makes a win bubble: a client cannot write messages at
+  -- all, and even a definer path (here the table owner) is refused.
+  BEGIN
+    INSERT INTO public.messages (relationship_id, sender_id, client_message_id, content, media_type, source)
+    VALUES (v_rel, v_a, gen_random_uuid(), 'Forged win', 'win', 'native');
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a forged win bubble was written';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM <> 'win:server_only' THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED: a forged win bubble gave "%"', SQLERRM;
+    END IF;
+  END;
+
+  -- Its words are the calendar's title: an edit is refused, so the two
+  -- never part (as a note's); a delete still works (it clears the type).
+  BEGIN
+    UPDATE public.messages SET content = 'Rewritten' WHERE id = r.id;
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a win bubble was rewritten';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM <> 'win:server_only' THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED: rewriting a win bubble gave "%"', SQLERRM;
+    END IF;
+  END;
+
   -- An ordinary moment still tells the partner (regression).
   INSERT INTO public.timeline_events (relationship_id, logged_by, event_type, title, occurred_at)
   VALUES (v_rel, v_a, 'highlight', 'Dinner out', CURRENT_DATE) RETURNING id INTO v_plain;

@@ -9,6 +9,8 @@ TruthOrDareRound _round({
   String? answerA,
   String? answerB,
   bool isSkip = false,
+  bool confirmed = true,
+  String? doer,
 }) => TruthOrDareRound(
   id: 'r$number',
   sessionId: 's1',
@@ -19,6 +21,8 @@ TruthOrDareRound _round({
   answerA: answerA,
   answerB: answerB,
   isSkip: isSkip,
+  activePartnerId: doer,
+  dareConfirmedAt: type == 'dare' && confirmed ? DateTime(2026, 12, 13) : null,
 );
 
 void main() {
@@ -82,12 +86,22 @@ void main() {
       expect(scoring.mostInterestingPick(rounds)['text'], 'first dare');
     });
 
-    test('falls back to a skip round when there are no dares either', () {
+    test('ignores a dare nobody confirmed', () {
       final rounds = [
-        _round(number: 1, type: 'truth', text: 'unanswered'),
+        _round(number: 1, type: 'dare', text: 'open dare', confirmed: false),
+        _round(number: 2, type: 'dare', text: 'done dare', doer: 'user-b'),
+      ];
+      final pick = scoring.mostInterestingPick(rounds);
+      expect(pick['text'], 'done dare');
+      expect(pick['doer'], 'user-b');
+    });
+
+    test('a skip round is no longer a pick of its own', () {
+      final rounds = [
+        _round(number: 1, type: 'truth', text: 'first'),
         _round(number: 2, type: 'truth', text: 'the skip', isSkip: true),
       ];
-      expect(scoring.mostInterestingPick(rounds)['text'], 'the skip');
+      expect(scoring.mostInterestingPick(rounds)['text'], 'first');
     });
 
     test('falls back to the first round when nothing else applies', () {

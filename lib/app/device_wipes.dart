@@ -1,3 +1,4 @@
+import 'package:attune/core/contacts/contact_card_files.dart';
 import 'package:attune/core/device/device_wipe_registry.dart';
 import 'package:attune/core/platform/install_referrer_keys.dart';
 import 'package:attune/features/couple_profile/data/about_us_chat_card_store.dart';
@@ -5,8 +6,10 @@ import 'package:attune/features/couple_profile/data/about_us_outbox.dart';
 import 'package:attune/features/couple_profile/presentation/widgets/about_us_chat_card.dart'
     show AboutUsChatCardMemory;
 import 'package:attune/features/dating/dating_device_wipes.dart';
+import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
 import 'package:attune/features/healing/presentation/providers/healing_support_providers.dart'
     show HealingSupportMemory;
+import 'package:attune/features/location/live_location_device_wipes.dart';
 import 'package:attune/features/onboarding/data/ask2_progress_store.dart';
 import 'package:attune/features/planning/data/planning_setup.dart'
     show PlanningSetupSeenStore;
@@ -28,6 +31,8 @@ void registerDeviceWipes([DeviceWipeRegistry? registry]) {
     target.register(entry);
   }
   registerDatingDeviceWipes(target);
+  // Send location phase 2: quick exit and sign-out stop any live share.
+  registerLiveLocationDeviceWipes(target);
 }
 
 /// Removes every prefs key [matches] accepts (all accounts on the phone:
@@ -45,6 +50,14 @@ bool isHomeStateKey(String key) =>
 
 /// Spec 1's entries (spec §5.8 table).
 List<DeviceWipeEntry> spec1DeviceWipes() => [
+  // Contacts final review M-3: "Save to my contacts" writes a .vcf (a third
+  // party's numbers) to the temp folder and deletes it after the share; any
+  // a crash left behind goes at sign-out. No device key.
+  DeviceWipeEntry(
+    id: 'contacts.vcf_files',
+    moments: const {WipeMoment.signOut},
+    run: ContactCardFiles.wipe,
+  ),
   // Your own chat background photo (owner 2026-12-10): the next person to
   // sign in here never sees it.
   DeviceWipeEntry(
@@ -187,5 +200,13 @@ List<DeviceWipeEntry> spec1DeviceWipes() => [
     id: 'spec1.healing_support_memory',
     moments: const {WipeMoment.signOut, WipeMoment.quickExit},
     run: HealingSupportMemory.clear,
+  ),
+  // Chat game cards' last-shown states (memory only), so a card re-opened
+  // mid-load never flashes '…': gone at sign-out and on quick exit. No
+  // device key.
+  DeviceWipeEntry(
+    id: 'games.card_last_known',
+    moments: const {WipeMoment.signOut, WipeMoment.quickExit},
+    run: () async => GameMessageBubble.clearLastKnown(),
   ),
 ];

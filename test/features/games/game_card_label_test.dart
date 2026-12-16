@@ -1,6 +1,9 @@
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
+import 'package:attune/features/games/chess/domain/chess_strings.dart';
+import 'package:attune/features/games/pool/domain/pool_strings.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/whose_move_rows.dart';
@@ -177,6 +180,60 @@ void main() {
       currentRound: null,
       totalRounds: null,
     );
+
+    test('a finished chess card: You won!, You lost, or Draw', () {
+      String label(String? winner) => gameCardLabel(
+        state: GameCardState(
+          gameType: 'chess',
+          status: 'completed',
+          currentTurnUserId: null,
+          winnerUserId: winner,
+          currentRound: null,
+          totalRounds: null,
+        ),
+        viewerId: me,
+        viewerIsSender: true,
+        partnerName: 'Ama',
+      );
+      expect(label(me), 'You won!');
+      expect(label(them), 'You lost');
+      expect(label(null), 'Draw');
+      expect(label(null), ChessStrings.cardDraw);
+      // Pool's draw (the shot limit) reads the same way, in its own words.
+      expect(
+        gameCardLabel(
+          state: const GameCardState(
+            gameType: 'pool',
+            status: 'completed',
+            currentTurnUserId: null,
+            winnerUserId: null,
+            currentRound: null,
+            totalRounds: null,
+          ),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        ),
+        PoolStrings.cardDraw,
+      );
+      // The control: another game with no winner is still Finished.
+      expect(
+        gameCardLabel(
+          state: const GameCardState(
+            gameType: 'word_hunt',
+            status: 'completed',
+            currentTurnUserId: null,
+            winnerUserId: null,
+            currentRound: null,
+            totalRounds: null,
+          ),
+
+          viewerId: me,
+          viewerIsSender: true,
+        ),
+        'Finished',
+      );
+    });
 
     test(
       'a finished Snakes and Ladders card says who reached 100, and never won or lost',
@@ -452,6 +509,99 @@ void main() {
         ),
         'Round 1 of 2',
       );
+    });
+  });
+
+  group('This or That, all at once (2026-12-13)', () {
+    GameCardState tot({
+      String status = 'active',
+      int? answered,
+      int? partnerAnswered,
+      bool? lockedIn,
+      bool? revealUnseen,
+    }) => GameCardState(
+      gameType: 'this_or_that',
+      status: status,
+      currentTurnUserId: null,
+      winnerUserId: null,
+      currentRound: 1,
+      totalRounds: 10,
+      answeredCount: answered,
+      partnerAnsweredCount: partnerAnswered,
+      viewerLockedIn: lockedIn,
+      revealUnseen: revealUnseen,
+    );
+
+    String label(GameCardState state) => gameCardLabel(
+      state: state,
+      viewerId: me,
+      viewerIsSender: true,
+      partnerName: 'Ama',
+    );
+
+    test('not locked in: your turn, with your count', () {
+      expect(
+        label(tot(answered: 4, partnerAnswered: 7, lockedIn: false)),
+        'Your turn · 4 of 10',
+      );
+    });
+
+    test('locked in: waiting for the partner, with no count of theirs '
+        '(owner 2026-12-14)', () {
+      expect(
+        label(tot(answered: 10, partnerAnswered: 6, lockedIn: true)),
+        'Waiting for Ama',
+      );
+    });
+
+    test('finished and the reveal not watched: reveal ready', () {
+      expect(
+        label(tot(status: 'completed', revealUnseen: true)),
+        'Reveal ready',
+      );
+    });
+
+    test('finished and watched: finished', () {
+      expect(label(tot(status: 'completed', revealUnseen: false)), 'Finished');
+    });
+
+    test('a play state that could not be read keeps the old labels', () {
+      expect(label(tot()), 'Round 1 of 10');
+      expect(label(tot(status: 'completed')), 'Finished');
+    });
+  });
+
+  group('36 Questions, answer ahead (2026-12-13)', () {
+    GameCardState card({int? unseen, String status = 'active'}) =>
+        GameCardState(
+          gameType: '36_questions',
+          status: status,
+          currentTurnUserId: null,
+          winnerUserId: null,
+          currentRound: 1,
+          totalRounds: 12,
+          viewerAnswered: true,
+          partnerAnswered: false,
+          unseenReveals: unseen,
+        );
+
+    String label(GameCardState state) => gameCardLabel(
+      state: state,
+      viewerId: me,
+      viewerIsSender: true,
+      partnerName: 'Ama',
+    );
+
+    test('answers to read come first', () {
+      expect(label(card(unseen: 2)), '2 answers to read');
+      expect(label(card(unseen: 1)), '1 answer to read');
+      // An invited chapter is played through while still invited.
+      expect(label(card(unseen: 1, status: 'invited')), '1 answer to read');
+    });
+
+    test('none to read, or not read: the usual label', () {
+      expect(label(card(unseen: 0)), 'Waiting for Ama');
+      expect(label(card()), 'Waiting for Ama');
     });
   });
 }

@@ -28,6 +28,19 @@ abstract final class AppAudioContexts {
     iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
   );
 
+  /// The games' background music. Like a chirp it never takes the audio
+  /// from anything else: Android asks for no focus, on the media stream
+  /// (so the media volume turns it down); iOS is ambient, muted by the
+  /// silent switch and mixed with other apps' audio.
+  static final AudioContext gameMusic = AudioContext(
+    android: const AudioContextAndroid(
+      contentType: AndroidContentType.music,
+      usageType: AndroidUsageType.game,
+      audioFocus: AndroidAudioFocus.none,
+    ),
+    iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+  );
+
   /// A voice note the person deliberately tapped: plays through the silent
   /// switch. Android takes TRANSIENT focus (the music app pauses and resumes
   /// when the note ends; AUDIOFOCUS_GAIN is permanent and Spotify never comes

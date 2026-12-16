@@ -1,15 +1,18 @@
-import 'package:attune/features/games/platform/shell/game_material_theme.dart';
+import 'dart:async';
+
 import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
-import 'package:attune/features/games/presentation/widgets/game_icon.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/domain/services/scoring_service.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/answer_flow_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/end_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/question_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/question_source_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/reveal_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/reveal_reel.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/start_this_or_that.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
@@ -43,6 +46,38 @@ class _ThisOrThatSessionRouterScreenState
   GameEndWitness _witness = GameEndWitness();
   String? _witnessFor;
 
+  /// The reveal reel on this route: started (it plays to its end even once
+  /// the server has it seen) and finished (the end screen follows).
+  bool _reelStarted = false;
+  bool _reelFinished = false;
+  bool _markedSeen = false;
+
+  /// A lock-in is under way: the answer flow stays until its tick has
+  /// played on the review (owner 2026-12-14), even once the read says
+  /// locked in or finished. Let go after [_holdLimit] whatever happens, so
+  /// the game can never stick on the review.
+  bool _holding = false;
+  Timer? _holdTimer;
+  static const Duration _holdLimit = Duration(seconds: 12);
+
+  void _hold(bool on) {
+    _holdTimer?.cancel();
+    _holdTimer = null;
+    if (!mounted) return;
+    if (on) {
+      _holding = true;
+      _holdTimer = Timer(_holdLimit, () => _hold(false));
+    } else if (_holding) {
+      setState(() => _holding = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _holdTimer?.cancel();
+    super.dispose();
+  }
+
   GameEndWitness _witnessOf(String userId) {
     final key = '$sessionId:$userId';
     if (_witnessFor != key) {
@@ -62,6 +97,7 @@ class _ThisOrThatSessionRouterScreenState
     final container = ProviderScope.containerOf(context, listen: false);
     container.invalidate(sessionProvider(sessionId));
     container.invalidate(sessionRoundsProvider(sessionId));
+    container.invalidate(thisOrThatPlayStateProvider(sessionId));
   }
 
   @override
@@ -72,6 +108,7 @@ class _ThisOrThatSessionRouterScreenState
     ref.listen(gameSessionLiveProvider(sessionId), (_, _) {
       ref.invalidate(sessionProvider(sessionId));
       ref.invalidate(sessionRoundsProvider(sessionId));
+      ref.invalidate(thisOrThatPlayStateProvider(sessionId));
     });
     ref.watch(gameSessionLiveProvider(sessionId));
 
@@ -230,18 +267,37 @@ class _ThisOrThatSessionRouterScreenState
                               sessionRoundsProvider(session.id),
                             ),
                       ),
-                  data:
-                      (rounds) => _buildActiveFlow(
-                        context: context,
-                        ref: ref,
-                        session: session,
-                        rounds: rounds,
-                        isPartnerA: isPartnerA,
-                        userId: userId,
-                        partnerUserId:
-                            isPartnerA ? members.userB : members.userA,
-                        partnerName: resolvedPartnerName,
-                      ),
+                  data: (rounds) {
+                    final playAsync = ref.watch(
+                      thisOrThatPlayStateProvider(session.id),
+                    );
+                    return playAsync.when(
+                      skipLoadingOnRefresh: true,
+                      loading: () => const _GameLoadingScreen(),
+                      error:
+                          (_, __) => _GameStatusScreen(
+                            title: 'Rounds could not sync',
+                            message:
+                                'Your progress is safe. Try loading it again.',
+                            icon: Icons.sync_problem_rounded,
+                            actionLabel: 'Try again',
+                            onAction:
+                                () => ref.invalidate(
+                                  thisOrThatPlayStateProvider(session.id),
+                                ),
+                          ),
+                      data:
+                          (playState) => _buildActiveFlow(
+                            context: context,
+                            ref: ref,
+                            session: session,
+                            rounds: rounds,
+                            playState: playState,
+                            isPartnerA: isPartnerA,
+                            partnerName: resolvedPartnerName,
+                          ),
+                    );
+                  },
                 );
               },
             );
@@ -251,289 +307,103 @@ class _ThisOrThatSessionRouterScreenState
     );
   }
 
+  /// All at once (owner 2026-12-13): answering until the player locks in,
+  /// then waiting for the partner; once both are in, the reveal reel the
+  /// first time it is opened (on any phone), then the end.
   Widget _buildActiveFlow({
     required BuildContext context,
     required WidgetRef ref,
     required ThisOrThatSession session,
     required List<GameRound> rounds,
+    required ThisOrThatPlayState? playState,
     required bool isPartnerA,
-    required String userId,
-    required String partnerUserId,
     required String partnerName,
   }) {
     if (rounds.isEmpty) {
       return const _GameLoadingScreen();
     }
 
-    final scoringService = ref.read(scoringServiceProvider);
-    final completedRounds = rounds.where((round) => round.bothAnswered).length;
-    final matchCount =
-        rounds
-            .where(
-              (round) =>
-                  round.bothAnswered &&
-                  round.answerA != null &&
-                  round.answerA == round.answerB,
-            )
-            .length;
+    final answering = ThisOrThatAnswerFlow(
+      key: ValueKey('tot-answer-flow-${session.id}'),
+      sessionId: session.id,
+      rounds: rounds,
+      isPartnerA: isPartnerA,
+      tone: session.tone,
+      partnerName: partnerName,
+      playState: playState,
+      onHold: _hold,
+    );
+    if (_holding) return answering;
 
-    // The final answered round still needs its reveal and completion action.
-    // Rendering results from the local round count skips both and leaves the
-    // authoritative session active indefinitely.
-    final isCompleted = session.status == 'completed';
-
-    if (isCompleted) {
-      final interestingPick = _buildInterestingPick(
-        scoringService,
-        rounds,
-        isPartnerA,
-      );
+    if (session.status == 'completed') {
+      final showReel =
+          !_reelFinished &&
+          (_reelStarted || !(playState?.revealSeen ?? false));
+      if (showReel) {
+        _reelStarted = true;
+        _markRevealSeen(ref, session.id);
+        return ThisOrThatRevealReel(
+          rounds: rounds,
+          isPartnerA: isPartnerA,
+          partnerName: partnerName,
+          celebrate: true,
+          onFinished: () {
+            // The end celebrates once, after the reel: a witness that has
+            // seen the game unfinished, then finished.
+            _witness =
+                GameEndWitness()
+                  ..note(finished: false)
+                  ..note(finished: true);
+            setState(() => _reelFinished = true);
+          },
+        );
+      }
+      final matchCount =
+          rounds
+              .where(
+                (round) =>
+                    round.bothAnswered &&
+                    round.answerA != null &&
+                    round.answerA == round.answerB,
+              )
+              .length;
       return _FinishedGame(
         tone: session.tone,
         matchCount: matchCount,
         totalRounds: session.totalRounds,
-        mostInterestingPick: interestingPick,
+        mostInterestingPick: _buildInterestingPick(
+          ref.read(scoringServiceProvider),
+          rounds,
+          isPartnerA,
+        ),
         witness: _witness,
         sessionId: session.id,
       );
     }
 
-    final round = _resolveCurrentRound(session: session, rounds: rounds);
-    final userAnswered =
-        isPartnerA ? round.hasUserAAnswered : round.hasUserBAnswered;
-
-    if (round.bothAnswered) {
-      final nextRound = round.roundNumber + 1;
-      final isChoosingNext =
-          nextRound <= session.totalRounds &&
-          (nextRound.isEven ? isPartnerA : !isPartnerA);
-      return RevealScreen(
-        questionText: round.displayQuestionText,
-        userChoice: isPartnerA ? (round.answerA ?? '') : (round.answerB ?? ''),
-        userChoiceText:
-            isPartnerA ? (round.answerAText ?? '') : (round.answerBText ?? ''),
-        userChoiceEmoji:
-            isPartnerA
-                ? (round.answerA == 'a'
-                    ? (round.emojiA ?? '')
-                    : (round.emojiB ?? ''))
-                : (round.answerB == 'a'
-                    ? (round.emojiA ?? '')
-                    : (round.emojiB ?? '')),
-        partnerChoice:
-            isPartnerA ? (round.answerB ?? '') : (round.answerA ?? ''),
-        partnerChoiceText:
-            isPartnerA ? (round.answerBText ?? '') : (round.answerAText ?? ''),
-        partnerChoiceEmoji:
-            isPartnerA
-                ? (round.answerB == 'a'
-                    ? (round.emojiA ?? '')
-                    : (round.emojiB ?? ''))
-                : (round.answerA == 'a'
-                    ? (round.emojiA ?? '')
-                    : (round.emojiB ?? '')),
-        partnerName: partnerName,
-        roundNumber: round.roundNumber,
-        totalRounds: session.totalRounds,
-        isMatch: round.answerA == round.answerB,
-        onNext: () async {
-          if (nextRound <= session.totalRounds) {
-            final usedFallback = await Navigator.of(context).push<bool>(
-              MaterialPageRoute(
-                builder:
-                    (_) => QuestionSourceScreen(
-                      sessionId: session.id,
-                      nextRound: nextRound,
-                      totalRounds: session.totalRounds,
-                      isChooser: isChoosingNext,
-                      chooserName: isChoosingNext ? 'You' : partnerName,
-                      currentUserId: userId,
-                      partnerUserId: partnerUserId,
-                      partnerName: partnerName,
-                    ),
-              ),
-            );
-            if (usedFallback == true && context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'No shared questions were available, so we used a preset.',
-                  ),
-                ),
-              );
-            }
-            return;
-          }
-          final request = (
-            sessionId: session.id,
-            nextRound:
-                nextRound > session.totalRounds
-                    ? session.totalRounds
-                    : nextRound,
-            matchCount: matchCount,
-            totalRoundsCompleted: completedRounds,
-            isCompleted: round.roundNumber >= session.totalRounds,
-          );
-          ref.invalidate(advanceSessionProvider(request));
-          await ref.read(advanceSessionProvider(request).future);
-        },
-        nextLabel:
-            round.roundNumber >= session.totalRounds
-                ? null
-                : isChoosingNext
-                ? 'Choose next card'
-                : 'See what\'s next',
-        hasPrevious: round.roundNumber > 1,
-        onPrevious:
-            round.roundNumber > 1
-                ? () => _openRoundRecap(
-                  context: context,
-                  rounds: rounds,
-                  roundNumber: round.roundNumber - 1,
-                  isPartnerA: isPartnerA,
-                  partnerName: partnerName,
-                )
-                : null,
-      );
-    }
-
-    if (userAnswered) {
+    if (playState?.iLockedIn ?? false) {
       return WaitingScreen(
         sessionId: session.id,
-        roundId: round.id,
-        questionText: round.displayQuestionText,
-        userChoice: isPartnerA ? (round.answerA ?? '') : (round.answerB ?? ''),
-        userChoiceText:
-            isPartnerA ? (round.answerAText ?? '') : (round.answerBText ?? ''),
-        userChoiceEmoji:
-            isPartnerA
-                ? (round.answerA == 'a'
-                    ? (round.emojiA ?? '')
-                    : (round.emojiB ?? ''))
-                : (round.answerB == 'a'
-                    ? (round.emojiA ?? '')
-                    : (round.emojiB ?? '')),
-        optionA: round.optionA ?? 'Option A',
-        optionB: round.optionB ?? 'Option B',
-        emojiA: round.emojiA,
-        emojiB: round.emojiB,
-        roundNumber: round.roundNumber,
         totalRounds: session.totalRounds,
-        isPartnerA: isPartnerA,
         partnerName: partnerName,
-        answeredAt:
-            isPartnerA ? round.answerASubmittedAt : round.answerBSubmittedAt,
-        onRoundUpdated: () {
-          ref.invalidate(sessionRoundsProvider(session.id));
-        },
+        lockedAt: playState?.myLockedAt,
       );
     }
 
-    return QuestionScreen(
-      roundId: round.id,
-      questionText: round.displayQuestionText,
-      optionA: round.optionA ?? 'Option A',
-      optionB: round.optionB ?? 'Option B',
-      emojiA: round.emojiA,
-      emojiB: round.emojiB,
-      roundNumber: round.roundNumber,
-      totalRounds: session.totalRounds,
-      tone: session.tone,
-      isPartnerA: isPartnerA,
-      partnerName: partnerName,
-      partnerAnswered:
-          isPartnerA ? round.hasUserBAnswered : round.hasUserAAnswered,
-      isCustom: round.isCustom,
-      onAnswerSubmitted: () {
-        ref.invalidate(sessionRoundsProvider(session.id));
-      },
-    );
+    return answering;
   }
 
-  Future<void> _openRoundRecap({
-    required BuildContext context,
-    required List<GameRound> rounds,
-    required int roundNumber,
-    required bool isPartnerA,
-    required String partnerName,
-    bool replace = false,
-  }) async {
-    final round = rounds.where((item) => item.roundNumber == roundNumber).first;
-    final route = MaterialPageRoute<void>(
-      builder:
-          (routeContext) => RevealScreen(
-            questionText: round.displayQuestionText,
-            userChoice:
-                isPartnerA ? (round.answerA ?? '') : (round.answerB ?? ''),
-            userChoiceText:
-                isPartnerA
-                    ? (round.answerAText ?? '')
-                    : (round.answerBText ?? ''),
-            userChoiceEmoji: _answerEmoji(
-              round: round,
-              answer: isPartnerA ? round.answerA : round.answerB,
-            ),
-            partnerChoice:
-                isPartnerA ? (round.answerB ?? '') : (round.answerA ?? ''),
-            partnerChoiceText:
-                isPartnerA
-                    ? (round.answerBText ?? '')
-                    : (round.answerAText ?? ''),
-            partnerChoiceEmoji: _answerEmoji(
-              round: round,
-              answer: isPartnerA ? round.answerB : round.answerA,
-            ),
-            partnerName: partnerName,
-            roundNumber: round.roundNumber,
-            totalRounds: rounds.length,
-            isMatch: round.answerA == round.answerB,
-            celebrate: false,
-            hasPrevious: round.roundNumber > 1,
-            onPrevious:
-                round.roundNumber > 1
-                    ? () => _openRoundRecap(
-                      context: routeContext,
-                      rounds: rounds,
-                      roundNumber: round.roundNumber - 1,
-                      isPartnerA: isPartnerA,
-                      partnerName: partnerName,
-                      replace: true,
-                    )
-                    : null,
-            nextLabel: 'Current round',
-            onNext: () => Navigator.of(routeContext).pop(),
-          ),
-    );
-
-    if (replace) {
-      await Navigator.of(context).pushReplacement(route);
-    } else {
-      await Navigator.of(context).push(route);
-    }
-  }
-
-  String _answerEmoji({required GameRound round, required String? answer}) {
-    if (answer == 'a') return round.emojiA ?? '';
-    if (answer == 'b') return round.emojiB ?? '';
-    return '';
-  }
-
-  GameRound _resolveCurrentRound({
-    required ThisOrThatSession session,
-    required List<GameRound> rounds,
-  }) {
-    final bySessionPointer =
-        rounds
-            .where((round) => round.roundNumber == session.currentRound)
-            .toList();
-    if (bySessionPointer.isNotEmpty) {
-      return bySessionPointer.first;
-    }
-
-    return rounds.firstWhere(
-      (round) => !round.bothAnswered,
-      orElse: () => rounds.last,
-    );
+  /// Once per route; a failure is let go (the reel shows again next time,
+  /// without harm).
+  void _markRevealSeen(WidgetRef ref, String id) {
+    if (_markedSeen) return;
+    _markedSeen = true;
+    final repository = ref.read(thisOrThatRepositoryProvider);
+    // Future.sync: a throw before the call's future exists is let go too,
+    // never raised in the middle of a build.
+    Future<bool>.sync(
+      () => repository.markRevealSeen(id),
+    ).then<void>((_) {}, onError: (_) {});
   }
 
   Map<String, dynamic> _buildInterestingPick(
@@ -674,72 +544,29 @@ class _InviteSentScreenState extends State<_InviteSentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = ThisOrThatPalette.of(context);
     final partner = thisOrThatPartnerLabel(
       widget.partnerName,
       sentenceStart: true,
     );
-    return ThisOrThatGameScaffold(
-      title: 'Invitation sent',
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+    return GameInviteScreen(
+      definition: thisOrThatGame,
+      status: 'Invitation sent',
+      heading: '$partner has the next move',
+      message:
+          'We will bring you back here as soon as they join. You can leave '
+          'safely in the meantime.',
+      actions: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ThisOrThatWaitingMark(size: 132),
-          const SizedBox(height: 20),
-          Text(
-            '$partner has the next move',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              color: palette.ink,
-              fontWeight: FontWeight.w900,
-              height: 1.1,
-              letterSpacing: 0,
-            ),
-            textAlign: TextAlign.center,
+          GameWriteStatus(
+            working: _busy,
+            failed: _error != null,
+            failureText: _error ?? '',
           ),
-          const SizedBox(height: 10),
-          Text(
-            'We will bring you back here as soon as they join. You can leave safely in the meantime.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: palette.mutedInk,
-              height: 1.45,
-              letterSpacing: 0,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 28),
-          OutlinedButton.icon(
-            onPressed: _busy ? null : _cancel,
-            icon:
-                _busy
-                    ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                    : const Icon(Icons.close_rounded),
-            label: Text(_busy ? 'Cancelling...' : 'Cancel invitation'),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 180),
-            child:
-                _error == null
-                    ? const SizedBox.shrink()
-                    : Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(
-                        _error!,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          // The game's error red: this context is above the
-                          // dark backdrop, where the app's own is too dark.
-                          color:
-                              gameMaterialTheme(
-                                context,
-                                thisOrThatTheme,
-                              ).colorScheme.error,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
+          GameSecondaryButton(
+            label: 'Cancel invitation',
+            onTap: _busy ? null : _cancel,
           ),
         ],
       ),
@@ -796,7 +623,6 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = ThisOrThatPalette.of(context);
     final partner = thisOrThatPartnerLabel(
       widget.partnerName,
       sentenceStart: true,
@@ -804,106 +630,56 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
     final isIntimate = widget.tone == 'intimate';
     final toneLabel =
         '${widget.tone[0].toUpperCase()}${widget.tone.substring(1)}';
-    return ThisOrThatGameScaffold(
-      title: 'Game invite',
-      bottom: Column(
+    final idle = _busyAction == null;
+    return GameInviteScreen(
+      definition: thisOrThatGame,
+      status: 'Waiting for you',
+      heading: '$partner picked a game for you',
+      message:
+          isIntimate
+              ? null
+              : 'Your answers stay hidden until both of you pick. Then you '
+                  'get the reveal together.',
+      facts: [
+        (
+          icon:
+              isIntimate
+                  ? Icons.nights_stay_rounded
+                  : Icons.local_fire_department_rounded,
+          label: '$toneLabel mood',
+        ),
+        (icon: Icons.schedule_rounded, label: 'About 5 minutes'),
+      ],
+      note:
+          isIntimate
+              ? 'This mood includes adult questions. Join only if it feels '
+                  'comfortable; choosing Spicy will simply soften the game.'
+              : null,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ThisOrThatPrimaryAction(
+          GameWriteStatus(
+            working: _busyAction == _InvitationAction.decline,
+            failed: _error != null,
+            failureText: _error ?? '',
+          ),
+          GamePrimaryButton(
             label: isIntimate ? 'I am in' : 'Let\'s play',
-            onPressed:
-                _busyAction == null
+            icon: Icons.play_arrow_rounded,
+            busy: _busyAction == _InvitationAction.accept,
+            onTap:
+                idle
                     ? () => _run(_InvitationAction.accept, widget.onAccept)
                     : null,
-            loading: _busyAction == _InvitationAction.accept,
-            icon: Icons.play_arrow_rounded,
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed:
-                _busyAction == null
-                    ? () => _run(_InvitationAction.decline, widget.onDecline)
-                    : null,
-            child:
-                _busyAction == _InvitationAction.decline
-                    ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                    : Text(
-                      isIntimate ? 'Play at Spicy instead' : 'Maybe later',
-                    ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 180),
-            child:
-                _error == null
-                    ? const SizedBox.shrink()
-                    : Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(
-                        _error!,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          // The game's error red: this context is above the
-                          // dark backdrop, where the app's own is too dark.
-                          color:
-                              gameMaterialTheme(
-                                context,
-                                thisOrThatTheme,
-                              ).colorScheme.error,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const GameIcon(gameType: 'this_or_that', size: 116),
-          const SizedBox(height: 20),
-          Text(
-            '$partner picked a game for you',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              color: palette.ink,
-              fontWeight: FontWeight.w900,
-              height: 1.1,
-              letterSpacing: 0,
-            ),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: palette.thisColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(
-                color: palette.thisColor.withValues(alpha: 0.35),
-              ),
-            ),
-            child: Text(
-              '$toneLabel mood  •  about 5 minutes',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: palette.thisColor,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0,
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            isIntimate
-                ? 'This mood includes adult questions. Join only if it feels comfortable; choosing Spicy will simply soften the game.'
-                : 'Your answers stay hidden until both of you pick. Then you get the reveal together.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: palette.mutedInk,
-              height: 1.45,
-              letterSpacing: 0,
-            ),
-            textAlign: TextAlign.center,
+          GameSecondaryButton(
+            label: isIntimate ? 'Play at Spicy instead' : 'Maybe later',
+            onTap:
+                idle
+                    ? () => _run(_InvitationAction.decline, widget.onDecline)
+                    : null,
           ),
         ],
       ),

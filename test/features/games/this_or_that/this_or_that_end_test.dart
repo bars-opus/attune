@@ -12,11 +12,13 @@ import 'package:attune/features/games/presentation/providers/game_partner_name_p
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/end_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,17 +40,15 @@ void main() {
   const partnerPick = ValueKey('this-or-that-end-pick-partner');
 
   /// The colour a pick is drawn on.
+  /// The face colour of the playing card under [key].
   Color? faceOf(WidgetTester tester, Key key) {
-    final box = tester.widget<DecoratedBox>(
-      find
-          .descendant(
-            of: find.byKey(key),
-            matching: find.byType(DecoratedBox),
-            matchRoot: true,
-          )
-          .first,
+    final face = tester.widget<AnimatedContainer>(
+      find.descendant(
+        of: find.byKey(key),
+        matching: find.byType(AnimatedContainer),
+      ),
     );
-    return (box.decoration as BoxDecoration).color;
+    return (face.decoration! as BoxDecoration).color;
   }
 
   Map<String, dynamic> pick({
@@ -232,13 +232,32 @@ void main() {
         'Beach morning or city night?',
         'YOU',
         'AMA',
-        '🌊 Beach morning',
-        '🌃 City night',
+        'Beach morning',
+        'City night',
       ]) {
         expect(
           find.descendant(of: find.byKey(pickTile), matching: find.text(text)),
           findsOneWidget,
           reason: text,
+        );
+      }
+    });
+
+    testWidgets('each pick is the game\'s playing card (owner 2026-12-13)', (
+      tester,
+    ) async {
+      await pumpEnd(tester, end());
+      for (final (key, word) in [(youPick, 'THIS'), (partnerPick, 'THAT')]) {
+        expect(
+          find.descendant(
+            of: find.byKey(key),
+            matching: find.byType(ThisOrThatCard),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: find.byKey(key), matching: find.text(word)),
+          findsOneWidget,
         );
       }
     });
@@ -494,6 +513,16 @@ void main() {
       ),
       gameSessionLiveProvider.overrideWith(
         (_, __) => const Stream<void>.empty(),
+      ),
+      // The reveal reel was watched already: the router opens on the end.
+      thisOrThatPlayStateProvider.overrideWith(
+        (_, __) async => ThisOrThatPlayState(
+          myAnsweredCount: 10,
+          partnerAnsweredCount: 10,
+          myLockedAt: DateTime(2026, 12, 13, 9),
+          partnerLockedAt: DateTime(2026, 12, 13, 10),
+          myRevealSeenAt: DateTime(2026, 12, 13, 11),
+        ),
       ),
     ];
 
@@ -986,18 +1015,9 @@ void main() {
             WaitingScreen(
               key: ValueKey(name),
               sessionId: 'session-1',
-              roundId: 'round-3',
-              questionText: 'Friday night: stay in or go out?',
-              userChoice: 'a',
-              userChoiceText: 'Stay in',
-              userChoiceEmoji: '🛋️',
-              optionA: 'Stay in',
-              optionB: 'Go out',
-              roundNumber: 3,
               totalRounds: 10,
-              isPartnerA: true,
               partnerName: name,
-              answeredAt: DateTime.now().subtract(const Duration(hours: 3)),
+              lockedAt: DateTime.now().subtract(const Duration(hours: 3)),
             ),
             prefs: await testPrefs(),
             reduceMotion: true,
@@ -1028,12 +1048,10 @@ void main() {
     testWidgets('the question screen\'s presence says "Your partner"', (
       tester,
     ) async {
-      for (final (name, answered, said) in [
-        // The controls: a real name reads as it always has.
-        ('Ama', false, 'Ama is choosing'),
-        ('Ama', true, 'Ama picked'),
-        ('Partner', false, 'Your partner is choosing'),
-        ('Partner', true, 'Your partner picked'),
+      // Shown only once the partner has locked in (owner 2026-12-14).
+      for (final (name, said) in [
+        ('Ama', 'Ama is done'),
+        ('Partner', 'Your partner is done'),
       ]) {
         useSurface(tester, phone);
         await tester.pumpWidget(
@@ -1041,9 +1059,8 @@ void main() {
             Scaffold(
               body: Center(
                 child: ThisOrThatPartnerPresence(
-                  key: ValueKey('$name $answered'),
+                  key: ValueKey(name),
                   partnerName: name,
-                  answered: answered,
                 ),
               ),
             ),
@@ -1055,6 +1072,7 @@ void main() {
 
         expect(find.text(said), findsOneWidget);
         expect(find.textContaining('Partner'), findsNothing);
+        expect(find.textContaining('is answering'), findsNothing);
       }
     });
   });

@@ -5,6 +5,8 @@ import 'package:attune/features/games/platform/feel/game_burst.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_move.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_geometry.dart';
@@ -38,6 +40,7 @@ class _Calls implements Canvas {
   final lines = <({Offset from, Offset to, Paint paint})>[];
   final paths = <({Path path, Paint paint})>[];
   final circles = <({Offset c, double radius, Color color})>[];
+  final rects = <({Rect rect, Color color})>[];
 
   /// Every call in order, by kind.
   final order = <String>[];
@@ -47,6 +50,12 @@ class _Calls implements Canvas {
   void drawRRect(RRect rrect, Paint paint) {
     order.add('rrect');
     rrects.add((rrect: rrect, color: paint.color));
+  }
+
+  @override
+  void drawRect(Rect rect, Paint paint) {
+    order.add('rect');
+    rects.add((rect: rect, color: paint.color));
   }
 
   @override
@@ -79,8 +88,6 @@ class _Calls implements Canvas {
     return null;
   }
 }
-
-bool _same(Color a, Color b) => a.toARGB32() == b.toARGB32();
 
 /// The board, hosted so a test can hand it new values as its screen would.
 Future<ValueNotifier<Widget>> _pump(
@@ -212,29 +219,6 @@ Rect _face(int row, int col, {double side = _small}) {
   return Rect.fromLTWH(col * p + inset, row * p + inset, face, face);
 }
 
-/// The tiles in paint order, each its two fills: the shadow, then the face.
-List<({RRect shadow, RRect face, Color color})> _tiles(_Calls calls) {
-  final tiles = <List<({RRect rrect, Color color})>>[];
-  // The tiles are the fills before anything else is drawn; the numerals'
-  // plates come later.
-  final leading = calls.order.takeWhile((k) => k == 'rrect').length;
-  for (final shape in calls.rrects.take(leading)) {
-    if (_same(shape.color, GameTheme.tileShadow)) {
-      tiles.add([shape]);
-    } else {
-      expect(tiles, isNotEmpty);
-      tiles.last.add(shape);
-    }
-  }
-  for (final (i, each) in tiles.indexed) {
-    expect(each, hasLength(2), reason: 'tile $i has exactly two fills');
-  }
-  return [
-    for (final each in tiles)
-      (shadow: each[0].rrect, face: each[1].rrect, color: each[1].color),
-  ];
-}
-
 /// The square [rowFromTop], [col] holds, counted as the plan counts.
 int _squareAt(int rowFromTop, int col) {
   final rowFromBottom = 9 - rowFromTop;
@@ -354,7 +338,8 @@ void main() {
         ),
         size,
       ),
-      offsetMoreOrLessEquals(const Offset(71.336, 29.46125)),
+      // The deeper S of 2026-12-14: wave = min(length * 0.22, side * 0.12).
+      offsetMoreOrLessEquals(const Offset(70.337, 29.46125), epsilon: 1e-3),
     );
 
     // Each square's face is the one its centre falls in, by the face formula.
@@ -371,38 +356,44 @@ void main() {
     expect(_face(0, 0).width, closeTo(24.864, 0.001));
   });
 
-  testWidgets('every square is a tile painted on a canvas, and none is a '
-      'widget', (tester) async {
+  testWidgets('the board is flat: one white sheet ruled into squares by '
+      'straight lines, with no tile and no rounded corner (owner 2026-12-14)', (
+    tester,
+  ) async {
     await _pump(tester);
     final calls = _still(tester);
     expect(calls.other, isEmpty, reason: 'no layer, clip or blur');
+    const side = _small;
+    const p = side / 10;
+    final w = math.max(1.0, p * 0.03);
 
-    final tiles = _tiles(calls);
-    expect(tiles, hasLength(100));
-    for (var row = 0; row < 10; row++) {
-      for (var col = 0; col < 10; col++) {
-        final tile = tiles[row * 10 + col];
-        expect(tile.color, isSameColorAs(GameTheme.tile));
-        expect(tile.face.outerRect, rectMoreOrLessEquals(_face(row, col)));
-        // The shadow: down by p * 0.08, right by that * GameTile.lean.
-        const dy = _small / 10 * 0.08;
-        expect(
-          tile.shadow.outerRect,
-          rectMoreOrLessEquals(
-            _face(row, col).shift(const Offset(dy * GameTile.lean, dy)),
-          ),
-        );
-        expect(tile.face.tlRadiusX, closeTo(_small / 10 * 0.2, 1e-3));
-      }
+    // First the sheet: the whole board, white, square-cornered.
+    expect(calls.order.first, 'rect');
+    expect(calls.rects.first.rect, rectMoreOrLessEquals(Offset.zero & const Size.square(side)));
+    expect(calls.rects.first.color, isSameColorAs(GameTheme.tile));
+
+    // Then eleven lines down and eleven across, the whole board long, on
+    // the square edges and kept inside the sheet.
+    final ruled = calls.rects.skip(1).take(22).toList();
+    expect(calls.order.take(23), everyElement('rect'));
+    for (final line in ruled) {
+      expect(line.color, isSameColorAs(SnakesColors.grid));
     }
-    // The tiles come first, then the numerals, then the features.
-    final firstNotTile = calls.order.indexWhere((k) => k != 'rrect');
-    expect(firstNotTile, 200);
-    // Every fill after the tiles is a numeral's plate, followed by its
-    // numeral.
-    for (var i = 200; i < calls.order.length; i++) {
+    final down = ruled.take(11).toList();
+    final across = ruled.skip(11).toList();
+    for (var i = 0; i <= 10; i++) {
+      final at = (i * p - w / 2).clamp(0.0, side - w);
+      expect(down[i].rect, rectMoreOrLessEquals(Rect.fromLTWH(at, 0, w, side)));
+      expect(across[i].rect, rectMoreOrLessEquals(Rect.fromLTWH(0, at, side, w)));
+    }
+    expect(calls.rects, hasLength(23), reason: 'nothing else is a plain fill');
+
+    // No tile: every rounded fill is a numeral's plate, followed by its
+    // numeral, and there is one per numeral.
+    for (var i = 0; i < calls.order.length; i++) {
       if (calls.order[i] == 'rrect') expect(calls.order[i + 1], 'paragraph');
     }
+    expect(calls.rrects, hasLength(calls.paragraphs.length));
 
     // No square is a widget.
     expect(
@@ -446,45 +437,586 @@ void main() {
     expect(find.byType(GameTile), findsOneWidget);
   });
 
-  test('under 400 wide only 1, the tens and the ends of ladders and snakes '
-      'are numbered', () {
-    final expected = <int>{
-      1,
-      for (var i = 10; i <= 100; i += 10) i,
-      ...snakesV1Ladders.keys,
-      ...snakesV1Ladders.values,
-      ...snakesV1Snakes.keys,
-      ...snakesV1Snakes.values,
-    };
-    expect(expected, isNotEmpty);
-    expect(expected.length, lessThan(100));
-    for (final side in [296.0, 351.0, 399.9]) {
-      expect(snakesNumberedSquares(_v1, side), expected, reason: '$side');
+  testWidgets('the board sits in a thick frame, like a chess or ludo board: '
+      'a thin white rim, then a black band, then the squares '
+      '(owner 2026-12-14)', (tester) async {
+    for (final outer in [320.0, 406.0]) {
+      useSurface(tester, Size(outer + 40, 900));
+      await tester.pumpWidget(
+        gameHost(
+          Center(
+            child: SizedBox.square(
+              dimension: outer,
+              child: const SnakesBoardFrame(
+                child: SnakesTileBoard(board: _v1, mine: 0, theirs: 0),
+              ),
+            ),
+          ),
+          prefs: await testPrefs(),
+        ),
+      );
+      final band = outer * 0.035;
+      expect(SnakesBoardFrame.thickness(outer), band);
+      final frame = tester.getRect(find.byType(SnakesBoardFrame));
+      final board = tester.getRect(find.byType(SnakesTileBoard));
+      expect(frame.size, Size(outer, outer));
+      // The squares inside, square, the band all round.
+      expect(board, rectMoreOrLessEquals(frame.deflate(band)));
+      // White rim outside, black band inside it, square-cornered.
+      final boxes = tester
+          .widgetList<ColoredBox>(
+            find.descendant(
+              of: find.byType(SnakesBoardFrame),
+              matching: find.byType(ColoredBox),
+            ),
+          )
+          .toList();
+      expect(boxes.map((b) => b.color.toARGB32()).take(2), [
+        GameTheme.tile.toARGB32(),
+        GameTheme.tileInk.toARGB32(),
+      ]);
+      final rim = tester.getRect(find.byWidget(boxes[0]));
+      final ink = tester.getRect(find.byWidget(boxes[1]));
+      expect(rim, rectMoreOrLessEquals(frame));
+      expect(ink, rectMoreOrLessEquals(frame.deflate(SnakesBoardFrame.rim)));
+      expect(tester.takeException(), isNull);
     }
-    for (final side in [400.0, 406.0]) {
-      expect(snakesNumberedSquares(_v1, side), {
-        for (var i = 1; i <= 100; i++) i,
-      });
+    // Where the room is tight the band gives way first, so the squares
+    // keep the 280 a small phone needs; never under 4.
+    expect(SnakesBoardFrame.thickness(299.9), closeTo((299.9 - 281) / 2, 1e-9));
+    expect(299.9 - 2 * SnakesBoardFrame.thickness(299.9), greaterThan(280));
+    expect(SnakesBoardFrame.thickness(282), 4);
+    expect(SnakesBoardFrame.thickness(100), 4);
+  });
+
+    group('a token moves square by square (owner 2026-12-14)', () {
+    const size = Size(_small, _small);
+    const p = _small / 10;
+    SnakesFeatureMotion step(int from, int to, double progress) =>
+        SnakesFeatureMotion(
+          from: from,
+          to: to,
+          progress: progress,
+          movement: SnakesMovement.normal,
+        );
+
+    test('each square is a hop: it waits on its square, lifts off, and '
+        'comes down on the next one', () {
+      final from = snakesCellCentre(3, size);
+      final to = snakesCellCentre(4, size);
+      // The beat on the square it stands on.
+      expect(snakesTokenPoint(step(3, 4, 0), size), from);
+      expect(snakesTokenPoint(step(3, 4, 0.2), size), from);
+      expect(snakesTokenPoint(step(3, 4, 1), size), to);
+      var before = from.dx;
+      var highest = 0.0;
+      for (var k = 21; k < 100; k++) {
+        final at = snakesTokenPoint(step(3, 4, k / 100), size);
+        expect(at.dx, greaterThan(before), reason: 'onward: $k');
+        before = at.dx;
+        // In the air: above the straight line between the two squares.
+        expect(at.dy, lessThan(from.dy), reason: 'off the ground: $k');
+        highest = math.max(highest, from.dy - at.dy);
+      }
+      expect(highest, inInclusiveRange(p * 0.2, p * 0.45));
+    });
+
+    test('1 to 5 goes to 2, then 3, then 4, then 5: it comes down on every '
+        'square on the way, and up a row at a row\'s end', () {
+      const board = SnakesBoard(ladders: {}, snakes: {});
+      const times = SnakesMoveTimes(
+        lead: Duration.zero,
+        step: Duration(milliseconds: 220),
+        pause: Duration.zero,
+        climb: Duration.zero,
+      );
+      for (final (from, die) in [(1, 4), (8, 5)]) {
+        final path = snakesMovePath(from: from, die: die, board: board);
+        final landed = <int>[];
+        var inAir = 0;
+        for (var ms = 0; ms <= 220 * die; ms += 5) {
+          final frame = snakesMoveFrame(
+            path,
+            times,
+            Duration(milliseconds: ms),
+          );
+          final at = snakesTokenPoint(frame.motion, size);
+          var on = 0;
+          for (var square = 1; square <= 100; square++) {
+            if ((snakesCellCentre(square, size) - at).distance < 1e-6) {
+              on = square;
+            }
+          }
+          if (on == 0) {
+            inAir++;
+          } else if (landed.isEmpty || landed.last != on) {
+            landed.add(on);
+          }
+        }
+        expect(landed, [for (var i = 0; i <= die; i++) from + i]);
+        expect(inAir, greaterThan(die * 20), reason: 'most of it is hopping');
+      }
+    });
+
+    test('up a ladder it climbs: on the ladder all the way, rung by rung', () {
+      for (final (foot, top) in [(3, 57), (28, 84), (71, 91)]) {
+        final a = snakesCellCentre(foot, size);
+        final b = snakesCellCentre(top, size);
+        final length = (b - a).distance;
+        SnakesFeatureMotion at(double progress) => SnakesFeatureMotion(
+          from: foot,
+          to: top,
+          progress: progress,
+          movement: SnakesMovement.ladder,
+        );
+        expect(snakesTokenPoint(at(0), size), a);
+        expect(snakesTokenPoint(at(1), size), offsetMoreOrLessEquals(b));
+        var before = 0.0;
+        var pauses = 0;
+        var pausing = false;
+        for (var k = 1; k <= 400; k++) {
+          final point = snakesTokenPoint(at(k / 400), size);
+          final along = (point - a).distance;
+          // On the line from foot to top.
+          expect(
+            (point - Offset.lerp(a, b, along / length)!).distance,
+            lessThan(1e-6),
+          );
+          expect(along, greaterThanOrEqualTo(before - 1e-9));
+          final slow = along - before < length / 400 * 0.15;
+          if (slow && !pausing) pauses++;
+          pausing = slow;
+          before = along;
+        }
+        // A rung for about every square of the ladder's length.
+        expect(pauses, greaterThanOrEqualTo(math.max(2, (length / p).floor())));
+      }
+    });
+
+    test('down a snake it slides through the snake: on its body all the way '
+        'from head to tail, slowly at first, and smaller while inside', () {
+      for (final (head, tail) in [(87, 24), (66, 45), (99, 7)]) {
+        SnakesFeatureMotion at(double progress) => SnakesFeatureMotion(
+          from: head,
+          to: tail,
+          progress: progress,
+          movement: SnakesMovement.snake,
+        );
+        final body = [
+          for (var k = 0; k <= 400; k++) snakesFeaturePoint(at(k / 400), size),
+        ];
+        expect(snakesTokenPoint(at(0), size), body.first);
+        expect(snakesTokenPoint(at(1), size), body.last);
+        var reached = 0;
+        for (var k = 1; k < 100; k++) {
+          final point = snakesTokenPoint(at(k / 100), size);
+          var nearest = 0;
+          for (var i = 1; i < body.length; i++) {
+            if ((body[i] - point).distance <
+                (body[nearest] - point).distance) {
+              nearest = i;
+            }
+          }
+          expect((body[nearest] - point).distance, lessThan(0.5));
+          expect(nearest, greaterThanOrEqualTo(reached), reason: 'onward');
+          reached = nearest;
+          if (k == 25) {
+            expect(nearest, lessThan(80), reason: 'slow at first: under 20%');
+            expect(nearest, greaterThan(20), reason: 'but moving');
+          }
+        }
+        expect(snakesTokenScale(at(0)), 1);
+        expect(snakesTokenScale(at(1)), 1);
+        expect(snakesTokenScale(at(0.5)), inInclusiveRange(0.6, 0.8));
+      }
+      // Walking and climbing it is its own size.
+      expect(snakesTokenScale(step(3, 4, 0.5)), 1);
+    });
+
+    test('a move takes its time: 220 ms a square, and a ladder or a snake '
+        'longer the longer it is', () {
+      expect(SnakesTiming.step, const Duration(milliseconds: 220));
+      final short = SnakesTiming.featureFor(44, 36);
+      final long = SnakesTiming.featureFor(3, 97);
+      expect(short, greaterThanOrEqualTo(const Duration(milliseconds: 520)));
+      expect(long, greaterThan(short * 2));
+      expect(long, lessThanOrEqualTo(const Duration(milliseconds: 1600)));
+    });
+  });
+
+  group('a snake crawls like a snake (owner 2026-12-14)', () {
+    const size = Size(_small, _small);
+    const p = _small / 10;
+    List<Offset> restOf(int head, int tail) => [
+      for (var k = 0; k < 24; k++)
+        snakesFeaturePoint(
+          SnakesFeatureMotion(
+            from: head,
+            to: tail,
+            progress: k / 23,
+            movement: SnakesMovement.snake,
+          ),
+          size,
+        ),
+    ];
+    double lengthOf(List<Offset> points) {
+      var sum = 0.0;
+      for (var i = 1; i < points.length; i++) {
+        sum += (points[i] - points[i - 1]).distance;
+      }
+      return sum;
     }
-    // A table of boards.
-    for (final (board, numbered) in [
-      (SnakesBoard.empty, {1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100}),
-      (
-        const SnakesBoard(ladders: {3: 22}, snakes: {}),
-        {1, 3, 10, 20, 22, 30, 40, 50, 60, 70, 80, 90, 100},
-      ),
-      (
-        const SnakesBoard(ladders: {}, snakes: {99: 41}),
-        {1, 10, 20, 30, 40, 41, 50, 60, 70, 80, 90, 99, 100},
-      ),
-      // A square off the board is never numbered.
-      (
-        const SnakesBoard(ladders: {0: 5}, snakes: {104: 7}),
-        {1, 5, 7, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100},
-      ),
-    ]) {
-      expect(snakesNumberedSquares(board, 296), numbered);
+
+    double farFrom(Offset point, List<Offset> line) {
+      var best = double.infinity;
+      for (var i = 1; i < line.length; i++) {
+        final a = line[i - 1];
+        final ab = line[i] - a;
+        final t = (((point - a).dx * ab.dx + (point - a).dy * ab.dy) /
+                (ab.distanceSquared == 0 ? 1 : ab.distanceSquared))
+            .clamp(0.0, 1.0);
+        best = math.min(best, (point - (a + ab * t)).distance);
+      }
+      return best;
     }
+
+    const snakes = [(70, 41), (66, 45), (99, 7), (25, 4), (98, 79)];
+
+    test('it starts wholly under the bottom edge and ends exactly in its '
+        'place', () {
+      for (final (head, tail) in snakes) {
+        final rest = restOf(head, tail);
+        for (final point in snakesCrawling(rest, 0, size)) {
+          expect(point.dy, greaterThan(_small), reason: '$head');
+        }
+        expect(snakesCrawling(rest, 1, size), rest);
+        final nearly = snakesCrawling(rest, 0.999, size);
+        for (var i = 0; i < rest.length; i++) {
+          expect((nearly[i] - rest[i]).distance, lessThan(1.5));
+        }
+      }
+    });
+
+    test('its body is never stretched or squashed: the same length all the '
+        'way', () {
+      for (final (head, tail) in snakes) {
+        final rest = restOf(head, tail);
+        final whole = lengthOf(rest);
+        for (var c = 0.0; c <= 1; c += 0.05) {
+          expect(
+            lengthOf(snakesCrawling(rest, c, size)),
+            closeTo(whole, whole * 0.04),
+            reason: '$head at $c',
+          );
+        }
+      }
+    });
+
+    test('the body follows the head: where the head was, the body passes', () {
+      for (final (head, tail) in snakes) {
+        final rest = restOf(head, tail);
+        for (var c = 0.1; c < 0.6; c += 0.1) {
+          final was = snakesCrawling(rest, c, size).first;
+          // A little later the head has moved on and the body lies there.
+          final later = snakesCrawling(rest, c + 0.08, size);
+          expect((later.first - was).distance, greaterThan(1));
+          expect(farFrom(was, later), lessThan(2), reason: '$head at $c');
+        }
+      }
+    });
+
+    test('it moves in small steps the whole way: never thrown', () {
+      for (final (head, tail) in snakes) {
+        final rest = restOf(head, tail);
+        var before = snakesCrawling(rest, 0, size);
+        for (var k = 1; k <= 100; k++) {
+          final now = snakesCrawling(rest, k / 100, size);
+          for (var i = 0; i < rest.length; i++) {
+            expect(
+              (now[i] - before[i]).distance,
+              lessThan(p * 0.5),
+              reason: '$head, point $i at $k',
+            );
+          }
+          before = now;
+        }
+      }
+    });
+
+    test('it winds on its way: the head swings from side to side', () {
+      // Tail high up, so a long way in: 98 down to 79.
+      final rest = restOf(98, 79);
+      final xs = [
+        for (var k = 0; k <= 60; k++)
+          snakesCrawling(rest, k / 100, size).first.dx,
+      ];
+      var turns = 0;
+      for (var i = 2; i < xs.length; i++) {
+        final a = xs[i - 1] - xs[i - 2];
+        final b = xs[i] - xs[i - 1];
+        if (a * b < 0 && a.abs() > 0.05 && b.abs() > 0.05) turns++;
+      }
+      expect(turns, greaterThanOrEqualTo(2));
+    });
+  });
+
+group('the board lands (owner 2026-12-14)', () {
+    late AnimationController intro;
+
+    Future<void> pumpAt(
+      WidgetTester tester,
+      double at, {
+      SnakesBoard board = _v1,
+      bool framed = false,
+    }) async {
+      useSurface(tester, const Size(320, 568));
+      intro = AnimationController(
+        vsync: tester,
+        duration: SnakesBoardIntro.length,
+      )..value = at;
+      addTearDown(intro.dispose);
+      final squares = SnakesTileBoard(
+        board: board,
+        mine: 3,
+        theirs: 5,
+        intro: intro,
+      );
+      await tester.pumpWidget(
+        gameHost(
+          Align(
+            alignment: Alignment.topLeft,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: SizedBox.square(
+                dimension: framed ? 320 - 24 : _small,
+                child:
+                    framed
+                        ? SnakesBoardFrame(intro: intro, child: squares)
+                        : squares,
+              ),
+            ),
+          ),
+          prefs: await testPrefs(),
+        ),
+      );
+      await tester.pump();
+    }
+
+    // The timeline is in milliseconds; the controller runs 0 to 1.
+    double ms(double at) => at / SnakesBoardIntro.length.inMilliseconds;
+
+    Future<_Calls> at(WidgetTester tester, double value) async {
+      intro.value = value;
+      await tester.pump();
+      return _still(tester);
+    }
+
+    testWidgets('it takes 2.6 s, and at its end the board is drawn exactly '
+        'as one that never moved', (tester) async {
+      expect(SnakesBoardIntro.length, const Duration(milliseconds: 2600));
+      await pumpAt(tester, 1);
+      final landed = _still(tester);
+      expect(landed.other, isEmpty, reason: 'no layer or clip at rest');
+      await _pump(tester);
+      final rest = _still(tester);
+      expect(landed.order, rest.order);
+      expect(
+        landed.rects.map((r) => r.rect).toList(),
+        rest.rects.map((r) => r.rect).toList(),
+      );
+      expect(
+        landed.lines.map((l) => (l.from, l.to)).toList(),
+        rest.lines.map((l) => (l.from, l.to)).toList(),
+      );
+      expect(
+        landed.paths.map((x) => x.path.getBounds()).toList(),
+        rest.paths.map((x) => x.path.getBounds()).toList(),
+      );
+    });
+
+    testWidgets('first the bare sheet; then the lines rule themselves across '
+        'it, one after another', (tester) async {
+      await pumpAt(tester, 0);
+      final bare = _still(tester);
+      expect(bare.rects, hasLength(1), reason: 'the white sheet alone');
+      expect(bare.lines, isEmpty);
+      expect(bare.paths, isEmpty);
+      expect(bare.paragraphs, isEmpty);
+
+      // Part-way through the ruling: the lines down are growing from the
+      // top, the first further along than the last; none is whole and
+      // nothing else is on the sheet yet.
+      final ruling = await at(tester, ms(380));
+      final lines = ruling.rects.skip(1).toList();
+      expect(lines, isNotEmpty);
+      final down = lines.where((l) => l.rect.height > l.rect.width).toList();
+      final across = lines.where((l) => l.rect.width > l.rect.height).toList();
+      expect(down, isNotEmpty);
+      expect(across, isNotEmpty);
+      for (final line in down) {
+        expect(line.rect.top, 0);
+        expect(line.rect.height, lessThan(_small));
+      }
+      for (final line in across) {
+        expect(line.rect.left, 0);
+        expect(line.rect.width, lessThan(_small));
+      }
+      expect(down.first.rect.height, greaterThan(down.last.rect.height));
+      expect(across.first.rect.width, greaterThan(across.last.rect.width));
+      expect(ruling.lines, isEmpty);
+      expect(ruling.paths, isEmpty);
+
+      // Ruled: all twenty-two, whole.
+      final ruled = await at(tester, ms(760));
+      expect(ruled.rects, hasLength(23));
+      for (final line in ruled.rects.skip(1)) {
+        expect(line.rect.longestSide, closeTo(_small, 1e-6));
+      }
+    });
+
+    testWidgets('then the numbers count in from 1, along the path', (
+      tester,
+    ) async {
+      await pumpAt(tester, ms(437));
+      expect(_still(tester).paragraphs, isEmpty);
+      const p = _small / 10;
+      var last = 0;
+      for (final t in [ms(570), ms(760), ms(950), ms(1007)]) {
+        final calls = await at(tester, t);
+        double baselineOf(ui.Paragraph paragraph) =>
+            paragraph.alphabeticBaseline;
+        final squares = {
+          for (final drawn in calls.paragraphs)
+            _squareAt(
+              ((drawn.offset.dy + baselineOf(drawn.paragraph) + p * 0.08) / p)
+                      .round() -
+                  1,
+              ((drawn.offset.dx - p * 0.08) / p).round(),
+            ),
+        };
+        // Always 1 up to some square, never one out of turn.
+        expect(squares, {for (var i = 1; i <= squares.length; i++) i});
+        expect(squares.length, greaterThan(last), reason: '$t');
+        last = squares.length;
+      }
+      expect(last, 100);
+    });
+
+    testWidgets('then each ladder grows from its foot to its top', (
+      tester,
+    ) async {
+      const board = SnakesBoard(ladders: {3: 57}, snakes: {});
+      await pumpAt(tester, ms(779), board: board);
+      expect(_still(tester).lines, isEmpty);
+      const size = Size(_small, _small);
+      final foot = snakesCellCentre(3, size);
+      final top = snakesCellCentre(57, size);
+      final length = (top - foot).distance;
+
+      final growing = await at(tester, ms(950));
+      expect(growing.lines.length, greaterThanOrEqualTo(2));
+      final rail = growing.lines.first;
+      expect((rail.to - rail.from).distance, inExclusiveRange(0, length));
+      // From the foot: the rail's start is beside it.
+      expect((rail.from - foot).distance, closeTo(_small / 10 * 0.13, 1e-3));
+      final whole = await at(tester, ms(1330));
+      expect(
+        (whole.lines.first.to - whole.lines.first.from).distance,
+        closeTo(length, 1e-3),
+      );
+      // Rungs only where the rails have reached.
+      expect(growing.lines.length, lessThan(whole.lines.length));
+    });
+
+    testWidgets('then each snake crawls in from the bottom edge, head '
+        'first, under where its tail will lie, and on to its place (owner '
+        '2026-12-14)', (tester) async {
+      // Head far to the right of its tail: a snake dropped in from above its
+      // own place would show up on the right; one that crawls shows up on
+      // the left, under its tail.
+      const board = SnakesBoard(ladders: {}, snakes: {70: 41});
+      await pumpAt(tester, ms(890), board: board);
+      expect(_still(tester).paths, isEmpty, reason: 'not yet');
+      expect(_still(tester).circles, isEmpty);
+
+      const size = Size(_small, _small);
+      const p = _small / 10;
+      final tail = snakesCellCentre(41, size);
+      final place = snakesCellCentre(70, size);
+      final rest = (await at(tester, 1)).paths[1].path.getBounds();
+
+      final early = await at(tester, ms(960));
+      expect(early.other, contains(contains('clipRect')));
+      final entering = early.circles.first.c;
+      expect((entering.dx - tail.dx).abs(), lessThan(p));
+      expect(entering.dy, greaterThan(_small - p * 1.5));
+      // The body is still under the edge behind it.
+      expect(early.paths[1].path.getBounds().bottom, greaterThan(_small));
+
+      // The head makes for the tail's place first, then along its own body
+      // to its square: never closer to its square by a straight drop.
+      var before = entering;
+      var passedTail = false;
+      for (var at_ = 1000.0; at_ <= 2000; at_ += 50) {
+        final head = (await at(tester, ms(at_))).circles.first.c;
+        expect((head - before).distance, lessThan(p * 2), reason: '$at_');
+        if ((head - tail).distance < p * 0.5) passedTail = true;
+        before = head;
+      }
+      expect(passedTail, isTrue);
+      expect((before - place).distance, lessThan(0.5));
+      final there = (await at(tester, ms(2010))).paths[1].path.getBounds();
+      expect(there, rectMoreOrLessEquals(rest, epsilon: 0.5));
+    });
+
+    testWidgets('the tokens come last, and the frame first', (tester) async {
+      await pumpAt(tester, ms(950), framed: true);
+      double opacityOf(Finder inside) =>
+          tester
+              .widget<FadeTransition>(
+                find
+                    .ancestor(of: inside, matching: find.byType(FadeTransition))
+                    .first,
+              )
+              .opacity
+              .value;
+      final tokens = find.byWidget(_layers(tester).last);
+      final frame = find.byType(ColoredBox).first;
+      expect(opacityOf(tokens), 0);
+      expect(
+        find.ancestor(of: frame, matching: find.byType(ScaleTransition)),
+        findsWidgets,
+      );
+      expect(opacityOf(frame), 1, reason: 'the frame is in by now');
+      intro.value = ms(95);
+      await tester.pump();
+      expect(opacityOf(frame), inExclusiveRange(0, 1));
+      intro.value = 1;
+      await tester.pump();
+      expect(opacityOf(tokens), 1);
+    });
+
+    testWidgets('while it lands the still layer repaints with it; once '
+        'landed, never again', (tester) async {
+      await pumpAt(tester, 0);
+      final before = SnakesTileBoard.debugStillPaints;
+      intro.value = 0.3;
+      await tester.pump();
+      expect(SnakesTileBoard.debugStillPaints, before + 1);
+      intro.value = 1;
+      await tester.pump();
+      final landed = SnakesTileBoard.debugStillPaints;
+      await tester.pump(const Duration(seconds: 1));
+      expect(SnakesTileBoard.debugStillPaints, landed);
+    });
+  });
+
+  test('every square is numbered, at every width (owner 2026-12-14)', () {
+    final all = {for (var i = 1; i <= 100; i++) i};
+    for (final side in [296.0, 351.0, 399.9, 400.0, 406.0]) {
+      expect(snakesNumberedSquares(_v1, side), all, reason: '$side');
+    }
+    expect(snakesNumberedSquares(SnakesBoard.empty, 296), all);
   });
 
   testWidgets('the numerals are laid out once per size, not once per paint', (
@@ -534,19 +1066,14 @@ void main() {
     expect(_layers(tester).first.painter!.shouldRepaint(before), isFalse);
     expect(SnakesTileBoard.debugStillPaints, stillPaints);
 
-    // A real change: its new ends are laid out, and the layer repaints.
+    // A real change: the layer repaints; every square was numbered
+    // already, so nothing is laid out.
     const other = SnakesBoard(ladders: {3: 57}, snakes: {66: 45});
     host.value = _copy(_board(tester), board: other);
     await tester.pump();
-    final kept = snakesNumberedSquares(_v1, _small);
-    final added = snakesNumberedSquares(other, _small).difference(kept);
-    expect(added, {3, 57, 66, 45});
-    expect(SnakesTileBoard.debugNumeralLayouts, numbered + added.length);
+    expect(SnakesTileBoard.debugNumeralLayouts, numbered);
     expect(SnakesTileBoard.debugStillPaints, stillPaints + 1);
-    expect(
-      _still(tester).paragraphs,
-      hasLength(snakesNumberedSquares(other, _small).length),
-    );
+    expect(_still(tester).paragraphs, hasLength(100));
   });
 
   testWidgets('a style that keeps the font lays nothing out again; a new '
@@ -657,7 +1184,7 @@ void main() {
     final moved = _drawnTokens(_tokens(tester)).where((t) => t.mine).single;
     expect(
       moved.centre,
-      offsetMoreOrLessEquals(snakesFeaturePoint(at(0.6).motion, size)),
+      offsetMoreOrLessEquals(snakesTokenPoint(at(0.6).motion, size)),
     );
 
     // The old one firing schedules nothing; the new one repaints.
@@ -724,151 +1251,139 @@ void main() {
     expect(SnakesTileBoard.debugTokenPaints, gone);
   });
 
-  testWidgets('a ladder is two rails with rungs and a snake one curve with a '
-      'head', (tester) async {
-    // One ladder alone, from 3 to 57: told by what is drawn.
-    final host = await _pump(
-      tester,
-      board: const SnakesBoard(ladders: {3: 57}, snakes: {}),
-    );
+  testWidgets('a ladder is two thin black rails with close rungs '
+      '(owner 2026-12-14)', (tester) async {
+    await _pump(tester, board: const SnakesBoard(ladders: {3: 57}, snakes: {}));
     final ladder = _still(tester);
     expect(ladder.other, isEmpty);
     expect(ladder.paths, isEmpty, reason: 'a ladder has no curve');
     expect(ladder.circles, isEmpty, reason: 'a ladder has no head');
-    expect(ladder.lines, isNotEmpty);
-    expect(ladder.lines.length.isEven, isTrue);
-    final half = ladder.lines.length ~/ 2;
     final size = _boardSize(tester);
     const p = _small / 10;
     final foot = snakesCellCentre(3, size);
     final top = snakesCellCentre(57, size);
     final length = (top - foot).distance;
-    final rungs = math.max(1, (length / (p * 0.5)).floor() - 1);
-    expect(rungs, greaterThanOrEqualTo(1));
-    // Two rails and the rungs, each drawn twice.
-    expect(half, 2 + rungs);
+    final rungs = math.max(1, (length / (p * 0.18)).floor() - 1);
+    // Two rails and the rungs, each drawn once, all black.
+    expect(ladder.lines, hasLength(2 + rungs));
     final unit = (top - foot) / length;
     final normal = Offset(-unit.dy, unit.dx);
-    for (final (i, line) in ladder.lines.take(half).indexed) {
+    for (final (i, line) in ladder.lines.indexed) {
+      expect(line.paint.color, isSameColorAs(GameTheme.tileInk));
+      expect(line.paint.strokeCap, StrokeCap.butt);
       final along = line.to - line.from;
       if (i < 2) {
-        // A rail: parallel to the ladder, p * 0.14 to one side.
         expect(along.distance, closeTo(length, 1e-3));
         final side =
             (line.from - foot).dx * normal.dx +
             (line.from - foot).dy * normal.dy;
-        expect(side.abs(), closeTo(p * 0.14, 1e-3));
+        expect(side.abs(), closeTo(p * 0.13, 1e-3));
+        expect(line.paint.strokeWidth, closeTo(math.max(1.0, p * 0.05), 1e-3));
       } else {
-        // A rung: across it, rail to rail.
-        expect(along.distance, closeTo(p * 0.28, 1e-3));
+        expect(along.distance, closeTo(p * 0.26, 1e-3));
         final dot = (along.dx * unit.dx + along.dy * unit.dy).abs();
         expect(dot, closeTo(0, 1e-3));
+        expect(line.paint.strokeWidth, closeTo(math.max(1.0, p * 0.035), 1e-3));
       }
     }
-    // The rungs about half a square apart.
+    // The rungs close together: under a fifth of a square apart.
     final gap = (ladder.lines[3].from - ladder.lines[2].from).distance;
-    expect(gap, inInclusiveRange(p * 0.5, p * 0.75));
+    expect(gap, lessThan(p * 0.2));
+  });
 
-    // One snake alone, from 66 to 45.
-    host.value = _copy(
-      _board(tester),
-      board: const SnakesBoard(ladders: {}, snakes: {66: 45}),
-    );
-    await tester.pump();
+  testWidgets('a snake is a black body, thick at the head and tapering to '
+      'its tail, with a head, two white eyes and a forked tongue '
+      '(owner 2026-12-14)', (tester) async {
+    await _pump(tester, board: const SnakesBoard(ladders: {}, snakes: {66: 45}));
     final snake = _still(tester);
     expect(snake.other, isEmpty);
     expect(snake.lines, isEmpty, reason: 'a snake has no straight line');
-    expect(snake.paths, hasLength(2), reason: 'one curve, drawn twice');
-    expect(snake.circles, hasLength(3), reason: 'a head, its colour, an eye');
+    final size = _boardSize(tester);
+    const p = _small / 10;
     final head = snakesCellCentre(66, size);
-    for (final c in snake.circles) {
-      expect(c.c, head);
-    }
-    expect(snake.circles[0].radius, closeTo(p * 0.17, 1e-3));
-    expect(snake.circles[2].radius, closeTo(p * 0.04, 1e-3));
-    // The curve runs from the head to the tail and bends away from the
-    // straight line between them.
-    final bounds = snake.paths.first.path.getBounds();
     final tail = snakesCellCentre(45, size);
-    expect(bounds.inflate(0.01).contains(head), isTrue);
-    expect(bounds.inflate(0.01).contains(tail), isTrue);
-    final mid = snakesFeaturePoint(
-      const SnakesFeatureMotion(
+    Offset at(double t) => snakesFeaturePoint(
+      SnakesFeatureMotion(
         from: 66,
         to: 45,
-        progress: 0.25,
+        progress: t,
         movement: SnakesMovement.snake,
       ),
       size,
     );
-    expect((mid - Offset.lerp(head, tail, 0.25)!).distance, greaterThan(2.0));
+
+    // The tongue, a stroke, under the body, a fill.
+    expect(snake.paths, hasLength(2));
+    final tongue = snake.paths[0];
+    final body = snake.paths[1];
+    expect(tongue.paint.style, PaintingStyle.stroke);
+    expect(tongue.paint.color, isSameColorAs(GameTheme.tileInk));
+    expect(body.paint.style, PaintingStyle.fill);
+    expect(body.paint.color, isSameColorAs(GameTheme.tileInk));
+
+    // Thick near the head, thin near the tail: a point a little off the
+    // curve is inside the body near the head and outside it near the tail.
+    Offset off(double t, double by) {
+      final d = at(t + 0.01) - at(t);
+      final n = Offset(-d.dy, d.dx) / d.distance;
+      return at(t) + n * by;
+    }
+
+    // Thinner 2026-12-14 (owner): about a fifth of a square at the head.
+    expect(body.path.contains(off(0.15, p * 0.07)), isTrue);
+    expect(body.path.contains(off(0.15, -p * 0.07)), isTrue);
+    expect(body.path.contains(off(0.15, p * 0.11)), isFalse);
+    expect(body.path.contains(off(0.9, p * 0.08)), isFalse);
+    expect(body.path.contains(at(0.5)), isTrue);
+    final bounds = body.path.getBounds().inflate(0.5);
+    expect(bounds.contains(head), isTrue);
+    expect(bounds.contains(tail), isTrue);
+
+    // The head: a black disc on the head square, then two white eyes either
+    // side of the line the snake comes from.
+    expect(snake.circles, hasLength(3));
+    expect(snake.circles[0].c, head);
+    expect(snake.circles[0].radius, closeTo(p * 0.13, 1e-3));
+    expect(snake.circles[0].color, isSameColorAs(GameTheme.tileInk));
+    final eyes = snake.circles.skip(1).toList();
+    for (final eye in eyes) {
+      expect(eye.color, isSameColorAs(GameTheme.tile));
+      expect(eye.radius, closeTo(p * 0.028, 1e-3));
+      expect((eye.c - head).distance, lessThan(p * 0.13));
+    }
+    expect(
+      ((eyes[0].c - head).distance - (eyes[1].c - head).distance).abs(),
+      lessThan(1e-6),
+    );
+    // The tongue sticks out of the head, away from the body.
+    final back = at(0.05) - head;
+    final tip = tongue.path.getBounds();
+    final far = [tip.topLeft, tip.topRight, tip.bottomLeft, tip.bottomRight]
+        .map((c) => (c - head).distance)
+        .reduce(math.max);
+    expect(far, greaterThan(p * 0.13));
+    final mid = tip.center - head;
+    expect(mid.dx * back.dx + mid.dy * back.dy, lessThan(0));
   });
 
-  testWidgets('every stroke has a dark edge under its colour', (tester) async {
+  testWidgets('the ladders and snakes are drawn in black alone, ladders '
+      'first', (tester) async {
     await _pump(tester);
     final calls = _still(tester);
-    const p = _small / 10;
-    final edge = math.max(1.0, p * 0.035);
-    final core = math.max(2.0, p * 0.09);
-    final body = math.max(3.0, p * 0.13);
-
-    // Ladders: each one's lines in the edge colour, then the same lines in
-    // green, narrower by an edge on each side.
-    expect(calls.lines, isNotEmpty);
-    final edges = calls.lines.where(
-      (l) => _same(l.paint.color, SnakesColors.edge),
-    );
-    final greens = calls.lines.where(
-      (l) => _same(l.paint.color, SnakesColors.ladder),
-    );
-    expect(edges.length, greens.length);
-    expect(edges.length + greens.length, calls.lines.length);
-    var i = 0;
-    while (i < calls.lines.length) {
-      final start = i;
-      while (i < calls.lines.length &&
-          _same(calls.lines[i].paint.color, SnakesColors.edge)) {
-        i++;
-      }
-      final n = i - start;
-      expect(n, greaterThan(0));
-      for (var k = 0; k < n; k++) {
-        final dark = calls.lines[start + k];
-        final green = calls.lines[start + n + k];
-        expect(green.paint.color, isSameColorAs(SnakesColors.ladder));
-        expect(green.from, dark.from);
-        expect(green.to, dark.to);
-        expect(dark.paint.strokeWidth, closeTo(core + 2 * edge, 1e-3));
-        expect(green.paint.strokeWidth, closeTo(core, 1e-3));
-        expect(dark.paint.strokeCap, StrokeCap.round);
-      }
-      i = start + 2 * n;
+    for (final line in calls.lines) {
+      expect(line.paint.color, isSameColorAs(GameTheme.tileInk));
     }
-
-    // Snakes: the same curve in the edge colour, wider, then red.
-    expect(calls.paths, hasLength(2 * snakesV1Snakes.length));
-    for (var s = 0; s < calls.paths.length; s += 2) {
-      final dark = calls.paths[s];
-      final red = calls.paths[s + 1];
-      expect(identical(dark.path, red.path), isTrue);
-      expect(dark.paint.color, isSameColorAs(SnakesColors.edge));
-      expect(red.paint.color, isSameColorAs(SnakesColors.snake));
-      expect(dark.paint.strokeWidth, closeTo(body + 2 * edge, 1e-3));
-      expect(red.paint.strokeWidth, closeTo(body, 1e-3));
-      expect(dark.paint.style, PaintingStyle.stroke);
+    for (final path in calls.paths) {
+      expect(path.paint.color, isSameColorAs(GameTheme.tileInk));
     }
-    // Each head: the edge, then red inset by an edge, then a dark eye.
-    expect(calls.circles, hasLength(3 * snakesV1Snakes.length));
+    // A head is black; its eyes are the only white on a snake.
     for (var h = 0; h < calls.circles.length; h += 3) {
-      expect(calls.circles[h].color, isSameColorAs(SnakesColors.edge));
-      expect(calls.circles[h + 1].color, isSameColorAs(SnakesColors.snake));
-      expect(
-        calls.circles[h + 1].radius,
-        closeTo(calls.circles[h].radius - edge, 1e-3),
-      );
-      expect(calls.circles[h + 2].color, isSameColorAs(SnakesColors.edge));
+      expect(calls.circles[h].color, isSameColorAs(GameTheme.tileInk));
+      expect(calls.circles[h + 1].color, isSameColorAs(GameTheme.tile));
+      expect(calls.circles[h + 2].color, isSameColorAs(GameTheme.tile));
     }
-    // Ladders before snakes, every ladder whole before the next.
+    expect(calls.paths, hasLength(2 * snakesV1Snakes.length));
+    expect(calls.circles, hasLength(3 * snakesV1Snakes.length));
     expect(
       calls.order.lastIndexOf('line'),
       lessThan(calls.order.indexOf('path')),
@@ -1171,7 +1686,7 @@ void main() {
         expect(
           mover.centre,
           offsetMoreOrLessEquals(
-            snakesFeaturePoint(motion, size),
+            snakesTokenPoint(motion, size),
             epsilon: 1e-3,
           ),
         );
@@ -1206,9 +1721,8 @@ void main() {
     }
     checks.addAll([
       (what: 'a numeral', fg: GameTheme.tileInk, bg: GameTheme.tile, bar: 4.5),
-      (what: 'a ladder', fg: SnakesColors.ladder, bg: GameTheme.tile, bar: 3),
-      (what: 'a snake', fg: SnakesColors.snake, bg: GameTheme.tile, bar: 3),
-      (what: 'an edge', fg: SnakesColors.edge, bg: GameTheme.tile, bar: 3),
+      // Ladders and snakes are black on the white sheet (owner 2026-12-14).
+      (what: 'a ladder or snake', fg: GameTheme.tileInk, bg: GameTheme.tile, bar: 3),
       (what: 'my token', fg: SnakesColors.you, bg: SnakesColors.edge, bar: 3),
       (
         what: 'their token on its rim',
@@ -1237,8 +1751,6 @@ void main() {
       closeTo(3.9, 0.05),
     );
     // And the plan's figures, to one decimal.
-    expect(contrast(SnakesColors.ladder, GameTheme.tile), closeTo(4.4, 0.05));
-    expect(contrast(SnakesColors.snake, GameTheme.tile), closeTo(3.9, 0.05));
     expect(contrast(SnakesColors.you, SnakesColors.edge), closeTo(12.0, 0.05));
     expect(
       contrast(SnakesColors.partner, SnakesColors.edge),
@@ -1388,12 +1900,12 @@ void main() {
     // the strokes' round caps included.
     final calls = _still(tester);
     const board = Rect.fromLTWH(0, 0, _small, _small);
-    expect(
-      calls.rrects,
-      hasLength(200 + snakesNumberedSquares(_v1, _small).length),
-    );
+    expect(calls.rrects, hasLength(snakesNumberedSquares(_v1, _small).length));
     for (final shape in calls.rrects) {
       expect(board.intersect(shape.rrect.outerRect), shape.rrect.outerRect);
+    }
+    for (final fill in calls.rects) {
+      expect(board.intersect(fill.rect), rectMoreOrLessEquals(fill.rect));
     }
     for (final line in calls.lines) {
       final reach = line.paint.strokeWidth / 2;
@@ -1410,48 +1922,22 @@ void main() {
     expect(_boardSize(tester), const Size(_small, _small));
   });
 
-  testWidgets('the numerals sit at the top left of their own tiles', (
-    tester,
-  ) async {
+  testWidgets('every square has its numeral at its bottom left, in a plain '
+      'weight (owner 2026-12-14)', (tester) async {
     await _pump(tester);
     final calls = _still(tester);
-    final numbered = snakesNumberedSquares(_v1, _small);
-    expect(calls.paragraphs, hasLength(numbered.length));
+    expect(calls.paragraphs, hasLength(100));
     final family =
         DefaultTextStyle.of(tester.element(find.byType(SnakesTileBoard))).style;
-    final face = _face(0, 0).width;
-    final size = face * 0.34;
-    // Every numeral on a numbered square's tile, one per tile.
-    final tilesWithNumerals = <int>{};
-    for (final drawn in calls.paragraphs) {
-      final at = drawn.offset;
-      var found = false;
-      for (var row = 0; row < 10 && !found; row++) {
-        for (var col = 0; col < 10 && !found; col++) {
-          final tile = _face(row, col);
-          if (at.dx >= tile.left &&
-              at.dx < tile.left + tile.width * 0.2 &&
-              at.dy > tile.top - size &&
-              at.dy < tile.top + tile.width * 0.2) {
-            found = true;
-            tilesWithNumerals.add(_squareAt(row, col));
-          }
-        }
-      }
-      expect(found, isTrue, reason: '$at');
-      // Painted without text scaling, at face * 0.34.
-      expect(drawn.paragraph.height, closeTo(size, 0.5));
-    }
-    expect(tilesWithNumerals, numbered);
-
-    // Placed by the digits' ink: its top at face * 0.08 below the face's.
+    const p = _small / 10;
+    final size = _face(0, 0).width * 0.34;
     final probe = TextPainter(
       text: TextSpan(
         text: '1',
         style: TextStyle(
           fontFamily: family.fontFamily,
           fontSize: size,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w400,
           height: 1.0,
         ),
       ),
@@ -1462,20 +1948,22 @@ void main() {
       TextBaseline.alphabetic,
     );
     probe.dispose();
-    final square1 = _face(9, 0);
-    final one = calls.paragraphs.firstWhere(
-      (d) =>
-          (d.offset.dx - (square1.left + face * 0.10)).abs() < 1e-6 &&
-          d.offset.dy > square1.top - size,
-    );
-    expect(
-      one.offset.dy + baseline - 0.71 * size,
-      closeTo(square1.top + face * 0.08, 1e-3),
-    );
+    // Placed by the digits' ink: its left p * 0.08 in from the square's,
+    // sitting on a line p * 0.08 above the square's bottom.
+    final squares = <int>{};
+    for (final drawn in calls.paragraphs) {
+      final col = ((drawn.offset.dx - p * 0.08) / p).round();
+      final row = ((drawn.offset.dy + baseline + p * 0.08) / p).round() - 1;
+      expect(drawn.offset.dx, closeTo(col * p + p * 0.08, 1e-3));
+      expect(drawn.offset.dy + baseline, closeTo((row + 1) * p - p * 0.08, 1e-3));
+      expect(drawn.paragraph.height, closeTo(size, 0.5));
+      squares.add(_squareAt(row, col));
+    }
+    expect(squares, {for (var i = 1; i <= 100; i++) i});
   });
 
   testWidgets('every numeral is drawn after the ladders and snakes, on its '
-      'own plate, inside its own tile', (tester) async {
+      'own plate, inside its own square', (tester) async {
     for (final side in [_small, 351.0, 406.0]) {
       await _pump(tester, width: side, surface: Size(side + 24, 900));
       final calls = _still(tester);
@@ -1492,8 +1980,8 @@ void main() {
       final inset = p * 0.04;
       final face = p - 2 * inset - p * 0.08;
       final size = face * 0.34;
-      // The plates are the fills after the tiles, in order with the numerals.
-      final plates = calls.rrects.skip(200).toList();
+      // Every rounded fill is a plate, in order with the numerals.
+      final plates = calls.rrects.toList();
       expect(plates, hasLength(numbered.length));
       var n = 0;
       for (var i = 0; i < calls.order.length; i++) {
@@ -1517,26 +2005,16 @@ void main() {
           plate.rrect.outerRect,
           rectMoreOrLessEquals(ink.inflate(1), epsilon: 1e-3),
         );
-        // Inside its own tile's rounded face: the plate's corners included.
-        final tile = RRect.fromRectAndRadius(
-          Rect.fromLTWH(
-            (ink.left / p).floor() * p + inset,
-            (ink.top / p).floor() * p + inset,
-            face,
-            face,
-          ),
-          Radius.circular(p * 0.2),
-        );
+        // Inside its own square, clear of the lines that rule it.
+        final line = math.max(1.0, p * 0.03);
+        final square = Rect.fromLTWH(
+          (ink.left / p).floor() * p,
+          (ink.top / p).floor() * p,
+          p,
+          p,
+        ).deflate(line / 2);
         final box = plate.rrect.outerRect;
-        final cut = 2 * (1 - math.sqrt1_2);
-        for (final corner in [
-          box.topLeft + Offset(cut, cut),
-          box.topRight + Offset(-cut, cut),
-          box.bottomLeft + Offset(cut, -cut),
-          box.bottomRight + Offset(-cut, -cut),
-        ]) {
-          expect(tile.contains(corner), isTrue, reason: '$corner at $side');
-        }
+        expect(square.intersect(box), rectMoreOrLessEquals(box), reason: '$box at $side');
       }
       expect(n, numbered.length);
     }
@@ -1681,21 +2159,17 @@ void main() {
       tester.widget<CustomPaint>(paint).painter!.paint(calls, size);
       expect(calls.other, isEmpty);
       expect(calls.paragraphs, isEmpty, reason: 'no numerals');
-      // 25 tiles, each two fills, by the face formula at a fifth of the box.
-      final tiles = _tiles(calls);
-      expect(tiles, hasLength(25));
+      // Flat like the board: a white sheet ruled six lines down and six
+      // across, a fifth of the box apart, all inside it.
       final p = box / 5;
-      final inset = p * 0.04;
-      final face = p - 2 * inset - p * 0.08;
-      expect(
-        tiles.last.face.outerRect,
-        rectMoreOrLessEquals(
-          Rect.fromLTWH(4 * p + inset, 4 * p + inset, face, face),
-        ),
-      );
+      expect(calls.rrects, isEmpty, reason: 'no tile');
+      expect(calls.rects, hasLength(13));
+      expect(calls.rects.first.rect, rectMoreOrLessEquals(Offset.zero & size));
+      expect(calls.rects.first.color, isSameColorAs(GameTheme.tile));
       final inside = Offset.zero & size;
-      for (final t in tiles) {
-        expect(inside.intersect(t.shadow.outerRect), t.shadow.outerRect);
+      for (final line in calls.rects.skip(1)) {
+        expect(line.color, isSameColorAs(SnakesColors.grid));
+        expect(inside.intersect(line.rect), rectMoreOrLessEquals(line.rect));
       }
       // One ladder (two rails, a rung or more, each twice), from 3 to 14.
       Offset at(int row, int col) =>
@@ -1709,11 +2183,11 @@ void main() {
         offsetMoreOrLessEquals(foot),
       );
       expect(((rail.to + calls.lines[1].to) / 2), offsetMoreOrLessEquals(top));
-      // One snake, its head on 22, its curve twice.
-      expect(
-        calls.paths.where((x) => x.paint.style == PaintingStyle.stroke),
-        hasLength(2),
-      );
+      // One snake, its head on 22: its tongue (a stroke), then its body
+      // (a fill), before the tokens.
+      expect(calls.paths[0].paint.style, PaintingStyle.stroke);
+      expect(calls.paths[1].paint.style, PaintingStyle.fill);
+      expect(calls.paths[1].paint.color, isSameColorAs(GameTheme.tileInk));
       expect(calls.circles.first.c, offsetMoreOrLessEquals(at(4, 1)));
       // The partner's diamond on 17, then my disc on 7.
       final drawn = _drawnTokens(

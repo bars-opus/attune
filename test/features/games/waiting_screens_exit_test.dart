@@ -24,12 +24,6 @@ void main() {
           'thirty_six_waiting_screen.dart',
       exit: 'onBack: _confirmExit',
     ),
-    'partner_watching_screen': (
-      path:
-          'lib/features/games/truth_or_dare/presentation/screens/'
-          'partner_watching_screen.dart',
-      exit: 'onBack: _confirmExit',
-    ),
     'this_or_that_waiting_screen': (
       path:
           'lib/features/games/this_or_that/presentation/screens/'

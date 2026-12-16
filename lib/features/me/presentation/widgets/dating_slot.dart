@@ -1,3 +1,6 @@
+import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/features/dating/data/dating_providers.dart';
 import 'package:attune/features/dating/lock/dating_sheets.dart';
 import 'package:attune/features/dating/lock/dating_unlock.dart';
 import 'package:attune/features/dating/section/dating_section.dart';
@@ -43,7 +46,10 @@ class DatingSlot extends ConsumerWidget {
       return Semantics(
         container: true,
         label: loc.dating_sectionLockedLabel,
-        child: SpaceRow(
+        child: CardInkWell(
+          borderRadius: BorderRadiusTokens.floatingNavAll,
+          enableFeedback: false,
+          child: SpaceRow(
           title: loc.flow_slotLocked,
           subtitle: loc.flow_slotLockedLine,
           icon: Icons.lock_outline,
@@ -53,8 +59,24 @@ class DatingSlot extends ConsumerWidget {
             }
           },
         ),
+        ),
       );
     }
     return const DatingSection();
   }
+}
+
+/// The slot has nothing to show yet: the lock is unknown, or Dating is open
+/// on this phone and its home's first read is on the way (a refresh keeps
+/// the last home, so it never counts). Me shows its skeleton meanwhile
+/// (owner 2026-12-16). Locked, the row needs no read: never loading.
+bool datingSlotLoading(WidgetRef ref) {
+  final locked = ref.watch(datingLockProvider);
+  if (!locked.hasValue && !locked.hasError) return true;
+  if ((locked.hasError || locked.value!) &&
+      !ref.watch(datingUnlockedProvider)) {
+    return false;
+  }
+  final home = ref.watch(datingHomeProvider(ref.watch(datingAccountProvider)));
+  return !home.hasValue && !home.hasError;
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/reveal_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
@@ -90,6 +91,13 @@ void main() {
             roundsReads++;
             return [answered];
           }),
+          // Both locked in, and the reveal not watched yet.
+          thisOrThatPlayStateProvider.overrideWith(
+            (_, __) async => const ThisOrThatPlayState(
+              myAnsweredCount: 1,
+              partnerAnsweredCount: 1,
+            ),
+          ),
           partnerNameProvider.overrideWith((_) async => 'Ama'),
           relationshipMembersProvider.overrideWith(
             (_, __) async => (userA: 'user-a', userB: 'user-b'),
@@ -125,10 +133,10 @@ void main() {
     expect(find.text('Cancel invitation'), findsOneWidget);
     final sessionReadsFirstVisit = sessionReads;
 
-    // Away, Ama accepts and both answer the round. The change arrives while
-    // nobody is listening.
+    // Away, Ama accepts and both lock their answers in. The change arrives
+    // while nobody is listening.
     await leave(tester);
-    status = 'active';
+    status = 'completed';
     live.add(null);
     await tester.pumpAndSettle();
 
@@ -151,7 +159,7 @@ void main() {
     // The control: the loading screen is not what a settled game shows.
     expect(find.text('Setting the cards'), findsNothing);
     await leave(tester);
-    status = 'active';
+    status = 'completed';
 
     final hold = Completer<void>();
     holdSession = hold;

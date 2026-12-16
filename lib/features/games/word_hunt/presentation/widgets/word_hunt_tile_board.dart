@@ -105,8 +105,9 @@ void paintWordHuntTile(
   required Color face,
   bool pressed = false,
   TextPainter? letter,
+  Offset shift = Offset.zero,
 }) {
-  final rect = metrics.faceAt(row, col);
+  final rect = metrics.faceAt(row, col).shift(shift);
   paintGameTile(
     canvas,
     rect,
@@ -132,9 +133,10 @@ void _paintWordTile(
   int row,
   int col, {
   TextPainter? letter,
+  Offset shift = Offset.zero,
 }) {
-  paintWordHuntTile(canvas, metrics, row, col, face: GameTheme.tile);
-  final rect = metrics.faceAt(row, col);
+  paintWordHuntTile(canvas, metrics, row, col, face: GameTheme.tile, shift: shift);
+  final rect = metrics.faceAt(row, col).shift(shift);
   final rim = metrics.pitch * _rimShare;
   canvas.drawRRect(
     RRect.fromRectAndRadius(
@@ -230,7 +232,7 @@ class WordHuntTileBoard extends ConsumerStatefulWidget {
 }
 
 class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   WordHuntSelection? _selection;
   (int, int)? _lockedDirection;
   int _lastLength = 0;
@@ -243,6 +245,54 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   Timer? _missTimer;
   late final AnimationController _missFade = AnimationController(vsync: this)
     ..addStatusListener(_onMissFade);
+
+  /// The head-shake "no" on a miss (owner 2026-12-14): the dragged tiles
+  /// sway side to side as they go grey, damped, and the shake travels down
+  /// the word letter by letter. Never under Reduce Motion.
+  late final AnimationController _missShake = AnimationController(
+    vsync: this,
+    duration: GameMotion.burst,
+  )..addListener(_feelShake);
+
+  /// The shake's second beat has been felt: a "no" is two shakes of the
+  /// head, so the phone taps once as it starts (the wrong sound) and once
+  /// on the return swing.
+  bool _shakeFelt = true;
+
+  /// Where on the shake the second beat lands.
+  static const double _shakeBeat = 0.4;
+
+  /// The wave on a find (owner 2026-12-14): the word's tiles hop one after
+  /// another along the word as the green lands, under the burst. Its length
+  /// is set from the word when it starts. Never under Reduce Motion.
+  late final AnimationController _findWave = AnimationController(
+    vsync: this,
+    duration: GameMotion.enter,
+  )..addListener(_feelWave);
+
+  /// Letters of the found word whose hop has been felt. The first is the
+  /// screen's found sound; each after it ticks as it leaves the board, so
+  /// the find ripples under the finger.
+  int _hopsFelt = 0;
+
+  void _feelShake() {
+    if (_shakeFelt || _missShake.value < _shakeBeat) return;
+    _shakeFelt = true;
+    ref.read(gameFeedbackProvider).tick();
+  }
+
+  void _feelWave() {
+    final letters = widget.word?.length ?? 0;
+    final elapsed = _findWave.duration! * _findWave.value;
+    final started = math.min(
+      letters - 1,
+      elapsed.inMicroseconds ~/ GameMotion.stagger.inMicroseconds,
+    );
+    while (_hopsFelt < started) {
+      _hopsFelt++;
+      ref.read(gameFeedbackProvider).tick();
+    }
+  }
 
   /// One laid-out letter per distinct letter, for one pitch and font. A
   /// new map when they are laid out again, so the painter sees the change.
@@ -265,7 +315,23 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   @override
   void didUpdateWidget(WordHuntTileBoard old) {
     super.didUpdateWidget(old);
-    if (widget.misses > old.misses) _showMiss();
+    if (widget.misses > old.misses) {
+      _showMiss();
+      // Heard and felt whatever the motion setting: sound is not motion.
+      ref.read(gameFeedbackProvider).fire(GameEvent.wrong);
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        _shakeFelt = false;
+        _missShake.forward(from: 0);
+      }
+    }
+    if (widget.celebrate > old.celebrate &&
+        !MediaQuery.disableAnimationsOf(context) &&
+        (widget.word?.isNotEmpty ?? false)) {
+      _findWave.duration =
+          GameMotion.enter + GameMotion.stagger * (widget.word!.length - 1);
+      _hopsFelt = 0;
+      _findWave.forward(from: 0);
+    }
     if (!_takesTouch) {
       // The listener has gone with the touch: no finger is followed now.
       _pointer = null;
@@ -288,6 +354,8 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
     _panWon = false;
     _missTimer?.cancel();
     _missFade.dispose();
+    _missShake.dispose();
+    _findWave.dispose();
     _disposeLetters();
     super.dispose();
   }
@@ -515,6 +583,8 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
           missed: _missShown,
           word: word,
           missFade: _missFade,
+          missShake: _missShake,
+          findWave: _findWave,
           anchor: _tapAnchor,
           onTapCell: takesTouch ? _tapCell : null,
         );
@@ -622,9 +692,11 @@ class _TilesPainter extends CustomPainter {
     required this.missed,
     required this.word,
     required this.missFade,
+    required this.missShake,
+    required this.findWave,
     required this.anchor,
     required this.onTapCell,
-  }) : super(repaint: missFade);
+  }) : super(repaint: Listenable.merge([missFade, missShake, findWave]));
 
   final List<String> grid;
   final WordHuntTileMetrics metrics;
@@ -636,6 +708,56 @@ class _TilesPainter extends CustomPainter {
 
   /// A miss's way back to plain: 0 grey, 1 white.
   final Animation<double> missFade;
+
+  /// The head-shake on a miss and the hop along a found word. At rest (0
+  /// or 1) neither moves a tile, so a still board paints exactly as before.
+  final Animation<double> missShake;
+  final Animation<double> findWave;
+
+  /// How far the shake sways, as a share of a tile's pitch.
+  static const double _sway = 0.09;
+
+  /// How high a found tile hops, as a share of a tile's pitch.
+  static const double _hop = 0.22;
+
+  /// How far behind each letter's shake starts, as a share of the whole.
+  static const double _lag = 0.12;
+
+  /// Where [cell] is drawn right now: swaying in the head-shake, up in the
+  /// word's hop, or in place.
+  Offset _shiftOf(WordHuntCell cell) {
+    final m = missed;
+    final shake = missShake.value;
+    if (m != null && shake > 0 && shake < 1) {
+      final i = m.indexOf(cell);
+      if (i >= 0) {
+        // Each letter runs the same damped sway, a lag after the one
+        // before, so the "no" travels down the word the finger drew.
+        final n = m.length;
+        final t = ((shake * (1 + _lag * (n - 1))) - _lag * i).clamp(0.0, 1.0);
+        final sway = math.sin(t * 2 * math.pi * 2.5) * (1 - t);
+        return Offset(metrics.pitch * _sway * sway, 0);
+      }
+    }
+    final w = word;
+    final wave = findWave.value;
+    if (w != null && wave > 0 && wave < 1) {
+      final i = w.indexOf(cell);
+      if (i >= 0) {
+        // One hop per letter, each a stagger after the one before: up fast,
+        // down soft (the ease is in the hop's own time).
+        final total =
+            GameMotion.enter.inMicroseconds +
+            GameMotion.stagger.inMicroseconds * (w.length - 1);
+        final start = GameMotion.stagger.inMicroseconds * i / total;
+        final span = GameMotion.enter.inMicroseconds / total;
+        final t = ((wave - start) / span).clamp(0.0, 1.0);
+        final hop = math.sin(math.pi * Curves.easeOutCubic.transform(t));
+        return Offset(0, -metrics.pitch * _hop * hop);
+      }
+    }
+    return Offset.zero;
+  }
 
   final WordHuntCell? anchor;
 
@@ -656,8 +778,16 @@ class _TilesPainter extends CustomPainter {
           missed: missed,
           word: word,
         );
+        final shift = _shiftOf(cell);
         if (look == WordHuntTileLook.word) {
-          _paintWordTile(canvas, metrics, row, col, letter: letters[line[col]]);
+          _paintWordTile(
+            canvas,
+            metrics,
+            row,
+            col,
+            letter: letters[line[col]],
+            shift: shift,
+          );
           continue;
         }
         final face =
@@ -676,6 +806,7 @@ class _TilesPainter extends CustomPainter {
           face: face,
           pressed: look == WordHuntTileLook.selected,
           letter: letters[line[col]],
+          shift: shift,
         );
       }
     }

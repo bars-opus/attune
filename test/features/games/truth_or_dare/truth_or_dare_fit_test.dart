@@ -1,17 +1,13 @@
 import 'package:attune/app/theme/app_theme.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,29 +55,26 @@ void main() {
   group('every play screen fits a small phone, its buttons in reach', () {
     // The truth and the dare as a custom prompt: the author's line under
     // the prompt makes the card its tallest.
-    TruthRevealScreen truth() => const TruthRevealScreen(
-      sessionId: 's1',
-      roundId: 'r3',
-      roundNumber: 3,
-      totalRounds: 10,
-      tone: 'connecting',
-      isPartnerA: true,
-      partnerName: longName,
+    TruthOrDareShellScreen shown(
+      Widget Function() build, {
+      Future<void> Function(WidgetTester)? then,
+    }) => (
+      build: build,
+      overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+      then: then,
+    );
+    final longTruth = truthOrDareRound(
+      id: 'r2',
+      roundNumber: 2,
       questionText: longPrompt,
       isCustom: true,
-      customQuestionId: 'c1',
     );
-    DareRevealScreen dare() => const DareRevealScreen(
-      sessionId: 's1',
-      roundId: 'r3',
-      roundNumber: 3,
-      totalRounds: 10,
-      tone: 'connecting',
-      isPartnerA: true,
-      partnerName: longName,
-      dareText: longPrompt,
+    final longDare = truthOrDareRound(
+      id: 'r2',
+      roundNumber: 2,
+      questionType: 'dare',
+      questionText: longPrompt,
       isCustom: true,
-      customQuestionId: 'c1',
     );
 
     /// A repository whose accept fails, as offline.
@@ -98,10 +91,9 @@ void main() {
       return repository;
     }
 
-    final flips = truthOrDareFlipScreens(partnerName: longName);
     final primary = find.byType(TruthOrDarePrimaryAction);
     final secondary = find.byType(GameSecondaryButton);
-    final promptCard = find.byType(TruthOrDarePromptCard);
+    final promptCard = find.byType(TruthOrDarePaper);
 
     /// Each screen, what is pinned under it (its buttons, and the failure
     /// line above them), and the first thing of its own that must show
@@ -110,34 +102,21 @@ void main() {
       String,
       ({TruthOrDareShellScreen screen, List<Finder> pinned, Finder lead})
     >{
-      'flip_face_down': (
-        screen: flips['flip_face_down']!,
+      'turn_envelopes': (
+        screen: shown(() => playerTurn(partnerName: longName)),
         pinned: const [],
-        lead: find.text('Your turn'),
+        lead: find.text('Choose an envelope'),
       ),
-      'flip_truth': (
-        screen: flips['flip_truth']!,
-        pinned: const [],
-        lead: find.text('TRUTH'),
-      ),
-      'flip_dare': (
-        screen: flips['flip_dare']!,
-        pinned: const [],
-        lead: find.text('DARE'),
-      ),
-      'truth_empty': (
-        screen: (
-          build: truth,
-          overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-          then: null,
+      'turn_truth_empty': (
+        screen: shown(
+          () => playerTurn(partnerName: longName, round: longTruth),
         ),
         pinned: [primary],
         lead: promptCard,
       ),
-      'truth_typed': (
-        screen: (
-          build: truth,
-          overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+      'turn_truth_typed': (
+        screen: shown(
+          () => playerTurn(partnerName: longName, round: longTruth),
           then: (tester) async {
             await tester.enterText(find.byType(TextField), longAnswer);
             await tester.pumpAndSettle();
@@ -148,52 +127,29 @@ void main() {
         // Typing scrolls the field into view: the field is what shows.
         lead: find.byType(TextField),
       ),
-      'dare_swap': (
-        screen: (
-          build: dare,
-          overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-          then: (tester) async {
-            expect(find.text('Swap this for a truth'), findsOneWidget);
-          },
-        ),
+      'turn_dare': (
+        screen: shown(() => playerTurn(partnerName: longName, round: longDare)),
         pinned: [primary],
         lead: promptCard,
       ),
-      'dare_used': (
-        screen: (
-          build: dare,
-          overrides:
-              () => roundOverrides(FakeTruthOrDareRoundCalls(skipsUsed: 1)),
-          then: (tester) async {
-            expect(
-              find.text('You have used your swap for this game.'),
-              findsOneWidget,
-            );
-          },
-        ),
-        pinned: [primary],
-        lead: promptCard,
+      'watching_choosing': (
+        screen: shown(() => watcherTurn(partnerName: longName)),
+        pinned: const [],
+        lead: find.textContaining(longName),
       ),
-      'watching': (
-        screen: (
-          build:
-              () => const PartnerWatchingScreen(
-                sessionId: 's1',
-                roundId: 'r3',
-                roundNumber: 3,
-                totalRounds: 10,
-                tone: 'connecting',
-                isPartnerA: true,
-                partnerName: longName,
-                questionType: 'truth',
-                content: longPrompt,
-                hasAnswered: false,
-              ),
-          overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-          then: null,
+      'watching_truth': (
+        screen: shown(
+          () => watcherTurn(
+            partnerName: longName,
+            round: truthOrDareRound(
+              questionText: longPrompt,
+              activePartnerId: 'user-b',
+              isCustom: true,
+            ),
+          ),
         ),
         pinned: const [],
-        lead: find.text("$longName's turn"),
+        lead: promptCard,
       ),
       'result_truth': (
         screen: routerScreen(
@@ -202,24 +158,6 @@ void main() {
           rounds: [finishedRound(questionText: longPrompt, answer: longAnswer)],
         ),
         pinned: [primary],
-        lead: promptCard,
-      ),
-      'result_dare_self': (
-        screen: routerScreen(
-          truthOrDareSession(),
-          partnerName: longName,
-          rounds: [
-            finishedRound(
-              questionType: 'dare',
-              questionText: longPrompt,
-              activePartnerId: 'user-a',
-              answer: 'completed',
-            ),
-          ],
-        ),
-        // The player who did the dare waits while the partner reads it:
-        // no button, the line saying so (final review, F3).
-        pinned: [find.text('$longName is reading it.')],
         lead: promptCard,
       ),
       'end': (
@@ -301,11 +239,11 @@ void main() {
       ),
       'partner_up': (
         screen: routerScreen(
-          truthOrDareSession(initiatorId: 'user-b'),
+          truthOrDareSession(),
           partnerName: longName,
         ),
         pinned: const [],
-        lead: find.text('$longName is up'),
+        lead: find.textContaining('is choosing'),
       ),
     };
 
@@ -339,9 +277,6 @@ void main() {
       ]) {
         for (final textScale in [1.0, 1.3]) {
           for (final MapEntry(key: name, value: fit) in cases.entries) {
-            // truth_or_dare_flip_test's own fit covers the card face down
-            // on 320x568 at 1.0 and 1.3, under both themes.
-            if (name == 'flip_face_down' && surface == small) continue;
             final margin = textScale > 1;
             final breaks = margin ? marginOnly['$name@$surfaceName'] : null;
             testWidgets('$name fits $surfaceName at text ${textScale}x'
@@ -373,19 +308,6 @@ void main() {
                 pinned: fit.pinned,
                 lead: fit.lead,
               );
-
-              // The card of a flip is whole on screen, not under the
-              // edge: it is the thing to tap.
-              if (name.startsWith('flip')) {
-                final card = tester.getRect(
-                  find.descendant(
-                    of: find.byType(CardFlipScreen),
-                    matching: find.byType(GameTile),
-                  ),
-                );
-                expect(card.top, greaterThanOrEqualTo(0));
-                expect(card.bottom, lessThanOrEqualTo(surface.height));
-              }
             }, skip: breaks != null);
           }
         }
@@ -404,16 +326,12 @@ void main() {
       expect(
         screens.keys.toSet(),
         equals({
-          'flip_face_down',
-          'flip_truth',
-          'flip_dare',
-          'truth',
-          'truth_empty',
-          'dare',
-          'dare_swapped',
-          'watching',
+          'turn_envelopes',
+          'turn_truth',
+          'turn_dare',
+          'watching_choosing',
+          'watching_dare',
           'result_truth',
-          'result_dare_self',
           'end',
           'invitation',
           'invitation_intimate',

@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:attune/core/ui/motion/shimmer.dart';
+import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:attune/core/utils/animations/animated_scale_fade.dart';
@@ -14,6 +16,7 @@ import 'package:attune/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:attune/features/chat/presentation/widgets/video_message_player.dart';
 import 'package:attune/features/chat/presentation/widgets/resolved_media_url.dart';
 import 'package:attune/features/chat/presentation/widgets/video_message_thumbnail.dart';
+import 'package:attune/features/chat/presentation/widgets/linkified_message_text.dart';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -1021,6 +1024,133 @@ void main() {
 
       expect(find.byType(VideoMessagePlayer), findsNothing);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a photo already on this phone paints from the file on the first frame, '
+    'with no shimmer (owner 2026-12-12)',
+    (tester) async {
+      final dir = Directory.systemTemp.createTempSync('bubble_photo');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/p.jpg')..writeAsBytesSync([0, 1]);
+      const key = 'chat-media/r1/p.jpg';
+      ChatPosterPrewarmer.debugRememberReadyPosterPath(key, file.path);
+      addTearDown(ChatPosterPrewarmer.debugClearReadyPosterPaths);
+      final message = Message(
+        id: 'm1',
+        clientMessageId: 'c1',
+        relationshipId: 'r1',
+        senderId: 'other',
+        content: '',
+        createdAt: DateTime(2026, 8, 16),
+        status: MessageStatus.sent,
+        isMine: false,
+        mediaType: 'image',
+        mediaKey: key,
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: MessageBubble(
+                message: message,
+                conversation: testConversation(),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final paths = [
+        for (final image in tester.widgetList<Image>(find.byType(Image)))
+          if (image.image case ResizeImage(imageProvider: FileImage(:final file)))
+            file.path,
+      ];
+      expect(paths, [file.path]);
+      expect(find.byType(ResolvedMediaUrl), findsNothing);
+      expect(find.byType(Shimmer), findsNothing);
+    },
+  );
+
+  for (final type in ['image', 'video']) {
+    testWidgets(
+      'a $type not yet on this phone waits on its blurred preview '
+      '(owner 2026-12-12)',
+      (tester) async {
+        final message = Message(
+          id: 'm1',
+          clientMessageId: 'c1',
+          relationshipId: 'r1',
+          senderId: 'other',
+          content: '',
+          createdAt: DateTime(2026, 8, 16),
+          status: MessageStatus.sent,
+          isMine: false,
+          mediaType: type,
+          mediaKey: 'chat-media/r1/not-here',
+          mediaBlurhash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj',
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              home: Scaffold(
+                body: MessageBubble(
+                  message: message,
+                  conversation: testConversation(),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        expect(
+          find.byKey(const ValueKey('chat-blur-preview')),
+          findsOneWidget,
+        );
+      },
+    );
+  }
+
+  testWidgets(
+    'a long caption wraps to its video tile, with no gap on the right '
+    '(owner 2026-12-12)',
+    (tester) async {
+      const caption =
+          'A long caption that would run wider than the picture if it were '
+          'left to set the bubble width on its own';
+      final message = Message(
+        id: 'm1',
+        clientMessageId: 'c1',
+        relationshipId: 'r1',
+        senderId: 'other',
+        content: caption,
+        createdAt: DateTime(2026, 8, 16),
+        status: MessageStatus.sent,
+        isMine: false,
+        mediaType: 'video',
+        signedMediaUrl: 'https://example.com/clip.mp4',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MessageBubble(
+              message: message,
+              conversation: testConversation(),
+            ),
+          ),
+        ),
+      );
+
+      final tile = tester.getRect(find.byType(VideoMessageThumbnail));
+      final text = tester.getRect(find.byType(LinkifiedMessageText));
+      expect(tile.width, 220);
+      expect(text.left, moreOrLessEquals(tile.left, epsilon: 0.5));
+      expect(text.right, lessThanOrEqualTo(tile.right + 0.5),
+          reason: 'the caption wraps inside the tile width');
     },
   );
 

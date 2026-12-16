@@ -22,6 +22,13 @@ abstract final class GameStrings {
   static const String needsRelationship =
       'This game unlocks when a relationship is active.';
 
+  // Landing page: how often the two of you have played
+  static String playedTimes(int n) =>
+      n == 1 ? 'Played once' : 'Played $n times';
+  static const String notPlayedYet = 'Not played yet';
+  static String lastPlayedOn(String date) => 'Last played $date';
+  static const String moreGames = 'More games';
+
   // The partner
   /// False for null, empty and the repositories' 'Partner' placeholder:
   /// "Partner" is the stand-in the routers and providers pass when they
@@ -40,7 +47,10 @@ abstract final class GameStrings {
   }
 
   // Hub
-  static const String inPlay = 'In play';
+  /// The games in progress, over their cards.
+  static const String continueTitle = 'Continue';
+  static const String continuePlaying = 'Continue playing';
+  static const String previouslyPlayed = 'Previously played';
   static const String playTogether = 'Play together';
   static String playWith(String name) => 'Play with $name';
   static String comingSoonNamed(String title) => '$title, coming soon';
@@ -56,6 +66,8 @@ abstract final class GameStrings {
   static const String support = 'Support';
   static const String soundEffects = 'Sound effects';
   static const String soundEffectsHint = 'Taps, reveals and wins';
+  static const String music = 'Music';
+  static const String musicHint = 'A soft tune while you play';
   static const String haptics = 'Vibration';
   static const String hapticsHint = 'A small tap you can feel';
   static const String reportProblem = 'Report a problem';

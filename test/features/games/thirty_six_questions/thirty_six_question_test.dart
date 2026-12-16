@@ -122,6 +122,7 @@ void main() {
     String locale = 'en',
     ThemeData? theme,
     Size size = phone,
+    bool reduceMotion = true,
   }) async {
     useSurface(tester, size);
     await tester.pumpWidget(
@@ -129,7 +130,7 @@ void main() {
         router(),
         prefs: await testPrefs(stored ?? seenCoach),
         sound: sound,
-        reduceMotion: true,
+        reduceMotion: reduceMotion,
         theme: theme,
         overrides: overrides(partnerName: partnerName, locale: locale),
       ),
@@ -1569,6 +1570,90 @@ void main() {
     });
   });
 
+  group('the card leaving (owner 2026-12-14)', () {
+    final leaving = find.byKey(const Key('thirty-six-card-leaving'));
+
+    testWidgets('an answer sent: the card lifts away over what comes next, '
+        'then is gone', (tester) async {
+      submitAnswers(() => calls.snapshots['s1'] = answered());
+      await pumpRouter(tester, reduceMotion: false);
+      await type(tester);
+      await tester.tap(find.text('Submit answer'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(submitCalls, 1);
+      expect(leaving, findsOneWidget);
+      expect(
+        find.descendant(
+          of: leaving,
+          matching: find.byType(ThirtySixQuestionCard),
+        ),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(leaving, findsNothing);
+    });
+
+    testWidgets('a skip: the old question lifts away too', (tester) async {
+      skipAnswers(() => calls.snapshots['s1'] = skipped());
+      await pumpRouter(tester, reduceMotion: false);
+      await skipAndConfirm(tester);
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(skipCalls, 1);
+      expect(leaving, findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(leaving, findsNothing);
+    });
+
+    testWidgets('an answer that could not be sent stays put', (tester) async {
+      submitAnswers(() => throw Exception('offline'));
+      await pumpRouter(tester, reduceMotion: false);
+      await type(tester);
+      await tester.tap(find.text('Submit answer'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(leaving, findsNothing);
+      }
+    });
+
+    testWidgets('under reduce motion nothing lifts away', (tester) async {
+      submitAnswers(() => calls.snapshots['s1'] = answered());
+      await pumpRouter(tester);
+      await type(tester);
+      await tester.tap(find.text('Submit answer'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(submitCalls, 1);
+      expect(leaving, findsNothing);
+    });
+  });
+
+  testWidgets('the question is laid down as the screen opens '
+      '(owner 2026-12-14)', (tester) async {
+    await pumpRouter(tester);
+    expect(
+      find.ancestor(
+        of: find.byType(ThirtySixQuestionCard),
+        matching: find.byType(ThirtySixLaidDown),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a tap outside the field puts the keyboard away '
+      '(owner 2026-12-14)', (tester) async {
+    await pumpRouter(tester);
+    await tester.tap(field());
+    await tester.pump();
+    bool focused() =>
+        tester.widget<TextField>(field()).focusNode!.hasFocus;
+    expect(focused(), isTrue);
+
+    await tester.tap(find.text('Your answer'));
+    await tester.pump();
+    expect(focused(), isFalse);
+  });
+
   group('the tutorial', () {
     testWidgets('a first-time player is shown how, and can still type', (
       tester,
@@ -1602,6 +1687,14 @@ void main() {
       }
 
       clear('step one');
+      // Under the answer box (owner 2026-12-14), not between it and the
+      // question.
+      expect(
+        tester.getRect(find.byType(GameCoachBubble)).top,
+        greaterThanOrEqualTo(
+          tester.getRect(find.byType(GameAnswerField)).bottom,
+        ),
+      );
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
       expect(find.text(stepTwo), findsOneWidget);

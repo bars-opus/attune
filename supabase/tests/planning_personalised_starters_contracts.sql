@@ -164,7 +164,8 @@ BEGIN
   PERFORM pg_temp.want('S1e family blocks',
     (SELECT string_agg(b.block_type || coalesce(':' || (b.payload ->> 'title'), ''), ',' ORDER BY b.sort_key)
      FROM public.planning_blocks b WHERE b.entry_id = (pg_temp.tpl(v_rel, 'family')).id AND b.deleted_at IS NULL),
-    'checklist:Kids,date:Next appointment,text');
+    -- Who to call after Next appointment (20270110101100).
+    'checklist:Kids,date:Next appointment,contacts:Who to call,text');
   PERFORM pg_temp.want('S1e family style+title',
     (SELECT c.icon || '/' || c.color || '/' || (pg_temp.tpl(v_rel, 'family')).title
      FROM public.planning_categories c WHERE c.id = pg_temp.cat(v_rel, 'family')), 'family/indigo/This term');

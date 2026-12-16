@@ -91,7 +91,14 @@ void main() {
           ...datingHomeOnlyOverrides(account: 'u-rtl'),
         ],
       );
-      await tapInReach(t, find.text('More ways to use Attune'));
+      // The row sits below the Dating block's art now: scroll to it first.
+      await t.scrollUntilVisible(
+        find.text('More ways to use Attune'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      // The row itself: it opens Settings' How you use Attune now (owner
+      // 2026-12-16), whose own goldens cover that screen.
       await t.pumpAndSettle();
     });
   });

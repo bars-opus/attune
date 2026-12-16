@@ -159,8 +159,7 @@ const _todayPaths = <String>[
   '/customTruthOrDareList',
   '/customTruthOrDareCreate',
   '/truthOrDareHistory',
-  '/truthReveal',
-  '/dareReveal',
+  // The envelope game (2026-12-13) removed /truthReveal and /dareReveal.
   '/thirtySixQuestions',
   '/thirtySixJourneyOverview',
   '/communityFeed',

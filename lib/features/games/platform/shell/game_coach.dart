@@ -13,12 +13,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// One thing the tutorial says, and optionally the thing it points at.
 @immutable
 class GameCoachStep {
-  const GameCoachStep({required this.text, this.target});
+  const GameCoachStep({required this.text, this.target, this.ring = true});
 
   final String text;
 
   /// The widget to ring and point at. Null shows the bubble alone.
   final GlobalKey? target;
+
+  /// Whether a ring and its pointing hand are drawn on [target]. False
+  /// draws neither (This or That: a ring across the two cards' heads read
+  /// as a stray box, owner 2026-12-14, and the hand is the ring's corner).
+  /// The bubble keeps clear of the target either way.
+  final bool ring;
 }
 
 /// Remembers, per device, which games' tutorials have been seen.
@@ -167,24 +173,27 @@ class _CoachAction extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
+        // The touch target stays 44 high; the pill drawn inside it is
+        // smaller (owner 2026-12-14), as wide as its word.
+        child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-          decoration: BoxDecoration(
-            color: GameTheme.tile,
-            borderRadius: BorderRadius.circular(999),
-          ),
-          // As wide as its word, centred in the 44 px it is given.
           child: Align(
             widthFactor: 1,
             heightFactor: 1,
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: GameTheme.tileInk,
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+              decoration: BoxDecoration(
+                color: GameTheme.tile,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: GameTheme.tileInk,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ),
@@ -421,7 +430,7 @@ class _GameCoachState extends ConsumerState<GameCoach> {
       clipBehavior: Clip.none,
       children: [
         widget.child,
-        if (index != null && rect != null)
+        if (index != null && rect != null && widget.steps[index].ring)
           Positioned.fromRect(
             rect: rect.inflate(5),
             child: IgnorePointer(
@@ -434,7 +443,7 @@ class _GameCoachState extends ConsumerState<GameCoach> {
               ),
             ),
           ),
-        if (index != null && rect != null)
+        if (index != null && rect != null && widget.steps[index].ring)
           // On the target's bottom-right corner, kept whole on the screen:
           // a target at an edge of a small phone would cut it off. The
           // screen, not this widget's area: the hand may hang past a padded

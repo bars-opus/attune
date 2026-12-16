@@ -40,7 +40,7 @@ class ChatError implements Exception {
   /// surfaced to the UI.
   final Object? cause;
 
-  /// 'image' | 'audio' | 'video' | null — only shapes the copy, never the
+  /// 'image' | 'audio' | 'video' | 'file' | null — only shapes the copy, never the
   /// category.
   final String? mediaType;
 
@@ -379,6 +379,8 @@ class ChatError implements Exception {
               return "That voice message is too long to send.";
             case 'video':
               return "That video is too large to send — try a shorter clip.";
+            case 'file':
+              return "That file is larger than 25 MB, so it can't be sent.";
             default:
               return "That photo is too large to send.";
           }
@@ -388,6 +390,8 @@ class ChatError implements Exception {
             return "That voice message could not be sent. Try recording it again.";
           case 'video':
             return "That video could not be sent. Try a different one.";
+          case 'file':
+            return "That file could not be sent. Try a different one.";
           default:
             return "That image could not be sent. Try a different one.";
         }

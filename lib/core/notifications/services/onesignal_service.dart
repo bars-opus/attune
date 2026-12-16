@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/core/config/env.dart';
+import 'package:attune/core/notifications/chat_push_signal.dart';
 import 'package:attune/core/notifications/data/owed_push_release_store.dart';
 import 'package:attune/core/notifications/data/push_subscription_registry.dart';
 import 'package:attune/core/notifications/config/feature/notification_config.dart';
@@ -149,6 +150,9 @@ class OneSignalService implements PushAsker, SignUpPushAsk {
       final relationshipId = chatRelationshipIdForDeliveryAck(additionalData);
       if (relationshipId == null) return;
       if (_ref.read(currentUserProvider) == null) return;
+      // The conversations list refetches on this (2026-12-15): the push can
+      // arrive when the realtime frame did not.
+      _ref.read(chatPushReceivedProvider.notifier).state++;
       final ack =
           _ackChatDelivery ??
           _ref.read(chatRepositoryProvider).markRelationshipDelivered;

@@ -69,6 +69,7 @@ ThirtySixRoundView thirtySixRoundView({
   bool myAnswerRemoved = false,
   String? partnerAnswer,
   bool partnerAnswerRemoved = false,
+  bool revealUnseen = false,
 }) {
   // The server shows the partner's answer only once the round is revealed.
   assert(partnerAnswer == null || bothAnswered);
@@ -85,6 +86,7 @@ ThirtySixRoundView thirtySixRoundView({
         partnerAnswer ??
         (bothAnswered && !partnerAnswerRemoved ? 'Their answer $number' : null),
     partnerAnswerRemoved: partnerAnswerRemoved,
+    revealUnseen: revealUnseen,
   );
 }
 
@@ -100,6 +102,7 @@ ThirtySixChapterSnapshot thirtySixSnapshot({
   String? abandonReason,
   int mine = 0,
   int revealed = 0,
+  Set<int> unseen = const {},
   List<ThirtySixRoundView>? rounds,
 }) {
   return ThirtySixChapterSnapshot(
@@ -117,6 +120,7 @@ ThirtySixChapterSnapshot thirtySixSnapshot({
               number: number,
               bothAnswered: number <= revealed,
               mine: number <= mine,
+              revealUnseen: number <= revealed && unseen.contains(number),
             ),
         ],
   );

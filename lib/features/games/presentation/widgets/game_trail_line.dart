@@ -1,10 +1,10 @@
-import 'package:attune/features/games/platform/game_destinations.dart';
+import 'package:attune/features/games/platform/shell/game_artwork_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// The mark a game card leaves behind when it moves to the other side.
 ///
-/// One line -- icon and name -- so the conversation keeps a record of the
+/// One line -- the game's picture and name -- so the conversation keeps a record of the
 /// back-and-forth. Without it a card that migrates between sides would
 /// erase its own history: the exchange would show only wherever the card
 /// currently sits, as though nobody had replied.
@@ -44,17 +44,19 @@ class GameTrailLine extends StatelessWidget {
     final base = foregroundColor ?? colorScheme.onSurface;
     final muted = base.withValues(alpha: 0.75);
 
-    final icon =
-        gameType == null
-            ? Icons.sports_esports_outlined
-            : (chatGameIconForType(gameType!) ?? Icons.sports_esports_outlined);
+    final gameType = this.gameType;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment:
           isMine ? MainAxisAlignment.end : MainAxisAlignment.start,
       children: [
-        Icon(icon, size: 15.h, color: muted),
+        // The game's own scene, small, as its hub card shows it (owner
+        // 2026-12-11); a plain controller when the game isn't named.
+        if (gameType == null)
+          Icon(Icons.sports_esports_outlined, size: 15.h, color: muted)
+        else
+          GameArtworkTile(gameType: gameType, size: 18.h, radius: 5.h),
         SizedBox(width: 6.w),
         Flexible(
           child: Text(

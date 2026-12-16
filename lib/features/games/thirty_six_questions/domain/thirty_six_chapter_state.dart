@@ -25,6 +25,7 @@ class ThirtySixRoundView {
     this.myAnswerRemoved = false,
     this.partnerAnswer,
     this.partnerAnswerRemoved = false,
+    this.revealUnseen = false,
   });
 
   /// The `game_session_rounds` row's id.
@@ -49,6 +50,11 @@ class ThirtySixRoundView {
   final String? partnerAnswer;
   final bool partnerAnswerRemoved;
 
+  /// Revealed, and the viewer has not seen its reveal yet (answer ahead,
+  /// 20270113100600): it revealed while they were on a later question.
+  /// False when that could not be read, so nothing replays.
+  final bool revealUnseen;
+
   /// The viewer has done their part: an answer of theirs not removed, or a
   /// round already revealed.
   ///
@@ -69,7 +75,8 @@ class ThirtySixRoundView {
       other.myAnswer == myAnswer &&
       other.myAnswerRemoved == myAnswerRemoved &&
       other.partnerAnswer == partnerAnswer &&
-      other.partnerAnswerRemoved == partnerAnswerRemoved;
+      other.partnerAnswerRemoved == partnerAnswerRemoved &&
+      other.revealUnseen == revealUnseen;
 
   @override
   int get hashCode => Object.hash(
@@ -82,6 +89,7 @@ class ThirtySixRoundView {
     myAnswerRemoved,
     partnerAnswer,
     partnerAnswerRemoved,
+    revealUnseen,
   );
 
   @override
@@ -114,6 +122,10 @@ class ThirtySixChapterSnapshot {
     required List<Map<String, dynamic>> rounds,
     required List<Map<String, dynamic>> answers,
     required String viewerId,
+
+    /// The revealed rounds the viewer has seen (`thirty_six_play_state`);
+    /// null when that could not be read.
+    Set<String>? seenRoundIds,
   }) {
     final mine = <String, Map<String, dynamic>>{};
     final theirs = <String, Map<String, dynamic>>{};
@@ -150,6 +162,10 @@ class ThirtySixChapterSnapshot {
                   ? null
                   : partner['answer_text'] as String?,
           partnerAnswerRemoved: partnerRemoved,
+          revealUnseen:
+              bothAnswered &&
+              seenRoundIds != null &&
+              !seenRoundIds.contains(id),
         ),
       );
     }
@@ -215,6 +231,17 @@ class ThirtySixChapterSnapshot {
 
   bool get anyRevealed => rounds.any((r) => r.bothAnswered);
 
+  /// The first revealed round the viewer has not seen yet, by number.
+  ThirtySixRoundView? get unseenReveal {
+    for (final round in rounds) {
+      if (round.revealUnseen) return round;
+    }
+    return null;
+  }
+
+  /// How many revealed rounds wait to be read.
+  int get unseenRevealCount => rounds.where((r) => r.revealUnseen).length;
+
   /// Not empty, and every round revealed.
   bool get allRevealed =>
       rounds.isNotEmpty && rounds.every((r) => r.bothAnswered);
@@ -225,25 +252,67 @@ class ThirtySixChapterSnapshot {
 /// just answered and are looking at.
 @immutable
 class ThirtySixVisit {
-  const ThirtySixVisit({this.begun = false, this.lookingAtRoundId});
+  const ThirtySixVisit({
+    this.begun = false,
+    this.lookingAtRoundId,
+    this.readRoundIds = const {},
+    this.writingRoundId,
+  });
 
   final bool begun;
   final String? lookingAtRoundId;
 
-  ThirtySixVisit began() =>
-      ThirtySixVisit(begun: true, lookingAtRoundId: lookingAtRoundId);
+  /// The question on screen (answer ahead): while it is unanswered, a round
+  /// revealing meanwhile does not replace it.
+  final String? writingRoundId;
 
-  ThirtySixVisit lookingAt(String? roundId) =>
-      ThirtySixVisit(begun: begun, lookingAtRoundId: roundId);
+  /// Reveals read on this visit (answer ahead): not shown again while the
+  /// chapter read still calls them unseen.
+  final Set<String> readRoundIds;
+
+  ThirtySixVisit began() => ThirtySixVisit(
+    begun: true,
+    lookingAtRoundId: lookingAtRoundId,
+    readRoundIds: readRoundIds,
+    writingRoundId: writingRoundId,
+  );
+
+  ThirtySixVisit lookingAt(String? roundId) => ThirtySixVisit(
+    begun: begun,
+    lookingAtRoundId: roundId,
+    readRoundIds: readRoundIds,
+    writingRoundId: writingRoundId,
+  );
+
+  ThirtySixVisit read(String roundId) => ThirtySixVisit(
+    begun: begun,
+    lookingAtRoundId: lookingAtRoundId,
+    readRoundIds: {...readRoundIds, roundId},
+    writingRoundId: writingRoundId,
+  );
+
+  ThirtySixVisit writing(String? roundId) => ThirtySixVisit(
+    begun: begun,
+    lookingAtRoundId: lookingAtRoundId,
+    readRoundIds: readRoundIds,
+    writingRoundId: roundId,
+  );
 
   @override
   bool operator ==(Object other) =>
       other is ThirtySixVisit &&
       other.begun == begun &&
-      other.lookingAtRoundId == lookingAtRoundId;
+      other.lookingAtRoundId == lookingAtRoundId &&
+      other.writingRoundId == writingRoundId &&
+      setEquals(other.readRoundIds, readRoundIds);
 
   @override
-  int get hashCode => Object.hash(begun, lookingAtRoundId);
+  int get hashCode => Object.hash(
+    begun,
+    lookingAtRoundId,
+    writingRoundId,
+    Object.hashAllUnordered(readRoundIds),
+  );
 }
 
 enum ThirtySixStepKind {
@@ -300,6 +369,28 @@ ThirtySixStep thirtySixStepFor(
   }
   if (looking != null && looking.answeredByMe) {
     return ThirtySixStep(ThirtySixStepKind.waiting, looking);
+  }
+  // A question on screen is not replaced by a round revealing meanwhile:
+  // that reveal waits until the answer is sent (answer ahead). Only the
+  // reveal waits; the chapter still decides which question is open.
+  final written = chapter.round(visit.writingRoundId);
+  final writing =
+      written != null &&
+      !written.answeredByMe &&
+      chapter.status != 'completed';
+  // Answer ahead: a round that revealed while the player was elsewhere is
+  // read on its own screen, in order, before anything else of theirs --
+  // on a closed chapter too: the slower partner's last answer closes it,
+  // and the faster one still reads those reveals one at a time.
+  ThirtySixRoundView? unseen;
+  for (final round in chapter.rounds) {
+    if (round.revealUnseen && !visit.readRoundIds.contains(round.id)) {
+      unseen = round;
+      break;
+    }
+  }
+  if (unseen != null && !writing) {
+    return ThirtySixStep(ThirtySixStepKind.reveal, unseen);
   }
   if (chapter.status == 'completed' || chapter.allRevealed) {
     return const ThirtySixStep(ThirtySixStepKind.completion);
@@ -411,6 +502,17 @@ GameLandingState thirtySixLandingState(
     return state(
       GameLandingStatus.invited,
       open.rounds.isEmpty ? chapter : '$chapter · $total questions',
+    );
+  }
+  // Answer ahead: answers that revealed while the viewer was elsewhere are
+  // read first.
+  final toRead = open.unseenRevealCount;
+  if (toRead > 0) {
+    return state(
+      GameLandingStatus.yourTurn,
+      toRead == 1
+          ? '$chapter · 1 answer to read'
+          : '$chapter · $toRead answers to read',
     );
   }
   final question = open.openRound;

@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -126,13 +127,10 @@ class _PickTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = ThisOrThatPalette.of(context);
     // The side each picked, where the router says; otherwise yours is
     // THIS and theirs THAT, as they always were here.
-    Color face(String key, String fallback) =>
-        (pick[key] as String? ?? fallback) == 'b'
-            ? palette.thatColor
-            : palette.thisColor;
+    String side(String key, String fallback) =>
+        pick[key] as String? ?? fallback;
 
     return GameTile(
       key: const ValueKey('this-or-that-end-pick'),
@@ -158,95 +156,28 @@ class _PickTile extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: _Pick(
-                    key: const ValueKey('this-or-that-end-pick-you'),
-                    owner: 'You',
-                    text: _text('answer_a_text'),
-                    emoji: _text('answer_a_emoji'),
-                    face: face('answer_a', 'a'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _Pick(
-                    key: const ValueKey('this-or-that-end-pick-partner'),
-                    owner: partner,
-                    text: _text('answer_b_text'),
-                    emoji: _text('answer_b_emoji'),
-                    face: face('answer_b', 'b'),
-                  ),
-                ),
-              ],
+          // Each pick on the game's playing card, on the side its player
+          // chose (owner 2026-12-13).
+          ThisOrThatCardRow(
+            gap: 10,
+            maxCardHeight: 170,
+            captionColor: GameTheme.tileInk,
+            left: ThisOrThatCardPick(
+              key: const ValueKey('this-or-that-end-pick-you'),
+              owner: 'You',
+              side: side('answer_a', 'a'),
+              answer: _text('answer_a_text'),
+              emoji: _text('answer_a_emoji'),
+            ),
+            right: ThisOrThatCardPick(
+              key: const ValueKey('this-or-that-end-pick-partner'),
+              owner: partner,
+              side: side('answer_b', 'b'),
+              answer: _text('answer_b_text'),
+              emoji: _text('answer_b_emoji'),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// One player's pick, captioned with whose it is.
-class _Pick extends StatelessWidget {
-  const _Pick({
-    super.key,
-    required this.owner,
-    required this.text,
-    required this.emoji,
-    required this.face,
-  });
-
-  final String owner;
-  final String text;
-  final String emoji;
-  final Color face;
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = ThisOrThatPalette.of(context).inkOn(face);
-    return Semantics(
-      container: true,
-      label: '$owner: $text',
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: face,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                owner.toUpperCase(),
-                maxLines: 2,
-                style: TextStyle(
-                  color: ink,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.2,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: 4),
-              // Wraps in full: a long pick is the point of the tile.
-              Text(
-                '$emoji $text'.trim(),
-                style: TextStyle(
-                  color: ink,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

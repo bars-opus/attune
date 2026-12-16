@@ -2,7 +2,7 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/question_source_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/question_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,14 +44,6 @@ void main() {
     when(
       () => repository.sendReminder(any(), any()),
     ).thenAnswer((_) async => true);
-    when(
-      () => repository.prepareNextRound(
-        sessionId: any(named: 'sessionId'),
-        roundNumber: any(named: 'roundNumber'),
-        source: any(named: 'source'),
-        customOwnerId: any(named: 'customOwnerId'),
-      ),
-    ).thenAnswer((_) async => false);
   });
 
   /// Pumps [screen] on a device that remembers [stored], runs [act], and
@@ -87,32 +79,28 @@ void main() {
 
   WaitingScreen waiting() => WaitingScreen(
     sessionId: 'session-1',
+    totalRounds: 10,
+    partnerName: 'Ama',
+    // Long enough ago that the nudge is offered.
+    lockedAt: DateTime.now().subtract(const Duration(hours: 3)),
+  );
+
+  // All at once (owner 2026-12-13): a pick is made on the question; the
+  // waiting screen has no change-pick and there is no next-card chooser.
+  QuestionScreen question() => QuestionScreen(
     roundId: 'round-3',
     questionText: 'Friday night: stay in or go out?',
-    userChoice: 'a',
-    userChoiceText: 'Stay in',
-    userChoiceEmoji: '🛋️',
     optionA: 'Stay in',
     optionB: 'Go out',
     emojiA: '🛋️',
     emojiB: '✨',
     roundNumber: 3,
     totalRounds: 10,
-    isPartnerA: true,
+    tone: 'playful',
     partnerName: 'Ama',
-    // Long enough ago that the nudge is offered.
-    answeredAt: DateTime.now().subtract(const Duration(hours: 3)),
-  );
-
-  const chooser = QuestionSourceScreen(
-    sessionId: 'session-1',
-    nextRound: 4,
-    totalRounds: 10,
-    isChooser: true,
-    chooserName: 'You',
-    currentUserId: 'user-a',
-    partnerUserId: 'user-b',
-    partnerName: 'Ama',
+    picked: null,
+    onPick: (_) {},
+    partnerLockedIn: false,
   );
 
   /// Each site, and what it produced before it was routed through the
@@ -125,14 +113,10 @@ void main() {
       _Felt before,
     })
   >{
-    'changing a pick on the waiting screen': (
-      screen: waiting,
+    'picking a card on a question': (
+      screen: question,
       act: (tester) async {
-        await tester.tap(find.text('Change my pick'));
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Go out'));
-        await tester.tap(find.text('Go out'));
-        await tester.pump();
+        await tester.tap(find.byKey(const Key('tot-card-b')));
         await tester.pump();
       },
       before: (sounds: [AppSound.gameTap], selection: 1, light: 0, medium: 0),
@@ -148,19 +132,10 @@ void main() {
       },
       before: (sounds: const [], selection: 0, light: 1, medium: 0),
     ),
-    'choosing the next card': (
-      screen: () => chooser,
-      act: (tester) async {
-        await tester.tap(find.text('Preset deck'));
-        await tester.pump();
-        await tester.pump();
-      },
-      before: (sounds: [AppSound.gameTap], selection: 1, light: 0, medium: 0),
-    ),
   };
 
-  test('the three sites are each checked below', () {
-    expect(sites, hasLength(3));
+  test('the two sites are each checked below', () {
+    expect(sites, hasLength(2));
     expect(_switches, hasLength(3));
   });
 

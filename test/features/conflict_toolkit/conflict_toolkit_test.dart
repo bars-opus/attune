@@ -4,7 +4,15 @@
 // nothing anywhere that counts or records who used what.
 import 'dart:io';
 
+import 'package:attune/app/documentations/user_manual/data/hard_moment_docs.dart';
+import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
+import 'package:attune/core/widgets/line_with_read_more.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/conflict_toolkit/data/pause_service.dart';
 import 'package:attune/features/conflict_toolkit/data/pause_timer_store.dart';
@@ -47,7 +55,11 @@ Widget _app(Widget child, {List<Override> overrides = const []}) =>
       overrides: overrides,
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: Scaffold(body: child)),
+        builder: (_, __) => MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: child),
+        ),
       ),
     );
 
@@ -229,11 +241,50 @@ void main() {
       ]) {
         expect(find.text(t), findsOneWidget);
       }
+      // One flat card around all four, with dividers between them; More is
+      // the app's white circle button (owner 2026-12-16).
+      final card = find.byType(CardInkWell);
+      expect(card, findsOneWidget);
+      expect(tester.widget<CardInkWell>(card).elevation, 0);
+      // The sheet option cards' vertical padding (owner 2026-12-16).
+      expect(
+        tester.widget<CardInkWell>(card).padding,
+        EdgeInsets.symmetric(horizontal: Spacing.md.w, vertical: Spacing.lg.h),
+      );
+      expect(
+        find.textContaining(
+          'Each one only fills your message text field. Nothing sends by itself.',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+      for (final t in ['Take a pause', 'Repair', 'Help me apologise', 'Start a conversation']) {
+        expect(find.descendant(of: card, matching: find.text(t)), findsOneWidget);
+      }
+      final rows = tester.widgetList<InfoRowWidget>(find.byType(InfoRowWidget)).toList();
+      expect(rows.map((r) => r.showDivider), [true, true, true, false]);
+      expect(find.byType(CircleIconButton), findsOneWidget);
       await tester.tap(find.byTooltip('More'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('A trained outside perspective'));
       await tester.pumpAndSettle();
       expect(find.byType(OutsidePerspectiveScreen), findsOneWidget);
+    });
+
+    testWidgets('Read more, on its own line, opens the In a hard moment '
+        'manual (owner 2026-12-16)', (tester) async {
+      _tallView(tester);
+      final result = ValueNotifier<HardMomentAction?>(null);
+      await tester.pumpWidget(_app(_Opener(showHardMomentSheet, result)));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LineWithReadMore), findsOneWidget);
+      expect(tester.widget<LineWithReadMore>(find.byType(LineWithReadMore)).ownLine, isTrue);
+      await tester.tapOnText(find.textRange.ofSubstring('Read more'));
+      await tester.pumpAndSettle();
+      final doc = tester.widget<DocumentationTabView>(find.byType(DocumentationTabView));
+      expect(doc.module, isA<HardMomentDocs>());
+      expect(result.value, isNull, reason: 'Read more picks no tool');
     });
 
     testWidgets('a pause sends the chosen variant, once', (tester) async {
@@ -252,7 +303,10 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
       expect(find.text('Take a pause'), findsOneWidget);
-      expect(find.text('Only you see the timer.'), findsOneWidget);
+      expect(
+        find.textContaining('Only you see the timer.', findRichText: true),
+        findsOneWidget,
+      );
       await tester.tap(find.text(kPauseTexts[3]!));
       await tester.pump();
       await tester.tap(find.text('Send'));
@@ -378,6 +432,75 @@ void main() {
         result.value,
         'When we rush mornings, I feel tense. I need some rest.',
       );
+    });
+
+    // Owner 2026-12-16.
+    testWidgets('the conversation start is 750 tall, and a tap outside a '
+        'field puts the keyboard away', (tester) async {
+      _tallView(tester);
+      final result = ValueNotifier<String?>(null);
+      await tester.pumpWidget(
+        _app(_Opener(showStartConversationSheet, result)),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byType(StartConversationSheet)).height,
+        moreOrLessEquals(750.h, epsilon: 0.5),
+      );
+      bool focused() => tester
+          .widget<EditableText>(
+            find.descendant(
+              of: find.byKey(const Key('start-observation')),
+              matching: find.byType(EditableText),
+            ),
+          )
+          .focusNode
+          .hasFocus;
+      await tester.tap(find.byKey(const Key('start-observation')));
+      await tester.pump();
+      expect(focused(), isTrue);
+      await tester.tap(find.text('What I need'));
+      await tester.pump();
+      expect(focused(), isFalse);
+    });
+
+    testWidgets('every hard-moment sheet has More as the app\'s circle '
+        'button (owner 2026-12-16)', (tester) async {
+      _tallView(tester);
+      for (final open in <Future<Object?> Function(BuildContext)>[
+        showStartConversationSheet,
+        showApologySheet,
+        showRepairTray,
+        (c) => showPauseSheet(c, onSend: (_, __) async {}),
+        showHardMomentSheet,
+      ]) {
+        final result = ValueNotifier<Object?>(null);
+        await tester.pumpWidget(_app(_Opener(open, result)));
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        expect(find.byType(CircleIconButton), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('Take a pause has Read more on its own line, opening the '
+        'In a hard moment manual (owner 2026-12-16)', (tester) async {
+      _tallView(tester);
+      final result = ValueNotifier<bool?>(null);
+      await tester.pumpWidget(
+        _app(_Opener((c) => showPauseSheet(c, onSend: (_, __) async {}), result)),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<LineWithReadMore>(find.byType(LineWithReadMore)).ownLine, isTrue);
+      await tester.tapOnText(find.textRange.ofSubstring('Read more'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<DocumentationTabView>(find.byType(DocumentationTabView)).module,
+        isA<HardMomentDocs>(),
+      );
+      expect(result.value, isNull, reason: 'nothing sent');
     });
   });
 

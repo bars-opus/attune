@@ -392,7 +392,7 @@ class _RelationshipSpaceScreenState
       YourSpaceSection(
         extraRows: [
           // W3c: J3 on the Relationship space too.
-          const JournalReminderRow(),
+          JournalReminderRow(divider: link == LinkState.afterEnding),
           // After the window only (§3.8; never inside it, 09 P15).
           if (link == LinkState.afterEnding) MoreWaysRow(home: widget.home),
         ],
@@ -518,12 +518,14 @@ class _WhileYouWait extends StatelessWidget {
               title: loc.flow_waitWriteNote,
               subtitle: '',
               icon: Icons.edit_note_outlined,
+              padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
               onTap: () => context.pushNamed('reflectionJournal'),
             ),
             SpaceRow(
               title: loc.flow_waitQuiz,
               subtitle: '',
               icon: Icons.psychology_outlined,
+              padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
               onTap: () => context.pushNamed('quizEntry', extra: 'attachment'),
             ),
           ],

@@ -81,3 +81,13 @@ verify_jwt = false
 # Subscriptions phase 2: the signed-in caller re-syncs only themselves.
 [functions.subscription-refresh]
 verify_jwt = true
+
+# Chess phase 2: the referee. A signed-in player proposes a move; the
+# service role reads and writes (chess_move_context, chess_apply_move).
+[functions.chess-move]
+verify_jwt = true
+
+# Pool: the referee. A signed-in player sends a shot and its recording; the
+# service role reads and writes (pool_shot_context, pool_apply_shot).
+[functions.pool-shot]
+verify_jwt = true

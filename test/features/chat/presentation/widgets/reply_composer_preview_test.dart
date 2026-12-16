@@ -1,4 +1,9 @@
+import 'dart:io';
+
 import 'package:attune/app/theme/chat_color_scheme.dart';
+import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_plan_card.dart';
+import 'package:attune/features/chat/presentation/widgets/reply_media_thumb.dart';
 import 'package:attune/features/chat/presentation/widgets/reply_composer_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +16,45 @@ void main() {
       ),
     );
   }
+
+  // Owner 2026-12-11: replying to a shared plan shows its category icon
+  // on its colour, not the plain plan icon.
+  testWidgets('a plan reply shows its category icon', (tester) async {
+    await tester.pumpWidget(
+      harness(
+        ReplyComposerPreview(
+          quotedText: 'Dubai',
+          kind: ReplyPreviewKind.plan,
+          planCard: const {
+            'title': 'Dubai',
+            'category_icon': 'plane',
+            'category_color': 'blue',
+          },
+          onClose: () {},
+        ),
+      ),
+    );
+
+    expect(find.byType(ReplyPlanIcon), findsOneWidget);
+    expect(find.byIcon(Icons.event_note_outlined), findsNothing);
+  });
+
+  testWidgets('a plan reply with no card keeps the plain plan icon', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      harness(
+        ReplyComposerPreview(
+          quotedText: 'Dubai',
+          kind: ReplyPreviewKind.plan,
+          onClose: () {},
+        ),
+      ),
+    );
+
+    expect(find.byType(ReplyPlanIcon), findsNothing);
+    expect(find.byIcon(Icons.event_note_outlined), findsOneWidget);
+  });
 
   testWidgets('renders as an immediately settled flight destination', (
     tester,
@@ -184,6 +228,110 @@ void main() {
     expect(find.byIcon(Icons.mic_none_rounded), findsNothing);
   });
 
+  testWidgets('replying to a photo shows the photo, not the photo icon '
+      '(owner 2026-12-11)', (tester) async {
+    // A 1×1 PNG on disk: the photo while it's still on its way out.
+    final dir = Directory.systemTemp.createTempSync('reply_photo');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/p.png')..writeAsBytesSync(_png);
+    final photo = Message(
+      id: 'p1',
+      clientMessageId: 'cp1',
+      relationshipId: 'r1',
+      senderId: 'me',
+      content: '',
+      createdAt: DateTime(2026, 12, 11),
+      status: MessageStatus.sent,
+      isMine: true,
+      mediaType: 'image',
+      localMediaPath: file.path,
+    );
+    await tester.pumpWidget(
+      harness(
+        ReplyComposerPreview(
+          quotedText: 'Photo',
+          kind: ReplyPreviewKind.image,
+          photo: photo,
+          onClose: () {},
+        ),
+      ),
+    );
+    expect(find.byType(ReplyMediaThumb), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ReplyMediaThumb),
+        matching: find.byType(Image),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.image_outlined), findsNothing);
+  });
+
+  testWidgets('replying to a video shows its poster with a play mark', (
+    tester,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('reply_poster');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final poster = File('${dir.path}/poster.png')..writeAsBytesSync(_png);
+    final video = Message(
+      id: 'v1',
+      clientMessageId: 'cv1',
+      relationshipId: 'r1',
+      senderId: 'me',
+      content: '',
+      createdAt: DateTime(2026, 12, 11),
+      status: MessageStatus.sent,
+      isMine: true,
+      mediaType: 'video',
+      localThumbnailPath: poster.path,
+    );
+    expect(ReplyMediaThumb.canShow(video), isTrue);
+    await tester.pumpWidget(
+      harness(
+        ReplyComposerPreview(
+          quotedText: 'Video',
+          kind: ReplyPreviewKind.video,
+          photo: video,
+          onClose: () {},
+        ),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(ReplyMediaThumb),
+        matching: find.byType(Image),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(ReplyMediaThumb),
+        matching: find.byIcon(Icons.play_arrow_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.videocam_outlined), findsNothing);
+  });
+
+  test('a view-once video or a streak is never previewed', () {
+    Message m({required String type, bool viewOnce = false}) => Message(
+      id: 'x',
+      clientMessageId: 'cx',
+      relationshipId: 'r1',
+      senderId: 'me',
+      content: '',
+      createdAt: DateTime(2026, 12, 11),
+      status: MessageStatus.sent,
+      isMine: true,
+      mediaType: type,
+      isViewOnce: viewOnce,
+    );
+    expect(ReplyMediaThumb.canShow(m(type: 'video', viewOnce: true)), isFalse);
+    expect(ReplyMediaThumb.canShow(m(type: 'streak')), isFalse);
+    expect(ReplyMediaThumb.canShow(m(type: 'audio')), isFalse);
+    expect(ReplyMediaThumb.canShow(m(type: 'image')), isTrue);
+  });
+
   testWidgets('shows the opened streak affordance in reply previews', (
     tester,
   ) async {
@@ -255,3 +403,13 @@ void main() {
     expect(decoration.color, Theme.of(context).chatColors.voiceAccent);
   });
 }
+
+/// A 1×1 PNG.
+const _png = <int>[
+      0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D,
+      0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+      0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00,
+      0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0xF8, 0xCF, 0xC0, 0xF0,
+      0x1F, 0x00, 0x05, 0x00, 0x01, 0xFF, 0x89, 0x99, 0x3D, 0x1D, 0x00, 0x00,
+      0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+    ];

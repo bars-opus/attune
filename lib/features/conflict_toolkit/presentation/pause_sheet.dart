@@ -1,3 +1,4 @@
+import 'package:attune/app/documentations/user_manual/data/hard_moment_docs.dart';
 import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/conflict_toolkit/data/toolkit_texts.dart';
@@ -55,9 +56,16 @@ class _PauseSheetState extends State<PauseSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ToolkitSheetTitle(
+            ToolkitSheetTitle(
               title: 'Take a pause',
               subtitle: 'Only you see the timer.',
+              // What a pause is for and how it works (owner 2026-12-16).
+              onReadMore:
+                  () => BottomSheetUtils.showDocumentationBottomSheet<void>(
+                    context: context,
+                    showButtons: false,
+                    widget: DocumentationTabView(module: HardMomentDocs()),
+                  ),
             ),
             Gap(Spacing.sm.h),
             _PauseChoices(

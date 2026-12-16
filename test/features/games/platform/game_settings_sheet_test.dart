@@ -82,7 +82,30 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Sound effects'), findsOneWidget);
     expect(find.text('Vibration'), findsOneWidget);
-    expect(find.byType(Switch), findsNWidgets(2));
+    expect(find.text('Music'), findsOneWidget);
+    expect(find.byType(Switch), findsNWidgets(3));
+  });
+
+  testWidgets('turning music off is saved, and leaves the others on', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(prefsOf(tester).music, isTrue);
+
+    await tester.tap(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('Music'),
+          matching: find.byType(MergeSemantics),
+        ),
+        matching: find.byType(Switch),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(prefsOf(tester).music, isFalse);
+    expect(prefsOf(tester).sound, isTrue);
+    expect(prefsOf(tester).haptics, isTrue);
   });
 
   testWidgets('turning sound off is saved', (tester) async {
@@ -110,8 +133,10 @@ void main() {
     await open(tester, stored: {GamePrefsNotifier.soundKey: false});
 
     final switches = tester.widgetList<Switch>(find.byType(Switch)).toList();
-    expect(switches, hasLength(2));
+    // Sound effects, Music, Vibration.
+    expect(switches, hasLength(3));
     expect(switches.first.value, isFalse);
+    expect(switches[1].value, isTrue);
     expect(switches.last.value, isTrue);
   });
 

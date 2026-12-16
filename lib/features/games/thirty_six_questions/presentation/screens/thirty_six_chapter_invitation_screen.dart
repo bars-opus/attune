@@ -1,16 +1,16 @@
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
-import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_message.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -196,9 +196,14 @@ class _ThirtySixChapterInvitationScreenState
     final quiet = _write.quiet;
     final description = thirtySixChapterDescription(widget.chapter);
     final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
-    return ThirtySixScaffold(
-      title: 'Game invite',
-      bottom: Column(
+    return GameInviteScreen(
+      definition: thirtySixGame,
+      status: 'Waiting for you',
+      heading:
+          '$partner invited you to ${thirtySixChapterTitle(widget.chapter)}',
+      message: description.isEmpty ? null : description,
+      facts: _chapterFacts,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -220,21 +225,20 @@ class _ThirtySixChapterInvitationScreenState
           ),
         ],
       ),
-      child: GameMessage(
-        icon: Icons.mail_outline_rounded,
-        title:
-            '$partner invited you to ${thirtySixChapterTitle(widget.chapter)}',
-        message: description.isEmpty ? null : description,
-        below: const ThirtySixChapterLength(),
-      ),
     );
   }
 
   Widget _sent(String? partnerName) {
     final quiet = _write.quiet;
-    return ThirtySixScaffold(
-      title: 'Invitation sent',
-      bottom: Column(
+    return GameInviteScreen(
+      definition: thirtySixGame,
+      status: 'Invitation sent',
+      heading: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
+      message:
+          '${thirtySixChapterTitle(widget.chapter)}. This invitation '
+          'expires in 48 hours. You can start answering now.',
+      facts: _chapterFacts,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -251,14 +255,15 @@ class _ThirtySixChapterInvitationScreenState
           ),
         ],
       ),
-      child: GameMessage(
-        icon: Icons.send_rounded,
-        title: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
-        message:
-            '${thirtySixChapterTitle(widget.chapter)}. This invitation '
-            'expires in 48 hours. You can start answering now.',
-        below: const GameWaitingMark(),
-      ),
     );
   }
+
+  /// A chapter's length, as chips: how many questions, how long.
+  static const List<GameInviteFact> _chapterFacts = [
+    (
+      icon: Icons.forum_outlined,
+      label: '$thirtySixQuestionsPerChapter questions',
+    ),
+    (icon: Icons.schedule_rounded, label: 'About 20 minutes'),
+  ];
 }

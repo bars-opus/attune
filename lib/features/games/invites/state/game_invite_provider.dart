@@ -28,6 +28,8 @@ const kInvitableGameTypes = {
   'paint_ball',
   'snakes_and_ladders',
   'word_hunt',
+  'chess',
+  'pool',
 };
 
 final gameInviteClientProvider = Provider<SupabaseClient>(

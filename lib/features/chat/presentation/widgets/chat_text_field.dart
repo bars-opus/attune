@@ -56,6 +56,9 @@ class ChatTextField extends StatefulWidget {
     this.onVoiceMessageRecorded,
     this.onCaptureVideo,
     this.onAttachFile,
+    this.onAttachCamera,
+    this.onSharePlan,
+    this.onShareContact,
     this.onSharePlace,
     this.onSendLongPress,
     this.onOpenGames,
@@ -67,6 +70,7 @@ class ChatTextField extends StatefulWidget {
     this.showCaptureVideo = false,
     this.showGames = false,
     this.gameStaged = false,
+    this.sendWithoutText = false,
     this.aiMode = false,
     this.onAiButtonTap,
     this.enabled = true,
@@ -109,6 +113,16 @@ class ChatTextField extends StatefulWidget {
   /// File attach — placeholder for now, wired into the '+' sheet.
   final VoidCallback? onAttachFile;
 
+  /// The ordinary camera (owner 2026-12-11): a photo or a video sent as a
+  /// normal message, never a streak. Null hides the entry.
+  final VoidCallback? onAttachCamera;
+
+  /// Shares one of the couple's plans (owner 2026-12-11). Null hides it.
+  final VoidCallback? onSharePlan;
+
+  /// Shares a contact card (Contacts phase 1, 2026-12-11). Null hides it.
+  final VoidCallback? onShareContact;
+
   /// Games entry point — placeholder for now, surfaced as its own composer
   /// action rather than hidden inside the attachment sheet.
   final VoidCallback? onOpenGames;
@@ -133,6 +147,11 @@ class ChatTextField extends StatefulWidget {
   /// games icon stays so the choice can be changed, and Send is always
   /// available because there is something to send even with no text.
   final bool gameStaged;
+
+  /// Send is live with no text: something is already being sent and the
+  /// field is only its caption (a plan in ChatCardCaptionSheet, owner
+  /// 2026-12-11). Unlike [gameStaged] nothing else in the composer changes.
+  final bool sendWithoutText;
 
   /// The composer is addressing an AI session rather than the chat
   /// (spec §3.3).
@@ -451,13 +470,28 @@ class _ChatAttachScrim extends StatelessWidget {
         ((actions.length - 1) * gap) +
         closeGap +
         closeSize;
+    // The highest the menu can sit and still fit below the status bar. On a
+    // short screen (landscape, large text, every option on) that is below
+    // the lowest it may sit, and clamp() threw with the bounds crossed: the
+    // menu then sits as low as allowed (owner 2026-12-12).
+    final minBottom = media.padding.bottom + 86.h;
+    final maxBottom = math.max(
+      minBottom,
+      media.size.height - menuHeight - media.padding.top - 32.h,
+    );
     final bottom =
         (media.size.height - anchorRect.top + 18.h)
-            .clamp(
-              media.padding.bottom + 86.h,
-              media.size.height - menuHeight - media.padding.top - 32.h,
-            )
+            .clamp(minBottom, maxBottom)
             .toDouble();
+    final rowsMaxHeight = math.max(
+      0.0,
+      media.size.height -
+          bottom -
+          media.padding.top -
+          16.h -
+          closeGap -
+          closeSize,
+    );
 
     return AnimatedBuilder(
       animation: animation,
@@ -478,19 +512,42 @@ class _ChatAttachScrim extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    for (var index = 0; index < actions.length; index++) ...[
-                      // As Quick actions (owner 2026-12-10): the close
-                      // button grows out of the paperclip, the rows cascade
-                      // up above it, each growing liquid.
-                      _ChatAttachFloatingRow(
-                        action: actions[index],
-                        closing: animation.status == AnimationStatus.reverse,
-                        value: animation.value,
-                        cascadeIndex: actions.length - index,
-                        onTap: () => onAction(actions[index]),
+                    // Room left below the status bar. On a short screen the
+                    // rows scroll there, the ones nearest the paperclip
+                    // showing first; otherwise this is just their height.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: rowsMaxHeight),
+                      child: SingleChildScrollView(
+                        reverse: true,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            for (
+                              var index = 0;
+                              index < actions.length;
+                              index++
+                            ) ...[
+                              // As Quick actions (owner 2026-12-10): the
+                              // close button grows out of the paperclip, the
+                              // rows cascade up above it, each growing
+                              // liquid.
+                              _ChatAttachFloatingRow(
+                                action: actions[index],
+                                closing:
+                                    animation.status ==
+                                    AnimationStatus.reverse,
+                                value: animation.value,
+                                cascadeIndex: actions.length - index,
+                                onTap: () => onAction(actions[index]),
+                              ),
+                              if (index != actions.length - 1)
+                                SizedBox(height: gap),
+                            ],
+                          ],
+                        ),
                       ),
-                      if (index != actions.length - 1) SizedBox(height: gap),
-                    ],
+                    ),
                     SizedBox(height: closeGap),
                     _ChatAttachCloseButton(
                       value: animation.value,
@@ -907,9 +964,12 @@ class _ChatTextFieldState extends State<ChatTextField>
     }
   }
 
+  /// Send works with an empty field: a staged game, or a caption screen.
+  bool get _sendableEmpty => widget.gameStaged || widget.sendWithoutText;
+
   void _handleSend() {
     // A staged game is sendable on its own: the caption is optional.
-    if (!(widget.enabled && (_hasText || widget.gameStaged))) return;
+    if (!(widget.enabled && (_hasText || _sendableEmpty))) return;
     final focusNode = widget.focusNode;
     final retainComposerFocus = focusNode?.hasFocus ?? false;
     setState(() => _sendPulse++);
@@ -939,23 +999,43 @@ class _ChatTextFieldState extends State<ChatTextField>
 
   List<_ChatAttachAction> _attachActions() {
     return [
-      if (widget.showAttachImage)
+      // One entry for both (owner 2026-12-11): the phone's own gallery,
+      // photos and videos together, several at once, as WhatsApp and
+      // iMessage have it. The chat decides what may be picked.
+      if (widget.showAttachImage || widget.showAttachVideo)
         _ChatAttachAction(
-          title: 'Photos',
-          icon: Icons.photo_outlined,
-          onTap: widget.onAttachImage,
+          title: 'Photos & videos',
+          icon: Icons.photo_library_outlined,
+          onTap:
+              widget.showAttachImage
+                  ? widget.onAttachImage
+                  : widget.onAttachVideo,
         ),
-      if (widget.showAttachVideo)
+      if (widget.onAttachCamera != null)
         _ChatAttachAction(
-          title: 'Video',
-          icon: Icons.videocam_outlined,
-          onTap: widget.onAttachVideo,
+          title: 'Camera',
+          icon: Icons.photo_camera_outlined,
+          onTap: widget.onAttachCamera,
         ),
       if (widget.onAttachFile != null)
         _ChatAttachAction(
-          title: 'Files',
+          // Documents, not Files (owner 2026-12-12): it takes documents
+          // only (PDF, Word, Excel, PowerPoint, text, CSV), as WhatsApp's.
+          title: 'Documents',
           icon: Icons.insert_drive_file_outlined,
           onTap: widget.onAttachFile,
+        ),
+      if (widget.onSharePlan != null)
+        _ChatAttachAction(
+          title: 'Plans',
+          icon: Icons.event_note_outlined,
+          onTap: widget.onSharePlan,
+        ),
+      if (widget.onShareContact != null)
+        _ChatAttachAction(
+          title: 'Contact',
+          icon: Icons.person_outline,
+          onTap: widget.onShareContact,
         ),
       _ChatAttachAction(
         title: 'Location',
@@ -1383,7 +1463,13 @@ class _ChatTextFieldState extends State<ChatTextField>
         !widget.aiMode &&
         (widget.showAttachImage ||
             widget.showAttachVideo ||
-            widget.onAttachFile != null);
+            widget.onAttachCamera != null ||
+            widget.onSharePlan != null ||
+            widget.onShareContact != null ||
+            widget.onAttachFile != null ||
+            // Location is always in the sheet: with every other entry
+            // switched off, the paperclip still leads to it.
+            widget.onSharePlace != null);
     final colorScheme = Theme.of(context).colorScheme;
 
     // Extracted so the recording composer can place the SAME mic
@@ -1725,7 +1811,7 @@ class _ChatTextFieldState extends State<ChatTextField>
           // nothing to press would be a dead end.
           if (!_hasText &&
               widget.showVoiceMessage &&
-              !widget.gameStaged &&
+              !_sendableEmpty &&
               !widget.aiMode)
             _ComposerSatelliteSurface(enabled: widget.enabled, child: micSlot)
           // `|| widget.aiMode` so the trailing slot is never empty once
@@ -1734,24 +1820,24 @@ class _ChatTextFieldState extends State<ChatTextField>
           // leave a 48pt hole beside the pill. Send is drawn disabled
           // there, the state this satellite already models.
           else if (_hasText ||
-              widget.gameStaged ||
+              _sendableEmpty ||
               widget.aiMode ||
               !widget.showVoiceMessage)
             ComposerSatellite(
               icon: null,
               onTap:
-                  widget.enabled && (_hasText || widget.gameStaged)
+                  widget.enabled && (_hasText || _sendableEmpty)
                       ? _handleSend
                       : null,
               onLongPress: widget.enabled ? widget.onSendLongPress : null,
               tooltip:
                   widget.gameStaged ? 'Send game invitation' : 'Send message',
               fillColor:
-                  _hasText || widget.gameStaged
+                  _hasText || _sendableEmpty
                       ? widget.sendButtonColor ?? colorScheme.primary
                       : Theme.of(context).chatControlSurface,
               iconColor:
-                  _hasText || widget.gameStaged
+                  _hasText || _sendableEmpty
                       ? widget.onSendButtonColor ?? colorScheme.onPrimary
                       : _composerIconColor(colorScheme),
               child: IconCrossfade(

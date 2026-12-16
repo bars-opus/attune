@@ -6,6 +6,8 @@ import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
 import 'package:attune/core/intro/presentation/screens/feature_intro_flow_screen.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/widgets/rolling_titles.dart';
 
 class _FakeDocs implements DocumentationModule {
   @override
@@ -140,5 +142,153 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(completed, isTrue);
+  });
+
+  // Owner 2026-12-16: a close at the top that leaves the intro, and the
+  // platform's back arrow beside the bottom button.
+  Widget pushed({TargetPlatform? platform}) => MaterialApp(
+    theme: ThemeData(platform: platform),
+    home: ScreenUtilInit(
+      designSize: const Size(800, 600),
+      builder:
+          (_, __) => Builder(
+            builder:
+                (context) => Scaffold(
+                  body: TextButton(
+                    onPressed:
+                        () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder:
+                                (_) => FeatureIntroFlowScreen(
+                                  module: _FakeDocs(),
+                                  briefParagraph: 'Brief.',
+                                  launchLabel: 'Get started',
+                                  onComplete: () {},
+                                ),
+                          ),
+                        ),
+                    child: const Text('open'),
+                  ),
+                ),
+          ),
+    ),
+  );
+
+  Future<void> continueOnce(WidgetTester tester) async {
+    await tester.tap(find.text('Continue'), warnIfMissed: false);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+
+  testWidgets('a close at the top leaves the intro', (tester) async {
+    await tester.pumpWidget(pushed());
+    await tester.tap(find.text('open'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(CircleCloseButton), findsOneWidget);
+    expect(find.byType(CircleBackButton), findsNothing);
+    await tester.tap(find.byType(CircleCloseButton));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(FeatureIntroFlowScreen), findsNothing);
+  });
+
+  for (final (platform, icon) in [
+    (TargetPlatform.iOS, Icons.arrow_back_ios_new),
+    (TargetPlatform.android, Icons.arrow_back),
+  ]) {
+    testWidgets('the bottom back is the ${platform.name} arrow and goes '
+        'back a page', (tester) async {
+      await tester.pumpWidget(pushed(platform: platform));
+      await tester.tap(find.text('open'));
+      await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+      await continueOnce(tester);
+      final back = find.byType(CircleBackButton);
+      expect(back, findsOneWidget);
+      expect(
+        find.descendant(of: back, matching: find.byIcon(icon)),
+        findsOneWidget,
+      );
+      // Beside the bottom button, not in the bar.
+      expect(
+        tester.getCenter(back).dy,
+        closeTo(tester.getCenter(find.text('Continue')).dy, 30),
+      );
+      await tester.tap(back);
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(FeatureIntroFlowScreen), findsOneWidget);
+      expect(find.text('Brief.'), findsOneWidget);
+    });
+  }
+
+  // Owner 2026-12-16: the pages glide like the stepped sheet's: quick off
+  // the mark, a long soft landing (650 ms, easeOutQuart). Reduce motion:
+  // they jump.
+  double page(WidgetTester tester) =>
+      tester.widget<PageView>(find.byType(PageView)).controller!.page!;
+
+  testWidgets('the page switch glides over 650 ms', (tester) async {
+    await tester.pumpWidget(buildTestable(onComplete: () {}));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('Continue'), warnIfMissed: false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    // easeOutQuart at 250/650: well past half, not there yet.
+    expect(page(tester), greaterThan(0.75));
+    expect(page(tester), lessThan(0.99));
+    await tester.pump(const Duration(milliseconds: 420));
+    expect(page(tester), 1.0);
+  });
+
+  testWidgets('reduce motion: the page jumps', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await tester.pumpWidget(buildTestable(onComplete: () {}));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('Continue'), warnIfMissed: false);
+    await tester.pump();
+    expect(page(tester), 1.0);
+  });
+
+  // Owner 2026-12-16: "Welcome To …" as "Ready to meet someone?": 34, bold.
+  testWidgets('the welcome heading is 34 and bold', (tester) async {
+    await tester.pumpWidget(buildTestable(onComplete: () {}));
+    await tester.pump(const Duration(milliseconds: 600));
+    final title = tester.widget<Text>(find.text('Welcome\nTo Fake Feature'));
+    expect(title.style?.fontSize, 34);
+    expect(title.style?.fontWeight, FontWeight.bold);
+  });
+
+  // Owner 2026-12-16: the bar's "Docs" / "FAQs" roll over with the page,
+  // as the stepped sheets' titles do (the one shared RollingTitles).
+  testWidgets('the bar title rolls with the page', (tester) async {
+    await tester.pumpWidget(buildTestable(onComplete: () {}));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(RollingTitles), findsOneWidget);
+    await tester.tap(find.text('Continue'), warnIfMissed: false);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('Continue'), warnIfMissed: false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    // Mid-roll: Docs on its way out, FAQs on its way in, apart.
+    final docs = tester.getCenter(find.text('Docs'));
+    final faqs = tester.getCenter(find.text('FAQs'));
+    expect(docs.dy, isNot(faqs.dy));
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(find.text('Docs'), findsNothing);
+    expect(find.text('FAQs'), findsOneWidget);
+  });
+
+  // Owner 2026-12-16: the pages slide sideways.
+  testWidgets('the pages slide horizontally', (tester) async {
+    await tester.pumpWidget(buildTestable(onComplete: () {}));
+    expect(
+      tester.widget<PageView>(find.byType(PageView)).scrollDirection,
+      Axis.horizontal,
+    );
   });
 }

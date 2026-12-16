@@ -580,7 +580,8 @@ void main() {
         'There is no clock. Roll whenever you like.',
       ]);
       expect(SnakesStrings.coach, [
-        'Tap the die to roll.',
+        'Pull the die down and let go to roll. The further you pull, the '
+            'more it tumbles.',
         'A ladder carries you up. A snake carries you down.',
         'Land exactly on 100 to finish.',
       ]);
@@ -636,7 +637,7 @@ void main() {
       expect(SnakesStrings.partnersRoll('Ama'), 'Ama\'s${nb}roll');
       expect(
         SnakesStrings.rollFailed,
-        'The roll did not go through. Tap the die${nb}again.',
+        'The roll did not go through. Pull the die${nb}again.',
       );
       expect(
         SnakesStrings.notSetUp,

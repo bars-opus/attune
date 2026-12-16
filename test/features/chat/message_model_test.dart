@@ -506,4 +506,202 @@ void main() {
       expect(m.status, MessageStatus.delivered);
     });
   });
+
+  group('notice targets (owner 2026-12-11)', () {
+    Map<String, dynamic> row({
+      bool notice = true,
+      Map<String, dynamic>? target,
+    }) => {
+      'id': 'm1',
+      'relationship_id': 'r1',
+      'sender_id': 'me',
+      'client_message_id': 'c1',
+      'content': '🎉 Goal reached: Trip to Accra',
+      'created_at': '2026-12-11T10:00:00Z',
+      'source': 'native',
+      'is_system_notice': notice,
+      'notice_target': target,
+    };
+
+    test('a goal notice names the plan it opens, and keeps it when cached', () {
+      final m = Message.fromRow(
+        row(target: {'kind': 'planning_entry', 'entry_id': 'e1'}),
+        currentUserId: 'me',
+      );
+      expect(m.noticeEntryId, 'e1');
+      expect(Message.fromJson(m.toJson()).noticeEntryId, 'e1');
+    });
+
+    test('a notice about nothing, or of another kind, opens nothing', () {
+      expect(
+        Message.fromRow(row(), currentUserId: 'me').noticeEntryId,
+        isNull,
+      );
+      expect(
+        Message.fromRow(
+          row(target: {'kind': 'something_else', 'entry_id': 'e1'}),
+          currentUserId: 'me',
+        ).noticeEntryId,
+        isNull,
+      );
+    });
+
+    test('only a system notice opens a plan', () {
+      final m = Message.fromRow(
+        row(notice: false, target: {'kind': 'planning_entry', 'entry_id': 'e1'}),
+        currentUserId: 'me',
+      );
+      expect(m.noticeEntryId, isNull);
+    });
+
+    test('a cache written before targets existed reads as no target', () {
+      final json = Message.fromRow(row(), currentUserId: 'me').toJson()
+        ..remove('noticeTarget');
+      expect(Message.fromJson(json).noticeTarget, isNull);
+    });
+  });
+
+  group('shared files (owner 2026-12-11)', () {
+    test('a file row reads its name and size, and keeps them when cached', () {
+      final m = Message.fromRow({
+        'id': 'm1',
+        'relationship_id': 'r1',
+        'sender_id': 'me',
+        'client_message_id': 'c1',
+        'content': '',
+        'created_at': '2026-12-11T10:00:00Z',
+        'source': 'native',
+        'media_url': 'chat-media/abc.pdf',
+        'media_type': 'file',
+        'file_name': 'Lease agreement.pdf',
+        'file_size_bytes': 1258291,
+      }, currentUserId: 'me');
+
+      expect(m.hasFile, isTrue);
+      expect(m.hasImage, isFalse);
+      expect(m.fileName, 'Lease agreement.pdf');
+      expect(m.fileSizeBytes, 1258291);
+      final cached = Message.fromJson(m.toJson());
+      expect(cached.fileName, 'Lease agreement.pdf');
+      expect(cached.fileSizeBytes, 1258291);
+      expect(cached.hasFile, isTrue);
+    });
+  });
+
+  group('shared plans (owner 2026-12-11)', () {
+    test('a plan row reads its link and card, and keeps them when cached', () {
+      final m = Message.fromRow({
+        'id': 'm1',
+        'relationship_id': 'r1',
+        'sender_id': 'me',
+        'client_message_id': 'c1',
+        'content': 'Shall we book this?',
+        'created_at': '2026-12-11T10:00:00Z',
+        'source': 'native',
+        'media_type': 'plan',
+        'planning_entry_id': 'e1',
+        'plan_card': {
+          'title': 'Trip to Accra',
+          'category_name': 'Trips',
+          'category_icon': 'plane',
+        },
+      }, currentUserId: 'me');
+
+      expect(m.isPlanShare, isTrue);
+      expect(m.planTitle, 'Trip to Accra');
+      expect(m.content, 'Shall we book this?');
+      expect(m.planningEntryId, 'e1');
+      expect(m.planCard?['category_name'], 'Trips');
+      final cached = Message.fromJson(m.toJson());
+      expect(cached.planningEntryId, 'e1');
+      expect(cached.planCard?['category_icon'], 'plane');
+    });
+
+    // 20270110101200: the caption edits like a photo's; with none there
+    // is nothing to edit (edit_message refuses NULL text).
+    test('a caption edits; a plan with no caption does not', () {
+      Message plan(String content) => Message.fromRow({
+        'id': 'm1',
+        'relationship_id': 'r1',
+        'sender_id': 'me',
+        'client_message_id': 'c1',
+        'content': content,
+        'created_at': '2026-12-11T10:00:00Z',
+        'source': 'native',
+        'media_type': 'plan',
+        'planning_entry_id': 'e1',
+        'plan_card': {'title': 'Trip to Accra'},
+      }, currentUserId: 'me');
+      final now = DateTime.parse('2026-12-11T10:01:00Z');
+      expect(
+        plan('Shall we book this?').canEdit(currentUserId: 'me', now: now),
+        isTrue,
+      );
+      expect(plan('').canEdit(currentUserId: 'me', now: now), isFalse);
+    });
+  });
+
+  group('shared contacts (Contacts phase 1)', () {
+    Map<String, dynamic> row({Object? card}) => {
+      'id': 'm2',
+      'relationship_id': 'r1',
+      'sender_id': 'me',
+      'client_message_id': 'c2',
+      'content': 'Kofi Mensah',
+      'created_at': '2026-12-11T10:00:00Z',
+      'source': 'native',
+      'media_type': 'contact',
+      'contact_card': card,
+    };
+
+    test('a contact row reads its card, and keeps it when cached', () {
+      final m = Message.fromRow(
+        row(
+          card: {
+            'name': 'Kofi Mensah',
+            'role': 'Caterer',
+            'phones': ['+233 24 123 4567'],
+            'emails': ['kofi@example.com'],
+          },
+        ),
+        currentUserId: 'me',
+      );
+
+      expect(m.isContactShare, isTrue);
+      expect(m.contactCard?.name, 'Kofi Mensah');
+      expect(m.contactCard?.role, 'Caterer');
+      expect(m.contactCard?.emails, ['kofi@example.com']);
+      final cached = Message.fromJson(m.toJson());
+      expect(cached.contactCard, m.contactCard);
+      expect(cached.isContactShare, isTrue);
+    });
+
+    test('a row without a card reads as none', () {
+      final m = Message.fromRow(row(), currentUserId: 'me');
+      expect(m.isContactShare, isTrue);
+      expect(m.contactCard, isNull);
+      expect(Message.fromJson(m.toJson()).contactCard, isNull);
+    });
+
+    test('a contact is never edited in place', () {
+      final m = Message.fromRow(
+        row(card: {'name': 'Kofi', 'phones': ['123']}),
+        currentUserId: 'me',
+      );
+      expect(
+        m.canEdit(
+          currentUserId: 'me',
+          now: DateTime.parse('2026-12-11T10:01:00Z'),
+        ),
+        isFalse,
+      );
+      expect(
+        m.canDelete(
+          currentUserId: 'me',
+          now: DateTime.parse('2026-12-11T10:01:00Z'),
+        ),
+        isTrue,
+      );
+    });
+  });
 }

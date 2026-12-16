@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Final wave M-8: the wallpaper follows the list's scroll only where it
-/// paints it (the dark gradient), and picks up the list's current place
-/// when it is attached rather than waiting for the next scroll.
+/// paints a gradient. Since owner 2026-12-11 neither light nor dark does.
 void main() {
   Widget app(
     Brightness brightness,
@@ -33,40 +32,6 @@ void main() {
       ),
     );
   }
-
-  List<Color> gradientColors(WidgetTester tester) {
-    final box = tester.widget<DecoratedBox>(
-      find
-          .descendant(
-            of: find.byType(AttuneChatWallpaper),
-            matching: find.byWidgetPredicate(
-              (w) =>
-                  w is DecoratedBox &&
-                  w.decoration is BoxDecoration &&
-                  (w.decoration as BoxDecoration).gradient is LinearGradient,
-            ),
-          )
-          .first,
-    );
-    return ((box.decoration as BoxDecoration).gradient! as LinearGradient)
-        .colors;
-  }
-
-  testWidgets('dark: attaching to a scrolled list shows its place at once', (
-    tester,
-  ) async {
-    final controller = ScrollController();
-    addTearDown(controller.dispose);
-    await tester.pumpWidget(app(Brightness.dark, controller, attached: false));
-    final atTop = gradientColors(tester);
-    controller.jumpTo(620);
-    await tester.pump();
-
-    await tester.pumpWidget(app(Brightness.dark, controller, attached: true));
-    final attached = gradientColors(tester);
-    expect(attached.first, isNot(atTop.first), reason: 'no scroll needed');
-    expect(attached.first, atTop.last, reason: 'fully scrolled: reversed');
-  });
 
   testWidgets('light: scrolling never rebuilds the wallpaper', (tester) async {
     final controller = ScrollController();
@@ -100,13 +65,35 @@ void main() {
     );
   });
 
-  testWidgets('dark: scrolling still moves the gradient', (tester) async {
+  // Owner 2026-12-11: dark mode's background is one plain colour, so it
+  // follows no scroll either, attached or not.
+  testWidgets('dark: a plain background; scrolling never rebuilds it', (
+    tester,
+  ) async {
     final controller = ScrollController();
     addTearDown(controller.dispose);
-    await tester.pumpWidget(app(Brightness.dark, controller, attached: true));
-    final atTop = gradientColors(tester);
+    await tester.pumpWidget(app(Brightness.dark, controller, attached: false));
     controller.jumpTo(620);
     await tester.pump();
-    expect(gradientColors(tester).first, atTop.last);
+    await tester.pumpWidget(app(Brightness.dark, controller, attached: true));
+    Finder gradients() => find.descendant(
+      of: find.byType(AttuneChatWallpaper),
+      matching: find.byWidgetPredicate(
+        (w) =>
+            w is DecoratedBox &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).gradient != null,
+      ),
+    );
+    expect(gradients(), findsNothing);
+    final rebuilt = <Widget>[];
+    debugOnRebuildDirtyWidget = (element, _) => rebuilt.add(element.widget);
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    for (var offset = 0.0; offset <= 620; offset += 31) {
+      controller.jumpTo(offset);
+      await tester.pump();
+    }
+    expect(rebuilt.whereType<AttuneChatWallpaper>(), isEmpty);
+    expect(gradients(), findsNothing);
   });
 }

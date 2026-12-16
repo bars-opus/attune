@@ -1,3 +1,6 @@
+import 'package:attune/features/planning/data/planning_models.dart';
+import 'package:attune/features/planning/presentation/planning_contact_share.dart';
+import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_home_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_recent_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_recent.dart';
@@ -114,6 +117,110 @@ void main() {
       expect(find.text('Unpin'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'long-press opens the glass menu: Send in chat, Pin and Delete, each with an icon',
+    (t) async {
+      final sent = <(String, PlanningPlanShare)>[];
+      await t.pumpWidget(
+        planningTestApp(
+          _gateway(),
+          const PlanningHomeScreen(relationshipId: 'r1'),
+          overrides: [
+            planningPlanSendEnabledProvider.overrideWith((ref) async => true),
+            planningPlanSenderProvider.overrideWithValue((ref, rel, plan) async {
+              sent.add((rel, plan));
+              return true;
+            }),
+          ],
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.longPress(find.text('Plan 0'));
+      await t.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing, reason: 'no sheet now');
+      expect(find.byIcon(Icons.send_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.push_pin_rounded), findsWidgets);
+      expect(find.byIcon(Icons.delete_outline_rounded), findsOneWidget);
+      expect(find.text('Send in chat'), findsOneWidget);
+      expect(find.text('Pin'), findsOneWidget);
+      expect(find.text('Delete'), findsOneWidget);
+      await t.tap(find.text('Send in chat'));
+      await t.pumpAndSettle();
+      expect(sent, hasLength(1));
+      expect(sent.single.$1, 'r1');
+      expect(sent.single.$2.entryId, 'e0');
+      expect(sent.single.$2.title, 'Plan 0');
+      expect(sent.single.$2.categoryName, 'Trips');
+      expect(sent.single.$2.categoryIcon, 'plane');
+      expect(sent.single.$2.categoryColor, 'teal');
+      expect(find.textContaining('was sent to'), findsOneWidget);
+    },
+  );
+
+  testWidgets('plan sharing off: the long-press menu has no Send in chat', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      planningTestApp(
+        _gateway(),
+        const PlanningHomeScreen(relationshipId: 'r1'),
+        overrides: [
+          planningPlanSendEnabledProvider.overrideWith((ref) async => false),
+        ],
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.longPress(find.text('Plan 0'));
+    await t.pumpAndSettle();
+    expect(find.text('Pin'), findsOneWidget);
+    expect(find.text('Send in chat'), findsNothing);
+  });
+
+  testWidgets('a category\'s plan sends with its category', (t) async {
+    final sent = <PlanningPlanShare>[];
+    final g = _gateway();
+    g.handlers['list_planning_entries'] = (_) => {
+      'entries': [
+        {
+          ..._recent('e9', 'Accra', DateTime.now()),
+        }..remove('category'),
+      ],
+      'next_cursor': null,
+    };
+    await t.pumpWidget(
+      planningTestApp(
+        g,
+        PlanningCategoryScreen(
+          relationshipId: 'r1',
+          category: PlanningCategory.fromJson(
+            fakeCategoryJson(
+              id: 'c1',
+              seedKey: 'trips',
+              name: 'Trips',
+              icon: 'plane',
+              color: 'teal',
+            ),
+          ),
+        ),
+        overrides: [
+          planningPlanSendEnabledProvider.overrideWith((ref) async => true),
+          planningPlanSenderProvider.overrideWithValue((ref, rel, plan) async {
+            sent.add(plan);
+            return true;
+          }),
+        ],
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.longPress(find.text('Accra'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Send in chat'));
+    await t.pumpAndSettle();
+    expect(sent.single.entryId, 'e9');
+    expect(sent.single.categoryName, 'Trips');
+    expect(sent.single.categoryIcon, 'plane');
+  });
 
   testWidgets('home Recent: Delete takes it off at once, Undo brings it back', (
     t,

@@ -202,7 +202,8 @@ Finder _inDialog(String text) =>
 Future<void> snakesTapDie(WidgetTester tester) async {
   final die = find.byType(SnakesDieTile);
   expect(tester.widget<SnakesDieTile>(die).look, SnakesDieLook.ready);
-  await tester.tap(die);
+  // The shortest throw (the die is pulled and let go: owner 2026-12-14).
+  tester.widget<SnakesDieTile>(die).onRoll!(0);
   await tester.pump();
 }
 
@@ -523,7 +524,7 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
           expect(find.text('You rolled 6 and moved to 6.'), findsOneWidget);
           return;
         }
-        // The tumble's 600 ms, then a step and a half.
+        // The tumble's 600 ms, then most of the first step: in its hop.
         await tester.pump(const Duration(milliseconds: 750));
         final token = snakesMoving(tester);
         expect(token, isNotNull, reason: 'mid-walk');
@@ -542,8 +543,8 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
           expect(find.text('You rolled 4 and slid down to 6.'), findsOneWidget);
           return;
         }
-        // 600 + 4 x 90 + 200: the slide begins at 1,160 ms and takes 420.
-        await tester.pump(const Duration(milliseconds: 1350));
+        // 600 + 4 x 220 + 200: the slide begins at 1,680 ms and takes 520.
+        await tester.pump(const Duration(milliseconds: 1940));
         final token = snakesMoving(tester);
         expect(token, isNotNull, reason: 'mid-slide');
         expect(token!.motion.movement, SnakesMovement.snake);
@@ -561,6 +562,20 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
             findsOneWidget,
           );
           return;
+        }
+        // The board lands first (owner 2026-12-14); the replay follows it.
+        final intro =
+            tester
+                .widget<SnakesTileBoard>(find.byType(SnakesTileBoard))
+                .intro;
+        for (
+          var i = 0;
+          i < 200 &&
+              intro != null &&
+              intro.status != AnimationStatus.completed;
+          i++
+        ) {
+          await tester.pump(const Duration(milliseconds: 20));
         }
         await tester.pump(const Duration(milliseconds: 160));
         final token = snakesMoving(tester);

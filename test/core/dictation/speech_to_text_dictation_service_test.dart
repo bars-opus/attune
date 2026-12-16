@@ -125,13 +125,38 @@ void main() {
     expect(o.cancelOnError, isFalse);
     expect(o.autoPunctuation, isTrue);
     expect(o.enableHapticFeedback, isTrue);
-    expect(o.pauseFor, kDictationPauseFor);
+    // A long first pause: the user may take a breath before speaking.
+    expect(o.pauseFor, kDictationLeadIn);
     expect(o.listenFor, kDictationListenFor);
     expect(o.localeId, 'en-US');
     expect(platform.listenLocaleIds.single, 'en-US');
     await service.listen(localeId: null, onDevice: false);
     expect(platform.listenOptions.last!.onDevice, isFalse);
     expect(platform.listenOptions.last!.localeId, isNull);
+  });
+
+  // Owner 2026-12-12: "didn't catch that" even when speaking up. The
+  // plugin's quiet clock runs from the tap and only resets on recognised
+  // words, so a breath before speaking (or a slow first word) ended the
+  // session with nothing. It now waits kDictationLeadIn for the first
+  // words, then kDictationPauseFor of quiet after them.
+  test('a breath before speaking is waited out; quiet after words ends it',
+      () {
+    fakeAsync((async) {
+      service.initialize();
+      async.flushMicrotasks();
+      service.listen(localeId: 'en-US', onDevice: true);
+      async.flushMicrotasks();
+      platform.status('listening');
+      async.elapse(kDictationPauseFor + const Duration(seconds: 1));
+      expect(platform.stopCalls, 0, reason: 'still waiting for words');
+      platform.result('buy');
+      async.flushMicrotasks();
+      async.elapse(kDictationPauseFor - const Duration(milliseconds: 100));
+      expect(platform.stopCalls, 0);
+      async.elapse(const Duration(milliseconds: 200));
+      expect(platform.stopCalls, 1, reason: 'quiet after the words');
+    });
   });
 
   test('initialize is cached', () async {
@@ -222,6 +247,17 @@ void main() {
       'error_language_not_supported': DictationErrorKind.languageUnavailable,
       'error_language_unavailable': DictationErrorKind.languageUnavailable,
       'error_something_new': DictationErrorKind.unknown,
+      // iOS (owner 2026-12-12: these all read as "busy").
+      'error_retry': DictationErrorKind.noSpeech,
+      'error_speech_recognizer_disabled': DictationErrorKind.permission,
+      'error_speech_recognizer_request_not_authorized':
+          DictationErrorKind.permission,
+      'error_listen_failed': DictationErrorKind.busy,
+      'error_speech_recognizer_connection_invalidated':
+          DictationErrorKind.busy,
+      'error_speech_recognizer_connection_interrupted':
+          DictationErrorKind.busy,
+      'error_speech_recognizer_already_active': DictationErrorKind.busy,
     };
     for (final e in table.entries) {
       expect(dictationErrorKindOf(e.key), e.value, reason: e.key);

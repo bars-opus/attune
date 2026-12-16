@@ -15,6 +15,8 @@ import 'package:attune/features/games/thirty_six_questions/presentation/screens/
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -195,10 +197,15 @@ void main() {
       calls.snapshots['s1'] = thirtySixInvitedSnapshot();
       await pumpRouter(tester);
 
-      expect(find.text('Game invite'), findsOneWidget);
+      // On the shared invite screen, with the game's art (owner
+      // 2026-12-12): who is waiting, and the chapter's length as chips.
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.byType(GameArtwork), findsOneWidget);
+      expect(find.text('Waiting for you'), findsOneWidget);
       expect(find.text(invitedTitle), findsOneWidget);
       expect(find.text(description), findsOneWidget);
-      expect(find.text(length), findsOneWidget);
+      expect(find.text('12 questions'), findsOneWidget);
+      expect(find.text('About 20 minutes'), findsOneWidget);
       expect(
         find.textContaining('ThirtySixChapterInvitationScreen'),
         findsNothing,
@@ -208,6 +215,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       calls.snapshots['s1'] = thirtySixSentSnapshot();
       await pumpRouter(tester);
+      expect(find.byType(GameInviteScreen), findsOneWidget);
       expect(find.text('Invitation sent'), findsOneWidget);
       expect(find.text(sentTitle), findsOneWidget);
       expect(find.text(sentLine), findsOneWidget);
@@ -989,6 +997,9 @@ void main() {
         gameRouterHost(
           prefs: await testPrefs(),
           overrides: overrides(),
+          // The invite breathes and its art moves: held still, so the
+          // test can settle.
+          reduceMotion: true,
           home: Builder(
             builder:
                 (context) => Scaffold(
@@ -1147,7 +1158,12 @@ void main() {
           '$themeName)', (tester) async {
         await pumpThirtySixScreen(tester, screen, theme: theme);
 
-        expect(find.byType(GameMessage), findsOneWidget);
+        // The invite's two faces stand on the shared invite screen; the
+        // introduction keeps its message.
+        expect(
+          find.byType(name == 'introduction' ? GameMessage : GameInviteScreen),
+          findsOneWidget,
+        );
         final ink = thirtySixInkWhereItSits(tester);
         expect(ink, isNotEmpty);
         // The control: the top of the body is on the purple, where the
@@ -1205,7 +1221,10 @@ void main() {
             tester,
             surface: small,
             pinned: pinned[screen.key]!(),
-            lead: find.byType(GameMessage),
+            lead:
+                screen.key == 'introduction'
+                    ? find.byType(GameMessage)
+                    : find.byKey(const ValueKey('game-invite-status')),
           );
         });
       }

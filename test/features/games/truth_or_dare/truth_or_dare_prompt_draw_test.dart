@@ -49,7 +49,7 @@ void main() {
   });
 
   test('a prompt played in this game is not drawn again though the couple '
-      'has not marked it seen (a dare swapped away)', () {
+      'has not marked it seen yet', () {
     final picks = draw(used: {'q1'});
     expect(picks, isNotEmpty);
     expect(picks, isNot(contains('q1')));
@@ -86,7 +86,7 @@ void main() {
   });
 
   group('what counts as played in this game', () {
-    test('each round\'s prompt, and a dare swapped away for a truth', () {
+    test('each round\'s catalogue prompt', () {
       final used = truthOrDareQuestionIdsUsed([
         {'question_id': 'q1', 'custom_question_data': null},
         // A partner's own prompt names no catalogue prompt.
@@ -94,43 +94,11 @@ void main() {
           'question_id': null,
           'custom_question_data': jsonEncode({'id': 'c1', 'content': 'Mine'}),
         },
-        // A swap: the truth on the round, the dare it replaced kept beside
-        // it -- as written (a string) and as read back (a map).
-        {
-          'question_id': 'q2',
-          'custom_question_data': jsonEncode({
-            'swapped_from_question_id': 'd7',
-          }),
-        },
-        {
-          'question_id': 'q3',
-          'custom_question_data': {'swapped_from_question_id': 'd8'},
-        },
+        {'question_id': 'q2', 'custom_question_data': null},
       ]);
-      expect(used, {'q1', 'q2', 'd7', 'q3', 'd8'});
+      expect(used, {'q1', 'q2'});
     });
 
-    test('the swap keeps the dare it replaced beside the truth it gives', () {
-      final columns = truthOrDarePromptColumns({
-        'is_custom': false,
-        'question_id': 'q2',
-        'question_type': 'truth',
-        'custom_question_data': null,
-      }, swappedFromQuestionId: 'd7');
-      expect(columns['question_id'], 'q2');
-      expect(jsonDecode(columns['custom_question_data'] as String), {
-        'swapped_from_question_id': 'd7',
-      });
-      // The control: a round that is not a swap keeps nothing there.
-      expect(
-        truthOrDarePromptColumns({
-          'is_custom': false,
-          'question_id': 'q2',
-          'custom_question_data': null,
-        })['custom_question_data'],
-        isNull,
-      );
-    });
   });
 
   group('a partner\'s shared prompt, once a game', () {
@@ -198,23 +166,14 @@ void main() {
           'is_custom': true,
           'custom_question_data': jsonEncode({'id': 'c1', 'content': 'x'}),
         },
-        // A dare swapped for Ama's truth, as read back.
+        // As read back (a map).
         {
           'question_id': null,
           'is_custom': true,
-          'custom_question_data': {
-            'id': 'c2',
-            'content': 'y',
-            'swapped_from_question_id': 'd7',
-          },
+          'custom_question_data': {'id': 'c2', 'content': 'y'},
         },
-        // A catalogue truth swapped in: the dare's id is not a prompt of
-        // Ama's.
-        {
-          'question_id': 'q3',
-          'is_custom': false,
-          'custom_question_data': {'swapped_from_question_id': 'd8'},
-        },
+        // A catalogue prompt is not one of Ama's.
+        {'question_id': 'q3', 'is_custom': false, 'custom_question_data': null},
       ]);
       expect(played, {'c1', 'c2'});
     });

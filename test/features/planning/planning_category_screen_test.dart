@@ -104,9 +104,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('New plan'));
     await tester.pumpAndSettle();
-    // The same sheet as Log a moment (owner 2026-12-08), its step title on top.
+    // The same sheet as Log a moment (owner 2026-12-08); its first step
+    // has no title (owner 2026-12-12).
     expect(find.byType(SteppedSheet), findsOneWidget);
-    expect(find.text('New plan'), findsOneWidget);
+    expect(find.text('New plan'), findsNothing);
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
     expect(sheet.backgroundColor, Theme.of(tester.element(find.byType(SteppedSheet))).colorScheme.neutral);
     // Trips asks its dates next, so Next until the last page (2026-12-06).

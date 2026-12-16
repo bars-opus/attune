@@ -1,10 +1,26 @@
+import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/features/chat/presentation/widgets/reply_media_thumb.dart';
+import 'package:attune/features/games/platform/shell/game_artwork_tile.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_plan_card.dart';
 import 'package:flutter/material.dart';
 
-enum ReplyPreviewKind { text, game, image, video, audio, streak, streakOpened }
+enum ReplyPreviewKind {
+  text,
+  game,
+  image,
+  video,
+  audio,
+  streak,
+  streakOpened,
+  file,
+  plan,
+  contact,
+}
 
 /// The settled destination for a message-to-composer reply flight.
 ///
@@ -22,6 +38,8 @@ class ReplyComposerPreview extends StatelessWidget {
     this.replyingToLabel = 'you',
     this.kind = ReplyPreviewKind.text,
     this.gameType,
+    this.photo,
+    this.planCard,
   });
 
   /// Measures the painted card rather than this widget's outer padding.
@@ -32,6 +50,14 @@ class ReplyComposerPreview extends StatelessWidget {
   final String replyingToLabel;
   final ReplyPreviewKind kind;
   final String? gameType;
+
+  /// The photo or video being replied to: drawn in place of its icon
+  /// (owner 2026-12-11). Null for view-once videos and streaks.
+  final Message? photo;
+
+  /// A shared plan's card when replying to one: its category icon on its
+  /// colour, in place of the plain plan icon (owner 2026-12-11).
+  final Map<String, dynamic>? planCard;
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +92,18 @@ class ReplyComposerPreview extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             if (kind != ReplyPreviewKind.text) ...[
-              _ReplyPreviewTypeIcon(kind: kind, gameType: gameType),
+              if (photo case final photo?)
+                ReplyMediaThumb(
+                  message: photo,
+                  fallback: _ReplyPreviewTypeIcon(
+                    kind: kind,
+                    gameType: gameType,
+                  ),
+                )
+              else if (planCard case final card?)
+                ReplyPlanIcon(card: card)
+              else
+                _ReplyPreviewTypeIcon(kind: kind, gameType: gameType),
               const SizedBox(width: 10),
             ],
             Expanded(
@@ -93,10 +130,19 @@ class ReplyComposerPreview extends StatelessWidget {
                 textAlign: TextAlign.start,
               ),
             ),
+            // On a neutral circle so it shows on any bubble (owner
+            // 2026-12-12); the tap target stays 48 dp.
             IconButton(
               tooltip: 'Cancel reply',
               icon: const Icon(Icons.close, size: 16),
               color: foregroundColor.withValues(alpha: 0.66),
+              style: IconButton.styleFrom(
+                backgroundColor: theme.colorScheme.neutral,
+                fixedSize: const Size.square(28),
+                minimumSize: const Size.square(28),
+                padding: EdgeInsets.zero,
+                tapTargetSize: MaterialTapTargetSize.padded,
+              ),
               onPressed: onClose,
             ),
           ],
@@ -134,6 +180,11 @@ class _ReplyPreviewTypeIcon extends StatelessWidget {
         kind == ReplyPreviewKind.game && resolvedGameType != null
             ? Colors.white
             : adaptiveForeground;
+
+    // A game's reply shows the game's own scene, as its hub card does.
+    if (kind == ReplyPreviewKind.game && resolvedGameType != null) {
+      return GameArtworkTile(gameType: resolvedGameType, size: 34, radius: 11);
+    }
 
     if (kind == ReplyPreviewKind.streakOpened) {
       return SizedBox(
@@ -197,6 +248,12 @@ class _ReplyPreviewTypeIcon extends StatelessWidget {
         return Icons.play_arrow_rounded;
       case ReplyPreviewKind.streakOpened:
         return Icons.check_box_outline_blank_rounded;
+      case ReplyPreviewKind.file:
+        return Icons.description_outlined;
+      case ReplyPreviewKind.plan:
+        return Icons.event_note_outlined;
+      case ReplyPreviewKind.contact:
+        return Icons.person_outline;
       case ReplyPreviewKind.text:
         return Icons.chat_bubble_outline_rounded;
     }

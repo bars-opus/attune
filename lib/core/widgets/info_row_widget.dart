@@ -189,6 +189,10 @@ class InfoRowWidget extends StatelessWidget {
   /// Typically uses smaller, lower-contrast styling than the title.
   final TextStyle? subtitleStyle;
 
+  /// Drawn at the start of the subtitle line, before its text (a small
+  /// pill such as Together's "Today"). Null: the subtitle is text alone.
+  final Widget? subtitleLeading;
+
   /// Size of the leading icon or avatar in logical pixels.
   ///
   /// Defaults to `20.h` (20 responsive pixels) when [showAvatar] is `true`,
@@ -276,6 +280,7 @@ class InfoRowWidget extends StatelessWidget {
     this.textMainAxisAlignment = MainAxisAlignment.start,
     this.titleStyle,
     this.subtitleStyle,
+    this.subtitleLeading,
     this.iconSize,
     this.showDivider = true,
     // NEW parameters
@@ -389,10 +394,38 @@ class InfoRowWidget extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         )),
                       // Small gap between title and subtitle
-                      if (subtitle.isNotEmpty)
+                      if (subtitle.isNotEmpty || subtitleLeading != null)
                         if (title.isNotEmpty) Gap(Spacing.xs.h),
+                      if (subtitleLeading != null)
+                        Row(
+                          children: [
+                            subtitleLeading!,
+                            if (subtitle.isNotEmpty) ...[
+                              const Gap(Spacing.xs),
+                              Flexible(
+                                child: Text(
+                                  subtitle,
+                                  style:
+                                      subtitleStyle ??
+                                      textTheme.bodyMedium?.copyWith(
+                                        fontSize: subTitleFontSize,
+                                        color:
+                                            subTitleFontColor ??
+                                            colorScheme.onSurface.withValues(
+                                              alpha: OpacityTokens.secondaryText,
+                                            ),
+                                      ),
+                                  maxLines:
+                                      (subTitleMaxLines ?? 3) *
+                                      (isTextScaledUp(context) ? 2 : 1),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ],
+                        )
                       // Optional subtitle (only if non-empty)
-                      if (subtitle.isNotEmpty)
+                      else if (subtitle.isNotEmpty)
                         Text(
                           subtitle,
                           style:

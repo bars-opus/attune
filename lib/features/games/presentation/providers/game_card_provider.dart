@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -20,6 +21,11 @@ class GameCardState {
     required this.totalRounds,
     this.viewerAnswered,
     this.partnerAnswered,
+    this.answeredCount,
+    this.partnerAnsweredCount,
+    this.viewerLockedIn,
+    this.revealUnseen,
+    this.unseenReveals,
   });
 
   GameCardState withRoundState({
@@ -35,6 +41,53 @@ class GameCardState {
       totalRounds: totalRounds,
       viewerAnswered: viewerAnswered,
       partnerAnswered: partnerAnswered,
+      answeredCount: answeredCount,
+      partnerAnsweredCount: partnerAnsweredCount,
+      viewerLockedIn: viewerLockedIn,
+      revealUnseen: revealUnseen,
+      unseenReveals: unseenReveals,
+    );
+  }
+
+  /// This or That's own state (`this_or_that_play_state`, 20270113100500):
+  /// how far each partner is through the ten, whether the viewer has
+  /// locked in, and whether the viewer has watched the reveal yet.
+  GameCardState withThisOrThatPlayState(Map<String, dynamic> json) {
+    final play = ThisOrThatPlayState.fromJson(json);
+    return GameCardState(
+      gameType: gameType,
+      status: status,
+      currentTurnUserId: currentTurnUserId,
+      winnerUserId: winnerUserId,
+      currentRound: currentRound,
+      totalRounds: totalRounds,
+      viewerAnswered: viewerAnswered,
+      partnerAnswered: partnerAnswered,
+      answeredCount: play.myAnsweredCount,
+      partnerAnsweredCount: play.partnerAnsweredCount,
+      viewerLockedIn: play.iLockedIn,
+      revealUnseen: !play.revealSeen,
+      unseenReveals: unseenReveals,
+    );
+  }
+
+  /// 36 Questions' answer ahead (`thirty_six_play_state`, 20270113100600):
+  /// how many revealed answers the viewer has not read yet.
+  GameCardState withThirtySixPlayState(Map<String, dynamic> json) {
+    return GameCardState(
+      gameType: gameType,
+      status: status,
+      currentTurnUserId: currentTurnUserId,
+      winnerUserId: winnerUserId,
+      currentRound: currentRound,
+      totalRounds: totalRounds,
+      viewerAnswered: viewerAnswered,
+      partnerAnswered: partnerAnswered,
+      answeredCount: answeredCount,
+      partnerAnsweredCount: partnerAnsweredCount,
+      viewerLockedIn: viewerLockedIn,
+      revealUnseen: revealUnseen,
+      unseenReveals: (json['unseen_reveals'] as num?)?.toInt(),
     );
   }
 
@@ -50,6 +103,17 @@ class GameCardState {
   /// Null for every other game, and while still loading.
   final bool? viewerAnswered;
   final bool? partnerAnswered;
+
+  /// This or That only (all at once); null for every other game, and when
+  /// the play state could not be read.
+  final int? answeredCount;
+  final int? partnerAnsweredCount;
+  final bool? viewerLockedIn;
+  final bool? revealUnseen;
+
+  /// 36 Questions only: revealed answers the viewer has not read yet; null
+  /// for other games and when it could not be read.
+  final int? unseenReveals;
 
   static GameCardState fromRow(Map<String, dynamic> row) {
     return GameCardState(
@@ -119,7 +183,46 @@ final gameCardProvider = StreamProvider.autoDispose
 
       Future<GameCardState?> load(List<Map<String, dynamic>> rows) async {
         if (rows.isEmpty) return null;
-        final state = GameCardState.fromRow(rows.first);
+        var state = GameCardState.fromRow(rows.first);
+
+        // This or That carries its own progress: each partner answers all
+        // ten privately, then locks in. A failed read keeps the plain
+        // labels.
+        if (state.gameType == 'this_or_that' &&
+            (state.status == 'active' || state.status == 'completed')) {
+          try {
+            final play = await supabase.rpc(
+              'this_or_that_play_state',
+              params: {'p_session_id': sessionId},
+            );
+            if (play is Map) {
+              state = state.withThisOrThatPlayState(
+                Map<String, dynamic>.from(play),
+              );
+            }
+          } catch (_) {
+            // The round-count label stands in.
+          }
+        }
+
+        // 36 Questions: answers that revealed while the viewer was on a
+        // later question come first. A chapter is played while invited too.
+        if (state.gameType == '36_questions' &&
+            (state.status == 'active' || state.status == 'invited')) {
+          try {
+            final play = await supabase.rpc(
+              'thirty_six_play_state',
+              params: {'p_session_id': sessionId},
+            );
+            if (play is Map) {
+              state = state.withThirtySixPlayState(
+                Map<String, dynamic>.from(play),
+              );
+            }
+          } catch (_) {
+            // The usual label stands in.
+          }
+        }
 
         // Asked for every game that does NOT carry its own turn. Only
         // Paint Ball sets current_turn_user_id; a list of game types

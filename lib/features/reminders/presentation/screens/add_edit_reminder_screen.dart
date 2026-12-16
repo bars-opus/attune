@@ -382,6 +382,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
             // missing instead. Stays put while the cards scroll.
             BottomSheetHeader(
               title: _isEditing ? 'Edit reminder' : 'Add reminder',
+              icon: Icons.notifications_none_rounded,
               actionLabel: 'Save',
               onPressed: _isSaving ? () {} : _save,
             ),

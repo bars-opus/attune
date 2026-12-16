@@ -228,7 +228,18 @@ void main() {
     expect(fired, [GameEvent.roll]);
     expect(
       _disc(tester),
-      _at(Offset.lerp(_centre(tester, 26), _centre(tester, 27), 0.5)!),
+      // Half-way through the step: in its hop (owner 2026-12-14).
+      _at(
+        snakesTokenPoint(
+          const SnakesFeatureMotion(
+            from: 26,
+            to: 27,
+            progress: 0.5,
+            movement: SnakesMovement.normal,
+          ),
+          _side(tester),
+        ),
+      ),
     );
     await tester.pump(_ms * 45); // 90: the first square
     expect(fired, [GameEvent.roll, GameEvent.step]);
@@ -292,7 +303,7 @@ void main() {
     expect(_disc(tester), _at(_centre(tester, 98)));
     await tester.pump(_ms * 200); // the slide begins
     await tester.pump(_ms * 210); // half-way down the snake's own curve
-    final half = snakesFeaturePoint(
+    final half = snakesTokenPoint(
       const SnakesFeatureMotion(
         from: 98,
         to: 78,
@@ -418,10 +429,12 @@ void main() {
       drawn.add(_disc(tester));
     }
     expect(host.dones, 1);
-    // It set off, and was never drawn on the old square again.
+    // It stood its beat on the old square (the first fifth of a step:
+    // owner 2026-12-14), set off, and was never drawn there again.
     expect(drawn, isNotEmpty);
-    expect(drawn.first, isNot(_at(old)));
-    for (final (i, at) in drawn.indexed) {
+    final setOff = drawn.indexWhere((at) => (at - old).distance > 1);
+    expect(setOff, inInclusiveRange(0, 2));
+    for (final (i, at) in drawn.indexed.skip(setOff)) {
       expect((at - old).distance, greaterThan(1), reason: 'frame $i');
     }
     // From the frame the move ended, on the square it landed on.
@@ -546,7 +559,10 @@ void main() {
     final c26 = _centre(tester, 26);
     final c84 = _centre(tester, 84);
     expect(discs, isNotEmpty);
-    for (final (i, at) in discs.indexed) {
+    // After its beat on 26 (the first fifth of a step: owner 2026-12-14).
+    final setOff = discs.indexWhere((at) => (at - c26).distance > 1);
+    expect(setOff, inInclusiveRange(0, 2));
+    for (final (i, at) in discs.indexed.skip(setOff)) {
       expect((at - c26).distance, greaterThan(1), reason: 'frame $i');
     }
     final firstAt84 = discs.indexWhere((at) => (at - c84).distance < 0.5);

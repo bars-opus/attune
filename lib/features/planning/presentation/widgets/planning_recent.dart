@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/planning_models.dart';
+import '../planning_contact_share.dart'
+    show planningPlanSendEnabledProvider, sendPlanningPlanInChat;
 import '../planning_providers.dart';
 import '../planning_workspace_flag.dart';
 import '../planning_ui.dart';
@@ -73,6 +75,17 @@ class PlanningRecentRow extends ConsumerWidget {
       onTogglePin: () => edits.togglePin(recent),
       onDelete: () => edits.delete(recent),
       onRestore: () => edits.restore(recent.entry.id),
+      // Owner 2026-12-12: Send in chat sits in the long-press menu too.
+      onSendInChat:
+          (ref.watch(planningPlanSendEnabledProvider).valueOrNull ?? false)
+              ? () => sendPlanningPlanInChat(context, ref, relationshipId, (
+                entryId: entry.id,
+                title: entry.title,
+                categoryName: recent.categoryName,
+                categoryIcon: recent.categoryIcon,
+                categoryColor: recent.categoryColor,
+              ))
+              : null,
       child: InfoRowWidget(
         // No leading icon: like a category's plans, the title and the line
         // under it carry the row.

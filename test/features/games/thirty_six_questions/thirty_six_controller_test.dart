@@ -281,6 +281,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Probe((state, context, ref) {
           seen = state;
           probeContext = context;
@@ -305,6 +307,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: '36_questions'),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -962,6 +966,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Probe((state, context, ref) {
           seen = state;
           probeContext = context;
@@ -1028,6 +1034,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: '36_questions'),
         prefs: await testPrefs(),
         overrides: overrides(account: account),
@@ -1068,6 +1076,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const _Opener(),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -1109,6 +1119,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const _Opener(),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -1294,6 +1306,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const ThirtySixEntryScreen(),
         prefs: await testPrefs(),
         overrides: overrides(),

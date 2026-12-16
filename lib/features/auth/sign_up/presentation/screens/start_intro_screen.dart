@@ -18,6 +18,7 @@ import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/glass/glass.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/welcome_screen.dart';
+import 'package:attune/core/ui/motion/love_rise.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart'
     show flowButtonShuttle, flowStartHeroTag;
 import 'package:flutter/foundation.dart' show ValueListenable, compute;
@@ -157,6 +158,20 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
   static const _buttonWait = Duration(milliseconds: 400);
 
   bool _cameIn = false;
+
+  /// Hearts and flowers fall as the buttons come in (owner 2026-12-11:
+  /// the first screen, so a warm welcome), and again on every tap on the
+  /// screen. Each shower is one id here; a few may fall at once.
+  final List<int> _showers = [];
+  int _nextShower = 0;
+
+  void _shower() {
+    setState(() {
+      // At most three at once: a new one replaces the oldest.
+      if (_showers.length >= 3) _showers.removeAt(0);
+      _showers.add(_nextShower++);
+    });
+  }
   Timer? _imageTimeoutTimer;
   static const _imageTimeout = Duration(milliseconds: 1500);
 
@@ -222,7 +237,9 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
       _buttonIn.value = 1;
     } else {
       _buttonDelay = Timer(_buttonWait, () {
-        if (mounted) _buttonIn.forward();
+        if (!mounted) return;
+        _buttonIn.forward();
+        _shower();
       });
       _enter.forward();
       _imageDelay = Timer(_imageWait, () {
@@ -419,7 +436,12 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
       ),
       child: Scaffold(
         backgroundColor: _deep,
-        body: Stack(
+        // A tap anywhere off the buttons brings the flowers down again.
+        body: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          excludeFromSemantics: true,
+          onTap: _shower,
+          child: Stack(
           fit: StackFit.expand,
           children: [
             // The background: deep green, a lighter green glow at the foot.
@@ -570,6 +592,19 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                 ),
               ),
             ),
+            // Hearts and flowers falling down the whole screen from
+            // above, once, as the buttons come in (moved like the chat's
+            // Valentine's; from the top, owner 2026-12-11).
+            for (final id in _showers)
+              Positioned.fill(
+                key: ValueKey('love-shower-$id'),
+                child: LoveRise(
+                  fromTop: true,
+                  onDone: () {
+                    if (mounted) setState(() => _showers.remove(id));
+                  },
+                ),
+              ),
             // The words on the image's light background, above the couple
             // (owner 2026-11-26): the changing line and "Read more", dark.
             Positioned(
@@ -748,6 +783,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                   ),
             ),
           ],
+        ),
         ),
       ),
     );

@@ -1,8 +1,10 @@
+import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_registry.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/legacy/legacy_game_controller.dart';
+import 'package:attune/features/games/pool/pool_game.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/snakes_and_ladders/snakes_game.dart';
@@ -29,6 +31,8 @@ final List<GameDefinition> gameCatalogue = [
   thirtySixGame,
   wordHuntGame,
   snakesGame,
+  chessGame,
+  poolGame,
   // Coming soon, but with screens: a session started before a game was
   // pulled back still opens.
   _comingSoon('mirror', tagline: 'How well do you read each other right now?'),

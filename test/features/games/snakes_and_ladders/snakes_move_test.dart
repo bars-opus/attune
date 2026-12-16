@@ -1,4 +1,3 @@
-import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_move.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
@@ -241,9 +240,25 @@ void main() {
       gameHost(probe((t) => moving = t), prefs: await testPrefs()),
     );
     expect(moving.lead, const Duration(milliseconds: 250));
-    expect(moving.step, GameMotion.press);
+    // A square is a beat and a hop, and a ladder or a snake takes longer
+    // the longer it is (owner 2026-12-14).
+    expect(moving.step, SnakesTiming.step);
     expect(moving.pause, SnakesTiming.featurePause);
-    expect(moving.climb, GameMotion.burst);
+    expect(moving.climb, SnakesTiming.featureFor(1, 1));
+    final ladder = snakesMovePath(from: 26, die: 2, board: _v1);
+    await tester.pumpWidget(
+      gameHost(
+        Builder(
+          builder: (context) {
+            moving = SnakesMoveTimes.of(context, path: ladder);
+            return const SizedBox();
+          },
+        ),
+        prefs: await testPrefs(),
+      ),
+    );
+    expect(moving.climb, SnakesTiming.featureFor(28, 84));
+    expect(moving.climb, greaterThan(SnakesTiming.featureFor(1, 1)));
 
     // What is left of the tumble: never less than nothing, nor more than it.
     await tester.pumpWidget(

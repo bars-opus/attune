@@ -82,6 +82,9 @@ void main() {
           addTearDown(events.close);
           await tester.pumpWidget(
             gameRouterHost(
+              // The landing page's scene stands still, so pumpAndSettle
+              // settles.
+              reduceMotion: true,
               home: const GameLandingPage(gameType: 'this_or_that'),
               prefs: await testPrefs(),
               theme: theme,

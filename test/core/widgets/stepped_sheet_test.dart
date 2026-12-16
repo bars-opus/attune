@@ -325,4 +325,127 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
   }
+
+  testWidgets('the keyboard rising never moves the sheet: the home-indicator '
+      'space it leaves is held, though a phone drops it to 0 at once '
+      '(owner 2026-12-12)', (t) async {
+    t.view.physicalSize = const Size(400, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    late StateSetter setMedia;
+    var keyboard = false;
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [hapticsProvider.overrideWithValue(FakeHaptics())],
+        child: MaterialApp(
+          home: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder:
+                (context, _) => StatefulBuilder(
+                  builder: (context, setState) {
+                    setMedia = setState;
+                    return MediaQuery(
+                      data: MediaQuery.of(context).copyWith(
+                        // As a phone reports it: the space under the home
+                        // indicator, gone once the keyboard is up.
+                        padding: EdgeInsets.only(bottom: keyboard ? 0 : 34),
+                        viewPadding: const EdgeInsets.only(bottom: 34),
+                        viewInsets: EdgeInsets.only(bottom: keyboard ? 336 : 0),
+                      ),
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Material(
+                          child: SteppedSheet(
+                            steps: [_step('a', 300, tall: true)],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final before = t.getSize(find.byType(SteppedSheet)).height;
+
+    setMedia(() => keyboard = true);
+    await t.pump();
+    expect(t.getSize(find.byType(SteppedSheet)).height, before);
+    await t.pumpAndSettle();
+    expect(t.getSize(find.byType(SteppedSheet)).height, before);
+
+    setMedia(() => keyboard = false);
+    await t.pumpAndSettle();
+    expect(t.getSize(find.byType(SteppedSheet)).height, before);
+  });
+
+  testWidgets('a keyboard-room step hugs its content plus the keyboard, '
+      'and the keyboard rising never moves it (owner 2026-12-12)', (t) async {
+    t.view.physicalSize = const Size(400, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    late StateSetter setMedia;
+    var keyboard = false;
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [hapticsProvider.overrideWithValue(FakeHaptics())],
+        child: MaterialApp(
+          home: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder:
+                (context, _) => StatefulBuilder(
+                  builder: (context, setState) {
+                    setMedia = setState;
+                    return MediaQuery(
+                      data: MediaQuery.of(context).copyWith(
+                        padding: EdgeInsets.only(bottom: keyboard ? 0 : 34),
+                        viewPadding: const EdgeInsets.only(bottom: 34),
+                        viewInsets: EdgeInsets.only(bottom: keyboard ? 336 : 0),
+                      ),
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Material(
+                          child: SteppedSheet(
+                            steps: [
+                              SheetStep(
+                                id: 'k',
+                                title: 'K',
+                                keyboardRoom: true,
+                                child: const SizedBox(height: 120),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    // The content and the page's padding, and room for the keyboard (its
+    // full 336 less the 34 the sheet leaves under itself).
+    expect(_body(t), 120 + _pad + 336 - 34);
+    final before = t.getSize(find.byType(SteppedSheet)).height;
+    setMedia(() => keyboard = true);
+    await t.pump();
+    expect(t.getSize(find.byType(SteppedSheet)).height, before);
+    await t.pumpAndSettle();
+    expect(t.getSize(find.byType(SteppedSheet)).height, before);
+  });
+
+  test('keyboard room plus the safe space is one height as the keyboard '
+      'rises on a phone (the safe space drops to 0 at once)', () {
+    double total(double inset, double safe) =>
+        steppedSheetKeyboardRoom(inset: inset, safeBottom: safe, keyboard: 336) +
+        safe;
+    expect(total(0, 34), 336);
+    expect(total(100, 0), 336);
+    expect(total(336, 0), 336);
+    expect(total(380, 0), 380);
+  });
 }

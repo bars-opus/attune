@@ -1,3 +1,4 @@
+import 'package:attune/app/routing/journal_intro_gates.dart';
 import 'package:attune/features/subscriptions/presentation/plan_screen.dart';
 import 'package:attune/features/help/presentation/feedback_screen.dart';
 import 'package:attune/features/help/presentation/help_center_screen.dart';
@@ -31,6 +32,8 @@ import 'package:attune/features/games/paint_ball/presentation/screens/paint_ball
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
 import 'package:attune/features/games/platform/shell/games_hub_screen.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_game_screen.dart';
+import 'package:attune/features/games/chess/presentation/screens/chess_game_screen.dart';
+import 'package:attune/features/games/pool/presentation/screens/pool_game_screen.dart';
 import 'package:attune/features/games/constellation/prototype/constellation_prototype_screen.dart';
 import 'package:attune/features/games/dots_and_boxes/prototype/dots_boxes_prototype_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_game_screen.dart';
@@ -97,8 +100,6 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_detail_screen.dart';
@@ -343,8 +344,6 @@ class RouteNames {
   static const String customTruthOrDareList = '/customTruthOrDareList';
   static const String customTruthOrDareCreate = '/customTruthOrDareCreate';
   static const String truthOrDareHistory = '/truthOrDareHistory';
-  static const String truthReveal = '/truthReveal';
-  static const String dareReveal = '/dareReveal';
   static const String thirtySixEntry = '/thirtySixQuestions';
   static const String thirtySixJourneyOverview = '/thirtySixJourneyOverview';
   static const String thirtySixSession = '/thirtySixSession';
@@ -506,7 +505,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
               transitionDuration: WelcomeScreen.transitionDuration,
               reverseTransitionDuration: WelcomeScreen.transitionDuration,
               transitionsBuilder: WelcomeScreen.transition,
-              child: WelcomeScreen(backTo: state.uri.queryParameters['back']),
+              child: WelcomeScreen(
+                backTo: state.uri.queryParameters['back'],
+                path: AppPath.values.asNameMap()[state.uri.queryParameters['path']],
+              ),
             ),
       ),
       GoRoute(
@@ -760,7 +762,11 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.reflectionJournal,
         name: 'reflectionJournal',
-        builder: (context, state) => const ReflectionJournalScreen(),
+        // Its intro first, once (owner 2026-12-16).
+        builder:
+            (context, state) => personalJournalIntroGate(
+              buildFeature: () => const ReflectionJournalScreen(),
+            ),
       ),
       GoRoute(
         path: RouteNames.journalEntry,
@@ -804,11 +810,15 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
           if (relationshipId == null) {
             return const PlanningUnavailableScreen();
           }
-          return PlanningHomeScreen(
-        relationshipId: relationshipId,
-        // The distance widget's link asks for Map (widget spec §6.5).
-        initialTab: planningTabFromQuery(state.uri.queryParameters['tab']),
-      );
+          // The couples journal's intro first, once (owner 2026-12-16).
+          return couplesJournalIntroGate(
+            buildFeature:
+                () => PlanningHomeScreen(
+                  relationshipId: relationshipId,
+                  // The distance widget's link asks for Map (widget spec §6.5).
+                  initialTab: planningTabFromQuery(state.uri.queryParameters['tab']),
+                ),
+          );
         },
       ),
       GoRoute(
@@ -1321,80 +1331,6 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         builder: (context, state) => const TruthOrDareHistoryScreen(),
       ),
       GoRoute(
-        path: RouteNames.truthReveal,
-        name: 'truthReveal',
-        builder: (context, state) {
-          final args =
-              state.extra
-                  as ({
-                    String sessionId,
-                    String roundId,
-                    int roundNumber,
-                    int totalRounds,
-                    String tone,
-                    bool isPartnerA,
-                    String partnerName,
-                    String questionText,
-                    bool isCustom,
-                    String? customQuestionId,
-                  })?;
-          if (args == null) {
-            return const Scaffold(
-              body: Center(child: Text('Round unavailable.')),
-            );
-          }
-          return TruthRevealScreen(
-            sessionId: args.sessionId,
-            roundId: args.roundId,
-            roundNumber: args.roundNumber,
-            totalRounds: args.totalRounds,
-            tone: args.tone,
-            isPartnerA: args.isPartnerA,
-            partnerName: args.partnerName,
-            questionText: args.questionText,
-            isCustom: args.isCustom,
-            customQuestionId: args.customQuestionId,
-          );
-        },
-      ),
-      GoRoute(
-        path: RouteNames.dareReveal,
-        name: 'dareReveal',
-        builder: (context, state) {
-          final args =
-              state.extra
-                  as ({
-                    String sessionId,
-                    String roundId,
-                    int roundNumber,
-                    int totalRounds,
-                    String tone,
-                    bool isPartnerA,
-                    String partnerName,
-                    String dareText,
-                    bool isCustom,
-                    String? customQuestionId,
-                  })?;
-          if (args == null) {
-            return const Scaffold(
-              body: Center(child: Text('Round unavailable.')),
-            );
-          }
-          return DareRevealScreen(
-            sessionId: args.sessionId,
-            roundId: args.roundId,
-            roundNumber: args.roundNumber,
-            totalRounds: args.totalRounds,
-            tone: args.tone,
-            isPartnerA: args.isPartnerA,
-            partnerName: args.partnerName,
-            dareText: args.dareText,
-            isCustom: args.isCustom,
-            customQuestionId: args.customQuestionId,
-          );
-        },
-      ),
-      GoRoute(
         // The old way into 36 Questions, kept for a stale link: the screen
         // replaces itself with the game's landing page and creates nothing.
         path: RouteNames.thirtySixEntry,
@@ -1748,7 +1684,11 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.howYouUseAttune,
         name: 'howYouUseAttune',
-        builder: (context, state) => const HowYouUseAttuneScreen(),
+        // ?dating=0: from Me inside an ending window (ruling M-4).
+        builder:
+            (context, state) => HowYouUseAttuneScreen(
+              offerDating: state.uri.queryParameters['dating'] != '0',
+            ),
       ),
       // Subscriptions phase 2: shown from Settings only while subscriptions are on.
       GoRoute(
@@ -1905,6 +1845,34 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             relationshipId: relationshipId,
             // The session to show. Absent: the screen looks for the couple's open
             // game, and never starts one.
+            sessionId: state.uri.queryParameters['session'],
+          );
+        },
+      ),
+      // One chess route, as with Snakes and Ladders: the game's session
+      // route, opened with ?session=. With none it shows the open game or the
+      // landing page, and never starts one.
+      GoRoute(
+        path: '/games/chess/:relationshipId',
+        name: 'chessGame',
+        builder: (context, state) {
+          final relationshipId = state.pathParameters['relationshipId']!;
+          return ChessGameScreen(
+            relationshipId: relationshipId,
+            sessionId: state.uri.queryParameters['session'],
+          );
+        },
+      ),
+      // One pool route, as with chess: the game's session route, opened with
+      // ?session=. With none it shows the open game or the landing page, and
+      // never starts one.
+      GoRoute(
+        path: '/games/pool/:relationshipId',
+        name: 'poolGame',
+        builder: (context, state) {
+          final relationshipId = state.pathParameters['relationshipId']!;
+          return PoolGameScreen(
+            relationshipId: relationshipId,
             sessionId: state.uri.queryParameters['session'],
           );
         },

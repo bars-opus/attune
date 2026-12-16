@@ -1,18 +1,15 @@
 import 'dart:async';
 
 import 'package:attune/features/games/data/models/game_session.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -34,8 +31,7 @@ void main() {
 
   const routerError = 'Something went wrong.';
   const tryAgain = 'Try again';
-  const swap = 'Swap this for a truth';
-  const done = 'Done — I did it';
+  const done = 'Done';
 
   late MockTruthOrDareRepository repository;
   late FakeTruthOrDareRoundCalls calls;
@@ -49,16 +45,8 @@ void main() {
   setUp(() {
     repository = MockTruthOrDareRepository();
     roundAnswers(repository);
-    when(
-      () => repository.advanceSession(
-        sessionId: any(named: 'sessionId'),
-        nextRound: any(named: 'nextRound'),
-        isCompleted: any(named: 'isCompleted'),
-      ),
-    ).thenAnswer((invocation) async {
-      session = truthOrDareSession(
-        currentRound: invocation.namedArguments[#nextRound] as int,
-      );
+    when(() => repository.advanceRound(any())).thenAnswer((_) async {
+      session = truthOrDareSession(initiatorId: 'user-b', currentRound: 4);
     });
     when(
       () => repository.acceptSession(
@@ -68,12 +56,13 @@ void main() {
         fallbackTone: any(named: 'fallbackTone'),
       ),
     ).thenAnswer((_) async {
-      // Round 1 of Ama's game: Ama is up.
+      // Round 1 of Ama's game: the invited player's envelopes.
       session = truthOrDareSession(initiatorId: 'user-b', currentRound: 1);
       return session;
     });
     calls = FakeTruthOrDareRoundCalls();
-    session = truthOrDareSession();
+    // Round 3 of a game user-b started: user-a is up.
+    session = truthOrDareSession(initiatorId: 'user-b');
     rounds = const [];
     readsFail = false;
   });
@@ -139,7 +128,7 @@ void main() {
       await pumpRouter(tester);
       await tester.tap(find.text('Let’s play!'));
       await tester.pumpAndSettle();
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Choose an envelope'), findsOneWidget);
       expect(find.text('Maybe later'), findsNothing);
     });
 
@@ -157,35 +146,11 @@ void main() {
         find.text('Let’s play!'),
         find.text('Ama invited you to play'),
       ]);
-      await tryAgainShows(tester, find.text('Ama is up'));
+      await tryAgainShows(tester, find.text('Choose an envelope'));
     });
   });
 
-  testWidgets('a swap that worked, read again and failing: no live Done on '
-      'the old dare', (tester) async {
-    rounds = [
-      truthOrDareRound(
-        questionType: 'dare',
-        questionText: 'Do your best impression of me.',
-      ),
-    ];
-    calls.onSwapped = () => rounds = [truthOrDareRound()];
-    await pumpRouter(tester);
-    expect(find.byType(DareRevealScreen), findsOneWidget);
-    readsFail = true;
-    await tester.tap(find.text(swap));
-    await tester.pumpAndSettle();
-
-    expect(calls.swaps, hasLength(1));
-    expectRouterError([
-      find.byType(DareRevealScreen),
-      find.text(done),
-      find.text('Do your best impression of me.'),
-    ]);
-    await tryAgainShows(tester, find.byType(TruthRevealScreen));
-  });
-
-  testWidgets('a Done that worked, read again and failing: no live swap on '
+  testWidgets('a Done that worked, read again and failing: no live Done on '
       'the finished round', (tester) async {
     rounds = [
       truthOrDareRound(
@@ -193,13 +158,14 @@ void main() {
         questionText: 'Do your best impression of me.',
       ),
     ];
-    calls.onSent =
+    // Done marks the dare done; the round waits for the partner's Yes.
+    calls.onDone =
         () =>
             rounds = [
-              finishedRound(
+              truthOrDareRound(
                 questionType: 'dare',
-                activePartnerId: 'user-a',
-                answer: 'completed',
+                questionText: 'Do your best impression of me.',
+                dareDoneAt: DateTime.utc(2026, 12, 14),
               ),
             ];
     await pumpRouter(tester);
@@ -207,13 +173,10 @@ void main() {
     await tester.tap(find.text(done));
     await tester.pumpAndSettle();
 
-    expect(calls.sent, hasLength(1));
-    expectRouterError([
-      find.byType(DareRevealScreen),
-      find.text(swap),
-      find.text(done),
-    ]);
-    await tryAgainShows(tester, find.byType(TruthOrDareRoundResultScreen));
+    expect(calls.doneCalls, hasLength(1));
+    expectRouterError([find.byType(TruthOrDarePlayerTurnScreen), find.text(done)]);
+    await tryAgainShows(tester, find.text('Waiting for Ama to confirm'));
+    expect(find.text(done), findsNothing);
   });
 
   testWidgets('an advance that worked, read again and failing: no live Next '
@@ -225,25 +188,20 @@ void main() {
     await tester.tap(find.text('Next round'));
     await tester.pumpAndSettle();
 
-    verify(
-      () => repository.advanceSession(
-        sessionId: 's1',
-        nextRound: 4,
-        isCompleted: false,
-      ),
-    ).called(1);
+    verify(() => repository.advanceRound('r3')).called(1);
     expectRouterError([
       find.byType(TruthOrDareRoundResultScreen),
       find.text('Next round'),
     ]);
-    // Round 4, no card yet: Ama is up.
-    await tryAgainShows(tester, find.text('Ama is up'));
+    // Round 4, no envelope chosen yet: Ama played round 3, so it is the
+    // reader's own turn (the rounds alternate, 20270113100200).
+    await tryAgainShows(tester, find.byType(TruthOrDarePlayerTurnScreen));
   });
 
-  testWidgets('the flip\'s save that worked, read again and failing: the '
-      'error, not an inert card', (tester) async {
+  testWidgets('the envelope\'s save that worked, read again and failing: '
+      'the error, not an inert envelope', (tester) async {
     await pumpRouter(tester);
-    expect(find.byType(CardFlipScreen), findsOneWidget);
+    expect(find.byType(TruthOrDarePlayerTurnScreen), findsOneWidget);
     when(
       () => repository.createRoundForTurn(
         sessionId: any(named: 'sessionId'),
@@ -256,34 +214,14 @@ void main() {
       readsFail = true;
       return rounds.single;
     });
-    final card = find.descendant(
-      of: find.byType(CardFlipScreen),
-      matching: find.byType(GameTile),
-    );
-    expect(card, findsOneWidget);
-    await tester.tap(card);
+    final envelope = find.byKey(const Key('tod-envelope-truth'));
+    expect(envelope, findsOneWidget);
+    await tester.tap(envelope);
     await tester.pumpAndSettle();
 
-    expectRouterError([find.byType(CardFlipScreen)]);
-    await tryAgainShows(tester, find.byType(TruthRevealScreen));
-  });
-
-  testWidgets('the watcher\'s refresh on a finished round, failing: the '
-      'error, not "is thinking" for ever', (tester) async {
-    rounds = [truthOrDareRound(activePartnerId: 'user-b')];
-    await pumpRouter(tester);
-    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
-
-    rounds = [finishedRound()];
-    readsFail = true;
-    calls.roundChanged({'id': 'r3', 'both_answered': true});
-    await tester.pumpAndSettle();
-
-    expectRouterError([
-      find.byType(PartnerWatchingScreen),
-      find.text('Ama is thinking.'),
-    ]);
-    await tryAgainShows(tester, find.byType(TruthOrDareRoundResultScreen));
+    expectRouterError([find.byType(TruthOrDarePlayerTurnScreen)]);
+    await tryAgainShows(tester, find.byType(TruthOrDarePlayerTurnScreen));
+    expect(find.byKey(const Key('tod-paper')), findsOneWidget);
   });
 
   group('a write\'s gate stays shut on a re-read that failed', () {

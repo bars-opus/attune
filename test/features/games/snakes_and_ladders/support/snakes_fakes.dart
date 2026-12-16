@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
@@ -931,6 +932,8 @@ List<Override> snakesOverrides({
     snakesClientProvider.overrideWithValue(_NoClient()),
     snakesGatewayProvider.overrideWithValue(gateway),
     snakesSignedInNowProvider.overrideWithValue(() => gateway.signedIn),
+    // A seeded die: a throw tumbles the same way every run.
+    snakesDieRandomProvider.overrideWithValue(math.Random(7)),
     snakesCoupleProvider.overrideWith((ref, userId) async {
       gateway.coupleReads.add(userId);
       if (gateway.coupleReadsFail) throw Exception('offline');

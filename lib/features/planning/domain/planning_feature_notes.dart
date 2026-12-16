@@ -18,6 +18,7 @@ enum PlanningFeature {
   dualClock,
   wishlist,
   pickList,
+  contacts,
   table,
   place,
   date,
@@ -47,6 +48,7 @@ PlanningFeature? planningFeatureOf(PlanningBlock b) => switch (b.type) {
   PlanningBlockType.dualClock => PlanningFeature.dualClock,
   PlanningBlockType.wishlist => PlanningFeature.wishlist,
   PlanningBlockType.pickList => PlanningFeature.pickList,
+  PlanningBlockType.contacts => PlanningFeature.contacts,
   PlanningBlockType.table => PlanningFeature.table,
   PlanningBlockType.place => PlanningFeature.place,
   PlanningBlockType.date => PlanningFeature.date,
@@ -68,6 +70,7 @@ const _priority = [
   PlanningFeature.expenses,
   PlanningFeature.dualClock,
   PlanningFeature.pickList,
+  PlanningFeature.contacts,
   PlanningFeature.countdown,
   PlanningFeature.checklist,
   PlanningFeature.table,
@@ -164,6 +167,11 @@ PlanningFeatureNote planningFeatureNote(PlanningFeature f) {
     PlanningFeature.pickList => (
       'Hearts stay private',
       'What you heart or like stays private until you both pick the same one, and then it shows as a match for you both.',
+    ),
+    PlanningFeature.contacts => (
+      'Who to call',
+      'Tap a contact to call, text or email them, or to save them to your phone, '
+          'and swipe right to remove one.',
     ),
     PlanningFeature.table => (
       'Make the table yours',

@@ -6,12 +6,10 @@ import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_watcher_turn_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -146,29 +144,29 @@ void main() {
   }
 
   // Round 3 of a game user-a started: user-a is up, with no card drawn.
-  final upNow = truthOrDareSession();
+  final upNow = truthOrDareSession(initiatorId: 'user-b');
   // The same round of a game user-b started: Ama is up.
-  final amaUp = truthOrDareSession(initiatorId: 'user-b');
+  final amaUp = truthOrDareSession();
 
   group('offered while a game is in play', () {
     final screens = <
       String,
       ({GameSession session, List<TruthOrDareRound> rounds, Finder shows})
     >{
-      'the flip': (
+      'the envelopes': (
         session: upNow,
         rounds: const [],
-        shows: find.byType(CardFlipScreen),
+        shows: find.byType(TruthOrDarePlayerTurnScreen),
       ),
       'the partner up': (
         session: amaUp,
         rounds: const [],
-        shows: find.text('Ama is up'),
+        shows: find.text('Ama is choosing…'),
       ),
       'the truth': (
         session: upNow,
         rounds: [truthOrDareRound()],
-        shows: find.byType(TruthRevealScreen),
+        shows: find.byType(TruthOrDarePlayerTurnScreen),
       ),
       'the dare': (
         session: upNow,
@@ -178,12 +176,12 @@ void main() {
             questionText: 'Do your best impression of me.',
           ),
         ],
-        shows: find.byType(DareRevealScreen),
+        shows: find.byType(TruthOrDarePlayerTurnScreen),
       ),
       'watching': (
-        session: upNow,
+        session: amaUp,
         rounds: [truthOrDareRound(activePartnerId: 'user-b')],
-        shows: find.byType(PartnerWatchingScreen),
+        shows: find.byType(TruthOrDareWatcherTurnScreen),
       ),
       'the result': (
         session: upNow,
@@ -262,7 +260,7 @@ void main() {
     await tester.tap(find.text('Stay'));
     await tester.pumpAndSettle();
     expect(find.text(asked), findsNothing);
-    expect(find.text('Ama is up'), findsOneWidget);
+    expect(find.text('Ama is choosing…'), findsOneWidget);
     expect(find.text('open the game'), findsNothing);
     verifyLeftTimes(0);
   });
@@ -307,7 +305,7 @@ void main() {
     // One question answered once: the game is still there until the leave
     // has gone through.
     expect(find.text(asked), findsNothing);
-    expect(find.text('Ama is up'), findsOneWidget);
+    expect(find.text('Ama is choosing…'), findsOneWidget);
     expect(find.text('open the game'), findsNothing);
 
     held.complete();
@@ -335,7 +333,7 @@ void main() {
 
     verifyLeftTimes(1);
     expect(find.text(failed), findsOneWidget);
-    expect(find.text('Ama is up'), findsOneWidget);
+    expect(find.text('Ama is choosing…'), findsOneWidget);
     expect(find.text('open the game'), findsNothing);
     expect(find.textContaining('Exception'), findsNothing);
 
@@ -351,7 +349,7 @@ void main() {
     // Ama is up; the rounds are read from this list, which the test changes.
     final liveRounds = <TruthOrDareRound>[];
     await pumpGame(tester, session: amaUp, rounds: liveRounds);
-    expect(find.text('Ama is up'), findsOneWidget);
+    expect(find.text('Ama is choosing…'), findsOneWidget);
     await openSupport(tester);
 
     // While the sheet is open, Ama draws her card: read again, the screen
@@ -359,9 +357,9 @@ void main() {
     liveRounds.add(truthOrDareRound(activePartnerId: 'user-b'));
     containerOf(tester).invalidate(truthOrDareSessionRoundsProvider('s1'));
     await tester.pumpAndSettle();
-    expect(find.text('Ama is up', skipOffstage: false), findsNothing);
+    expect(find.text('Ama is choosing…', skipOffstage: false), findsNothing);
     expect(
-      find.byType(PartnerWatchingScreen, skipOffstage: false),
+      find.byType(TruthOrDareWatcherTurnScreen, skipOffstage: false),
       findsOneWidget,
     );
     expect(find.text('How to play'), findsOneWidget);
@@ -374,7 +372,7 @@ void main() {
     await tester.tap(find.text('Stay'));
     await tester.pumpAndSettle();
     expect(find.text(asked), findsNothing);
-    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    expect(find.byType(TruthOrDareWatcherTurnScreen), findsOneWidget);
 
     // A second attempt works.
     await askToLeave(tester);
@@ -447,7 +445,7 @@ void main() {
       // As on a phone: the channel speaks just after the opening read.
       live.fire();
       await tester.pumpAndSettle();
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Ama is choosing…'), findsOneWidget);
 
       final held = Completer<void>();
       when(() => repository.abandonSession(any())).thenAnswer((_) async {
@@ -457,7 +455,7 @@ void main() {
       await askToLeave(tester);
       await tester.tap(find.widgetWithText(TextButton, leave));
       await tester.pumpAndSettle();
-      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Ama is choosing…'), findsOneWidget);
       return held;
     }
 
@@ -481,7 +479,7 @@ void main() {
       expect(find.text('How to play'), findsNothing);
       expect(sessionReads, reads + 1);
       expect(find.text('Session expired'), findsOneWidget);
-      expect(find.text('Ama is up'), findsNothing);
+      expect(find.text('Ama is choosing…'), findsNothing);
     });
 
     testWidgets('with somewhere to go back to: back on the opener', (

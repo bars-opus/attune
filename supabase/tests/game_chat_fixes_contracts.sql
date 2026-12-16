@@ -81,7 +81,8 @@ BEGIN
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, tone, status, total_rounds, current_round)
   VALUES ('00000000-0000-0000-0000-0000000d6ce1',
-          '00000000-0000-0000-0000-0000000d6c01', p_type, 'playful', 'invited', 3, 1)
+          '00000000-0000-0000-0000-0000000d6c01', p_type, 'playful', 'invited',
+          CASE WHEN p_type = 'truth_or_dare' THEN 10 ELSE 3 END, 1)
   RETURNING id INTO sid;
   RESET ROLE;
   RETURN sid;

@@ -228,14 +228,14 @@ void main() {
       'invitation': (
         screen: routerScreen(thirtySixInvitedSnapshot(), partnerName: longName),
         pinned: [join, notNow],
-        lead: find.byType(GameMessage),
+        lead: find.byKey(const ValueKey('game-invite-status')),
         last: null,
       ),
       // The pinned bottom is a line taller: the failure line over Join.
       'invitation_failed': (
         screen: thirtySixInvitationFailed(partnerName: longName),
         pinned: [find.text(GameStrings.notThrough), join, notNow],
-        lead: find.byType(GameMessage),
+        lead: find.byKey(const ValueKey('game-invite-status')),
         last: null,
       ),
       'invitation_sent': (
@@ -244,7 +244,7 @@ void main() {
           find.widgetWithText(GamePrimaryButton, 'Start answering'),
           find.widgetWithText(GameSecondaryButton, 'Cancel invitation'),
         ],
-        lead: find.byType(GameMessage),
+        lead: find.byKey(const ValueKey('game-invite-status')),
         last: null,
       ),
       'introduction': (

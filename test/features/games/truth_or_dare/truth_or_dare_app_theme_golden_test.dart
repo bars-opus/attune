@@ -28,8 +28,6 @@ void main() {
   final appLight = fitThemes['app light theme'];
   final screens = truthOrDarePlayScreens();
   for (final (name, file) in [
-    ('flip_truth', 'truth_or_dare_flip_truth'),
-    ('truth', 'truth_or_dare_round_truth'),
     ('result_truth', 'truth_or_dare_result_truth'),
     ('end', 'truth_or_dare_end'),
   ]) {

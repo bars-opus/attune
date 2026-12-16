@@ -88,33 +88,33 @@ void main() {
     // The chat spec strips EXIF on image upload. That matters more here
     // than anywhere else in the app: a photo taken at the place would
     // otherwise carry its exact coordinates past every coarsening
-    // decision this feature makes.
-    final source =
+    // decision this feature makes. Since 2026-12-12 the photo travels in
+    // the place message, uploaded by the place photo uploader: it must
+    // prepare (re-encode) the picture before uploading it.
+    final uploader =
+        File(
+          'lib/features/location/data/place_photo_uploader.dart',
+        ).readAsStringSync();
+    final prepare = uploader.indexOf('ChatImagePreparer().prepare(');
+    final upload = uploader.indexOf('uploadChatMedia(');
+    expect(prepare, isNonNegative, reason: 'the photo must be prepared');
+    expect(upload, greaterThan(prepare), reason: 'prepared, then uploaded');
+    expect(
+      uploader.contains('localPath: image.file.path'),
+      isTrue,
+      reason: 'the prepared copy is what is uploaded, never the original',
+    );
+
+    // And the chat no longer sends it a second time as its own bubble.
+    final chat =
         File(
           'lib/features/chat/presentation/screens/chat_screen.dart',
         ).readAsStringSync();
-
-    // Sliced between two named functions rather than by line number.
-    // The end anchor is `_onVoiceMessageRecorded`, the method directly
-    // after `_sharePlace`, so the slice is `_sharePlace`'s own body alone.
-    // (It used to be `openGameRoute`, which has moved out of the chat
-    // screen into Games.)
-    final start = source.indexOf('Future<void> _sharePlace()');
-    final end = source.indexOf('Future<void> _onVoiceMessageRecorded(');
+    final start = chat.indexOf('Future<void> _sharePlace(');
+    final end = chat.indexOf('Future<void> _onVoiceMessageRecorded(');
     expect(start, isNonNegative, reason: '_sharePlace was renamed');
-    expect(
-      end,
-      greaterThan(start),
-      reason: '_onVoiceMessageRecorded was renamed or moved',
-    );
-
-    final handler = source.substring(start, end);
-
-    expect(
-      handler.contains('sendImageMessage'),
-      isTrue,
-      reason: 'a place photo must not bypass the media pipeline',
-    );
+    expect(end, greaterThan(start));
+    expect(chat.substring(start, end).contains('sendImageMessage'), isFalse);
   });
 
   test('stopping deletes through stop_presence', () {

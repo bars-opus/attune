@@ -1,5 +1,6 @@
 import 'package:attune/features/games/presentation/widgets/game_trail_line.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,7 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// moved, so "does it read as mine or theirs at a glance" is not a
 /// question code review can answer.
 void main() {
-  Widget wrap(Widget child, {required Brightness brightness}) => ScreenUtilInit(
+  // In a ProviderScope: the trail draws the game's art through
+  // GameArtworkTile, which reads the games registry.
+  Widget wrap(Widget child, {required Brightness brightness}) => ProviderScope(
+      child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder: (context, _) => MaterialApp(
           theme: ThemeData(brightness: brightness),
@@ -18,7 +22,8 @@ void main() {
             body: Center(child: child),
           ),
         ),
-      );
+      ),
+    );
 
   /// Stands in for the bubble the trail now sits in.
   Widget bubbled(Widget child, Color fill, {required bool isMine}) => Align(

@@ -3910,7 +3910,7 @@ abstract class AppLocalizations {
   /// No description provided for @flow_firstStartHere.
   ///
   /// In en, this message translates to:
-  /// **'Start here'**
+  /// **'Personal journal'**
   String get flow_firstStartHere;
 
   /// No description provided for @flow_firstWriteNote.
@@ -3919,11 +3919,23 @@ abstract class AppLocalizations {
   /// **'Write your first note'**
   String get flow_firstWriteNote;
 
+  /// No description provided for @flow_firstWriteNoteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A private place to put your day and your thoughts into words.'**
+  String get flow_firstWriteNoteLine;
+
   /// No description provided for @flow_firstQuiz.
   ///
   /// In en, this message translates to:
   /// **'Take a 3-minute look at how you connect'**
   String get flow_firstQuiz;
+
+  /// No description provided for @flow_firstQuizLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, private quiz on how you tend to love and lean on people.'**
+  String get flow_firstQuizLine;
 
   /// No description provided for @flow_firstSaved.
   ///
@@ -4014,6 +4026,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dating'**
   String get flow_slotDatingTitle;
+
+  /// No description provided for @flow_slotReadyToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to\nmeet someone?'**
+  String get flow_slotReadyToDate;
+
+  /// Dating card, not started: how Dating works, followed by Read more (owner 2026-12-15).
+  ///
+  /// In en, this message translates to:
+  /// **'Attune introduces you to up to 3 people a day, at a time you choose, and tells you why you two were introduced. There is no swiping and no browsing, and you can only talk when you both say yes.'**
+  String get flow_slotDatingHow;
 
   /// No description provided for @flow_slotDatingBody.
   ///

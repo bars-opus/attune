@@ -18,6 +18,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/provider
 import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_account.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_questions_artwork.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -40,10 +41,12 @@ final GameDefinition thirtySixGame = GameDefinition(
   icon: gameGlyphFor('36_questions'),
   heroBuilder:
       (context, theme) => const GameLetterTiles(word: '36', tileSize: 52),
+  artworkBuilder: thirtySixQuestionsArtwork,
   howToPlay: const [
     'Three chapters of twelve questions. Each chapter goes a little deeper.',
     'You each answer the same question, in your own words.',
     'Answers are shown once you have each answered, never before.',
+    'Answer at your own pace: you never wait to go on to the next question.',
     'A chapter has two skips between you.',
     'There is no clock. A chapter can wait for days.',
   ],

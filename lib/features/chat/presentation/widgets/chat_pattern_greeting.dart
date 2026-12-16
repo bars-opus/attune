@@ -11,8 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// chat's own date pill (seasonal chat patterns, owner 2026-12-09). It
 /// shows on the first visit of each day of the occasion (owner 2026-12-10:
 /// Christmas greets on the 24th, 25th and 26th), on this phone, whatever
-/// the background: Plain or your photo greets too (owner 2026-12-10). The anniversary one opens your time
-/// together.
+/// the background: Plain or your photo greets too (owner 2026-12-10). The anniversary and
+/// milestone ones ("Day 1,000 together") open your time together (owner
+/// 2026-12-11: what appears in the chat opens what it is about).
 const _kGreetedPrefix = 'chat_pattern_greeted_';
 
 /// Forgets which greetings this phone has shown (an ended or changed shared
@@ -110,17 +111,19 @@ class _ChatPatternGreetingState extends ConsumerState<ChatPatternGreeting> {
     if (!_show) return const SizedBox.shrink();
 
     final label = widget.choice.greeting!;
-    final isAnniversary = widget.choice.key == ChatPatternKey.anniversary;
+    final opensTogether =
+        widget.choice.key == ChatPatternKey.anniversary ||
+        widget.choice.key == ChatPatternKey.milestone;
     // Read without the emoji, and announced as it arrives.
     Widget chip = Semantics(
       liveRegion: true,
-      button: isAnniversary,
+      button: opensTogether,
       label: label.replaceAll('💛', '').trim(),
-      hint: isAnniversary ? 'Opens your time together' : null,
+      hint: opensTogether ? 'Opens your time together' : null,
       excludeSemantics: true,
       child: ChatDateChip(label: label),
     );
-    if (isAnniversary) {
+    if (opensTogether) {
       chip = Semantics(
         container: true,
         child: Material(

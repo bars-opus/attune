@@ -4,14 +4,19 @@
 import 'dart:async';
 
 import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/dating/data/dating_home.dart';
 import 'package:attune/features/dating/data/dating_lifecycle_repository.dart';
 import 'package:attune/features/dating/data/dating_providers.dart';
 import 'package:attune/features/dating/data/dating_rpc.dart';
+import 'package:attune/features/dating/section/dating_faces_art.dart';
 import 'package:attune/features/dating/section/dating_section.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
 import 'package:attune/home/home_seams.dart';
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -95,7 +100,7 @@ void main() {
     'not_started': (
       const DatingHome(state: DatingHomeState.notStarted),
       [
-        "Meet a few people a day. Only when it's mutual.",
+        'Ready to\nmeet someone?',
         'Set up Dating',
         'Not ready? Use Attune just for me',
       ],
@@ -232,6 +237,145 @@ void main() {
     await tapInReach(t, find.text('Before you begin'));
     await t.pumpAndSettle();
     expect(find.text('at /dating/setup/wait'), findsOneWidget);
+  });
+
+  testWidgets('not started: how Dating works, with Read more opening the '
+      'Dating guide', (t) async {
+    await _pump(t, const DatingHome(state: DatingHomeState.notStarted));
+    expect(
+      find.textContaining(
+        'Attune introduces you to up to 3 people a day',
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
+    // Read more on a line of its own (owner 2026-12-15).
+    expect(
+      find.textContaining('say yes.\nRead more', findRichText: true),
+      findsOneWidget,
+    );
+    // The heading at 34, on two lines (owner 2026-12-16).
+    expect(
+      t.widget<Text>(find.text('Ready to\nmeet someone?')).style?.fontSize,
+      34,
+    );
+    expect(
+      t.widget<Text>(find.text('Ready to\nmeet someone?')).style?.fontWeight,
+      FontWeight.bold,
+    );
+    // The whole block in one card again (owner 2026-12-16): the faces,
+    // the heading, the words and both buttons.
+    final card = find.ancestor(
+      of: find.text('Ready to\nmeet someone?'),
+      matching: find.byType(CardInkWell),
+    );
+    expect(card, findsOneWidget);
+    // Room inside the card above the heads (owner 2026-12-16).
+    expect(
+      t.getRect(find.byType(DatingFacesArt)).top - t.getRect(card).top,
+      greaterThanOrEqualTo(Spacing.xl + Spacing.lg),
+    );
+    // Room under "Not ready?" inside the card, as much as above the heads
+    // (owner 2026-12-16).
+    final notReady = find.ancestor(
+      of: find.text('Not ready? Use Attune just for me'),
+      matching: find.byType(FlowSecondaryButton),
+    );
+    expect(
+      t.getRect(card).bottom - t.getRect(notReady).bottom,
+      greaterThanOrEqualTo(Spacing.xl + Spacing.lg),
+    );
+    for (final inside in [
+      find.byType(DatingFacesArt),
+      find.text('Set up Dating'),
+      find.text('Not ready? Use Attune just for me'),
+    ]) {
+      expect(find.descendant(of: card, matching: inside), findsOneWidget);
+    }
+    await t.ensureVisible(find.textContaining('Read more', findRichText: true));
+    await t.pumpAndSettle();
+    await t.tapOnText(find.textRange.ofSubstring('Read more'));
+    await t.pumpAndSettle();
+    expect(find.text('What Dating is'), findsWidgets);
+  });
+
+  testWidgets('not started: room between Read more and Set up Dating '
+      '(owner 2026-12-16)', (t) async {
+    await _pump(t, const DatingHome(state: DatingHomeState.notStarted));
+    final lead = t.getRect(
+      find.textContaining('Read more', findRichText: true),
+    );
+    final button = t.getRect(
+      find.ancestor(
+        of: find.text('Set up Dating'),
+        matching: find.byType(FlowPrimaryButton),
+      ),
+    );
+    expect(button.top - lead.bottom, greaterThanOrEqualTo(Spacing.lg));
+  });
+
+  testWidgets('not started: the drawn faces above the heading, nothing for '
+      'a screen reader', (t) async {
+    final semantics = t.ensureSemantics();
+    await _pump(t, const DatingHome(state: DatingHomeState.notStarted));
+    final art = find.byType(DatingFacesArt);
+    final heading = find.text('Ready to\nmeet someone?');
+    expect(art, findsOneWidget);
+    // Above the heading, with a gap, in the middle of the block.
+    expect(t.getBottomLeft(art).dy, lessThan(t.getTopLeft(heading).dy));
+    expect(t.getTopLeft(art).dy, lessThan(t.getTopLeft(heading).dy));
+    expect(t.getCenter(art).dx, closeTo(t.getCenter(heading).dx, 0.5));
+    // Decorative: no semantics of its own; the region keeps its label.
+    expect(
+      find.ancestor(
+        of: find.descendant(of: art, matching: find.byType(CustomPaint)),
+        matching: find.byType(ExcludeSemantics),
+      ),
+      findsWidgets,
+    );
+    expect(find.bySemanticsLabel('Dating'), findsWidgets);
+    final region = t.getSemantics(
+      find.ancestor(
+        of: art,
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == 'Dating',
+        ),
+      ),
+    );
+    final labels = <String>[];
+    bool visit(SemanticsNode node) {
+      if (node.label.isNotEmpty) labels.add(node.label);
+      node.visitChildren(visit);
+      return true;
+    }
+
+    visit(region);
+    // The first thing read in the region after its name is the heading.
+    expect(labels.take(2), ['Dating', 'Ready to\nmeet someone?']);
+    semantics.dispose();
+  });
+
+  for (final state in DatingHomeState.values) {
+    if (state == DatingHomeState.notStarted) continue;
+    testWidgets('${state.wire}: no drawn faces', (t) async {
+      await _pump(t, DatingHome(state: state, country: 'NG', region: 'TV'));
+      expect(find.byType(DatingFacesArt), findsNothing);
+    });
+  }
+
+  testWidgets('a failed read: no drawn faces', (t) async {
+    final p = await _pump(
+      t,
+      const DatingHome(state: DatingHomeState.notStarted),
+    );
+    expect(find.byType(DatingFacesArt), findsOneWidget);
+    p.home.readError = Exception('down');
+    ProviderScope.containerOf(
+      t.element(find.byType(DatingSection)),
+    ).invalidate(datingHomeProvider);
+    await t.pumpAndSettle();
+    expect(find.text('Something went wrong. Try again.'), findsOneWidget);
+    expect(find.byType(DatingFacesArt), findsNothing);
   });
 
   testWidgets('Set up Dating opens D1; Finish opens the saved step', (t) async {

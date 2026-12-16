@@ -112,6 +112,9 @@ class DictationSessionController extends Notifier<DictationUiState> {
   bool _retriedOffDevice = false;
   bool _retriedLocale = false;
 
+  /// This session already had its one quiet retry after a passing hiccup.
+  bool _retriedHiccup = false;
+
   StreamSubscription<DictationServiceEvent>? _serviceSub;
   AppLifecycleListener? _lifecycle;
   Timer? _startTimer;
@@ -407,6 +410,7 @@ class DictationSessionController extends Notifier<DictationUiState> {
   Future<void> _listen(int s) {
     _retriedOffDevice = false;
     _retriedLocale = false;
+    _retriedHiccup = false;
     return _listenAttempt(s);
   }
 
@@ -436,10 +440,32 @@ class DictationSessionController extends Notifier<DictationUiState> {
           localeId != null) {
         return _retryOtherLocale(s, localeId);
       }
+      if (_isHiccup(e.kind) && !_retriedHiccup) return _retryHiccup(s);
       _dispatch(Failed(s, e.kind));
     } catch (_) {
-      if (live()) _dispatch(Failed(s, DictationErrorKind.busy));
+      if (!live()) return;
+      if (!_retriedHiccup) return _retryHiccup(s);
+      _dispatch(Failed(s, DictationErrorKind.busy));
     }
+  }
+
+  /// A passing failure, not a fact about the phone or the words: the audio
+  /// engine not starting, iOS dropping the recogniser's connection.
+  static bool _isHiccup(DictationErrorKind kind) =>
+      kind == DictationErrorKind.busy ||
+      kind == DictationErrorKind.audio ||
+      kind == DictationErrorKind.unknown;
+
+  /// One quiet listen again before any words, instead of "busy" (owner
+  /// 2026-12-12: it said busy when nothing was). The failed listen is
+  /// cancelled first and its late events dropped.
+  Future<void> _retryHiccup(int s) async {
+    _retriedHiccup = true;
+    final a = ++_attempt;
+    _listenSession = null;
+    await _cancelService();
+    if (a != _attempt || !_sessionLive(s)) return;
+    await _listenAttempt(s);
   }
 
   bool get _canRetryOffDevice =>
@@ -510,6 +536,13 @@ class DictationSessionController extends Notifier<DictationUiState> {
             !_attemptHeard &&
             _sessionLive(s)) {
           unawaited(_retryOffDevice(s));
+          return;
+        }
+        if (_isHiccup(kind) &&
+            !_retriedHiccup &&
+            !_attemptHeard &&
+            _sessionLive(s)) {
+          unawaited(_retryHiccup(s));
           return;
         }
         _dispatch(Failed(s, kind));

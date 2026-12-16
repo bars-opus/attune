@@ -1,15 +1,16 @@
 import 'dart:math' as math;
 import 'dart:async';
 
+import 'package:attune/core/ui/motion/love_rise.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/feel/game_burst.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/match_indicator.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,10 +29,10 @@ class RevealScreen extends ConsumerStatefulWidget {
     required this.totalRounds,
     required this.isMatch,
     required this.onNext,
-    this.onPrevious,
-    this.hasPrevious = false,
     this.nextLabel,
     this.celebrate = true,
+    this.matchesSoFar,
+    this.onSkip,
   });
 
   final String questionText;
@@ -46,10 +47,15 @@ class RevealScreen extends ConsumerStatefulWidget {
   final int totalRounds;
   final bool isMatch;
   final FutureOr<void> Function() onNext;
-  final VoidCallback? onPrevious;
-  final bool hasPrevious;
   final String? nextLabel;
   final bool celebrate;
+
+  /// In the reveal reel (all at once, owner 2026-12-13): the matches up to
+  /// and including this question, said under the verdict.
+  final int? matchesSoFar;
+
+  /// In the reveal reel: straight to the result.
+  final VoidCallback? onSkip;
 
   @override
   ConsumerState<RevealScreen> createState() => _RevealScreenState();
@@ -93,6 +99,11 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
   int _bursts = 0;
   bool _isAdvancing = false;
 
+  /// Hearts and flowers rising over the screen on a match (owner
+  /// 2026-12-14): the chat's Valentine's moment, [LoveRise]. Once, when
+  /// the picks land; gone once it has played.
+  bool _love = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -124,6 +135,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     if (!widget.celebrate) return;
     if (widget.isMatch) {
       _bursts = 1;
+      _love = !reduceMotionOf(context);
       ref.read(gameFeedbackProvider).fire(GameEvent.match);
     } else {
       ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
@@ -156,7 +168,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
   @override
   Widget build(BuildContext context) {
     final isLast = widget.roundNumber == widget.totalRounds;
-    return ThisOrThatGameScaffold(
+    final screen = ThisOrThatGameScaffold(
       roundNumber: widget.roundNumber,
       totalRounds: widget.totalRounds,
       bottom: Column(
@@ -173,23 +185,43 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
             onTap: _advance,
             busy: _isAdvancing,
           ),
-          if (widget.hasPrevious) ...[
+          if (widget.onSkip != null) ...[
             const SizedBox(height: 10),
             GameSecondaryButton(
-              label: 'Previous round',
-              onTap: widget.onPrevious,
+              label: 'Skip to our result',
+              onTap: _isAdvancing ? null : widget.onSkip,
             ),
           ],
         ],
       ),
       child: ThisOrThatCentredBody(builder: _body),
     );
+    // Always a stack, so the screen keeps its place (and state) when the
+    // hearts come and go.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        screen,
+        if (_love)
+          Positioned.fill(
+            child: LoveRise(
+              onDone: () {
+                if (mounted) setState(() => _love = false);
+              },
+            ),
+          ),
+      ],
+    );
   }
 
   /// The question's height in [style], [width] wide, as it will be drawn.
-  double _questionHeight(TextStyle? style, double width) {
+  double _questionHeight(TextStyle? style, double width) =>
+      _textHeight(widget.questionText, style, width);
+
+  /// [text]'s height in [style], [width] wide, as it will be drawn.
+  double _textHeight(String text, TextStyle? style, double width) {
     final painter = TextPainter(
-      text: TextSpan(text: widget.questionText, style: style),
+      text: TextSpan(text: text, style: style),
       textAlign: TextAlign.center,
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
@@ -219,13 +251,22 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     // The label and the verdict, measured as they will be drawn: the app's
     // text theme sets taller lines than a plain one, and a guess fitted to
     // one theme ran the verdict past the fold under the other.
+    final soFar = _soFarText;
+    final soFarStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: GameTheme.onGround,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0,
+    );
     final drawn =
         ThisOrThatStageLabel.heightFor(context, _stage) +
         MatchIndicator.heightFor(
           context,
           isMatch: widget.isMatch,
           width: room.maxWidth,
-        );
+        ) +
+        (soFar == null
+            ? 0
+            : _soFarGap + _textHeight(soFar, soFarStyle, room.maxWidth));
     // Everything else but the question and the picks' own height: the
     // captions, the tiles' padding and shadow and the gaps between, with a
     // little to spare.
@@ -288,58 +329,41 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
                   ),
                 ),
                 SizedBox(height: compact ? 8 : 10),
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: _TurningPick(
-                          tileKey: const ValueKey('this-or-that-reveal-you'),
-                          turnKey: const ValueKey(
-                            'this-or-that-reveal-you-flip',
-                          ),
-                          animation: _controller,
-                          turn: _turn(0),
-                          fromLeft: true,
-                          face:
-                              widget.userChoice == 'b'
-                                  ? palette.thatColor
-                                  : palette.thisColor,
-                          text: widget.userChoiceText,
-                          emoji: widget.userChoiceEmoji,
-                          owner: 'You',
-                          minHeight: pickHeight,
-                          compact: compact,
-                        ),
-                      ),
-                      const SizedBox(width: _gap),
-                      Expanded(
-                        child: _TurningPick(
-                          tileKey: const ValueKey(
-                            'this-or-that-reveal-partner',
-                          ),
-                          turnKey: const ValueKey(
-                            'this-or-that-reveal-partner-flip',
-                          ),
-                          animation: _controller,
-                          turn: _turn(1),
-                          fromLeft: false,
-                          face:
-                              widget.partnerChoice == 'b'
-                                  ? palette.thatColor
-                                  : palette.thisColor,
-                          text: widget.partnerChoiceText,
-                          emoji: widget.partnerChoiceEmoji,
-                          owner: thisOrThatPartnerLabel(
-                            widget.partnerName,
-                            sentenceStart: true,
-                          ),
-                          minHeight: pickHeight,
-                          compact: compact,
-                        ),
-                      ),
-                    ],
+                // Each pick on the game's playing card, in its side's
+                // colour (owner 2026-12-13), turning over in turn.
+                ThisOrThatCardRow(
+                  captions: false,
+                  gap: _gap,
+                  maxCardHeight: pickHeight + (compact ? 26 : 42),
+                  left: ThisOrThatCardPick(
+                    key: const ValueKey('this-or-that-reveal-you'),
+                    owner: 'You',
+                    side: widget.userChoice,
+                    answer: widget.userChoiceText,
+                    emoji: widget.userChoiceEmoji,
                   ),
+                  right: ThisOrThatCardPick(
+                    key: const ValueKey('this-or-that-reveal-partner'),
+                    owner: thisOrThatPartnerLabel(
+                      widget.partnerName,
+                      sentenceStart: true,
+                    ),
+                    side: widget.partnerChoice,
+                    answer: widget.partnerChoiceText,
+                    emoji: widget.partnerChoiceEmoji,
+                  ),
+                  wrapCard:
+                      (index, card) => _Turning(
+                        turnKey: ValueKey(
+                          index == 0
+                              ? 'this-or-that-reveal-you-flip'
+                              : 'this-or-that-reveal-partner-flip',
+                        ),
+                        animation: _controller,
+                        turn: _turn(index),
+                        fromLeft: index == 0,
+                        child: card,
+                      ),
                 ),
               ],
             ),
@@ -359,8 +383,27 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
         ),
         SizedBox(height: compact ? 12 : 22),
         MatchIndicator(isMatch: widget.isMatch, animation: _resultAnimation),
+        if (soFar != null) ...[
+          const SizedBox(height: _soFarGap),
+          Text(
+            soFar,
+            key: const ValueKey('tot-matches-so-far'),
+            textAlign: TextAlign.center,
+            style: soFarStyle,
+          ),
+        ],
       ],
     );
+  }
+
+  static const double _soFarGap = 10;
+
+  /// "2 matches so far", in the reel; null on its own.
+  String? get _soFarText {
+    final count = widget.matchesSoFar;
+    if (count == null) return null;
+    if (count == 0) return 'No matches so far';
+    return count == 1 ? '1 match so far' : '$count matches so far';
   }
 
   static const String _stage = 'The reveal';
@@ -394,43 +437,25 @@ class _PickCaption extends StatelessWidget {
   }
 }
 
-/// One pick: a tile in its option's colour that turns over into view.
+/// A pick's card turning over into view.
 ///
 /// It starts edge-on and swings round to face the player, overshooting a
 /// little before it settles. There is no fade: edge-on, it is already
 /// invisible. At rest the transform is exactly none.
-class _TurningPick extends StatelessWidget {
-  const _TurningPick({
-    required this.tileKey,
+class _Turning extends StatelessWidget {
+  const _Turning({
     required this.turnKey,
     required this.animation,
     required this.turn,
     required this.fromLeft,
-    required this.face,
-    required this.text,
-    required this.emoji,
-    required this.owner,
-    required this.minHeight,
-    required this.compact,
+    required this.child,
   });
 
-  final Key tileKey;
   final Key turnKey;
   final Animation<double> animation;
   final Interval turn;
   final bool fromLeft;
-  final Color face;
-  final String text;
-  final String emoji;
-
-  /// Whose pick it is: "You", or the partner. Said with the pick.
-  final String owner;
-
-  /// The least height inside the tile's padding.
-  final double minHeight;
-
-  /// Smaller words and padding, for the shortest phones.
-  final bool compact;
+  final Widget child;
 
   Matrix4 _at(double progress) {
     if (progress >= 1) return Matrix4.identity();
@@ -445,60 +470,15 @@ class _TurningPick extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = ThisOrThatPalette.of(context).inkOn(face);
-    final tile = GameTile(
-      key: tileKey,
-      color: face,
-      radius: 20,
-      depth: 6,
-      semanticLabel: '$owner: $text',
-      padding:
-          compact
-              ? const EdgeInsets.fromLTRB(12, 12, 12, 14)
-              : const EdgeInsets.fromLTRB(14, 20, 14, 22),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: minHeight),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (emoji.isNotEmpty) ...[
-              Text(
-                emoji,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: ink,
-                  fontSize: compact ? 28 : 36,
-                  height: 1,
-                ),
-              ),
-              SizedBox(height: compact ? 8 : 12),
-            ],
-            Text(
-              text,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: ink,
-                fontSize: compact ? 17 : 19,
-                height: 1.18,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.2,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
     return AnimatedBuilder(
       animation: animation,
-      child: tile,
+      child: child,
       builder:
-          (context, tile) => Transform(
+          (context, card) => Transform(
             key: turnKey,
             alignment: Alignment.center,
             transform: _at(turn.transform(animation.value)),
-            child: tile,
+            child: card,
           ),
     );
   }

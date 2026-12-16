@@ -130,6 +130,8 @@ Future<_Host> _pump(
         _game('thirtySixSession', '/stand-in/thirty-six'),
         _game('snakesGame', '/games/snakes/:relationshipId'),
         _game('wordHuntGame', '/games/word-hunt/:relationshipId'),
+        _game('chessGame', '/games/chess/:relationshipId'),
+        _game('poolGame', '/games/pool/:relationshipId'),
         GoRoute(
           path: '/stand-in/tap-page',
           name: _tapPage,
@@ -154,6 +156,8 @@ void _pushSession(GoRouter router, String name, String session) {
   switch (name) {
     case 'snakesGame':
     case 'wordHuntGame':
+    case 'chessGame':
+    case 'poolGame':
       unawaited(
         router.pushNamed(
           name,
@@ -172,13 +176,15 @@ Map<String, dynamic> _push(String session, {String type = 'game_turn'}) => {
   'relationship_id': 'r1',
 };
 
-/// Each of the five games, its game_type, and what opens for session s1.
+/// Each of the seven games, its game_type, and what opens for session s1.
 const List<({String gameType, String shown})> _fiveGames = [
   (gameType: 'this_or_that', shown: 'opened:thisOrThatSessionRouter:s1'),
   (gameType: 'truth_or_dare', shown: 'opened:truthOrDareSessionRouter:s1'),
   (gameType: '36_questions', shown: 'opened:thirtySixSession:s1'),
   (gameType: 'word_hunt', shown: 'opened:wordHuntGame:r1?session=s1'),
   (gameType: 'snakes_and_ladders', shown: 'opened:snakesGame:r1?session=s1'),
+  (gameType: 'chess', shown: 'opened:chessGame:r1?session=s1'),
+  (gameType: 'pool', shown: 'opened:poolGame:r1?session=s1'),
 ];
 
 void main() {
@@ -411,10 +417,11 @@ void main() {
     expect(host.pages, [null, 'communityFeed']);
   });
 
-  testWidgets('each of the five games opens on its session route', (
+  testWidgets('each of the seven games opens on its session route', (
     tester,
   ) async {
-    expect(_fiveGames, hasLength(5));
+    expect(_fiveGames, hasLength(7));
+
     for (final game in _fiveGames) {
       final host = await _pump(
         tester,

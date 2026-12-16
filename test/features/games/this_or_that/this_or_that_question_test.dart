@@ -1,15 +1,13 @@
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
-import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/question_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
-import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_tab_card.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
+import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -24,9 +22,15 @@ void main() {
   // phone depends on them.
   setUpAll(loadGameTestFonts);
 
-  const firstStep = 'Pull THIS or THAT forward to choose.';
-  const lastStep =
-      'When you have both picked, the two answers turn over together.';
+  const firstStep = 'Tap the THIS card or the THAT card to choose.';
+  const lastStep = 'When you have both locked in, every answer turns over.';
+  const step2 =
+      'Answer all ten, then lock them in. Ama sees nothing until you have '
+      'both locked in.';
+
+  /// What the question handed on: each pick, in order.
+  final picks = <String>[];
+  setUp(picks.clear);
   final seenCoach = {GameCoachStore.key('this_or_that'): true};
 
   QuestionScreen question({
@@ -44,8 +48,10 @@ void main() {
     roundNumber: 3,
     totalRounds: 10,
     tone: 'playful',
-    isPartnerA: true,
     partnerName: partnerName,
+    picked: null,
+    onPick: picks.add,
+    partnerLockedIn: false,
   );
 
   Future<void> pump(
@@ -92,32 +98,32 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder tilesOfCard() => find.descendant(
-    of: find.byType(ThisOrThatTabCard),
-    matching: find.byType(GameTile),
-  );
+  final cardThis = find.byKey(const Key('tot-card-a'));
+  final cardThat = find.byKey(const Key('tot-card-b'));
 
-  Rect tabRow(WidgetTester tester) {
-    final tiles = tilesOfCard();
-    expect(tiles, findsNWidgets(3));
-    return tiles
-        .evaluate()
-        .map((e) => tester.getRect(find.byElementPredicate((x) => x == e)))
-        .reduce((a, b) => a.expandToInclude(b));
-  }
+  /// The heads of the two cards (THIS, OR, THAT): what the tutorial points
+  /// at, and what has to stay free to tap while it shows.
+  Rect tabRow(WidgetTester tester) =>
+      tester.getRect(find.byKey(const Key('tot-heads')));
 
-  /// Every piece of text on the card and its tabs, with the colour it is
-  /// drawn in and the colour of the face it is drawn on.
+  /// How high a card stands: its middle, which the lean does not move.
+  double height(WidgetTester tester, Finder card) => tester.getCenter(card).dy;
+
+  /// Every piece of text of the question and its two cards, with how well
+  /// it reads on what it is drawn on, and the bar it has to clear.
   ///
-  /// The surface is the nearest painted box above the words -- a tab's
-  /// face or the card's panel -- read from what is built, not from the
-  /// palette, so a face that drew one colour while the card thought another
-  /// would be caught. Emoji are left out: they are drawn in their own
-  /// colours, whatever the style says.
-  List<({String text, double contrast})> inkOnCard(WidgetTester tester) {
-    final found = <({String text, double contrast})>[];
+  /// The surface is the nearest painted box above the words -- a card's
+  /// face, or OR's disc -- read from what is built, not from the palette,
+  /// so a face that drew one colour while the card thought another would be
+  /// caught. The question is on no box: it is large type on the game's
+  /// colour, which has the large-type bar. Emoji are left out: they are
+  /// drawn in their own colours, whatever the style says.
+  List<({String text, double contrast, double bar})> inkOnCard(
+    WidgetTester tester,
+  ) {
+    final found = <({String text, double contrast, double bar})>[];
     final texts = find.descendant(
-      of: find.byType(ThisOrThatTabCard),
+      of: find.byType(ThisOrThatPickCards),
       matching: find.byType(RichText),
     );
     for (final element in texts.evaluate()) {
@@ -128,6 +134,7 @@ void main() {
       Color? surface;
       element.visitAncestorElements((ancestor) {
         final widget = ancestor.widget;
+        if (widget is ThisOrThatPickCards) return false;
         if (widget is DecoratedBox &&
             widget.decoration is BoxDecoration &&
             (widget.decoration as BoxDecoration).color != null) {
@@ -136,26 +143,27 @@ void main() {
         }
         return true;
       });
-      expect(surface, isNotNull, reason: '"$text" is drawn on nothing');
+      final onColour = surface == null;
+      final under = surface ?? thisOrThatTheme.primary;
       final ink = rich.text.style!.color!;
       found.add((
         text: text,
-        contrast: contrast(Color.alphaBlend(ink, surface!), surface!),
+        contrast: contrast(Color.alphaBlend(ink, under), under),
+        bar: onColour ? 3.0 : 4.5,
       ));
     }
     return found;
   }
 
-  Color panelColour(WidgetTester tester) {
-    final panel = find.descendant(
-      of: find.byKey(const ValueKey('this-or-that-card-panel')),
-      matching: find.byType(DecoratedBox),
-    );
-    expect(panel, findsWidgets);
-    return (tester.widget<DecoratedBox>(panel.first).decoration
-            as BoxDecoration)
-        .color!;
-  }
+  /// The face of the card for [side] ('a' or 'b'), as built.
+  Color faceColour(WidgetTester tester, String side) =>
+      (tester
+                  .widget<AnimatedContainer>(
+                    find.byKey(Key('tot-card-$side-face')),
+                  )
+                  .decoration!
+              as BoxDecoration)
+          .color!;
 
   testWidgets('with sound switched off in settings, choosing is silent', (
     tester,
@@ -176,15 +184,16 @@ void main() {
     await tester.pump();
 
     // The tap landed, and the feel it still has says the feedback ran.
-    expect(find.text('Lock in That'), findsOneWidget);
+    expect(picks.last, 'b');
     expect(haptics.selectionCount, 1);
     expect(sounds.played, isEmpty);
   });
 
-  testWidgets('with vibration switched off in settings, choosing and locking '
-      'in are still', (tester) async {
-    // The control is the next test, where the same taps give a selection
-    // tick and a light tap.
+  testWidgets('with vibration switched off in settings, choosing is still', (
+    tester,
+  ) async {
+    // The control is 'a pick gives feedback', where the same tap gives a
+    // selection tick.
     final sounds = FakeSoundService();
     final haptics = FakeHaptics();
     await pump(
@@ -196,31 +205,12 @@ void main() {
 
     await tester.tap(find.text('THAT'));
     await tester.pump();
-    await tester.tap(find.text('Lock in That'));
-    await tester.pump();
 
-    // Both taps landed, and the sound they still make says the feedback ran.
-    expect(sounds.played, [AppSound.gameTap, AppSound.gameAnswer]);
+    // The tap landed, and the sound it still makes says the feedback ran.
+    expect(picks, ['b']);
+    expect(sounds.played, [AppSound.gameTap]);
     expect(haptics.selectionCount, 0);
     expect(haptics.lightCount, 0);
-    expect(haptics.mediumCount, 0);
-  });
-
-  testWidgets('locking in is a placement: its sound and a light tap', (
-    tester,
-  ) async {
-    final sounds = FakeSoundService();
-    final haptics = FakeHaptics();
-    await pump(tester, sounds: sounds, haptics: haptics);
-
-    await tester.tap(find.text('THIS'));
-    await tester.pump();
-    await tester.tap(find.text('Lock in This'));
-    await tester.pump();
-
-    expect(sounds.played, [AppSound.gameTap, AppSound.gameAnswer]);
-    expect(haptics.selectionCount, 1);
-    expect(haptics.lightCount, 1);
     expect(haptics.mediumCount, 0);
   });
 
@@ -228,37 +218,29 @@ void main() {
     await pump(tester, stored: const {});
 
     expect(find.text(firstStep), findsOneWidget);
-    final ring = find.byKey(const ValueKey('game-coach-ring'));
-    expect(ring, findsOneWidget);
-    expect(
-      tester.getRect(ring),
-      rectMoreOrLessEquals(tabRow(tester).inflate(5)),
-    );
+    // No ring round the cards, and no hand on its corner (owner
+    // 2026-12-14): the bubble sits under the cards it talks about.
+    expect(find.byKey(const ValueKey('game-coach-ring')), findsNothing);
+    expect(find.byIcon(Icons.touch_app_rounded), findsNothing);
 
-    // The second step points at the lock button; the third at the tabs
-    // again, so its bubble stays clear of them too.
+    // Every step points at the cards' heads (all at once: there is no
+    // lock button on a question), so the bubble stays clear of them.
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
+    expect(find.text(step2), findsOneWidget);
+    expect(find.byKey(const ValueKey('game-coach-ring')), findsNothing);
     expect(
-      find.text(
-        'Then lock it in. Ama will not see your pick until they have '
-        'answered too.',
-      ),
-      findsOneWidget,
-    );
-    final lock = find.byType(ThisOrThatPrimaryAction);
-    expect(lock, findsOneWidget);
-    expect(
-      tester.getRect(ring),
-      rectMoreOrLessEquals(tester.getRect(lock).inflate(5)),
+      tester.getRect(find.byType(GameCoachBubble)).overlaps(tabRow(tester)),
+      isFalse,
     );
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text(lastStep), findsOneWidget);
+    expect(find.byKey(const ValueKey('game-coach-ring')), findsNothing);
     expect(
-      tester.getRect(ring),
-      rectMoreOrLessEquals(tabRow(tester).inflate(5)),
+      tester.getRect(find.byType(GameCoachBubble)).overlaps(tabRow(tester)),
+      isFalse,
     );
   });
 
@@ -271,7 +253,7 @@ void main() {
     await tester.tap(find.text('THAT'));
     await tester.pump();
 
-    expect(find.text('Lock in That'), findsOneWidget);
+    expect(picks.last, 'b');
     expect(find.text(firstStep), findsOneWidget);
   });
 
@@ -279,7 +261,10 @@ void main() {
     await pump(tester);
     // The control for the step showing below.
     expect(find.text(firstStep), findsNothing);
-    expect(find.text('Choose your side'), findsOneWidget);
+    expect(
+      find.text('Your answers stay hidden until you have both locked in.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.bySemanticsLabel('Settings'));
     await tester.pumpAndSettle();
@@ -291,14 +276,16 @@ void main() {
     expect(find.byType(GameSettingsSheet), findsNothing);
     expect(find.textContaining('There are no wrong answers.'), findsNothing);
     expect(find.text(firstStep), findsOneWidget);
-    expect(find.byKey(const ValueKey('game-coach-ring')), findsOneWidget);
+    expect(find.byType(GameCoachBubble), findsOneWidget);
   });
 
-  testWidgets('the hidden-pick line names the partner', (tester) async {
+  testWidgets('the hidden-answers line says nobody sees until both lock in', (
+    tester,
+  ) async {
     await pump(tester);
 
     expect(
-      find.text('Your pick stays hidden until Ama has answered too.'),
+      find.text('Your answers stay hidden until you have both locked in.'),
       findsOneWidget,
     );
     expect(find.textContaining('both of you'), findsNothing);
@@ -312,43 +299,38 @@ void main() {
       screen: question(partnerName: 'Partner'),
     );
 
-    expect(
-      find.text('Your pick stays hidden until your partner has answered too.'),
-      findsOneWidget,
-    );
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'Then lock it in. Your partner will not see your pick until they '
-        'have answered too.',
+        'Answer all ten, then lock them in. Your partner sees nothing until '
+        'you have both locked in.',
       ),
       findsOneWidget,
     );
-    expect(find.textContaining('Partner will'), findsNothing);
+    expect(find.textContaining('Partner sees'), findsNothing);
     expect(find.textContaining('both of you'), findsNothing);
   });
 
-  testWidgets('the tabs are tiles and the forward one stands proud', (
+  testWidgets('the picked card stands up from the other, in its colour', (
     tester,
   ) async {
     await pump(tester);
+    final paper = faceColour(tester, 'a');
+    expect(faceColour(tester, 'b'), paper);
+    expect(
+      height(tester, cardThis),
+      moreOrLessEquals(height(tester, cardThat), epsilon: 0.5),
+    );
 
-    void forwardStandsProud(String forwardLabel) {
-      final tiles = tester.widgetList<GameTile>(tilesOfCard()).toList();
-      expect(tiles, hasLength(3));
-      final forward = tiles.where((tile) => tile.selected == true).toList();
-      expect(forward, hasLength(1));
-      expect(forward.single.semanticLabel, forwardLabel);
-      for (final other in tiles.where((tile) => tile.selected != true)) {
-        expect(forward.single.depth, greaterThan(other.depth));
-      }
-    }
-
-    forwardStandsProud('OR');
     await tester.tap(find.text('THIS'));
     await tester.pumpAndSettle();
-    forwardStandsProud('THIS');
+    expect(faceColour(tester, 'a'), isNot(paper));
+    expect(faceColour(tester, 'b'), paper);
+    expect(
+      height(tester, cardThis),
+      lessThan(height(tester, cardThat) - 4),
+    );
   });
 
   testWidgets('ink on a chosen card is readable on both option colours', (
@@ -360,8 +342,12 @@ void main() {
       await tester.tap(find.text(tab));
       await tester.pumpAndSettle();
 
-      final card = panelColour(tester);
-      expect(card, isNot(GameTheme.tile), reason: 'the card did not flood');
+      final card = faceColour(tester, tab == 'THIS' ? 'a' : 'b');
+      expect(
+        card,
+        isNot(faceColour(tester, tab == 'THIS' ? 'b' : 'a')),
+        reason: 'the card did not take its colour',
+      );
       final ink =
           tester
               .widget<RichText>(
@@ -379,8 +365,8 @@ void main() {
     expect(checked, ['THIS', 'THAT']);
   });
 
-  testWidgets('every word on the card and its tabs can be read, before and '
-      'after a choice', (tester) async {
+  testWidgets('every word of the question and its cards can be read, before '
+      'and after a choice', (tester) async {
     final names = <String, List<String>>{};
     for (final tab in [null, 'THIS', 'THAT']) {
       final state = tab ?? 'question';
@@ -395,7 +381,7 @@ void main() {
       names[state] = [for (final piece in ink) piece.text];
       expect(
         ink
-            .where((piece) => piece.contrast < 4.5)
+            .where((piece) => piece.contrast < piece.bar)
             .map(
               (piece) => '${piece.text} (${piece.contrast.toStringAsFixed(2)})',
             ),
@@ -404,16 +390,25 @@ void main() {
       );
     }
 
+    // Both answers are on their cards from the start; each card says its
+    // word at its head and again, upside down, at its foot.
     const asked = 'Friday night: stay in or go out?';
-    expect(names['question'], unorderedEquals(['THIS', 'OR', 'THAT', asked]));
-    expect(
-      names['THIS'],
-      unorderedEquals(['THIS', 'OR', 'THAT', asked, 'Stay in']),
-    );
-    expect(
-      names['THAT'],
-      unorderedEquals(['THIS', 'OR', 'THAT', asked, 'Go out']),
-    );
+    for (final state in ['question', 'THIS', 'THAT']) {
+      expect(
+        names[state],
+        unorderedEquals([
+          asked,
+          'THIS',
+          'THIS',
+          'OR',
+          'THAT',
+          'THAT',
+          'Stay in',
+          'Go out',
+        ]),
+        reason: state,
+      );
+    }
   });
 
   for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
@@ -496,27 +491,22 @@ void main() {
         }
 
         final bubble = tester.getRect(find.byType(GameCoachBubble));
-        final pointed =
-            step == 2
-                ? tester.getRect(find.byType(ThisOrThatPrimaryAction))
-                : tabRow(tester);
-        expect(bubble.overlaps(pointed), isFalse);
+        expect(bubble.overlaps(tabRow(tester)), isFalse);
         // Whatever the step points at, the tabs stay clear: they are what
         // the player is being taught to pull.
         expect(bubble.overlaps(tabRow(tester)), isFalse);
-        expect(find.byKey(const ValueKey('game-coach-ring')), findsOneWidget);
+        expect(find.byKey(const ValueKey('game-coach-ring')), findsNothing);
 
         // A missed tap fails the test: THAT has to be reachable.
         await tester.tap(find.text('THAT'));
         await tester.pump();
-        expect(find.text('Lock in That'), findsOneWidget);
+        expect(picks.last, 'b');
         expect(find.byType(GameCoachBubble), findsOneWidget);
       });
     }
   }
 
-  // Step 2, where the bubble sits next to the lock button below the body:
-  // a longer name wraps the line under the button and lengthens the step,
+  // Step 2, the longest step: a longer name lengthens it,
   // and a one-line question makes a shorter card, both of which push the
   // tabs and the bubble together on a small phone.
   final step2Cases = <(String, String)>[
@@ -551,14 +541,14 @@ void main() {
         );
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Then lock it in.'), findsOneWidget);
+        expect(find.textContaining('Answer all ten'), findsOneWidget);
 
         final bubble = tester.getRect(find.byType(GameCoachBubble));
         expect(bubble.overlaps(tabRow(tester)), isFalse);
 
         await tester.tap(find.text('THAT'));
         await tester.pump();
-        expect(find.text('Lock in That'), findsOneWidget);
+        expect(picks.last, 'b');
       });
     }
   }
@@ -615,43 +605,46 @@ void main() {
     }
   });
 
-  GameTile tab(WidgetTester tester, String label) => tester
-      .widgetList<GameTile>(tilesOfCard())
-      .singleWhere((tile) => tile.semanticLabel == label);
-
-  testWidgets('the chosen tab rises, and the one it replaces settles back', (
-    tester,
-  ) async {
+  testWidgets('a picked card lifts over the settle', (tester) async {
     await pump(tester, reduceMotion: false);
-    expect(tab(tester, 'THIS').depth, 2);
-    expect(tab(tester, 'OR').depth, 5);
+    final rest = height(tester, cardThis);
 
     await tester.tap(find.text('THIS'));
     await tester.pump();
     await tester.pump(GameMotion.settle ~/ 2);
-
-    final rising = tab(tester, 'THIS').depth;
-    final settling = tab(tester, 'OR').depth;
-    expect(rising, greaterThan(2));
-    expect(rising, lessThan(5));
-    expect(settling, greaterThan(2));
-    expect(settling, lessThan(5));
+    final rising = height(tester, cardThis);
+    expect(rising, lessThan(rest));
 
     await tester.pumpAndSettle();
-    expect(tab(tester, 'THIS').depth, 5);
-    expect(tab(tester, 'OR').depth, 2);
+    final up = height(tester, cardThis);
+    expect(up, lessThan(rising));
   });
 
-  testWidgets('with reduced motion the chosen tab is forward at once', (
+  testWidgets('the other card, picked before they gather, takes the lift '
+      'and the first comes back down', (tester) async {
+    await pump(tester, reduceMotion: false);
+    final rest = height(tester, cardThis);
+
+    await tester.tap(find.text('THIS'));
+    await tester.pump();
+    // Still apart: the gather waits for the lift (owner 2026-12-14).
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('THAT'));
+    await tester.pumpAndSettle();
+    expect(height(tester, cardThis), moreOrLessEquals(rest, epsilon: 0.5));
+    expect(height(tester, cardThat), lessThan(rest));
+  });
+
+  testWidgets('with reduced motion the picked card is up at once', (
     tester,
   ) async {
     await pump(tester);
+    final rest = height(tester, cardThis);
 
     await tester.tap(find.text('THIS'));
     await tester.pump();
 
-    expect(tab(tester, 'THIS').depth, 5);
-    expect(tab(tester, 'OR').depth, 2);
+    expect(height(tester, cardThis), lessThan(rest - 4));
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
 }

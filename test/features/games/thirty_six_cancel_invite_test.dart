@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -46,31 +47,37 @@ void main() {
     );
   });
 
-  test('an abandoned game card is inert and labelled', () {
-    // Cancelling leaves a card in the chat. It must stop being tappable:
-    // routing into a game the initiator just withdrew would resume the
-    // thing they cancelled.
+  test('an abandoned game card is labelled and never resumes the game', () {
+    // Cancelling leaves a card in the chat. Routing into a game the
+    // initiator just withdrew would resume the thing they cancelled. Since
+    // the owner's 2026-12-13 rule an ended card takes a tap, but only Word
+    // Hunt's, Snakes and Ladders', Chess's and Pool's open the session (to
+    // say how it ended); every other game's, a cancelled 36 Questions
+    // invitation included, opens the game's landing page, where a new game
+    // starts.
     final bubble =
         File(
           'lib/features/games/presentation/widgets/game_message_bubble.dart',
         ).readAsStringSync();
-
     expect(bubble.contains("case 'abandoned':"), isTrue);
-    // An ended card opens for Word Hunt and Snakes and Ladders alone (each
-    // router says the game ended before it was played); every other
-    // game's, a cancelled 36 Questions invitation included, stays shut.
+
+    for (final gameType in ['36_questions', 'this_or_that']) {
+      expect(
+        gameCardOpensResult(gameType: gameType, status: 'abandoned'),
+        isFalse,
+        reason: 'a cancelled $gameType invite must not resume from the chat',
+      );
+      expect(
+        gameCardOpens(gameType: gameType, status: 'abandoned'),
+        isTrue,
+        reason: 'an ended $gameType card opens its landing page',
+      );
+    }
+    // The control: an ended Word Hunt opens its own result.
     expect(
-      bubble.contains(
-        "if (status == 'abandoned') return _cardsOpenWhenOver.contains(gameType);",
-      ),
+      gameCardOpensResult(gameType: 'word_hunt', status: 'abandoned'),
       isTrue,
-      reason: 'a cancelled invite must not remain openable from the chat',
     );
-    final setLine = bubble
-        .split('\n')
-        .singleWhere((line) => line.contains('_cardsOpenWhenOver = {'));
-    expect(setLine, isNot(contains('36_questions')));
-    expect(setLine, isNot(contains('this_or_that')));
   });
 
   test('the repository filters a status change by the state it was asked '

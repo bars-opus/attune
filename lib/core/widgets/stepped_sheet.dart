@@ -19,11 +19,13 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/readable_color.dart';
 import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
+import 'package:attune/core/widgets/rolling_titles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +37,10 @@ class SheetStep {
     required this.title,
     required this.child,
     this.tall = false,
+    this.fill = false,
+    this.padding,
+    this.focusField = true,
+    this.keyboardRoom = false,
     this.actionLabel,
     this.showAction = true,
     this.onNext,
@@ -51,6 +57,24 @@ class SheetStep {
 
   /// Has text fields: the sheet's fixed tall height while it's up.
   final bool tall;
+
+  /// Like [tall], and [child] fills the page's height instead of scrolling
+  /// in it (a list with its own scrolling, e.g. the chat's plan picker,
+  /// 2026-12-12). The child keeps itself clear of the keyboard.
+  final bool fill;
+
+  /// The page's padding in place of the sheet's usual one.
+  final EdgeInsets? padding;
+
+  /// False: the step's first field isn't focused as it lands (a search
+  /// over a list, 2026-12-12); the keyboard waits for a tap.
+  final bool focusField;
+
+  /// A short step with a field (the chat's plan caption, New plan's title,
+  /// owner 2026-12-12): as tall as its content, with room for the keyboard
+  /// under it from the moment it lands, so the keyboard rising (or going
+  /// away) never changes the sheet's height. In place of [tall].
+  final bool keyboardRoom;
 
   /// The header's button: "Next" by default, "Save" on the last step.
   final String? actionLabel;
@@ -70,6 +94,19 @@ class SheetStep {
   /// its answers rising in).
   final VoidCallback? onArrive;
 }
+
+/// The room a [SheetStep.keyboardRoom] step leaves under its content: the
+/// keyboard's full height ([keyboard], or [inset] while a taller one is
+/// up) less the home-indicator space the sheet leaves under itself
+/// ([safeBottom]). Room + safeBottom is the same however far up the
+/// keyboard is: a phone drops that space to 0 the moment the keyboard
+/// starts rising, while the keyboard is still low.
+@visibleForTesting
+double steppedSheetKeyboardRoom({
+  required double inset,
+  required double safeBottom,
+  required double keyboard,
+}) => math.max(0, math.max(inset, keyboard) - safeBottom);
 
 /// Moves a [SteppedSheet] from inside its pages (e.g. a choice that moves
 /// on by itself).
@@ -94,7 +131,9 @@ Future<T?> showSteppedSheet<T>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  showDragHandle: true,
+  // No drag handle: the header's round close says how to put it away
+  // (owner 2026-12-12); a drag down still does. A little room in its place.
+  showDragHandle: false,
   backgroundColor: Theme.of(context).colorScheme.neutral,
   constraints: BoxConstraints(
     maxWidth:
@@ -102,7 +141,11 @@ Future<T?> showSteppedSheet<T>(
             ? ContentWidth.sheet
             : double.infinity,
   ),
-  builder: builder,
+  builder:
+      (context) => Padding(
+        padding: const EdgeInsets.only(top: Spacing.md),
+        child: builder(context),
+      ),
 );
 
 class SteppedSheet extends ConsumerStatefulWidget {
@@ -113,7 +156,17 @@ class SteppedSheet extends ConsumerStatefulWidget {
     this.accent,
     this.expand = false,
     this.initialStep = 0,
+    this.tallHeight = tallBody,
+    this.showProgress = true,
   });
+
+  /// False hides the step dots under the header (the chat's plan picker,
+  /// owner 2026-12-12).
+  final bool showProgress;
+
+  /// The body of a tall (or fill) step: [tallBody] unless a sheet needs
+  /// its own (the chat's plan picker, 2026-12-12).
+  final double tallHeight;
 
   final List<SheetStep> steps;
   final SteppedSheetController? controller;
@@ -178,6 +231,13 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
   @override
   void initState() {
     super.initState();
+    if (_keyboardSeen == null) {
+      try {
+        _keyboardSeen = ref
+            .read(sharedPreferencesProvider)
+            .getDouble(_keyboardKey);
+      } catch (_) {}
+    }
     _settle = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 360),
@@ -261,7 +321,7 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
   /// A step with a text field always brings the keyboard up as it lands,
   /// going forward or back (owner 2026-12-08): its first field is focused.
   void _focusFirstField(int i) {
-    if (i < 0 || i > _lastIndex) return;
+    if (i < 0 || i > _lastIndex || !_steps[i].focusField) return;
     for (final node in _scopeFor(i).descendants) {
       final ctx = node.context;
       if (ctx == null || !node.canRequestFocus || node.skipTraversal) {
@@ -287,7 +347,7 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
   /// The tallest the body may be: under the status bar, the handle, the
   /// header and the progress.
   double _maxBody(BuildContext context) {
-    final pad = MediaQuery.paddingOf(context);
+    final pad = MediaQuery.paddingOf(context).copyWith(bottom: _safeBottom);
     // The header with its progress takes ~74; the sheet's drag handle (48)
     // sits outside, so it's only taken off when guessing from the screen.
     final room = _room ?? MediaQuery.sizeOf(context).height - pad.top - 48;
@@ -297,16 +357,57 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
   /// The height the sheet may take, as its parent allows.
   double? _room;
 
+  /// The home-indicator space under the sheet, held at the most it has
+  /// been: a phone drops it to 0 the moment the keyboard starts rising,
+  /// which would make the sheet jump (owner 2026-12-12, after the chat's
+  /// plan sheet). Held, the keyboard never moves the sheet.
+  double _safeBottom = 0;
+
+  /// The keyboard's full height (it covers the home-indicator space too)
+  /// before this phone's has been seen: an iPhone keyboard with its
+  /// suggestions bar (owner's screenshot, 2026-12-12). After that, the
+  /// real one, remembered on the phone, so it never bounces again.
+  static const double _keyboardGuess = 336;
+  static const _keyboardKey = 'stepped_sheet.keyboard_inset';
+  static double? _keyboardSeen;
+
+  /// The room under a keyboard-room step, at this moment.
+  double _keyboardRoom(BuildContext context) {
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
+    if (inset > (_keyboardSeen ?? 0)) {
+      _keyboardSeen = inset;
+      try {
+        unawaited(
+          ref.read(sharedPreferencesProvider).setDouble(_keyboardKey, inset),
+        );
+      } catch (_) {}
+    }
+    return steppedSheetKeyboardRoom(
+      inset: inset,
+      safeBottom: _safeBottom,
+      keyboard: _keyboardSeen ?? _keyboardGuess,
+    );
+  }
+
+  /// A step's page padding, with the keyboard's room under a
+  /// keyboard-room step.
+  EdgeInsets _paddingFor(BuildContext context, SheetStep step) {
+    final padding = step.padding ?? _pagePadding;
+    if (!step.keyboardRoom) return padding;
+    return padding.copyWith(bottom: padding.bottom + _keyboardRoom(context));
+  }
+
   /// A tall step's body: one height for all of them.
   double _tallBody(BuildContext context) =>
-      math.min(_maxBody(context), SteppedSheet.tallBody);
+      math.min(_maxBody(context), widget.tallHeight);
 
   double _stepBody(BuildContext context, int i) {
-    if (_steps[i].tall) return _tallBody(context);
+    if (_steps[i].tall || _steps[i].fill) return _tallBody(context);
     final natural = _measured[i];
     // Not laid out yet: as tall as the step it follows, until it is.
     if (natural == null) return _last ?? _tallBody(context) * 0.6;
-    return math.min(natural + _pagePadding.vertical, _maxBody(context));
+    final padding = _paddingFor(context, _steps[i]);
+    return math.min(natural + padding.vertical, _maxBody(context));
   }
 
   /// The body's height for page position [p]: the two steps' heights,
@@ -325,7 +426,10 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
     // The step showing hasn't been laid out yet (the sheet is opening):
     // its real height lands next frame without easing.
     final unmeasured =
-        !moving && !_steps[_index].tall && _measured[_index] == null;
+        !moving &&
+        !_steps[_index].tall &&
+        !_steps[_index].fill &&
+        _measured[_index] == null;
     if (unmeasured) {
       _last = null;
       return target;
@@ -376,6 +480,7 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
       itemCount: _steps.length,
       itemBuilder: (context, i) => _pageFor(context, i),
     );
+    _safeBottom = math.max(_safeBottom, MediaQuery.paddingOf(context).bottom);
     return LayoutBuilder(
       builder: (context, box) {
         _room = box.maxHeight.isFinite ? box.maxHeight : null;
@@ -407,7 +512,7 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
                     SizedBox(height: _bodyHeight(context), child: child),
             child: pager,
           ),
-        SizedBox(height: MediaQuery.paddingOf(context).bottom),
+        SizedBox(height: _safeBottom),
       ],
     );
   }
@@ -415,20 +520,27 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
   Widget _pageFor(BuildContext context, int i) {
     final step = _steps[i];
     final current = i == _index;
-    final content = SingleChildScrollView(
-      primary: false,
-      padding: _pagePadding.copyWith(
-        // A tall step keeps its fields above the keyboard by scrolling,
-        // not by the sheet changing height.
-        bottom:
-            _pagePadding.bottom +
-            (step.tall ? MediaQuery.viewInsetsOf(context).bottom : 0),
-      ),
-      child: _Measure(
-        onHeight: (h) => _measuredStep(i, h),
-        child: FocusScope(node: _scopeFor(i), child: step.child),
-      ),
-    );
+    final padding = _paddingFor(context, step);
+    final content =
+        step.fill
+            ? Padding(
+              padding: padding,
+              child: FocusScope(node: _scopeFor(i), child: step.child),
+            )
+            : SingleChildScrollView(
+              primary: false,
+              padding: padding.copyWith(
+                // A tall step keeps its fields above the keyboard by
+                // scrolling, not by the sheet changing height.
+                bottom:
+                    padding.bottom +
+                    (step.tall ? MediaQuery.viewInsetsOf(context).bottom : 0),
+              ),
+              child: _Measure(
+                onHeight: (h) => _measuredStep(i, h),
+                child: FocusScope(node: _scopeFor(i), child: step.child),
+              ),
+            );
     return KeyedSubtree(
       key: ValueKey('stepped-sheet-${step.id}'),
       child: IgnorePointer(
@@ -473,8 +585,6 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
     final theme = Theme.of(context);
     final p = _page;
     final back = p.clamp(0.0, 1.0);
-    final i = p.floor().clamp(0, _lastIndex);
-    final j = math.min(i + 1, _lastIndex);
     final action =
         _steps[_index].actionLabel ?? (_index == _lastIndex ? 'Save' : 'Next');
     final tooltips = MaterialLocalizations.of(context);
@@ -544,47 +654,20 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
                   header: true,
                   label: _steps[_index].title,
                   excludeSemantics: true,
-                  child: ClipRect(
-                    child: SizedBox(
-                      height: 44,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          for (final k in {i, j})
-                            _rollingTitle(theme, _steps[k].title, k - p),
-                        ],
-                      ),
-                    ),
+                  // The one shared rolling title (rolling_titles.dart).
+                  child: RollingTitles(
+                    titles: [for (final step in _steps) step.title],
+                    position: p,
                   ),
                 ),
               ),
             ],
           ),
-          if (_steps.length > 1) ...[
+          if (_steps.length > 1 && widget.showProgress) ...[
             const SizedBox(height: Spacing.sm),
             _progress(theme, accent, p),
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _rollingTitle(ThemeData theme, String title, double d) {
-    final a = d.abs().clamp(0.0, 1.0);
-    if (a >= 1) return const SizedBox.shrink();
-    return Opacity(
-      opacity: _reduceMotion ? (a < 0.5 ? 1 : 0) : 1 - a,
-      child: Transform.translate(
-        offset: Offset(0, _reduceMotion ? 0 : d * 18),
-        child: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
       ),
     );
   }

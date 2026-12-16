@@ -4,6 +4,7 @@
 // plain text.
 import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String _ghs(int minor) {
@@ -129,5 +130,61 @@ void main() {
     expect(find.bySemanticsLabel('+GHS 1,500.00'), findsOneWidget);
     await t.pumpAndSettle();
     semantics.dispose();
+  });
+
+  // Owner 2026-12-12: every counter's characters sit on one line. The
+  // digits roll in fixed slots; the sign, prefix, suffix and a compact
+  // count's "." and "K" are plain text, which sat a little off them.
+  group('every character sits on one line', () {
+    // One style throughout, so a glyph line's top stands for its baseline.
+    List<double> glyphTops(WidgetTester tester) => [
+      for (final e
+          in find
+              .descendant(
+                of: find.byType(AnimatedRollingCounter),
+                matching: find.byType(Text),
+              )
+              .evaluate())
+        () {
+          final paragraph = e.findRenderObject()! as RenderParagraph;
+          final glyph =
+              paragraph
+                  .getBoxesForSelection(
+                    const TextSelection(baseOffset: 0, extentOffset: 1),
+                  )
+                  .first;
+          return paragraph.localToGlobal(Offset.zero).dy + glyph.top;
+        }(),
+    ];
+
+    const style = TextStyle(fontSize: 14, height: 1.5);
+    final cases = <String, AnimatedRollingCounter>{
+      'a suffix (12s)': const AnimatedRollingCounter(
+        count: 12,
+        suffix: 's',
+        style: style,
+      ),
+      'a prefix (+3)': const AnimatedRollingCounter(
+        count: 3,
+        prefix: '+',
+        style: style,
+      ),
+      'a sign (-7)': const AnimatedRollingCounter(count: -7, style: style),
+      'a compact count (1.2K)': const AnimatedRollingCounter(
+        count: 1200,
+        compact: true,
+        style: style,
+      ),
+    };
+    for (final entry in cases.entries) {
+      testWidgets(entry.key, (tester) async {
+        await tester.pumpWidget(_app(Center(child: entry.value)));
+        final tops = glyphTops(tester);
+        expect(tops.length, greaterThan(1));
+        for (final top in tops) {
+          expect(top, moreOrLessEquals(tops.first, epsilon: 0.01));
+        }
+      });
+    }
   });
 }

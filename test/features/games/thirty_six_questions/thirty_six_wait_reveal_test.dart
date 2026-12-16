@@ -10,6 +10,7 @@ import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
@@ -20,6 +21,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/controlled_live.dart';
 import '../platform/support/fit.dart';
@@ -784,6 +786,134 @@ void main() {
         expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
       });
     }
+  });
+
+  group('answer ahead (2026-12-13)', () {
+    testWidgets('with another question open, the wait offers Next question, '
+        'and it opens that question', (tester) async {
+      // Answered 1-6, the partner on 6: question 7 is open.
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 6, revealed: 5);
+      final container = await () async {
+        await pumpRouter(tester);
+        return routerContainer(tester);
+      }();
+      // Open r6's wait as a player who has just answered it.
+      container.read(thirtySixVisitProvider('s1').notifier).state =
+          const ThirtySixVisit(begun: true, lookingAtRoundId: 'r6');
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+      expect(
+        find.widgetWithText(GamePrimaryButton, 'Next question'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Next question'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(find.text('Question 7 of 12'), findsOneWidget);
+    });
+
+    testWidgets('with nothing left to answer, the wait has no Next question', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpRouter(tester);
+      expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+      expect(find.text('Next question'), findsNothing);
+    });
+
+    testWidgets('reveals not yet seen open one at a time, each marked seen '
+        'once, then the next question', (tester) async {
+      when(
+        () => repository.markRevealSeen(any()),
+      ).thenAnswer((_) async => true);
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        mine: 5,
+        revealed: 3,
+        unseen: {2, 3},
+      );
+      await pumpRouter(tester);
+
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('Question 2?'), findsOneWidget);
+      verify(() => repository.markRevealSeen('r2')).called(1);
+
+      await tester.tap(find.text(GameStrings.next));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('Question 3?'), findsOneWidget);
+      verify(() => repository.markRevealSeen('r3')).called(1);
+
+      await tester.tap(find.text(GameStrings.next));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(find.text('Question 6 of 12'), findsOneWidget);
+      verifyNever(() => repository.markRevealSeen('r2'));
+    });
+
+    testWidgets('a reveal not yet seen stays on screen when the chapter is '
+        'read again after the mark', (tester) async {
+      when(
+        () => repository.markRevealSeen(any()),
+      ).thenAnswer((_) async => true);
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        mine: 5,
+        revealed: 3,
+        unseen: {2},
+      );
+      await pumpRouter(tester);
+      expect(find.text('Question 2?'), findsOneWidget);
+
+      // The mark moved the session row: the chapter is read again, and now
+      // says round 2 is seen.
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 5, revealed: 3);
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('Question 2?'), findsOneWidget);
+
+      await tester.tap(find.text(GameStrings.next));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+    });
+
+    testWidgets('a question being written is not replaced when an earlier '
+        'round reveals', (tester) async {
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 5, revealed: 3);
+      await pumpRouter(tester);
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(find.text('Question 6 of 12'), findsOneWidget);
+
+      // The partner answers round 4 meanwhile.
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        mine: 5,
+        revealed: 4,
+        unseen: {4},
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(find.text('Question 6 of 12'), findsOneWidget);
+    });
+
+    testWidgets('a mark that fails still shows the reveal and moves on', (
+      tester,
+    ) async {
+      when(
+        () => repository.markRevealSeen(any()),
+      ).thenThrow(Exception('offline'));
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        mine: 5,
+        revealed: 3,
+        unseen: {2},
+      );
+      await pumpRouter(tester);
+      expect(find.text('Question 2?'), findsOneWidget);
+      await tester.tap(find.text(GameStrings.next));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('the partner moving while Leave for now? is open', () {

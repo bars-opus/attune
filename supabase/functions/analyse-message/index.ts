@@ -80,6 +80,8 @@ export async function loadMessages(
       sender_id,
       content,
       created_at,
+      media_type,
+      plan_card,
       message_analysis_done,
       safety_processed_at
     `)
@@ -119,6 +121,30 @@ export async function processMessage(
     if (suppression === "yes") {
       await markMessageDone(supabase, messageId, { message_analysis_skipped: true });
       return { message_id: messageId, status: "suppressed" };
+    }
+
+    // Contacts final review I-1: a shared contact's text is a third
+    // party's name; it never goes to AI. A shared plan's text is the
+    // sender's caption (20270110101200), analysed like any text, unless
+    // the row is from before that, when its text was the plan's title (no
+    // title in its card). The insert triggers already set these aside;
+    // this is the backstop for any row they did not.
+    const planCard = message.plan_card as Record<string, unknown> | null | undefined;
+    const oldPlanRow = message.media_type === "plan" &&
+      typeof planCard?.title !== "string";
+    // Send location (20270110101300): a shared place's text is a place
+    // name; where someone is never reaches AI analysis. post_place_update
+    // sets it aside; this is the backstop for any row from before that.
+    // A live share (20270110101400) likewise: start_live_location sets it
+    // aside; this is its backstop. A location request (20270110101500) too:
+    // send_location_request sets it aside.
+    if (
+      message.media_type === "contact" || message.media_type === "place" ||
+      message.media_type === "live_location" ||
+      message.media_type === "location_request" || oldPlanRow
+    ) {
+      await markMessageDone(supabase, messageId, { message_analysis_skipped: true });
+      return { message_id: messageId, status: "skipped_shared_card" };
     }
 
     const content = typeof message.content === "string" ? message.content.trim() : "";
