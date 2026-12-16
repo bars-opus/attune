@@ -4,6 +4,7 @@
 // `difference().inDays`; the helper cases skew the hours so they fail in
 // any zone.
 import 'package:attune/features/planning/data/planning_models.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/domain/planning_countdown.dart';
 import 'package:attune/features/planning/domain/planning_days.dart';
 import 'package:attune/features/planning/domain/planning_itinerary.dart';
@@ -73,7 +74,7 @@ void main() {
     final s = planningCountdownState(d.blocks.first, d, DateTime(2027, 3, 20));
     expect((s as PlanningCountdownCounting).days, 6);
     expect(
-      planningCountdownLabel(DateTime(2027, 3, 26), DateTime(2027, 3, 20)),
+      planningCountdownLabel(AppLocalizationsEn(), DateTime(2027, 3, 26), DateTime(2027, 3, 20)),
       '6 days',
     );
   });

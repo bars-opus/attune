@@ -1,6 +1,7 @@
 // The spending breakdown lives on the Budget, not on Expenses: a Budget tab
 // (gauge, Counts, Set budget) and a Breakdown tab (the pie chart and its key
 // only), built from whatever the budget counts.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/core/widgets/charts/app_pie_chart.dart';
 import 'package:attune/core/widgets/charts/arc_gauge.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
@@ -14,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -127,7 +130,7 @@ void main() {
       () {
         final blocks = _blocks([_budget(), _costs, _food]);
         final c =
-            planningBudgetChart(blocks.first, blocks, planCurrency: 'GHS')!;
+            planningBudgetChart(_en, blocks.first, blocks, planCurrency: 'GHS')!;
         expect(
           [for (final s in c.slices) s.label],
           ['Hotel', 'Dinner', 'Taxi', 'Left in budget'],
@@ -149,7 +152,7 @@ void main() {
       ]);
       // One line with room left in the budget is worth a chart: what it
       // takes of the budget (owner 2026-12-08).
-      final c = planningBudgetChart(blocks.first, blocks, planCurrency: 'GHS');
+      final c = planningBudgetChart(_en, blocks.first, blocks, planCurrency: 'GHS');
       expect([for (final s in c!.slices) s.label], ['Dinner', 'Left in budget']);
       // Without a budget (nothing left to show), one line is still not.
       final none = _blocks([
@@ -161,7 +164,7 @@ void main() {
         ),
       ]);
       expect(
-        planningBudgetChart(none.first, none, planCurrency: 'GHS'),
+        planningBudgetChart(_en, none.first, none, planCurrency: 'GHS'),
         isNull,
         reason: 'one line and no budget is not worth a chart',
       );
@@ -174,6 +177,7 @@ void main() {
         [
           for (final s
               in planningBudgetChart(
+                _en,
                 two.first,
                 two,
                 planCurrency: 'GHS',
@@ -192,7 +196,7 @@ void main() {
           _table(),
         ]);
         final c =
-            planningBudgetChart(blocks.first, blocks, planCurrency: 'GHS')!;
+            planningBudgetChart(_en, blocks.first, blocks, planCurrency: 'GHS')!;
         expect(
           [for (final s in c.slices) (s.label, s.value, s.kind)],
           [
@@ -212,6 +216,7 @@ void main() {
         {
           for (final s
               in planningBudgetChart(
+                _en,
                 blocks.first,
                 blocks,
                 planCurrency: 'GHS',

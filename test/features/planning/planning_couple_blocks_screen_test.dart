@@ -6,6 +6,7 @@ import 'package:attune/features/planning/presentation/screens/planning_entry_scr
 import 'package:attune/features/planning/presentation/screens/planning_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
@@ -27,7 +28,7 @@ Map<String, dynamic> _poll(List<String> votes) =>
 
 Widget _app(FakePlanningGateway g, Widget home, {PartnerDistance? partner}) => ProviderScope(
       overrides: planningOverrides(g, partner: partner),
-      child: withScreenUtil(MaterialApp(theme: ThemeData(useMaterial3: true), home: home)),
+      child: withScreenUtil(MaterialApp(localizationsDelegates: appLocalizationsDelegates, theme: ThemeData(useMaterial3: true), home: home)),
     );
 
 void main() {
@@ -182,7 +183,7 @@ void main() {
     });
     await tester.pumpWidget(ProviderScope(
       overrides: planningOverrides(g, deviceTimezone: 'Africa/Accra'),
-      child: withScreenUtil(MaterialApp(theme: ThemeData(useMaterial3: true), home: const PlanningHomeScreen(relationshipId: 'r1'))),
+      child: withScreenUtil(MaterialApp(localizationsDelegates: appLocalizationsDelegates, theme: ThemeData(useMaterial3: true), home: const PlanningHomeScreen(relationshipId: 'r1'))),
     ));
     await tester.pumpAndSettle();
     expect(g.callsTo('set_planning_timezone').single, {'p_relationship_id': 'r1', 'p_timezone': 'Africa/Accra'});

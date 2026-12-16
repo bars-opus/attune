@@ -1,6 +1,7 @@
 // One question when a plan starts from a template (owner 2026-12-06): which
 // question each template asks, the exact answer sent to the server, and the
 // category's template key (a starter's seed key or a gallery key).
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/data/planning_repository.dart';
 import 'package:attune/features/planning/domain/planning_starter_questions.dart';
@@ -8,26 +9,28 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 
+final _en = AppLocalizationsEn();
+
 void main() {
   group('the question for each template', () {
     test('Goals: what are you working toward', () {
       final q = planningStarterQuestion('goals');
       expect(q, isA<GoalQuestion>());
-      expect(q!.prompt, 'What are you working toward?');
+      expect(q!.prompt(_en), 'What are you working toward?');
     });
 
     test('Trips and Next visit: the dates', () {
       for (final key in ['trips', 'next_visit']) {
         final q = planningStarterQuestion(key);
         expect(q, isA<DatesQuestion>(), reason: key);
-        expect(q!.prompt, 'Do you know your dates?');
+        expect(q!.prompt(_en), 'Do you know your dates?');
       }
     });
 
     test('Events: what you are celebrating; Baby: the due date', () {
       expect(planningStarterQuestion('events'), isA<EventQuestion>());
       expect(
-        planningStarterQuestion('events')!.prompt,
+        planningStarterQuestion('events')!.prompt(_en),
         'What are you celebrating?',
       );
       expect(planningStarterQuestion('wedding'), isNull, reason: 'gone');
@@ -40,28 +43,28 @@ void main() {
         'date': '2027-06-12',
       });
       expect(planningStarterQuestion('baby'), isA<DateQuestion>());
-      expect(planningStarterQuestion('baby')!.prompt, "When's the due date?");
+      expect(planningStarterQuestion('baby')!.prompt(_en), "When's the due date?");
     });
 
     test('Diet: times a week', () {
       expect(planningStarterQuestion('diet'), isA<TimesAWeekQuestion>());
       expect(
-        planningStarterQuestion('diet')!.prompt,
+        planningStarterQuestion('diet')!.prompt(_en),
         'How many times a week do you want to cook at home?',
       );
     });
 
     test('Groceries, Wishlist, Home & bills: a budget', () {
       expect(
-        planningStarterQuestion('groceries')!.prompt,
+        planningStarterQuestion('groceries')!.prompt(_en),
         "What's your budget for the shop?",
       );
       expect(
-        planningStarterQuestion('wishlist')!.prompt,
+        planningStarterQuestion('wishlist')!.prompt(_en),
         "What's your gift budget?",
       );
       expect(
-        planningStarterQuestion('home_bills')!.prompt,
+        planningStarterQuestion('home_bills')!.prompt(_en),
         "What's your monthly budget?",
       );
       for (final key in ['groceries', 'wishlist', 'home_bills']) {

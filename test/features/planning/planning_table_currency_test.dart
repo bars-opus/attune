@@ -1,5 +1,6 @@
 // A table's money reads in its budget's currency (owner 2026-12-07): the
 // budget that counts it, else the plan's first budget, else the plan's.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
@@ -9,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -97,6 +100,7 @@ void main() {
   test('a budget on the table breaks it down in the budget\'s currency', () {
     final budget = _b(_budgetJson('b1', currency: 'USD', source: 't'));
     final chart = planningBudgetChart(
+      _en,
       budget,
       [budget, table],
       planCurrency: 'GHS',

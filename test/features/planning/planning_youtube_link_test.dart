@@ -5,6 +5,7 @@ import 'package:attune/features/planning/presentation/widgets/link_block_view.da
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
@@ -64,7 +65,7 @@ void main() {
             return Text('player $id');
           }),
         ],
-        child: withScreenUtil(const MaterialApp(home: _screen)),
+        child: withScreenUtil(MaterialApp(localizationsDelegates: appLocalizationsDelegates, home: _screen)),
       );
 
   testWidgets('a YouTube link shows its thumbnail and a play button; the player loads only when tapped', (tester) async {

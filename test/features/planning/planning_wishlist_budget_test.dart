@@ -1,5 +1,6 @@
 // Planning workspace Round 2, Task 10: a budget can follow a Wishlist and
 // then counts only the viewer's own gifts (claimed wishes) and ideas.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
@@ -11,6 +12,8 @@ import 'planning_wishlist_model_test.dart' show wishJson, wishlistBlockJson, ide
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 import '../../helpers/tap_in_reach.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -83,7 +86,7 @@ void main() {
         'target_minor': null,
       }),
     ];
-    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS')!;
+    final chart = planningBudgetChart(_en, blocks.last, blocks, planCurrency: 'GHS')!;
     expect([for (final s in chart.slices) s.label], ['Boots', 'Perfume']);
     expect([for (final s in chart.slices) s.value], [200.0, 30.0]);
   });
@@ -101,7 +104,7 @@ void main() {
         'computed': {'spent_minor': 30000, 'other_currencies': [], 'source': 'wishlist', 'source_block_id': 'wl'},
       }),
     ];
-    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS')!;
+    final chart = planningBudgetChart(_en, blocks.last, blocks, planCurrency: 'GHS')!;
     expect([for (final s in chart.slices) s.label], ['Boots', 'Left in budget']);
     expect([for (final s in chart.slices) s.value], [300.0, 200.0]);
   });
@@ -114,7 +117,7 @@ void main() {
       PlanningBlock.fromJson(given),
       PlanningBlock.fromJson({..._budget(source: 'wishlist', sourceId: 'wl'), 'target_minor': null}),
     ];
-    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS')!;
+    final chart = planningBudgetChart(_en, blocks.last, blocks, planCurrency: 'GHS')!;
     expect([for (final s in chart.slices) s.kind], [PlanningChartSlice.paid, PlanningChartSlice.unpaid]);
   });
 }

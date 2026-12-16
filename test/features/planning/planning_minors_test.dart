@@ -11,6 +11,7 @@ import 'package:attune/features/planning/presentation/screens/planning_entry_scr
 import 'package:attune/features/planning/presentation/widgets/photo_block_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -53,6 +54,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [...planningOverrides(g), planningPhotoPickerProvider.overrideWithValue((_, __) => picked.future)],
       child: withScreenUtil(MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _screen)),
@@ -109,6 +111,7 @@ void main() {
 
   testWidgets('M11: the "Planning unavailable" screen has a way back', (tester) async {
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: appLocalizationsDelegates,
       home: Builder(
         builder: (context) => TextButton(
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PlanningUnavailableScreen())),

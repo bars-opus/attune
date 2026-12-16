@@ -1,6 +1,7 @@
 // Home & bills v2, Task 6 (docs/superpowers/plans/2026-12-08-home-bills.md):
 // the Spent tab. Calendar periods (month, Jan–Mar quarters, year), what was
 // paid in each per bill, and the change against the period before.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'dart:async';
 
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
@@ -15,6 +16,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'planning_bills_v2_test.dart' show billJson;
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -100,19 +103,19 @@ void main() {
   group('change', () {
     test('up, down, same; none without a previous', () {
       expect(
-        planningSpendChangeLabel(11800, 10000, PlanningSpendPeriod.quarter),
+        planningSpendChangeLabel(_en, 11800, 10000, PlanningSpendPeriod.quarter),
         'Up 18% on last quarter',
       );
       expect(
-        planningSpendChangeLabel(9500, 10000, PlanningSpendPeriod.month),
+        planningSpendChangeLabel(_en, 9500, 10000, PlanningSpendPeriod.month),
         'Down 5% on last month',
       );
       expect(
-        planningSpendChangeLabel(10000, 10000, PlanningSpendPeriod.year),
+        planningSpendChangeLabel(_en, 10000, 10000, PlanningSpendPeriod.year),
         'Same as last year',
       );
       expect(
-        planningSpendChangeLabel(10000, 0, PlanningSpendPeriod.month),
+        planningSpendChangeLabel(_en, 10000, 0, PlanningSpendPeriod.month),
         isNull,
       );
     });
@@ -144,7 +147,7 @@ void main() {
       });
       final first = s.totals(planCurrency: 'GHS').keys.first;
       expect(
-        planningSpendChartFrom(s.chartLines, currency: first)!.currency,
+        planningSpendChartFrom(_en, s.chartLines, currency: first)!.currency,
         'GHS',
       );
     });
@@ -153,7 +156,7 @@ void main() {
       final s = PlanningBillSpend.fromJson({
         'lines': [_line('w', 'Water', 5000), _line('p', 'Power', 30000)],
       });
-      final chart = planningSpendChartFrom(s.chartLines)!;
+      final chart = planningSpendChartFrom(_en, s.chartLines)!;
       expect([for (final x in chart.slices) x.label], ['Power', 'Water']);
     });
   });

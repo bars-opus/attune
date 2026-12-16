@@ -3,7 +3,6 @@
 // from a link" says what goes there. Other photo blocks (a Trips Cover) show
 // no note.
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
-import 'package:attune/features/planning/presentation/widgets/planning_info_note.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +11,13 @@ import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
-const _note = planningMemoriesNote;
+const _note =
+    'Keep the moments from this date here: the photos and videos you took '
+    'together. Already shared them online? Just add the link. You can find '
+    'this date again on your calendar and map.';
+const _ideaLinkNote =
+    'Saw a date like this online? Add the link to the post, video or photo '
+    'that gave you the idea, so you can both look back at it while you plan.';
 
 FakePlanningGateway _gateway(String title, List<String> paths) =>
     FakePlanningGateway({
@@ -79,7 +84,7 @@ void main() {
     final note = find.byKey(const ValueKey('planning-idea-link-note'));
     expect(note, findsOneWidget);
     expect(find.descendant(of: note, matching: find.byType(SemanticContainerWidget)), findsOneWidget);
-    expect(find.descendant(of: note, matching: find.text(planningIdeaLinkNote)), findsOneWidget);
+    expect(find.descendant(of: note, matching: find.text(_ideaLinkNote)), findsOneWidget);
     expect(t.getTopLeft(note).dy, greaterThan(t.getBottomLeft(find.text('Add link')).dy), reason: 'under Add link');
     final box = find.descendant(of: note, matching: find.byType(SemanticContainerWidget));
     expect(t.getSize(box).width, greaterThan(t.getSize(find.text('Add link')).width * 3), reason: 'the card\'s full width');

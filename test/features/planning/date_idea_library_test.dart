@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart' show PlanningCategoryTitle;
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 // The date idea library (owner 2026-12-07): a pool of ideas under the
@@ -13,6 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 Map<String, dynamic> _idea(String id, String label, {bool liked = false}) => {
   ...fakeItemJson(id: id, text: label),
@@ -90,8 +93,8 @@ DateIdea _named(String title) => dateIdeaNamed(title)!;
 /// The first outdoors idea A to Z: shown before "Show all".
 final _firstOutdoors =
     ([
-      for (final i in dateIdeasMatching(section: DateIdeaSection.outdoors))
-        i.title,
+      for (final i in dateIdeasMatching(_l, section: DateIdeaSection.outdoors))
+        i.title(_l),
     ]..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()))).first;
 
 void main() {
@@ -135,7 +138,7 @@ void main() {
         expect(
           dateIdeaLibrary.where((i) => i.section == s).length,
           greaterThanOrEqualTo(8),
-          reason: s.label,
+          reason: s.name,
         );
       }
       expect(
@@ -143,15 +146,15 @@ void main() {
         dateIdeaLibrary.length,
       );
       expect(
-        dateIdeaLibrary.map((i) => dateIdeaNameKey(i.title)).toSet().length,
+        dateIdeaLibrary.map((i) => dateIdeaNameKey(i.title(_l))).toSet().length,
         dateIdeaLibrary.length,
       );
     });
 
     test('every idea explains itself with things to do', () {
       for (final i in dateIdeaLibrary) {
-        expect(i.about.trim(), isNotEmpty, reason: i.title);
-        expect(i.activities.length, inInclusiveRange(3, 5), reason: i.title);
+        expect(i.about(_l).trim(), isNotEmpty, reason: i.title(_l));
+        expect(i.activities(_l).length, inInclusiveRange(3, 5), reason: i.title(_l));
       }
     });
 
@@ -161,23 +164,23 @@ void main() {
     });
 
     test('search finds titles, what to do and sections; every word', () {
-      expect(dateIdeasMatching(query: 'fish'), contains(_named('Fishing')));
-      expect(dateIdeasMatching(query: 'HIKING'), contains(_named('Hiking')));
-      final outdoors = dateIdeasMatching(query: 'outdoors');
+      expect(dateIdeasMatching(_l, query: 'fish'), contains(_named('Fishing')));
+      expect(dateIdeasMatching(_l, query: 'HIKING'), contains(_named('Hiking')));
+      final outdoors = dateIdeasMatching(_l, query: 'outdoors');
       expect(outdoors, isNotEmpty);
-      expect(dateIdeasMatching(query: 'zzqx'), isEmpty);
+      expect(dateIdeasMatching(_l, query: 'zzqx'), isEmpty);
       expect(
-        dateIdeasMatching(query: 'beach zzqx'),
+        dateIdeasMatching(_l, query: 'beach zzqx'),
         isEmpty,
         reason: 'every word must match',
       );
     });
 
     test('a section and filters narrow the pool', () {
-      final games = dateIdeasMatching(section: DateIdeaSection.games);
+      final games = dateIdeasMatching(_l, section: DateIdeaSection.games);
       expect(games, contains(_named('Video games')));
       expect(games.every((i) => i.section == DateIdeaSection.games), isTrue);
-      final free = dateIdeasMatching(tags: {DateIdeaTag.free});
+      final free = dateIdeasMatching(_l, tags: {DateIdeaTag.free});
       expect(free, isNotEmpty);
       expect(free.every((i) => i.tags.contains(DateIdeaTag.free)), isTrue);
     });
@@ -242,12 +245,12 @@ void main() {
     testWidgets('a section chip shows that section whole', (t) async {
       await _open(t, _bank([_idea('i1', 'Sushi')]));
       await _tapShown(t, find.byKey(const ValueKey('date-idea-section-games')));
-      final games = dateIdeasMatching(section: DateIdeaSection.games);
+      final games = dateIdeasMatching(_l, section: DateIdeaSection.games);
       for (final i in games) {
         expect(
           find.byKey(ValueKey('date-idea-${i.key}'), skipOffstage: false),
           findsOneWidget,
-          reason: i.title,
+          reason: i.title(_l),
         );
       }
       expect(
@@ -285,11 +288,11 @@ void main() {
         expect(
           find.descendant(
             of: find.byKey(ValueKey('date-idea-about-${zoo.key}')),
-            matching: find.text(zoo.about),
+            matching: find.text(zoo.about(_l)),
           ),
           findsOneWidget,
         );
-        for (final a in zoo.activities) {
+        for (final a in zoo.activities(_l)) {
           expect(find.text(a), findsOneWidget);
         }
         expect(
@@ -310,7 +313,7 @@ void main() {
       await _open(t, _bank([_idea('i1', _firstOutdoors)]));
       await _tapShown(t, find.text(_firstOutdoors).first);
       expect(find.text('About this idea'), findsOneWidget);
-      expect(find.text(_named(_firstOutdoors).about), findsOneWidget);
+      expect(find.text(_named(_firstOutdoors).about(_l)), findsOneWidget);
     });
 
     testWidgets('an idea of their own has no About card', (t) async {
@@ -427,7 +430,7 @@ void main() {
     ) async {
       await _open(t, _bank([_idea('i1', 'Sushi')]));
       const s = DateIdeaSection.games;
-      final all = dateIdeasMatching(section: s);
+      final all = dateIdeasMatching(_l, section: s);
       Finder rowsIn() => find.descendant(
         of: find.byKey(
           ValueKey('date-idea-group-${s.name}'),
@@ -450,7 +453,7 @@ void main() {
       final label = t.getCenter(
         find.descendant(
           of: find.byKey(ValueKey('date-idea-group-${s.name}')),
-          matching: find.text(s.label),
+          matching: find.text(s.label(_l)),
         ),
       );
       expect(
@@ -474,7 +477,7 @@ void main() {
             ),
           ),
           findsOneWidget,
-          reason: i.title,
+          reason: i.title(_l),
         );
       }
       expect(rowsIn(), findsNWidgets(4));
@@ -755,7 +758,7 @@ void main() {
           skipOffstage: false,
         );
         final titles = [
-          for (final i in dateIdeasMatching(section: star.section)) i.title,
+          for (final i in dateIdeasMatching(_l, section: star.section)) i.title(_l),
         ]..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
         final ys = [
           for (final title in titles)

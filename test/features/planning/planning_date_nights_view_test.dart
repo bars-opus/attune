@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/planning/presentation/widgets/date_surprise_sheet.dart';
@@ -22,6 +23,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 PlanningCategory _cat(String seedKey) => PlanningCategory.fromJson(
   fakeCategoryJson(
@@ -315,9 +318,9 @@ void main() {
     expect(find.descendant(of: find.byType(BottomSheetHeader), matching: find.text('Surprise us')), findsNothing, reason: 'just the close');
     expect(find.descendant(of: reveal, matching: find.text('You both liked this')), findsOneWidget);
     final bowling = dateIdeaNamed('Bowling')!;
-    expect(find.text(bowling.about), findsOneWidget, reason: 'a library idea says what it is');
+    expect(find.text(bowling.about(_l)), findsOneWidget, reason: 'a library idea says what it is');
     expect(find.byKey(const ValueKey('surprise-tries')), findsOneWidget);
-    for (final a in bowling.activities.take(3)) {
+    for (final a in bowling.activities(_l).take(3)) {
       expect(find.text(a), findsOneWidget);
     }
   });
@@ -386,14 +389,14 @@ void main() {
     await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
     final first = dateIdeaLibrary.first;
     final reveal = find.byKey(const ValueKey('surprise-reveal'));
-    expect(find.descendant(of: reveal, matching: find.text(first.title)), findsOneWidget);
-    expect(find.descendant(of: reveal, matching: find.text(first.section.label)), findsOneWidget);
+    expect(find.descendant(of: reveal, matching: find.text(first.title(_l))), findsOneWidget);
+    expect(find.descendant(of: reveal, matching: find.text(first.section.label(_l))), findsOneWidget);
     expect(find.text('You both liked this'), findsNothing, reason: 'not one they liked');
     await _tapShown(tester, find.text('Plan this date'));
     await _tapShown(tester, find.text('Not yet'));
     final added = g.callsTo('save_planning_rich_item').single;
     expect(added['p_block_id'], 'pk');
-    expect((added['p_fields'] as Map)['label'], first.title);
+    expect((added['p_fields'] as Map)['label'], first.title(_l));
     expect(g.callsTo('plan_planning_date_idea').single['p_idea_id'], added['p_id']);
     expect(find.byType(PlanningEntryScreen), findsOneWidget);
   });
@@ -406,7 +409,7 @@ void main() {
     g.handlers['get_planning_entry'] = (p) => p['p_id'] == 'bank' ? throw Exception('offline') : read(p);
     await _pump(tester, g);
     await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
-    expect(find.text(dateIdeaLibrary.first.title), findsWidgets);
+    expect(find.text(dateIdeaLibrary.first.title(_l)), findsWidgets);
     expect(find.text('Plan this date'), findsOneWidget);
     expect(find.byTooltip('Close'), findsOneWidget); // the round close (owner 2026-12-07)
   });
@@ -433,13 +436,13 @@ void main() {
     expect(find.text('Night market'), findsOneWidget);
     expect(
       find.text(
-        '${formatPlanningRange(DateTime(2026, 3, 14), null)} - Osu Night Market',
+        '${formatPlanningRange(tester.element(find.byType(Scaffold).first), DateTime(2026, 3, 14), null)} - Osu Night Market',
       ),
       findsOneWidget,
     );
     expect(find.text('The kelewele'), findsOneWidget);
     expect(
-      find.text(formatPlanningRange(DateTime(2026, 2, 20), null)),
+      find.text(formatPlanningRange(tester.element(find.byType(Scaffold).first), DateTime(2026, 2, 20), null)),
       findsOneWidget,
     );
     await tester.pumpAndSettle();

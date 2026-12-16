@@ -5,6 +5,7 @@ import 'package:attune/core/utils/location/models/parsed_address.dart';
 import 'package:attune/features/planning/presentation/widgets/place_block_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
@@ -31,6 +32,7 @@ Future<void> _open(WidgetTester tester, LocationService service) async {
   await tester.pumpWidget(ProviderScope(
     overrides: [locationServiceProvider.overrideWithValue(service)],
     child: withScreenUtil(MaterialApp(
+      localizationsDelegates: appLocalizationsDelegates,
       home: Builder(
         builder: (context) => TextButton(onPressed: () => showPlanningPlacePicker(context), child: const Text('open')),
       ),

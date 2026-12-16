@@ -1,9 +1,12 @@
 // Planning workspace Round 7, Task 6: the itinerary grouped by day (pure).
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_itinerary.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
+
+final _en = AppLocalizationsEn();
 
 PlanningItem row(String id, String? day) => PlanningItem.fromJson({
   ...fakeItemJson(id: id, text: id),
@@ -84,6 +87,7 @@ void main() {
   test('headers', () {
     expect(
       planningItineraryHeader(
+        _en,
         PlanningItineraryDay(
           day: DateTime(2027, 3, 14),
           dayNumber: 1,
@@ -94,6 +98,7 @@ void main() {
     );
     expect(
       planningItineraryHeader(
+        _en,
         PlanningItineraryDay(
           day: DateTime(2027, 3, 20),
           dayNumber: null,
@@ -104,6 +109,7 @@ void main() {
     );
     expect(
       planningItineraryHeader(
+        _en,
         const PlanningItineraryDay(day: null, dayNumber: null, rows: []),
       ),
       'No day yet',

@@ -1,6 +1,7 @@
 // Home & bills v2, Task 2 (docs/superpowers/plans/2026-12-08-home-bills.md):
 // bills repeat monthly, every 3 months or every year; a block with bills
 // lists what's due first, with "Overdue" / "Due today" / "Due in N days".
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
 import 'package:attune/features/planning/domain/planning_bills.dart';
@@ -11,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -126,11 +129,11 @@ void main() {
       final rent = _item(
         billJson('r', 'Rent', due: '2027-01-01', paidFor: '2026-12-01'),
       );
-      expect(planningBillDueTag(rent, DateTime(2026, 12, 28)), 'Due in 4 days');
+      expect(planningBillDueTag(_en, rent, DateTime(2026, 12, 28)), 'Due in 4 days');
       final water = _item(
         billJson('w', 'Water', due: '2027-04-05', freq: 'quarterly', paidFor: '2027-01-05'),
       );
-      expect(planningBillDueTag(water, DateTime(2027, 3, 30)), 'Due in 6 days');
+      expect(planningBillDueTag(_en, water, DateTime(2027, 3, 30)), 'Due in 6 days');
       final rows = planningExpenseRows(
         [_item(billJson('n', 'Bulbs', repeat: false, sort: 'a')), rent],
         const PlanningExpenseView(sort: PlanningExpenseSort.due),
@@ -140,7 +143,7 @@ void main() {
     });
 
     String? tag(String due) =>
-        planningBillDueTag(_item(billJson('b', 'B', due: due)), today);
+        planningBillDueTag(_en, _item(billJson('b', 'B', due: due)), today);
     test('overdue, today, soon, later', () {
       expect(tag('2026-12-09'), 'Overdue');
       expect(tag('2026-12-10'), 'Due today');
@@ -152,17 +155,19 @@ void main() {
     test('none when paid now or with no due date', () {
       expect(
         planningBillDueTag(
+          _en,
           _item(billJson('b', 'B', due: '2027-01-15', paidFor: '2026-12-15')),
           today,
         ),
         isNull,
       );
       expect(
-        planningBillDueTag(_item(billJson('b', 'B', repeat: false)), today),
+        planningBillDueTag(_en, _item(billJson('b', 'B', repeat: false)), today),
         isNull,
       );
       expect(
         planningBillDueTag(
+          _en,
           _item(
             billJson('b', 'B', due: '2026-12-09', repeat: false, checked: true),
           ),

@@ -5,12 +5,15 @@ import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/budget_block_view.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 import '../../helpers/tap_in_reach.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -139,7 +142,7 @@ void main() {
   });
 
   test('labels: (estimate) in the Counts row', () {
-    expect(planningBudgetSourceLabel(PlanningBlock.fromJson(_list)), 'Saturday shop (estimate)');
+    expect(planningBudgetSourceLabel(AppLocalizationsEn(), PlanningBlock.fromJson(_list)), 'Saturday shop (estimate)');
   });
 
   test('the breakdown is one slice per aisle of the open priced items', () {
@@ -147,7 +150,7 @@ void main() {
       PlanningBlock.fromJson(_list),
       PlanningBlock.fromJson(_budget(source: 'groceries', sourceId: 'gl', target: null)),
     ];
-    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS')!;
+    final chart = planningBudgetChart(_en, blocks.last, blocks, planCurrency: 'GHS')!;
     // Dairy 300 + 900; Produce 300 (the ticked tomatoes left out); Household unpriced.
     expect([for (final s in chart.slices) s.label], ['Dairy', 'Produce']);
     expect([for (final s in chart.slices) s.value], [12.0, 3.0]);
@@ -167,7 +170,7 @@ void main() {
       PlanningBlock.fromJson(oneAisle),
       PlanningBlock.fromJson(_budget(source: 'groceries', sourceId: 'gl', target: null)),
     ];
-    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS');
+    final chart = planningBudgetChart(_en, blocks.last, blocks, planCurrency: 'GHS');
     expect(chart, isNotNull, reason: 'three priced items have a breakdown');
     expect([for (final s in chart!.slices) s.label], ['Cheese', 'Eggs', 'Milk']);
     expect([for (final s in chart.slices) s.value], [9.0, 5.0, 3.0]);
