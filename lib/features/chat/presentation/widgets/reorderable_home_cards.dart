@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/home_card_order_repository.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// One movable card on Conversations, below the chat. [id] is what the
 /// person's order is saved by; [label] is how a screen reader names it.
@@ -134,10 +135,10 @@ class ReorderableHomeCards extends ConsumerWidget {
               label: byId[id]!.label,
               customSemanticsActions: {
                 if (i > 0)
-                  const CustomSemanticsAction(label: 'Move up'):
+                  CustomSemanticsAction(label: AppLocalizations.of(context)!.chat_moveUp):
                       () => move(i, i - 1),
                 if (i < order.length - 1)
-                  const CustomSemanticsAction(label: 'Move down'):
+                  CustomSemanticsAction(label: AppLocalizations.of(context)!.chat_moveDown):
                       () => move(i, i + 1),
               },
               child: SettleIn(

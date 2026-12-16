@@ -3,11 +3,12 @@ import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart'
     show kComposerShadows;
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The pill's screen-reader label — one plural-ready function, so it maps
 /// 1:1 onto an ICU message when chat strings are extracted.
-String scrollToLatestSemanticsLabel(int count) =>
-    count > 0 ? 'Jump to newest, $count new' : 'Jump to newest message';
+String scrollToLatestSemanticsLabel(AppLocalizations loc, int count) =>
+    count > 0 ? loc.chat_jumpToNewestCount(count) : loc.chat_jumpToNewest;
 
 /// WhatsApp's "↓" button: shown once the reader has scrolled away from the
 /// newest message, with a badge counting partner messages that arrived
@@ -49,7 +50,7 @@ class ScrollToLatestPill extends StatelessWidget {
             curve: Curves.easeOutCubic,
             child: Semantics(
               button: true,
-              label: scrollToLatestSemanticsLabel(count),
+              label: scrollToLatestSemanticsLabel(AppLocalizations.of(context)!, count),
               excludeSemantics: true,
               onTap: onTap,
               child: GestureDetector(

@@ -6,6 +6,7 @@ import 'package:attune/features/chat/presentation/providers/voice_playback_provi
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:video_player/video_player.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Playback UI for a video message bubble: poster-first with a play button,
 /// lazy VideoPlayerController construction (not until first tap — the one
@@ -348,7 +349,7 @@ class _VideoMessagePlayerState extends ConsumerState<VideoMessagePlayer> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        "Couldn't play — tap to retry",
+                        AppLocalizations.of(context)!.chat_videoPlayRetry,
                         textAlign: TextAlign.center,
                         style: Theme.of(
                           context,

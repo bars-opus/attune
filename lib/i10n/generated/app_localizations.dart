@@ -13866,6 +13866,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 Video} other{{count} Videos}}'**
   String chat_videoCount(int count);
+
+  /// Snackbar when pasted text was trimmed to the message length limit.
+  ///
+  /// In en, this message translates to:
+  /// **'That was too long to paste in full. We kept what fits in the {limit}-character limit.'**
+  String chat_overLimitPaste(String limit);
+
+  /// Snackbar when a draft over the length limit is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'That message is too long. The limit is {limit} characters. Trim it a little and try again.'**
+  String chat_messageTooLong(String limit);
+
+  /// Chat: the divider above the first unread message.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String chat_unreadMessages(int count);
+
+  /// Screen-reader label of the scroll-down button when messages arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to newest, {count} new'**
+  String chat_jumpToNewestCount(int count);
+
+  /// Screen-reader label of the scroll-down button.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to newest message'**
+  String get chat_jumpToNewest;
+
+  /// Screen-reader label of your own reaction on a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reaction {emoji}'**
+  String chat_reactionMine(String emoji);
+
+  /// Screen-reader label of your partner's reaction on a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner reaction {emoji}'**
+  String chat_reactionPartner(String emoji);
+
+  /// Message status: waiting to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get chat_statusQueued;
+
+  /// Message status: sending now. Also the sending label on media.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get chat_statusSending;
+
+  /// Message status: could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get chat_statusFailed;
+
+  /// Screen-reader label of a message's status tick.
+  ///
+  /// In en, this message translates to:
+  /// **'Message status: {status}'**
+  String chat_messageStatus(String status);
+
+  /// Streak bubble: play button.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get chat_streakPlay;
+
+  /// Streak bubble: play button with how many plays are left.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {count}x'**
+  String chat_streakPlayCount(int count);
+
+  /// Preparing video dialog: shown after cancel was pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get chat_videoCancelling;
+
+  /// Preparing video dialog: hint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a moment for longer clips.'**
+  String get chat_videoPrepareHint;
+
+  /// Voice message slider: the spoken position, such as "1 minute 5 seconds of 2 minutes".
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {total}'**
+  String chat_voiceSpokenPosition(String position, String total);
+
+  /// Voice message slider: a spoken duration in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
+  String chat_voiceSpokenSeconds(int count);
+
+  /// Voice message slider: a spoken duration in whole minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String chat_voiceSpokenMinutes(int count);
+
+  /// Voice message slider: a spoken duration in minutes and seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}} {seconds, plural, =1{1 second} other{{seconds} seconds}}'**
+  String chat_voiceSpokenMinutesSeconds(int minutes, int seconds);
+
+  /// Screen-reader label of the voice message speed chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback speed {speed}'**
+  String chat_voiceSpeed(String speed);
+
+  /// Snackbar when a replied-to story has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Story no longer available'**
+  String get chat_storyGone;
+
+  /// Label above a message that was imported from a WhatsApp export.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported from WhatsApp'**
+  String get chat_importedFromWhatsApp;
+
+  /// Quote inside a reply when the original message was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Original message deleted'**
+  String get chat_originalDeleted;
+
+  /// Reaction picker: search field hint and label.
+  ///
+  /// In en, this message translates to:
+  /// **'Search reactions'**
+  String get chat_reactionsSearch;
+
+  /// Reaction picker: shown when the search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No reactions found'**
+  String get chat_reactionsNone;
+
+  /// Back button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get chat_back;
+
+  /// Screen-reader label of the leaf icon on an I noticed note.
+  ///
+  /// In en, this message translates to:
+  /// **'An I noticed note'**
+  String get chat_noticedNoteLabel;
+
+  /// Screen-reader label of the trophy icon on a shared win.
+  ///
+  /// In en, this message translates to:
+  /// **'A win'**
+  String get chat_winLabel;
+
+  /// Shown in place of a view-once video that expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Video expired'**
+  String get chat_videoExpired;
+
+  /// Shown for a message this version of the app can't display.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported message'**
+  String get chat_unsupportedMessage;
+
+  /// Screen-reader label of the Edited mark when it opens the edit history.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited. Shows edit history'**
+  String get chat_editedOpensHistory;
+
+  /// Screen-reader action to move a Conversations card up.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get chat_moveUp;
+
+  /// Screen-reader action to move a Conversations card down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get chat_moveDown;
+
+  /// Tooltip of the button that cancels a reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reply'**
+  String get chat_cancelReply;
+
+  /// Screen-reader label of a streak that failed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak not sent'**
+  String get chat_streakNotSentLabel;
+
+  /// Streak bubble: failed to send, tapping retries.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Tap to retry'**
+  String get chat_notSentRetry;
+
+  /// Streak bubble: failed to send, no retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get chat_notSent;
+
+  /// Streak bubble: the streak has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak expired'**
+  String get chat_streakExpired;
+
+  /// Streak camera: hint while holding the record button.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up to record hands-free'**
+  String get chat_streakLockHint;
+
+  /// Video message: shown when playback fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play the video. Tap to retry.'**
+  String get chat_videoPlayRetry;
+
+  /// Preparing video dialog: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing video'**
+  String get chat_videoPreparing;
+
+  /// Snackbar when a voice message fails to play.
+  ///
+  /// In en, this message translates to:
+  /// **'That voice message could not play'**
+  String get chat_voicePlayFailed;
+
+  /// Screen-reader label of the voice message button while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading voice message'**
+  String get chat_voiceLoading;
+
+  /// Screen-reader label of the voice message button while playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause voice message'**
+  String get chat_voicePause;
+
+  /// Screen-reader label of the voice message button.
+  ///
+  /// In en, this message translates to:
+  /// **'Play voice message'**
+  String get chat_voicePlay;
+
+  /// Screen-reader label of the voice message slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice message position'**
+  String get chat_voicePosition;
+
+  /// Voice recording bar: screen-reader label while the finger is slid to cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Release to cancel recording'**
+  String get chat_recordReleaseCancelLabel;
+
+  /// Voice recording bar: screen-reader label while recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording voice message, {seconds, plural, =1{1 second} other{{seconds} seconds}}'**
+  String chat_recordingSeconds(int seconds);
+
+  /// Voice recording bar: tooltip of the delete button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recording'**
+  String get chat_recordDelete;
+
+  /// Voice recording bar: text while the finger is slid to cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Release to cancel'**
+  String get chat_recordReleaseCancel;
+
+  /// Voice recording bar: hint while recording.
+  ///
+  /// In en, this message translates to:
+  /// **'slide to cancel'**
+  String get chat_recordSlideCancel;
+
+  /// Voice recording bar: tooltip of the resume button.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume recording'**
+  String get chat_recordResume;
+
+  /// Voice recording bar: tooltip of the pause button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause recording'**
+  String get chat_recordPause;
+
+  /// Voice recording bar: tooltip of the send button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send voice message'**
+  String get chat_recordSend;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

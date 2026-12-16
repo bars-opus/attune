@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
 import 'package:flutter/material.dart';
 import 'package:video_compress/video_compress.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Modal, non-dismissible dialog shown while [ChatVideoPreparer.prepare]
 /// transcodes and thumbnails the trimmed clip. Pushed via `showDialog` from
@@ -167,7 +168,7 @@ class _VideoPrepareProgressDialogState
       // with nothing awaiting it and no cleanup of its output temp file.
       canPop: false,
       child: AlertDialog(
-        title: const Text('Preparing video'),
+        title: Text(AppLocalizations.of(context)!.chat_videoPreparing),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,8 +177,8 @@ class _VideoPrepareProgressDialogState
             SizedBox(height: Spacing.sm),
             Text(
               _cancelling
-                  ? 'Cancelling…'
-                  : 'This can take a moment for longer clips.',
+                  ? AppLocalizations.of(context)!.chat_videoCancelling
+                  : AppLocalizations.of(context)!.chat_videoPrepareHint,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -185,7 +186,7 @@ class _VideoPrepareProgressDialogState
         actions: [
           TextButton(
             onPressed: _cancelling ? null : _cancel,
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.chat_cancel),
           ),
         ],
       ),

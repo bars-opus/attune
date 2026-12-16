@@ -585,7 +585,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   /// without a word. True when [text] was refused (and the person told).
   bool _refuseOverLimitDraft(String text) {
     if (Message.isValidContent(text)) return false;
-    context.showErrorSnackbar(tooLongMessageNotice());
+    context.showErrorSnackbar(
+      tooLongMessageNotice(AppLocalizations.of(context)!),
+    );
     return true;
   }
 
@@ -5280,7 +5282,7 @@ Future<void> _showEditDialog(
                 Message.maxContentRunes,
                 onTruncated:
                     () => dialogContext.showWarningSnackbar(
-                      overLimitPasteNotice(),
+                      overLimitPasteNotice(AppLocalizations.of(context)!),
                     ),
               ),
             ],
@@ -5296,7 +5298,9 @@ Future<void> _showEditDialog(
                 // Programmatic or pre-existing over-limit text: keep the
                 // dialog open with the text intact rather than failing later.
                 if (edited.isNotEmpty && !Message.isValidContent(edited)) {
-                  dialogContext.showErrorSnackbar(tooLongMessageNotice());
+                  dialogContext.showErrorSnackbar(
+                    tooLongMessageNotice(AppLocalizations.of(context)!),
+                  );
                   return;
                 }
                 Navigator.of(dialogContext).pop(edited);

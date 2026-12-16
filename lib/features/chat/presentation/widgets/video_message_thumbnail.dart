@@ -5,6 +5,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The poster-only video tile shown inside a chat bubble. Tapping it opens
 /// the full-screen viewer — this widget NEVER plays inline.
@@ -442,7 +443,7 @@ class _VideoMessageThumbnailState extends State<VideoMessageThumbnail> {
                         if (widget.onCancel != null)
                           Semantics(
                             button: true,
-                            label: 'Stop sending',
+                            label: AppLocalizations.of(context)!.chat_stopSending,
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: widget.onCancel,

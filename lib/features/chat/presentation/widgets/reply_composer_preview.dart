@@ -138,7 +138,7 @@ class ReplyComposerPreview extends StatelessWidget {
             // On a neutral circle so it shows on any bubble (owner
             // 2026-12-12); the tap target stays 48 dp.
             IconButton(
-              tooltip: 'Cancel reply',
+              tooltip: AppLocalizations.of(context)!.chat_cancelReply,
               icon: const Icon(Icons.close, size: 16),
               color: foregroundColor.withValues(alpha: 0.66),
               style: IconButton.styleFrom(

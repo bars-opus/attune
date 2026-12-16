@@ -7530,4 +7530,230 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String chat_overLimitPaste(String limit) {
+    return 'That was too long to paste in full. We kept what fits in the $limit-character limit.';
+  }
+
+  @override
+  String chat_messageTooLong(String limit) {
+    return 'That message is too long. The limit is $limit characters. Trim it a little and try again.';
+  }
+
+  @override
+  String chat_unreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_jumpToNewestCount(int count) {
+    return 'Jump to newest, $count new';
+  }
+
+  @override
+  String get chat_jumpToNewest => 'Jump to newest message';
+
+  @override
+  String chat_reactionMine(String emoji) {
+    return 'Your reaction $emoji';
+  }
+
+  @override
+  String chat_reactionPartner(String emoji) {
+    return 'Partner reaction $emoji';
+  }
+
+  @override
+  String get chat_statusQueued => 'Queued';
+
+  @override
+  String get chat_statusSending => 'Sending';
+
+  @override
+  String get chat_statusFailed => 'Failed';
+
+  @override
+  String chat_messageStatus(String status) {
+    return 'Message status: $status';
+  }
+
+  @override
+  String get chat_streakPlay => 'Play';
+
+  @override
+  String chat_streakPlayCount(int count) {
+    return 'Play ${count}x';
+  }
+
+  @override
+  String get chat_videoCancelling => 'Cancelling…';
+
+  @override
+  String get chat_videoPrepareHint => 'This can take a moment for longer clips.';
+
+  @override
+  String chat_voiceSpokenPosition(String position, String total) {
+    return '$position of $total';
+  }
+
+  @override
+  String chat_voiceSpokenSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seconds',
+      one: '1 second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_voiceSpokenMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_voiceSpokenMinutesSeconds(int minutes, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String chat_voiceSpeed(String speed) {
+    return 'Playback speed $speed';
+  }
+
+  @override
+  String get chat_storyGone => 'Story no longer available';
+
+  @override
+  String get chat_importedFromWhatsApp => 'Imported from WhatsApp';
+
+  @override
+  String get chat_originalDeleted => 'Original message deleted';
+
+  @override
+  String get chat_reactionsSearch => 'Search reactions';
+
+  @override
+  String get chat_reactionsNone => 'No reactions found';
+
+  @override
+  String get chat_back => 'Back';
+
+  @override
+  String get chat_noticedNoteLabel => 'An I noticed note';
+
+  @override
+  String get chat_winLabel => 'A win';
+
+  @override
+  String get chat_videoExpired => 'Video expired';
+
+  @override
+  String get chat_unsupportedMessage => 'Unsupported message';
+
+  @override
+  String get chat_editedOpensHistory => 'Edited. Shows edit history';
+
+  @override
+  String get chat_moveUp => 'Move up';
+
+  @override
+  String get chat_moveDown => 'Move down';
+
+  @override
+  String get chat_cancelReply => 'Cancel reply';
+
+  @override
+  String get chat_streakNotSentLabel => 'Streak not sent';
+
+  @override
+  String get chat_notSentRetry => 'Not sent. Tap to retry';
+
+  @override
+  String get chat_notSent => 'Not sent';
+
+  @override
+  String get chat_streakExpired => 'Streak expired';
+
+  @override
+  String get chat_streakLockHint => 'Swipe up to record hands-free';
+
+  @override
+  String get chat_videoPlayRetry => 'Couldn\'t play the video. Tap to retry.';
+
+  @override
+  String get chat_videoPreparing => 'Preparing video';
+
+  @override
+  String get chat_voicePlayFailed => 'That voice message could not play';
+
+  @override
+  String get chat_voiceLoading => 'Loading voice message';
+
+  @override
+  String get chat_voicePause => 'Pause voice message';
+
+  @override
+  String get chat_voicePlay => 'Play voice message';
+
+  @override
+  String get chat_voicePosition => 'Voice message position';
+
+  @override
+  String get chat_recordReleaseCancelLabel => 'Release to cancel recording';
+
+  @override
+  String chat_recordingSeconds(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Recording voice message, $_temp0';
+  }
+
+  @override
+  String get chat_recordDelete => 'Delete recording';
+
+  @override
+  String get chat_recordReleaseCancel => 'Release to cancel';
+
+  @override
+  String get chat_recordSlideCancel => 'slide to cancel';
+
+  @override
+  String get chat_recordResume => 'Resume recording';
+
+  @override
+  String get chat_recordPause => 'Pause recording';
+
+  @override
+  String get chat_recordSend => 'Send voice message';
 }

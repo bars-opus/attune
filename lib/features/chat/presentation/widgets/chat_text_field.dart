@@ -734,7 +734,9 @@ class _ChatTextFieldState extends State<ChatTextField>
 
   void _onDraftTruncated() {
     if (!mounted) return;
-    context.showWarningSnackbar(overLimitPasteNotice());
+    context.showWarningSnackbar(
+      overLimitPasteNotice(AppLocalizations.of(context)!),
+    );
   }
 
   VoiceRecorderService? _recorder;

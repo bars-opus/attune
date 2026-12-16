@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/rendering.dart'
     show BoxHitTestEntry, BoxHitTestResult, RenderProxyBox;
 
@@ -89,9 +90,9 @@ class StreakBubble extends StatelessWidget {
           // Its own node, so the statement is not folded into the row's.
           container: true,
           button: canRetry,
-          label: 'Streak not sent',
+          label: AppLocalizations.of(context)!.chat_streakNotSentLabel,
           onTap: onRetry,
-          onTapHint: canRetry ? 'Retry' : null,
+          onTapHint: canRetry ? AppLocalizations.of(context)!.chat_retry : null,
           excludeSemantics: true,
           child: InkWell(
             onTap: onRetry,
@@ -109,7 +110,7 @@ class StreakBubble extends StatelessWidget {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      canRetry ? 'Not sent. Tap to retry' : 'Not sent',
+                      canRetry ? AppLocalizations.of(context)!.chat_notSentRetry : AppLocalizations.of(context)!.chat_notSent,
                       style: textTheme.bodyMedium?.copyWith(
                         color: foreground,
                         fontWeight: FontWeight.w500,
@@ -151,7 +152,7 @@ class StreakBubble extends StatelessWidget {
     if (isExpired) {
       return Semantics(
         container: true,
-        label: 'Streak expired',
+        label: AppLocalizations.of(context)!.chat_streakExpired,
         excludeSemantics: true,
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -201,7 +202,10 @@ class StreakBubble extends StatelessWidget {
     // The sender never sees a count: the budget is the recipient's, and
     // reporting their viewing back would be a different feature.
     final showCount = !isMine && viewsRemaining > 1;
-    final label = showCount ? 'Play ${viewsRemaining}x' : 'Play';
+    final label =
+        showCount
+            ? AppLocalizations.of(context)!.chat_streakPlayCount(viewsRemaining)
+            : AppLocalizations.of(context)!.chat_streakPlay;
 
     // Three states, three glyphs: play it for the first time, play it
     // again, or (above) it is spent. hasBeenPlayed alone is the divider —
