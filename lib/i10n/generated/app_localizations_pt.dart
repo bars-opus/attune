@@ -8424,4 +8424,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get quiz_shareButton => 'Share with partner';
+
+  @override
+  String get reflectionJournal_partRemovedSnack => 'This part was removed on another device.';
+
+  @override
+  String get reflectionJournal_textTooLong => 'That text is too long to save.';
+
+  @override
+  String get reflectionJournal_saveRetrying => 'Couldn\'t save. We\'ll try again.';
 }

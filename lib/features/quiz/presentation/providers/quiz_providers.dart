@@ -328,6 +328,17 @@ class QuizCompletionStatus {
   });
 }
 
+/// The words for the quiz status lines, in the app's language (the provider
+/// has no BuildContext). A locale the app has no words for falls back to
+/// English; it never hides the person's completed quizzes.
+AppLocalizations quizStatusLocalizations(Locale locale) {
+  try {
+    return lookupAppLocalizations(locale);
+  } catch (_) {
+    return lookupAppLocalizations(const Locale('en'));
+  }
+}
+
 // Get all quizzes status for the current user
 final userQuizzesStatusProvider = FutureProvider<
   Map<String, QuizCompletionStatus>
@@ -338,13 +349,7 @@ final userQuizzesStatusProvider = FutureProvider<
   final supabase = ref.read(supabaseClientProvider);
   final userId = supabase.auth.currentUser?.id;
   if (userId == null) return {};
-  // The words for the status lines, in the app's language (no BuildContext here).
-  final AppLocalizations loc;
-  try {
-    loc = lookupAppLocalizations(ref.watch(currentLocaleProvider));
-  } catch (_) {
-    return {};
-  }
+  final loc = quizStatusLocalizations(ref.watch(currentLocaleProvider));
 
   final profileRes =
       await supabase

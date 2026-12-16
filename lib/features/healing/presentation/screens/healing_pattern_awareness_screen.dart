@@ -4,6 +4,8 @@ import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
+import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
+import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../providers/healing_providers.dart';
@@ -103,12 +105,12 @@ class _HealingPatternAwarenessScreenState
       final secondary = attachment['secondary'];
       if (primary is String && secondary is String && secondary.isNotEmpty) {
         return loc.healing_styleWithTraits(
-          _titleCase(primary),
-          _titleCase(secondary),
+          _attachmentName(loc, primary),
+          _attachmentName(loc, secondary),
         );
       }
       if (primary is String) {
-        return loc.healing_styleTendency(_titleCase(primary));
+        return loc.healing_styleTendency(_attachmentName(loc, primary));
       }
       return attachment['display_name'] ?? loc.healing_notTakenYet;
     }
@@ -121,7 +123,7 @@ class _HealingPatternAwarenessScreenState
       final primary =
           communication['primary_style'] ?? communication['primary'];
       if (primary is String) {
-        return loc.healing_styleTendency(_titleCase(primary));
+        return loc.healing_styleTendency(_communicationName(loc, primary));
       }
       return communication['display_name'] ?? loc.healing_notTakenYet;
     }
@@ -135,16 +137,36 @@ class _HealingPatternAwarenessScreenState
       final secondary = conflict['secondary'];
       if (primary is String && secondary is String && secondary.isNotEmpty) {
         return loc.healing_styleWithSupport(
-          _titleCase(primary),
-          _titleCase(secondary),
+          _conflictName(loc, primary),
+          _conflictName(loc, secondary),
         );
       }
       if (primary is String) {
-        return loc.healing_styleTendency(_titleCase(primary));
+        return loc.healing_styleTendency(_conflictName(loc, primary));
       }
       return conflict['display_name'] ?? loc.healing_notTakenYet;
     }
     return loc.healing_notTakenYet;
+  }
+
+  /// The quiz style names in the person's language; an unknown key reads
+  /// as before (title case).
+  String _attachmentName(AppLocalizations loc, String key) => switch (key) {
+    'secure' => loc.quiz_spectrumSecure,
+    'anxious' => loc.quiz_spectrumAnxious,
+    'avoidant' => loc.quiz_spectrumAvoidant,
+    'fearful' => loc.quiz_spectrumFearful,
+    _ => _titleCase(key),
+  };
+
+  String _communicationName(AppLocalizations loc, String key) {
+    final name = CommunicationStyleResult.displayNameOf(loc, key);
+    return name == key ? _titleCase(key) : name;
+  }
+
+  String _conflictName(AppLocalizations loc, String key) {
+    final name = ConflictStyleResult.displayNameOf(loc, key);
+    return name == key ? _titleCase(key) : name;
   }
 
   String _titleCase(String value) {

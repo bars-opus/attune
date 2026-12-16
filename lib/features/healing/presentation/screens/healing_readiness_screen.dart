@@ -296,7 +296,7 @@ class _HealingReadinessScreenState
     final score = _result?['score'] as int? ?? 0;
     final isEligible = _result?['is_eligible'] as bool? ?? false;
     final loc = AppLocalizations.of(context)!;
-    final message = ReadinessScoringService.getResultMessage(loc, score);
+    final message = ReadinessScoringService.resultMessageFor(loc, _result);
 
     return Scaffold(
       appBar: CircleAppBar(

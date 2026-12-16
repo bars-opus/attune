@@ -563,6 +563,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   visit: _visit,
                   titleFromFirstLine: () =>
                       b.id == firstText && (_last?.entry.title ?? '').trim().isEmpty,
+                  loc: loc,
                 ),
               )
             : JournalPhotoBlock(path: b.photoPath ?? '');

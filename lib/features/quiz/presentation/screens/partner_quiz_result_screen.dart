@@ -243,7 +243,7 @@ class PartnerQuizResultScreen extends ConsumerWidget {
           (item) => Padding(
             padding: EdgeInsets.only(bottom: Spacing.sm.h),
             child: SpectrumBar(
-              label: CommunicationStyleResult.displayNameOf(
+              label: ConflictStyleResult.displayNameOf(
                 AppLocalizations.of(context)!,
                 item['key'] as String,
               ),

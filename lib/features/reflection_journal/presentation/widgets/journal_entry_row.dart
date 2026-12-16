@@ -34,10 +34,11 @@ class JournalEntryRow extends ConsumerWidget {
 
   Future<void> _togglePin(BuildContext context, WidgetRef ref) async {
     final host = Navigator.of(context).context;
+    final loc = AppLocalizations.of(host)!;
     try {
       await ref.read(journalListProvider.notifier).togglePin(entry);
     } catch (_) {
-      host.showErrorSnackbar(AppLocalizations.of(host)!.reflectionJournal_actionFailed);
+      host.showErrorSnackbar(loc.reflectionJournal_actionFailed);
     }
   }
 

@@ -11779,13 +11779,13 @@ abstract class AppLocalizations {
   /// **'Continue →'**
   String get healing_continueArrow;
 
-  /// Title of the empty state on the Healing journey screen, shown when no healing journey has started.
+  /// Title of the empty state on the Healing journey screen, shown when no healing journey has started. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When you\'re ready, a healing journey is available. This private journey is here for you when you need it.'**
   String get healing_emptyTitle;
 
-  /// Subtitle of the empty state on the Healing journey screen, explaining when a healing journey can start.
+  /// Subtitle of the empty state on the Healing journey screen, explaining when a healing journey can start. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Healing Mode becomes available after an ended relationship or a previously saved journey.'**
@@ -11857,31 +11857,31 @@ abstract class AppLocalizations {
   /// **'Readiness check-in'**
   String get healing_stageTitleReadiness;
 
-  /// Description of stage 1 on the Healing journey screen.
+  /// Description of stage 1 on the Healing journey screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Take a moment to reflect on what you learned from this relationship.'**
   String get healing_stageDescReflection;
 
-  /// Description of stage 2 on the Healing journey screen.
+  /// Description of stage 2 on the Healing journey screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'A grounded, non-blaming observation about patterns that were present.'**
   String get healing_stageDescPostMortem;
 
-  /// Description of stage 3 on the Healing journey screen.
+  /// Description of stage 3 on the Healing journey screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your quiz dimensions and relationship tendencies, with clear source labels.'**
   String get healing_stageDescPatterns;
 
-  /// Description of stage 4 on the Healing journey screen, and a hint on the portrait screen before it is generated.
+  /// Description of stage 4 on the Healing journey screen, and a hint on the portrait screen before it is generated. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'A warm synthesis of how you show up in relationships.'**
   String get healing_stageDescPortrait;
 
-  /// Description of stage 5 on the Healing journey screen.
+  /// Description of stage 5 on the Healing journey screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Seven self-reflection questions to check in with yourself.'**
@@ -11929,7 +11929,7 @@ abstract class AppLocalizations {
   /// **'Here is what to watch for next time:'**
   String get healing_patternsHeading;
 
-  /// Reassuring note under the heading of the pattern awareness screen.
+  /// Reassuring note under the heading of the pattern awareness screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'These are patterns, not labels. You can grow and change.'**
@@ -12037,7 +12037,7 @@ abstract class AppLocalizations {
   /// **'How you show up in relationships:'**
   String get healing_portraitHowYouShowUp;
 
-  /// Default question under the portrait, used when the generated one is missing.
+  /// Default question under the portrait, used when the generated one is missing. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'What part of this feels familiar?'**
@@ -12103,7 +12103,7 @@ abstract class AppLocalizations {
   /// **'Putting it into words...'**
   String get healing_anticipation4;
 
-  /// Label above the observation on the relationship reflection screen.
+  /// Label above the observation on the relationship reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'One pattern that surfaced:'**
@@ -12115,31 +12115,31 @@ abstract class AppLocalizations {
   /// **'{level, select, high{Confidence: HIGH} medium{Confidence: MEDIUM} low{Confidence: LOW} other{Confidence: {level}}}'**
   String healing_confidence(String level);
 
-  /// Footnote under the observation when no confidence level applies.
+  /// Footnote under the observation when no confidence level applies. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Based on available data'**
   String get healing_basedOnAvailableData;
 
-  /// Note under the observation on the relationship reflection screen.
+  /// Note under the observation on the relationship reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This is based on shared data. It is not a judgment.'**
   String get healing_postMortemNotJudgment;
 
-  /// Shown on the relationship reflection screen when the stage was skipped or there was too little data.
+  /// Shown on the relationship reflection screen when the stage was skipped or there was too little data. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'There is not enough information for a grounded reflection yet.'**
   String get healing_postMortemNotEnough;
 
-  /// Question on the relationship reflection screen before it is generated.
+  /// Question on the relationship reflection screen before it is generated. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Ready for a grounded reflection on the relationship dynamic?'**
   String get healing_postMortemReady;
 
-  /// Note under the question on the relationship reflection screen.
+  /// Note under the question on the relationship reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This analysis is private and based on shared data.'**
@@ -12181,43 +12181,43 @@ abstract class AppLocalizations {
   /// **'Completely'**
   String get healing_scaleCompletely;
 
-  /// Readiness check-in statement 1 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 1 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I have made space to reflect on the relationship.'**
   String get healing_readinessQ1;
 
-  /// Readiness check-in statement 2 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 2 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I can describe my own part in the relationship dynamic without taking all the blame.'**
   String get healing_readinessQ2;
 
-  /// Readiness check-in statement 3 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 3 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I can name qualities and boundaries that matter to me in a future relationship.'**
   String get healing_readinessQ3;
 
-  /// Readiness check-in statement 4 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 4 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Interest in meeting someone new feels like a choice, not only an escape from this ending.'**
   String get healing_readinessQ4;
 
-  /// Readiness check-in statement 5 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 5 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Thoughts about the ending feel manageable enough for everyday life.'**
   String get healing_readinessQ5;
 
-  /// Readiness check-in statement 6 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 6 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I feel curious, rather than pressured, about meeting someone new.'**
   String get healing_readinessQ6;
 
-  /// Readiness check-in statement 7 of 7, answered on a five-step scale.
+  /// Readiness check-in statement 7 of 7, answered on a five-step scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I can spend time on my own without it deciding my worth.'**
@@ -12229,7 +12229,7 @@ abstract class AppLocalizations {
   /// **'Check in with yourself'**
   String get healing_readinessHeading;
 
-  /// Note under the heading of the readiness check-in. Clinical and safety wording: keep exactly.
+  /// Note under the heading of the readiness check-in. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This check-in reflects your answers today. It cannot determine whether you are healed or ready.'**
@@ -12265,7 +12265,7 @@ abstract class AppLocalizations {
   /// **'Scoring version: {version}'**
   String healing_readinessScoringVersion(String version);
 
-  /// Note on the readiness result screen. Clinical wording: keep exactly.
+  /// Note on the readiness result screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This is a self-reflection indicator, not a clinical assessment.'**
@@ -12283,13 +12283,13 @@ abstract class AppLocalizations {
   /// **'Back to journey'**
   String get healing_readinessBack;
 
-  /// Message on the readiness result screen when the score is below 71. Clinical wording: keep exactly; the server uses the same words.
+  /// Message on the Healing readiness result screen when the private check-in score is 70 or below. The app shows it when the server (submit_healing_readiness) sends these exact English words; it is gentle, not a verdict, and never names a date or Dating. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest there may be more you want to explore. Go at your own pace.'**
   String get healing_resultMoreToExplore;
 
-  /// Message on the readiness result screen when the score is 71 or more. Clinical wording: keep exactly; the server uses the same words.
+  /// Message on the Healing readiness result screen when the private check-in score is above 70. The app shows it when the server (submit_healing_readiness) sends these exact English words; it never names a date or Dating. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your check-in is complete. Healing stays here whenever you want it.'**
@@ -12307,13 +12307,13 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get healing_reflectionSave;
 
-  /// Subtitle under the heading of the reflection screen. Privacy wording: keep exactly.
+  /// Subtitle under the heading of the reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This is private to you. Your answers will not be shared.'**
   String get healing_reflectionPrivateNote;
 
-  /// Heading of the reflection screen.
+  /// Heading of the reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Take a moment to reflect on what you learned.'**
@@ -12343,19 +12343,19 @@ abstract class AppLocalizations {
   /// **'Complete reflection →'**
   String get healing_reflectionComplete;
 
-  /// Question 1 of 3 on the reflection screen.
+  /// Question 1 of 3 on the reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'What do you want to understand about what happened?'**
   String get healing_reflectionQ1;
 
-  /// Question 2 of 3 on the reflection screen.
+  /// Question 2 of 3 on the reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'What did you learn about yourself?'**
   String get healing_reflectionQ2;
 
-  /// Question 3 of 3 on the reflection screen.
+  /// Question 3 of 3 on the reflection screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'What would you like to carry forward?'**
@@ -12427,7 +12427,7 @@ abstract class AppLocalizations {
   /// **'Healing from a breakup?'**
   String get healing_selfReportTitle;
 
-  /// Text under the heading of the self-report sheet.
+  /// Text under the heading of the self-report sheet. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Start a private healing journey, even if it wasn\'t tracked in Attune.'**
@@ -12457,7 +12457,7 @@ abstract class AppLocalizations {
   /// **'Start healing journey'**
   String get healing_selfReportStart;
 
-  /// Snackbar when the daily limit of Healing AI generations is reached (server answer 429).
+  /// Snackbar on the Healing reflection and portrait screens when the daily allowance of AI generations is used up (server answer 429 RATE_LIMITED). Kind and blame-free: it is about the day's allowance only, never a safety pause or a block on the person.
   ///
   /// In en, this message translates to:
   /// **'That\'s a lot for today — more tomorrow.'**
@@ -12541,7 +12541,7 @@ abstract class AppLocalizations {
   /// **'Shared values and direction'**
   String get pulse_dimAlignmentDesc;
 
-  /// Name of the private Emotional safety measure: the weekly check-in question 5 title and a row in Your week.
+  /// Name of the private Emotional safety measure: the weekly check-in question 5 title and a row in Your week. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Emotional safety'**
@@ -12559,7 +12559,7 @@ abstract class AppLocalizations {
   /// **'Counts for {percent}% of the shared score.'**
   String pulse_weightLine(int percent);
 
-  /// Privacy note at the bottom of the dimension dialog on Pulse. Privacy wording: keep exactly.
+  /// Privacy note at the bottom of the dimension dialog on Pulse. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Emotional safety is not part of the shared score. Each of you sees your own in Your week.'**
@@ -12571,7 +12571,7 @@ abstract class AppLocalizations {
   /// **'Score: {score}/100'**
   String pulse_scoreOutOf(int score);
 
-  /// Italic line in the dimension dialog when confidence in a dimension is low.
+  /// Italic line in the dimension dialog when confidence in a dimension is low. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Limited data — this will improve with more logged moments and time as we learn from your conversations.'**
@@ -12613,7 +12613,7 @@ abstract class AppLocalizations {
   /// **'Check-in saved'**
   String get pulse_checkinSavedTitle;
 
-  /// Text of the card after a weekly check-in was submitted. Privacy wording: keep exactly.
+  /// Text of the card after a weekly check-in was submitted. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your weekly reflection has been saved. Only you can see your answers; they show in Your week on Pulse.'**
@@ -12631,7 +12631,7 @@ abstract class AppLocalizations {
   /// **'Weekly check-in'**
   String get pulse_weeklyCheckin;
 
-  /// Text of the weekly check-in banner at the bottom of Pulse. Privacy wording: keep exactly.
+  /// Text of the weekly check-in banner at the bottom of Pulse. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'A private weekly check-in, just for you. It takes about 60 seconds.'**
@@ -12649,7 +12649,7 @@ abstract class AppLocalizations {
   /// **'Pulse is paused'**
   String get pulse_pausedTitle;
 
-  /// Text of the Pulse tab while the relationship is paused.
+  /// Text of the Pulse tab while the relationship is paused. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Nothing is computed or shown while your relationship is paused.'**
@@ -12673,7 +12673,7 @@ abstract class AppLocalizations {
   /// **'Your weeks are part of Solo.'**
   String get pulse_yourWeeksLocked;
 
-  /// Text above the list on the Your weeks screen. Privacy wording: keep exactly.
+  /// Text above the list on the Your weeks screen. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Emotional safety, week by week. Only you see this.'**
@@ -12751,7 +12751,7 @@ abstract class AppLocalizations {
   /// **'Saved'**
   String get pulse_saved;
 
-  /// Standing note under the couple name field. Privacy wording: keep exactly.
+  /// Standing note under the couple name field. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Visible to both of you. Either partner can change this at any time.'**
@@ -12991,7 +12991,7 @@ abstract class AppLocalizations {
   /// **'{who, select, named{Five quick questions about your week with {name}.} other{Five quick questions about your week with your partner.}}'**
   String pulse_checkinIntro(String who, String name);
 
-  /// Reassurance under the intro of the weekly check-in.
+  /// Reassurance under the intro of the weekly check-in. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Answer how it actually felt. There are no right or wrong answers.'**
@@ -13021,7 +13021,7 @@ abstract class AppLocalizations {
   /// **'{who, select, named{Did you and {name} feel like you are moving in the same direction?} other{Did you and your partner feel like you are moving in the same direction?}}'**
   String pulse_checkinQ4(String who, String name);
 
-  /// Weekly check-in question 5. {who} is "named" when the partner name is known; {name} is the partner first name.
+  /// Weekly check-in question 5. {who} is "named" when the partner name is known; {name} is the partner first name. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'{who, select, named{How safe did you feel being yourself with {name} this week?} other{How safe did you feel being yourself with your partner this week?}}'**
@@ -13117,7 +13117,7 @@ abstract class AppLocalizations {
   /// **'Your week'**
   String get pulse_yourWeekTitle;
 
-  /// Line under the heading of the Your week card. Privacy wording: keep exactly.
+  /// Line under the heading of the Your week card. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Only you can see this.'**
@@ -13129,7 +13129,7 @@ abstract class AppLocalizations {
   /// **'No check-in this week yet.'**
   String get pulse_yourWeekNone;
 
-  /// Line under the Emotional safety score in the Your week card.
+  /// Line under the Emotional safety score in the Your week card. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'From your check-in and the moments you both logged.'**
@@ -13141,7 +13141,7 @@ abstract class AppLocalizations {
   /// **'Your answers'**
   String get pulse_yourAnswers;
 
-  /// Row label in the Your week card for the answer to the emotional safety question.
+  /// Row label in the Your week card for the answer to the emotional safety question. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Emotional safety answer'**
@@ -13399,13 +13399,13 @@ abstract class AppLocalizations {
   /// **'What tends to lift your mood, and what tends to drain it?'**
   String get reflectionJournal_purposePromptPatterns3;
 
-  /// Title of the dialog shown before signing out when some journal writing has not been sent yet. Data-loss warning: keep exactly.
+  /// Title of the dialog shown before signing out when some journal writing has not been sent yet. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Journal writing not saved'**
   String get reflectionJournal_signOutTitle;
 
-  /// Text of the dialog shown before signing out when some journal writing has not been sent yet. Data-loss warning: keep exactly.
+  /// Text of the dialog shown before signing out when some journal writing has not been sent yet. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Some journal writing isn\'t saved yet. If you sign out now it will be deleted from this phone.'**
@@ -13753,7 +13753,7 @@ abstract class AppLocalizations {
   /// **'Patterns are paused for now'**
   String get reflectionJournal_patternsPausedTitle;
 
-  /// Text of the Patterns tab while journal insights are switched off. Privacy wording: keep exactly.
+  /// Text of the Patterns tab while journal insights are switched off. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your entries are saved and stay private to you.'**
@@ -13819,31 +13819,31 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get reflectionJournal_gotIt;
 
-  /// First sentence of the privacy card.
+  /// First sentence of the privacy card. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Write here like a diary.'**
   String get reflectionJournal_privacyDiary;
 
-  /// Second sentence of the privacy card once the person is linked with a partner. {who} is "named" when the partner name is known; {name} is the partner first name. Privacy wording: keep exactly.
+  /// Second sentence of the privacy card once the person is linked with a partner. {who} is "named" when the partner name is known; {name} is the partner first name. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'{who, select, named{Only you can read your entries. {name} can\'t see them.} other{Only you can read your entries. Your partner can\'t see them.}}'**
   String reflectionJournal_privacyOnlyYouPartner(String who, String name);
 
-  /// Second sentence of the privacy card when the person is not linked. Privacy wording: keep exactly.
+  /// Second sentence of the privacy card when the person is not linked. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Only you can read your entries.'**
   String get reflectionJournal_privacyOnlyYou;
 
-  /// Third sentence of the privacy card when AI insights are on and the person is linked. Privacy wording: keep exactly.
+  /// Third sentence of the privacy card when AI insights are on and the person is linked. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'AI reads them only to show you your own patterns.'**
   String get reflectionJournal_privacyAi;
 
-  /// Third sentence of the privacy card when AI insights are off. Privacy wording: keep exactly.
+  /// Third sentence of the privacy card when AI insights are off. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Nothing here is ever shared with anyone.'**
@@ -13867,7 +13867,7 @@ abstract class AppLocalizations {
   /// **'Search your journal'**
   String get reflectionJournal_searchPromptTitle;
 
-  /// Text shown before anything is typed in the journal search. Privacy wording: keep exactly.
+  /// Text shown before anything is typed in the journal search. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Find words in your titles and writing. Only you can search your entries, and it needs a connection.'**
@@ -13885,655 +13885,655 @@ abstract class AppLocalizations {
   /// **'Entries not saved yet aren\'t searched until they are.'**
   String get reflectionJournal_searchPending;
 
-  /// Closeness and trust quiz question 1, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 1, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I worry about whether my partner really cares about me.'**
   String get quiz_attachmentQ1;
 
-  /// Closeness and trust quiz question 2, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 2, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I prefer not to rely on my partner too much.'**
   String get quiz_attachmentQ2;
 
-  /// Closeness and trust quiz question 3, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 3, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I often wonder if my partner truly wants to be with me.'**
   String get quiz_attachmentQ3;
 
-  /// Closeness and trust quiz question 4, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 4, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I find it hard to let myself depend on someone I am with.'**
   String get quiz_attachmentQ4;
 
-  /// Closeness and trust quiz question 5, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 5, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I feel comfortable sharing my feelings with my partner.'**
   String get quiz_attachmentQ5;
 
-  /// Closeness and trust quiz question 6, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 6, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I get uncomfortable when a partner wants to be very close.'**
   String get quiz_attachmentQ6;
 
-  /// Closeness and trust quiz question 7, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 7, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I need a lot of reassurance that my partner loves me.'**
   String get quiz_attachmentQ7;
 
-  /// Closeness and trust quiz question 8, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 8, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I find it easy to be emotionally open with my partner.'**
   String get quiz_attachmentQ8;
 
-  /// Closeness and trust quiz question 9, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 9, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I worry a lot that my partner will not want to stay with me.'**
   String get quiz_attachmentQ9;
 
-  /// Closeness and trust quiz question 10, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 10, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I keep my guard up even in relationships I really care about.'**
   String get quiz_attachmentQ10;
 
-  /// Closeness and trust quiz question 11, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 11, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When my partner is away I find myself worrying about them.'**
   String get quiz_attachmentQ11;
 
-  /// Closeness and trust quiz question 12, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 12, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I feel suffocated when someone gets too close too fast.'**
   String get quiz_attachmentQ12;
 
-  /// Closeness and trust quiz question 13, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 13, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I feel secure knowing my partner is there for me.'**
   String get quiz_attachmentQ13;
 
-  /// Closeness and trust quiz question 14, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 14, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I find it difficult to trust a partner completely.'**
   String get quiz_attachmentQ14;
 
-  /// Closeness and trust quiz question 15, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 15, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Small things my partner does can make me feel unloved.'**
   String get quiz_attachmentQ15;
 
-  /// Closeness and trust quiz question 16, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 16, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Being emotionally intimate with someone feels natural to me.'**
   String get quiz_attachmentQ16;
 
-  /// Closeness and trust quiz question 17, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 17, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I often feel like my partner does not want to be as close as I do.'**
   String get quiz_attachmentQ17;
 
-  /// Closeness and trust quiz question 18, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 18, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I tend to keep my romantic partner at a certain distance.'**
   String get quiz_attachmentQ18;
 
-  /// Closeness and trust quiz question 19, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 19, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I do not often worry about being abandoned by the person I am with.'**
   String get quiz_attachmentQ19;
 
-  /// Closeness and trust quiz question 20, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 20, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Opening up fully to a partner makes me feel exposed.'**
   String get quiz_attachmentQ20;
 
-  /// Closeness and trust quiz question 21, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 21, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I sometimes feel my partner does not value me as much as I value them.'**
   String get quiz_attachmentQ21;
 
-  /// Closeness and trust quiz question 22, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 22, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I am comfortable with my partner knowing most things about me.'**
   String get quiz_attachmentQ22;
 
-  /// Closeness and trust quiz question 23, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 23, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I get anxious when my partner does not respond quickly.'**
   String get quiz_attachmentQ23;
 
-  /// Closeness and trust quiz question 24, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 24, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I value my independence more than closeness in a relationship.'**
   String get quiz_attachmentQ24;
 
-  /// Closeness and trust quiz question 25, answered on a 1 to 5 agreement scale.
+  /// Closeness and trust quiz question 25, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I feel relaxed and confident in my relationship most of the time.'**
   String get quiz_attachmentQ25;
 
-  /// Communication style quiz question 1, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 1, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I express my needs clearly and directly.'**
   String get quiz_communicationQ1;
 
-  /// Communication style quiz question 2, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 2, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I hold back my true feelings to avoid disagreement.'**
   String get quiz_communicationQ2;
 
-  /// Communication style quiz question 3, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 3, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When I strongly disagree, I interrupt before the other person has finished.'**
   String get quiz_communicationQ3;
 
-  /// Communication style quiz question 4, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 4, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When I am frustrated, I sometimes use sarcasm instead of saying what is wrong.'**
   String get quiz_communicationQ4;
 
-  /// Communication style quiz question 5, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 5, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I feel able to set a boundary respectfully.'**
   String get quiz_communicationQ5;
 
-  /// Communication style quiz question 6, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 6, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I find it hard to say no when I do not want to agree.'**
   String get quiz_communicationQ6;
 
-  /// Communication style quiz question 7, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 7, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When something goes wrong, I quickly focus on what the other person did wrong.'**
   String get quiz_communicationQ7;
 
-  /// Communication style quiz question 8, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 8, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I sometimes agree to something and show my resentment later.'**
   String get quiz_communicationQ8;
 
-  /// Communication style quiz question 9, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 9, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I make room for another person\'s view while explaining my own.'**
   String get quiz_communicationQ9;
 
-  /// Communication style quiz question 10, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 10, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I avoid raising an issue even when it matters to me.'**
   String get quiz_communicationQ10;
 
-  /// Communication style quiz question 11, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 11, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When I am frustrated, my words can become harsh or dismissive.'**
   String get quiz_communicationQ11;
 
-  /// Communication style quiz question 12, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 12, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I sometimes show displeasure by becoming deliberately unresponsive instead of explaining it.'**
   String get quiz_communicationQ12;
 
-  /// Communication style quiz question 13, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 13, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I can disagree without attacking the other person\'s character.'**
   String get quiz_communicationQ13;
 
-  /// Communication style quiz question 14, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 14, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I set aside my own needs even when I would prefer to speak up.'**
   String get quiz_communicationQ14;
 
-  /// Communication style quiz question 15, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 15, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I take over conversations when I feel strongly about something.'**
   String get quiz_communicationQ15;
 
-  /// Communication style quiz question 16, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 16, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When I feel hurt, I sometimes make an indirect critical remark.'**
   String get quiz_communicationQ16;
 
-  /// Communication style quiz question 17, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 17, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I can ask for what I need without demanding it.'**
   String get quiz_communicationQ17;
 
-  /// Communication style quiz question 18, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 18, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I struggle to speak up when other people may disagree.'**
   String get quiz_communicationQ18;
 
-  /// Communication style quiz question 19, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 19, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'During conflict, I make accusations about the other person\'s behavior.'**
   String get quiz_communicationQ19;
 
-  /// Communication style quiz question 20, answered on a 1 to 5 agreement scale.
+  /// Communication style quiz question 20, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I avoid addressing an issue directly but let my frustration show in other ways.'**
   String get quiz_communicationQ20;
 
-  /// Conflict style quiz question 1, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 1, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'During disagreement, I try to understand the concerns behind each person\'s position.'**
   String get quiz_conflictQ1;
 
-  /// Conflict style quiz question 2, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 2, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When an outcome matters strongly to me, I push firmly for my preferred position.'**
   String get quiz_conflictQ2;
 
-  /// Conflict style quiz question 3, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 3, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I sometimes step back from disagreement rather than address it immediately.'**
   String get quiz_conflictQ3;
 
-  /// Conflict style quiz question 4, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 4, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I sometimes set aside what I want to preserve harmony.'**
   String get quiz_conflictQ4;
 
-  /// Conflict style quiz question 5, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 5, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I look for a middle ground that each person can accept.'**
   String get quiz_conflictQ5;
 
-  /// Conflict style quiz question 6, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 6, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I invest time in finding an option that addresses everyone\'s important needs.'**
   String get quiz_conflictQ6;
 
-  /// Conflict style quiz question 7, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 7, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'In disagreement, I argue strongly for the outcome I believe is right.'**
   String get quiz_conflictQ7;
 
-  /// Conflict style quiz question 8, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 8, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I postpone difficult conversations when engaging feels unhelpful or overwhelming.'**
   String get quiz_conflictQ8;
 
-  /// Conflict style quiz question 9, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 9, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I may go along with another person\'s preference even when mine is different.'**
   String get quiz_conflictQ9;
 
-  /// Conflict style quiz question 10, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 10, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I am willing to give up part of what I want to reach an agreement.'**
   String get quiz_conflictQ10;
 
-  /// Conflict style quiz question 11, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 11, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I invite open discussion so we can solve the problem together.'**
   String get quiz_conflictQ11;
 
-  /// Conflict style quiz question 12, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 12, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'When there is limited time, I am comfortable pressing for a clear decision.'**
   String get quiz_conflictQ12;
 
-  /// Conflict style quiz question 13, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 13, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I withdraw from a disagreement when I do not feel ready to continue it.'**
   String get quiz_conflictQ13;
 
-  /// Conflict style quiz question 14, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 14, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I may yield because the relationship feels more important than the issue.'**
   String get quiz_conflictQ14;
 
-  /// Conflict style quiz question 15, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 15, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I suggest that each person adjust their position to move forward.'**
   String get quiz_conflictQ15;
 
-  /// Conflict style quiz question 16, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 16, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I work with the other person to create a solution neither of us had considered at first.'**
   String get quiz_conflictQ16;
 
-  /// Conflict style quiz question 17, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 17, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I stand my ground when I believe an important principle is at stake.'**
   String get quiz_conflictQ17;
 
-  /// Conflict style quiz question 18, answered on a 1 to 5 agreement scale.
+  /// Conflict style quiz question 18, answered on a 1 to 5 agreement scale. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'I prefer to leave some disagreements alone rather than resolve every issue.'**
   String get quiz_conflictQ18;
 
-  /// Name of the "secure" closeness and trust result type.
+  /// Name of the "secure" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Secure'**
   String get quiz_attachmentName_secure;
 
-  /// Name of the "anxious" closeness and trust result type.
+  /// Name of the "anxious" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Anxious'**
   String get quiz_attachmentName_anxious;
 
-  /// Name of the "avoidant" closeness and trust result type.
+  /// Name of the "avoidant" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Avoidant'**
   String get quiz_attachmentName_avoidant;
 
-  /// Name of the "fearful" closeness and trust result type.
+  /// Name of the "fearful" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Fearful-avoidant'**
   String get quiz_attachmentName_fearful;
 
-  /// Name of the "anxious_secure" closeness and trust result type.
+  /// Name of the "anxious_secure" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Anxious-secure'**
   String get quiz_attachmentName_anxiousSecure;
 
-  /// Name of the "secure_avoidant" closeness and trust result type.
+  /// Name of the "secure_avoidant" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Secure-avoidant'**
   String get quiz_attachmentName_secureAvoidant;
 
-  /// Name of the "anxious_avoidant" closeness and trust result type.
+  /// Name of the "anxious_avoidant" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Anxious-avoidant'**
   String get quiz_attachmentName_anxiousAvoidant;
 
-  /// Name of the "avoidant_anxious" closeness and trust result type.
+  /// Name of the "avoidant_anxious" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Avoidant-anxious'**
   String get quiz_attachmentName_avoidantAnxious;
 
-  /// Name of the "fearful_secure" closeness and trust result type.
+  /// Name of the "fearful_secure" closeness and trust result type. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Cautiously secure'**
   String get quiz_attachmentName_fearfulSecure;
 
-  /// Short description shown with the "secure" closeness and trust result.
+  /// Short description shown with the "secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You approach relationships from a place of groundedness. You can be close without losing yourself, and give space without fear. You trust that people who care about you will stay — and that trust makes you easy to love.'**
   String get quiz_attachmentPoetic_secure;
 
-  /// Short description shown with the "anxious" closeness and trust result.
+  /// Short description shown with the "anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You feel everything deeply in relationships — the warmth, the connection, and the uncertainty. Your sensitivity is real and it makes you attentive and caring. In moments of distance, your mind can race toward the worst. That is your nervous system, not the truth of the situation.'**
   String get quiz_attachmentPoetic_anxious;
 
-  /// Short description shown with the "avoidant" closeness and trust result.
+  /// Short description shown with the "avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You value your independence and you have learned to rely on yourself. Closeness can feel complicated — not because you do not care, but because you care in ways that are hard to show. Your self-sufficiency is a strength, and so is learning when to let someone in.'**
   String get quiz_attachmentPoetic_avoidant;
 
-  /// Short description shown with the "fearful" closeness and trust result.
+  /// Short description shown with the "fearful" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You want closeness and find it frightening at the same time. This is one of the most human experiences there is — wanting connection while also protecting yourself from it. You are not broken. You are someone who has learned caution, and who can learn trust.'**
   String get quiz_attachmentPoetic_fearful;
 
-  /// Short description shown with the "anxious_secure" closeness and trust result.
+  /// Short description shown with the "anxious_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You are mostly grounded in your relationships but you feel things more intensely than others in moments of uncertainty. Your warmth and attentiveness are genuine strengths. When stress rises, reassurance helps you return to your steady self.'**
   String get quiz_attachmentPoetic_anxiousSecure;
 
-  /// Short description shown with the "secure_avoidant" closeness and trust result.
+  /// Short description shown with the "secure_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You are mostly comfortable in relationships but you guard your independence carefully. You can connect deeply when you choose to and you need space to feel like yourself. Your self-awareness about what you need is one of your greatest relational assets.'**
   String get quiz_attachmentPoetic_secureAvoidant;
 
-  /// Short description shown with the "anxious_avoidant" closeness and trust result.
+  /// Short description shown with the "anxious_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You experience both the pull toward connection and the discomfort of closeness. This creates a push-pull dynamic in your relationships that can be exhausting for you. Understanding this pattern is the first step toward something more settled.'**
   String get quiz_attachmentPoetic_anxiousAvoidant;
 
-  /// Short description shown with the "avoidant_anxious" closeness and trust result.
+  /// Short description shown with the "avoidant_anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You tend to keep distance in relationships but when something threatens the bond you do care about, anxiety surfaces quickly. Your independence is real and so is your capacity for connection — they just need the right conditions to coexist.'**
   String get quiz_attachmentPoetic_avoidantAnxious;
 
-  /// Short description shown with the "fearful_secure" closeness and trust result.
+  /// Short description shown with the "fearful_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You sit in the middle of the attachment landscape — neither strongly secure nor strongly insecure. You can connect and you have some uncertainty about it. This balance means you are open to growth in either direction.'**
   String get quiz_attachmentPoetic_fearfulSecure;
 
-  /// Practice line 1 shown with the "secure" closeness and trust result.
+  /// Practice line 1 shown with the "secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You can ask for what you need without excessive worry about the response'**
   String get quiz_attachmentPractice_secure1;
 
-  /// Practice line 2 shown with the "secure" closeness and trust result.
+  /// Practice line 2 shown with the "secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You give your partner space without reading it as rejection'**
   String get quiz_attachmentPractice_secure2;
 
-  /// Practice line 3 shown with the "secure" closeness and trust result.
+  /// Practice line 3 shown with the "secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You repair conflict relatively well because you trust the relationship can survive disagreement'**
   String get quiz_attachmentPractice_secure3;
 
-  /// Practice line 1 shown with the "anxious" closeness and trust result.
+  /// Practice line 1 shown with the "anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You may check in more than you intend to when things feel uncertain'**
   String get quiz_attachmentPractice_anxious1;
 
-  /// Practice line 2 shown with the "anxious" closeness and trust result.
+  /// Practice line 2 shown with the "anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Small signals from your partner can carry a lot of weight for you emotionally'**
   String get quiz_attachmentPractice_anxious2;
 
-  /// Practice line 3 shown with the "anxious" closeness and trust result.
+  /// Practice line 3 shown with the "anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Explicit reassurance helps you — asking for it directly is more effective than hoping it appears'**
   String get quiz_attachmentPractice_anxious3;
 
-  /// Practice line 1 shown with the "avoidant" closeness and trust result.
+  /// Practice line 1 shown with the "avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Deep conversations or emotional intensity can feel draining rather than connecting'**
   String get quiz_attachmentPractice_avoidant1;
 
-  /// Practice line 2 shown with the "avoidant" closeness and trust result.
+  /// Practice line 2 shown with the "avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You may withdraw when a partner needs more closeness than feels comfortable'**
   String get quiz_attachmentPractice_avoidant2;
 
-  /// Practice line 3 shown with the "avoidant" closeness and trust result.
+  /// Practice line 3 shown with the "avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'The best relationships for you have clear space and do not require constant emotional availability'**
   String get quiz_attachmentPractice_avoidant3;
 
-  /// Practice line 1 shown with the "fearful" closeness and trust result.
+  /// Practice line 1 shown with the "fearful" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You may find yourself wanting closeness and then pulling away when it arrives'**
   String get quiz_attachmentPractice_fearful1;
 
-  /// Practice line 2 shown with the "fearful" closeness and trust result.
+  /// Practice line 2 shown with the "fearful" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Trust builds very slowly for you and that is valid — it needs to be earned over time'**
   String get quiz_attachmentPractice_fearful2;
 
-  /// Practice line 3 shown with the "fearful" closeness and trust result.
+  /// Practice line 3 shown with the "fearful" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Therapy or structured self-reflection tends to produce the most meaningful shifts for this style'**
   String get quiz_attachmentPractice_fearful3;
 
-  /// Practice line 1 shown with the "anxious_secure" closeness and trust result.
+  /// Practice line 1 shown with the "anxious_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You are mostly settled but benefit from occasional check-ins where your partner explicitly affirms the connection'**
   String get quiz_attachmentPractice_anxiousSecure1;
 
-  /// Practice line 2 shown with the "anxious_secure" closeness and trust result.
+  /// Practice line 2 shown with the "anxious_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You notice distance more quickly than your partner probably realises'**
   String get quiz_attachmentPractice_anxiousSecure2;
 
-  /// Practice line 3 shown with the "anxious_secure" closeness and trust result.
+  /// Practice line 3 shown with the "anxious_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your instinct to reach out in uncertainty is healthy — watch that it does not tip into over-reassurance-seeking'**
   String get quiz_attachmentPractice_anxiousSecure3;
 
-  /// Practice line 1 shown with the "secure_avoidant" closeness and trust result.
+  /// Practice line 1 shown with the "secure_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You thrive when relationships have clear boundaries around time and space'**
   String get quiz_attachmentPractice_secureAvoidant1;
 
-  /// Practice line 2 shown with the "secure_avoidant" closeness and trust result.
+  /// Practice line 2 shown with the "secure_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You express care more through actions than words — make sure your partner knows how to read that'**
   String get quiz_attachmentPractice_secureAvoidant2;
 
-  /// Practice line 3 shown with the "secure_avoidant" closeness and trust result.
+  /// Practice line 3 shown with the "secure_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You are more emotionally available than you seem — letting people see that occasionally goes a long way'**
   String get quiz_attachmentPractice_secureAvoidant3;
 
-  /// Practice line 1 shown with the "anxious_avoidant" closeness and trust result.
+  /// Practice line 1 shown with the "anxious_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You may find yourself frustrated by wanting more while also feeling overwhelmed when you get it'**
   String get quiz_attachmentPractice_anxiousAvoidant1;
 
-  /// Practice line 2 shown with the "anxious_avoidant" closeness and trust result.
+  /// Practice line 2 shown with the "anxious_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Naming this dynamic out loud to a partner can reduce a lot of confusion between you'**
   String get quiz_attachmentPractice_anxiousAvoidant2;
 
-  /// Practice line 3 shown with the "anxious_avoidant" closeness and trust result.
+  /// Practice line 3 shown with the "anxious_avoidant" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Self-compassion is more useful here than self-analysis — this pattern usually has deep roots'**
   String get quiz_attachmentPractice_anxiousAvoidant3;
 
-  /// Practice line 1 shown with the "avoidant_anxious" closeness and trust result.
+  /// Practice line 1 shown with the "avoidant_anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You tend to be fine until something specific triggers concern — then anxiety comes quickly'**
   String get quiz_attachmentPractice_avoidantAnxious1;
 
-  /// Practice line 2 shown with the "avoidant_anxious" closeness and trust result.
+  /// Practice line 2 shown with the "avoidant_anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Understanding your specific triggers is more useful than addressing avoidance or anxiety in general'**
   String get quiz_attachmentPractice_avoidantAnxious2;
 
-  /// Practice line 3 shown with the "avoidant_anxious" closeness and trust result.
+  /// Practice line 3 shown with the "avoidant_anxious" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Partners who respect your need for space while being consistent tend to work well for you'**
   String get quiz_attachmentPractice_avoidantAnxious3;
 
-  /// Practice line 1 shown with the "fearful_secure" closeness and trust result.
+  /// Practice line 1 shown with the "fearful_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You have flexibility in how you relate — use it'**
   String get quiz_attachmentPractice_fearfulSecure1;
 
-  /// Practice line 2 shown with the "fearful_secure" closeness and trust result.
+  /// Practice line 2 shown with the "fearful_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'You are not locked into one pattern which means you can move toward security with intentional practice'**
   String get quiz_attachmentPractice_fearfulSecure2;
 
-  /// Practice line 3 shown with the "fearful_secure" closeness and trust result.
+  /// Practice line 3 shown with the "fearful_secure" closeness and trust result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Notice what conditions bring out your more secure versus less secure side'**
   String get quiz_attachmentPractice_fearfulSecure3;
 
-  /// Note shown with every closeness and trust result: the questions were written for a general population and may not fit everyone.
+  /// Note shown with every closeness and trust result: the questions were written for a general population and may not fit everyone. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Written for a general population; if you\'re autistic or ADHD some items may not fit.'**
@@ -14671,7 +14671,7 @@ abstract class AppLocalizations {
   /// **'Five ratings · under a minute'**
   String get quiz_loveLanguageCount;
 
-  /// Intro line of the closeness and trust (attachment style) quiz.
+  /// Intro line of the closeness and trust (attachment style) quiz. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This quiz helps you understand how you tend to show up in relationships — and why.'**
@@ -14683,25 +14683,25 @@ abstract class AppLocalizations {
   /// **'What feels loving to you right now. Based on a popular framework, not a science. Change it any time.'**
   String get quiz_entryLoveLanguage;
 
-  /// Intro line of the communication style quiz.
+  /// Intro line of the communication style quiz. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Understand your natural communication patterns under different conditions.'**
   String get quiz_entryCommunication;
 
-  /// Intro line of the conflict style quiz (clinical wording, keep the meaning exactly).
+  /// Intro line of the conflict style quiz. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This reflection can help you notice approaches you may use during disagreement. Your response can change with the situation, relationship, culture, and sense of safety.'**
   String get quiz_entryConflict;
 
-  /// Reassurance shown under the intro of every quiz.
+  /// Reassurance shown under the intro of every quiz. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'There are no right or wrong answers. Answer how you actually feel, not how you think you should feel.'**
   String get quiz_entryNoRightAnswers;
 
-  /// Privacy line shown on the first page of every quiz.
+  /// Privacy line shown on the first page of every quiz. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your result is private. You choose whether to share it.'**
@@ -14785,7 +14785,7 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get quiz_comingSoon;
 
-  /// Message on a quiz that is waiting for clinician sign-off (clinical line, keep exactly).
+  /// Message on a quiz that is waiting for clinician sign-off. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This reflection is being checked by a clinician before it opens.'**
@@ -14911,25 +14911,25 @@ abstract class AppLocalizations {
   /// **'Your answers lean most toward {primary}, with {secondary} also present.'**
   String quiz_commSummaryLean(String primary, String secondary);
 
-  /// Description of the assertive communication style result.
+  /// Description of the assertive communication style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you often try to express needs directly while making room for the other person\'s perspective.'**
   String get quiz_commDescAssertive;
 
-  /// Description of the passive communication style result.
+  /// Description of the passive communication style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you may sometimes hold back needs or disagreement, especially when speaking up feels difficult.'**
   String get quiz_commDescPassive;
 
-  /// Description of the aggressive communication style result (clinical wording, keep exactly).
+  /// Description of the aggressive communication style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest that strong feelings may sometimes come through as interruption, accusation, or forceful language. This is a pattern to notice, not a judgment about you.'**
   String get quiz_commDescAggressive;
 
-  /// Description of the passive-aggressive communication style result (clinical wording, keep exactly).
+  /// Description of the passive-aggressive communication style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest that frustration may sometimes come out indirectly rather than being named openly. This is a pattern to notice, not a fixed label.'**
@@ -14995,31 +14995,31 @@ abstract class AppLocalizations {
   /// **'Your answers lean most toward {primary}, with {secondary} also present.'**
   String quiz_conflictSummaryLean(String primary, String secondary);
 
-  /// Description of the collaborating conflict style result.
+  /// Description of the collaborating conflict style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you often try to understand the concerns involved and work toward a solution that addresses important needs on each side.'**
   String get quiz_conflictDescCollaborating;
 
-  /// Description of the competing conflict style result.
+  /// Description of the competing conflict style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you may press firmly for your preferred outcome, especially when the issue, timing, or principle feels important.'**
   String get quiz_conflictDescCompeting;
 
-  /// Description of the avoiding conflict style result (safety wording, keep exactly).
+  /// Description of the avoiding conflict style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you may sometimes step back, postpone, or leave a disagreement alone. Context and safety can shape when this feels available or protective.'**
   String get quiz_conflictDescAvoiding;
 
-  /// Description of the accommodating conflict style result.
+  /// Description of the accommodating conflict style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you may sometimes set aside your preference to support harmony or the other person\'s concerns.'**
   String get quiz_conflictDescAccommodating;
 
-  /// Description of the compromising conflict style result.
+  /// Description of the compromising conflict style result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your answers suggest you often look for a workable middle ground in which each person adjusts something.'**
@@ -15097,13 +15097,13 @@ abstract class AppLocalizations {
   /// **'Your conflict snapshot'**
   String get quiz_conflictSnapshotTitle;
 
-  /// Note under a communication result saying it is a snapshot and can change (clinical wording, keep exactly).
+  /// Note under a communication result saying it is a snapshot and can change. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This reflects how you answered today. Communication can change with context, safety, culture, and relationship dynamics.'**
   String get quiz_commLimitation;
 
-  /// Note under a conflict result saying it is a snapshot and can change (safety wording, keep exactly).
+  /// Note under a conflict result saying it is a snapshot and can change. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This reflects how you answered today. Conflict responses can change with context, power, safety, culture, and relationship dynamics.'**
@@ -15145,13 +15145,13 @@ abstract class AppLocalizations {
   /// **'What this means in practice'**
   String get quiz_attachmentInPractice;
 
-  /// Note under the closeness and trust result saying it is a snapshot, not a label (clinical wording, keep exactly).
+  /// Note under the closeness and trust result saying it is a snapshot, not a label. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.'**
   String get quiz_attachmentSnapshot;
 
-  /// Note under the "what feels loving" quiz saying it is a popular framework, not science.
+  /// Note under the "what feels loving" quiz saying it is a popular framework, not science. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Based on a popular framework, not a science.'**
@@ -15337,7 +15337,7 @@ abstract class AppLocalizations {
   /// **'Partner\'s quiz result'**
   String get quiz_partnerDefaultTitle;
 
-  /// Shown instead of a partner opening someone else's attachment result (privacy line, keep exactly).
+  /// Shown instead of a partner opening someone else's attachment result. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Attachment results stay with the person who took them.'**
@@ -15349,13 +15349,13 @@ abstract class AppLocalizations {
   /// **'Result not available'**
   String get quiz_partnerNotAvailable;
 
-  /// Note under a communication result your partner shared (clinical wording, keep exactly).
+  /// Note under a communication result your partner shared. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your partner shared this with you. This reflects how they answered that day and can change with context, safety, culture, and relationship dynamics.'**
   String get quiz_partnerCommNote;
 
-  /// Note under a conflict result your partner shared (safety wording, keep exactly).
+  /// Note under a conflict result your partner shared. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'Your partner shared this with you. This reflects how they answered that day. Conflict responses can change with context, power, safety, culture, and relationship dynamics.'**
@@ -15391,7 +15391,7 @@ abstract class AppLocalizations {
   /// **'{who, select, named{Share with {name}?} other{Share with your partner?}}'**
   String quiz_shareConfirmTitle(String who, String name);
 
-  /// Body of the confirmation before sharing a quiz result with the partner: what they will and will not see (privacy line, keep exactly). Kind is conflict, communication or other.
+  /// Body of the confirmation before sharing a quiz result with the partner: what they will and will not see. Kind is conflict, communication or other. Clinical/safety wording: translate meaning-for-meaning, never soften.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, conflict{They will see your five tendency scores and summary. They will not see your individual answers or previous results. You can stop sharing at any time.} communication{They will see your four tendency scores and summary. They will not see your individual answers or previous results. You can stop sharing at any time.} other{They will see your current quiz result and summary. They will not see your individual answers or previous results. You can stop sharing at any time.}}'**
@@ -15420,6 +15420,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share with partner'**
   String get quiz_shareButton;
+
+  /// Snackbar in a journal entry when a part the person was writing in was removed on another of their devices.
+  ///
+  /// In en, this message translates to:
+  /// **'This part was removed on another device.'**
+  String get reflectionJournal_partRemovedSnack;
+
+  /// Error snackbar in a journal entry when a text part is too long to be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'That text is too long to save.'**
+  String get reflectionJournal_textTooLong;
+
+  /// Error snackbar in a journal entry when saving a text part failed; the app tries again by itself and the writing is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. We\'ll try again.'**
+  String get reflectionJournal_saveRetrying;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
