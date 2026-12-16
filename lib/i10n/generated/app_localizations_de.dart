@@ -6380,805 +6380,805 @@ class AppLocalizationsDe extends AppLocalizations {
   String get partnerTicks_see => 'Ansehen';
 
   @override
-  String get onboarding_anchorsStepTitleCouples => 'Relationship anchors';
+  String get onboarding_anchorsStepTitleCouples => 'Beziehungsanker';
 
   @override
-  String get onboarding_anchorsStepTitlePersonal => 'Personal anchors';
+  String get onboarding_anchorsStepTitlePersonal => 'Persönliche Anker';
 
   @override
-  String get onboarding_anchorsStepSubtitle => 'These answers give Attune its first real context.';
+  String get onboarding_anchorsStepSubtitle => 'Diese Antworten geben Attune den ersten echten Kontext.';
 
   @override
-  String get onboarding_anchorsStepHint => 'Type your answer';
+  String get onboarding_anchorsStepHint => 'Schreib deine Antwort';
 
   @override
-  String get onboarding_anchorsStepExamples => 'Examples';
+  String get onboarding_anchorsStepExamples => 'Beispiele';
 
   @override
-  String get onboarding_anchorsStepIncomplete => 'Answer all three anchors to continue.';
+  String get onboarding_anchorsStepIncomplete => 'Beantworte alle drei Anker, um weiterzumachen.';
 
   @override
-  String get onboarding_ask2RevealTitle => 'You\'re both in';
+  String get onboarding_ask2RevealTitle => 'Ihr seid beide dabei';
 
   @override
-  String get onboarding_ask2RevealSubtitle => 'Here is what you said matters to you.';
+  String get onboarding_ask2RevealSubtitle => 'Das hast du als wichtig für dich genannt.';
 
   @override
-  String get onboarding_ask2RevealAdmire => 'You admire';
+  String get onboarding_ask2RevealAdmire => 'Du bewunderst';
 
   @override
-  String get onboarding_ask2RevealHope => 'You hope for more of';
+  String get onboarding_ask2RevealHope => 'Du wünschst dir mehr von';
 
   @override
   String onboarding_ask2RevealQuote(String answer) {
-    return '“$answer”';
+    return '„$answer“';
   }
 
   @override
-  String get onboarding_ask2RevealTonight => 'Something for tonight';
+  String get onboarding_ask2RevealTonight => 'Etwas für heute Abend';
 
   @override
-  String get onboarding_ask2RevealLoveMap => 'A Love map round';
+  String get onboarding_ask2RevealLoveMap => 'Eine Runde Love Map';
 
   @override
-  String get onboarding_ask2RevealThisOrThat => 'This or That';
+  String get onboarding_ask2RevealThisOrThat => 'Entweder oder';
 
   @override
-  String get onboarding_ask2SaveFailed => 'Something went wrong saving your answers. You can try again from the notification that brought you here.';
+  String get onboarding_ask2SaveFailed => 'Beim Speichern deiner Antworten ist etwas schiefgelaufen. Du kannst es über die Benachrichtigung, die dich hierhergebracht hat, noch einmal versuchen.';
 
   @override
-  String get onboarding_quizStepTitle => 'Relationship reflection quiz';
+  String get onboarding_quizStepTitle => 'Quiz zur Beziehungsreflexion';
 
   @override
   String onboarding_quizStepProgress(int number, int total) {
-    return 'Question $number of $total';
+    return 'Frage $number von $total';
   }
 
   @override
-  String get onboarding_quizFinish => 'Finish quiz';
+  String get onboarding_quizFinish => 'Quiz beenden';
 
   @override
-  String get onboarding_quizNext => 'Next';
+  String get onboarding_quizNext => 'Weiter';
 
   @override
-  String get onboarding_couplesJoinedTitle => 'You are connected';
+  String get onboarding_couplesJoinedTitle => 'Ihr seid verbunden';
 
   @override
-  String get onboarding_couplesJoinedSubtitle => 'Your partner invite has been accepted. Finish onboarding and Attune will open the shared experience.';
+  String get onboarding_couplesJoinedSubtitle => 'Die Einladung an deinen Partner wurde angenommen. Schließe das Onboarding ab, dann öffnet Attune den gemeinsamen Bereich.';
 
   @override
-  String get onboarding_couplesJoinedLinkTitle => 'Partner link confirmed';
+  String get onboarding_couplesJoinedLinkTitle => 'Verbindung mit dem Partner bestätigt';
 
   @override
-  String get onboarding_couplesJoinedLinkBody => 'This account is now attached to the relationship.';
+  String get onboarding_couplesJoinedLinkBody => 'Dieses Konto ist jetzt mit der Beziehung verbunden.';
 
   @override
-  String get onboarding_couplesJoinedSpaceTitle => 'Your shared space is open';
+  String get onboarding_couplesJoinedSpaceTitle => 'Euer gemeinsamer Bereich ist geöffnet';
 
   @override
-  String get onboarding_couplesJoinedSpaceBody => 'Your private chat is ready for the two of you.';
+  String get onboarding_couplesJoinedSpaceBody => 'Euer privater Chat ist für euch beide bereit.';
 
   @override
-  String get onboarding_couplesJoinedEnter => 'Enter Attune';
+  String get onboarding_couplesJoinedEnter => 'Attune öffnen';
 
   @override
-  String get onboarding_couplesWaitingTitle => 'Invite your partner';
+  String get onboarding_couplesWaitingTitle => 'Lade deinen Partner ein';
 
   @override
-  String get onboarding_couplesWaitingSubtitle => 'You can keep going while your partner completes their side of onboarding.';
+  String get onboarding_couplesWaitingSubtitle => 'Du kannst weitermachen, während dein Partner seinen Teil des Onboardings abschließt.';
 
   @override
-  String get onboarding_couplesWaitingProfileTitle => 'Your profile is ready';
+  String get onboarding_couplesWaitingProfileTitle => 'Dein Profil ist bereit';
 
   @override
-  String get onboarding_couplesWaitingProfileBody => 'You are all set on your side.';
+  String get onboarding_couplesWaitingProfileBody => 'Auf deiner Seite ist alles erledigt.';
 
   @override
-  String get onboarding_couplesWaitingSpaceTitle => 'Your space is being set up';
+  String get onboarding_couplesWaitingSpaceTitle => 'Dein Bereich wird eingerichtet';
 
   @override
-  String get onboarding_couplesWaitingSpaceBody => 'Once your partner joins, your private chat opens for the two of you.';
+  String get onboarding_couplesWaitingSpaceBody => 'Sobald dein Partner beitritt, öffnet sich euer privater Chat für euch beide.';
 
   @override
-  String get onboarding_couplesWaitingNoBackendTitle => 'Supabase not configured locally';
+  String get onboarding_couplesWaitingNoBackendTitle => 'Supabase lokal nicht konfiguriert';
 
   @override
-  String get onboarding_couplesWaitingNoBackendBody => 'Add the new Supabase URL and anon key to generate real invites.';
+  String get onboarding_couplesWaitingNoBackendBody => 'Füge die neue Supabase-URL und den Anon-Key hinzu, um echte Einladungen zu erzeugen.';
 
   @override
-  String get onboarding_couplesWaitingCreatingTitle => 'Creating invite';
+  String get onboarding_couplesWaitingCreatingTitle => 'Einladung wird erstellt';
 
   @override
-  String get onboarding_couplesWaitingCreatingBody => 'Preparing a private invite code.';
+  String get onboarding_couplesWaitingCreatingBody => 'Ein privater Einladungscode wird vorbereitet.';
 
   @override
-  String get onboarding_couplesWaitingUnavailableTitle => 'Invite unavailable';
+  String get onboarding_couplesWaitingUnavailableTitle => 'Einladung nicht verfügbar';
 
   @override
-  String get onboarding_couplesWaitingUnavailableBody => 'Try creating the invite again.';
+  String get onboarding_couplesWaitingUnavailableBody => 'Versuche, die Einladung noch einmal zu erstellen.';
 
   @override
-  String get onboarding_couplesWaitingUpdateFailed => 'Could not update your invite.';
+  String get onboarding_couplesWaitingUpdateFailed => 'Deine Einladung konnte nicht aktualisiert werden.';
 
   @override
-  String get onboarding_couplesWaitingCreateFailed => 'Could not create invite.';
+  String get onboarding_couplesWaitingCreateFailed => 'Die Einladung konnte nicht erstellt werden.';
 
   @override
-  String get onboarding_introTitle => 'A closer look';
+  String get onboarding_introTitle => 'Ein genauerer Blick';
 
   @override
-  String get onboarding_introSubtitle => 'You two have a real rhythm going. This is optional, and skipping it costs you nothing.';
+  String get onboarding_introSubtitle => 'Ihr beide habt schon einen echten Rhythmus. Das hier ist freiwillig, und wenn du es überspringst, kostet es dich nichts.';
 
   @override
-  String get onboarding_introBody => 'A short quiz and three questions help Attune understand how you both communicate — so what it shows you actually fits your relationship, not a generic average.';
+  String get onboarding_introBody => 'Ein kurzes Quiz und drei Fragen helfen Attune zu verstehen, wie ihr beide kommuniziert, damit das, was Attune euch zeigt, wirklich zu eurer Beziehung passt und kein allgemeiner Durchschnitt ist.';
 
   @override
-  String get onboarding_inviteCardTitle => 'Partner invite';
+  String get onboarding_inviteCardTitle => 'Einladung an den Partner';
 
   @override
   String onboarding_inviteCardShareText(String link) {
-    return 'Join me on Attune: $link';
+    return 'Komm mit mir zu Attune: $link';
   }
 
   @override
-  String get onboarding_inviteCardShareSubject => 'Attune invite';
+  String get onboarding_inviteCardShareSubject => 'Attune-Einladung';
 
   @override
-  String get onboarding_inviteCardCopied => 'Invite link copied.';
+  String get onboarding_inviteCardCopied => 'Einladungslink kopiert.';
 
   @override
-  String get onboarding_inviteCardHelp => 'Have your partner scan this code, or share the code below, so the two of you can join Attune together.';
+  String get onboarding_inviteCardHelp => 'Lass deinen Partner diesen Code scannen oder teile den Code unten, damit ihr beide gemeinsam zu Attune kommen könnt.';
 
   @override
-  String get onboarding_pendingWeekTitle => 'It\'s been a week';
+  String get onboarding_pendingWeekTitle => 'Es ist eine Woche her';
 
   @override
-  String get onboarding_pendingWeekBody => 'Your invite has run its week. What would you like to do?';
+  String get onboarding_pendingWeekBody => 'Deine Einladung wartet seit einer Woche. Was möchtest du tun?';
 
   @override
-  String get onboarding_pendingKeepWaiting => 'Keep waiting';
+  String get onboarding_pendingKeepWaiting => 'Weiter warten';
 
   @override
-  String get onboarding_pendingUseAlone => 'Use Attune on my own for now';
+  String get onboarding_pendingUseAlone => 'Attune erst mal allein nutzen';
 
   @override
-  String get onboarding_pendingInviteElse => 'Invite someone else';
+  String get onboarding_pendingInviteElse => 'Jemand anderen einladen';
 
   @override
-  String get onboarding_pendingReflectTitle => 'A private space while you wait';
+  String get onboarding_pendingReflectTitle => 'Ein privater Raum fürs Warten';
 
   @override
-  String get onboarding_pendingReflectBody => 'Write or reflect on your own in the meantime.';
+  String get onboarding_pendingReflectBody => 'Schreibe oder denke in der Zwischenzeit für dich allein nach.';
 
   @override
-  String get onboarding_pendingReflectPrivate => 'Your reflections stay private to you.';
+  String get onboarding_pendingReflectPrivate => 'Deine Gedanken bleiben privat.';
 
   @override
-  String get onboarding_pendingReflectOpen => 'Open reflection mode';
+  String get onboarding_pendingReflectOpen => 'Reflexionsmodus öffnen';
 
   @override
-  String get onboarding_pendingEarly => 'We\'ll suggest a private reflection space if this takes a little while.';
+  String get onboarding_pendingEarly => 'Wenn es etwas dauert, schlagen wir dir einen privaten Reflexionsraum vor.';
 
   @override
-  String get settings_chatFeelTitle => 'Chat feel';
+  String get settings_chatFeelTitle => 'Chat-Gefühl';
 
   @override
-  String get settings_messageSoundsTitle => 'Message sounds';
+  String get settings_messageSoundsTitle => 'Nachrichtentöne';
 
   @override
-  String get settings_messageSoundsSubtitle => 'Play a sound when you send or receive a message';
+  String get settings_messageSoundsSubtitle => 'Einen Ton abspielen, wenn du eine Nachricht sendest oder empfängst';
 
   @override
-  String get settings_expressiveTitle => 'Expressive moments';
+  String get settings_expressiveTitle => 'Lebendige Momente';
 
   @override
-  String get settings_expressiveSubtitle => 'A little more life in chat animations. Off keeps things calm.';
+  String get settings_expressiveSubtitle => 'Etwas mehr Leben in den Chat-Animationen. Aus hält alles ruhig.';
 
   @override
-  String get settings_thankfulTitle => '\"Thankful for you\" phrasing';
+  String get settings_thankfulTitle => 'Formulierung „Dankbar für dich“';
 
   @override
-  String get settings_thankfulSubtitle => 'Also offer \"Thankful for you because…\" when you write an I noticed note.';
+  String get settings_thankfulSubtitle => 'Biete auch „Dankbar für dich, weil …“ an, wenn du eine „Mir ist aufgefallen“-Notiz schreibst.';
 
   @override
-  String get settings_notificationsSectionTitle => 'Notifications & reminders';
+  String get settings_notificationsSectionTitle => 'Benachrichtigungen & Erinnerungen';
 
   @override
-  String get settings_safetySectionTitle => 'Safety';
+  String get settings_safetySectionTitle => 'Sicherheit';
 
   @override
-  String get settings_safetyResourcesTitle => 'Safety resources';
+  String get settings_safetyResourcesTitle => 'Sicherheitsressourcen';
 
   @override
-  String get settings_safetyResourcesSubtitle => 'Open support contacts and quick exit tools';
+  String get settings_safetyResourcesSubtitle => 'Hilfekontakte und Schnellausstieg öffnen';
 
   @override
-  String get settings_safetyPinTitle => 'Safety PIN';
+  String get settings_safetyPinTitle => 'Sicherheits-PIN';
 
   @override
-  String get settings_safetyPinSubtitle => 'Asked for after you use quick exit';
+  String get settings_safetyPinSubtitle => 'Wird nach dem Schnellausstieg abgefragt';
 
   @override
-  String get settings_privacySectionTitle => 'Privacy & your data';
+  String get settings_privacySectionTitle => 'Datenschutz & deine Daten';
 
   @override
-  String get settings_signedInDevicesTitle => 'Where you\'re signed in';
+  String get settings_signedInDevicesTitle => 'Wo du angemeldet bist';
 
   @override
-  String get settings_signedInDevicesSubtitle => 'See the phones on your account';
+  String get settings_signedInDevicesSubtitle => 'Die Handys in deinem Konto ansehen';
 
   @override
-  String get settings_downloadDataTitle => 'Download my data';
+  String get settings_downloadDataTitle => 'Meine Daten herunterladen';
 
   @override
-  String get settings_downloadDataSubtitle => 'A copy of what\'s yours';
+  String get settings_downloadDataSubtitle => 'Eine Kopie dessen, was dir gehört';
 
   @override
-  String get settings_careSectionTitle => 'Care & wellbeing';
+  String get settings_careSectionTitle => 'Fürsorge & Wohlbefinden';
 
   @override
-  String get settings_quietStatesTitle => 'Quiet for a while';
+  String get settings_quietStatesTitle => 'Eine Weile ruhig';
 
   @override
-  String get settings_quietStatesSubtitle => 'When celebrations would feel wrong';
+  String get settings_quietStatesSubtitle => 'Wenn Feiern sich falsch anfühlen würden';
 
   @override
-  String get settings_hiddenPeriodsTitle => 'Hide a period';
+  String get settings_hiddenPeriodsTitle => 'Einen Zeitraum ausblenden';
 
   @override
-  String get settings_hiddenPeriodsSubtitle => 'Dates that never come back as memories';
+  String get settings_hiddenPeriodsSubtitle => 'Daten, die nie als Erinnerungen wiederkehren';
 
   @override
-  String get settings_outsidePerspectiveTitle => 'A trained outside perspective';
+  String get settings_outsidePerspectiveTitle => 'Ein geschulter Blick von außen';
 
   @override
-  String get settings_outsidePerspectiveSubtitle => 'What couples counselling is, and how to find it';
+  String get settings_outsidePerspectiveSubtitle => 'Was Paarberatung ist und wie du sie findest';
 
   @override
-  String get settings_relationshipSectionTitle => 'Your relationship';
+  String get settings_relationshipSectionTitle => 'Eure Beziehung';
 
   @override
-  String get settings_pauseTitle => 'Pause our shared space';
+  String get settings_pauseTitle => 'Unseren gemeinsamen Bereich pausieren';
 
   @override
-  String get settings_pauseSubtitle => 'Chat becomes read-only for both of you';
+  String get settings_pauseSubtitle => 'Der Chat wird für euch beide nur lesbar';
 
   @override
-  String get settings_pauseNone => 'There is no active shared space to pause.';
+  String get settings_pauseNone => 'Es gibt keinen aktiven gemeinsamen Bereich, den man pausieren könnte.';
 
   @override
-  String get settings_resumeTitle => 'Resume our shared space';
+  String get settings_resumeTitle => 'Unseren gemeinsamen Bereich fortsetzen';
 
   @override
-  String get settings_resumeSubtitle => 'Chat opens again for both of you';
+  String get settings_resumeSubtitle => 'Der Chat ist für euch beide wieder offen';
 
   @override
-  String get settings_resumeNone => 'There is no paused shared space to resume.';
+  String get settings_resumeNone => 'Es gibt keinen pausierten gemeinsamen Bereich, den man fortsetzen könnte.';
 
   @override
-  String get settings_endRelationshipTitle => 'End relationship';
+  String get settings_endRelationshipTitle => 'Beziehung beenden';
 
   @override
-  String get settings_endRelationshipSubtitle => 'Your chat stays readable for 30 days, then closes';
+  String get settings_endRelationshipSubtitle => 'Euer Chat bleibt 30 Tage lesbar und schließt dann';
 
   @override
-  String get settings_endRelationshipNone => 'There is no active relationship to end.';
+  String get settings_endRelationshipNone => 'Es gibt keine aktive Beziehung, die man beenden könnte.';
 
   @override
-  String get settings_deleteAccountTitle => 'Delete account';
+  String get settings_deleteAccountTitle => 'Konto löschen';
 
   @override
-  String get settings_deleteAccountSubtitle => 'Permanently delete your account and personal data';
+  String get settings_deleteAccountSubtitle => 'Dein Konto und deine persönlichen Daten endgültig löschen';
 
   @override
-  String get settings_deleteDialogTitle => 'Delete your account?';
+  String get settings_deleteDialogTitle => 'Dein Konto löschen?';
 
   @override
-  String get settings_deleteDialogConfirm => 'Delete permanently';
+  String get settings_deleteDialogConfirm => 'Endgültig löschen';
 
   @override
-  String get settings_deleteDialogMessage => 'This permanently deletes your account, messages, photos, quiz answers and insights. It cannot be undone.\n\nIf you\'re in a shared space, it ends; your messages, photos and game answers are removed from it. Shared history such as Pulse stays with the space until it is deleted, 12 months after it closes. Safety records are kept in anonymised form only, as the law requires.';
+  String get settings_deleteDialogMessage => 'Damit werden dein Konto, deine Nachrichten, Fotos, Quiz-Antworten und Erkenntnisse endgültig gelöscht. Das lässt sich nicht rückgängig machen.\n\nWenn du in einem gemeinsamen Bereich bist, endet er; deine Nachrichten, Fotos und Spielantworten werden daraus entfernt. Gemeinsamer Verlauf wie Pulse bleibt beim Bereich, bis dieser gelöscht wird, 12 Monate nach seinem Schließen. Sicherheitsaufzeichnungen werden, wie es das Gesetz verlangt, nur in anonymisierter Form aufbewahrt.';
 
   @override
-  String get settings_deleteFailed => 'Could not delete your account. Please try again.';
+  String get settings_deleteFailed => 'Dein Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal.';
 
   @override
-  String get settings_deleteDone => 'Your account has been deleted.';
+  String get settings_deleteDone => 'Dein Konto wurde gelöscht.';
 
   @override
-  String get settings_cannotOpenLink => 'Cannot open this link';
+  String get settings_cannotOpenLink => 'Dieser Link lässt sich nicht öffnen';
 
   @override
   String settings_appVersion(String version) {
-    return 'App Version $version';
+    return 'App-Version $version';
   }
 
   @override
-  String get onboarding_quizPrompt01 => 'Do you find it easy to ask for reassurance when you need it?';
+  String get onboarding_quizPrompt01 => 'Fällt es dir leicht, um Rückversicherung zu bitten, wenn du sie brauchst?';
 
   @override
-  String get onboarding_quizScene01 => 'Their replies have been short all day and you can\'t tell why. Can you just ask \"hey, are we okay?\" — or does that feel too needy to say out loud?';
+  String get onboarding_quizScene01 => 'Die Antworten sind den ganzen Tag knapp und du weißt nicht, warum. Kannst du einfach fragen: „Hey, ist alles okay zwischen uns?“, oder fühlt sich das zu bedürftig an, um es laut zu sagen?';
 
   @override
-  String get onboarding_quizPrompt02 => 'Do you worry that people you love may pull away?';
+  String get onboarding_quizPrompt02 => 'Machst du dir Sorgen, dass Menschen, die du liebst, sich zurückziehen könnten?';
 
   @override
-  String get onboarding_quizScene02 => 'They\'ve been busy and a bit distant this week. Nothing is wrong that you know of, but part of you is already wondering if they\'re losing interest. How often does that worry show up?';
+  String get onboarding_quizScene02 => 'Diese Woche waren sie beschäftigt und ein wenig distanziert. Soweit du weißt, ist nichts los, aber ein Teil von dir fragt sich schon, ob das Interesse nachlässt. Wie oft taucht diese Sorge auf?';
 
   @override
-  String get onboarding_quizPrompt03 => 'Do you prefer solving emotional problems by yourself first?';
+  String get onboarding_quizPrompt03 => 'Löst du emotionale Probleme lieber zuerst allein?';
 
   @override
-  String get onboarding_quizScene03 => 'Something upset you today. Do you want to sit with it alone until you\'ve figured it out — or do you want to call someone and talk it through right away?';
+  String get onboarding_quizScene03 => 'Heute hat dich etwas aufgewühlt. Möchtest du erst einmal allein damit sein, bis du es verstanden hast, oder möchtest du jemanden anrufen und sofort darüber reden?';
 
   @override
-  String get onboarding_quizPrompt04 => 'Can you stay calm during difficult conversations?';
+  String get onboarding_quizPrompt04 => 'Kannst du bei schwierigen Gesprächen ruhig bleiben?';
 
   @override
-  String get onboarding_quizScene04 => 'You\'re in the middle of an argument about money or plans. Can you still listen and think clearly — or does your mind go hot and fast? Calm doesn\'t mean you feel nothing.';
+  String get onboarding_quizScene04 => 'Ihr streitet mitten im Gespräch über Geld oder Pläne. Kannst du trotzdem zuhören und klar denken, oder wird dein Kopf heiß und schnell? Ruhig sein heißt nicht, nichts zu fühlen.';
 
   @override
-  String get onboarding_quizPrompt05 => 'Do you notice small changes in someone else\'s tone quickly?';
+  String get onboarding_quizPrompt05 => 'Bemerkst du kleine Veränderungen im Tonfall anderer schnell?';
 
   @override
-  String get onboarding_quizScene05 => 'They said \"fine\" — but something in how they said it was different. Do you pick that up straight away, or do you usually not notice until they tell you?';
+  String get onboarding_quizScene05 => 'Sie haben „gut“ gesagt, aber irgendetwas daran klang anders. Merkst du das sofort, oder fällt es dir meist erst auf, wenn sie es dir sagen?';
 
   @override
-  String get onboarding_quizPrompt06 => 'Do you need space before you can explain what you feel?';
+  String get onboarding_quizPrompt06 => 'Brauchst du Abstand, bevor du erklären kannst, was du fühlst?';
 
   @override
-  String get onboarding_quizScene06 => 'Right after a fight they ask \"what\'s wrong?\" Can you answer then — or do you need an hour, or a night, before the words are even there?';
+  String get onboarding_quizScene06 => 'Direkt nach einem Streit fragt dich jemand: „Was ist los?“ Kannst du dann antworten, oder brauchst du eine Stunde oder eine Nacht, bis die Worte überhaupt da sind?';
 
   @override
-  String get onboarding_quizPrompt07 => 'Do you feel safe depending on someone close to you?';
+  String get onboarding_quizPrompt07 => 'Fühlst du dich sicher dabei, dich auf jemanden zu verlassen, der dir nahesteht?';
 
   @override
-  String get onboarding_quizScene07 => 'You\'re sick, or having a rough week, and you need help. How comfortable is it to lean on someone — not whether you could cope alone, but whether relying on them feels safe?';
+  String get onboarding_quizScene07 => 'Du bist krank oder hast eine harte Woche und brauchst Hilfe. Wie angenehm ist es, dich auf jemanden zu stützen? Es geht nicht darum, ob du es allein schaffen könntest, sondern ob es sich sicher anfühlt, dich auf die Person zu verlassen.';
 
   @override
-  String get onboarding_quizPrompt08 => 'Does conflict often make you fear the relationship is at risk?';
+  String get onboarding_quizPrompt08 => 'Machst du dir bei Konflikten oft Sorgen, dass die Beziehung in Gefahr ist?';
 
   @override
-  String get onboarding_quizScene08 => 'You\'re arguing about something small. For some people it\'s just an argument. For others, a voice in the back of their mind is asking \"is this it — are we breaking up?\"';
+  String get onboarding_quizScene08 => 'Ihr streitet über etwas Kleines. Für manche ist das einfach ein Streit. Für andere fragt eine Stimme im Hinterkopf: „War es das jetzt? Trennen wir uns?“';
 
   @override
-  String get onboarding_quizPrompt09 => 'Do you sometimes shut down when emotions get intense?';
+  String get onboarding_quizPrompt09 => 'Machst du manchmal dicht, wenn Gefühle heftig werden?';
 
   @override
-  String get onboarding_quizScene09 => 'Things get heated and you go blank. No words, maybe you want to leave the room, or you feel far away while they\'re still talking. It\'s less a choice, more the words disappearing.';
+  String get onboarding_quizScene09 => 'Die Stimmung wird hitzig und bei dir ist plötzlich Leere. Keine Worte, vielleicht willst du den Raum verlassen, oder du fühlst dich weit weg, während die andere Person noch redet. Das ist weniger eine Entscheidung, eher als würden die Worte verschwinden.';
 
   @override
-  String get onboarding_quizPrompt10 => 'Can you name what you need without blaming the other person?';
+  String get onboarding_quizPrompt10 => 'Kannst du benennen, was du brauchst, ohne der anderen Person Vorwürfe zu machen?';
 
   @override
-  String get onboarding_quizScene10 => '\"I need a heads-up when plans change\" versus \"you always do this to me.\" Same frustration, different sentence. When you\'re actually annoyed, which one comes out?';
+  String get onboarding_quizScene10 => '„Ich brauche eine Vorwarnung, wenn sich Pläne ändern“ im Vergleich zu „Du machst mir das immer an.“ Derselbe Frust, ein anderer Satz. Welcher kommt heraus, wenn du wirklich genervt bist?';
 
   @override
-  String get onboarding_quizPrompt11 => 'Do you feel uneasy when a partner needs too much closeness?';
+  String get onboarding_quizPrompt11 => 'Fühlst du dich unwohl, wenn jemand zu viel Nähe braucht?';
 
   @override
-  String get onboarding_quizScene11 => 'They want to text all day, talk through everything, spend most free time together. Does that feel good — or does something in you tighten up and want room?';
+  String get onboarding_quizScene11 => 'Die andere Person möchte den ganzen Tag schreiben, alles besprechen und die meiste freie Zeit gemeinsam verbringen. Fühlt sich das gut an, oder zieht sich etwas in dir zusammen und will Raum?';
 
   @override
-  String get onboarding_quizPrompt12 => 'Do you replay conversations long after they happen?';
+  String get onboarding_quizPrompt12 => 'Gehst du Gespräche noch lange danach im Kopf durch?';
 
   @override
-  String get onboarding_quizScene12 => 'It\'s midnight and you\'re still rereading the chat, rewording what you said, wondering how it landed. Often about a conversation that seemed completely fine at the time.';
+  String get onboarding_quizScene12 => 'Es ist Mitternacht und du liest den Chat noch einmal, formulierst um, was du gesagt hast, und fragst dich, wie es angekommen ist. Oft bei einem Gespräch, das damals völlig in Ordnung schien.';
 
   @override
-  String get onboarding_quizPrompt13 => 'Do you trust that repair is possible after disagreement?';
+  String get onboarding_quizPrompt13 => 'Vertraust du darauf, dass nach einem Streit Wiedergutmachung möglich ist?';
 
   @override
-  String get onboarding_quizScene13 => 'You\'ve just had a bad fight. Do you assume you\'ll find your way back to each other — or does it feel like something might not recover?';
+  String get onboarding_quizScene13 => 'Ihr hattet gerade einen schlimmen Streit. Gehst du davon aus, dass ihr zueinander zurückfindet, oder fühlt es sich an, als könnte etwas nicht mehr heilen?';
 
   @override
-  String get onboarding_quizPrompt14 => 'Do you often need proof that someone still cares?';
+  String get onboarding_quizPrompt14 => 'Brauchst du oft einen Beweis, dass dir jemand noch wichtig ist?';
 
   @override
-  String get onboarding_quizScene14 => 'They said they love you last week. Does that carry you through today — or do you need a reply, a text, something today before you feel settled again?';
+  String get onboarding_quizScene14 => 'Letzte Woche haben sie gesagt, dass sie dich lieben. Trägt dich das durch den heutigen Tag, oder brauchst du heute eine Antwort, eine Nachricht, irgendetwas, bevor du dich wieder sicher fühlst?';
 
   @override
-  String get onboarding_quizPrompt15 => 'Do you avoid sharing needs that might inconvenience someone?';
+  String get onboarding_quizPrompt15 => 'Vermeidest du es, Bedürfnisse zu äußern, die jemandem Umstände machen könnten?';
 
   @override
-  String get onboarding_quizScene15 => 'You say \"I don\'t mind\" when you do mind. You skip mentioning the thing that hurt because the evening is going well. Do you edit yourself to keep things easy?';
+  String get onboarding_quizScene15 => 'Du sagst „Ist mir egal“, obwohl es dir nicht egal ist. Du erwähnst das nicht, was dich verletzt hat, weil der Abend gerade gut läuft. Passt du dich an, damit alles einfach bleibt?';
 
   @override
-  String get onboarding_quizPrompt16 => 'Can you receive feedback without feeling attacked?';
+  String get onboarding_quizPrompt16 => 'Kannst du Rückmeldungen annehmen, ohne dich angegriffen zu fühlen?';
 
   @override
-  String get onboarding_quizScene16 => 'They say \"when you did that, it bothered me.\" Can you stay curious about how it felt for them — or does your mind jump straight to defending yourself?';
+  String get onboarding_quizScene16 => 'Sie sagen: „Als du das gemacht hast, hat es mich gestört.“ Kannst du neugierig bleiben, wie es für sie war, oder springt dein Kopf sofort in die Verteidigung?';
 
   @override
-  String get onboarding_quizPrompt17 => 'Do you become more distant when you feel misunderstood?';
+  String get onboarding_quizPrompt17 => 'Wirst du distanzierter, wenn du dich missverstanden fühlst?';
 
   @override
-  String get onboarding_quizScene17 => 'You tried to explain and they still didn\'t get it. Do you try again another way — or do you go quiet, share less, and stop bothering?';
+  String get onboarding_quizScene17 => 'Du hast versucht, es zu erklären, und sie haben es trotzdem nicht verstanden. Versuchst du es noch einmal auf andere Art, oder wirst du still, erzählst weniger und gibst es auf?';
 
   @override
-  String get onboarding_quizPrompt18 => 'Do you know the difference between a request and a demand?';
+  String get onboarding_quizPrompt18 => 'Kennst du den Unterschied zwischen einer Bitte und einer Forderung?';
 
   @override
-  String get onboarding_quizScene18 => 'You ask them to call you when they land. They forget. Do you just let it go — or do they get the cold shoulder, a lecture, or a guilt trip about it later?';
+  String get onboarding_quizScene18 => 'Du bittest sie, dich anzurufen, wenn sie gelandet sind. Sie vergessen es. Lässt du es einfach gut sein, oder gibt es später kalte Schulter, eine Standpauke oder Schuldgefühle?';
 
   @override
-  String get onboarding_quizPrompt19 => 'Do you feel grounded when a partner has their own life?';
+  String get onboarding_quizPrompt19 => 'Fühlst du dich gefestigt, wenn jemand ein eigenes Leben hat?';
 
   @override
-  String get onboarding_quizScene19 => 'They\'ve got a weekend away with friends, a hobby you don\'t share, someone else they confide in. Does that sit fine with you — honestly, inside, not just what you say out loud?';
+  String get onboarding_quizScene19 => 'Die andere Person verbringt ein Wochenende mit Freunden, hat ein Hobby, das du nicht teilst, oder vertraut sich jemand anderem an. Ist das für dich in Ordnung, ehrlich, innerlich, nicht nur in dem, was du laut sagst?';
 
   @override
-  String get onboarding_quizPrompt20 => 'Do you find silence from someone close hard to tolerate?';
+  String get onboarding_quizPrompt20 => 'Fällt es dir schwer, Schweigen von jemandem auszuhalten, der dir nahesteht?';
 
   @override
-  String get onboarding_quizScene20 => 'Message left on read. A quiet evening after a tense moment. A day with no contact when there usually is. Is that just quiet — or is it loud and hard to sit through?';
+  String get onboarding_quizScene20 => 'Eine Nachricht, die gelesen, aber nicht beantwortet wurde. Ein stiller Abend nach einem angespannten Moment. Ein Tag ohne Kontakt, obwohl es sonst welchen gibt. Ist das einfach still, oder ist es laut und schwer auszuhalten?';
 
   @override
-  String get onboarding_quizPrompt21 => 'Can you apologize without losing your sense of self?';
+  String get onboarding_quizPrompt21 => 'Kannst du dich entschuldigen, ohne dich selbst zu verlieren?';
 
   @override
-  String get onboarding_quizScene21 => 'You owe an apology and you know it. Does saying \"I was wrong\" feel like fixing something — or like giving something up, like you lose a bit of yourself?';
+  String get onboarding_quizScene21 => 'Du schuldest eine Entschuldigung und weißt es. Fühlt es sich beim Sagen von „Ich lag falsch“ an, als würdest du etwas in Ordnung bringen, oder als gäbest du etwas auf, als würdest du ein Stück von dir verlieren?';
 
   @override
-  String get onboarding_quizPrompt22 => 'Do you sometimes test whether someone really cares?';
+  String get onboarding_quizPrompt22 => 'Testest du manchmal, ob jemandem wirklich etwas an dir liegt?';
 
   @override
-  String get onboarding_quizScene22 => 'Instead of asking, you pull back a little to see if they come after you. Or stay quiet about something that hurt, to see if they notice. Most people only spot this afterwards.';
+  String get onboarding_quizScene22 => 'Statt zu fragen, ziehst du dich ein wenig zurück, um zu sehen, ob sie dir nachkommen. Oder du schweigst über etwas, das wehgetan hat, um zu sehen, ob sie es bemerken. Die meisten merken das erst hinterher.';
 
   @override
-  String get onboarding_quizPrompt23 => 'Do you need emotional independence to feel safe?';
+  String get onboarding_quizPrompt23 => 'Brauchst du emotionale Unabhängigkeit, um dich sicher zu fühlen?';
 
   @override
-  String get onboarding_quizScene23 => 'You\'re getting closer to someone, and it\'s going well. Do you still want a part of yourself that stays just yours — your own thoughts, your own decisions — or does the closeness itself feel like what makes you feel safe?';
+  String get onboarding_quizScene23 => 'Du kommst jemandem näher, und es läuft gut. Möchtest du trotzdem einen Teil von dir behalten, der nur dir gehört, deine eigenen Gedanken, deine eigenen Entscheidungen, oder ist gerade die Nähe selbst das, was dir Sicherheit gibt?';
 
   @override
-  String get onboarding_quizPrompt24 => 'Can you describe your relationship patterns clearly?';
+  String get onboarding_quizPrompt24 => 'Kannst du deine Beziehungsmuster klar beschreiben?';
 
   @override
-  String get onboarding_quizScene24 => 'Think back over your past relationships or close friendships. Do you notice yourself doing the same thing each time — the same kind of argument, the same moment things start going wrong? Or does each one just feel like its own separate story?';
+  String get onboarding_quizScene24 => 'Denk an deine früheren Beziehungen oder engen Freundschaften zurück. Fällt dir auf, dass du jedes Mal dasselbe tust, dieselbe Art von Streit, derselbe Moment, in dem es schiefzugehen beginnt? Oder fühlt sich jede wie eine eigene, getrennte Geschichte an?';
 
   @override
-  String get onboarding_quizPrompt25 => 'Do you believe closeness can be steady without being perfect?';
+  String get onboarding_quizPrompt25 => 'Glaubst du, dass Nähe beständig sein kann, ohne perfekt zu sein?';
 
   @override
-  String get onboarding_quizScene25 => 'Bad weeks, things you\'ll never fully agree on, stretches where you feel distant. Can a good relationship include all that — or does it mean something is wrong?';
+  String get onboarding_quizScene25 => 'Schlechte Wochen, Dinge, in denen ihr euch nie ganz einig werdet, Phasen, in denen ihr euch fern fühlt. Kann eine gute Beziehung all das enthalten, oder bedeutet es, dass etwas nicht stimmt?';
 
   @override
-  String get auth_pathPartnerTitle => 'With your partner';
+  String get auth_pathPartnerTitle => 'Mit deinem Partner';
 
   @override
-  String get auth_pathPartnerSubtitle => 'A private space for the two of you.';
+  String get auth_pathPartnerSubtitle => 'Ein privater Bereich für euch beide.';
 
   @override
-  String get auth_pathPartnerWhatTitle => 'Attune for couples';
+  String get auth_pathPartnerWhatTitle => 'Attune für Paare';
 
   @override
-  String get auth_pathPartnerWhatText => 'You and your partner share a private space on Attune that only the two of you can see. It opens when your partner joins.';
+  String get auth_pathPartnerWhatText => 'Du und dein Partner teilt auf Attune einen privaten Bereich, den nur ihr beide seht. Er öffnet sich, sobald dein Partner beitritt.';
 
   @override
-  String get auth_pathPartnerTalkTitle => 'Talk and play';
+  String get auth_pathPartnerTalkTitle => 'Reden und spielen';
 
   @override
-  String get auth_pathPartnerChat => '**Chat:** your own private chat, just the two of you.';
+  String get auth_pathPartnerChat => '**Chat:** euer eigener privater Chat, nur ihr beide.';
 
   @override
-  String get auth_pathPartnerGames => '**Games:** This or That, Truth or Dare, 36 Questions and Paint Ball. No score is kept against you.';
+  String get auth_pathPartnerGames => '**Spiele:** Entweder oder, Wahrheit oder Pflicht, 36 Fragen und Paint Ball. Es wird kein Punktestand gegen dich geführt.';
 
   @override
-  String get auth_pathPartnerStreaks => '**Streaks:** a quick photo or video your partner sees once, then it\'s gone.';
+  String get auth_pathPartnerStreaks => '**Streaks:** ein kurzes Foto oder Video, das dein Partner einmal sieht und das dann weg ist.';
 
   @override
-  String get auth_pathPartnerNoticed => '**\"I noticed…\":** small, specific thanks, kept in a private jar.';
+  String get auth_pathPartnerNoticed => '**„Mir ist aufgefallen …“:** kleine, konkrete Danksagungen, in einem privaten Glas gesammelt.';
 
   @override
-  String get auth_pathPartnerWinBullet => '**Share a win:** good news, big or small, so your partner can ask about it.';
+  String get auth_pathPartnerWinBullet => '**Einen Erfolg teilen:** gute Neuigkeiten, groß oder klein, damit dein Partner nachfragen kann.';
 
   @override
-  String get auth_pathPartnerPlanTitle => 'Plan your life together';
+  String get auth_pathPartnerPlanTitle => 'Euer Leben gemeinsam planen';
 
   @override
-  String get auth_pathPartnerJournal => '**Couples journal:** plans with checklists, date polls, countdowns, shared money and goals. Attune never ranks who paid more.';
+  String get auth_pathPartnerJournal => '**Paartagebuch:** Pläne mit Checklisten, Terminabstimmungen, Countdowns, gemeinsames Geld und Ziele. Attune bewertet nie, wer mehr bezahlt hat.';
 
   @override
-  String get auth_pathPartnerCalendar => '**Calendar:** your dates and little rituals, suggested, never imposed.';
+  String get auth_pathPartnerCalendar => '**Kalender:** eure Verabredungen und kleinen Rituale, vorgeschlagen, nie aufgezwungen.';
 
   @override
-  String get auth_pathPartnerMap => '**Your map:** roughly how far apart you are, only when you both turn it on. Never your address.';
+  String get auth_pathPartnerMap => '**Eure Karte:** ungefähr, wie weit ihr voneinander entfernt seid, nur wenn ihr beide sie einschaltet. Nie deine Adresse.';
 
   @override
-  String get auth_pathPartnerWidgets => '**Home-screen widgets** on iPhone and Android: the distance between you, or the days until you\'re together, and your next plans.';
+  String get auth_pathPartnerWidgets => '**Widgets für den Home-Bildschirm** auf iPhone und Android: die Entfernung zwischen euch oder die Tage bis zum Wiedersehen und eure nächsten Pläne.';
 
   @override
-  String get auth_pathPartnerUnderstandTitle => 'Understand each other';
+  String get auth_pathPartnerUnderstandTitle => 'Einander verstehen';
 
   @override
-  String get auth_pathPartnerPulse => '**Pulse:** a weekly read on how connected you\'ve been.';
+  String get auth_pathPartnerPulse => '**Pulse:** ein wöchentlicher Überblick darüber, wie verbunden ihr wart.';
 
   @override
-  String get auth_pathPartnerMonthly => '**Monthly readout:** a summary of your month, with where it came from. Never a judgment.';
+  String get auth_pathPartnerMonthly => '**Monatsrückblick:** eine Zusammenfassung eures Monats, mit Angabe, woher sie stammt. Nie ein Urteil.';
 
   @override
-  String get auth_pathPartnerHelpSay => '**Help me say this:** better words for a hard message, only when you tap it.';
+  String get auth_pathPartnerHelpSay => '**Hilf mir, das zu sagen:** bessere Worte für eine schwierige Nachricht, nur wenn du darauf tippst.';
 
   @override
-  String get auth_pathPartnerAiTip => 'Some of these use AI. It reads your chat only after you both agree, and what it suggests to one of you is never shown to the other.';
+  String get auth_pathPartnerAiTip => 'Einige davon nutzen KI. Sie liest euren Chat erst, wenn ihr beide zugestimmt habt, und was sie einem von euch vorschlägt, wird dem anderen nie angezeigt.';
 
   @override
-  String get auth_pathPartnerStartTitle => 'How it starts';
+  String get auth_pathPartnerStartTitle => 'So fängt es an';
 
   @override
-  String get auth_pathPartnerStartText => 'After you sign up, invite your partner with a link or a code. Until they join, your journal and quizzes already work for you.';
+  String get auth_pathPartnerStartText => 'Nach der Anmeldung lädst du deinen Partner per Link oder Code ein. Bis er beitritt, funktionieren dein Tagebuch und deine Quizze schon für dich.';
 
   @override
-  String get auth_pathPartnerInvitedTip => 'Already invited? Choose this, then tap **My partner already invited me**.';
+  String get auth_pathPartnerInvitedTip => 'Schon eingeladen worden? Wähle das hier und tippe dann auf **Mein Partner hat mich schon eingeladen**.';
 
   @override
-  String get auth_pathPartnerFaqReadyQ => 'What if my partner isn\'t ready to join?';
+  String get auth_pathPartnerFaqReadyQ => 'Was, wenn mein Partner noch nicht bereit ist beizutreten?';
 
   @override
-  String get auth_pathPartnerFaqReadyA => 'Your journal and quizzes work on your own. Your invite stays ready, and you can send a new one any time.';
+  String get auth_pathPartnerFaqReadyA => 'Dein Tagebuch und deine Quizze funktionieren auch allein. Deine Einladung bleibt bereit, und du kannst jederzeit eine neue senden.';
 
   @override
-  String get auth_pathPartnerFaqJournalQ => 'Can my partner read my journal?';
+  String get auth_pathPartnerFaqJournalQ => 'Kann mein Partner mein Tagebuch lesen?';
 
   @override
-  String get auth_pathPartnerFaqJournalA => 'No. Your own journal is only ever yours.';
+  String get auth_pathPartnerFaqJournalA => 'Nein. Dein eigenes Tagebuch gehört immer nur dir.';
 
   @override
-  String get auth_pathPartnerFaqAiQ => 'Does AI read our chat?';
+  String get auth_pathPartnerFaqAiQ => 'Liest KI unseren Chat?';
 
   @override
-  String get auth_pathPartnerFaqAiA => 'Only after you both agree. What it suggests to one of you is never shown to the other, and Help me say this works only when you tap it.';
+  String get auth_pathPartnerFaqAiA => 'Erst, nachdem ihr beide zugestimmt habt. Was sie einem von euch vorschlägt, wird dem anderen nie angezeigt, und „Hilf mir, das zu sagen“ funktioniert nur, wenn du darauf tippst.';
 
   @override
-  String get auth_pathPartnerFaqMapQ => 'Can my partner see where I am?';
+  String get auth_pathPartnerFaqMapQ => 'Kann mein Partner sehen, wo ich bin?';
 
   @override
-  String get auth_pathPartnerFaqMapA => 'Only a rough area, about a kilometre or more across, and only when you both turn the map on. You can pause it any time, and nobody is told.';
+  String get auth_pathPartnerFaqMapA => 'Nur ein grobes Gebiet, etwa einen Kilometer oder mehr groß, und nur wenn ihr beide die Karte einschaltet. Du kannst sie jederzeit pausieren, und niemand wird informiert.';
 
   @override
-  String get auth_pathPartnerFaqChangeQ => 'Can I change this later?';
+  String get auth_pathPartnerFaqChangeQ => 'Kann ich das später ändern?';
 
   @override
-  String get auth_pathPartnerFaqChangeA => 'Yes, in Settings → How you use Attune. If your shared space is open, you pause or end it first. Nobody is told when you change it.';
+  String get auth_pathPartnerFaqChangeA => 'Ja, unter Einstellungen → Wie du Attune nutzt. Wenn euer gemeinsamer Bereich offen ist, pausierst oder beendest du ihn zuerst. Niemand erfährt, wenn du es änderst.';
 
   @override
-  String get auth_pathMeetingTitle => 'Meeting someone';
+  String get auth_pathMeetingTitle => 'Jemanden kennenlernen';
 
   @override
-  String get auth_pathMeetingSubtitle => 'A few introductions a day. Only when it\'s mutual.';
+  String get auth_pathMeetingSubtitle => 'Ein paar Vorstellungen am Tag. Nur wenn es auf Gegenseitigkeit beruht.';
 
   @override
-  String get auth_pathMeetingWhatTitle => 'Attune for dating';
+  String get auth_pathMeetingWhatTitle => 'Attune für Dating';
 
   @override
-  String get auth_pathMeetingWhatText => 'This is Attune\'s dating. Instead of swiping, you\'re introduced to a few people a day, chosen for what you both want. It\'s for adults who aren\'t married or in a relationship.';
+  String get auth_pathMeetingWhatText => 'Das ist das Dating von Attune. Statt zu wischen, werden dir am Tag ein paar Menschen vorgestellt, ausgewählt danach, was ihr beide wollt. Es ist für Erwachsene, die nicht verheiratet sind und in keiner Beziehung leben.';
 
   @override
-  String get auth_pathMeetingHowTitle => 'How it works';
+  String get auth_pathMeetingHowTitle => 'So funktioniert es';
 
   @override
-  String get auth_pathMeetingSetup => '**Set up your profile:** twelve short steps, with 2 to 6 photos and 2 prompts.';
+  String get auth_pathMeetingSetup => '**Profil einrichten:** zwölf kurze Schritte, mit 2 bis 6 Fotos und 2 Fragen.';
 
   @override
-  String get auth_pathMeetingAge => '**Check your age:** a short video selfie before your first introduction. It\'s deleted straight away.';
+  String get auth_pathMeetingAge => '**Alter prüfen:** ein kurzes Video-Selfie vor deiner ersten Vorstellung. Es wird sofort gelöscht.';
 
   @override
-  String get auth_pathMeetingIntros => '**Get your introductions:** up to 3 people a day, at a time you choose. Each one says why you two were introduced and waits for you for seven days.';
+  String get auth_pathMeetingIntros => '**Deine Vorstellungen erhalten:** bis zu 3 Personen am Tag, zu einer Zeit, die du wählst. Zu jeder steht, warum ihr beide vorgestellt wurdet, und sie wartet sieben Tage auf dich.';
 
   @override
-  String get auth_pathMeetingInterested => '**Interested or Not for me:** nobody is told you passed. It\'s a match only when you\'re both interested.';
+  String get auth_pathMeetingInterested => '**Interessiert oder Nichts für mich:** Niemand erfährt, dass du abgelehnt hast. Ein Match entsteht nur, wenn ihr beide interessiert seid.';
 
   @override
-  String get auth_pathMeetingChat => '**Chat:** after a match you chat in Attune. Your phone number and other contact details stay hidden until you both choose to swap them.';
+  String get auth_pathMeetingChat => '**Chat:** nach einem Match chattet ihr in Attune. Deine Telefonnummer und andere Kontaktdaten bleiben verborgen, bis ihr beide entscheidet, sie auszutauschen.';
 
   @override
-  String get auth_pathMeetingSafeTitle => 'Staying safe';
+  String get auth_pathMeetingSafeTitle => 'Sicher bleiben';
 
   @override
-  String get auth_pathMeetingSafeReport => 'Report, block or unmatch any time. A person reviews every report.';
+  String get auth_pathMeetingSafeReport => 'Jederzeit melden, blockieren oder das Match auflösen. Jede Meldung prüft ein Mensch.';
 
   @override
-  String get auth_pathMeetingSafePause => 'Pause Dating whenever you like. Nobody is told.';
+  String get auth_pathMeetingSafePause => 'Pausiere Dating, wann immer du möchtest. Niemand erfährt es.';
 
   @override
-  String get auth_pathMeetingSafeLock => 'Plain notifications, and a lock for Dating if you want one.';
+  String get auth_pathMeetingSafeLock => 'Neutrale Benachrichtigungen und, wenn du möchtest, eine Sperre für Dating.';
 
   @override
-  String get auth_pathMeetingFaqSwipeQ => 'Is this swiping?';
+  String get auth_pathMeetingFaqSwipeQ => 'Ist das Wischen?';
 
   @override
-  String get auth_pathMeetingFaqSwipeA => 'No. You get a few introductions a day, each saying why you two were introduced. No deck, no browsing, no counters.';
+  String get auth_pathMeetingFaqSwipeA => 'Nein. Du bekommst am Tag ein paar Vorstellungen, jeweils mit der Angabe, warum ihr beide vorgestellt wurdet. Kein Stapel, kein Durchstöbern, keine Zähler.';
 
   @override
-  String get auth_pathMeetingFaqSeeQ => 'What do other people see about me?';
+  String get auth_pathMeetingFaqSeeQ => 'Was sehen andere über mich?';
 
   @override
-  String get auth_pathMeetingFaqSeeA => 'Your photos and prompts. Nobody sees who you\'d like to meet, your exact location or your date of birth.';
+  String get auth_pathMeetingFaqSeeA => 'Deine Fotos und Antworten auf die Fragen. Niemand sieht, wen du gern treffen würdest, deinen genauen Standort oder dein Geburtsdatum.';
 
   @override
-  String get auth_pathMeetingFaqSwapQ => 'When can we swap numbers?';
+  String get auth_pathMeetingFaqSwapQ => 'Wann können wir Nummern austauschen?';
 
   @override
-  String get auth_pathMeetingFaqSwapA => 'After you\'ve chatted for a few days, either of you can offer. Contact details are shared only when you both agree.';
+  String get auth_pathMeetingFaqSwapA => 'Nachdem ihr ein paar Tage gechattet habt, kann jeder von euch es anbieten. Kontaktdaten werden nur geteilt, wenn ihr beide zustimmt.';
 
   @override
-  String get auth_pathMeetingFaqJournalQ => 'Is my journal used to introduce me?';
+  String get auth_pathMeetingFaqJournalQ => 'Wird mein Tagebuch genutzt, um mich vorzustellen?';
 
   @override
-  String get auth_pathMeetingFaqJournalA => 'No. Nothing from your journal, quizzes or Healing is used to introduce you, and it\'s never read by AI.';
+  String get auth_pathMeetingFaqJournalA => 'Nein. Nichts aus deinem Tagebuch, deinen Quizzen oder Heilung wird genutzt, um dich vorzustellen, und KI liest es nie.';
 
   @override
-  String get auth_pathMeetingFaqBothQ => 'Can I meet someone and share a space with a partner?';
+  String get auth_pathMeetingFaqBothQ => 'Kann ich jemanden kennenlernen und gleichzeitig einen Bereich mit einem Partner teilen?';
 
   @override
-  String get auth_pathMeetingFaqBothA => 'No. Dating and a shared space are never on at the same time.';
+  String get auth_pathMeetingFaqBothA => 'Nein. Dating und ein gemeinsamer Bereich sind nie gleichzeitig aktiv.';
 
   @override
-  String get auth_pathJustTitle => 'Just for you';
+  String get auth_pathJustTitle => 'Nur für dich';
 
   @override
-  String get auth_pathJustSubtitle => 'A private journal, quizzes and Healing, single or not.';
+  String get auth_pathJustSubtitle => 'Ein privates Tagebuch, Quizze und Heilung, ob Single oder nicht.';
 
   @override
-  String get auth_pathJustWhatTitle => 'Attune for yourself';
+  String get auth_pathJustWhatTitle => 'Attune für dich selbst';
 
   @override
-  String get auth_pathJustWhatText => 'A private space for your own life, whether you\'re single, partnered or in between. Nobody else sees it.';
+  String get auth_pathJustWhatText => 'Ein privater Bereich für dein eigenes Leben, ob du Single bist, in einer Beziehung oder irgendwo dazwischen. Niemand sonst sieht ihn.';
 
   @override
-  String get auth_pathJustGetTitle => 'What you get';
+  String get auth_pathJustGetTitle => 'Was du bekommst';
 
   @override
-  String get auth_pathJustJournal => '**Your journal:** write any time. You may get a short reflection, drawn only from what you wrote. No streaks, no badges.';
+  String get auth_pathJustJournal => '**Dein Tagebuch:** schreibe, wann du willst. Vielleicht bekommst du eine kurze Reflexion, die sich nur auf das stützt, was du geschrieben hast. Keine Serien, keine Abzeichen.';
 
   @override
-  String get auth_pathJustQuizzesAll => '**Quizzes:** short ones on attachment, what feels loving to you, how you communicate and how you handle conflict.';
+  String get auth_pathJustQuizzesAll => '**Quizze:** kurze zu Bindung, dazu, was sich für dich liebevoll anfühlt, wie du kommunizierst und wie du mit Konflikten umgehst.';
 
   @override
-  String get auth_pathJustQuizzesTwo => '**Quizzes:** short ones on attachment and on what feels loving to you.';
+  String get auth_pathJustQuizzesTwo => '**Quizze:** kurze zu Bindung und dazu, was sich für dich liebevoll anfühlt.';
 
   @override
-  String get auth_pathJustHealing => '**Healing:** a gentle, step-by-step path after a relationship ends, at your own pace.';
+  String get auth_pathJustHealing => '**Heilung:** ein sanfter Weg, Schritt für Schritt, nachdem eine Beziehung zu Ende gegangen ist, in deinem eigenen Tempo.';
 
   @override
-  String get auth_pathJustOpinions => '**Opinions:** anonymous, honest thoughts from people going through the same things.';
+  String get auth_pathJustOpinions => '**Meinungen:** anonyme, ehrliche Gedanken von Menschen, die Ähnliches durchmachen.';
 
   @override
-  String get auth_pathJustSupportTip => 'Support resources are always free, whichever way you use Attune.';
+  String get auth_pathJustSupportTip => 'Hilfsangebote sind immer kostenlos, egal wie du Attune nutzt.';
 
   @override
-  String get auth_pathJustFaqPartnerQ => 'I have a partner. Can I still choose this?';
+  String get auth_pathJustFaqPartnerQ => 'Ich habe einen Partner. Kann ich das trotzdem wählen?';
 
   @override
-  String get auth_pathJustFaqPartnerA => 'Yes. This space is only yours, whatever your relationship.';
+  String get auth_pathJustFaqPartnerA => 'Ja. Dieser Bereich gehört nur dir, egal wie deine Beziehung aussieht.';
 
   @override
-  String get auth_pathJustFaqSeeQ => 'Can anyone see my journal?';
+  String get auth_pathJustFaqSeeQ => 'Kann jemand mein Tagebuch sehen?';
 
   @override
-  String get auth_pathJustFaqSeeA => 'No. Your journal is only ever yours.';
+  String get auth_pathJustFaqSeeA => 'Nein. Dein Tagebuch gehört immer nur dir.';
 
   @override
-  String get auth_pathJustFaqLaterQ => 'Can I invite a partner later?';
+  String get auth_pathJustFaqLaterQ => 'Kann ich später einen Partner einladen?';
 
   @override
-  String get auth_pathJustFaqLaterA => 'Yes. Tap Invite a partner on your Me page. Your journal stays yours.';
+  String get auth_pathJustFaqLaterA => 'Ja. Tippe auf deiner Seite „Ich“ auf Partner einladen. Dein Tagebuch bleibt deins.';
 
   @override
-  String get auth_pathJustFaqHealingQ => 'Is Healing therapy?';
+  String get auth_pathJustFaqHealingQ => 'Ist Heilung eine Therapie?';
 
   @override
-  String get auth_pathJustFaqHealingA => 'No. Healing is guided reflection, not therapy, treatment or a diagnosis.';
+  String get auth_pathJustFaqHealingA => 'Nein. Heilung ist angeleitete Reflexion, keine Therapie, keine Behandlung und keine Diagnose.';
 
   @override
-  String get safety_helplines => 'Helplines';
+  String get safety_helplines => 'Hilfetelefone';
 
   @override
   String get safety_countryGhana => '🇬🇭 Ghana';
 
   @override
-  String get safety_countryUs => '🇺🇸 United States';
+  String get safety_countryUs => '🇺🇸 Vereinigte Staaten';
 
   @override
-  String get safety_countryUk => '🇬🇧 United Kingdom';
+  String get safety_countryUk => '🇬🇧 Vereinigtes Königreich';
 
   @override
-  String get safety_tipsHeading => 'Safety tips';
+  String get safety_tipsHeading => 'Sicherheitstipps';
 
   @override
-  String get safety_tipInstincts => 'Trust your instincts — you know what feels safe and what doesn\'t.';
+  String get safety_tipInstincts => 'Vertraue deinem Gefühl: Du weißt, was sich sicher anfühlt und was nicht.';
 
   @override
-  String get safety_tipPlan => 'Consider creating a safety plan for leaving quickly if needed.';
+  String get safety_tipPlan => 'Überlege, einen Sicherheitsplan zu erstellen, um bei Bedarf schnell gehen zu können.';
 
   @override
-  String get safety_tipReachOut => 'Reach out to someone you trust — a friend, family member, or professional.';
+  String get safety_tipReachOut => 'Wende dich an jemanden, dem du vertraust: eine Freundin oder einen Freund, ein Familienmitglied oder eine Fachperson.';
 
   @override
-  String get safety_tipEmergency => 'If you are in immediate danger, call your local emergency number.';
+  String get safety_tipEmergency => 'Wenn du in unmittelbarer Gefahr bist, ruf die örtliche Notrufnummer an.';
 
   @override
-  String get safety_pinTitle => 'Safety PIN';
+  String get safety_pinTitle => 'Sicherheits-PIN';
 
   @override
-  String get safety_pinIntro => 'After you use quick exit, Attune asks for this PIN before it opens again. If you forget it, you can sign out and sign back in with your phone number.';
+  String get safety_pinIntro => 'Nachdem du den Schnellausstieg genutzt hast, fragt Attune nach dieser PIN, bevor es sich wieder öffnet. Wenn du sie vergisst, kannst du dich abmelden und mit deiner Telefonnummer wieder anmelden.';
 
   @override
-  String get safety_pinSaveFailed => 'Couldn\'t save. Try again.';
+  String get safety_pinSaveFailed => 'Speichern nicht möglich. Versuche es noch einmal.';
 
   @override
-  String get safety_pinDigitsRule => 'Use 4 to 8 digits.';
+  String get safety_pinDigitsRule => 'Nutze 4 bis 8 Ziffern.';
 
   @override
-  String get safety_pinMismatch => 'Those PINs didn\'t match.';
+  String get safety_pinMismatch => 'Die PINs stimmten nicht überein.';
 
   @override
-  String get safety_pinWait => 'Try again later.';
+  String get safety_pinWait => 'Versuche es später noch einmal.';
 
   @override
-  String get safety_pinWrong => 'That PIN didn\'t match.';
+  String get safety_pinWrong => 'Diese PIN stimmt nicht.';
 
   @override
-  String get safety_pinChoose => 'Choose a 4–8 digit PIN';
+  String get safety_pinChoose => 'Wähle eine PIN mit 4 bis 8 Ziffern';
 
   @override
-  String get safety_pinEnterAgain => 'Enter it again';
+  String get safety_pinEnterAgain => 'Gib sie noch einmal ein';
 
   @override
-  String get safety_pinEnterCurrent => 'Enter your current PIN';
+  String get safety_pinEnterCurrent => 'Gib deine aktuelle PIN ein';
 
   @override
-  String get safety_next => 'Next';
+  String get safety_next => 'Weiter';
 
   @override
-  String get safety_pinSet => 'Set a PIN';
+  String get safety_pinSet => 'PIN festlegen';
 
   @override
-  String get safety_pinEveryOpen => 'Ask for my PIN every time Attune opens';
+  String get safety_pinEveryOpen => 'Bei jedem Öffnen von Attune nach meiner PIN fragen';
 
   @override
-  String get safety_pinChange => 'Change PIN';
+  String get safety_pinChange => 'PIN ändern';
 
   @override
-  String get safety_pinRemove => 'Remove PIN';
+  String get safety_pinRemove => 'PIN entfernen';
 
   @override
-  String get safety_pinPromptTitle => 'Set a Safety PIN';
+  String get safety_pinPromptTitle => 'Sicherheits-PIN festlegen';
 
   @override
-  String get safety_pinPromptBody => 'So no one can open Attune after you leave it in a hurry.';
+  String get safety_pinPromptBody => 'Damit niemand Attune öffnen kann, nachdem du es in Eile verlassen hast.';
 
   @override
-  String get safety_pinPromptSet => 'Set PIN';
+  String get safety_pinPromptSet => 'PIN festlegen';
 
   @override
-  String get safety_enterSafetyPin => 'Enter your Safety PIN';
+  String get safety_enterSafetyPin => 'Gib deine Sicherheits-PIN ein';
 
   @override
-  String get safety_confirm => 'Confirm';
+  String get safety_confirm => 'Bestätigen';
 
   @override
   String safety_digitsEntered(int length) {
     String _temp0 = intl.Intl.pluralLogic(
       length,
       locale: localeName,
-      other: '$length digits entered',
-      one: '1 digit entered',
+      other: '$length Ziffern eingegeben',
+      one: '1 Ziffer eingegeben',
     );
     return '$_temp0';
   }
 
   @override
-  String get safety_delete => 'Delete';
+  String get safety_delete => 'Löschen';
 
   @override
   String safety_retrySeconds(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Try again in $count seconds.',
-      one: 'Try again in 1 second.',
+      other: 'Versuche es in $count Sekunden noch einmal.',
+      one: 'Versuche es in 1 Sekunde noch einmal.',
     );
     return '$_temp0';
   }
@@ -7188,624 +7188,624 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Try again in $count minutes.',
-      one: 'Try again in 1 minute.',
+      other: 'Versuche es in $count Minuten noch einmal.',
+      one: 'Versuche es in 1 Minute noch einmal.',
     );
     return '$_temp0';
   }
 
   @override
-  String get safety_retryAboutHour => 'Try again in about an hour.';
+  String get safety_retryAboutHour => 'Versuche es in etwa einer Stunde noch einmal.';
 
   @override
   String safety_retryHours(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Try again in about $count hours.',
-      one: 'Try again in about 1 hour.',
+      other: 'Versuche es in etwa $count Stunden noch einmal.',
+      one: 'Versuche es in etwa 1 Stunde noch einmal.',
     );
     return '$_temp0';
   }
 
   @override
-  String get safety_signOutFailed => 'Couldn\'t sign out. Try again.';
+  String get safety_signOutFailed => 'Abmelden nicht möglich. Versuche es noch einmal.';
 
   @override
-  String get safety_signOutConfirm => 'Sign out of Attune? You\'ll need your phone number to sign back in. Your PIN will be removed.';
+  String get safety_signOutConfirm => 'Von Attune abmelden? Zum erneuten Anmelden brauchst du deine Telefonnummer. Deine PIN wird entfernt.';
 
   @override
-  String get safety_enterPin => 'Enter PIN';
+  String get safety_enterPin => 'PIN eingeben';
 
   @override
-  String get safety_unlock => 'Unlock';
+  String get safety_unlock => 'Entsperren';
 
   @override
-  String get safety_forgotPin => 'Forgot PIN?';
+  String get safety_forgotPin => 'PIN vergessen?';
 
   @override
-  String get safety_quickExitGestureArea => 'Quick exit gesture area';
+  String get safety_quickExitGestureArea => 'Bereich für die Schnellausstiegs-Geste';
 
   @override
-  String get safety_checkRowTitle => 'A private check-in about how safe you feel';
+  String get safety_checkRowTitle => 'Ein privater Check-in dazu, wie sicher du dich fühlst';
 
   @override
-  String get safety_checkRowSubtitle => 'Just for you. Nothing is stored or shared.';
+  String get safety_checkRowSubtitle => 'Nur für dich. Nichts wird gespeichert oder geteilt.';
 
   @override
-  String get safety_checkOfferBody => 'Four quick questions, just for you. Nothing is stored or shared.';
+  String get safety_checkOfferBody => 'Vier kurze Fragen, nur für dich. Nichts wird gespeichert oder geteilt.';
 
   @override
-  String get safety_checkStart => 'Start';
+  String get safety_checkStart => 'Starten';
 
   @override
-  String get safety_checkTitle => 'A private check-in';
+  String get safety_checkTitle => 'Ein privater Check-in';
 
   @override
-  String get safety_checkItemEmotional => '[DRAFT] Within the last year, have you been humiliated or emotionally abused in other ways by your partner?';
+  String get safety_checkItemEmotional => '[DRAFT] Wurdest du innerhalb des letzten Jahres von deinem Partner gedemütigt oder auf andere Weise seelisch misshandelt?';
 
   @override
-  String get safety_checkItemAfraid => '[DRAFT] Within the last year, have you been afraid of your partner?';
+  String get safety_checkItemAfraid => '[DRAFT] Hattest du innerhalb des letzten Jahres Angst vor deinem Partner?';
 
   @override
-  String get safety_checkItemSexual => '[DRAFT] Within the last year, have you been raped or forced to have any kind of sexual activity by your partner?';
+  String get safety_checkItemSexual => '[DRAFT] Wurdest du innerhalb des letzten Jahres von deinem Partner vergewaltigt oder zu sexuellen Handlungen irgendeiner Art gezwungen?';
 
   @override
-  String get safety_checkItemPhysical => '[DRAFT] Within the last year, have you been kicked, hit, slapped or otherwise physically hurt by your partner?';
+  String get safety_checkItemPhysical => '[DRAFT] Wurdest du innerhalb des letzten Jahres von deinem Partner getreten, geschlagen, geohrfeigt oder auf andere Weise körperlich verletzt?';
 
   @override
-  String get safety_checkYes => 'Yes';
+  String get safety_checkYes => 'Ja';
 
   @override
-  String get safety_checkNo => 'No';
+  String get safety_checkNo => 'Nein';
 
   @override
-  String get safety_checkPreferNot => 'Prefer not to say';
+  String get safety_checkPreferNot => 'Möchte ich nicht sagen';
 
   @override
   String safety_checkAnnounce(int number, int total, String question) {
-    return 'Question $number of $total. $question';
+    return 'Frage $number von $total. $question';
   }
 
   @override
-  String get safety_checkSendFailed => 'Couldn\'t send it. Try again.';
+  String get safety_checkSendFailed => 'Senden nicht möglich. Versuche es noch einmal.';
 
   @override
-  String get safety_checkLeave => 'Leave the check-in';
+  String get safety_checkLeave => 'Den Check-in verlassen';
 
   @override
-  String get safety_checkPrivacyHint => 'Just for you. Your answers are never stored and never shown to anyone, including your partner.';
+  String get safety_checkPrivacyHint => 'Nur für dich. Deine Antworten werden nie gespeichert und niemandem gezeigt, auch nicht deinem Partner.';
 
   @override
-  String get safety_checkResourcesTitle => 'You don\'t have to face this alone.';
+  String get safety_checkResourcesTitle => 'Du musst dem nicht allein begegnen.';
 
   @override
-  String get safety_checkResourcesBody => 'Support is private and free to reach. You can call, text or read at your own pace, and leave whenever you need to.';
+  String get safety_checkResourcesBody => 'Hilfe ist privat und kostenlos erreichbar. Du kannst anrufen, schreiben oder in deinem eigenen Tempo lesen und gehen, wann immer du musst.';
 
   @override
-  String get safety_checkSeeSupport => 'See support options';
+  String get safety_checkSeeSupport => 'Hilfsangebote ansehen';
 
   @override
-  String get safety_checkPlainTitle => 'Support is here whenever you want it.';
+  String get safety_checkPlainTitle => 'Hilfe ist da, wann immer du sie möchtest.';
 
   @override
-  String get safety_checkSupportOptions => 'Support options';
+  String get safety_checkSupportOptions => 'Hilfsangebote';
 
   @override
-  String get safety_checkThanks => 'Thank you.';
+  String get safety_checkThanks => 'Danke dir.';
 
   @override
-  String get safety_outsideTitle => 'A trained outside perspective';
+  String get safety_outsideTitle => 'Ein geschulter Blick von außen';
 
   @override
-  String get safety_outsideIntro => 'Seeing someone together isn\'t a sign that something is broken. Many couples go to understand each other better, long before things get hard.';
+  String get safety_outsideIntro => 'Gemeinsam zu jemandem zu gehen heißt nicht, dass etwas kaputt ist. Viele Paare gehen hin, um einander besser zu verstehen, lange bevor es schwierig wird.';
 
   @override
-  String get safety_outsideWhatTitle => 'What couples counselling is';
+  String get safety_outsideWhatTitle => 'Was Paarberatung ist';
 
   @override
-  String get safety_outsideWhatBody => 'You and your partner meet someone trained to help two people really hear each other. It is usually an hour a week for a few months, in person or online. Plenty of couples go while things are fine, to keep them that way.';
+  String get safety_outsideWhatBody => 'Du und dein Partner trefft eine Person, die darin geschult ist, zwei Menschen zu helfen, einander wirklich zuzuhören. Meist ist es eine Stunde pro Woche über einige Monate, vor Ort oder online. Viele Paare gehen hin, solange es gut läuft, damit es so bleibt.';
 
   @override
-  String get safety_outsideFitTitle => 'What makes a good fit';
+  String get safety_outsideFitTitle => 'Woran du eine passende Person erkennst';
 
   @override
-  String get safety_outsideFitLead => 'Look for someone who:';
+  String get safety_outsideFitLead => 'Suche nach einer Person, die:';
 
   @override
-  String get safety_outsideFitMethods => 'Works in a way with good evidence behind it. Three common ones: emotionally focused therapy (EFT), about the feelings under the arguments; integrative behavioural couple therapy (IBCT), about accepting each other while you both change; and behavioural couple therapy (BCT), about new ways to talk and solve problems.';
+  String get safety_outsideFitMethods => 'mit einer Methode arbeitet, für die es gute Belege gibt. Drei verbreitete: emotionsfokussierte Therapie (EFT), die sich mit den Gefühlen unter den Streitigkeiten befasst; integrative Verhaltenstherapie für Paare (IBCT), bei der es darum geht, einander anzunehmen, während ihr euch beide verändert; und Verhaltenstherapie für Paare (BCT), bei der es um neue Wege geht, miteinander zu sprechen und Probleme zu lösen.';
 
   @override
-  String get safety_outsideFitSeparate => 'Meets each of you on your own at least once, so either of you can say what is hard to say together.';
+  String get safety_outsideFitSeparate => 'jede und jeden von euch mindestens einmal allein trifft, damit beide sagen können, was gemeinsam schwer zu sagen ist.';
 
   @override
-  String get safety_outsideFitEasy => 'Feels easy to talk to. If they don\'t, it\'s fine to try someone else.';
+  String get safety_outsideFitEasy => 'sich leicht ansprechen lässt. Wenn nicht, ist es in Ordnung, es mit jemand anderem zu versuchen.';
 
   @override
-  String get safety_outsideFindTitle => 'Where to find someone';
+  String get safety_outsideFindTitle => 'Wo du jemanden findest';
 
   @override
-  String get safety_outsideFindBody => '[DRAFT] In Ghana, ask a clinic or your doctor for a counselling psychologist. Elsewhere, your national psychology or counselling association keeps a list.';
+  String get safety_outsideFindBody => '[DRAFT] In Ghana frag in einer Klinik oder bei deiner Ärztin oder deinem Arzt nach einer Beratungspsychologin oder einem Beratungspsychologen. Anderswo führt dein nationaler Psychologen- oder Beratungsverband eine Liste.';
 
   @override
   String get safety_outsideLinkRelate => 'Relate (UK)';
 
   @override
-  String get safety_outsideLinkBacp => 'BACP therapist directory (UK)';
+  String get safety_outsideLinkBacp => 'BACP-Therapeutenverzeichnis (UK)';
 
   @override
-  String get safety_outsideLinkAamft => 'AAMFT therapist locator (US)';
+  String get safety_outsideLinkAamft => 'AAMFT-Therapeutensuche (USA)';
 
   @override
-  String get safety_outsideAloneTitle => 'Going on your own';
+  String get safety_outsideAloneTitle => 'Allein hingehen';
 
   @override
-  String get safety_outsideAloneBody => 'You can see someone by yourself, whatever your partner decides. It is often where things start to change.';
+  String get safety_outsideAloneBody => 'Du kannst dich allein an jemanden wenden, was auch immer dein Partner entscheidet. Oft beginnt dort die Veränderung.';
 
   @override
-  String get safety_outsideStrugglingTitle => 'When your partner is struggling';
+  String get safety_outsideStrugglingTitle => 'Wenn es deinem Partner schlecht geht';
 
   @override
-  String get safety_outsideStrugglingBody => '[DRAFT] If they might be in danger, call your local emergency number now. Otherwise, stay close and listen more than you advise. Look after yourself too: you can support them without carrying it alone.';
+  String get safety_outsideStrugglingBody => '[DRAFT] Wenn die Person in Gefahr sein könnte, ruf jetzt die örtliche Notrufnummer an. Sonst bleib in der Nähe und höre mehr zu, als du Ratschläge gibst. Achte auch auf dich: Du kannst helfen, ohne es allein zu tragen.';
 
   @override
-  String get safety_outsideFindSupport => 'Find support';
+  String get safety_outsideFindSupport => 'Hilfe finden';
 
   @override
-  String get safety_outsideFindSupportSub => 'Helplines near you';
+  String get safety_outsideFindSupportSub => 'Hilfetelefone in deiner Nähe';
 
   @override
   String get onboarding_modeSingle => 'Single';
 
   @override
-  String get onboarding_modeWaitingForPartner => 'Waiting for partner';
+  String get onboarding_modeWaitingForPartner => 'Warten auf den Partner';
 
   @override
-  String get onboarding_modeInRelationship => 'In a relationship';
+  String get onboarding_modeInRelationship => 'In einer Beziehung';
 
   @override
-  String get onboarding_anchorsPersonalPrompt1 => 'What do you most want to understand about yourself in relationships?';
+  String get onboarding_anchorsPersonalPrompt1 => 'Was möchtest du in Beziehungen am meisten über dich selbst verstehen?';
 
   @override
-  String get onboarding_anchorsPersonalPrompt2 => 'What pattern from past relationships are you trying to do differently?';
+  String get onboarding_anchorsPersonalPrompt2 => 'Welches Muster aus früheren Beziehungen versuchst du anders zu machen?';
 
   @override
-  String get onboarding_anchorsPersonalPrompt3 => 'What does a steady relationship feel like to you?';
+  String get onboarding_anchorsPersonalPrompt3 => 'Wie fühlt sich für dich eine stabile Beziehung an?';
 
   @override
-  String get onboarding_anchorsPersonalExample1a => 'I shut down instead of saying what\'s bothering me';
+  String get onboarding_anchorsPersonalExample1a => 'Ich mache dicht, statt zu sagen, was mich stört';
 
   @override
-  String get onboarding_anchorsPersonalExample1b => 'I want to know why I pick partners who feel unavailable';
+  String get onboarding_anchorsPersonalExample1b => 'Ich möchte wissen, warum ich mir Partner aussuche, die unerreichbar wirken';
 
   @override
-  String get onboarding_anchorsPersonalExample1c => 'I\'m not sure if I actually like being alone or just fear closeness';
+  String get onboarding_anchorsPersonalExample1c => 'Ich bin nicht sicher, ob ich wirklich gern allein bin oder nur Nähe fürchte';
 
   @override
-  String get onboarding_anchorsPersonalExample2a => 'Stop assuming they\'ll leave before giving them a reason to stay';
+  String get onboarding_anchorsPersonalExample2a => 'Aufhören anzunehmen, dass der andere geht, bevor ich ihm einen Grund zum Bleiben gebe';
 
   @override
-  String get onboarding_anchorsPersonalExample2b => 'Speak up earlier instead of waiting until I\'m already resentful';
+  String get onboarding_anchorsPersonalExample2b => 'Früher den Mund aufmachen, statt zu warten, bis ich schon verbittert bin';
 
   @override
-  String get onboarding_anchorsPersonalExample2c => 'Let someone in slower, but more honestly';
+  String get onboarding_anchorsPersonalExample2c => 'Jemanden langsamer, aber ehrlicher an mich heranlassen';
 
   @override
-  String get onboarding_anchorsPersonalExample3a => 'Being able to disagree without either of us panicking';
+  String get onboarding_anchorsPersonalExample3a => 'Unterschiedlicher Meinung sein können, ohne dass einer von uns in Panik gerät';
 
   @override
-  String get onboarding_anchorsPersonalExample3b => 'Knowing where I stand even on a quiet, uneventful day';
+  String get onboarding_anchorsPersonalExample3b => 'Wissen, wo ich stehe, auch an einem ruhigen Tag ohne besondere Ereignisse';
 
   @override
-  String get onboarding_anchorsPersonalExample3c => 'Coming back to each other after a bad moment, not just avoiding it';
+  String get onboarding_anchorsPersonalExample3c => 'Nach einem schlechten Moment wieder zueinanderfinden, statt ihn nur zu vermeiden';
 
   @override
-  String get onboarding_anchorsCouplePrompt1 => 'What\'s one thing you genuinely admire about your partner?';
+  String get onboarding_anchorsCouplePrompt1 => 'Was bewunderst du an deinem Partner wirklich?';
 
   @override
-  String get onboarding_anchorsCouplePrompt2 => 'What\'s one thing you\'re hoping this relationship gives you more of?';
+  String get onboarding_anchorsCouplePrompt2 => 'Wovon wünschst du dir von dieser Beziehung mehr?';
 
   @override
-  String get onboarding_anchorsCouplePrompt3 => 'What\'s one pattern from past relationships you\'re trying to do differently?';
+  String get onboarding_anchorsCouplePrompt3 => 'Welches Muster aus früheren Beziehungen versuchst du anders zu machen?';
 
   @override
-  String get onboarding_anchorsCoupleExample1a => 'How they stay calm when I\'m spiraling';
+  String get onboarding_anchorsCoupleExample1a => 'Wie er oder sie ruhig bleibt, wenn ich mich hineinsteigere';
 
   @override
-  String get onboarding_anchorsCoupleExample1b => 'The way they remember small things I mentioned once';
+  String get onboarding_anchorsCoupleExample1b => 'Wie er oder sie sich an Kleinigkeiten erinnert, die ich nur einmal erwähnt habe';
 
   @override
-  String get onboarding_anchorsCoupleExample1c => 'Their patience when I need time before I can talk about something';
+  String get onboarding_anchorsCoupleExample1c => 'Seine oder ihre Geduld, wenn ich Zeit brauche, bevor ich über etwas reden kann';
 
   @override
-  String get onboarding_anchorsCoupleExample2a => 'More reassurance without having to ask for it';
+  String get onboarding_anchorsCoupleExample2a => 'Mehr Bestätigung, ohne darum bitten zu müssen';
 
   @override
-  String get onboarding_anchorsCoupleExample2b => 'Feeling like a team when things get hard, not opponents';
+  String get onboarding_anchorsCoupleExample2b => 'Sich wie ein Team zu fühlen, wenn es schwierig wird, nicht wie Gegner';
 
   @override
-  String get onboarding_anchorsCoupleExample2c => 'More easy, unplanned time together';
+  String get onboarding_anchorsCoupleExample2c => 'Mehr unbeschwerte, ungeplante Zeit zusammen';
 
   @override
-  String get onboarding_anchorsCoupleExample3a => 'Bringing up problems earlier instead of letting them build up';
+  String get onboarding_anchorsCoupleExample3a => 'Probleme früher ansprechen, statt sie sich aufstauen zu lassen';
 
   @override
-  String get onboarding_anchorsCoupleExample3b => 'Not going quiet when I\'m actually hurt';
+  String get onboarding_anchorsCoupleExample3b => 'Nicht verstummen, wenn ich wirklich verletzt bin';
 
   @override
-  String get onboarding_anchorsCoupleExample3c => 'Trusting instead of needing constant proof';
+  String get onboarding_anchorsCoupleExample3c => 'Vertrauen, statt ständig Beweise zu brauchen';
 
   @override
-  String get onboarding_docWhatYoureAboutToDo => 'What you\'re about to do';
+  String get onboarding_docWhatYoureAboutToDo => 'Was jetzt kommt';
 
   @override
-  String get onboarding_docHowEachQuestionWorks => 'How each question works';
+  String get onboarding_docHowEachQuestionWorks => 'So funktioniert jede Frage';
 
   @override
-  String get onboarding_docWhyWeAsk => 'Why we ask';
+  String get onboarding_docWhyWeAsk => 'Warum wir fragen';
 
   @override
-  String get onboarding_anchorsDocTitle => 'About your anchors';
+  String get onboarding_anchorsDocTitle => 'Über deine Anker';
 
   @override
-  String get onboarding_anchorsDocSubtitleSingle => 'Up next: three anchors — short, open questions about what you want to understand about yourself and what you\'re hoping to do differently. Unlike the quiz, there\'s no scale here — you write your own answer, in your own words. It takes about 2-3 minutes, and this is the very next step, right after you close this.';
+  String get onboarding_anchorsDocSubtitleSingle => 'Als Nächstes: drei Anker, kurze, offene Fragen dazu, was du an dir selbst verstehen möchtest und was du anders machen willst. Anders als beim Quiz gibt es hier keine Skala. Du schreibst deine eigene Antwort in deinen eigenen Worten. Es dauert etwa 2 bis 3 Minuten und ist der allernächste Schritt, gleich nachdem du das hier schließt.';
 
   @override
-  String get onboarding_anchorsDocSubtitleCouple => 'Up next: three anchors — short, open questions about your relationship, in your own words. Unlike the quiz, there\'s no scale here — you write a real answer, not a rating. It takes about 2-3 minutes, and this is the very next step, right after you close this.';
+  String get onboarding_anchorsDocSubtitleCouple => 'Als Nächstes: drei Anker, kurze, offene Fragen zu eurer Beziehung, in deinen eigenen Worten. Anders als beim Quiz gibt es hier keine Skala. Du schreibst eine echte Antwort, keine Bewertung. Es dauert etwa 2 bis 3 Minuten und ist der allernächste Schritt, gleich nachdem du das hier schließt.';
 
   @override
-  String get onboarding_anchorsDocSectionTitle => 'About anchors';
+  String get onboarding_anchorsDocSectionTitle => 'Über Anker';
 
   @override
-  String get onboarding_anchorsDocSectionSubtitle => 'An anchor is a short written answer, in your own words, to a question that matters to how Attune understands you. Where the quiz measures your general patterns on a scale, anchors capture the specific, current details a scale can\'t — what you\'re actually thinking about right now.';
+  String get onboarding_anchorsDocSectionSubtitle => 'Ein Anker ist eine kurze schriftliche Antwort in deinen eigenen Worten auf eine Frage, die dafür wichtig ist, wie Attune dich versteht. Während das Quiz deine allgemeinen Muster auf einer Skala misst, erfassen Anker die konkreten, aktuellen Einzelheiten, die eine Skala nicht abbilden kann: woran du gerade wirklich denkst.';
 
   @override
-  String get onboarding_anchorsDocWhat => 'You\'ll answer three open questions by typing a real response — a sentence or two is enough. There\'s no scale and no right length; this is the one part of onboarding written entirely in your own words.';
+  String get onboarding_anchorsDocWhat => 'Du beantwortest drei offene Fragen, indem du eine echte Antwort tippst. Ein oder zwei Sätze reichen. Es gibt keine Skala und keine richtige Länge; das ist der eine Teil des Onboardings, der ganz in deinen eigenen Worten geschrieben wird.';
 
   @override
-  String get onboarding_anchorsDocHowIntro => 'Every anchor follows the same layout, so all three feel familiar:';
+  String get onboarding_anchorsDocHowIntro => 'Jeder Anker hat dasselbe Layout, damit sich alle drei vertraut anfühlen:';
 
   @override
-  String get onboarding_anchorsDocHow1 => 'A short heading marks which anchor you\'re on — Anchor 1, 2, or 3';
+  String get onboarding_anchorsDocHow1 => 'Eine kurze Überschrift zeigt, bei welchem Anker du bist: Anker 1, 2 oder 3';
 
   @override
-  String get onboarding_anchorsDocHow2 => 'The question itself sits above the field — e.g. \"What\'s one thing you genuinely admire about your partner?\"';
+  String get onboarding_anchorsDocHow2 => 'Die Frage selbst steht über dem Feld, zum Beispiel „Was bewunderst du an deinem Partner wirklich?“';
 
   @override
-  String get onboarding_anchorsDocHow3 => 'A text box is where you type your answer — it grows as you write';
+  String get onboarding_anchorsDocHow3 => 'In ein Textfeld tippst du deine Antwort; es wächst mit, während du schreibst';
 
   @override
-  String get onboarding_anchorsDocHow4 => 'Under the box, a few examples show the kind of answer that fits, so an empty box isn\'t your only starting point';
+  String get onboarding_anchorsDocHow4 => 'Unter dem Feld zeigen ein paar Beispiele, welche Art von Antwort passt, damit ein leeres Feld nicht dein einziger Ausgangspunkt ist';
 
   @override
-  String get onboarding_anchorsDocHow5 => 'Once all three are filled in, Continue takes you to the next step';
+  String get onboarding_anchorsDocHow5 => 'Sobald alle drei ausgefüllt sind, führt dich „Weiter“ zum nächsten Schritt';
 
   @override
-  String get onboarding_anchorsDocWhySingleIntro => 'The quiz tells Attune your general patterns; anchors tell it what\'s actually going on for you right now. Together they give your reflections and insights something concrete to work from:';
+  String get onboarding_anchorsDocWhySingleIntro => 'Das Quiz zeigt Attune deine allgemeinen Muster; Anker zeigen, was gerade wirklich bei dir los ist. Zusammen geben sie deinen Reflexionen und Erkenntnissen etwas Konkretes, worauf sie aufbauen können:';
 
   @override
-  String get onboarding_anchorsDocWhySingle1 => 'Your specific goals and history shape the language Attune uses with you, not just your quiz score';
+  String get onboarding_anchorsDocWhySingle1 => 'Deine konkreten Ziele und deine Geschichte prägen die Sprache, die Attune mit dir verwendet, nicht nur dein Quiz-Ergebnis';
 
   @override
-  String get onboarding_anchorsDocWhySingle2 => 'Insights can reference what you actually said, instead of guessing at your situation';
+  String get onboarding_anchorsDocWhySingle2 => 'Erkenntnisse können sich auf das beziehen, was du tatsächlich gesagt hast, statt deine Situation zu erraten';
 
   @override
-  String get onboarding_anchorsDocWhySingle3 => 'If you link with a partner later, these anchors are already part of your profile';
+  String get onboarding_anchorsDocWhySingle3 => 'Wenn du dich später mit einem Partner verbindest, sind diese Anker schon Teil deines Profils';
 
   @override
-  String get onboarding_anchorsDocWhyCoupleIntro => 'The quiz tells Attune your general patterns; anchors tell it what\'s actually going on in your relationship right now:';
+  String get onboarding_anchorsDocWhyCoupleIntro => 'Das Quiz zeigt Attune deine allgemeinen Muster; Anker zeigen, was gerade wirklich in eurer Beziehung los ist:';
 
   @override
-  String get onboarding_anchorsDocWhyCouple1 => 'Your specific answers give Attune real context instead of generic relationship advice';
+  String get onboarding_anchorsDocWhyCouple1 => 'Deine konkreten Antworten geben Attune echten Kontext statt allgemeiner Beziehungsratschläge';
 
   @override
-  String get onboarding_anchorsDocWhyCouple2 => 'Once you and your partner are both linked, shared insights can draw on what you both actually said';
+  String get onboarding_anchorsDocWhyCouple2 => 'Sobald du und dein Partner beide verbunden seid, können gemeinsame Erkenntnisse auf dem aufbauen, was ihr beide tatsächlich gesagt habt';
 
   @override
-  String get onboarding_anchorsDocWhyCouple3 => 'Conflict guidance and prompts can reference the real things you\'re each hoping for';
+  String get onboarding_anchorsDocWhyCouple3 => 'Hilfen bei Konflikten und Impulse können sich auf die echten Dinge beziehen, die ihr euch jeweils wünscht';
 
   @override
-  String get onboarding_anchorsDocHonesty => 'Write what\'s actually true for you, not what sounds good — short and honest is more useful than long and polished.';
+  String get onboarding_anchorsDocHonesty => 'Schreibe, was für dich wirklich stimmt, nicht, was gut klingt. Kurz und ehrlich ist nützlicher als lang und geschliffen.';
 
   @override
-  String get onboarding_anchorsDocPrivacyCouple => 'Your individual anchors stay private. Your partner only ever sees insights derived from both of your answers together, never your raw text.';
+  String get onboarding_anchorsDocPrivacyCouple => 'Deine einzelnen Anker bleiben privat. Dein Partner sieht immer nur Erkenntnisse, die aus euren beiden Antworten zusammen abgeleitet sind, nie deinen Rohtext.';
 
   @override
-  String get onboarding_anchorsDocPrivacySingle => 'Your anchors are private to you. Nothing here is shared with anyone, and if you link with a partner later, they still only ever see derived insights — never your raw text.';
+  String get onboarding_anchorsDocPrivacySingle => 'Deine Anker sind nur für dich privat. Nichts davon wird mit jemandem geteilt, und wenn du dich später mit einem Partner verbindest, sieht er trotzdem immer nur abgeleitete Erkenntnisse, nie deinen Rohtext.';
 
   @override
-  String get onboarding_anchorsDocFaq1Q => 'How long should my answers be?';
+  String get onboarding_anchorsDocFaq1Q => 'Wie lang sollen meine Antworten sein?';
 
   @override
-  String get onboarding_anchorsDocFaq1A => 'A sentence or two is enough. There\'s no minimum or maximum — the examples under each field show the kind of length and detail that works well.';
+  String get onboarding_anchorsDocFaq1A => 'Ein oder zwei Sätze reichen. Es gibt kein Minimum und kein Maximum; die Beispiele unter jedem Feld zeigen, welche Länge und welcher Detailgrad gut funktionieren.';
 
   @override
-  String get onboarding_anchorsDocFaq2Q => 'What if I\'m not sure how to answer?';
+  String get onboarding_anchorsDocFaq2Q => 'Was, wenn ich nicht weiß, wie ich antworten soll?';
 
   @override
-  String get onboarding_anchorsDocFaq2A => 'Use the examples under the field as a starting point, or write the closest true thing even if it feels incomplete — you can always update it later from Settings.';
+  String get onboarding_anchorsDocFaq2A => 'Nutze die Beispiele unter dem Feld als Ausgangspunkt oder schreibe das Wahrste, was dir am nächsten kommt, auch wenn es sich unvollständig anfühlt. Du kannst es später jederzeit in den Einstellungen anpassen.';
 
   @override
-  String get onboarding_anchorsDocFaqPartnerQ => 'Can my partner see my individual anchors?';
+  String get onboarding_anchorsDocFaqPartnerQ => 'Kann mein Partner meine einzelnen Anker sehen?';
 
   @override
-  String get onboarding_anchorsDocFaqPartnerA => 'No. Your partner only ever sees the insights derived from both of your answers together, never your raw text.';
+  String get onboarding_anchorsDocFaqPartnerA => 'Nein. Dein Partner sieht immer nur die Erkenntnisse, die aus euren beiden Antworten zusammen abgeleitet sind, nie deinen Rohtext.';
 
   @override
-  String get onboarding_anchorsDocFaq3Q => 'Can I change my anchors later?';
+  String get onboarding_anchorsDocFaq3Q => 'Kann ich meine Anker später ändern?';
 
   @override
-  String get onboarding_anchorsDocFaq3A => 'Yes — you can revisit and update your anchors from Settings at any time, and your insights will update accordingly.';
+  String get onboarding_anchorsDocFaq3A => 'Ja, du kannst deine Anker jederzeit in den Einstellungen wieder ansehen und anpassen, und deine Erkenntnisse werden entsprechend aktualisiert.';
 
   @override
-  String get onboarding_attachDocTitle => 'About the attachment quiz';
+  String get onboarding_attachDocTitle => 'Über das Bindungsquiz';
 
   @override
   String onboarding_attachDocSubtitleSingle(int count) {
-    return 'Up next: an attachment quiz — a set of questions that reveal how you tend to bond, trust, and handle conflict in close relationships. You don\'t need to be in a relationship to answer them, and you shouldn\'t wait until you are. Your attachment patterns are already yours; they show up in how you date, how you handle closeness, and what you notice in other people. You\'ll answer $count short questions from 1 (no, not really) to 5 (yes, definitely), and it takes about 3-5 minutes. This is the very next step, right after you close this.';
+    return 'Als Nächstes: ein Bindungsquiz, eine Reihe von Fragen, die zeigen, wie du dich in engen Beziehungen tendenziell bindest, vertraust und mit Konflikten umgehst. Du musst dafür nicht in einer Beziehung sein und solltest auch nicht warten, bis du es bist. Deine Bindungsmuster gehören schon zu dir; sie zeigen sich darin, wie du datest, wie du mit Nähe umgehst und was dir an anderen auffällt. Du beantwortest $count kurze Fragen von 1 (nein, eher nicht) bis 5 (ja, auf jeden Fall), und es dauert etwa 3 bis 5 Minuten. Das ist der allernächste Schritt, gleich nachdem du das hier schließt.';
   }
 
   @override
   String onboarding_attachDocSubtitleCouple(int count) {
-    return 'Up next: an attachment quiz — a set of questions that reveal how you tend to bond, trust, and handle conflict in close relationships. It\'s not a pass/fail test; it\'s how Attune learns the patterns that make you, you, so the insights and prompts you get later actually fit your relationship style. You\'ll answer $count short questions from 1 (no, not really) to 5 (yes, definitely), and it takes about 3-5 minutes. This is the very next step, right after you close this.';
+    return 'Als Nächstes: ein Bindungsquiz, eine Reihe von Fragen, die zeigen, wie du dich in engen Beziehungen tendenziell bindest, vertraust und mit Konflikten umgehst. Es ist kein Bestehen-oder-Durchfallen-Test; so lernt Attune die Muster kennen, die dich ausmachen, damit die Erkenntnisse und Impulse, die du später bekommst, wirklich zu eurem Beziehungsstil passen. Du beantwortest $count kurze Fragen von 1 (nein, eher nicht) bis 5 (ja, auf jeden Fall), und es dauert etwa 3 bis 5 Minuten. Das ist der allernächste Schritt, gleich nachdem du das hier schließt.';
   }
 
   @override
-  String get onboarding_attachDocSectionTitle => 'About the quiz';
+  String get onboarding_attachDocSectionTitle => 'Über das Quiz';
 
   @override
-  String get onboarding_attachDocSectionSubtitle => 'An attachment quiz is a set of questions used to understand how you relate to others — especially in close or romantic relationships. It doesn\'t diagnose or judge you; it maps your natural tendencies around trust, closeness, and conflict so Attune can tailor its guidance to how you actually show up, not a generic average.';
+  String get onboarding_attachDocSectionSubtitle => 'Ein Bindungsquiz ist eine Reihe von Fragen, mit denen sich verstehen lässt, wie du dich auf andere beziehst, besonders in engen oder romantischen Beziehungen. Es stellt keine Diagnose und bewertet dich nicht; es zeichnet deine natürlichen Tendenzen rund um Vertrauen, Nähe und Konflikte nach, damit Attune seine Hilfe darauf abstimmen kann, wie du wirklich auftrittst, und nicht auf einen allgemeinen Durchschnitt.';
 
   @override
   String onboarding_attachDocWhat(int count) {
-    return 'You\'ll go through $count short questions about how you relate to others — closeness, trust, communication, conflict. For each one, you\'ll say how much it\'s a yes or a no for you. There are no right answers.';
+    return 'Du gehst $count kurze Fragen dazu durch, wie du dich auf andere beziehst: Nähe, Vertrauen, Kommunikation, Konflikt. Bei jeder sagst du, wie sehr es für dich ein Ja oder ein Nein ist. Es gibt keine richtigen Antworten.';
   }
 
   @override
   String onboarding_attachDocHowIntro(int count) {
-    return 'Every question follows the same layout, so once you\'ve done one you\'ve got the rhythm for all $count:';
+    return 'Jede Frage hat dasselbe Layout; wenn du eine gemacht hast, kennst du den Rhythmus für alle $count:';
   }
 
   @override
   String onboarding_attachDocHow1(int count) {
-    return 'A number badge shows which question you\'re on, out of $count';
+    return 'Ein Zahlenabzeichen zeigt, bei welcher von $count Fragen du bist';
   }
 
   @override
-  String get onboarding_attachDocHow2 => 'A short question is the actual thing you\'re answering — e.g. \"Do you find it easy to ask for reassurance when you need it?\"';
+  String get onboarding_attachDocHow2 => 'Eine kurze Frage ist das, was du tatsächlich beantwortest, zum Beispiel „Fällt es dir leicht, um Rückversicherung zu bitten, wenn du sie brauchst?“';
 
   @override
-  String get onboarding_attachDocHow3 => 'Underneath it, a line or two sets the scene with a relatable moment — if you want the fuller version with more context, tap it to expand';
+  String get onboarding_attachDocHow3 => 'Darunter stellt ein, zwei Zeilen die Szene mit einem nachvollziehbaren Moment dar; wenn du die ausführliche Version mit mehr Kontext möchtest, tippe darauf, um sie aufzuklappen';
 
   @override
-  String get onboarding_attachDocHow4 => 'A row of numbers from 1 to 5 is how you answer — tap the one that fits';
+  String get onboarding_attachDocHow4 => 'Eine Zahlenreihe von 1 bis 5 ist deine Antwort; tippe auf die, die passt';
 
   @override
-  String get onboarding_attachDocHow5 => 'The scale is labelled 1 = No, not really, and 5 = Yes, definitely';
+  String get onboarding_attachDocHow5 => 'Die Skala ist beschriftet mit 1 = Nein, eher nicht und 5 = Ja, auf jeden Fall';
 
   @override
-  String get onboarding_attachDocHow6 => 'Tap Next once you\'ve answered to move to the next question — Back is there if you want to change something';
+  String get onboarding_attachDocHow6 => 'Tippe auf „Weiter“, wenn du geantwortet hast, um zur nächsten Frage zu gehen; mit „Zurück“ kannst du etwas ändern';
 
   @override
-  String get onboarding_attachDocWhySingleTitle => 'Why take this if you\'re single?';
+  String get onboarding_attachDocWhySingleTitle => 'Warum das Quiz machen, wenn du Single bist?';
 
   @override
-  String get onboarding_attachDocWhySingleIntro => 'This is the question most people ask here, and it\'s a fair one. Attachment patterns aren\'t created by a relationship — they show up in one. Yours are already shaping how you read interest, how much closeness feels comfortable, and what you do when something goes quiet. Taking this now means:';
+  String get onboarding_attachDocWhySingleIntro => 'Das ist die Frage, die die meisten hier stellen, und sie ist berechtigt. Bindungsmuster entstehen nicht durch eine Beziehung, sie zeigen sich in einer. Deine prägen schon jetzt, wie du Interesse liest, wie viel Nähe sich angenehm anfühlt und was du tust, wenn etwas still wird. Wenn du das Quiz jetzt machst, bedeutet das:';
 
   @override
-  String get onboarding_attachDocWhySingle1 => 'Your reflections and journal insights are read against your actual patterns from day one, instead of generic advice';
+  String get onboarding_attachDocWhySingle1 => 'Deine Reflexionen und Tagebuch-Erkenntnisse werden von Anfang an vor dem Hintergrund deiner tatsächlichen Muster gelesen, statt mit allgemeinen Ratschlägen';
 
   @override
-  String get onboarding_attachDocWhySingle2 => 'You get a personal attachment profile you can act on alone — this is the product for you, not a placeholder until you couple up';
+  String get onboarding_attachDocWhySingle2 => 'Du bekommst ein persönliches Bindungsprofil, mit dem du allein etwas anfangen kannst; das ist das Produkt für dich, kein Platzhalter, bis du in einer Beziehung bist';
 
   @override
-  String get onboarding_attachDocWhySingle3 => 'Personal pulse and pattern memory have something real to work from';
+  String get onboarding_attachDocWhySingle3 => 'Persönlicher Pulse und Mustergedächtnis haben etwas Echtes, worauf sie aufbauen können';
 
   @override
-  String get onboarding_attachDocWhySingle4 => 'If you do link with a partner later, you arrive with a richer profile than someone who onboards cold';
+  String get onboarding_attachDocWhySingle4 => 'Wenn du dich später doch mit einem Partner verbindest, bringst du ein reichhaltigeres Profil mit als jemand, der ohne Vorbereitung einsteigt';
 
   @override
-  String get onboarding_attachDocWhyCoupleIntro => 'Your answers shape the insights Attune builds for you:';
+  String get onboarding_attachDocWhyCoupleIntro => 'Deine Antworten prägen die Erkenntnisse, die Attune für dich aufbaut:';
 
   @override
-  String get onboarding_attachDocWhyCouple1 => 'A personalised attachment style profile, not a generic quiz result';
+  String get onboarding_attachDocWhyCouple1 => 'Ein persönliches Profil deines Bindungsstils, kein allgemeines Quiz-Ergebnis';
 
   @override
-  String get onboarding_attachDocWhyCouple2 => 'Guidance during conflict that accounts for how you tend to respond to distance and repair';
+  String get onboarding_attachDocWhyCouple2 => 'Hilfe bei Konflikten, die berücksichtigt, wie du auf Distanz und Wiedergutmachung zu reagieren neigst';
 
   @override
-  String get onboarding_attachDocWhyCouple3 => 'More relevant prompts throughout the app';
+  String get onboarding_attachDocWhyCouple3 => 'Passendere Impulse in der ganzen App';
 
   @override
-  String get onboarding_attachDocHonesty => 'Answer how you actually are, not how you\'d like to be — the insights are only as useful as the honesty behind them.';
+  String get onboarding_attachDocHonesty => 'Antworte so, wie du wirklich bist, nicht so, wie du gern wärst. Die Erkenntnisse sind nur so nützlich wie die Ehrlichkeit dahinter.';
 
   @override
-  String get onboarding_attachDocPrivacyCouple => 'Your answers stay private. Your partner never sees your attachment result or your answers; it is about you.';
+  String get onboarding_attachDocPrivacyCouple => 'Deine Antworten bleiben privat. Dein Partner sieht dein Bindungsergebnis und deine Antworten nie; es geht um dich.';
 
   @override
-  String get onboarding_attachDocPrivacySingle => 'Your answers are private to you. Nothing here is shared with anyone, and if you link with a partner later, they still never see your result or your answers.';
+  String get onboarding_attachDocPrivacySingle => 'Deine Antworten sind nur für dich privat. Nichts davon wird mit jemandem geteilt, und wenn du dich später mit einem Partner verbindest, sieht er trotzdem nie dein Ergebnis oder deine Antworten.';
 
   @override
-  String get onboarding_attachDocFaq1Q => 'How long does the quiz take?';
+  String get onboarding_attachDocFaq1Q => 'Wie lange dauert das Quiz?';
 
   @override
-  String get onboarding_attachDocFaq1A => 'Most people finish in 3-5 minutes. You can go back and change an answer at any point before finishing.';
+  String get onboarding_attachDocFaq1A => 'Die meisten sind in 3 bis 5 Minuten fertig. Du kannst jederzeit zurückgehen und eine Antwort ändern, bevor du abschließt.';
 
   @override
-  String get onboarding_attachDocFaqRelevanceQ => 'I\'m single — is this quiz even relevant to me?';
+  String get onboarding_attachDocFaqRelevanceQ => 'Ich bin Single. Ist dieses Quiz überhaupt für mich relevant?';
 
   @override
-  String get onboarding_attachDocFaqRelevanceA => 'Yes. Attachment style describes how you relate to closeness in general, not just inside a current relationship. It shows up in dating, friendships, and family, and it\'s often clearest between relationships when you have room to notice your own patterns without someone else\'s in the way.';
+  String get onboarding_attachDocFaqRelevanceA => 'Ja. Der Bindungsstil beschreibt, wie du dich ganz allgemein zu Nähe verhältst, nicht nur innerhalb einer aktuellen Beziehung. Er zeigt sich beim Daten, in Freundschaften und in der Familie, und oft ist er zwischen Beziehungen am deutlichsten, wenn du Raum hast, deine eigenen Muster zu bemerken, ohne dass die einer anderen Person im Weg stehen.';
 
   @override
-  String get onboarding_attachDocFaqAnsweringQ => 'How do I answer questions about a partner I don\'t have?';
+  String get onboarding_attachDocFaqAnsweringQ => 'Wie beantworte ich Fragen zu einem Partner, den ich nicht habe?';
 
   @override
-  String get onboarding_attachDocFaqAnsweringA => 'Answer from your general experience of close relationships — past partners, people you\'ve dated, or how you imagine you\'d respond. If a statement genuinely doesn\'t apply to you, answer with what feels closest to true rather than defaulting to the middle.';
+  String get onboarding_attachDocFaqAnsweringA => 'Antworte aus deiner allgemeinen Erfahrung mit engen Beziehungen: frühere Partner, Menschen, mit denen du dich getroffen hast, oder wie du dir vorstellst, dass du reagieren würdest. Wenn eine Aussage wirklich nicht auf dich zutrifft, antworte mit dem, was der Wahrheit am nächsten kommt, statt automatisch die Mitte zu wählen.';
 
   @override
-  String get onboarding_attachDocFaqWaitQ => 'Can I skip this until I\'m actually in a relationship?';
+  String get onboarding_attachDocFaqWaitQ => 'Kann ich das überspringen, bis ich wirklich in einer Beziehung bin?';
 
   @override
-  String get onboarding_attachDocFaqWaitA => 'The quiz is part of setting up your account, because almost everything Attune offers a single user — reflection analysis, personal insights, pattern memory — depends on knowing your patterns. Waiting would leave those features running on generic assumptions. You can retake it any time as your circumstances change.';
+  String get onboarding_attachDocFaqWaitA => 'Das Quiz gehört zur Einrichtung deines Kontos, weil fast alles, was Attune einer einzelnen Person bietet, also Reflexionsanalyse, persönliche Erkenntnisse und Mustergedächtnis, davon abhängt, deine Muster zu kennen. Wenn du wartest, laufen diese Funktionen auf allgemeinen Annahmen. Du kannst es jederzeit wiederholen, wenn sich deine Lage ändert.';
 
   @override
-  String get onboarding_attachDocFaqPartnerQ => 'Can my partner see my individual answers?';
+  String get onboarding_attachDocFaqPartnerQ => 'Kann mein Partner meine einzelnen Antworten sehen?';
 
   @override
-  String get onboarding_attachDocFaqPartnerA => 'No. Your partner never sees your attachment result or your answers. It is a reading of you, for you.';
+  String get onboarding_attachDocFaqPartnerA => 'Nein. Dein Partner sieht dein Bindungsergebnis und deine Antworten nie. Es ist eine Deutung von dir, für dich.';
 
   @override
-  String get onboarding_attachDocFaqRetakeQ => 'Can I retake the quiz later?';
+  String get onboarding_attachDocFaqRetakeQ => 'Kann ich das Quiz später wiederholen?';
 
   @override
-  String get onboarding_attachDocFaqRetakeA => 'Yes — you can revisit and update your answers from Settings at any time, and your insights will update accordingly.';
+  String get onboarding_attachDocFaqRetakeA => 'Ja, du kannst deine Antworten jederzeit in den Einstellungen wieder ansehen und anpassen, und deine Erkenntnisse werden entsprechend aktualisiert.';
 
   @override
-  String get auth_introLine1 => 'Relationship intelligence\nfor two.';
+  String get auth_introLine1 => 'Beziehungsintelligenz\nfür zwei.';
 
   @override
-  String get auth_introLine2 => 'Understand your patterns.\nHeal your cycles.';
+  String get auth_introLine2 => 'Verstehe deine Muster.\nHeile deine Kreisläufe.';
 
   @override
-  String get auth_introLine3 => 'Grow together,\nor grow wiser alone.';
+  String get auth_introLine3 => 'Gemeinsam wachsen\noder allein weiser werden.';
 
   @override
-  String get auth_countrySearchHint => 'Country or code';
+  String get auth_countrySearchHint => 'Land oder Vorwahl';
 
   @override
-  String get auth_countryNoneTitle => 'No country found';
+  String get auth_countryNoneTitle => 'Kein Land gefunden';
 
   @override
-  String get auth_countryNoneSubtitle => 'Try searching by country name or dial code.';
+  String get auth_countryNoneSubtitle => 'Suche nach dem Ländernamen oder der Vorwahl.';
 
   @override
-  String get auth_logoutTitle => 'Are you sure you want to log out?';
+  String get auth_logoutTitle => 'Möchtest du dich wirklich abmelden?';
 
   @override
-  String get auth_logoutConfirm => 'Log out';
+  String get auth_logoutConfirm => 'Abmelden';
 
   @override
-  String get auth_logoutMessage => 'You would have to log in again to access your account and data';
+  String get auth_logoutMessage => 'Du müsstest dich erneut anmelden, um auf dein Konto und deine Daten zuzugreifen';
 
   @override
-  String get auth_signedOut => 'Signed out successfully';
+  String get auth_signedOut => 'Erfolgreich abgemeldet';
 
   @override
-  String get auth_childSafetyPageFailed => 'Couldn\'t open that page. Check your connection and try again.';
+  String get auth_childSafetyPageFailed => 'Die Seite ließ sich nicht öffnen. Prüfe deine Verbindung und versuche es noch einmal.';
 
   @override
-  String get auth_errReviewHold => 'We need to check your account. You can\'t use Attune while we do this. If you think this is a mistake, contact support.';
+  String get auth_errReviewHold => 'Wir müssen dein Konto prüfen. Solange wir das tun, kannst du Attune nicht nutzen. Wenn du glaubst, dass das ein Fehler ist, wende dich an den Support.';
 
   @override
-  String get auth_errDormantUpdate => 'Welcome to Attune. Let\'s get you set up: update Attune to the latest version to continue.';
+  String get auth_errDormantUpdate => 'Willkommen bei Attune. Richten wir dich ein: Aktualisiere Attune auf die neueste Version, um fortzufahren.';
 
   @override
-  String get auth_errTimeout => 'That took too long. Check your connection and try again.';
+  String get auth_errTimeout => 'Das hat zu lange gedauert. Prüfe deine Verbindung und versuche es noch einmal.';
 
   @override
-  String get auth_errTooManyAttempts => 'Too many attempts. Try again later.';
+  String get auth_errTooManyAttempts => 'Zu viele Versuche. Versuche es später noch einmal.';
 
   @override
-  String get auth_errCodeExpired => 'That code has expired. Request a new one.';
+  String get auth_errCodeExpired => 'Dieser Code ist abgelaufen. Fordere einen neuen an.';
 
   @override
-  String get auth_errPhoneSignInOff => 'Phone sign-in is unavailable right now.';
+  String get auth_errPhoneSignInOff => 'Die Anmeldung per Telefonnummer ist gerade nicht verfügbar.';
 
   @override
-  String get auth_errCheckPhone => 'Check the phone number and try again.';
+  String get auth_errCheckPhone => 'Prüfe die Telefonnummer und versuche es noch einmal.';
 
   @override
-  String get auth_errCouldNotVerify => 'Could not verify right now. Please try again.';
+  String get auth_errCouldNotVerify => 'Die Bestätigung ist gerade nicht möglich. Bitte versuche es noch einmal.';
 
   @override
-  String get auth_errCouldNotSendCode => 'We could not send a code right now. Please try again later.';
+  String get auth_errCouldNotSendCode => 'Wir konnten gerade keinen Code senden. Bitte versuche es später noch einmal.';
 
   @override
-  String get auth_errPhoneSignInOffLater => 'Phone sign-in is unavailable right now. Please try again later.';
+  String get auth_errPhoneSignInOffLater => 'Die Anmeldung per Telefonnummer ist gerade nicht verfügbar. Bitte versuche es später noch einmal.';
 
   @override
-  String get auth_errCheckPhoneAndCountry => 'Check the phone number and country code, then try again.';
+  String get auth_errCheckPhoneAndCountry => 'Prüfe die Telefonnummer und die Landesvorwahl und versuche es dann noch einmal.';
 
   @override
-  String get profile_knowYourselfTitle => 'Know yourself';
+  String get profile_knowYourselfTitle => 'Lerne dich kennen';
 
   @override
-  String get profile_attachmentStyle => 'Attachment style';
+  String get profile_attachmentStyle => 'Bindungsstil';
 
   @override
-  String get profile_loveLanguage => 'What feels loving';
+  String get profile_loveLanguage => 'Was sich liebevoll anfühlt';
 
   @override
-  String get profile_loveLanguageStart => 'Add yours';
+  String get profile_loveLanguageStart => 'Deins hinzufügen';
 
   @override
-  String get profile_communicationStyle => 'Communication style';
+  String get profile_communicationStyle => 'Kommunikationsstil';
 
   @override
-  String get profile_conflictStyle => 'Conflict style';
+  String get profile_conflictStyle => 'Konfliktstil';
 
   @override
-  String get profile_startQuiz => 'Start quiz';
+  String get profile_startQuiz => 'Quiz starten';
 
   @override
-  String get profile_comingSoon => 'Coming soon';
+  String get profile_comingSoon => 'Bald verfügbar';
 
   @override
-  String get profile_viewResult => 'View result';
+  String get profile_viewResult => 'Ergebnis ansehen';
 
   @override
-  String get profile_yourAttachmentStyle => 'Your attachment style';
+  String get profile_yourAttachmentStyle => 'Dein Bindungsstil';
 
   @override
-  String get profile_retakeQuiz => 'Retake quiz';
+  String get profile_retakeQuiz => 'Quiz wiederholen';
 
   @override
-  String get profile_close => 'Close';
+  String get profile_close => 'Schließen';
 
   @override
   String profile_errorLoading(String error) {
-    return 'Error loading profile: $error';
+    return 'Fehler beim Laden des Profils: $error';
   }
 
   @override
-  String get profile_nameRequired => 'Name is required.';
+  String get profile_nameRequired => 'Der Name ist erforderlich.';
 
   @override
-  String get profile_usernameRequired => 'Username is required.';
+  String get profile_usernameRequired => 'Der Benutzername ist erforderlich.';
 
   @override
-  String get profile_usernameNoSpaces => 'Usernames can\'t contain spaces.';
+  String get profile_usernameNoSpaces => 'Benutzernamen dürfen keine Leerzeichen enthalten.';
 
   @override
-  String get profile_bioTooLong => 'Your bio can be at most 200 characters.';
+  String get profile_bioTooLong => 'Deine Bio darf höchstens 200 Zeichen lang sein.';
 
   @override
-  String get profile_usernameEmpty => 'Username can\'t be empty.';
+  String get profile_usernameEmpty => 'Der Benutzername darf nicht leer sein.';
 
   @override
-  String get profile_usernameTooShort => 'Username must be at least 3 characters.';
+  String get profile_usernameTooShort => 'Der Benutzername muss mindestens 3 Zeichen lang sein.';
 
   @override
-  String get profile_usernameTooLong => 'Username can be at most 30 characters.';
+  String get profile_usernameTooLong => 'Der Benutzername darf höchstens 30 Zeichen lang sein.';
 
   @override
-  String get profile_usernameBadChars => 'Use only letters, numbers and underscores.';
+  String get profile_usernameBadChars => 'Verwende nur Buchstaben, Zahlen und Unterstriche.';
 
   @override
-  String get profile_usernameBadStart => 'Username can\'t start with a number or an underscore.';
+  String get profile_usernameBadStart => 'Der Benutzername darf nicht mit einer Zahl oder einem Unterstrich beginnen.';
 
   @override
-  String get profile_usernameTaken => 'That username is already taken.';
+  String get profile_usernameTaken => 'Dieser Benutzername ist bereits vergeben.';
 
   @override
-  String get profile_usernameCheckFailed => 'We couldn\'t check whether that username is free. Try again.';
+  String get profile_usernameCheckFailed => 'Wir konnten nicht prüfen, ob dieser Benutzername frei ist. Versuche es noch einmal.';
 
   @override
   String profile_feedbackSubtitle(String appName) {
-    return 'Share your thoughts with the $appName team';
+    return 'Teile deine Gedanken mit dem $appName-Team';
   }
 
   @override
-  String get me_loading => 'Loading';
+  String get me_loading => 'Wird geladen';
 }
