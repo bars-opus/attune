@@ -4,22 +4,24 @@
 // nothing tallies how often a need came up. What is left is how a need
 // reads, including the seventh (communal obligation; definition pending
 // clinician sign-off).
-String translatorNeedDisplay(String need) {
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+String translatorNeedDisplay(AppLocalizations l, String need) {
   switch (need) {
     case 'respect':
-      return 'to be heard';
+      return l.translator_need_respect;
     case 'fairness':
-      return 'to feel fairly treated';
+      return l.translator_need_fairness;
     case 'affection':
-      return 'to feel valued';
+      return l.translator_need_affection;
     case 'security':
-      return 'to feel safe';
+      return l.translator_need_security;
     case 'autonomy':
-      return 'to have space';
+      return l.translator_need_autonomy;
     case 'rest':
-      return 'for relief';
+      return l.translator_need_rest;
     case 'communal_obligation':
-      return 'to honour family and community';
+      return l.translator_need_communal_obligation;
     default:
       return need;
   }

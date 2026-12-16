@@ -11742,6 +11742,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Conflict translator sheet: segmented button for the gentle (nonviolent communication) rewrite style.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle (NVC)'**
+  String get translator_registerGentle;
+
+  /// Conflict translator sheet: segmented button for the plain-words rewrite style.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain words'**
+  String get translator_registerPlain;
+
+  /// Conflict translator sheet: close button shown when the daily limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get translator_close;
+
+  /// Conflict translator sheet: shown while the rewrite is loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a better way to say this...'**
+  String get translator_finding;
+
+  /// Conflict translator sheet: second line under the loading text.
+  ///
+  /// In en, this message translates to:
+  /// **'This usually takes a moment.'**
+  String get translator_findingHint;
+
+  /// Conflict translator sheet: error shown when the rewrite failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t rewrite. Please try again.'**
+  String get translator_rewriteFailed;
+
+  /// Conflict translator sheet: retry button after an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get translator_tryAgain;
+
+  /// Conflict translator sheet: heading above the person's own message.
+  ///
+  /// In en, this message translates to:
+  /// **'What you wrote'**
+  String get translator_whatYouWrote;
+
+  /// Conflict translator sheet: heading above the suggested rewrite.
+  ///
+  /// In en, this message translates to:
+  /// **'One way to say this'**
+  String get translator_oneWay;
+
+  /// Conflict translator sheet: reminder that the rewrite is only a suggestion. Keep the meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'This rewrite is a suggestion — it may not capture your exact meaning. Trust your instinct.'**
+  String get translator_suggestionNote;
+
+  /// Conflict translator sheet: sends the original message.
+  ///
+  /// In en, this message translates to:
+  /// **'Send mine'**
+  String get translator_sendMine;
+
+  /// Conflict translator sheet: sends the suggested rewrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this'**
+  String get translator_sendThis;
+
+  /// Conflict translator sheet: opens the rewrite for editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this'**
+  String get translator_editThis;
+
+  /// Conflict translator: button on the message field that opens the rewrite sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me say this'**
+  String get translator_helpMeSay;
+
+  /// Conflict translator sheet: the core need found in the message. {need} is a phrase from translator_need_* such as "to be heard".
+  ///
+  /// In en, this message translates to:
+  /// **'Underlying need: {need}'**
+  String translator_underlyingNeed(String need);
+
+  /// Conflict translator sheet: shown when the daily limit is reached and the server sent no wording of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used the translator a lot today. Try again tomorrow.'**
+  String get translator_limitReached;
+
+  /// Conflict translator: how the need "respect" reads after "Underlying need:".
+  ///
+  /// In en, this message translates to:
+  /// **'to be heard'**
+  String get translator_need_respect;
+
+  /// Conflict translator: how the need "fairness" reads after "Underlying need:".
+  ///
+  /// In en, this message translates to:
+  /// **'to feel fairly treated'**
+  String get translator_need_fairness;
+
+  /// Conflict translator: how the need "affection" reads after "Underlying need:".
+  ///
+  /// In en, this message translates to:
+  /// **'to feel valued'**
+  String get translator_need_affection;
+
+  /// Conflict translator: how the need "security" reads after "Underlying need:".
+  ///
+  /// In en, this message translates to:
+  /// **'to feel safe'**
+  String get translator_need_security;
+
+  /// Conflict translator: how the need "autonomy" reads after "Underlying need:".
+  ///
+  /// In en, this message translates to:
+  /// **'to have space'**
+  String get translator_need_autonomy;
+
+  /// Conflict translator: how the need "rest" reads after "Underlying need:".
+  ///
+  /// In en, this message translates to:
+  /// **'for relief'**
+  String get translator_need_rest;
+
+  /// Conflict translator: how the need "communal obligation" reads after "Underlying need:". Definition pending clinician sign-off.
+  ///
+  /// In en, this message translates to:
+  /// **'to honour family and community'**
+  String get translator_need_communal_obligation;
+
+  /// SAFETY (Spec 8 F15 (1), P10): shown on every shared conflict-adjacent insight, under "Watch areas" in the monthly summary. Copied verbatim from ATTUNE_RISK_SOLUTIONS section 2.3 item 2; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a pattern, not a verdict on either of you. Citing it as evidence in an argument usually backfires — if you want to talk about it, ask, don\'t quote.'**
+  String get verdict_coFraming;
+
+  /// Monthly summary screen: app bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly summary'**
+  String get verdict_title;
+
+  /// Monthly summary screen: shown under "Not enough shared data yet" when the server gave no reason of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep using Attune at your own pace and this summary will become available when there is enough to ground it.'**
+  String get verdict_notEnoughBody;
+
+  /// Monthly summary screen: section heading for what is going well.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengths'**
+  String get verdict_strengths;
+
+  /// Monthly summary screen: section heading for things to keep an eye on.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch areas'**
+  String get verdict_watchAreas;
+
+  /// Monthly summary screen: section heading for a suggested question to talk about.
+  ///
+  /// In en, this message translates to:
+  /// **'One conversation starter'**
+  String get verdict_conversationStarter;
+
+  /// Monthly summary screen: button that closes the summary after reading it.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get verdict_dismiss;
+
+  /// Monthly summary screen: empty-state heading when there is too little shared data for a summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough shared data yet'**
+  String get verdict_notEnoughTitle;
+
+  /// Monthly summary screen: empty-state button that closes the screen so the person can do a check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a check-in'**
+  String get verdict_startCheckIn;
+
+  /// Monthly summary screen: heading while the summary is being generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your summary is being prepared'**
+  String get verdict_preparing;
+
+  /// Monthly summary screen: text under the preparing heading when the server gave no message.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back shortly to see the patterns reflected in your shared data.'**
+  String get verdict_preparingBody;
+
+  /// Monthly summary screen: heading when the summary could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your summary is unavailable right now.'**
+  String get verdict_unavailable;
+
+  /// Monthly summary screen: text under the unavailable heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again later.'**
+  String get verdict_unavailableBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

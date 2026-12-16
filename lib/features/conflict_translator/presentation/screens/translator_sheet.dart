@@ -10,6 +10,7 @@ import 'package:attune/features/conflict_translator/presentation/providers/trans
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/translator_providers.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class TranslatorSheet extends ConsumerWidget {
   final String originalMessage;
@@ -63,14 +64,14 @@ class TranslatorSheet extends ConsumerWidget {
 
           // NVC or plain words, remembered on this device only (M5).
           SegmentedButton<TranslatorRegister>(
-            segments: const [
+            segments: [
               ButtonSegment(
                 value: TranslatorRegister.nvc,
-                label: Text('Gentle (NVC)'),
+                label: Text(AppLocalizations.of(context)!.translator_registerGentle),
               ),
               ButtonSegment(
                 value: TranslatorRegister.plain,
-                label: Text('Plain words'),
+                label: Text(AppLocalizations.of(context)!.translator_registerPlain),
               ),
             ],
             selected: {ref.watch(translatorRegisterProvider)},
@@ -90,13 +91,17 @@ class TranslatorSheet extends ConsumerWidget {
 
           // Side-by-side content
           if (state.isLoading) ...[
-            _buildLoadingState(colorScheme, textTheme),
+            _buildLoadingState(context, colorScheme, textTheme),
           ] else if (state.limitMessage != null) ...[
             // The daily limit: its own words, and nothing to retry.
-            Text(state.limitMessage!, style: textTheme.titleMedium),
+            Text(
+              state.limitMessage ??
+                  AppLocalizations.of(context)!.translator_limitReached,
+              style: textTheme.titleMedium,
+            ),
             Gap(Spacing.md.h),
             AppButton(
-              label: 'Close',
+              label: AppLocalizations.of(context)!.translator_close,
               onPressed: () {
                 ref.read(translatorNotifierProvider.notifier).closeSheet();
                 Navigator.pop(context);
@@ -128,7 +133,11 @@ class TranslatorSheet extends ConsumerWidget {
     );
   }
 
-  Widget _buildLoadingState(ColorScheme colorScheme, TextTheme textTheme) {
+  Widget _buildLoadingState(
+    BuildContext context,
+    ColorScheme colorScheme,
+    TextTheme textTheme,
+  ) {
     return Column(
       children: [
         TweenAnimationBuilder<double>(
@@ -160,12 +169,12 @@ class TranslatorSheet extends ConsumerWidget {
         ),
         Gap(Spacing.md.h),
         Text(
-          'Finding a better way to say this...',
+          AppLocalizations.of(context)!.translator_finding,
           style: textTheme.titleMedium,
         ),
         Gap(Spacing.sm.h),
         Text(
-          'This usually takes a moment.',
+          AppLocalizations.of(context)!.translator_findingHint,
           style: textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.6),
           ),
@@ -183,13 +192,13 @@ class TranslatorSheet extends ConsumerWidget {
         const Icon(Icons.error_outline, size: 48, color: Colors.red),
         Gap(Spacing.md.h),
         Text(
-          'Couldn\'t rewrite. Please try again.',
+          AppLocalizations.of(context)!.translator_rewriteFailed,
           style: textTheme.titleMedium,
           textAlign: TextAlign.center,
         ),
         Gap(Spacing.md.h),
         AppButton(
-          label: 'Try again',
+          label: AppLocalizations.of(context)!.translator_tryAgain,
           onPressed: () {
             // Retry logic will be handled by parent
             Navigator.pop(context);
@@ -219,7 +228,7 @@ class TranslatorSheet extends ConsumerWidget {
           children: [
             Expanded(
               child: _buildMessageCard(
-                label: 'What you wrote',
+                label: AppLocalizations.of(context)!.translator_whatYouWrote,
                 message: originalMessage,
                 color: colorScheme.surfaceContainerHighest,
                 textTheme: textTheme,
@@ -228,7 +237,7 @@ class TranslatorSheet extends ConsumerWidget {
             Gap(Spacing.md.w),
             Expanded(
               child: _buildMessageCard(
-                label: 'One way to say this',
+                label: AppLocalizations.of(context)!.translator_oneWay,
                 message: response.rewrite,
                 color: colorScheme.primary.withValues(alpha: 0.05),
                 textTheme: textTheme,
@@ -259,8 +268,12 @@ class TranslatorSheet extends ConsumerWidget {
                   children: [
                     if (response.coreNeedIdentified.isNotEmpty)
                       Text(
-                        'Underlying need: '
-                        '${translatorNeedDisplay(response.coreNeedIdentified)}',
+                        AppLocalizations.of(context)!.translator_underlyingNeed(
+                          translatorNeedDisplay(
+                            AppLocalizations.of(context)!,
+                            response.coreNeedIdentified,
+                          ),
+                        ),
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.primary,
                         ),
@@ -298,7 +311,7 @@ class TranslatorSheet extends ConsumerWidget {
                 Gap(Spacing.sm.w),
                 Expanded(
                   child: Text(
-                    'This rewrite is a suggestion — it may not capture your exact meaning. Trust your instinct.',
+                    AppLocalizations.of(context)!.translator_suggestionNote,
                     style: textTheme.bodySmall?.copyWith(
                       color: Colors.orange.shade800,
                     ),
@@ -316,7 +329,7 @@ class TranslatorSheet extends ConsumerWidget {
           children: [
             Expanded(
               child: AppButton(
-                label: 'Send mine',
+                label: AppLocalizations.of(context)!.translator_sendMine,
                 onPressed: () async {
                   await ref
                       .read(translatorNotifierProvider.notifier)
@@ -337,7 +350,7 @@ class TranslatorSheet extends ConsumerWidget {
             Gap(Spacing.sm.w),
             Expanded(
               child: AppButton(
-                label: 'Send this',
+                label: AppLocalizations.of(context)!.translator_sendThis,
                 onPressed: () async {
                   await ref
                       .read(translatorNotifierProvider.notifier)
@@ -356,7 +369,7 @@ class TranslatorSheet extends ConsumerWidget {
             Gap(Spacing.sm.w),
             Expanded(
               child: AppButton(
-                label: 'Edit this',
+                label: AppLocalizations.of(context)!.translator_editThis,
                 onPressed: () async {
                   await ref
                       .read(translatorNotifierProvider.notifier)

@@ -9,6 +9,8 @@ import 'package:attune/features/conflict_translator/data/models/translator_respo
 import 'package:attune/features/conflict_translator/data/repositories/translator_repository.dart';
 import 'package:attune/features/conflict_translator/domain/services/translator_pattern_service.dart';
 import 'package:attune/features/conflict_translator/presentation/providers/translator_register_preference.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,8 +23,8 @@ void main() {
   });
 
   test('the seventh need reads naturally', () {
-    expect(translatorNeedDisplay('communal_obligation'), 'to honour family and community');
-    expect(translatorNeedDisplay('rest'), 'for relief');
+    expect(translatorNeedDisplay(lookupAppLocalizations(const Locale('en')), 'communal_obligation'), 'to honour family and community');
+    expect(translatorNeedDisplay(lookupAppLocalizations(const Locale('en')), 'rest'), 'for relief');
   });
 
   test('a writer card is recognised, not shown as an empty rewrite', () {

@@ -6378,4 +6378,114 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partnerTicks_see => 'Voir';
+
+  @override
+  String get translator_registerGentle => 'Gentle (NVC)';
+
+  @override
+  String get translator_registerPlain => 'Plain words';
+
+  @override
+  String get translator_close => 'Close';
+
+  @override
+  String get translator_finding => 'Finding a better way to say this...';
+
+  @override
+  String get translator_findingHint => 'This usually takes a moment.';
+
+  @override
+  String get translator_rewriteFailed => 'Couldn\'t rewrite. Please try again.';
+
+  @override
+  String get translator_tryAgain => 'Try again';
+
+  @override
+  String get translator_whatYouWrote => 'What you wrote';
+
+  @override
+  String get translator_oneWay => 'One way to say this';
+
+  @override
+  String get translator_suggestionNote => 'This rewrite is a suggestion — it may not capture your exact meaning. Trust your instinct.';
+
+  @override
+  String get translator_sendMine => 'Send mine';
+
+  @override
+  String get translator_sendThis => 'Send this';
+
+  @override
+  String get translator_editThis => 'Edit this';
+
+  @override
+  String get translator_helpMeSay => 'Help me say this';
+
+  @override
+  String translator_underlyingNeed(String need) {
+    return 'Underlying need: $need';
+  }
+
+  @override
+  String get translator_limitReached => 'You\'ve used the translator a lot today. Try again tomorrow.';
+
+  @override
+  String get translator_need_respect => 'to be heard';
+
+  @override
+  String get translator_need_fairness => 'to feel fairly treated';
+
+  @override
+  String get translator_need_affection => 'to feel valued';
+
+  @override
+  String get translator_need_security => 'to feel safe';
+
+  @override
+  String get translator_need_autonomy => 'to have space';
+
+  @override
+  String get translator_need_rest => 'for relief';
+
+  @override
+  String get translator_need_communal_obligation => 'to honour family and community';
+
+  @override
+  String get verdict_coFraming => 'This is a pattern, not a verdict on either of you. Citing it as evidence in an argument usually backfires — if you want to talk about it, ask, don\'t quote.';
+
+  @override
+  String get verdict_title => 'Your monthly summary';
+
+  @override
+  String get verdict_notEnoughBody => 'Keep using Attune at your own pace and this summary will become available when there is enough to ground it.';
+
+  @override
+  String get verdict_strengths => 'Strengths';
+
+  @override
+  String get verdict_watchAreas => 'Watch areas';
+
+  @override
+  String get verdict_conversationStarter => 'One conversation starter';
+
+  @override
+  String get verdict_dismiss => 'Dismiss';
+
+  @override
+  String get verdict_notEnoughTitle => 'Not enough shared data yet';
+
+  @override
+  String get verdict_startCheckIn => 'Start a check-in';
+
+  @override
+  String get verdict_preparing => 'Your summary is being prepared';
+
+  @override
+  String get verdict_preparingBody => 'Check back shortly to see the patterns reflected in your shared data.';
+
+  @override
+  String get verdict_unavailable => 'Your summary is unavailable right now.';
+
+  @override
+  String get verdict_unavailableBody => 'Try again later.';
 }

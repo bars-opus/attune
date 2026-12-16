@@ -5,6 +5,7 @@ import 'package:attune/features/verdict/data/models/services/verdict_service.dar
 import 'package:attune/features/verdict/data/models/verdict.dart';
 import 'package:attune/features/verdict/presentation/providers/verdict_providers.dart';
 import 'package:attune/features/verdict/presentation/screens/verdict_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +34,7 @@ Map<String, dynamic> _item(String title) => {
 void main() {
   test('the line, verbatim', () {
     expect(
-      kCoFramingLine,
+      lookupAppLocalizations(const Locale('en')).verdict_coFraming,
       'This is a pattern, not a verdict on either of you. Citing it as '
       'evidence in an argument usually backfires — if you want to talk about '
       "it, ask, don't quote.",
@@ -82,7 +83,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 builder:
                     (context, child) => MediaQuery(
                       data: MediaQuery.of(
@@ -97,6 +98,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Watch areas'), findsOneWidget);
-    expect(find.text(kCoFramingLine), findsOneWidget);
+    expect(find.text(lookupAppLocalizations(const Locale('en')).verdict_coFraming), findsOneWidget);
   });
 }
