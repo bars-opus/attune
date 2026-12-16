@@ -6410,6 +6410,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboarding_ask2RevealHope => 'You hope for more of';
 
   @override
+  String onboarding_ask2RevealQuote(String answer) {
+    return '“$answer”';
+  }
+
+  @override
   String get onboarding_ask2RevealTonight => 'Something for tonight';
 
   @override
@@ -6522,7 +6527,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboarding_inviteCardCopied => 'Invite link copied.';
 
   @override
-  String get onboarding_inviteCardHelp => 'Have your partner scan this, or share the code below. To join together as couples on Attune.';
+  String get onboarding_inviteCardHelp => 'Have your partner scan this code, or share the code below, so the two of you can join Attune together.';
 
   @override
   String get onboarding_pendingWeekTitle => 'It\'s been a week';
@@ -6639,7 +6644,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settings_pauseSubtitle => 'Chat becomes read-only for both of you';
 
   @override
-  String get settings_pauseNone => 'No active shared space to pause.';
+  String get settings_pauseNone => 'There is no active shared space to pause.';
 
   @override
   String get settings_resumeTitle => 'Resume our shared space';
@@ -6648,7 +6653,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settings_resumeSubtitle => 'Chat opens again for both of you';
 
   @override
-  String get settings_resumeNone => 'No paused shared space to resume.';
+  String get settings_resumeNone => 'There is no paused shared space to resume.';
 
   @override
   String get settings_endRelationshipTitle => 'End relationship';
@@ -6657,7 +6662,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settings_endRelationshipSubtitle => 'Your chat stays readable for 30 days, then closes';
 
   @override
-  String get settings_endRelationshipNone => 'No active relationship to end.';
+  String get settings_endRelationshipNone => 'There is no active relationship to end.';
 
   @override
   String get settings_deleteAccountTitle => 'Delete account';
@@ -7764,37 +7769,37 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get profile_nameRequired => 'Name is required';
+  String get profile_nameRequired => 'Name is required.';
 
   @override
-  String get profile_usernameRequired => 'Username is required';
+  String get profile_usernameRequired => 'Username is required.';
 
   @override
-  String get profile_usernameNoSpaces => 'No spaces allowed';
+  String get profile_usernameNoSpaces => 'Usernames can\'t contain spaces.';
 
   @override
-  String get profile_bioTooLong => 'Bio must be less than 200 characters';
+  String get profile_bioTooLong => 'Your bio can be at most 200 characters.';
 
   @override
-  String get profile_usernameEmpty => 'Username cannot be empty';
+  String get profile_usernameEmpty => 'Username can\'t be empty.';
 
   @override
-  String get profile_usernameTooShort => 'Username must be at least 3 characters';
+  String get profile_usernameTooShort => 'Username must be at least 3 characters.';
 
   @override
-  String get profile_usernameTooLong => 'Username must be less than 30 characters';
+  String get profile_usernameTooLong => 'Username can be at most 30 characters.';
 
   @override
-  String get profile_usernameBadChars => 'Only letters, numbers, and underscores allowed';
+  String get profile_usernameBadChars => 'Use only letters, numbers and underscores.';
 
   @override
-  String get profile_usernameBadStart => 'Username cannot start with number or underscore';
+  String get profile_usernameBadStart => 'Username can\'t start with a number or an underscore.';
 
   @override
-  String get profile_usernameTaken => 'Username is already taken';
+  String get profile_usernameTaken => 'That username is already taken.';
 
   @override
-  String get profile_usernameCheckFailed => 'Error checking username availability';
+  String get profile_usernameCheckFailed => 'We couldn\'t check whether that username is free. Try again.';
 
   @override
   String profile_feedbackSubtitle(String appName) {

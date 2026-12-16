@@ -41,7 +41,7 @@ class Ask2RevealStep extends StatelessWidget {
         children: [
           Text(label, style: text.labelLarge?.copyWith(color: colorScheme.onSurfaceVariant)),
           Gap(Spacing.xs.h),
-          Text('“$value”', style: text.titleMedium),
+          Text(loc.onboarding_ask2RevealQuote(value), style: text.titleMedium),
         ],
       ),
     );

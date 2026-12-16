@@ -11803,6 +11803,12 @@ abstract class AppLocalizations {
   /// **'You hope for more of'**
   String get onboarding_ask2RevealHope;
 
+  /// The person's own anchor answer, quoted, under the You admire / You hope for more of labels on the final Ask 2 screen. Use this language's quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'“{answer}”'**
+  String onboarding_ask2RevealQuote(String answer);
+
   /// Heading above the two suggested activities on the final Ask 2 screen.
   ///
   /// In en, this message translates to:
@@ -12022,7 +12028,7 @@ abstract class AppLocalizations {
   /// Help text under the invite card buttons.
   ///
   /// In en, this message translates to:
-  /// **'Have your partner scan this, or share the code below. To join together as couples on Attune.'**
+  /// **'Have your partner scan this code, or share the code below, so the two of you can join Attune together.'**
   String get onboarding_inviteCardHelp;
 
   /// Title once the invite has waited seven days.
@@ -12256,7 +12262,7 @@ abstract class AppLocalizations {
   /// Error snackbar when Pause is tapped but there is no active shared space.
   ///
   /// In en, this message translates to:
-  /// **'No active shared space to pause.'**
+  /// **'There is no active shared space to pause.'**
   String get settings_pauseNone;
 
   /// Settings > Your relationship: row title to resume a paused shared space.
@@ -12274,7 +12280,7 @@ abstract class AppLocalizations {
   /// Error snackbar when Resume is tapped but there is no paused shared space.
   ///
   /// In en, this message translates to:
-  /// **'No paused shared space to resume.'**
+  /// **'There is no paused shared space to resume.'**
   String get settings_resumeNone;
 
   /// Settings > Your relationship: row title to end the relationship.
@@ -12292,7 +12298,7 @@ abstract class AppLocalizations {
   /// Error snackbar when End relationship is tapped but there is no active relationship.
   ///
   /// In en, this message translates to:
-  /// **'No active relationship to end.'**
+  /// **'There is no active relationship to end.'**
   String get settings_endRelationshipNone;
 
   /// Settings > Account: row title to delete the account permanently.
@@ -14410,67 +14416,67 @@ abstract class AppLocalizations {
   /// Profile form: error when the name is empty.
   ///
   /// In en, this message translates to:
-  /// **'Name is required'**
+  /// **'Name is required.'**
   String get profile_nameRequired;
 
   /// Profile form: error when the username is empty.
   ///
   /// In en, this message translates to:
-  /// **'Username is required'**
+  /// **'Username is required.'**
   String get profile_usernameRequired;
 
   /// Profile form: error when the username contains a space.
   ///
   /// In en, this message translates to:
-  /// **'No spaces allowed'**
+  /// **'Usernames can\'t contain spaces.'**
   String get profile_usernameNoSpaces;
 
-  /// Profile form: error when the bio is too long.
+  /// Profile form: error when the bio is longer than 200 characters (200 is allowed).
   ///
   /// In en, this message translates to:
-  /// **'Bio must be less than 200 characters'**
+  /// **'Your bio can be at most 200 characters.'**
   String get profile_bioTooLong;
 
   /// Edit profile: username error when empty.
   ///
   /// In en, this message translates to:
-  /// **'Username cannot be empty'**
+  /// **'Username can\'t be empty.'**
   String get profile_usernameEmpty;
 
   /// Edit profile: username error when under 3 characters.
   ///
   /// In en, this message translates to:
-  /// **'Username must be at least 3 characters'**
+  /// **'Username must be at least 3 characters.'**
   String get profile_usernameTooShort;
 
-  /// Edit profile: username error when 30 characters or more.
+  /// Edit profile: username error when it is longer than 30 characters (30 is allowed).
   ///
   /// In en, this message translates to:
-  /// **'Username must be less than 30 characters'**
+  /// **'Username can be at most 30 characters.'**
   String get profile_usernameTooLong;
 
   /// Edit profile: username error for characters that are not allowed.
   ///
   /// In en, this message translates to:
-  /// **'Only letters, numbers, and underscores allowed'**
+  /// **'Use only letters, numbers and underscores.'**
   String get profile_usernameBadChars;
 
   /// Edit profile: username error when it starts with a number or underscore.
   ///
   /// In en, this message translates to:
-  /// **'Username cannot start with number or underscore'**
+  /// **'Username can\'t start with a number or an underscore.'**
   String get profile_usernameBadStart;
 
   /// Edit profile: username error when someone else has it.
   ///
   /// In en, this message translates to:
-  /// **'Username is already taken'**
+  /// **'That username is already taken.'**
   String get profile_usernameTaken;
 
   /// Edit profile: username error when availability could not be checked.
   ///
   /// In en, this message translates to:
-  /// **'Error checking username availability'**
+  /// **'We couldn\'t check whether that username is free. Try again.'**
   String get profile_usernameCheckFailed;
 
   /// Profile menu: subtitle of the feedback row.

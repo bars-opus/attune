@@ -13,6 +13,7 @@
 // production, the content it gates must be signed off and its marker
 // removed. A draft is marked either by "[DRAFT]" outside comments or by a
 // versioned corpus whose config_version ends in "-draft".
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,9 +25,6 @@ const _draftGates = <String, List<String>>{
   'lib/features/safety/presentation/outside_perspective_screen.dart': [
     'private_safety_check',
   ],
-  // Generated getters carry the ARB text; the [DRAFT] copy moved there with
-  // the safety self-check and outside-perspective strings (translation wave 2).
-  'lib/i10n/generated/': ['private_safety_check'],
   'supabase/migrations/20261018150100_pause_messages.sql': ['conflict_toolkit'],
   'lib/features/ai_assistant/presentation/widgets/assistant_notice_card.dart': [
     'private_safety_check',
@@ -34,6 +32,48 @@ const _draftGates = <String, List<String>>{
   // The victimisation list runs only with this flag (featureFlagEnabled).
   'supabase/functions/_shared/self_disclosure.ts': ['private_safety_check'],
 };
+
+/// ARB key prefix -> the flags that gate every screen showing that text.
+/// Translation wave 2 moved the clinician drafts from Dart into the ARB, so
+/// each draft key is gated by name (the generated Dart is derived from it).
+const _arbDraftGates = <String, List<String>>{
+  'safety_checkItem': ['private_safety_check'],
+  'safety_outside': ['private_safety_check'],
+};
+
+/// Every ARB value carrying "[DRAFT]", as "path#key" -> key.
+Map<String, String> _arbDrafts(Iterable<File> arbs) => {
+  for (final f in arbs)
+    for (final e in (jsonDecode(f.readAsStringSync()) as Map<String, dynamic>).entries)
+      if (!e.key.startsWith('@') && e.value is String && (e.value as String).contains('[DRAFT]'))
+        '${f.path}#${e.key}': e.key,
+};
+
+/// Problems for the ARB drafts: an unmapped key, or a gate seeded on.
+List<String> _arbDraftProblems(Map<String, String> drafts, Map<String, bool> flags) {
+  final problems = <String>[];
+  drafts.forEach((where, key) {
+    final gate = _arbDraftGates.entries
+        .where((e) => key.startsWith(e.key))
+        .map((e) => e.value)
+        .firstOrNull;
+    if (gate == null) {
+      problems.add('$where: [DRAFT] with no gating flag on record');
+    } else {
+      for (final flag in gate) {
+        if (flags[flag] != false) {
+          problems.add('$where: gated by $flag, seeded ${flags[flag] ?? 'nowhere'}');
+        }
+      }
+    }
+  });
+  return problems;
+}
+
+Iterable<File> _arbFiles() => _files(
+  'lib/i10n',
+  (p) => RegExp(r'(^|/)app_[a-z_]+\.arb$').hasMatch(p),
+);
 
 Iterable<File> _files(String dir, bool Function(String) keep) => Directory(dir)
     .listSync(recursive: true)
@@ -88,7 +128,8 @@ void main() {
   test('no [DRAFT] placeholder is reachable with its flag on', () {
     final flags = _seededFlags();
     final carriers = [
-      ..._files('lib', (p) => p.endsWith('.dart')),
+      // The generated localizations are derived from the ARB, checked by key below.
+      ..._files('lib', (p) => p.endsWith('.dart') && !p.startsWith('lib/i10n/generated/')),
       ..._files('supabase/functions', (p) => p.endsWith('.ts') && !p.endsWith('.test.ts')),
       ..._files('supabase/migrations', (p) => p.endsWith('.sql')),
     ].where((f) => _draftOutsideComments(f.readAsStringSync()));
@@ -108,6 +149,8 @@ void main() {
         }
       }
     }
+    final arbDrafts = _arbDrafts(_arbFiles());
+    problems.addAll(_arbDraftProblems(arbDrafts, flags));
     expect(problems, isEmpty);
     // The scanner sees what it should.
     expect(carriers.map((f) => f.path), containsAll([
@@ -115,6 +158,53 @@ void main() {
       // The second marker: a versioned draft corpus.
       'supabase/functions/_shared/self_disclosure.ts',
     ]));
+    // The safety self-check and outside-perspective drafts live in the ARB.
+    expect(arbDrafts.keys, containsAll([
+      for (final key in [
+        'safety_checkItemEmotional',
+        'safety_checkItemAfraid',
+        'safety_checkItemSexual',
+        'safety_checkItemPhysical',
+        'safety_outsideFindBody',
+        'safety_outsideStrugglingBody',
+      ])
+        'lib/i10n/app_en.arb#$key',
+    ]));
+  });
+
+  test('an ARB [DRAFT] is seen, and an ungated one is reported', () {
+    final dir = Directory.systemTemp.createTempSync('arb_draft');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final arb = File('${dir.path}/app_en.arb')
+      ..writeAsStringSync(jsonEncode({
+        'safety_checkItemNew': '[DRAFT] A gated question?',
+        '@safety_checkItemNew': {'description': 'Mentions [DRAFT] in a description only.'},
+        'planning_newThing': '[DRAFT] Ungated copy.',
+        'planning_done': 'Done',
+      }));
+    final drafts = _arbDrafts([arb]);
+    expect(drafts.values, unorderedEquals(['safety_checkItemNew', 'planning_newThing']));
+    final problems = _arbDraftProblems(drafts, {'private_safety_check': false});
+    expect(problems, hasLength(1));
+    expect(problems.single, contains('planning_newThing'));
+    expect(problems.single, contains('no gating flag'));
+    expect(
+      _arbDraftProblems(drafts, {'private_safety_check': true}),
+      contains(contains('safety_checkItemNew: gated by private_safety_check, seeded true')),
+    );
+  });
+
+  test('every translation of an English [DRAFT] keeps the marker', () {
+    final en = _arbDrafts([File('lib/i10n/app_en.arb')]).values.toSet();
+    final lost = <String>[];
+    for (final f in _arbFiles().where((f) => !f.path.endsWith('app_en.arb'))) {
+      final values = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      for (final key in en) {
+        final v = values[key];
+        if (v is String && !v.contains('[DRAFT]')) lost.add('${f.path}#$key');
+      }
+    }
+    expect(lost, isEmpty);
   });
 
   test("Spec 8's flags are seeded off", () {

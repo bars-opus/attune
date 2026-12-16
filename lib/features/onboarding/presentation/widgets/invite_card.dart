@@ -45,12 +45,8 @@ class _InviteQrSheet extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final loc = AppLocalizations.of(context)!;
-    // The card is also on flag-off screens: when the app's words aren't
-    // there (a bare host), the label is the English one.
     final spelled = invite.code.split('').join(' ');
-    final codeLabel =
-        AppLocalizations.of(context)?.flow_inviteCodeSemantics(spelled) ??
-        'Invite code $spelled'; // i18n-ignore
+    final codeLabel = loc.flow_inviteCodeSemantics(spelled);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
