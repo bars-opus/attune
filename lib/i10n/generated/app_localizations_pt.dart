@@ -6380,517 +6380,517 @@ class AppLocalizationsPt extends AppLocalizations {
   String get partnerTicks_see => 'Ver';
 
   @override
-  String get translator_registerGentle => 'Gentle (NVC)';
+  String get translator_registerGentle => 'Gentil (CNV)';
 
   @override
-  String get translator_registerPlain => 'Plain words';
+  String get translator_registerPlain => 'Palavras simples';
 
   @override
-  String get translator_close => 'Close';
+  String get translator_close => 'Fechar';
 
   @override
-  String get translator_finding => 'Finding a better way to say this...';
+  String get translator_finding => 'Procurando um jeito melhor de dizer isso...';
 
   @override
-  String get translator_findingHint => 'This usually takes a moment.';
+  String get translator_findingHint => 'Isso costuma levar um instante.';
 
   @override
-  String get translator_rewriteFailed => 'Couldn\'t rewrite. Please try again.';
+  String get translator_rewriteFailed => 'Não foi possível reescrever. Tente de novo.';
 
   @override
-  String get translator_tryAgain => 'Try again';
+  String get translator_tryAgain => 'Tentar de novo';
 
   @override
-  String get translator_whatYouWrote => 'What you wrote';
+  String get translator_whatYouWrote => 'O que você escreveu';
 
   @override
-  String get translator_oneWay => 'One way to say this';
+  String get translator_oneWay => 'Um jeito de dizer isso';
 
   @override
-  String get translator_suggestionNote => 'This rewrite is a suggestion — it may not capture your exact meaning. Trust your instinct.';
+  String get translator_suggestionNote => 'Esta reescrita é uma sugestão — pode não captar exatamente o que você quer dizer. Confie na sua intuição.';
 
   @override
-  String get translator_sendMine => 'Send mine';
+  String get translator_sendMine => 'Enviar a minha';
 
   @override
-  String get translator_sendThis => 'Send this';
+  String get translator_sendThis => 'Enviar esta';
 
   @override
-  String get translator_editThis => 'Edit this';
+  String get translator_editThis => 'Editar esta';
 
   @override
-  String get translator_helpMeSay => 'Help me say this';
+  String get translator_helpMeSay => 'Me ajude a dizer isso';
 
   @override
   String translator_underlyingNeed(String need) {
-    return 'Underlying need: $need';
+    return 'Necessidade de fundo: $need';
   }
 
   @override
-  String get translator_limitReached => 'You\'ve used the translator a lot today. Try again tomorrow.';
+  String get translator_limitReached => 'Você usou bastante o tradutor hoje. Tente de novo amanhã.';
 
   @override
-  String get translator_need_respect => 'to be heard';
+  String get translator_need_respect => 'ter a sua voz ouvida';
 
   @override
-  String get translator_need_fairness => 'to feel fairly treated';
+  String get translator_need_fairness => 'receber um tratamento justo';
 
   @override
-  String get translator_need_affection => 'to feel valued';
+  String get translator_need_affection => 'sentir que tem valor';
 
   @override
-  String get translator_need_security => 'to feel safe';
+  String get translator_need_security => 'sentir segurança';
 
   @override
-  String get translator_need_autonomy => 'to have space';
+  String get translator_need_autonomy => 'ter espaço';
 
   @override
-  String get translator_need_rest => 'for relief';
+  String get translator_need_rest => 'alívio';
 
   @override
-  String get translator_need_communal_obligation => 'to honour family and community';
+  String get translator_need_communal_obligation => 'honrar a família e a comunidade';
 
   @override
-  String get verdict_coFraming => 'This is a pattern, not a verdict on either of you. Citing it as evidence in an argument usually backfires — if you want to talk about it, ask, don\'t quote.';
+  String get verdict_coFraming => 'Isto é um padrão, não um veredicto sobre nenhum de vocês. Citar isso como prova numa discussão costuma ter o efeito contrário — se vocês quiserem conversar a respeito, perguntem, não citem.';
 
   @override
-  String get verdict_title => 'Your monthly summary';
+  String get verdict_title => 'Seu resumo mensal';
 
   @override
-  String get verdict_notEnoughBody => 'Keep using Attune at your own pace and this summary will become available when there is enough to ground it.';
+  String get verdict_notEnoughBody => 'Continue usando o Attune no seu ritmo e este resumo ficará disponível quando houver o bastante para embasá-lo.';
 
   @override
-  String get verdict_strengths => 'Strengths';
+  String get verdict_strengths => 'Pontos fortes';
 
   @override
-  String get verdict_watchAreas => 'Watch areas';
+  String get verdict_watchAreas => 'Pontos de atenção';
 
   @override
-  String get verdict_conversationStarter => 'One conversation starter';
+  String get verdict_conversationStarter => 'Uma sugestão para conversar';
 
   @override
-  String get verdict_dismiss => 'Dismiss';
+  String get verdict_dismiss => 'Dispensar';
 
   @override
-  String get verdict_notEnoughTitle => 'Not enough shared data yet';
+  String get verdict_notEnoughTitle => 'Ainda não há dados compartilhados suficientes';
 
   @override
-  String get verdict_startCheckIn => 'Start a check-in';
+  String get verdict_startCheckIn => 'Começar um check-in';
 
   @override
-  String get verdict_preparing => 'Your summary is being prepared';
+  String get verdict_preparing => 'Seu resumo está sendo preparado';
 
   @override
-  String get verdict_preparingBody => 'Check back shortly to see the patterns reflected in your shared data.';
+  String get verdict_preparingBody => 'Volte daqui a pouco para ver os padrões refletidos nos seus dados compartilhados.';
 
   @override
-  String get verdict_unavailable => 'Your summary is unavailable right now.';
+  String get verdict_unavailable => 'Seu resumo não está disponível agora.';
 
   @override
-  String get verdict_unavailableBody => 'Try again later.';
+  String get verdict_unavailableBody => 'Tente de novo mais tarde.';
 
   @override
-  String get toolkit_repair1 => 'Can we start over?';
+  String get toolkit_repair1 => 'Podemos recomeçar?';
 
   @override
-  String get toolkit_repair2 => 'I see my part in this.';
+  String get toolkit_repair2 => 'Reconheço a minha parte nisso.';
 
   @override
-  String get toolkit_repair3 => 'That came out wrong.';
+  String get toolkit_repair3 => 'Isso saiu errado.';
 
   @override
-  String get toolkit_repair4 => 'I\'m on your side, even now.';
+  String get toolkit_repair4 => 'Estou do seu lado, mesmo agora.';
 
   @override
-  String get toolkit_repair5 => 'Can we slow down?';
+  String get toolkit_repair5 => 'Podemos ir mais devagar?';
 
   @override
-  String get toolkit_repair6 => 'I need a minute, then I\'m back.';
+  String get toolkit_repair6 => 'Preciso de um minuto, depois eu volto.';
 
   @override
-  String get toolkit_apologyLine => 'A promise isn\'t a repair; an action is.';
+  String get toolkit_apologyLine => 'Uma promessa não é uma reparação; uma atitude é.';
 
   @override
-  String get toolkit_noForgivenessNote => 'An apology doesn\'t need to ask for anything back.';
+  String get toolkit_noForgivenessNote => 'Um pedido de desculpas não precisa pedir nada em troca.';
 
   @override
-  String get toolkit_selfSoothing => '[DRAFT] Do something absorbing: a walk, music, a shower. Try not to rehearse the argument.';
+  String get toolkit_selfSoothing => '[DRAFT] Faça algo que absorva você: uma caminhada, música, um banho. Tente não ficar ensaiando a discussão.';
 
   @override
-  String get toolkit_returnPrompt => 'Time to check back in';
+  String get toolkit_returnPrompt => 'Hora de retomar o contato';
 
   @override
   String toolkit_backIn(int minutes) {
-    return 'Back in about $minutes min';
+    return 'Volto em cerca de $minutes min';
   }
 
   @override
-  String get toolkit_need_respect => 'to feel respected';
+  String get toolkit_need_respect => 'de respeito';
 
   @override
-  String get toolkit_need_fairness => 'things to feel fair';
+  String get toolkit_need_fairness => 'que as coisas sejam justas';
 
   @override
-  String get toolkit_need_affection => 'to feel cared for';
+  String get toolkit_need_affection => 'de cuidado';
 
   @override
-  String get toolkit_need_security => 'to feel safe with you';
+  String get toolkit_need_security => 'de segurança com você';
 
   @override
-  String get toolkit_need_autonomy => 'some space';
+  String get toolkit_need_autonomy => 'de um pouco de espaço';
 
   @override
-  String get toolkit_need_rest => 'some rest';
+  String get toolkit_need_rest => 'de um pouco de descanso';
 
   @override
-  String get toolkit_need_communal_obligation => 'to honour my family and community';
+  String get toolkit_need_communal_obligation => 'honrar minha família e minha comunidade';
 
   @override
   String toolkit_apology_did(String did) {
-    return 'I\'m sorry I $did.';
+    return 'Sinto muito por $did.';
   }
 
   @override
   String toolkit_apology_cost(String cost) {
-    return 'I know that $cost.';
+    return 'Sei que $cost.';
   }
 
   @override
   String toolkit_apology_repair(String repair) {
-    return 'To make it right, I\'ll $repair.';
+    return 'Para consertar isso, vou $repair.';
   }
 
   @override
   String toolkit_apology_different(String different) {
-    return 'Next time, I\'ll $different.';
+    return 'Da próxima vez, vou $different.';
   }
 
   @override
   String toolkit_start_feeling(String observation, String feeling) {
-    return 'When $observation, I feel $feeling.';
+    return 'Quando $observation, eu me sinto $feeling.';
   }
 
   @override
   String toolkit_start_need(String need) {
-    return 'I need $need.';
+    return 'Preciso $need.';
   }
 
   @override
   String toolkit_start_request(String request) {
-    return 'Would you $request?';
+    return 'Você poderia $request?';
   }
 
   @override
-  String get toolkit_hm_title => 'In a hard moment';
+  String get toolkit_hm_title => 'Num momento difícil';
 
   @override
-  String get toolkit_hm_subtitle => 'Each one only fills your message text field. Nothing sends by itself.';
+  String get toolkit_hm_subtitle => 'Cada uma só preenche o campo de texto da sua mensagem. Nada é enviado sozinho.';
 
   @override
-  String get toolkit_hm_pause => 'Take a pause';
+  String get toolkit_hm_pause => 'Fazer uma pausa';
 
   @override
-  String get toolkit_hm_pauseSub => 'Step back, with a time to return';
+  String get toolkit_hm_pauseSub => 'Dê um passo para trás, com um horário para voltar';
 
   @override
-  String get toolkit_hm_repair => 'Repair';
+  String get toolkit_hm_repair => 'Reparar';
 
   @override
-  String get toolkit_hm_repairSub => 'A short line to soften things';
+  String get toolkit_hm_repairSub => 'Uma frase curta para suavizar as coisas';
 
   @override
-  String get toolkit_hm_apologise => 'Help me apologise';
+  String get toolkit_hm_apologise => 'Me ajude a pedir desculpas';
 
   @override
-  String get toolkit_hm_apologiseSub => 'In your own words';
+  String get toolkit_hm_apologiseSub => 'Com as suas próprias palavras';
 
   @override
-  String get toolkit_hm_start => 'Start a conversation';
+  String get toolkit_hm_start => 'Começar uma conversa';
 
   @override
-  String get toolkit_hm_startSub => 'What happened, how it felt, what you need';
+  String get toolkit_hm_startSub => 'O que aconteceu, como você se sentiu, do que você precisa';
 
   @override
-  String get toolkit_sendFailed => 'Couldn\'t send it. Try again.';
+  String get toolkit_sendFailed => 'Não foi possível enviar. Tente de novo.';
 
   @override
-  String get toolkit_pauseTitle => 'Take a pause';
+  String get toolkit_pauseTitle => 'Fazer uma pausa';
 
   @override
-  String get toolkit_pauseSubtitle => 'Only you see the timer.';
+  String get toolkit_pauseSubtitle => 'Só você vê o cronômetro.';
 
   @override
-  String get toolkit_send => 'Send';
+  String get toolkit_send => 'Enviar';
 
   @override
-  String get toolkit_endNow => 'End now';
+  String get toolkit_endNow => 'Encerrar agora';
 
   @override
-  String get toolkit_notNow => 'Not now';
+  String get toolkit_notNow => 'Agora não';
 
   @override
-  String get toolkit_start_subtitle => 'What happened, not who they are.';
+  String get toolkit_start_subtitle => 'O que aconteceu, não quem a pessoa é.';
 
   @override
-  String get toolkit_start_whatHappened => 'What happened';
+  String get toolkit_start_whatHappened => 'O que aconteceu';
 
   @override
-  String get toolkit_start_howFelt => 'How it felt';
+  String get toolkit_start_howFelt => 'Como foi para você';
 
   @override
-  String get toolkit_start_whatNeed => 'What I need';
+  String get toolkit_start_whatNeed => 'Do que eu preciso';
 
   @override
-  String get toolkit_start_whatAsking => 'What I am asking';
+  String get toolkit_start_whatAsking => 'O que estou pedindo';
 
   @override
-  String get toolkit_addToMessage => 'Add to message';
+  String get toolkit_addToMessage => 'Adicionar à mensagem';
 
   @override
-  String get toolkit_apology_whatDid => 'What I did';
+  String get toolkit_apology_whatDid => 'O que eu fiz';
 
   @override
-  String get toolkit_apology_whatCost => 'What it cost you';
+  String get toolkit_apology_whatCost => 'O que isso custou a você';
 
   @override
-  String get toolkit_apology_whatRepair => 'What I\'ll do to repair it';
+  String get toolkit_apology_whatRepair => 'O que farei para reparar';
 
   @override
-  String get toolkit_apology_whatDifferent => 'One thing I\'ll do differently';
+  String get toolkit_apology_whatDifferent => 'Uma coisa que farei de outro jeito';
 
   @override
-  String get toolkit_more => 'More';
+  String get toolkit_more => 'Mais';
 
   @override
-  String get toolkit_outsidePerspective => 'A trained outside perspective';
+  String get toolkit_outsidePerspective => 'Um olhar externo especializado';
 
   @override
-  String get toolkit_start_whenPrefix => 'When ';
+  String get toolkit_start_whenPrefix => 'Quando ';
 
   @override
-  String get toolkit_start_feelPrefix => 'I feel ';
+  String get toolkit_start_feelPrefix => 'Eu me sinto ';
 
   @override
-  String get toolkit_start_wouldYouPrefix => 'Would you ';
+  String get toolkit_start_wouldYouPrefix => 'Você poderia ';
 
   @override
-  String get toolkit_apology_didPrefix => 'I\'m sorry I ';
+  String get toolkit_apology_didPrefix => 'Sinto muito por ';
 
   @override
-  String get toolkit_apology_costPrefix => 'I know that ';
+  String get toolkit_apology_costPrefix => 'Sei que ';
 
   @override
-  String get toolkit_apology_repairPrefix => 'To make it right, I\'ll ';
+  String get toolkit_apology_repairPrefix => 'Para consertar isso, vou ';
 
   @override
-  String get toolkit_apology_differentPrefix => 'Next time, I\'ll ';
+  String get toolkit_apology_differentPrefix => 'Da próxima vez, vou ';
 
   @override
   String get community_vs => 'vs';
 
   @override
-  String get community_entrySubtitle => 'See what other couples are asking';
+  String get community_entrySubtitle => 'Veja o que outros casais estão perguntando';
 
   @override
-  String get community_typeThisOrThat => 'This or That';
+  String get community_typeThisOrThat => 'Isso ou Aquilo';
 
   @override
-  String get community_typeTruth => 'Truth';
+  String get community_typeTruth => 'Verdade';
 
   @override
-  String get community_typeDare => 'Dare';
+  String get community_typeDare => 'Desafio';
 
   @override
-  String get community_filterAll => 'All';
+  String get community_filterAll => 'Todas';
 
   @override
-  String get community_filterConnecting => 'Connecting';
+  String get community_filterConnecting => 'Conexão';
 
   @override
-  String get community_filterRomantic => 'Romantic';
+  String get community_filterRomantic => 'Romântica';
 
   @override
-  String get community_filterPlayful => 'Playful';
+  String get community_filterPlayful => 'Divertida';
 
   @override
-  String get community_filterSpicy => 'Spicy';
+  String get community_filterSpicy => 'Picante';
 
   @override
-  String get community_toneConnecting => '💙 Connecting';
+  String get community_toneConnecting => '💙 Conexão';
 
   @override
-  String get community_toneRomantic => '❤️ Romantic';
+  String get community_toneRomantic => '❤️ Romântica';
 
   @override
-  String get community_tonePlayful => '😄 Playful';
+  String get community_tonePlayful => '😄 Divertida';
 
   @override
-  String get community_toneSpicy => '🔥 Spicy';
+  String get community_toneSpicy => '🔥 Picante';
 
   @override
-  String get community_toneIntimate => '🌙 Intimate';
+  String get community_toneIntimate => '🌙 Íntima';
 
   @override
   String community_loadFailed(String error) {
-    return 'Failed to load community questions: $error';
+    return 'Não foi possível carregar as perguntas da comunidade: $error';
   }
 
   @override
-  String get community_title => 'Community questions';
+  String get community_title => 'Perguntas da comunidade';
 
   @override
-  String get community_search => 'Search questions...';
+  String get community_search => 'Buscar perguntas...';
 
   @override
-  String get community_emptyTitle => 'No community questions yet';
+  String get community_emptyTitle => 'Ainda não há perguntas da comunidade';
 
   @override
-  String get community_emptyBody => 'Browse our featured collection\nor share your own question.';
+  String get community_emptyBody => 'Veja nossa coleção em destaque\nou compartilhe uma pergunta sua.';
 
   @override
-  String get community_browseFeatured => 'Browse featured';
+  String get community_browseFeatured => 'Ver destaques';
 
   @override
-  String get community_createQuestion => 'Create and share a question';
+  String get community_createQuestion => 'Criar e compartilhar uma pergunta';
 
   @override
   String community_saveFailed(String error) {
-    return 'Failed to save: $error';
+    return 'Não foi possível salvar: $error';
   }
 
   @override
-  String get community_reportTitle => 'Report question';
+  String get community_reportTitle => 'Denunciar pergunta';
 
   @override
-  String get community_reportWhy => 'Why are you reporting this question?';
+  String get community_reportWhy => 'Por que você está denunciando esta pergunta?';
 
   @override
-  String get community_cancel => 'Cancel';
+  String get community_cancel => 'Cancelar';
 
   @override
-  String get community_reportThanks => 'Thank you for reporting. We will review it.';
+  String get community_reportThanks => 'Obrigado pela denúncia. Vamos analisá-la.';
 
   @override
-  String get community_reasonInappropriate => 'Inappropriate';
+  String get community_reasonInappropriate => 'Inadequada';
 
   @override
-  String get community_reasonOffensive => 'Offensive';
+  String get community_reasonOffensive => 'Ofensiva';
 
   @override
-  String get community_report => 'Report';
+  String get community_report => 'Denunciar';
 
   @override
   String community_usedTimes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count times',
-      one: '1 time',
+      other: '$count vezes',
+      one: '1 vez',
     );
-    return 'Used $_temp0';
+    return 'Usada $_temp0';
   }
 
   @override
-  String get community_saved => '✓ Saved';
+  String get community_saved => '✓ Salva';
 
   @override
-  String get community_save => 'Save →';
+  String get community_save => 'Salvar →';
 
   @override
-  String get subscriptions_couplesTitle => 'Go deeper together';
+  String get subscriptions_couplesTitle => 'Vão mais fundo juntos';
 
   @override
-  String get subscriptions_soloTitle => 'More for you';
+  String get subscriptions_soloTitle => 'Mais para você';
 
   @override
-  String get subscriptions_couplesWhat => '36 Questions, AI insights and sessions, Pulse history, more packs';
+  String get subscriptions_couplesWhat => '36 Perguntas, insights e sessões de IA, histórico do Pulse, mais pacotes';
 
   @override
   String subscriptions_couplesCovers(String couple) {
-    return 'One plan covers $couple';
+    return 'Um plano cobre $couple';
   }
 
   @override
-  String get subscriptions_soloWhat => 'Journal reflections and your own Pulse history';
+  String get subscriptions_soloWhat => 'Reflexões do diário e seu próprio histórico do Pulse';
 
   @override
   String subscriptions_soloJustYou(String couple) {
-    return 'Just for you — $couple features need Couples';
+    return 'Só para você — os recursos de $couple precisam do Couples';
   }
 
   @override
   String subscriptions_trialLine(String date) {
-    return 'You\'re on your free month until $date. Subscribing now starts your plan today.';
+    return 'Você está no mês grátis até $date. Assinar agora inicia seu plano hoje.';
   }
 
   @override
   String subscriptions_annualPrice(String price) {
-    return '$price / year';
+    return '$price / ano';
   }
 
   @override
   String subscriptions_monthlyPrice(String price) {
-    return '$price / month';
+    return '$price / mês';
   }
 
   @override
   String subscriptions_coveredBy(String name, String couple) {
-    return '$name already covers $couple.';
+    return 'O plano de $name já cobre $couple.';
   }
 
   @override
-  String get subscriptions_upgradeLine => 'Your Solo time left counts toward it.';
+  String get subscriptions_upgradeLine => 'O tempo que resta do seu Solo conta para ele.';
 
   @override
-  String get subscriptions_unavailable => 'Plans aren\'t available on this build.';
+  String get subscriptions_unavailable => 'Os planos não estão disponíveis nesta versão.';
 
   @override
-  String get subscriptions_loadFailed => 'Plans couldn\'t load. Try again in a moment.';
+  String get subscriptions_loadFailed => 'Não foi possível carregar os planos. Tente de novo em instantes.';
 
   @override
-  String get subscriptions_retry => 'Try again';
+  String get subscriptions_retry => 'Tentar de novo';
 
   @override
-  String get subscriptions_restore => 'Restore purchases';
+  String get subscriptions_restore => 'Restaurar compras';
 
   @override
-  String get subscriptions_terms => 'Terms';
+  String get subscriptions_terms => 'Termos';
 
   @override
-  String get subscriptions_privacy => 'Privacy';
+  String get subscriptions_privacy => 'Privacidade';
 
   @override
-  String get subscriptions_purchased => 'You\'re all set.';
+  String get subscriptions_purchased => 'Tudo certo.';
 
   @override
-  String get subscriptions_pending => 'We\'ll unlock it as soon as the store confirms.';
+  String get subscriptions_pending => 'Vamos liberar assim que a loja confirmar.';
 
   @override
-  String get subscriptions_failed => 'That didn\'t go through. If you were charged, it will show here shortly.';
+  String get subscriptions_failed => 'Isso não foi concluído. Se houve cobrança, ela aparecerá aqui em breve.';
 
   @override
-  String get subscriptions_restored => 'Restored.';
+  String get subscriptions_restored => 'Restaurado.';
 
   @override
-  String get subscriptions_nothingToRestore => 'No purchases found for this account.';
+  String get subscriptions_nothingToRestore => 'Nenhuma compra encontrada para esta conta.';
 
   @override
-  String get subscriptions_restoreFailed => 'Couldn\'t restore right now. Try again in a moment.';
+  String get subscriptions_restoreFailed => 'Não foi possível restaurar agora. Tente de novo em instantes.';
 
   @override
-  String get subscriptions_alreadyHaveCouples => 'You already have Couples.';
+  String get subscriptions_alreadyHaveCouples => 'Você já tem o Couples.';
 
   @override
-  String get subscriptions_alreadyHaveSolo => 'You already have Solo.';
+  String get subscriptions_alreadyHaveSolo => 'Você já tem o Solo.';
 
   @override
   String subscriptions_otherStorePlay(String plan) {
-    return 'Your $plan plan is billed by Google Play. Cancel it there so you don\'t pay for both.';
+    return 'Seu plano $plan é cobrado pelo Google Play. Cancele-o lá para não pagar pelos dois.';
   }
 
   @override
   String subscriptions_otherStoreApple(String plan) {
-    return 'Your $plan plan is billed by the App Store. Cancel it there so you don\'t pay for both.';
+    return 'Seu plano $plan é cobrado pela App Store. Cancele-o lá para não pagar pelos dois.';
   }
 
   @override
@@ -6900,590 +6900,590 @@ class AppLocalizationsPt extends AppLocalizations {
   String get subscriptions_planSolo => 'Solo';
 
   @override
-  String get subscriptions_planFree => 'Free';
+  String get subscriptions_planFree => 'Grátis';
 
   @override
   String get subscriptions_plusName => 'Plus';
 
   @override
   String subscriptions_plusFeature(String feature) {
-    return '$feature, Plus feature';
+    return '$feature, recurso do Plus';
   }
 
   @override
-  String get subscriptions_partOfPlus => 'This is part of Plus.';
+  String get subscriptions_partOfPlus => 'Isto faz parte do Plus.';
 
   @override
-  String get subscriptions_yourPartner => 'Your partner';
+  String get subscriptions_yourPartner => 'Seu parceiro';
 
   @override
-  String get subscriptions_yourPartnerLower => 'your partner';
+  String get subscriptions_yourPartnerLower => 'seu parceiro';
 
   @override
   String subscriptions_rowTrial(String date) {
-    return 'Couples — free month until $date';
+    return 'Couples — mês grátis até $date';
   }
 
   @override
   String subscriptions_rowCovered(String name) {
-    return 'Couples — covered by $name';
+    return 'Couples — coberto por $name';
   }
 
   @override
-  String get subscriptions_paymentProblem => 'There\'s a problem with your payment. Your plan stays on while the store retries.';
+  String get subscriptions_paymentProblem => 'Há um problema com o seu pagamento. Seu plano continua ativo enquanto a loja tenta de novo.';
 
   @override
   String subscriptions_redundant(String partner, String couple) {
-    return '$partner\'s plan already covers $couple, so yours isn\'t needed right now. Attune can\'t cancel it for you — you can in your store settings. The time already paid can\'t be refunded by Attune.';
+    return 'O plano de $partner já cobre $couple, então o seu não é necessário agora. O Attune não pode cancelá-lo por você — isso pode ser feito nas configurações da loja. O tempo já pago não pode ser reembolsado pelo Attune.';
   }
 
   @override
   String subscriptions_partnerCovers(String partner, String couple) {
-    return '$partner\'s plan covers $couple.';
+    return 'O plano de $partner cobre $couple.';
   }
 
   @override
   String subscriptions_planYearly(String plan) {
-    return '$plan — yearly';
+    return '$plan — anual';
   }
 
   @override
   String subscriptions_planMonthly(String plan) {
-    return '$plan — monthly';
+    return '$plan — mensal';
   }
 
   @override
   String subscriptions_renewsOn(String date) {
-    return 'Renews on $date';
+    return 'Renova em $date';
   }
 
   @override
   String subscriptions_endsOn(String date) {
-    return 'Ends on $date';
+    return 'Termina em $date';
   }
 
   @override
-  String get subscriptions_couplesForTwo => 'Your Couples plan is for two. You can switch to Solo or cancel in your store settings.';
+  String get subscriptions_couplesForTwo => 'Seu plano Couples é para duas pessoas. Você pode mudar para o Solo ou cancelar nas configurações da loja.';
 
   @override
   String subscriptions_freeMonthUntil(String date) {
-    return 'Your free month runs until $date.';
+    return 'Seu mês grátis vai até $date.';
   }
 
   @override
-  String get subscriptions_onFree => 'You\'re on the free plan.';
+  String get subscriptions_onFree => 'Você está no plano grátis.';
 
   @override
-  String get subscriptions_paused => 'Paused — your plan is still active.';
+  String get subscriptions_paused => 'Em pausa — seu plano continua ativo.';
 
   @override
-  String get subscriptions_plan => 'Plan';
+  String get subscriptions_plan => 'Plano';
 
   @override
   String subscriptions_deleteNotice(String plan) {
-    return 'Deleting your account doesn\'t cancel your $plan plan — the store keeps charging until you cancel it.';
+    return 'Excluir sua conta não cancela o seu plano $plan — a loja continua cobrando até você cancelá-lo.';
   }
 
   @override
-  String get subscriptions_manage => 'Manage subscription';
+  String get subscriptions_manage => 'Gerenciar assinatura';
 
   @override
-  String get subscriptions_manageGooglePlay => 'Manage in Google Play';
+  String get subscriptions_manageGooglePlay => 'Gerenciar no Google Play';
 
   @override
-  String get subscriptions_manageAppStore => 'Manage in the App Store';
+  String get subscriptions_manageAppStore => 'Gerenciar na App Store';
 
   @override
-  String get subscriptions_switchToSolo => 'Switch to Solo';
+  String get subscriptions_switchToSolo => 'Mudar para o Solo';
 
   @override
-  String get subscriptions_seePlans => 'See plans';
+  String get subscriptions_seePlans => 'Ver planos';
 
   @override
-  String get subscriptions_loadingPlan => 'Loading your plan';
+  String get subscriptions_loadingPlan => 'Carregando seu plano';
 
   @override
-  String get subscriptions_loadingPlans => 'Loading plans';
+  String get subscriptions_loadingPlans => 'Carregando planos';
 
   @override
-  String get subscriptions_seeSolo => 'See Solo';
+  String get subscriptions_seeSolo => 'Ver o Solo';
 
   @override
-  String get subscriptions_manageYourPlan => 'Manage your plan';
+  String get subscriptions_manageYourPlan => 'Gerenciar seu plano';
 
   @override
-  String get subscriptions_dismiss => 'Dismiss';
+  String get subscriptions_dismiss => 'Dispensar';
 
   @override
-  String get help_signing_in_title => 'Signing in';
+  String get help_signing_in_title => 'Entrar na conta';
 
   @override
-  String get help_signing_in_subtitle => 'Codes, numbers and being signed out';
+  String get help_signing_in_subtitle => 'Códigos, números e sessão encerrada';
 
   @override
-  String get help_signing_in_q1 => 'My code hasn\'t arrived';
+  String get help_signing_in_q1 => 'Meu código não chegou';
 
   @override
-  String get help_signing_in_a1 => 'Check that the country and number are right, and that your phone has signal. When the countdown ends, tap \"Send a new code\". If WhatsApp is offered for your number, you can have the code sent there instead.';
+  String get help_signing_in_a1 => 'Confira se o país e o número estão certos e se o celular tem sinal. Quando a contagem terminar, toque em \"Enviar um novo código\". Se o WhatsApp for oferecido para o seu número, você pode receber o código por lá.';
 
   @override
-  String get help_signing_in_q2 => 'It says my code is wrong';
+  String get help_signing_in_q2 => 'Diz que meu código está errado';
 
   @override
-  String get help_signing_in_a2 => 'Use the newest code: asking for a new one replaces the one before. Check the number above the boxes too; \"Wrong number? Change it\" is under them.';
+  String get help_signing_in_a2 => 'Use o código mais recente: pedir um novo substitui o anterior. Confira também o número acima das caixas; \"Número errado? Mude aqui\" fica logo abaixo delas.';
 
   @override
-  String get help_signing_in_q3 => 'I\'ve changed my phone number';
+  String get help_signing_in_q3 => 'Mudei meu número de telefone';
 
   @override
-  String get help_signing_in_a3 => 'You sign in with the number your account has, so contact support before you lose the old one if you can. We\'ll need to be sure the account is yours, and a date of birth on its own is never enough.';
+  String get help_signing_in_a3 => 'Você entra com o número que a sua conta tem, então fale com o suporte antes de perder o número antigo, se puder. Precisaremos ter certeza de que a conta é sua, e só a data de nascimento nunca basta.';
 
   @override
-  String get help_signing_in_q4 => 'Why was I signed out?';
+  String get help_signing_in_q4 => 'Por que saí da conta?';
 
   @override
-  String get help_signing_in_a4 => 'Your session may have ended, or the phone may have been signed out from another one (\"Where you\'re signed in\"). Sign in with the same number and your account is as you left it.';
+  String get help_signing_in_a4 => 'Sua sessão pode ter terminado, ou o celular pode ter sido desconectado a partir de outro (\"Onde você está conectado\"). Entre com o mesmo número e sua conta estará como você a deixou.';
 
   @override
-  String get help_signing_in_q5 => 'It says my account is on hold';
+  String get help_signing_in_q5 => 'Diz que minha conta está em espera';
 
   @override
-  String get help_signing_in_a5 => 'Sometimes we need to check an account before it can be used. If you think it\'s a mistake, contact support. A held account can still download its data or be deleted.';
+  String get help_signing_in_a5 => 'Às vezes precisamos verificar uma conta antes que ela possa ser usada. Se você acha que é um engano, fale com o suporte. Uma conta em espera ainda pode baixar seus dados ou ser excluída.';
 
   @override
-  String get help_signing_in_q6 => 'It says Attune is for adults, but I am one';
+  String get help_signing_in_q6 => 'Diz que o Attune é para adultos, mas tenho mais de 18 anos';
 
   @override
-  String get help_signing_in_a6 => 'Attune is for people of 18 and over. If you entered the wrong date of birth, contact support.';
+  String get help_signing_in_a6 => 'O Attune é para pessoas com 18 anos ou mais. Se você informou a data de nascimento errada, fale com o suporte.';
 
   @override
-  String get help_account_title => 'Your account';
+  String get help_account_title => 'Sua conta';
 
   @override
-  String get help_account_subtitle => 'Your details, a break, or leaving';
+  String get help_account_subtitle => 'Seus dados, uma pausa ou a saída';
 
   @override
-  String get help_account_q1 => 'How do I change my name or photo?';
+  String get help_account_q1 => 'Como mudo meu nome ou minha foto?';
 
   @override
-  String get help_account_a1 => 'Settings, then your profile.';
+  String get help_account_a1 => 'Configurações, depois seu perfil.';
 
   @override
-  String get help_account_q2 => 'My date of birth is wrong';
+  String get help_account_q2 => 'Minha data de nascimento está errada';
 
   @override
-  String get help_account_a2 => 'Settings, then Date of birth. You can fix it once, in the first days after you join; after that, contact support. Other people only ever see your age.';
+  String get help_account_a2 => 'Configurações, depois Data de nascimento. Você pode corrigi-la uma vez, nos primeiros dias depois de entrar; depois disso, fale com o suporte. As outras pessoas só veem a sua idade.';
 
   @override
-  String get help_account_q3 => 'Can I take a break without deleting my account?';
+  String get help_account_q3 => 'Posso fazer uma pausa sem excluir minha conta?';
 
   @override
-  String get help_account_a3 => 'Yes. You can pause a shared space, log out, or turn off chat notifications. None of these delete anything.';
+  String get help_account_a3 => 'Sim. Você pode pausar um espaço compartilhado, sair da conta ou desativar as notificações da conversa. Nenhuma dessas ações exclui nada.';
 
   @override
-  String get help_account_q4 => 'How do I delete my account?';
+  String get help_account_q4 => 'Como excluo minha conta?';
 
   @override
-  String get help_account_a4 => 'Settings, at the bottom: Delete account. It\'s permanent, so download your data first if you\'d like a copy.';
+  String get help_account_a4 => 'Configurações, no final: Excluir conta. A exclusão é permanente, então baixe seus dados antes se quiser uma cópia.';
 
   @override
-  String get help_partner_title => 'Linking with your partner';
+  String get help_partner_title => 'Vincular ao seu parceiro';
 
   @override
-  String get help_partner_subtitle => 'Invites and codes';
+  String get help_partner_subtitle => 'Convites e códigos';
 
   @override
-  String get help_partner_q1 => 'How do I invite my partner?';
+  String get help_partner_q1 => 'Como convido meu parceiro?';
 
   @override
-  String get help_partner_a1 => 'Open the Chat tab and share your invite link or code. When they join with it, your private space opens.';
+  String get help_partner_a1 => 'Abra a aba Conversa e compartilhe seu link ou código de convite. Quando a pessoa entrar com ele, seu espaço privado se abre.';
 
   @override
-  String get help_partner_q2 => 'My partner\'s code doesn\'t work';
+  String get help_partner_q2 => 'O código do meu parceiro não funciona';
 
   @override
-  String get help_partner_a2 => 'Codes have 6 letters and numbers. Check it with the person who sent it. A code stops working once it has been used or has run out, so ask them for a new one.';
+  String get help_partner_a2 => 'Os códigos têm 6 letras e números. Confira com quem o enviou. Um código deixa de funcionar depois de usado ou de expirar, então peça um novo.';
 
   @override
-  String get help_partner_q3 => 'My partner joined but I still see the invite';
+  String get help_partner_q3 => 'Meu parceiro entrou, mas ainda vejo o convite';
 
   @override
-  String get help_partner_a3 => 'Close Attune fully and open it again with an internet connection. If it still shows the invite, check that they used your newest code.';
+  String get help_partner_a3 => 'Feche o Attune por completo e abra de novo com conexão à internet. Se o convite ainda aparecer, confira se a pessoa usou o seu código mais recente.';
 
   @override
-  String get help_chat_title => 'Chat and messages';
+  String get help_chat_title => 'Conversa e mensagens';
 
   @override
-  String get help_chat_subtitle => 'Sending, reading and privacy in your chat';
+  String get help_chat_subtitle => 'Enviar, ler e privacidade na sua conversa';
 
   @override
-  String get help_notifications_title => 'Notifications';
+  String get help_notifications_title => 'Notificações';
 
   @override
-  String get help_notifications_subtitle => 'Getting them, and what they say';
+  String get help_notifications_subtitle => 'Como recebê-las e o que dizem';
 
   @override
-  String get help_notifications_q1 => 'I\'m not getting notifications';
+  String get help_notifications_q1 => 'Não estou recebendo notificações';
 
   @override
-  String get help_notifications_a1 => 'Open Settings, then Notifications. Check that they are on for this phone and that chat notifications are on. A focus mode or battery saver on your phone can also hold them back.';
+  String get help_notifications_a1 => 'Abra Configurações, depois Notificações. Confira se elas estão ativadas para este celular e se as notificações da conversa estão ativadas. Um modo de foco ou a economia de bateria do celular também podem segurá-las.';
 
   @override
-  String get help_notifications_q2 => 'Can a notification show what my partner wrote?';
+  String get help_notifications_q2 => 'Uma notificação pode mostrar o que meu parceiro escreveu?';
 
   @override
-  String get help_notifications_a2 => 'Only if you turn on \"Show message previews\" in Settings, then Notifications. Otherwise it says only that there is a new message.';
+  String get help_notifications_a2 => 'Só se você ativar \"Mostrar prévias das mensagens\" em Configurações, depois Notificações. Caso contrário, ela diz apenas que há uma nova mensagem.';
 
   @override
-  String get help_privacy_title => 'Privacy and safety';
+  String get help_privacy_title => 'Privacidade e segurança';
 
   @override
-  String get help_privacy_subtitle => 'Who sees what, and staying safe';
+  String get help_privacy_subtitle => 'Quem vê o quê e como se manter em segurança';
 
   @override
-  String get help_dating_title => 'Dating';
+  String get help_dating_title => 'Encontros';
 
   @override
-  String get help_dating_subtitle => 'Introductions, matches and your profile';
+  String get help_dating_subtitle => 'Apresentações, matches e seu perfil';
 
   @override
-  String get help_together_title => 'Plans, journal and games';
+  String get help_together_title => 'Planejamento, diário e jogos';
 
   @override
-  String get help_together_subtitle => 'The things you do together';
+  String get help_together_subtitle => 'O que vocês fazem juntos';
 
   @override
-  String get help_yourself_title => 'Just for you';
+  String get help_yourself_title => 'Só para você';
 
   @override
-  String get help_yourself_subtitle => 'Your journal, quizzes and Healing';
+  String get help_yourself_subtitle => 'Seu diário, quizzes e Cura';
 
   @override
-  String get help_not_working_title => 'Something isn\'t working';
+  String get help_not_working_title => 'Algo não está funcionando';
 
   @override
-  String get help_not_working_subtitle => 'Slow, stuck or not loading';
+  String get help_not_working_subtitle => 'Lento, travado ou sem carregar';
 
   @override
-  String get help_not_working_q1 => 'A screen is stuck or will not load';
+  String get help_not_working_q1 => 'Uma tela travou ou não carrega';
 
   @override
-  String get help_not_working_a1 => 'Check your internet, then close Attune fully and open it again. Make sure you have the newest version.';
+  String get help_not_working_a1 => 'Verifique sua internet, depois feche o Attune por completo e abra de novo. Confira se você tem a versão mais recente.';
 
   @override
-  String get help_not_working_q2 => 'Will I lose anything if I reinstall?';
+  String get help_not_working_q2 => 'Vou perder alguma coisa se reinstalar?';
 
   @override
-  String get help_not_working_a2 => 'What is already sent or saved is kept with your account. Drafts and anything still waiting to send on that phone can be lost, so let them finish first.';
+  String get help_not_working_a2 => 'O que já foi enviado ou salvo fica guardado com a sua conta. Rascunhos e qualquer coisa ainda esperando para ser enviada naquele celular podem se perder, então deixe terminar primeiro.';
 
   @override
-  String get help_not_working_q3 => 'How do I report a problem?';
+  String get help_not_working_q3 => 'Como informo um problema?';
 
   @override
-  String get help_not_working_a3 => 'Settings, then Send feedback, and choose \"Write to us\". Tell us what you did and what happened.';
+  String get help_not_working_a3 => 'Configurações, depois Enviar feedback, e escolha \"Escreva para nós\". Conte o que você fez e o que aconteceu.';
 
   @override
-  String get help_survey_working_veryWell => 'Very well';
+  String get help_survey_working_veryWell => 'Muito bem';
 
   @override
-  String get help_survey_working_well => 'Well';
+  String get help_survey_working_well => 'Bem';
 
   @override
-  String get help_survey_working_okay => 'It\'s okay';
+  String get help_survey_working_okay => 'Está razoável';
 
   @override
-  String get help_survey_working_notWell => 'Not very well';
+  String get help_survey_working_notWell => 'Não muito bem';
 
   @override
-  String get help_survey_working_badly => 'Badly';
+  String get help_survey_working_badly => 'Mal';
 
   @override
-  String get help_survey_withoutIt_very => 'Very disappointed';
+  String get help_survey_withoutIt_very => 'Sentiria muita decepção';
 
   @override
-  String get help_survey_withoutIt_somewhat => 'A little disappointed';
+  String get help_survey_withoutIt_somewhat => 'Sentiria um pouco de decepção';
 
   @override
-  String get help_survey_withoutIt_not => 'I wouldn\'t mind';
+  String get help_survey_withoutIt_not => 'Não me importaria';
 
   @override
-  String get help_survey_feature_chat => 'Chat';
+  String get help_survey_feature_chat => 'Conversa';
 
   @override
   String get help_survey_feature_stories => 'Stories';
 
   @override
-  String get help_survey_feature_plans => 'Calendar and reminders';
+  String get help_survey_feature_plans => 'Calendário e lembretes';
 
   @override
-  String get help_survey_feature_couplesJournal => 'Couples journal';
+  String get help_survey_feature_couplesJournal => 'Diário do casal';
 
   @override
-  String get help_survey_feature_map => 'Map';
+  String get help_survey_feature_map => 'Mapa';
 
   @override
-  String get help_survey_feature_games => 'Games';
+  String get help_survey_feature_games => 'Jogos';
 
   @override
   String get help_survey_feature_pulse => 'Pulse';
 
   @override
-  String get help_survey_feature_aiHelp => 'Ask Attune';
+  String get help_survey_feature_aiHelp => 'Pergunte ao Attune';
 
   @override
-  String get help_survey_feature_dating => 'Dating';
+  String get help_survey_feature_dating => 'Encontros';
 
   @override
   String get help_survey_feature_quizzes => 'Quizzes';
 
   @override
-  String get help_survey_feature_reflection => 'Reflection journal';
+  String get help_survey_feature_reflection => 'Diário de reflexão';
 
   @override
-  String get help_survey_feature_healing => 'Healing';
+  String get help_survey_feature_healing => 'Cura';
 
   @override
-  String get help_survey_feature_opinions => 'Opinions';
+  String get help_survey_feature_opinions => 'Opiniões';
 
   @override
-  String get help_survey_feature_other => 'Something else';
+  String get help_survey_feature_other => 'Outra coisa';
 
   @override
-  String get help_survey_why_hardToFind => 'It\'s hard to find';
+  String get help_survey_why_hardToFind => 'É difícil de encontrar';
 
   @override
-  String get help_survey_why_confusing => 'It\'s confusing';
+  String get help_survey_why_confusing => 'É confuso';
 
   @override
-  String get help_survey_why_slowOrBroken => 'It\'s slow, or doesn\'t work';
+  String get help_survey_why_slowOrBroken => 'É lento ou não funciona';
 
   @override
-  String get help_survey_why_notNeeded => 'I don\'t need it';
+  String get help_survey_why_notNeeded => 'Não preciso disso';
 
   @override
-  String get help_survey_why_uncomfortable => 'It makes me uncomfortable';
+  String get help_survey_why_uncomfortable => 'Me deixa desconfortável';
 
   @override
-  String get help_survey_why_missing => 'It\'s missing something';
+  String get help_survey_why_missing => 'Falta alguma coisa';
 
   @override
-  String get help_feedback_notRead => 'Feedback isn\'t read straight away. If you need help now, open support.';
+  String get help_feedback_notRead => 'Os comentários não são lidos na hora. Se precisar de ajuda agora, abra o suporte.';
 
   @override
-  String get help_feedback_thanksLine => 'Thank you. A person on our team reads every one.';
+  String get help_feedback_thanksLine => 'Obrigado. Uma pessoa da nossa equipe lê cada um.';
 
   @override
-  String get help_feedback_writeHint => 'Please leave out private messages and other people\'s details. We can\'t reply from here; for an answer, use Help.';
+  String get help_feedback_writeHint => 'Não inclua mensagens privadas nem dados de outras pessoas. Não podemos responder por aqui; para obter uma resposta, use a Ajuda.';
 
   @override
-  String get help_survey_it => 'it';
+  String get help_survey_it => 'isso';
 
   @override
   String help_survey_q_leastWhy(String feature) {
-    return 'What puts you off $feature?';
+    return 'O que incomoda você sobre $feature?';
   }
 
   @override
   String help_survey_questionOf(int number, int total, String title) {
-    return 'Question $number of $total. $title';
+    return 'Pergunta $number de $total. $title';
   }
 
   @override
   String help_survey_chooseUpTo(int count) {
-    return 'Choose up to $count.';
+    return 'Escolha até $count.';
   }
 
   @override
   String help_survey_outOf10(int number) {
-    return '$number out of 10';
+    return '$number de 10';
   }
 
   @override
-  String get help_feedback_notInStore => 'Attune isn\'t in the store yet. Thank you for wanting to rate it.';
+  String get help_feedback_notInStore => 'O Attune ainda não está na loja. Obrigado por querer avaliá-lo.';
 
   @override
-  String get help_feedback_rate => 'Rate Attune';
+  String get help_feedback_rate => 'Avalie o Attune';
 
   @override
-  String get help_feedback_rateSub => 'In the App Store or Google Play';
+  String get help_feedback_rateSub => 'Na App Store ou no Google Play';
 
   @override
-  String get help_feedback_survey => 'Take a short survey';
+  String get help_feedback_survey => 'Responder a uma pesquisa rápida';
 
   @override
-  String get help_feedback_surveySub => 'About two minutes, and you can skip anything';
+  String get help_feedback_surveySub => 'Cerca de dois minutos, e você pode pular qualquer pergunta';
 
   @override
-  String get help_feedback_write => 'Write to us';
+  String get help_feedback_write => 'Escreva para nós';
 
   @override
-  String get help_feedback_writeSub => 'A suggestion, or something that went wrong';
+  String get help_feedback_writeSub => 'Uma sugestão ou algo que deu errado';
 
   @override
-  String get help_feedback_title => 'Send feedback';
+  String get help_feedback_title => 'Enviar feedback';
 
   @override
-  String get help_feedback_openSupport => 'Open support';
+  String get help_feedback_openSupport => 'Abrir o suporte';
 
   @override
-  String get help_feedback_limit => 'You\'ve sent a lot today. Please try again tomorrow.';
+  String get help_feedback_limit => 'Você enviou bastante hoje. Tente de novo amanhã.';
 
   @override
-  String get help_feedback_invalid => 'We couldn\'t send that. Try writing it differently.';
+  String get help_feedback_invalid => 'Não foi possível enviar isso. Tente escrever de outro jeito.';
 
   @override
-  String get help_feedback_failed => 'We couldn\'t send that. Check your connection and try again.';
+  String get help_feedback_failed => 'Não foi possível enviar isso. Verifique sua conexão e tente de novo.';
 
   @override
-  String get help_feedback_thanks => 'Thank you';
+  String get help_feedback_thanks => 'Obrigado';
 
   @override
-  String get help_feedback_thanksBody => 'A person on our team reads every one.';
+  String get help_feedback_thanksBody => 'Uma pessoa da nossa equipe lê cada um.';
 
   @override
-  String get help_done => 'Done';
+  String get help_done => 'Pronto';
 
   @override
-  String get help_feedback_pictureTooBig => 'That picture is too big. Try another.';
+  String get help_feedback_pictureTooBig => 'Essa imagem é grande demais. Tente outra.';
 
   @override
-  String get help_feedback_hintSuggestion => 'What would make Attune better?';
+  String get help_feedback_hintSuggestion => 'O que tornaria o Attune melhor?';
 
   @override
-  String get help_feedback_hintProblem => 'What did you do, and what happened?';
+  String get help_feedback_hintProblem => 'O que você fez e o que aconteceu?';
 
   @override
-  String get help_tooLong => 'That\'s a little long. Please shorten it.';
+  String get help_tooLong => 'Está um pouco longo. Encurte, por favor.';
 
   @override
-  String get help_feedback_kindSuggestion => 'A suggestion';
+  String get help_feedback_kindSuggestion => 'Uma sugestão';
 
   @override
-  String get help_feedback_kindProblem => 'Something went wrong';
+  String get help_feedback_kindProblem => 'Algo deu errado';
 
   @override
-  String get help_send => 'Send';
+  String get help_send => 'Enviar';
 
   @override
-  String get help_feedback_screenshotHint => 'Optional. Leave out private messages; we delete it after 90 days.';
+  String get help_feedback_screenshotHint => 'Opcional. Não inclua mensagens privadas; vamos apagá-la após 90 dias.';
 
   @override
-  String get help_feedback_addScreenshot => 'Add a screenshot';
+  String get help_feedback_addScreenshot => 'Adicionar uma captura de tela';
 
   @override
-  String get help_feedback_screenshotAdded => 'Screenshot added';
+  String get help_feedback_screenshotAdded => 'Captura de tela adicionada';
 
   @override
-  String get help_feedback_yourScreenshot => 'Your screenshot';
+  String get help_feedback_yourScreenshot => 'Sua captura de tela';
 
   @override
-  String get help_feedback_remove => 'Remove';
+  String get help_feedback_remove => 'Remover';
 
   @override
-  String get help_title => 'Help';
+  String get help_title => 'Ajuda';
 
   @override
-  String get help_search => 'What do you need help with?';
+  String get help_search => 'Com o que você precisa de ajuda?';
 
   @override
-  String get help_noAnswers => 'No answers for that';
+  String get help_noAnswers => 'Nenhuma resposta para isso';
 
   @override
-  String get help_noAnswersBody => 'Try other words, or ask us.';
+  String get help_noAnswersBody => 'Tente outras palavras ou pergunte a nós.';
 
   @override
-  String get help_stillNeed => 'Still need help?';
+  String get help_stillNeed => 'Ainda precisa de ajuda?';
 
   @override
-  String get help_emailUs => 'Email us and a person will answer.';
+  String get help_emailUs => 'Envie um e-mail e uma pessoa vai responder.';
 
   @override
-  String get help_survey_answerOne => 'Answer at least one question to send it.';
+  String get help_survey_answerOne => 'Responda a pelo menos uma pergunta para enviar.';
 
   @override
-  String get help_survey_leaveTitle => 'Leave the survey?';
+  String get help_survey_leaveTitle => 'Sair da pesquisa?';
 
   @override
-  String get help_survey_leaveBody => 'Your answers won\'t be sent.';
+  String get help_survey_leaveBody => 'Suas respostas não serão enviadas.';
 
   @override
-  String get help_survey_leave => 'Leave';
+  String get help_survey_leave => 'Sair';
 
   @override
-  String get help_survey_keepGoing => 'Keep going';
+  String get help_survey_keepGoing => 'Continuar';
 
   @override
-  String get help_survey_q_working => 'How is Attune working for you?';
+  String get help_survey_q_working => 'Como o Attune está funcionando para você?';
 
   @override
-  String get help_survey_q_withoutIt => 'How would you feel if you could no longer use Attune?';
+  String get help_survey_q_withoutIt => 'Como você se sentiria se não pudesse mais usar o Attune?';
 
   @override
-  String get help_survey_q_usesMost => 'What do you use most?';
+  String get help_survey_q_usesMost => 'O que você mais usa?';
 
   @override
-  String get help_survey_q_likesLeast => 'What do you like least?';
+  String get help_survey_q_likesLeast => 'Do que você menos gosta?';
 
   @override
-  String get help_survey_q_improve => 'What needs the most improvement?';
+  String get help_survey_q_improve => 'O que mais precisa melhorar?';
 
   @override
-  String get help_survey_q_improveHow => 'How could we make it better?';
+  String get help_survey_q_improveHow => 'Como poderíamos melhorar?';
 
   @override
-  String get help_survey_q_addFeature => 'Is there anything you\'d add to Attune?';
+  String get help_survey_q_addFeature => 'Há algo que você adicionaria ao Attune?';
 
   @override
-  String get help_survey_q_recommend => 'How likely are you to recommend Attune to someone you trust?';
+  String get help_survey_q_recommend => 'Qual a probabilidade de você recomendar o Attune a alguém de confiança?';
 
   @override
-  String get help_survey_q_anythingElse => 'Anything else you want us to know?';
+  String get help_survey_q_anythingElse => 'Mais alguma coisa que queira nos contar?';
 
   @override
-  String get help_survey_chooseAny => 'Choose any that fit.';
+  String get help_survey_chooseAny => 'Escolha as que se aplicam.';
 
   @override
-  String get help_survey_scaleHint => '0 is not at all likely, 10 is very likely.';
+  String get help_survey_scaleHint => '0 é nada provável, 10 é muito provável.';
 
   @override
-  String get help_survey_leaveOutPrivate => 'Please leave out private messages and names.';
+  String get help_survey_leaveOutPrivate => 'Não inclua mensagens privadas nem nomes.';
 
   @override
-  String get help_survey_nothing => 'Nothing, I like it all';
+  String get help_survey_nothing => 'Nada, gosto de tudo';
 
   @override
-  String get help_survey_ownWords => 'In your own words';
+  String get help_survey_ownWords => 'Com as suas palavras';
 
   @override
-  String get help_survey_leaveTooltip => 'Leave the survey';
+  String get help_survey_leaveTooltip => 'Sair da pesquisa';
 
   @override
-  String get help_continue => 'Continue';
+  String get help_continue => 'Continuar';
 
   @override
-  String get help_skip => 'Skip';
+  String get help_skip => 'Pular';
 
   @override
-  String get location_for15Minutes => 'For 15 minutes';
+  String get location_for15Minutes => 'Por 15 minutos';
 
   @override
-  String get location_for1Hour => 'For 1 hour';
+  String get location_for1Hour => 'Por 1 hora';
 
   @override
-  String get location_for8Hours => 'For 8 hours';
+  String get location_for8Hours => 'Por 8 horas';
 
   @override
-  String get location_updatedJustNow => 'Updated just now';
+  String get location_updatedJustNow => 'Atualizado agora';
 
   @override
   String location_updatedMinutesAgo(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes ago',
-      one: '1 minute ago',
+      other: 'há $minutes minutos',
+      one: 'há 1 minuto',
     );
-    return 'Updated $_temp0';
+    return 'Atualizado $_temp0';
   }
 
   @override
@@ -7491,69 +7491,69 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours ago',
-      one: '1 hour ago',
+      other: 'há $hours horas',
+      one: 'há 1 hora',
     );
-    return 'Updated $_temp0';
+    return 'Atualizado $_temp0';
   }
 
   @override
   String location_stopFailed(String time) {
-    return 'Attune couldn\'t reach the internet to stop sharing. Your partner may still see your last location until you\'re back online. Sharing stops then, or at $time at the latest.';
+    return 'O Attune não conseguiu acessar a internet para parar o compartilhamento. Seu parceiro pode continuar vendo sua última localização até você voltar a ficar online. O compartilhamento para nesse momento ou, no máximo, às $time.';
   }
 
   @override
   String location_requestTooSoon(String time) {
-    return 'You asked a little while ago. You can ask again after $time.';
+    return 'Você perguntou há pouco tempo. Você poderá perguntar de novo depois de $time.';
   }
 
   @override
-  String get location_requestNotOpen => 'You can\'t ask where your partner is in this chat right now.';
+  String get location_requestNotOpen => 'No momento, você não pode perguntar onde seu parceiro está nesta conversa.';
 
   @override
-  String get location_requestFailed => 'Your request wasn\'t sent. Check your connection and try again.';
+  String get location_requestFailed => 'Seu pedido não foi enviado. Verifique sua conexão e tente de novo.';
 
   @override
-  String get location_youAskedPartner => 'You asked your partner where they are';
+  String get location_youAskedPartner => 'Você perguntou onde seu parceiro está';
 
   @override
   String location_youAskedName(String name) {
-    return 'You asked $name where they are';
+    return 'Você perguntou onde $name está';
   }
 
   @override
-  String get location_partnerWouldLikePartner => 'Your partner would like to know where you are';
+  String get location_partnerWouldLikePartner => 'Seu parceiro gostaria de saber onde você está';
 
   @override
   String location_partnerWouldLikeName(String name) {
-    return '$name would like to know where you are';
+    return '$name gostaria de saber onde você está';
   }
 
   @override
-  String get location_firstUseNote => 'Share your location only because you want to. No one, including your partner, should pressure you into it. If you feel pressured or unsafe, help is here.';
+  String get location_firstUseNote => 'Compartilhe sua localização apenas porque você quer. Ninguém, nem mesmo seu parceiro, deve pressionar você a isso. Se você sentir pressão ou não se sentir em segurança, há ajuda aqui.';
 
   @override
-  String get location_emergency => 'In an emergency, call your local emergency number. Attune is not an emergency service.';
+  String get location_emergency => 'Em uma emergência, ligue para o número de emergência local. O Attune não é um serviço de emergência.';
 
   @override
-  String get location_frequentRequestNote => 'Being asked often where you are? You never have to share.';
+  String get location_frequentRequestNote => 'Estão pedindo com frequência onde você está? Você nunca precisa compartilhar.';
 
   @override
-  String get location_accuracyOneMetre => 'Accurate to about 1 metre';
+  String get location_accuracyOneMetre => 'Precisão de cerca de 1 metro';
 
   @override
   String location_accuracyKm(String km) {
-    return 'Accurate to about $km km';
+    return 'Precisão de cerca de $km km';
   }
 
   @override
   String location_accuracyMetres(int metres) {
-    return 'Accurate to about $metres metres';
+    return 'Precisão de cerca de $metres metros';
   }
 
   @override
   String location_distanceThousandKm(String thousands) {
-    return '${thousands}k km';
+    return '$thousands mil km';
   }
 
   @override
@@ -7571,412 +7571,412 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: '1 hour',
+      other: '$hours horas',
+      one: '1 hora',
     );
     return '$_temp0';
   }
 
   @override
   String location_clockAm(String time) {
-    return '${time}am';
+    return '$time AM';
   }
 
   @override
   String location_clockPm(String time) {
-    return '${time}pm';
+    return '$time PM';
   }
 
   @override
-  String get location_practicallyTogether => 'Practically together';
+  String get location_practicallyTogether => 'Quase juntos';
 
   @override
   String location_away(String time) {
-    return '$time away';
+    return 'A $time de distância';
   }
 
   @override
   String location_awayOnFoot(String time) {
-    return '$time away on foot';
+    return 'A $time a pé';
   }
 
   @override
   String location_byRoad(String time) {
-    return '$time by road';
+    return 'A $time por estrada';
   }
 
   @override
   String location_theyInCity(String city) {
-    return 'They in $city';
+    return 'Lá em $city';
   }
 
   @override
   String location_nameInCity(String name, String city) {
-    return '$name in $city';
+    return '$name em $city';
   }
 
   @override
-  String get location_togetherToday => 'Together today';
+  String get location_togetherToday => 'Juntos hoje';
 
   @override
-  String get location_togetherTomorrow => 'Together tomorrow';
+  String get location_togetherTomorrow => 'Juntos amanhã';
 
   @override
   String location_daysUntilTogether(int days) {
-    return '$days days until you\'re together';
+    return '$days dias até vocês ficarem juntos';
   }
 
   @override
   String location_apartForNow(String distance) {
-    return '$distance apart for now';
+    return '$distance de distância por enquanto';
   }
 
   @override
   String location_apart(String distance) {
-    return '$distance apart';
+    return '$distance de distância';
   }
 
   @override
   String location_clockWhereTheyAre(String time) {
-    return '$time where they are';
+    return '$time onde seu parceiro está';
   }
 
   @override
   String location_clockThere(String time) {
-    return '$time there';
+    return '$time lá';
   }
 
   @override
-  String get location_yourPartnerLower => 'your partner';
+  String get location_yourPartnerLower => 'seu parceiro';
 
   @override
-  String get location_notifTitle => 'Sharing your location';
+  String get location_notifTitle => 'Compartilhando sua localização';
 
   @override
-  String get location_notifChannel => 'Live location';
+  String get location_notifChannel => 'Localização em tempo real';
 
   @override
   String location_notifText(String chatName, String until) {
-    return 'Sharing your location with $chatName until $until';
+    return 'Compartilhando sua localização com $chatName até $until';
   }
 
   @override
   String location_bannerSharing(String until) {
-    return 'You\'re sharing your location until $until';
+    return 'Você está compartilhando sua localização até $until';
   }
 
   @override
-  String get location_stop => 'Stop';
+  String get location_stop => 'Parar';
 
   @override
   String location_bubbleMineUntil(String until) {
-    return 'You\'re sharing live location · until $until';
+    return 'Você está compartilhando a localização em tempo real · até $until';
   }
 
   @override
   String location_bubbleTheirsUntil(String name, String until) {
-    return '$name is sharing live location · until $until';
+    return '$name está compartilhando a localização em tempo real · até $until';
   }
 
   @override
-  String get location_bubbleEnded => 'Live location ended';
+  String get location_bubbleEnded => 'Localização em tempo real encerrada';
 
   @override
-  String get location_bubbleTitle => 'Live location';
+  String get location_bubbleTitle => 'Localização em tempo real';
 
   @override
-  String get location_bubbleMapMine => 'Your live location';
+  String get location_bubbleMapMine => 'Sua localização em tempo real';
 
   @override
   String location_bubbleMapTheirs(String name) {
-    return '$name\'s location';
+    return 'Localização de $name';
   }
 
   @override
   String location_mapOf(String mapLabel) {
-    return 'A map of $mapLabel';
+    return 'Um mapa de $mapLabel';
   }
 
   @override
-  String get location_opensInMaps => 'Opens it in Maps';
+  String get location_opensInMaps => 'Abre no app Mapas';
 
   @override
   String location_bubbleStale(String name) {
-    return '$name\'s phone hasn\'t sent an update for a while, so this may not be where they are now.';
+    return 'O celular de $name não envia uma atualização há algum tempo, então este pode não ser o lugar onde a pessoa está agora.';
   }
 
   @override
-  String get location_stopSharing => 'Stop sharing';
+  String get location_stopSharing => 'Parar de compartilhar';
 
   @override
-  String get location_seeSupport => 'See support options';
+  String get location_seeSupport => 'Ver opções de suporte';
 
   @override
-  String get location_dismissNote => 'Dismiss this note';
+  String get location_dismissNote => 'Dispensar esta nota';
 
   @override
-  String get location_beforeYouAsk => 'Before you ask or share';
+  String get location_beforeYouAsk => 'Antes de pedir ou compartilhar';
 
   @override
-  String get location_continue => 'Continue';
+  String get location_continue => 'Continuar';
 
   @override
-  String get location_notNow => 'Not now';
+  String get location_notNow => 'Agora não';
 
   @override
-  String get location_shareMine => 'Share my location';
+  String get location_shareMine => 'Compartilhar minha localização';
 
   @override
-  String get location_shareDistance => 'Share how far apart you are';
+  String get location_shareDistance => 'Compartilhe a distância entre vocês';
 
   @override
-  String get location_shareDistanceSub => 'Shows distance, never a location';
+  String get location_shareDistanceSub => 'Mostra a distância, nunca a localização';
 
   @override
-  String get location_together => 'Together';
+  String get location_together => 'Juntos';
 
   @override
-  String get location_close => 'Close';
+  String get location_close => 'Fechar';
 
   @override
-  String get location_addPhoto => 'Add a photo';
+  String get location_addPhoto => 'Adicionar uma foto';
 
   @override
-  String get location_photoSentNote => 'The photo will be sent with the place.';
+  String get location_photoSentNote => 'A foto será enviada junto com o lugar.';
 
   @override
-  String get location_removePhoto => 'Remove the photo';
+  String get location_removePhoto => 'Remover a foto';
 
   @override
-  String get location_photo => 'Photo';
+  String get location_photo => 'Foto';
 
   @override
-  String get location_opensFullScreen => 'Opens it full screen';
+  String get location_opensFullScreen => 'Abre em tela cheia';
 
   @override
   String location_sharedLocation(String label) {
-    return 'A shared location, $label';
+    return 'Uma localização compartilhada, $label';
   }
 
   @override
   String location_sharedLocationNote(String label, String note) {
-    return 'A shared location, $label, with a note: $note';
+    return 'Uma localização compartilhada, $label, com uma nota: $note';
   }
 
   @override
   String location_describedPhoto(String described) {
-    return '$described, and a photo';
+    return '$described, e uma foto';
   }
 
   @override
-  String get location_requestTitle => 'Request location';
+  String get location_requestTitle => 'Pedir localização';
 
   @override
-  String get location_requestSending => 'Sending your request';
+  String get location_requestSending => 'Enviando seu pedido';
 
   @override
   String location_requestSub(String name) {
-    return 'Ask $name where they are. They choose whether to share';
+    return 'Pergunte onde $name está. Compartilhar é uma escolha';
   }
 
   @override
-  String get location_placeNotFound => 'That place couldn\'t be found on the map. Try another one.';
+  String get location_placeNotFound => 'Esse lugar não foi encontrado no mapa. Tente outro.';
 
   @override
-  String get location_addNote => 'Add a note';
+  String get location_addNote => 'Adicionar uma nota';
 
   @override
-  String get location_sendPhotoFailed => 'Your location wasn\'t sent because the photo couldn\'t be uploaded. Check your connection and try again.';
+  String get location_sendPhotoFailed => 'Sua localização não foi enviada porque não foi possível enviar a foto. Verifique sua conexão e tente de novo.';
 
   @override
-  String get location_sendFailed => 'Your location wasn\'t sent. Check your connection and try again.';
+  String get location_sendFailed => 'Sua localização não foi enviada. Verifique sua conexão e tente de novo.';
 
   @override
-  String get location_refresh => 'Find where you are again';
+  String get location_refresh => 'Encontrar onde você está de novo';
 
   @override
-  String get location_preciseTab => 'Precise location';
+  String get location_preciseTab => 'Localização precisa';
 
   @override
-  String get location_nearbyTab => 'Nearby places';
+  String get location_nearbyTab => 'Lugares próximos';
 
   @override
-  String get location_whatIsShared => 'What is shared';
+  String get location_whatIsShared => 'O que é compartilhado';
 
   @override
-  String get location_backToMe => 'Go back to where you are';
+  String get location_backToMe => 'Voltar para onde você está';
 
   @override
-  String get location_searchHint => 'Search or enter an address';
+  String get location_searchHint => 'Busque ou digite um endereço';
 
   @override
-  String get location_sendThis => 'Send this location';
+  String get location_sendThis => 'Enviar esta localização';
 
   @override
-  String get location_sendThisSub => 'The point under the pin on the map';
+  String get location_sendThisSub => 'O ponto sob o pin no mapa';
 
   @override
-  String get location_sendCurrent => 'Send your current location';
+  String get location_sendCurrent => 'Enviar sua localização atual';
 
   @override
-  String get location_finding => 'Finding where you are';
+  String get location_finding => 'Procurando onde você está';
 
   @override
-  String get location_notFoundNow => 'Your location couldn\'t be found just now. Tap refresh at the top to try again, or search for a place in Nearby places.';
+  String get location_notFoundNow => 'Não foi possível encontrar sua localização agora. Toque em atualizar, no alto, para tentar de novo, ou busque um lugar em Lugares próximos.';
 
   @override
-  String get location_moveMap => 'Move the map to choose a point.';
+  String get location_moveMap => 'Mova o mapa para escolher um ponto.';
 
   @override
-  String get location_searchResults => 'Search results';
+  String get location_searchResults => 'Resultados da busca';
 
   @override
-  String get location_searchUnavailable => 'Search isn\'t available right now. Try again in a moment.';
+  String get location_searchUnavailable => 'A busca não está disponível agora. Tente de novo em instantes.';
 
   @override
-  String get location_keepTyping => 'Keep typing to search for a place.';
+  String get location_keepTyping => 'Continue digitando para buscar um lugar.';
 
   @override
-  String get location_noMatch => 'No places match that search.';
+  String get location_noMatch => 'Nenhum lugar corresponde a essa busca.';
 
   @override
-  String get location_findingNearby => 'Finding nearby places';
+  String get location_findingNearby => 'Procurando lugares próximos';
 
   @override
-  String get location_nearbyUnavailable => 'Nearby places can\'t be shown right now. You can still search for a place.';
+  String get location_nearbyUnavailable => 'Não é possível mostrar lugares próximos agora. Você ainda pode buscar um lugar.';
 
   @override
-  String get location_noNearby => 'No nearby places found';
+  String get location_noNearby => 'Nenhum lugar próximo encontrado';
 
   @override
-  String get location_searchOrMove => 'Search for a place, or move the map in Precise location to choose a point.';
+  String get location_searchOrMove => 'Busque um lugar ou mova o mapa em Localização precisa para escolher um ponto.';
 
   @override
-  String get location_loadingPlaces => 'Loading places';
+  String get location_loadingPlaces => 'Carregando lugares';
 
   @override
-  String get location_serviceOff => 'Location is turned off on this phone, so your current location is not shown. You can still search for a place, or turn location on in Settings.';
+  String get location_serviceOff => 'A localização está desativada neste celular, então sua localização atual não aparece. Você ainda pode buscar um lugar ou ativar a localização em Configurações.';
 
   @override
-  String get location_noPermission => 'Attune can\'t see where you are, so your current location is not shown. You can still search for a place, or allow location for Attune in Settings.';
+  String get location_noPermission => 'O Attune não consegue ver onde você está, então sua localização atual não aparece. Você ainda pode buscar um lugar ou permitir a localização para o Attune em Configurações.';
 
   @override
-  String get location_openSettings => 'Open Settings';
+  String get location_openSettings => 'Abrir Configurações';
 
   @override
-  String get location_explainOne => 'Only the place you choose is sent, once, when you tap send. Your partner sees it in the chat as a small map with its name and your note, and can open it in Maps.';
+  String get location_explainOne => 'Só o lugar que você escolhe é enviado, uma vez, quando você toca em enviar. Seu parceiro o vê na conversa como um pequeno mapa com o nome e a sua nota, e pode abri-lo no app Mapas.';
 
   @override
-  String get location_explainTwo => 'Attune never shares where you are on its own, and nothing updates after you send it. Within 5 minutes of sending, you can delete the message, and its place is deleted with it. After that, it stays in the chat.';
+  String get location_explainTwo => 'O Attune nunca compartilha sozinho onde você está, e nada é atualizado depois do envio. Em até 5 minutos após enviar, você pode excluir a mensagem, e o lugar é excluído junto com ela. Depois disso, ele permanece na conversa.';
 
   @override
-  String get location_explainThree => 'If you choose to share your live location, your partner sees where you are as you move, for 15 minutes, 1 hour or 8 hours. Only your latest location is kept, and it is deleted when sharing stops.';
+  String get location_explainThree => 'Se você optar por compartilhar sua localização em tempo real, seu parceiro vê onde você está enquanto você se move, por 15 minutos, 1 hora ou 8 horas. Só a sua localização mais recente é guardada, e ela é excluída quando o compartilhamento termina.';
 
   @override
-  String get location_liveNoAccess => 'Attune can\'t see where you are, so your live location can\'t be shared. To share it, allow location for Attune in Settings.';
+  String get location_liveNoAccess => 'O Attune não consegue ver onde você está, então sua localização em tempo real não pode ser compartilhada. Para compartilhá-la, permita a localização para o Attune em Configurações.';
 
   @override
-  String get location_liveNoFix => 'Your location couldn\'t be found just now, so nothing was shared. Try again in a moment.';
+  String get location_liveNoFix => 'Não foi possível encontrar sua localização agora, então nada foi compartilhado. Tente de novo em instantes.';
 
   @override
-  String get location_liveFailed => 'Your live location wasn\'t shared. Check your connection and try again.';
+  String get location_liveFailed => 'Sua localização em tempo real não foi compartilhada. Verifique sua conexão e tente de novo.';
 
   @override
-  String get location_shareLive => 'Share live location';
+  String get location_shareLive => 'Compartilhar localização em tempo real';
 
   @override
-  String get location_shareLiveSub => 'Your partner sees where you are as you move, for as long as you choose';
+  String get location_shareLiveSub => 'Seu parceiro vê onde você está enquanto você se move, pelo tempo que você escolher';
 
   @override
-  String get location_share => 'Share';
+  String get location_share => 'Compartilhar';
 
   @override
-  String get location_liveExplainOne => 'Your partner sees where you are in the chat, updating as you move, until the time you choose. You can stop sharing at any time.';
+  String get location_liveExplainOne => 'Seu parceiro vê onde você está na conversa, atualizando conforme você se move, até o horário que você escolher. Você pode parar de compartilhar a qualquer momento.';
 
   @override
-  String get location_liveExplainTwo => 'Only your latest location is kept, and it is deleted when sharing stops. Sharing also stops if you turn location off or sign out.';
+  String get location_liveExplainTwo => 'Só a sua localização mais recente é guardada, e ela é excluída quando o compartilhamento termina. O compartilhamento também termina se você desativar a localização ou sair da conta.';
 
   @override
-  String get couple_widgetNothingYet => 'Nothing to show yet';
+  String get couple_widgetNothingYet => 'Nada para mostrar ainda';
 
   @override
   String couple_widgetDays(int days) {
-    return '$days days';
+    return '$days dias';
   }
 
   @override
-  String get couple_widgetUntilTogether => 'until you\'re together';
+  String get couple_widgetUntilTogether => 'até vocês ficarem juntos';
 
   @override
-  String get coupleMap_widgetToggle => 'Show distance on my home screen';
+  String get coupleMap_widgetToggle => 'Mostrar a distância na minha tela inicial';
 
   @override
-  String get coupleMap_widgetToggleSub => 'No names or places. Cleared by quick exit.';
+  String get coupleMap_widgetToggleSub => 'Sem nomes nem lugares. Apagado pela saída rápida.';
 
   @override
-  String get coupleMap_widgetPreview => 'Your home screen shows roughly this';
+  String get coupleMap_widgetPreview => 'Sua tela inicial mostra algo assim';
 
   @override
-  String get coupleMap_widgetHowToIos => 'Touch and hold your home screen, tap +, then find Attune';
+  String get coupleMap_widgetHowToIos => 'Toque e segure a tela inicial, toque em + e procure o Attune';
 
   @override
-  String get coupleMap_widgetHowToAndroid => 'Touch and hold your home screen, tap Widgets, then find Attune';
+  String get coupleMap_widgetHowToAndroid => 'Toque e segure a tela inicial, toque em Widgets e procure o Attune';
 
   @override
-  String get coupleMap_updateFailed => 'Couldn\'t update your area. Try again.';
+  String get coupleMap_updateFailed => 'Não foi possível atualizar sua área. Tente de novo.';
 
   @override
-  String get coupleMap_noPlacesToRemove => 'No places to remove';
+  String get coupleMap_noPlacesToRemove => 'Nenhum lugar para remover';
 
   @override
   String coupleMap_removedPlaces(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count places',
-      one: '1 place',
+      other: '$count lugares removidos',
+      one: '1 lugar removido',
     );
-    return 'Removed $_temp0';
+    return '$_temp0';
   }
 
   @override
   String coupleMap_pausedLeft(String left) {
-    return 'Paused · $left left';
+    return 'Em pausa · faltam $left';
   }
 
   @override
   String coupleMap_approximate(String place) {
-    return '$place · approximate';
+    return '$place · aproximado';
   }
 
   @override
-  String get coupleMap_pinToMap => 'Pin to our map';
+  String get coupleMap_pinToMap => 'Fixar no nosso mapa';
 
   @override
   String coupleMap_pinToMapSub(String sub) {
-    return 'Pin to our map. $sub';
+    return 'Fixar no nosso mapa. $sub';
   }
 
   @override
-  String get coupleMap_sharing => 'Sharing';
+  String get coupleMap_sharing => 'Compartilhando';
 
   @override
-  String get coupleMap_chipOff => 'Off';
+  String get coupleMap_chipOff => 'Desativado';
 
   @override
-  String get coupleMap_chipPaused => 'Paused';
+  String get coupleMap_chipPaused => 'Em pausa';
 
   @override
   String coupleMap_chipPausedFor(String left) {
-    return 'Paused · $left';
+    return 'Em pausa · $left';
   }
 
   @override
-  String get coupleMap_chipLocationOff => 'Location is off for Attune';
+  String get coupleMap_chipLocationOff => 'Localização desativada para o Attune';
 
   @override
   String coupleMap_chipSharingWith(String name) {
-    return 'Sharing my area with $name';
+    return 'Compartilhando minha área com $name';
   }
 
   @override
@@ -7995,242 +7995,242 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get coupleMap_noticeNotSharing => 'See how far apart you are — shares your neighbourhood, never your address';
+  String get coupleMap_noticeNotSharing => 'Veja a distância entre vocês — compartilha seu bairro, nunca seu endereço';
 
   @override
-  String get coupleMap_noticeLocationOff => 'Turn on location for Attune to share your area';
+  String get coupleMap_noticeLocationOff => 'Ative a localização para o Attune compartilhar sua área';
 
   @override
-  String get coupleMap_noticeJustYou => 'Just you on the map right now';
+  String get coupleMap_noticeJustYou => 'Só você no mapa por enquanto';
 
   @override
-  String get coupleMap_together => 'Together';
+  String get coupleMap_together => 'Juntos';
 
   @override
   String coupleMap_togetherIn(String city) {
-    return 'Together · $city';
+    return 'Juntos · $city';
   }
 
   @override
   String coupleMap_inCity(String city) {
-    return 'in $city';
+    return 'em $city';
   }
 
   @override
-  String get coupleMap_back => 'Back';
+  String get coupleMap_back => 'Voltar';
 
   @override
-  String get coupleMap_satellite => 'Satellite view';
+  String get coupleMap_satellite => 'Vista de satélite';
 
   @override
-  String get coupleMap_mapView => 'Map view';
+  String get coupleMap_mapView => 'Vista de mapa';
 
   @override
-  String get coupleMap_storiesBoth => 'Stories: both of you';
+  String get coupleMap_storiesBoth => 'Stories: vocês dois';
 
   @override
-  String get coupleMap_storiesMine => 'Stories: mine';
+  String get coupleMap_storiesMine => 'Stories: meus';
 
   @override
   String coupleMap_storiesPartner(String name) {
-    return 'Stories: $name\'s';
+    return 'Stories: de $name';
   }
 
   @override
-  String get coupleMap_recentre => 'Recentre on us';
+  String get coupleMap_recentre => 'Centralizar em nós';
 
   @override
-  String get coupleMap_list => 'List';
+  String get coupleMap_list => 'Lista';
 
   @override
-  String get coupleMap_zoomIn => 'Zoom in';
+  String get coupleMap_zoomIn => 'Aumentar o zoom';
 
   @override
-  String get coupleMap_zoomOut => 'Zoom out';
+  String get coupleMap_zoomOut => 'Diminuir o zoom';
 
   @override
-  String get coupleMap_pinHint => 'Stories you pin from the camera appear here';
+  String get coupleMap_pinHint => 'Os stories que você fixa pela câmera aparecem aqui';
 
   @override
-  String get coupleMap_pinPaused => 'Your area is paused';
+  String get coupleMap_pinPaused => 'Sua área está em pausa';
 
   @override
-  String get coupleMap_pinNearHome => 'This looks near your home area';
+  String get coupleMap_pinNearHome => 'Este lugar parece estar perto da sua área de casa';
 
   @override
-  String get coupleMap_pinNotFound => 'Couldn\'t find this place';
+  String get coupleMap_pinNotFound => 'Não foi possível encontrar este lugar';
 
   @override
-  String get coupleMap_pinAllow => 'Allow location for Attune to pin places';
+  String get coupleMap_pinAllow => 'Permita a localização para o Attune fixar lugares';
 
   @override
-  String get coupleMap_pinTurnOn => 'Turn on location to pin places';
+  String get coupleMap_pinTurnOn => 'Ative a localização para fixar lugares';
 
   @override
-  String get coupleMap_pinFinding => 'Finding this place…';
+  String get coupleMap_pinFinding => 'Procurando este lugar…';
 
   @override
-  String get coupleMap_asksLocation => 'Asks for location';
+  String get coupleMap_asksLocation => 'Pede a localização';
 
   @override
-  String get coupleMap_opensSettings => 'Opens Settings';
+  String get coupleMap_opensSettings => 'Abre as Configurações';
 
   @override
-  String get coupleMap_you => 'You';
+  String get coupleMap_you => 'Você';
 
   @override
-  String get coupleMap_areaShared => 'Your area is shared';
+  String get coupleMap_areaShared => 'Sua área está compartilhada';
 
   @override
-  String get coupleMap_onMap => 'On the map';
+  String get coupleMap_onMap => 'No mapa';
 
   @override
-  String get coupleMap_onOurMap => 'On our map';
+  String get coupleMap_onOurMap => 'No nosso mapa';
 
   @override
-  String get coupleMap_loadFailed => 'Couldn\'t load your map. Try again.';
+  String get coupleMap_loadFailed => 'Não foi possível carregar seu mapa. Tente de novo.';
 
   @override
-  String get coupleMap_loading => 'Loading your map…';
+  String get coupleMap_loading => 'Carregando seu mapa…';
 
   @override
   String coupleMap_chipSemantics(String label) {
-    return 'Sharing: $label';
+    return 'Compartilhamento: $label';
   }
 
   @override
-  String get coupleMap_chipHint => 'Opens sharing settings';
+  String get coupleMap_chipHint => 'Abre as configurações de compartilhamento';
 
   @override
-  String get coupleMap_homeConfirmTitle => 'Use where you are right now as your home area?';
+  String get coupleMap_homeConfirmTitle => 'Usar o lugar onde você está agora como sua área de casa?';
 
   @override
-  String get coupleMap_homeConfirmBody => 'It stays on this phone. Pins near it start off.';
+  String get coupleMap_homeConfirmBody => 'Ela fica só neste celular. Os lugares fixados perto dela começam desativados.';
 
   @override
-  String get coupleMap_useHere => 'Use here';
+  String get coupleMap_useHere => 'Usar aqui';
 
   @override
-  String get coupleMap_cancel => 'Cancel';
+  String get coupleMap_cancel => 'Cancelar';
 
   @override
-  String get coupleMap_homeNotFound => 'Couldn\'t find where you are. Try again.';
+  String get coupleMap_homeNotFound => 'Não foi possível encontrar onde você está. Tente de novo.';
 
   @override
-  String get coupleMap_removeAllTitle => 'Remove all your places?';
+  String get coupleMap_removeAllTitle => 'Remover todos os seus lugares?';
 
   @override
-  String get coupleMap_removeAllBody => 'Your stories stay.';
+  String get coupleMap_removeAllBody => 'Seus stories continuam.';
 
   @override
-  String get coupleMap_removeAll => 'Remove all';
+  String get coupleMap_removeAll => 'Remover todos';
 
   @override
-  String get coupleMap_untilTurnedOn => 'Until you turn it back on';
+  String get coupleMap_untilTurnedOn => 'Até você reativar';
 
   @override
-  String get coupleMap_backNextOpen => 'Then back at your next open';
+  String get coupleMap_backNextOpen => 'Depois volta na próxima vez que você abrir';
 
   @override
-  String get coupleMap_shareArea => 'Share my approximate area';
+  String get coupleMap_shareArea => 'Compartilhar minha área aproximada';
 
   @override
-  String get coupleMap_shareAreaSub => 'Your neighbourhood, never your address. Updates when you open Attune.';
+  String get coupleMap_shareAreaSub => 'Seu bairro, nunca seu endereço. Atualiza quando você abre o Attune.';
 
   @override
-  String get coupleMap_pause1 => 'Pause for 1 hour';
+  String get coupleMap_pause1 => 'Pausar por 1 hora';
 
   @override
-  String get coupleMap_pause8 => 'Pause for 8 hours';
+  String get coupleMap_pause8 => 'Pausar por 8 horas';
 
   @override
-  String get coupleMap_pauseUntil => 'Pause until I resume';
+  String get coupleMap_pauseUntil => 'Pausar até eu retomar';
 
   @override
-  String get coupleMap_resume => 'Resume';
+  String get coupleMap_resume => 'Retomar';
 
   @override
-  String get coupleMap_pausedUntilResume => 'Paused until you resume';
+  String get coupleMap_pausedUntilResume => 'Em pausa até você retomar';
 
   @override
-  String get coupleMap_pauseNote => 'Pausing hides you from each other. Nobody is told.';
+  String get coupleMap_pauseNote => 'Pausar esconde vocês um do outro. Ninguém é avisado.';
 
   @override
-  String get coupleMap_warnHome => 'Warn me near home';
+  String get coupleMap_warnHome => 'Avisar quando eu estiver perto de casa';
 
   @override
-  String get coupleMap_warnHomeSub => 'Uses where you are now. Kept on this phone only.';
+  String get coupleMap_warnHomeSub => 'Usa onde você está agora. Fica só neste celular.';
 
   @override
-  String get coupleMap_homeSet => 'Home area set';
+  String get coupleMap_homeSet => 'Área de casa definida';
 
   @override
-  String get coupleMap_homeSetSub => 'Pins near it start off';
+  String get coupleMap_homeSetSub => 'Os lugares fixados perto dela começam desativados';
 
   @override
-  String get coupleMap_clearHome => 'Clear home area';
+  String get coupleMap_clearHome => 'Limpar a área de casa';
 
   @override
-  String get coupleMap_clearHomeSub => 'Forget it on this phone';
+  String get coupleMap_clearHomeSub => 'Esquecer neste celular';
 
   @override
-  String get coupleMap_removeAllMine => 'Remove all my places';
+  String get coupleMap_removeAllMine => 'Remover todos os meus lugares';
 
   @override
-  String get coupleMap_removeAllMineSub => 'Your stories stay';
+  String get coupleMap_removeAllMineSub => 'Seus stories continuam';
 
   @override
-  String get timeline_typeMilestone => 'Milestone';
+  String get timeline_typeMilestone => 'Marco';
 
   @override
-  String get timeline_typeConflict => 'Conflict';
+  String get timeline_typeConflict => 'Conflito';
 
   @override
-  String get timeline_typeHighlight => 'Highlight';
+  String get timeline_typeHighlight => 'Destaque';
 
   @override
-  String get timeline_typeFirst => 'First';
+  String get timeline_typeFirst => 'Primeira vez';
 
   @override
-  String get timeline_typeAnniversary => 'Anniversary';
+  String get timeline_typeAnniversary => 'Aniversário de relacionamento';
 
   @override
-  String get timeline_typeWin => 'Win';
+  String get timeline_typeWin => 'Conquista';
 
   @override
-  String get timeline_logAMoment => 'Log a moment';
+  String get timeline_logAMoment => 'Registrar um momento';
 
   @override
   String timeline_editType(String type) {
-    return 'Edit $type';
+    return 'Editar $type';
   }
 
   @override
-  String get timeline_whatHappenedTitle => 'What happened?';
+  String get timeline_whatHappenedTitle => 'O que aconteceu?';
 
   @override
-  String get timeline_hintMilestone => 'e.g., Got engaged, Moved in together';
+  String get timeline_hintMilestone => 'ex.: Ficamos noivos, Fomos morar juntos';
 
   @override
-  String get timeline_hintConflict => 'e.g., Fight about plans, Disagreement about money';
+  String get timeline_hintConflict => 'ex.: Discussão sobre planos, Desacordo sobre dinheiro';
 
   @override
-  String get timeline_hintHighlight => 'e.g., Perfect date night, She made me laugh';
+  String get timeline_hintHighlight => 'ex.: Noite a dois perfeita, Rimos até chorar';
 
   @override
-  String get timeline_hintFirst => 'e.g., First kiss, First trip together';
+  String get timeline_hintFirst => 'ex.: Primeiro beijo, Primeira viagem juntos';
 
   @override
-  String get timeline_hintAnniversary => 'e.g., 1 year together, Dating anniversary';
+  String get timeline_hintAnniversary => 'ex.: 1 ano juntos, Aniversário de namoro';
 
   @override
-  String get timeline_hintDefault => 'Enter a title';
+  String get timeline_hintDefault => 'Digite um título';
 
   @override
-  String get timeline_you => 'You';
+  String get timeline_you => 'Você';
 
   @override
-  String get timeline_partner => 'Partner';
+  String get timeline_partner => 'Parceiro';
 
   @override
   String timeline_storyCount(int count) {
@@ -8248,595 +8248,595 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count upcoming',
-      one: 'Upcoming',
+      other: '$count próximos',
+      one: 'Próximo',
     );
     return '$_temp0';
   }
 
   @override
-  String get timeline_allMonths => 'All months';
+  String get timeline_allMonths => 'Todos os meses';
 
   @override
-  String get timeline_reminderFailed => 'Couldn\'t add that reminder — try again from Calendar.';
+  String get timeline_reminderFailed => 'Não foi possível adicionar esse lembrete — tente de novo pelo Calendário.';
 
   @override
-  String get timeline_chooseType => 'Choose what kind of moment it is.';
+  String get timeline_chooseType => 'Escolha que tipo de momento é.';
 
   @override
-  String get timeline_giveTitle => 'Give it a title.';
+  String get timeline_giveTitle => 'Dê um título a ele.';
 
   @override
-  String get timeline_saveFailed => 'Couldn\'t save that moment. Please try again.';
+  String get timeline_saveFailed => 'Não foi possível salvar esse momento. Tente de novo.';
 
   @override
-  String get timeline_revisitTitle => 'Remind us to revisit this next year?';
+  String get timeline_revisitTitle => 'Lembrar vocês de revisitar isso no ano que vem?';
 
   @override
-  String get timeline_revisitBody => 'We\'ll nudge you both around this date each year.';
+  String get timeline_revisitBody => 'Vamos lembrar vocês dois por volta desta data a cada ano.';
 
   @override
-  String get timeline_revisitYes => 'Add it';
+  String get timeline_revisitYes => 'Adicionar';
 
   @override
-  String get timeline_revisitNo => 'Not now';
+  String get timeline_revisitNo => 'Agora não';
 
   @override
-  String get timeline_whatKind => 'What kind of moment?';
+  String get timeline_whatKind => 'Que tipo de momento?';
 
   @override
-  String get timeline_whenWasIt => 'When was it?';
+  String get timeline_whenWasIt => 'Quando foi?';
 
   @override
-  String get timeline_howDidItFeel => 'How did it feel?';
+  String get timeline_howDidItFeel => 'Como foi?';
 
   @override
-  String get timeline_save => 'Save';
+  String get timeline_save => 'Salvar';
 
   @override
-  String get timeline_whatHappened => 'What happened';
+  String get timeline_whatHappened => 'O que aconteceu';
 
   @override
-  String get timeline_whatHappenedSub => 'A short title you\'ll both recognise. The note is just for detail.';
+  String get timeline_whatHappenedSub => 'Um título curto que vocês dois reconheçam. A nota é só para os detalhes.';
 
   @override
-  String get timeline_titleLabel => 'Title';
+  String get timeline_titleLabel => 'Título';
 
   @override
-  String get timeline_noteLabel => 'Note (optional)';
+  String get timeline_noteLabel => 'Nota (opcional)';
 
   @override
-  String get timeline_noteHint => 'What happened? How did it feel?';
+  String get timeline_noteHint => 'O que aconteceu? Como foi?';
 
   @override
-  String get timeline_when => 'When';
+  String get timeline_when => 'Quando';
 
   @override
-  String get timeline_whenSub => 'The day it happened. It can be years back.';
+  String get timeline_whenSub => 'O dia em que aconteceu. Pode ser de anos atrás.';
 
   @override
-  String get timeline_dateLabel => 'Date';
+  String get timeline_dateLabel => 'Data';
 
   @override
-  String get timeline_whoSees => 'Who sees it';
+  String get timeline_whoSees => 'Quem vê';
 
   @override
-  String get timeline_whoSeesSub => 'Just for me keeps it off your partner\'s timeline. It still helps you look back.';
+  String get timeline_whoSeesSub => 'Só para mim mantém o momento fora da linha do tempo do seu parceiro. Ele ainda ajuda você a olhar para trás.';
 
   @override
-  String get timeline_justForMe => 'Just for me';
+  String get timeline_justForMe => 'Só para mim';
 
   @override
-  String get timeline_howItFelt => 'How it felt';
+  String get timeline_howItFelt => 'Como foi';
 
   @override
-  String get timeline_howItFeltSub => 'Optional. Leave it if you\'d rather not say.';
+  String get timeline_howItFeltSub => 'Opcional. Deixe em branco se preferir não dizer.';
 
   @override
-  String get timeline_notSet => 'Not set';
+  String get timeline_notSet => 'Não definido';
 
   @override
-  String get timeline_moodDifficult => 'Difficult';
+  String get timeline_moodDifficult => 'Difícil';
 
   @override
-  String get timeline_moodAmazing => 'Amazing';
+  String get timeline_moodAmazing => 'Incrível';
 
   @override
-  String get timeline_typeScreenNote => 'Moments you log show on your shared timeline, so your partner sees them too. A conflict can be kept just for you.';
+  String get timeline_typeScreenNote => 'Os momentos que você registra aparecem na linha do tempo compartilhada, então seu parceiro também os vê. Um conflito pode ser mantido só para você.';
 
   @override
-  String get timeline_loadingMonth => 'Loading this month';
+  String get timeline_loadingMonth => 'Carregando este mês';
 
   @override
-  String get timeline_today => 'Today';
+  String get timeline_today => 'Hoje';
 
   @override
-  String get timeline_tomorrow => 'Tomorrow';
+  String get timeline_tomorrow => 'Amanhã';
 
   @override
   String timeline_emptyMonth(String monthName) {
-    return 'Nothing in $monthName yet.';
+    return 'Nada em $monthName ainda.';
   }
 
   @override
-  String get timeline_emptyMonthSub => 'Tap + to add a moment, a reminder or a plan.';
+  String get timeline_emptyMonthSub => 'Toque em + para adicionar um momento, um lembrete ou um plano.';
 
   @override
   String timeline_thisWeek(String range) {
-    return 'This week · $range';
+    return 'Esta semana · $range';
   }
 
   @override
   String timeline_weekRange(int w, String range) {
-    return 'Week $w · $range';
+    return 'Semana $w · $range';
   }
 
   @override
-  String get timeline_all => 'All';
+  String get timeline_all => 'Todas';
 
   @override
   String timeline_week(int w) {
-    return 'Week $w';
+    return 'Semana $w';
   }
 
   @override
   String timeline_emptyWeek(int week) {
-    return 'Nothing in week $week.';
+    return 'Nada na semana $week.';
   }
 
   @override
-  String get timeline_noRelationship => 'No active relationship found';
+  String get timeline_noRelationship => 'Nenhum relacionamento ativo encontrado';
 
   @override
   String timeline_loadFailed(String error) {
-    return 'Error loading calendar: $error';
+    return 'Erro ao carregar o calendário: $error';
   }
 
   @override
-  String get timeline_momentSaved => 'Moment saved.';
+  String get timeline_momentSaved => 'Momento salvo.';
 
   @override
-  String get timeline_addCalendar => 'Add to the calendar';
+  String get timeline_addCalendar => 'Adicionar ao calendário';
 
   @override
-  String get timeline_addCalendarSub => 'A time to keep: dinner at 7, the dentist, a busy afternoon';
+  String get timeline_addCalendarSub => 'Um horário para guardar: jantar às 19h, o dentista, uma tarde ocupada';
 
   @override
-  String get timeline_startPlan => 'Start a plan';
+  String get timeline_startPlan => 'Começar um plano';
 
   @override
-  String get timeline_startPlanSub => 'Lists, a budget and a countdown, in Planning';
+  String get timeline_startPlanSub => 'Listas, um orçamento e uma contagem regressiva, em Planejamento';
 
   @override
-  String get timeline_logAMomentSub => 'A milestone, conflict, highlight...';
+  String get timeline_logAMomentSub => 'Um marco, um conflito, um destaque...';
 
   @override
-  String get timeline_addReminder => 'Add a reminder';
+  String get timeline_addReminder => 'Adicionar um lembrete';
 
   @override
-  String get timeline_addReminderSub => 'Anniversary, birthday, or any date';
+  String get timeline_addReminderSub => 'Aniversário de relacionamento, aniversário ou qualquer data';
 
   @override
-  String get timeline_iNoticed => 'I noticed…';
+  String get timeline_iNoticed => 'Eu reparei…';
 
   @override
-  String get timeline_iNoticedSub => 'A thank-you for something specific';
+  String get timeline_iNoticedSub => 'Um agradecimento por algo específico';
 
   @override
-  String get timeline_shareWin => 'Share a win';
+  String get timeline_shareWin => 'Compartilhar uma conquista';
 
   @override
-  String get timeline_shareWinSub => 'Good news, big or small';
+  String get timeline_shareWinSub => 'Boas notícias, grandes ou pequenas';
 
   @override
   String timeline_addToDay(String date) {
-    return 'Add to $date';
+    return 'Adicionar a $date';
   }
 
   @override
   String get timeline_legendStory => 'Story';
 
   @override
-  String get timeline_legendUpcoming => 'Upcoming';
+  String get timeline_legendUpcoming => 'Próximos';
 
   @override
-  String get timeline_addToThisDay => 'Add to this day';
+  String get timeline_addToThisDay => 'Adicionar a este dia';
 
   @override
-  String get timeline_whatsOn => 'What\'s on';
+  String get timeline_whatsOn => 'O que está marcado';
 
   @override
-  String get timeline_dayEmpty => 'No moments or plans on this day.';
+  String get timeline_dayEmpty => 'Nenhum momento ou plano neste dia.';
 
   @override
-  String get timeline_loadingDay => 'Loading this day';
+  String get timeline_loadingDay => 'Carregando este dia';
 
   @override
-  String get timeline_loadingStories => 'Loading stories';
+  String get timeline_loadingStories => 'Carregando stories';
 
   @override
-  String get timeline_dayStoriesFailed => 'Couldn\'t load this day\'s stories.';
+  String get timeline_dayStoriesFailed => 'Não foi possível carregar os stories deste dia.';
 
   @override
-  String get timeline_retry => 'Retry';
+  String get timeline_retry => 'Tentar de novo';
 
   @override
-  String get timeline_monthStoriesFailed => 'Couldn\'t load this month\'s stories.';
+  String get timeline_monthStoriesFailed => 'Não foi possível carregar os stories deste mês.';
 
   @override
-  String get timeline_loadingMonthStories => 'Loading this month\'s stories';
+  String get timeline_loadingMonthStories => 'Carregando os stories deste mês';
 
   @override
-  String get timeline_edit => 'Edit';
+  String get timeline_edit => 'Editar';
 
   @override
-  String get timeline_delete => 'Delete';
+  String get timeline_delete => 'Excluir';
 
   @override
-  String get timeline_onlyYou => 'Only you can see this';
+  String get timeline_onlyYou => 'Só você pode ver isto';
 
   @override
-  String get timeline_mood => 'Mood:';
+  String get timeline_mood => 'Humor:';
 
   @override
   String timeline_loggedBy(String loggedByName) {
-    return 'Logged by: $loggedByName';
+    return 'Registrado por: $loggedByName';
   }
 
   @override
-  String get timeline_listEmptyTitle => 'Your relationship story starts here.';
+  String get timeline_listEmptyTitle => 'A história do seu relacionamento começa aqui.';
 
   @override
-  String get timeline_listEmptySub => 'Log your first moment — a milestone, a highlight, or even a conflict you worked through together.';
+  String get timeline_listEmptySub => 'Registre seu primeiro momento — um marco, um destaque ou até um conflito que vocês superaram juntos.';
 
   @override
   String timeline_storiesFromDay(String label) {
-    return 'Stories from this day, $label';
+    return 'Stories deste dia, $label';
   }
 
   @override
   String get timeline_storiesWord => 'Stories';
 
   @override
-  String get opinions_opinionWord => 'Opinion';
+  String get opinions_opinionWord => 'Opinião';
 
   @override
-  String get opinions_report => 'Report';
+  String get opinions_report => 'Denunciar';
 
   @override
-  String get opinions_hide => 'Hide this opinion';
+  String get opinions_hide => 'Ocultar esta opinião';
 
   @override
-  String get opinions_hideSub => 'You will not see this in your feeds';
+  String get opinions_hideSub => 'Você não verá esta opinião nos seus feeds';
 
   @override
-  String get opinions_mute => 'Mute this person';
+  String get opinions_mute => 'Silenciar esta pessoa';
 
   @override
-  String get opinions_muteSub => 'Stop seeing their opinions';
+  String get opinions_muteSub => 'Deixar de ver as opiniões dessa pessoa';
 
   @override
-  String get opinions_edit => 'Edit';
+  String get opinions_edit => 'Editar';
 
   @override
-  String get opinions_editSub => 'Within 15 minutes of posting';
+  String get opinions_editSub => 'Em até 15 minutos após publicar';
 
   @override
-  String get opinions_copyText => 'Copy text';
+  String get opinions_copyText => 'Copiar texto';
 
   @override
-  String get opinions_copied => 'Copied to clipboard';
+  String get opinions_copied => 'Copiado para a área de transferência';
 
   @override
-  String get opinions_delete => 'Delete';
+  String get opinions_delete => 'Excluir';
 
   @override
-  String get opinions_reportThisOpinion => 'Report this opinion';
+  String get opinions_reportThisOpinion => 'Denunciar esta opinião';
 
   @override
-  String get opinions_reportThanks24 => 'Thank you. We will review this within 24 hours.';
+  String get opinions_reportThanks24 => 'Obrigado. Vamos analisar isso em até 24 horas.';
 
   @override
-  String get opinions_unavailable => 'This opinion is unavailable.';
+  String get opinions_unavailable => 'Esta opinião não está disponível.';
 
   @override
-  String get opinions_tabOpinions => 'Opinions';
+  String get opinions_tabOpinions => 'Opiniões';
 
   @override
   String get opinions_tabReposts => 'Reposts';
 
   @override
-  String get opinions_tabBookmarks => 'Bookmarks';
+  String get opinions_tabBookmarks => 'Salvos';
 
   @override
-  String get opinions_signInNeeded => 'Sign in to perform this action';
+  String get opinions_signInNeeded => 'Entre para realizar esta ação';
 
   @override
-  String get opinions_following => 'Following.';
+  String get opinions_following => 'Seguindo.';
 
   @override
-  String get opinions_unfollowFailed => 'Could not unfollow.';
+  String get opinions_unfollowFailed => 'Não foi possível deixar de seguir.';
 
   @override
-  String get opinions_followFailed => 'Could not follow.';
+  String get opinions_followFailed => 'Não foi possível seguir.';
 
   @override
-  String get opinions_unfollow => 'Unfollow';
+  String get opinions_unfollow => 'Deixar de seguir';
 
   @override
-  String get opinions_follow => 'Follow';
+  String get opinions_follow => 'Seguir';
 
   @override
-  String get opinions_profileEmptyMine => 'You haven\'t posted any opinions yet';
+  String get opinions_profileEmptyMine => 'Você ainda não publicou nenhuma opinião';
 
   @override
-  String get opinions_noOpinionsYet => 'No opinions yet';
+  String get opinions_noOpinionsYet => 'Nenhuma opinião ainda';
 
   @override
-  String get opinions_nothingReposted => 'Nothing reposted yet';
+  String get opinions_nothingReposted => 'Nada repostado ainda';
 
   @override
-  String get opinions_nothingRepostedSub => 'Tap the repeat icon on any opinion to share it and keep it here.';
+  String get opinions_nothingRepostedSub => 'Toque no ícone de repetir em qualquer opinião para compartilhá-la e guardá-la aqui.';
 
   @override
-  String get opinions_nothingSaved => 'Nothing saved yet';
+  String get opinions_nothingSaved => 'Nada salvo ainda';
 
   @override
-  String get opinions_nothingSavedSub => 'Tap the bookmark on any opinion to keep it here for later.';
+  String get opinions_nothingSavedSub => 'Toque no marcador em qualquer opinião para guardá-la aqui para depois.';
 
   @override
-  String get opinions_commentEditClosed => 'That comment can no longer be edited — the 15-minute window has closed.';
+  String get opinions_commentEditClosed => 'Esse comentário não pode mais ser editado — o prazo de 15 minutos acabou.';
 
   @override
-  String get opinions_commentLength => 'A comment must be between 1 and 5000 characters.';
+  String get opinions_commentLength => 'Um comentário deve ter entre 1 e 5000 caracteres.';
 
   @override
-  String get opinions_editSaveFailed => 'Could not save that edit.';
+  String get opinions_editSaveFailed => 'Não foi possível salvar essa edição.';
 
   @override
-  String get opinions_deleteCommentTitle => 'Delete this comment?';
+  String get opinions_deleteCommentTitle => 'Excluir este comentário?';
 
   @override
-  String get opinions_cannotUndo => 'This cannot be undone.';
+  String get opinions_cannotUndo => 'Isso não pode ser desfeito.';
 
   @override
   String opinions_postCommentFailed(String e) {
-    return 'Failed to post comment: $e';
+    return 'Falha ao publicar o comentário: $e';
   }
 
   @override
-  String get opinions_noComments => 'No comments yet';
+  String get opinions_noComments => 'Nenhum comentário ainda';
 
   @override
-  String get opinions_noCommentsSub => 'What do you think? Feel free to drop your opinion';
+  String get opinions_noCommentsSub => 'O que você acha? Fique à vontade para dar sua opinião';
 
   @override
-  String get opinions_replyingTo => 'Replying to';
+  String get opinions_replyingTo => 'Respondendo a';
 
   @override
-  String get opinions_addComment => 'Add a comment...';
+  String get opinions_addComment => 'Adicionar um comentário...';
 
   @override
-  String get opinions_seeMore => 'See more';
+  String get opinions_seeMore => 'Ver mais';
 
   @override
-  String get opinions_cancel => 'Cancel';
+  String get opinions_cancel => 'Cancelar';
 
   @override
-  String get opinions_saving => 'Saving…';
+  String get opinions_saving => 'Salvando…';
 
   @override
-  String get opinions_save => 'Save';
+  String get opinions_save => 'Salvar';
 
   @override
-  String get opinions_reply => 'Reply';
+  String get opinions_reply => 'Responder';
 
   @override
-  String get opinions_likeFailed => 'Could not update your like.';
+  String get opinions_likeFailed => 'Não foi possível atualizar sua curtida.';
 
   @override
-  String get opinions_reportThisComment => 'Report this comment';
+  String get opinions_reportThisComment => 'Denunciar este comentário';
 
   @override
-  String get opinions_all => 'All';
+  String get opinions_all => 'Todas';
 
   @override
-  String get opinions_discoverEmptySub => 'Be the first to share your thoughts';
+  String get opinions_discoverEmptySub => 'Seja a primeira pessoa a compartilhar seus pensamentos';
 
   @override
-  String get opinions_writeFirst => 'Write your first opinion';
+  String get opinions_writeFirst => 'Escreva sua primeira opinião';
 
   @override
-  String get opinions_editOpinion => 'Edit opinion';
+  String get opinions_editOpinion => 'Editar opinião';
 
   @override
-  String get opinions_editHint => 'Say what you mean…';
+  String get opinions_editHint => 'Diga o que pensa…';
 
   @override
-  String get opinions_editRule => 'Edits are allowed within 15 minutes of posting. Edited posts show an \"edited\" label.';
+  String get opinions_editRule => 'Edições são permitidas em até 15 minutos após a publicação. Publicações editadas mostram o rótulo \"editado\".';
 
   @override
-  String get opinions_postEditClosed => 'That post can no longer be edited — the 15-minute window has closed.';
+  String get opinions_postEditClosed => 'Essa publicação não pode mais ser editada — o prazo de 15 minutos acabou.';
 
   @override
-  String get opinions_opinionLength => 'Your opinion must be between 1 and 5000 characters.';
+  String get opinions_opinionLength => 'Sua opinião deve ter entre 1 e 5000 caracteres.';
 
   @override
   String opinions_charsLeft(int remaining) {
-    return '$remaining characters remaining';
+    return '$remaining caracteres restantes';
   }
 
   @override
-  String get opinions_followingLoggedOutTitle => 'No Opinions';
+  String get opinions_followingLoggedOutTitle => 'Sem Opiniões';
 
   @override
-  String get opinions_followingLoggedOutSub => 'Log in to show opinions of people you follow';
+  String get opinions_followingLoggedOutSub => 'Entre para ver as opiniões de quem você segue';
 
   @override
-  String get opinions_followingEmpty => 'You are not following anyone yet';
+  String get opinions_followingEmpty => 'Você ainda não segue ninguém';
 
   @override
-  String get opinions_followingEmptySub => 'Head to Discover to find voices you connect with';
+  String get opinions_followingEmptySub => 'Vá para Descobrir e encontre vozes com as quais você se identifica';
 
   @override
-  String get opinions_mutedTitle => 'Muted';
+  String get opinions_mutedTitle => 'Silenciados';
 
   @override
-  String get opinions_noOneMuted => 'No one muted';
+  String get opinions_noOneMuted => 'Ninguém silenciado';
 
   @override
-  String get opinions_noOneMutedSub => 'Mute someone from the menu on their opinion to stop seeing their posts in your feeds.';
+  String get opinions_noOneMutedSub => 'Silencie alguém pelo menu da opinião dessa pessoa para deixar de ver as publicações dela nos seus feeds.';
 
   @override
   String opinions_mutedWhen(String mutedAt) {
-    return 'Muted $mutedAt';
+    return 'Silenciado $mutedAt';
   }
 
   @override
-  String get opinions_unmute => 'Unmute';
+  String get opinions_unmute => 'Reativar';
 
   @override
-  String get opinions_unmuted => 'Unmuted. Their posts can appear again.';
+  String get opinions_unmuted => 'Reativado. As publicações dessa pessoa podem aparecer de novo.';
 
   @override
-  String get opinions_unmuteFailed => 'Could not unmute that person.';
+  String get opinions_unmuteFailed => 'Não foi possível reativar essa pessoa.';
 
   @override
-  String get opinions_needPhonePost => 'Continue with phone number from Chat to post an opinion.';
+  String get opinions_needPhonePost => 'Continue com o número de telefone pela Conversa para publicar uma opinião.';
 
   @override
-  String get opinions_needPhoneQuote => 'Continue with phone number from Chat to quote opinions.';
+  String get opinions_needPhoneQuote => 'Continue com o número de telefone pela Conversa para citar opiniões.';
 
   @override
   String opinions_postFailed(String e) {
-    return 'Failed to post: $e';
+    return 'Falha ao publicar: $e';
   }
 
   @override
-  String get opinions_post => 'Post';
+  String get opinions_post => 'Publicar';
 
   @override
-  String get opinions_composeHint => 'What\'s on your mind?';
+  String get opinions_composeHint => 'O que você está pensando?';
 
   @override
-  String get opinions_shareHonestly => 'Share honestly';
+  String get opinions_shareHonestly => 'Compartilhe com sinceridade';
 
   @override
-  String get opinions_shareHonestlySub => 'Opinions are a public feed of honest thoughts about relationships and dating. Add tags so people going through the same thing can find it.';
+  String get opinions_shareHonestlySub => 'Opiniões são um feed público de pensamentos sinceros sobre relacionamentos e encontros. Adicione tags para que pessoas que passam pela mesma situação possam encontrá-la.';
 
   @override
-  String get opinions_anonymous => 'Anonymous by design';
+  String get opinions_anonymous => 'Anônimo por princípio';
 
   @override
-  String get opinions_anonymousSub => 'Others see only your handle and your relationship status at the time you post — never your name or photo. Keep details that could identify you or your partner out of it.';
+  String get opinions_anonymousSub => 'Os outros veem apenas o seu identificador e a sua situação de relacionamento no momento em que você publica — nunca seu nome ou sua foto. Deixe de fora detalhes que possam identificar você ou seu parceiro.';
 
   @override
-  String get opinions_quotes => 'Quotes';
+  String get opinions_quotes => 'Citações';
 
   @override
-  String get opinions_engagement => 'Engagement';
+  String get opinions_engagement => 'Engajamento';
 
   @override
-  String get opinions_noQuotes => 'No quotes yet';
+  String get opinions_noQuotes => 'Nenhuma citação ainda';
 
   @override
-  String get opinions_noQuotesSub => 'When someone quotes this opinion to add their own thought, it shows up here.';
+  String get opinions_noQuotesSub => 'Quando alguém cita esta opinião para acrescentar um pensamento próprio, ela aparece aqui.';
 
   @override
-  String get opinions_noReposts => 'No reposts yet';
+  String get opinions_noReposts => 'Nenhum repost ainda';
 
   @override
-  String get opinions_noRepostsSub => 'When someone reposts this opinion, they show up here.';
+  String get opinions_noRepostsSub => 'Quando alguém repostar esta opinião, a pessoa aparece aqui.';
 
   @override
-  String get opinions_addTooltip => 'Add an opinion';
+  String get opinions_addTooltip => 'Adicionar uma opinião';
 
   @override
   String get opinions_tags => 'Tags';
 
   @override
-  String get opinions_tabFollowing => 'Following';
+  String get opinions_tabFollowing => 'Seguindo';
 
   @override
-  String get opinions_tabDiscover => 'Discover';
+  String get opinions_tabDiscover => 'Descobrir';
 
   @override
-  String get opinions_quoteTitle => 'Quote opinion';
+  String get opinions_quoteTitle => 'Citar opinião';
 
   @override
-  String get opinions_quoteHint => 'Add your take…';
+  String get opinions_quoteHint => 'Acrescente seu ponto de vista…';
 
   @override
   String opinions_followingTag(String tag) {
-    return 'Following #$tag.';
+    return 'Seguindo #$tag.';
   }
 
   @override
-  String get opinions_unfollowTagFailed => 'Could not unfollow that tag.';
+  String get opinions_unfollowTagFailed => 'Não foi possível deixar de seguir essa tag.';
 
   @override
-  String get opinions_followTagFailed => 'Could not follow that tag.';
+  String get opinions_followTagFailed => 'Não foi possível seguir essa tag.';
 
   @override
   String opinions_noTagged(String tag) {
-    return 'No opinions tagged #$tag';
+    return 'Nenhuma opinião com a tag #$tag';
   }
 
   @override
-  String get opinions_noTaggedSub => 'Tag an opinion with this when you post to start it off.';
+  String get opinions_noTaggedSub => 'Marque uma opinião com esta tag ao publicar para começar.';
 
   @override
-  String get opinions_findByTag => 'Find opinions using a tag';
+  String get opinions_findByTag => 'Encontre opiniões usando uma tag';
 
   @override
-  String get opinions_noMatchingTag => 'No matching tag';
+  String get opinions_noMatchingTag => 'Nenhuma tag correspondente';
 
   @override
-  String get opinions_noMatchingTagSub => 'Tags are a fixed list, so only these topics exist.';
+  String get opinions_noMatchingTagSub => 'As tags são uma lista fixa, então só existem estes temas.';
 
   @override
-  String get opinions_hidden => 'Hidden. You will not see this again.';
+  String get opinions_hidden => 'Ocultada. Você não verá isto de novo.';
 
   @override
-  String get opinions_hideFailed => 'Could not hide that.';
+  String get opinions_hideFailed => 'Não foi possível ocultar isso.';
 
   @override
-  String get opinions_muted => 'You won\'t see posts from this person anymore.';
+  String get opinions_muted => 'Você não verá mais publicações dessa pessoa.';
 
   @override
-  String get opinions_muteFailed => 'Could not mute that person.';
+  String get opinions_muteFailed => 'Não foi possível silenciar essa pessoa.';
 
   @override
-  String get opinions_unsaveFailed => 'Could not unsave that.';
+  String get opinions_unsaveFailed => 'Não foi possível remover isso dos salvos.';
 
   @override
-  String get opinions_saveFailed => 'Could not save that.';
+  String get opinions_saveFailed => 'Não foi possível salvar isso.';
 
   @override
-  String get opinions_repostOwn => 'You cannot repost your own opinion.';
+  String get opinions_repostOwn => 'Você não pode repostar sua própria opinião.';
 
   @override
-  String get opinions_unrepostFailed => 'Could not undo that repost.';
+  String get opinions_unrepostFailed => 'Não foi possível desfazer esse repost.';
 
   @override
-  String get opinions_repostFailed => 'Could not repost that.';
+  String get opinions_repostFailed => 'Não foi possível repostar isso.';
 
   @override
-  String get opinions_reactOwn => 'You cannot react to your own opinion.';
+  String get opinions_reactOwn => 'Você não pode reagir à sua própria opinião.';
 
   @override
-  String get opinions_someone => 'Someone';
+  String get opinions_someone => 'Alguém';
 
   @override
-  String get opinions_quotedGone => 'This opinion is no longer available';
+  String get opinions_quotedGone => 'Esta opinião não está mais disponível';
 
   @override
   String opinions_followersSuffix(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: ' followers',
-      one: ' follower',
+      other: ' seguidores',
+      one: ' seguidor',
     );
     return '$_temp0';
   }
@@ -8846,66 +8846,66 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: ' Comments',
-      one: ' Comment',
+      other: ' comentários',
+      one: ' comentário',
     );
     return '$_temp0';
   }
 
   @override
   String opinions_agoWeeks(int n) {
-    return '${n}w ago';
+    return 'há $n sem';
   }
 
   @override
   String opinions_agoDays(int n) {
-    return '${n}d ago';
+    return 'há $n d';
   }
 
   @override
   String opinions_agoHours(int n) {
-    return '${n}h ago';
+    return 'há $n h';
   }
 
   @override
   String opinions_agoMinutes(int n) {
-    return '${n}m ago';
+    return 'há $n min';
   }
 
   @override
-  String get opinions_justNow => 'just now';
+  String get opinions_justNow => 'agora';
 
   @override
-  String get opinions_reasonRealPerson => 'Identifies a real person';
+  String get opinions_reasonRealPerson => 'Identifica uma pessoa real';
 
   @override
-  String get opinions_reasonHarmful => 'Harmful or dangerous content';
+  String get opinions_reasonHarmful => 'Conteúdo nocivo ou perigoso';
 
   @override
-  String get opinions_reasonExplicit => 'Explicit sexual content';
+  String get opinions_reasonExplicit => 'Conteúdo sexual explícito';
 
   @override
-  String get opinions_reasonHate => 'Hate speech or discrimination';
+  String get opinions_reasonHate => 'Discurso de ódio ou discriminação';
 
   @override
   String get opinions_reasonSpam => 'Spam';
 
   @override
-  String get opinions_reasonOther => 'Other';
+  String get opinions_reasonOther => 'Outro';
 
   @override
-  String get stories_prepTooLong => 'That video is longer than a minute.';
+  String get stories_prepTooLong => 'Esse vídeo tem mais de um minuto.';
 
   @override
-  String get stories_prepTooShort => 'That video is too short. Hold a little longer.';
+  String get stories_prepTooShort => 'Esse vídeo é curto demais. Segure um pouco mais.';
 
   @override
   String stories_prepCouldntPrepare(String kind) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'That photo couldn\'t be prepared. Try again.',
-        'other': 'That video couldn\'t be prepared. Try again.',
+        'photo': 'Essa foto não pôde ser preparada. Tente de novo.',
+        'other': 'Esse vídeo não pôde ser preparado. Tente de novo.',
       },
     );
     return '$_temp0';
@@ -8916,8 +8916,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'That photo wasn\'t saved. Try again.',
-        'other': 'That video wasn\'t saved. Try again.',
+        'photo': 'Essa foto não foi salva. Tente de novo.',
+        'other': 'Esse vídeo não foi salvo. Tente de novo.',
       },
     );
     return '$_temp0';
@@ -8928,8 +8928,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'That photo couldn\'t be read. Try again.',
-        'other': 'That video couldn\'t be read. Try again.',
+        'photo': 'Essa foto não pôde ser lida. Tente de novo.',
+        'other': 'Esse vídeo não pôde ser lido. Tente de novo.',
       },
     );
     return '$_temp0';
@@ -8940,50 +8940,50 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'That photo couldn\'t be saved. Try again.',
-        'other': 'That video couldn\'t be saved. Try again.',
+        'photo': 'Essa foto não pôde ser salva. Tente de novo.',
+        'other': 'Esse vídeo não pôde ser salvo. Tente de novo.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get stories_placeDropped => 'Shared without a place. We couldn\'t find where you are in time.';
+  String get stories_placeDropped => 'Compartilhado sem um lugar. Não conseguimos encontrar onde você está a tempo.';
 
   @override
-  String get stories_signInToShare => 'Sign in again to share a story.';
+  String get stories_signInToShare => 'Entre de novo para compartilhar um story.';
 
   @override
-  String get stories_couldNotPost => 'That could not be posted.';
+  String get stories_couldNotPost => 'Isso não pôde ser publicado.';
 
   @override
   String stories_retryPrepare(String kind) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Couldn\'t prepare that photo. Tap Share to try again.',
-        'other': 'Couldn\'t prepare that video. Tap Share to try again.',
+        'photo': 'Não foi possível preparar essa foto. Toque em Compartilhar para tentar de novo.',
+        'other': 'Não foi possível preparar esse vídeo. Toque em Compartilhar para tentar de novo.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get stories_noticePlaceDropped => 'Your story was shared without a place. We couldn\'t find where you are in time.';
+  String get stories_noticePlaceDropped => 'Seu story foi compartilhado sem um lugar. Não conseguimos encontrar onde você está a tempo.';
 
   @override
-  String get stories_noticeTooLong => 'Your story wasn\'t shared. That video is longer than a minute. Take a shorter one to share it.';
+  String get stories_noticeTooLong => 'Seu story não foi compartilhado. Esse vídeo tem mais de um minuto. Grave um mais curto para compartilhá-lo.';
 
   @override
-  String get stories_noticeTooShort => 'Your story wasn\'t shared. That video was too short. Hold a little longer next time.';
+  String get stories_noticeTooShort => 'Seu story não foi compartilhado. Esse vídeo era curto demais. Segure um pouco mais da próxima vez.';
 
   @override
   String stories_noticePrepared(String kind) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Your story wasn\'t shared. That photo couldn\'t be prepared. Take it again to share it.',
-        'other': 'Your story wasn\'t shared. That video couldn\'t be prepared. Take it again to share it.',
+        'photo': 'Seu story não foi compartilhado. Essa foto não pôde ser preparada. Tire-a de novo para compartilhá-la.',
+        'other': 'Seu story não foi compartilhado. Esse vídeo não pôde ser preparado. Grave-o de novo para compartilhá-lo.',
       },
     );
     return '$_temp0';
@@ -8994,8 +8994,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Your story wasn\'t shared. That photo wasn\'t saved. Take it again to share it.',
-        'other': 'Your story wasn\'t shared. That video wasn\'t saved. Take it again to share it.',
+        'photo': 'Seu story não foi compartilhado. Essa foto não foi salva. Tire-a de novo para compartilhá-la.',
+        'other': 'Seu story não foi compartilhado. Esse vídeo não foi salvo. Grave-o de novo para compartilhá-lo.',
       },
     );
     return '$_temp0';
@@ -9006,8 +9006,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Your story wasn\'t shared. That photo couldn\'t be read. Take it again to share it.',
-        'other': 'Your story wasn\'t shared. That video couldn\'t be read. Take it again to share it.',
+        'photo': 'Seu story não foi compartilhado. Essa foto não pôde ser lida. Tire-a de novo para compartilhá-la.',
+        'other': 'Seu story não foi compartilhado. Esse vídeo não pôde ser lido. Grave-o de novo para compartilhá-lo.',
       },
     );
     return '$_temp0';
@@ -9018,8 +9018,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Your story wasn\'t shared. That photo couldn\'t be saved. Take it again to share it.',
-        'other': 'Your story wasn\'t shared. That video couldn\'t be saved. Take it again to share it.',
+        'photo': 'Seu story não foi compartilhado. Essa foto não pôde ser salva. Tire-a de novo para compartilhá-la.',
+        'other': 'Seu story não foi compartilhado. Esse vídeo não pôde ser salvo. Grave-o de novo para compartilhá-lo.',
       },
     );
     return '$_temp0';
@@ -9030,8 +9030,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Your story wasn\'t shared. Something went wrong preparing that photo. Take it again to share it.',
-        'other': 'Your story wasn\'t shared. Something went wrong preparing that video. Take it again to share it.',
+        'photo': 'Seu story não foi compartilhado. Algo deu errado ao preparar essa foto. Tire-a de novo para compartilhá-la.',
+        'other': 'Seu story não foi compartilhado. Algo deu errado ao preparar esse vídeo. Grave-o de novo para compartilhá-lo.',
       },
     );
     return '$_temp0';
@@ -9042,8 +9042,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'This photo is no longer on this phone.',
-        'other': 'This video is no longer on this phone.',
+        'photo': 'Esta foto não está mais neste celular.',
+        'other': 'Este vídeo não está mais neste celular.',
       },
     );
     return '$_temp0';
@@ -9054,8 +9054,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'This photo is too large to post.',
-        'other': 'This video is too large to post.',
+        'photo': 'Esta foto é grande demais para ser publicada.',
+        'other': 'Este vídeo é grande demais para ser publicado.',
       },
     );
     return '$_temp0';
@@ -9066,23 +9066,23 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'This photo can\'t be posted.',
-        'other': 'This video can\'t be posted.',
+        'photo': 'Esta foto não pode ser publicada.',
+        'other': 'Este vídeo não pode ser publicado.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get stories_outForbidden => 'You can\'t post to this story any more.';
+  String get stories_outForbidden => 'Você não pode mais publicar neste story.';
 
   @override
   String stories_outInvalid(String kind) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'This photo couldn\'t be posted.',
-        'other': 'This video couldn\'t be posted.',
+        'photo': 'Esta foto não pôde ser publicada.',
+        'other': 'Este vídeo não pôde ser publicado.',
       },
     );
     return '$_temp0';
@@ -9093,64 +9093,64 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Your connection was too slow to post this photo. Try again on Wi-Fi.',
-        'other': 'Your connection was too slow to post this video. Try again on Wi-Fi.',
+        'photo': 'Sua conexão estava lenta demais para publicar esta foto. Tente de novo no Wi-Fi.',
+        'other': 'Sua conexão estava lenta demais para publicar este vídeo. Tente de novo no Wi-Fi.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get stories_outSignIn => 'Sign in again to post your story.';
+  String get stories_outSignIn => 'Entre de novo para publicar seu story.';
 
   @override
-  String get stories_outDefault => 'Your story could not be posted.';
+  String get stories_outDefault => 'Seu story não pôde ser publicado.';
 
   @override
-  String get stories_pendingStuck => 'Still trying to post your story. It may already have posted, so check your story.';
+  String get stories_pendingStuck => 'Ainda tentando publicar seu story. Ele pode já ter sido publicado, então confira seu story.';
 
   @override
-  String get stories_pendingWaiting => 'Waiting for a connection. Your story will post when you\'re back online.';
+  String get stories_pendingWaiting => 'Aguardando conexão. Seu story será publicado quando você voltar a ficar online.';
 
   @override
-  String get stories_posting => 'Posting your story…';
+  String get stories_posting => 'Publicando seu story…';
 
   @override
-  String get stories_ringAdd => 'Add to your story';
+  String get stories_ringAdd => 'Adicionar ao seu story';
 
   @override
   String stories_ringMine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$count itens',
       one: '1 item',
     );
-    return 'Your story, $_temp0';
+    return 'Seu story, $_temp0';
   }
 
   @override
   String stories_ringPostingCount(int posted) {
-    return 'Your story, posting, $posted posted';
+    return 'Seu story, publicando, $posted publicados';
   }
 
   @override
-  String get stories_ringPosting => 'Your story, posting';
+  String get stories_ringPosting => 'Seu story, publicando';
 
   @override
   String stories_ringPartnerAllSeen(String name, int active) {
     String _temp0 = intl.Intl.pluralLogic(
       active,
       locale: localeName,
-      other: '$active items',
+      other: '$active itens',
       one: '1 item',
     );
-    return '$name\'s story, $_temp0, all seen';
+    return 'Story de $name, $_temp0, todos vistos';
   }
 
   @override
   String stories_ringPartnerNew(String name, int fresh, int active) {
-    return '$name\'s story, $fresh new of $active';
+    return 'Story de $name, $fresh novos de $active';
   }
 
   @override
@@ -9158,10 +9158,10 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$count itens',
       one: '1 item',
     );
-    return 'Your stories from this day, $_temp0';
+    return 'Seus stories deste dia, $_temp0';
   }
 
   @override
@@ -9169,10 +9169,10 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$count itens',
       one: '1 item',
     );
-    return '$name\'s stories from this day, $_temp0';
+    return 'Stories de $name deste dia, $_temp0';
   }
 
   @override
@@ -9180,40 +9180,40 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$count itens',
       one: '1 item',
     );
-    return 'Your partner\'s stories from this day, $_temp0';
+    return 'Stories do seu parceiro deste dia, $_temp0';
   }
 
   @override
-  String get stories_ringsOffline => 'You\'re offline';
+  String get stories_ringsOffline => 'Você está offline';
 
   @override
-  String get stories_ringsRefreshFailed => 'Couldn\'t refresh your stories';
+  String get stories_ringsRefreshFailed => 'Não foi possível atualizar seus stories';
 
   @override
-  String get stories_ringsLoadFailed => 'Couldn\'t load your stories';
+  String get stories_ringsLoadFailed => 'Não foi possível carregar seus stories';
 
   @override
-  String get stories_ringsShowingLast => 'Showing the last ones this phone saw.';
+  String get stories_ringsShowingLast => 'Mostrando os últimos que este celular viu.';
 
   @override
-  String get stories_ringsTryAgain => 'Try again in a moment.';
+  String get stories_ringsTryAgain => 'Tente de novo em instantes.';
 
   @override
-  String get stories_ringsLoadOnline => 'They\'ll load when you\'re back online.';
+  String get stories_ringsLoadOnline => 'Eles serão carregados quando você voltar a ficar online.';
 
   @override
-  String get stories_stillPosting => 'Still posting. It\'ll be here in a moment.';
+  String get stories_stillPosting => 'Ainda publicando. Ele estará aqui em instantes.';
 
   @override
   String stories_orphaned(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stories for a previous relationship couldn\'t be posted.',
-      one: 'A story for a previous relationship couldn\'t be posted.',
+      other: '$count stories de um relacionamento anterior não puderam ser publicados.',
+      one: 'Um story de um relacionamento anterior não pôde ser publicado.',
     );
     return '$_temp0';
   }
@@ -9230,16 +9230,16 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get stories_pastOpenAgain => 'This space is open again. Delete these from the calendar.';
+  String get stories_pastOpenAgain => 'Este espaço está aberto de novo. Exclua isto pelo calendário.';
 
   @override
-  String get stories_pastDeleteFailed => 'Couldn\'t delete. Please try again.';
+  String get stories_pastDeleteFailed => 'Não foi possível excluir. Tente de novo.';
 
   @override
-  String get stories_pastDeleteOffline => 'Couldn\'t delete. Check your connection, then try again.';
+  String get stories_pastDeleteOffline => 'Não foi possível excluir. Verifique sua conexão e tente de novo.';
 
   @override
-  String get stories_pastTitle => 'Your stories from past chapters';
+  String get stories_pastTitle => 'Seus stories de capítulos passados';
 
   @override
   String stories_pastSubtitle(int count) {
@@ -9249,39 +9249,39 @@ class AppLocalizationsPt extends AppLocalizations {
       other: '$count stories',
       one: '1 story',
     );
-    return '$_temp0 only you can see and delete';
+    return '$_temp0 que só você pode ver e excluir';
   }
 
   @override
-  String get stories_pastIntro => 'Stories you posted in a shared space that\'s paused or has ended. Nobody can see them now. They stay until you delete them; a space that has ended is deleted, with its stories, 12 months after it closes.';
+  String get stories_pastIntro => 'Stories que você publicou em um espaço compartilhado que está em pausa ou terminou. Ninguém pode vê-los agora. Eles ficam até você excluí-los; um espaço que terminou é excluído, com seus stories, 12 meses depois de ser encerrado.';
 
   @override
-  String get stories_loadingYours => 'Loading your stories';
+  String get stories_loadingYours => 'Carregando seus stories';
 
   @override
-  String get stories_loadYoursFailed => 'Couldn\'t load your stories.';
+  String get stories_loadYoursFailed => 'Não foi possível carregar seus stories.';
 
   @override
-  String get stories_tryAgain => 'Try again';
+  String get stories_tryAgain => 'Tentar de novo';
 
   @override
-  String get stories_pastNothingLeft => 'Nothing left here.';
+  String get stories_pastNothingLeft => 'Não sobrou nada aqui.';
 
   @override
-  String get stories_pastScreenTitle => 'Stories from past chapters';
+  String get stories_pastScreenTitle => 'Stories de capítulos passados';
 
   @override
-  String get stories_pastDeleteTitle => 'Delete these stories?';
+  String get stories_pastDeleteTitle => 'Excluir estes stories?';
 
   @override
   String stories_pastDeleteCanDownload(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stories',
-      one: '1 story',
+      other: 'Seus $count stories deste espaço serão excluídos para sempre.',
+      one: 'Seu story deste espaço será excluído para sempre.',
     );
-    return 'Your $_temp0 from this space will be deleted for good. If you want a copy, download your data first.';
+    return '$_temp0 Se você quiser uma cópia, baixe seus dados antes.';
   }
 
   @override
@@ -9289,101 +9289,101 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stories',
-      one: '1 story',
+      other: 'Seus $count stories deste espaço serão excluídos para sempre.',
+      one: 'Seu story deste espaço será excluído para sempre.',
     );
-    return 'These can\'t be downloaded any more. Your $_temp0 from this space will be deleted for good.';
+    return 'Estes não podem mais ser baixados. $_temp0';
   }
 
   @override
-  String get stories_delete => 'Delete';
+  String get stories_delete => 'Excluir';
 
   @override
-  String get stories_pastDeleted => 'Deleted.';
+  String get stories_pastDeleted => 'Excluídos.';
 
   @override
   String stories_pastNotAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stories are',
-      one: '1 story is',
+      other: 'restam $count stories',
+      one: 'resta 1 story',
     );
-    return 'Not all deleted: $_temp0 left. Try again.';
+    return 'Nem tudo foi excluído: $_temp0. Tente de novo.';
   }
 
   @override
-  String get stories_pastDeleteOneTitle => 'Delete this story?';
+  String get stories_pastDeleteOneTitle => 'Excluir este story?';
 
   @override
-  String get stories_pastDeleteOneBody => 'It will be deleted for good.';
+  String get stories_pastDeleteOneBody => 'Ele será excluído para sempre.';
 
   @override
   String stories_pastRange(String first, String last) {
-    return '$first to $last';
+    return '$first a $last';
   }
 
   @override
-  String get stories_pastDeleting => 'Deleting…';
+  String get stories_pastDeleting => 'Excluindo…';
 
   @override
   String stories_pastDeleteAll(int count) {
-    return 'Delete all $count';
+    return 'Excluir todos os $count';
   }
 
   @override
-  String get stories_pastDeletingSem => 'Deleting your stories';
+  String get stories_pastDeletingSem => 'Excluindo seus stories';
 
   @override
   String stories_pastDeleteAllSem(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stories',
+      other: 'todos os $count stories',
       one: '1 story',
     );
-    return 'Delete all $_temp0';
+    return 'Excluir $_temp0';
   }
 
   @override
-  String get stories_hideThem => 'Hide them';
+  String get stories_hideThem => 'Ocultá-los';
 
   @override
-  String get stories_seeThem => 'See them';
+  String get stories_seeThem => 'Vê-los';
 
   @override
-  String get stories_couldntLoadThem => 'Couldn\'t load them.';
+  String get stories_couldntLoadThem => 'Não foi possível carregá-los.';
 
   @override
-  String get stories_video => 'Video';
+  String get stories_video => 'Vídeo';
 
   @override
-  String get stories_photo => 'Photo';
+  String get stories_photo => 'Foto';
 
   @override
-  String get stories_deleting => 'Deleting';
+  String get stories_deleting => 'Excluindo';
 
   @override
   String stories_pastDeleteItem(String kind, String date) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'video': 'Delete the video from $date',
-        'other': 'Delete the photo from $date',
+        'video': 'Excluir o vídeo de $date',
+        'other': 'Excluir a foto de $date',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get stories_chapterPaused => 'A paused space';
+  String get stories_chapterPaused => 'Um espaço em pausa';
 
   @override
-  String get stories_chapterClosed => 'A space that closed';
+  String get stories_chapterClosed => 'Um espaço que foi encerrado';
 
   @override
   String stories_chapterEnded(String date) {
-    return 'A space that ended on $date';
+    return 'Um espaço que terminou em $date';
   }
 
   @override
@@ -9391,206 +9391,206 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Discard this photo?',
-        'other': 'Discard this video?',
+        'photo': 'Descartar esta foto?',
+        'other': 'Descartar este vídeo?',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get stories_discardBody => 'It hasn\'t been shared.';
+  String get stories_discardBody => 'Isto não foi compartilhado.';
 
   @override
-  String get stories_keep => 'Keep';
+  String get stories_keep => 'Manter';
 
   @override
-  String get stories_discard => 'Discard';
+  String get stories_discard => 'Descartar';
 
   @override
-  String get stories_camSaveFailed => 'That could not be saved. Try again.';
+  String get stories_camSaveFailed => 'Não foi possível salvar isso. Tente de novo.';
 
   @override
-  String get stories_replyStillHere => 'That story is no longer available. Your reply is still here.';
+  String get stories_replyStillHere => 'Esse story não está mais disponível. Sua resposta continua aqui.';
 
   @override
   String stories_progressOf(int current, int total) {
-    return 'Story $current of $total';
+    return 'Story $current de $total';
   }
 
   @override
-  String get stories_paused => 'Paused';
+  String get stories_paused => 'Em pausa';
 
   @override
-  String get stories_playing => 'Playing';
+  String get stories_playing => 'Reproduzindo';
 
   @override
-  String get stories_deleteStoryTitle => 'Delete this story?';
+  String get stories_deleteStoryTitle => 'Excluir este story?';
 
   @override
-  String get stories_deleteStoryBody => 'This removes it from the reel and the calendar permanently. This cannot be undone.';
+  String get stories_deleteStoryBody => 'Isso o remove da sequência e do calendário de forma permanente. Não pode ser desfeito.';
 
   @override
-  String get stories_cancel => 'Cancel';
+  String get stories_cancel => 'Cancelar';
 
   @override
-  String get stories_deleteFailed => 'Could not delete this story.';
+  String get stories_deleteFailed => 'Não foi possível excluir este story.';
 
   @override
-  String get stories_removePlaceTitle => 'Remove from our map?';
+  String get stories_removePlaceTitle => 'Remover do nosso mapa?';
 
   @override
-  String get stories_removePlaceBody => 'The story stays. Its place is removed for good.';
+  String get stories_removePlaceBody => 'O story continua. O lugar é removido para sempre.';
 
   @override
-  String get stories_remove => 'Remove';
+  String get stories_remove => 'Remover';
 
   @override
-  String get stories_removePlaceFailed => 'Couldn\'t remove the place. Try again.';
+  String get stories_removePlaceFailed => 'Não foi possível remover o lugar. Tente de novo.';
 
   @override
-  String get stories_replySent => 'Reply sent';
+  String get stories_replySent => 'Resposta enviada';
 
   @override
-  String get stories_replyFailed => 'Could not send your reply.';
+  String get stories_replyFailed => 'Não foi possível enviar sua resposta.';
 
   @override
-  String get stories_you => 'You';
+  String get stories_you => 'Você';
 
   @override
-  String get stories_partner => 'Partner';
+  String get stories_partner => 'Parceiro';
 
   @override
-  String get stories_removeFromMap => 'Remove from map';
+  String get stories_removeFromMap => 'Remover do mapa';
 
   @override
-  String get stories_deleteStory => 'Delete this story';
+  String get stories_deleteStory => 'Excluir este story';
 
   @override
-  String get stories_closeStory => 'Close story';
+  String get stories_closeStory => 'Fechar story';
 
   @override
-  String get stories_replyHint => 'Reply to story...';
+  String get stories_replyHint => 'Responder ao story...';
 
   @override
-  String get stories_sendReply => 'Send reply';
+  String get stories_sendReply => 'Enviar resposta';
 
   @override
-  String get stories_viewer => 'Story viewer';
+  String get stories_viewer => 'Visualizador de stories';
 
   @override
-  String get stories_viewerHintIos => 'Swipe up or right for the next story, swipe down or left for the previous one. To pause or play, use the Pause story action.';
+  String get stories_viewerHintIos => 'Deslize para cima ou para a direita para o próximo story, e para baixo ou para a esquerda para o anterior. Para pausar ou reproduzir, use a ação Pausar story.';
 
   @override
-  String get stories_viewerHintOther => 'Swipe up or right for the next story, swipe down or left for the previous one. Double-tap and hold to pause or play.';
+  String get stories_viewerHintOther => 'Deslize para cima ou para a direita para o próximo story, e para baixo ou para a esquerda para o anterior. Toque duas vezes e segure para pausar ou reproduzir.';
 
   @override
-  String get stories_playStory => 'Play story';
+  String get stories_playStory => 'Reproduzir story';
 
   @override
-  String get stories_pauseStory => 'Pause story';
+  String get stories_pauseStory => 'Pausar story';
 
   @override
-  String get stories_loadStoryFailed => 'Couldn\'t load this story.';
+  String get stories_loadStoryFailed => 'Não foi possível carregar este story.';
 
   @override
-  String get stories_retry => 'Retry';
+  String get stories_retry => 'Tentar de novo';
 
   @override
-  String get stories_next => 'Next';
+  String get stories_next => 'Próximo';
 
   @override
-  String get stories_noneToShow => 'No stories to show.';
+  String get stories_noneToShow => 'Nenhum story para mostrar.';
 
   @override
-  String get stories_alreadyPosted => 'It has already posted. You can delete it from your story.';
+  String get stories_alreadyPosted => 'Ele já foi publicado. Você pode excluí-lo do seu story.';
 
   @override
-  String get stories_mayHavePosted => 'It may already have posted — check your story.';
+  String get stories_mayHavePosted => 'Ele pode já ter sido publicado — confira seu story.';
 
   @override
-  String get stories_discardStuckBody => 'It may already have posted. Check your story first. If it hasn\'t, it can\'t be recovered.';
+  String get stories_discardStuckBody => 'Ele pode já ter sido publicado. Confira seu story primeiro. Se não foi, ele não poderá ser recuperado.';
 
   @override
-  String get stories_cancelStoryTitle => 'Cancel this story?';
+  String get stories_cancelStoryTitle => 'Cancelar este story?';
 
   @override
-  String get stories_cancelStoryBody => 'It hasn\'t been posted yet.';
+  String get stories_cancelStoryBody => 'Ele ainda não foi publicado.';
 
   @override
-  String get stories_keepPosting => 'Keep posting';
+  String get stories_keepPosting => 'Continuar publicando';
 
   @override
-  String get stories_cancelStory => 'Cancel story';
+  String get stories_cancelStory => 'Cancelar story';
 
   @override
-  String get stories_discardNotPosted => 'It hasn\'t been posted, and it can\'t be recovered.';
+  String get stories_discardNotPosted => 'Ele não foi publicado e não poderá ser recuperado.';
 
   @override
-  String get stories_discardOneTitle => 'Discard this story?';
+  String get stories_discardOneTitle => 'Descartar este story?';
 
   @override
-  String get stories_discardManyTitle => 'Discard these stories?';
+  String get stories_discardManyTitle => 'Descartar estes stories?';
 
   @override
-  String get stories_discardManyBody => 'They haven\'t been posted, and they can\'t be recovered.';
+  String get stories_discardManyBody => 'Eles não foram publicados e não poderão ser recuperados.';
 
   @override
-  String get stories_justNow => 'Just now';
+  String get stories_justNow => 'Agora';
 
   @override
   String stories_minutesShort(int n) {
-    return '${n}m';
+    return '$n min';
   }
 
   @override
   String stories_hoursShort(int n) {
-    return '${n}h';
+    return '$n h';
   }
 
   @override
-  String get stories_seen => 'Seen';
+  String get stories_seen => 'Visto';
 
   @override
   String stories_seenBy(String name) {
-    return 'Seen by $name';
+    return 'Visto por $name';
   }
 
   @override
-  String get stories_reviewPhoto => 'Your photo, not shared yet';
+  String get stories_reviewPhoto => 'Sua foto, ainda não compartilhada';
 
   @override
-  String get stories_reviewVideo => 'Your video, not shared yet';
+  String get stories_reviewVideo => 'Seu vídeo, ainda não compartilhado';
 
   @override
-  String get stories_retake => 'Retake';
+  String get stories_retake => 'Refazer';
 
   @override
-  String get stories_share => 'Share';
+  String get stories_share => 'Compartilhar';
 
   @override
-  String get stories_sharing => 'Sharing…';
+  String get stories_sharing => 'Compartilhando…';
 
   @override
   String stories_spokenPostedDateTime(String date, String time) {
-    return 'posted $date at $time';
+    return 'publicado em $date às $time';
   }
 
   @override
   String stories_spokenPostedAt(String time) {
-    return 'posted at $time';
+    return 'publicado às $time';
   }
 
   @override
-  String get stories_spokenJustNow => 'just now';
+  String get stories_spokenJustNow => 'agora há pouco';
 
   @override
   String stories_spokenMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes ago',
-      one: '1 minute ago',
+      other: 'há $count minutos',
+      one: 'há 1 minuto',
     );
     return '$_temp0';
   }
@@ -9600,8 +9600,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hours ago',
-      one: '1 hour ago',
+      other: 'há $count horas',
+      one: 'há 1 hora',
     );
     return '$_temp0';
   }
@@ -9610,332 +9610,332 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stories_ok => 'OK';
 
   @override
-  String get ai_ideas => 'Ideas';
+  String get ai_ideas => 'Ideias';
 
   @override
-  String get ai_nearby => 'Nearby';
+  String get ai_nearby => 'Por perto';
 
   @override
-  String get ai_justMe => 'Just me';
+  String get ai_justMe => 'Só eu';
 
   @override
-  String get ai_bothOfUs => 'Both of us';
+  String get ai_bothOfUs => 'Nós dois';
 
   @override
-  String get ai_start => 'Start';
+  String get ai_start => 'Começar';
 
   @override
-  String get ai_approveAndStart => 'Approve and start';
+  String get ai_approveAndStart => 'Aprovar e começar';
 
   @override
-  String get ai_reviewAgain => 'Review again';
+  String get ai_reviewAgain => 'Revisar de novo';
 
   @override
-  String get ai_checkAgain => 'Check again';
+  String get ai_checkAgain => 'Verificar de novo';
 
   @override
-  String get ai_shareToChat => 'Share to chat';
+  String get ai_shareToChat => 'Compartilhar na conversa';
 
   @override
-  String get ai_shareWithPartner => 'Share with your partner';
+  String get ai_shareWithPartner => 'Compartilhar com seu parceiro';
 
   @override
-  String get ai_discard => 'Discard';
+  String get ai_discard => 'Descartar';
 
   @override
-  String get ai_endSession => 'End session';
+  String get ai_endSession => 'Encerrar sessão';
 
   @override
-  String get ai_includeRecent => 'Include recent messages';
+  String get ai_includeRecent => 'Incluir mensagens recentes';
 
   @override
-  String get ai_shortened => 'Shortened';
+  String get ai_shortened => 'Encurtado';
 
   @override
-  String get ai_waitingPartnerApprove => 'Waiting for your partner to approve.';
+  String get ai_waitingPartnerApprove => 'Aguardando seu parceiro aprovar.';
 
   @override
-  String get ai_contextChanged => 'The context changed. Review it again before starting.';
+  String get ai_contextChanged => 'O contexto mudou. Revise de novo antes de começar.';
 
   @override
-  String get ai_emptyTranscript => 'Nothing here yet. Ask for something below.';
+  String get ai_emptyTranscript => 'Nada aqui ainda. Peça algo abaixo.';
 
   @override
-  String get ai_sessionEnded => 'This session has ended.';
+  String get ai_sessionEnded => 'Esta sessão foi encerrada.';
 
   @override
-  String get ai_sessionsUnavailable => 'Sessions are not available right now.';
+  String get ai_sessionsUnavailable => 'As sessões não estão disponíveis agora.';
 
   @override
-  String get ai_genericRedirect => 'I can help with ideas or places nearby. Want to try one of those?';
+  String get ai_genericRedirect => 'Posso ajudar com ideias ou lugares por perto. Quer tentar uma dessas?';
 
   @override
-  String get ai_supportResources => 'Support resources';
+  String get ai_supportResources => 'Recursos de apoio';
 
   @override
   String get ai_ok => 'OK';
 
   @override
-  String get ai_whatKind => 'What kind?';
+  String get ai_whatKind => 'Que tipo?';
 
   @override
-  String get ai_whoCanSee => 'Who can see it?';
+  String get ai_whoCanSee => 'Quem pode ver?';
 
   @override
-  String get ai_reviewWhatAttuneSees => 'Review what Attune will see';
+  String get ai_reviewWhatAttuneSees => 'Revise o que o Attune vai ver';
 
   @override
-  String get ai_onlyYouCanSee => 'Only you can see this';
+  String get ai_onlyYouCanSee => 'Só você pode ver isto';
 
   @override
-  String get ai_askForSomething => 'Ask for something';
+  String get ai_askForSomething => 'Peça algo';
 
   @override
-  String get ai_draftExpired => 'This suggestion expired — ask again';
+  String get ai_draftExpired => 'Esta sugestão expirou — peça de novo';
 
   @override
-  String get ai_nearbyDisclosure => 'Attune will use your approximate location to suggest nearby places. This is only used for this request and is not stored.';
+  String get ai_nearbyDisclosure => 'O Attune usará sua localização aproximada para sugerir lugares por perto. Ela é usada apenas para este pedido e não é armazenada.';
 
   @override
-  String get ai_allow => 'Allow';
+  String get ai_allow => 'Permitir';
 
   @override
-  String get ai_anythingSpecific => 'Anything specific? (optional)';
+  String get ai_anythingSpecific => 'Algo específico? (opcional)';
 
   @override
-  String get ai_ideasHint => 'e.g. something low-key, indoors';
+  String get ai_ideasHint => 'ex.: algo tranquilo, em local fechado';
 
   @override
-  String get ai_generate => 'Generate';
+  String get ai_generate => 'Gerar';
 
   @override
-  String get ai_privatePreview => 'Private preview — only you can see this';
+  String get ai_privatePreview => 'Prévia privada — só você pode ver isto';
 
   @override
-  String get ai_shareInChat => 'Share in chat';
+  String get ai_shareInChat => 'Compartilhar na conversa';
 
   @override
-  String get ai_editAsMine => 'Edit as my message';
+  String get ai_editAsMine => 'Editar como mensagem minha';
 
   @override
-  String get ai_close => 'Close';
+  String get ai_close => 'Fechar';
 
   @override
-  String get ai_getIdeas => 'Get ideas';
+  String get ai_getIdeas => 'Receber ideias';
 
   @override
-  String get ai_uncertaintyFraming => 'Attune cannot know what your partner meant. These are possible readings, not an answer.';
+  String get ai_uncertaintyFraming => 'O Attune não pode saber o que seu parceiro quis dizer. Estas são leituras possíveis, não uma resposta.';
 
   @override
-  String get ai_cannotReadMessage => 'Attune can\'t offer a read on this message.';
+  String get ai_cannotReadMessage => 'O Attune não pode oferecer uma leitura desta mensagem.';
 
   @override
-  String get ai_understandFooter => 'These are guesses from the words alone. Only they know what they meant. If this is about trust, a trained outside perspective helps more than a reading.';
+  String get ai_understandFooter => 'Estas são suposições feitas só a partir das palavras. Só a própria pessoa sabe o que quis dizer. Se isto envolve confiança, um olhar externo especializado ajuda mais do que uma leitura.';
 
   @override
-  String get ai_possibleWaysToRead => 'Possible ways to read this';
+  String get ai_possibleWaysToRead => 'Jeitos possíveis de ler isto';
 
   @override
-  String get ai_readCleared => 'This read was cleared when you left Attune, to keep it private.';
+  String get ai_readCleared => 'Esta leitura foi apagada quando você saiu do Attune, para mantê-la privada.';
 
   @override
-  String get ai_readItAgain => 'Read it again';
+  String get ai_readItAgain => 'Ler de novo';
 
   @override
-  String get ai_possibleReadings => 'Possible readings';
+  String get ai_possibleReadings => 'Leituras possíveis';
 
   @override
-  String get ai_youCouldSay => 'You could say';
+  String get ai_youCouldSay => 'Você poderia dizer';
 
   @override
-  String get ai_safetyResources => 'Safety Resources';
+  String get ai_safetyResources => 'Recursos de segurança';
 
   @override
-  String get ai_trainedPerspective => 'A trained outside perspective';
+  String get ai_trainedPerspective => 'Um olhar externo especializado';
 
   @override
-  String get ai_shippedSafetyLine => 'If something does not feel safe, these contacts and planning resources may be useful.';
+  String get ai_shippedSafetyLine => 'Se algo não parecer seguro, estes contatos e recursos de planejamento podem ser úteis.';
 
   @override
-  String get ai_boundaryLine => 'A no is complete on its own. If you want to understand more, ask them when you\'re both calm.';
+  String get ai_boundaryLine => 'Um não é completo por si só. Se você quiser entender melhor, pergunte à pessoa quando os dois estiverem em um momento de calma.';
 
   @override
-  String get ai_seeSupportOptions => 'See support options';
+  String get ai_seeSupportOptions => 'Ver opções de suporte';
 
   @override
-  String get ai_partnerStruggling => 'When your partner is struggling';
+  String get ai_partnerStruggling => 'Quando seu parceiro está passando por dificuldades';
 
   @override
-  String get ai_supporterDraft => '[DRAFT] If they might be in danger right now, call your local emergency number or stay with them and get help.';
+  String get ai_supporterDraft => '[DRAFT] Se a pessoa puder estar em perigo agora, ligue para o número de emergência local ou fique com ela e busque ajuda.';
 
   @override
-  String get ai_writerDraft => '[DRAFT] It sounds like you\'re going through something hard. You don\'t have to handle it alone.';
+  String get ai_writerDraft => '[DRAFT] Parece que você está passando por algo difícil. Você não precisa enfrentar isso por conta própria.';
 
   @override
-  String get ai_askAttune => 'Ask Attune';
+  String get ai_askAttune => 'Pergunte ao Attune';
 
   @override
-  String get ai_askLoadError => 'Couldn\'t load Ask Attune right now.';
+  String get ai_askLoadError => 'Não foi possível carregar o Pergunte ao Attune agora.';
 
   @override
-  String get ai_bothMustAgree => 'Both partners must agree before either can use Ask Attune.';
+  String get ai_bothMustAgree => 'Os dois parceiros precisam concordar antes que qualquer um possa usar o Pergunte ao Attune.';
 
   @override
-  String get ai_reviewContinue => 'Review & continue';
+  String get ai_reviewContinue => 'Revisar e continuar';
 
   @override
-  String get ai_waitingPartnerConsent => 'Waiting for your partner\'s consent';
+  String get ai_waitingPartnerConsent => 'Aguardando o consentimento do seu parceiro';
 
   @override
-  String get ai_getIdeasSubtitle => 'Create suggestions you can preview and choose to share.';
+  String get ai_getIdeasSubtitle => 'Crie sugestões que você pode ver antes e escolher compartilhar.';
 
   @override
-  String get ai_possibleWaysSubtitle => 'Private to you. Attune cannot know what your partner meant.';
+  String get ai_possibleWaysSubtitle => 'Privado para você. O Attune não pode saber o que seu parceiro quis dizer.';
 
   @override
-  String get ai_ideasSubtitle => 'Brainstorm date themes, activities, gifts.';
+  String get ai_ideasSubtitle => 'Pense em temas de encontro, atividades, presentes.';
 
   @override
-  String get ai_nearbySubtitle => 'Find real places around a location you choose.';
+  String get ai_nearbySubtitle => 'Encontre lugares reais ao redor de um local que você escolher.';
 
   @override
-  String get ai_consentTitle => 'AI assistance';
+  String get ai_consentTitle => 'Assistência de IA';
 
   @override
-  String get ai_consentLoadError => 'Couldn\'t load AI assistance settings right now.';
+  String get ai_consentLoadError => 'Não foi possível carregar as configurações da assistência de IA agora.';
 
   @override
-  String get ai_consentRecordError => 'Couldn\'t record your consent. Please try again.';
+  String get ai_consentRecordError => 'Não foi possível registrar seu consentimento. Tente de novo.';
 
   @override
-  String get ai_consentWithdrawError => 'Couldn\'t withdraw consent. Please try again.';
+  String get ai_consentWithdrawError => 'Não foi possível retirar o consentimento. Tente de novo.';
 
   @override
-  String get ai_withdrawTitle => 'Withdraw AI assistance consent?';
+  String get ai_withdrawTitle => 'Retirar o consentimento para a assistência de IA?';
 
   @override
-  String get ai_withdrawMessage => 'Neither you nor your partner will be able to use Ask Attune until consent is granted again.';
+  String get ai_withdrawMessage => 'Nem você nem seu parceiro poderão usar o Pergunte ao Attune até que o consentimento seja dado de novo.';
 
   @override
-  String get ai_withdraw => 'Withdraw';
+  String get ai_withdraw => 'Retirar';
 
   @override
-  String get ai_cancel => 'Cancel';
+  String get ai_cancel => 'Cancelar';
 
   @override
-  String get ai_consentDisclosure => 'Ask Attune sends the text of the message you choose, and your reply if you send one, to a third-party AI provider so it can generate ideas or a private read on a message. This text is never used to train the provider\'s models, and it is not stored by the provider beyond what is needed to return the result. Both partners in this relationship must agree before either of you can use Ask Attune on any message.';
+  String get ai_consentDisclosure => 'O Pergunte ao Attune envia o texto da mensagem que você escolher, e a sua resposta, se você enviar uma, a um provedor de IA de terceiros, para que ele gere ideias ou uma leitura privada de uma mensagem. Esse texto nunca é usado para treinar os modelos do provedor e não é armazenado por ele além do necessário para devolver o resultado. Os dois parceiros deste relacionamento precisam concordar antes que qualquer um de vocês possa usar o Pergunte ao Attune em qualquer mensagem.';
 
   @override
   String ai_policyVersion(String version) {
-    return 'Policy version $version';
+    return 'Versão da política $version';
   }
 
   @override
-  String get ai_decline => 'Decline';
+  String get ai_decline => 'Recusar';
 
   @override
-  String get ai_iUnderstand => 'I understand';
+  String get ai_iUnderstand => 'Entendi';
 
   @override
-  String get ai_youGrantedConsent => 'You\'ve granted consent.';
+  String get ai_youGrantedConsent => 'Você deu o seu consentimento.';
 
   @override
-  String get ai_withdrawConsent => 'Withdraw consent';
+  String get ai_withdrawConsent => 'Retirar consentimento';
 
   @override
-  String get ai_attuneSuggestion => 'Attune suggestion';
+  String get ai_attuneSuggestion => 'Sugestão do Attune';
 
   @override
-  String get ai_placesByMapbox => 'Places by Mapbox';
+  String get ai_placesByMapbox => 'Lugares por Mapbox';
 
   @override
-  String get ai_addedToPlanning => 'Added to Planning';
+  String get ai_addedToPlanning => 'Adicionado ao Planejamento';
 
   @override
-  String get ai_addEventToPlanning => 'Add event to Planning';
+  String get ai_addEventToPlanning => 'Adicionar evento ao Planejamento';
 
   @override
-  String get ai_addTaskToPlanning => 'Add task to Planning';
+  String get ai_addTaskToPlanning => 'Adicionar tarefa ao Planejamento';
 
   @override
-  String get ai_errApprovalRequired => 'Approve the context before asking for something.';
+  String get ai_errApprovalRequired => 'Aprove o contexto antes de pedir algo.';
 
   @override
-  String get ai_errBusy => 'Already working on this — hang on.';
+  String get ai_errBusy => 'Já estou trabalhando nisso — aguarde.';
 
   @override
-  String get ai_errRequestConflict => 'That request was already sent with different details.';
+  String get ai_errRequestConflict => 'Esse pedido já foi enviado com detalhes diferentes.';
 
   @override
-  String get ai_errLimitReached => 'You\'ve reached the limit for now — try again later.';
+  String get ai_errLimitReached => 'Você atingiu o limite por enquanto — tente de novo mais tarde.';
 
   @override
   String ai_errTryAgainIn(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Try again in $seconds seconds.',
-      one: 'Try again in 1 second.',
+      other: 'Tente de novo em $seconds segundos.',
+      one: 'Tente de novo em 1 segundo.',
     );
     return '$_temp0';
   }
 
   @override
-  String get ai_errTryAgainLater => 'Try again later.';
+  String get ai_errTryAgainLater => 'Tente de novo mais tarde.';
 
   @override
-  String get ai_errConsentWaiting => 'Waiting for your partner\'s consent.';
+  String get ai_errConsentWaiting => 'Aguardando o consentimento do seu parceiro.';
 
   @override
-  String get ai_errSessionGone => 'This session is no longer available.';
+  String get ai_errSessionGone => 'Esta sessão não está mais disponível.';
 
   @override
-  String get ai_errContextTooLarge => 'There is too much context — turn off recent messages and try again.';
+  String get ai_errContextTooLarge => 'Há contexto demais — desative as mensagens recentes e tente de novo.';
 
   @override
-  String get ai_errOverloaded => 'Attune is busy — try again shortly.';
+  String get ai_errOverloaded => 'O Attune está ocupado — tente de novo em instantes.';
 
   @override
-  String get ai_errLocationNeeded => 'Location is needed for nearby places.';
+  String get ai_errLocationNeeded => 'A localização é necessária para lugares por perto.';
 
   @override
-  String get ai_errLocationStale => 'That location reading is stale — try again.';
+  String get ai_errLocationStale => 'Essa leitura de localização está desatualizada — tente de novo.';
 
   @override
-  String get ai_errRequestFailed => 'That didn\'t go through — try again.';
+  String get ai_errRequestFailed => 'Isso não foi concluído — tente de novo.';
 
   @override
-  String get ai_errProviderUnreachable => 'Attune couldn\'t reach its provider — try again.';
+  String get ai_errProviderUnreachable => 'O Attune não conseguiu acessar o provedor — tente de novo.';
 
   @override
-  String get ai_errResultGone => 'That result is no longer available.';
+  String get ai_errResultGone => 'Esse resultado não está mais disponível.';
 
   @override
-  String get ai_errInvalid => 'Something about this request was invalid.';
+  String get ai_errInvalid => 'Algo neste pedido era inválido.';
 
   @override
-  String get ai_errGeneric => 'Something went wrong — try again.';
+  String get ai_errGeneric => 'Algo deu errado — tente de novo.';
 
   @override
-  String get ai_errLocationRequired => 'Location is required for Nearby suggestions.';
+  String get ai_errLocationRequired => 'A localização é necessária para sugestões de lugares por perto.';
 
   @override
-  String get ai_errNothingNearby => 'Couldn\'t find anything nearby — try again.';
+  String get ai_errNothingNearby => 'Não foi possível encontrar nada por perto — tente de novo.';
 
   @override
-  String get ai_errMessageGone => 'This message is no longer available.';
+  String get ai_errMessageGone => 'Esta mensagem não está mais disponível.';
 
   @override
-  String get ai_errCannotHelp => 'Attune can\'t help with that request.';
+  String get ai_errCannotHelp => 'O Attune não pode ajudar com esse pedido.';
 
   @override
-  String get ai_errSignIn => 'Please sign in and try again.';
+  String get ai_errSignIn => 'Entre na conta e tente de novo.';
 
   @override
-  String get ai_errResultGoneTryAgain => 'This result is no longer available — try again.';
+  String get ai_errResultGoneTryAgain => 'Este resultado não está mais disponível — tente de novo.';
 
   @override
   String ai_instructionTooLong(int max) {
-    return 'Keep it under $max characters';
+    return 'Use menos de $max caracteres';
   }
 }
