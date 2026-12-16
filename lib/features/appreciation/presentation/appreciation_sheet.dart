@@ -149,12 +149,14 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
               // Read out with the fixed frame (final review M-8).
               label: l.appreciation_whatYouNoticed,
               semanticsLabel: l.appreciation_whatYouNoticed,
+              // The fixed English frame the server checks, and examples that
+              // read on from it, so they stay English (see morning notes).
               prefixText:
-                  _thankful ? 'Thankful for you because ' : 'I noticed you ',
+                  _thankful ? 'Thankful for you because ' : 'I noticed you ', // i18n-ignore
               hintText:
                   _thankful
-                      ? 'you made the morning easy'
-                      : "remembered Mum's appointment",
+                      ? 'you made the morning easy' // i18n-ignore
+                      : "remembered Mum's appointment", // i18n-ignore
               helperText:
                   _controller.text.trim().isNotEmpty && preview == null
                       ? l.appreciation_tooLong

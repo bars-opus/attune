@@ -11761,13 +11761,13 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get together_tryAgain;
 
-  /// Together hub: label for today, in section titles, row lead-ins and widget lines.
+  /// Together hub: the word Today, as the title of the Today section and inside the small Today pill on a row happening today.
   ///
   /// In en, this message translates to:
   /// **'Today'**
   String get together_today;
 
-  /// Together hub: label for tomorrow, in row lead-ins and widget lines.
+  /// Together hub: the word Tomorrow at the start of a row's second line, for a plan happening tomorrow.
   ///
   /// In en, this message translates to:
   /// **'Tomorrow'**
@@ -11947,7 +11947,7 @@ abstract class AppLocalizations {
   /// **'Needs you'**
   String get together_sectionNeedsYou;
 
-  /// Together hub: row that opens the full list of things waiting on this person.
+  /// Together hub: row that opens the full list of things waiting on this person; also the heading of the extra actions in the calendar event sheet.
   ///
   /// In en, this message translates to:
   /// **'More'**
@@ -12127,13 +12127,13 @@ abstract class AppLocalizations {
   /// **'Added to your story.'**
   String get together_memoryAdded;
 
-  /// Together hub: error snackbar when saving a memory fails.
+  /// Together hub: error snackbar when saving fails, in the calendar event sheet and the Add a memory sheet.
   ///
   /// In en, this message translates to:
   /// **'Could not save that. Please try again.'**
   String get together_saveFailed;
 
-  /// Add a memory sheet: title.
+  /// Title of the Add a memory sheet, and the row in the calendar event sheet that opens it.
   ///
   /// In en, this message translates to:
   /// **'Add a memory'**
@@ -12205,7 +12205,7 @@ abstract class AppLocalizations {
   /// **'Moment'**
   String get together_kindMoment;
 
-  /// Together hub: label on an agenda row for an event that lasts all day.
+  /// Together hub: label on an agenda row for an event that lasts all day, and the switch in the calendar event sheet that makes an event all day.
   ///
   /// In en, this message translates to:
   /// **'All day'**
@@ -12217,13 +12217,13 @@ abstract class AppLocalizations {
   /// **'With {name}'**
   String together_withCouple(String name);
 
-  /// Together hub: menu item that edits a moment.
+  /// Together hub: menu item that edits a moment, and the title of the calendar event sheet when changing an event.
   ///
   /// In en, this message translates to:
   /// **'Edit'**
   String get together_edit;
 
-  /// Together hub: menu item and confirm button that deletes a moment.
+  /// Together hub: menu item, button and confirm button that delete a moment or a calendar event.
   ///
   /// In en, this message translates to:
   /// **'Delete'**
@@ -12301,7 +12301,7 @@ abstract class AppLocalizations {
   /// **'Keep this link to yourself'**
   String get together_feedPrivacyTitle;
 
-  /// Calendar link sheet: privacy warning. The link gives read access to the person's Together calendar and is shown once.
+  /// Calendar link sheet: privacy warning. The link gives read access to the person's Together calendar and is shown once. Calendar preferences is the name of the settings sheet (together_settingsTitle): use the same words.
   ///
   /// In en, this message translates to:
   /// **'Anyone with this link can see your Together calendar. It is shown only this once, so add it to your calendar now. You can turn it off or get a new link in Calendar preferences.'**
@@ -12463,7 +12463,7 @@ abstract class AppLocalizations {
   /// **'your partner'**
   String get together_yourPartnerLower;
 
-  /// Together hub: when a weekly ritual happens, for example 'Fridays at 19:00'. {day} is mon, tue, wed, thu, fri, sat or sun; {time} is a 24-hour time.
+  /// Together hub: when a weekly ritual happens, for example 'Fridays at 19:00'. This is an ICU select on {day}: the app passes one of the keys mon, tue, wed, thu, fri, sat or sun, and shows the phrase for that key. Keep the keys and the {day, select, ...} structure exactly as they are, and translate each phrase in full with the weekday in the form your language uses for something that happens every week (English uses the plural, 'Fridays'). 'other' is only a fallback, 'every week at {time}'. {time} is a 24-hour time such as 19:00.
   ///
   /// In en, this message translates to:
   /// **'{day, select, mon{Mondays at {time}} tue{Tuesdays at {time}} wed{Wednesdays at {time}} thu{Thursdays at {time}} fri{Fridays at {time}} sat{Saturdays at {time}} sun{Sundays at {time}} other{Every week at {time}}}'**
@@ -12571,7 +12571,7 @@ abstract class AppLocalizations {
   /// **'Skip it'**
   String get together_skipIt;
 
-  /// Ritual: cancel button on the skip and end confirmations.
+  /// Cancel button on the confirmations to skip a ritual week, end a ritual or turn off the calendar link.
   ///
   /// In en, this message translates to:
   /// **'Keep it'**
@@ -12583,13 +12583,13 @@ abstract class AppLocalizations {
   /// **'Give it a name'**
   String get together_giveName;
 
-  /// Ritual editor: snackbar after a new ritual is sent to the partner. {name} is the partner's first name.
+  /// Ritual editor and calendar event sheet: snackbar after a new ritual or suggested times are sent to the partner. {name} is the partner's first name.
   ///
   /// In en, this message translates to:
   /// **'Sent to {name}.'**
   String together_sentTo(String name);
 
-  /// Ritual editor: snackbar after a ritual is changed.
+  /// Ritual editor and calendar event sheet: snackbar after a ritual or an event is changed.
   ///
   /// In en, this message translates to:
   /// **'Saved.'**
@@ -12643,7 +12643,7 @@ abstract class AppLocalizations {
   /// **'Sunday walk, Pancake morning...'**
   String get together_namePlaceholder;
 
-  /// Ritual editor: heading of the section where day and time are chosen.
+  /// Ritual editor and calendar event sheet: heading of the section where the day and time are chosen.
   ///
   /// In en, this message translates to:
   /// **'When'**
@@ -12655,7 +12655,7 @@ abstract class AppLocalizations {
   /// **'It comes back on this day and time. Every 2 weeks works if weekly feels like a lot.'**
   String get together_whenHint;
 
-  /// Ritual editor and sent ritual sheet: the ritual repeats every week.
+  /// Ritual editor, sent ritual sheet and calendar event sheet: repeats every week.
   ///
   /// In en, this message translates to:
   /// **'Every week'**
@@ -12967,7 +12967,7 @@ abstract class AppLocalizations {
   /// **'Next plans on my home screen'**
   String get together_widgetTitle;
 
-  /// Calendar preferences sheet: privacy note for the home screen widget. “Next plan” is the neutral title the widget itself shows.
+  /// Calendar preferences sheet: privacy note for the home screen widget. Keep “Next plan” in English, inside the quotation marks your language uses: it quotes the words the widget itself shows, and the widget is in English for now.
   ///
   /// In en, this message translates to:
   /// **'Off unless you turn it on. Shows “Next plan” and the time — no names, and no titles unless you turn them on. Anyone who sees your phone can see it; quick exit clears it.'**
@@ -12979,7 +12979,7 @@ abstract class AppLocalizations {
   /// **'Tonight\'s plan on my lock screen'**
   String get together_liveTitle;
 
-  /// Calendar preferences sheet: privacy note for the lock screen plan. “Next plan” is the neutral title the lock screen itself shows.
+  /// Calendar preferences sheet: privacy note for the lock screen plan. Keep “Next plan” in English, inside the quotation marks your language uses: it quotes the words the lock screen itself shows, and that is in English for now.
   ///
   /// In en, this message translates to:
   /// **'Off unless you turn it on. A plan you’re both in shows as “Next plan” with its time and a countdown from 4 hours before — no names, and no titles unless you turn them on. Anyone who sees your phone can see it; quick exit clears it.'**
@@ -12991,7 +12991,7 @@ abstract class AppLocalizations {
   /// **'Copy our plans to my phone\'s calendar'**
   String get together_mirrorTitle;
 
-  /// Calendar preferences sheet: privacy note for the calendar copy. “Plans” and “Plan” are the neutral names the phone's calendar itself shows.
+  /// Calendar preferences sheet: privacy note for the copy in the phone's calendar. Keep “Plans” and “Plan” in English, inside the quotation marks your language uses: they quote the calendar name and event title the phone's calendar itself shows, and those are in English for now.
   ///
   /// In en, this message translates to:
   /// **'Off unless you turn it on. Adds a calendar called “Plans” with the next 60 days of plans you’re in, each as “Plan” with its time — never names or notes, and no titles or places unless you turn them on. If your phone keeps calendars in iCloud it may show on your other devices. Turning it off or quick exit deletes it.'**
@@ -13243,7 +13243,7 @@ abstract class AppLocalizations {
   /// **'Describe it'**
   String get together_describeIt;
 
-  /// Calendar event sheet: explains the Describe it field.
+  /// Calendar event sheet: explains the Describe it field. Fill in is the name of the button under it (together_fillIn): use the same words.
   ///
   /// In en, this message translates to:
   /// **'Type it the way you\'d say it, then tap Fill in and check what it filled.'**
@@ -13297,7 +13297,7 @@ abstract class AppLocalizations {
   /// **'You\'ll offer the times below for {name} to choose from.'**
   String together_whenProposeHint(String name);
 
-  /// Calendar event sheet: explains the When section.
+  /// Calendar event sheet: explains the When section. All day is the name of the switch below (together_allDay): use the same words.
   ///
   /// In en, this message translates to:
   /// **'Set when it starts. Turn on All day for a trip or a day off.'**
@@ -13387,13 +13387,13 @@ abstract class AppLocalizations {
   /// **'Who can see it'**
   String get together_whoCanSee;
 
-  /// Calendar event sheet: explains the visibility choices for a shared event. {name} is the partner's first name.
+  /// Calendar event sheet: explains the visibility choices for a shared event. Busy only is the name of a choice above (together_visBusyOnly): use the same words. {name} is the partner's first name.
   ///
   /// In en, this message translates to:
   /// **'Busy only shows {name} you\'re busy, without the details. Whoever holds it makes sure it happens.'**
   String together_whoCanSeeHintShared(String name);
 
-  /// Calendar event sheet: explains the visibility choices for a private event. {name} is the partner's first name.
+  /// Calendar event sheet: explains the visibility choices for a private event. Busy only and Just me are the names of choices above (together_visBusyOnly, together_visJustMe): use the same words. {name} is the partner's first name.
   ///
   /// In en, this message translates to:
   /// **'Busy only shows {name} you\'re busy, without the details. Just me keeps it to yourself.'**

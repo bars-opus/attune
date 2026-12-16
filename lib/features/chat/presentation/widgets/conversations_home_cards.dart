@@ -345,6 +345,7 @@ class TogetherCard extends ConsumerWidget {
               partnerName: partnerName,
               coupleName: coupleName,
               lead: togetherCountdown(items[i].day, now),
+              today: togetherIsToday(items[i].day, now),
               last: i == items.length - 1,
               onTap: () => openTogetherItem(context, items[i], relationshipId),
             ),

@@ -333,16 +333,17 @@ void main() {
   });
 
   group('today (owner 2026-12-12)', () {
-    Widget row(String? lead) => TogetherItemRow(
+    Widget row(String? lead, {bool today = false}) => TogetherItemRow(
       item: _event(),
       me: 'ama',
       partnerName: 'Kofi',
       coupleName: 'The Harolds',
       lead: lead,
+      today: today,
     );
 
     testWidgets('today: a faint primary Today pill starts the second line', (t) async {
-      await _pump(t, row('Today'));
+      await _pump(t, row('Today', today: true));
       final pill = find.byKey(const ValueKey('together-today-pill'));
       expect(pill, findsOneWidget);
       expect(find.descendant(of: pill, matching: find.text('Today')), findsOneWidget);
@@ -354,6 +355,13 @@ void main() {
       expect(find.textContaining('7:00'), findsOneWidget);
       // Under the title.
       expect(t.getTopLeft(pill).dy, greaterThan(t.getBottomLeft(find.text('Dinner')).dy));
+    });
+
+    testWidgets('the pill goes by the flag, not the lead\'s words', (t) async {
+      // A lead in another language still gives way to the pill.
+      await _pump(t, row('Heute', today: true));
+      expect(find.byKey(const ValueKey('together-today-pill')), findsOneWidget);
+      expect(find.textContaining('Heute'), findsNothing);
     });
 
     testWidgets('any other day: no pill, the countdown stays words', (t) async {

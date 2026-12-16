@@ -99,6 +99,7 @@ class TogetherItemRow extends StatelessWidget {
     this.coupleName,
     this.last = false,
     this.lead,
+    this.today = false,
     this.onTap,
   });
 
@@ -114,6 +115,11 @@ class TogetherItemRow extends StatelessWidget {
 
   /// A leading phrase for the subtitle, e.g. "In 12 days".
   final String? lead;
+
+  /// Today's row: a faint Today pill stands in for [lead] (owner
+  /// 2026-12-12). A flag from the caller, not a match on the lead's words,
+  /// so the pill shows whatever language the lead is in.
+  final bool today;
   final VoidCallback? onTap;
 
   bool get _masked => item.isMaskedFor(me);
@@ -181,9 +187,6 @@ class TogetherItemRow extends StatelessWidget {
       TogetherWho.partner => colorScheme.secondary,
       _ => colorScheme.primary,
     };
-    // Today's rows wear a faint Today pill instead of the word
-    // (owner 2026-12-12).
-    final today = lead == l.together_today;
     final parts = [
       if (lead != null && !today) lead!,
       _when(l),

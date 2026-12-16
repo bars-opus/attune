@@ -163,15 +163,23 @@ List<TogetherItem> homeUpcomingItems(
 TogetherItem? nextTogetherItem(List<TogetherItem> items, DateTime now) =>
     upcomingTogetherItems(items, now, count: 1).firstOrNull;
 
+/// Calendar days from [now] to [day], counted in UTC so a clock change
+/// can't make one short.
+int togetherDaysUntil(DateTime day, DateTime now) =>
+    DateTime.utc(
+      day.year,
+      day.month,
+      day.day,
+    ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+
+/// Whether [day] is today: the row's Today pill goes by this, never by the
+/// countdown's words, so it shows in every language.
+bool togetherIsToday(DateTime day, DateTime now) =>
+    togetherDaysUntil(day, now) == 0;
+
 /// "Today", "Tomorrow" or "In 12 days", as the reminder rows count down.
 String togetherCountdown(DateTime day, DateTime now) {
-  // Calendar days, counted in UTC so a clock change can't make one short.
-  final days =
-      DateTime.utc(
-        day.year,
-        day.month,
-        day.day,
-      ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+  final days = togetherDaysUntil(day, now);
   if (days == 0) return 'Today';
   if (days == 1) return 'Tomorrow';
   return 'In $days days';

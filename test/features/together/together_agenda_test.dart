@@ -118,6 +118,11 @@ void main() {
     expect(togetherCountdown(DateTime(2026, 11, 12), now), 'In 10 days');
   });
 
+  test('today is a value, for the Today pill in any language', () {
+    expect(togetherIsToday(DateTime(2026, 11, 2, 23, 30), now), isTrue);
+    expect(togetherIsToday(DateTime(2026, 11, 3), now), isFalse);
+  });
+
   group('the home card\'s upcoming (owner 2026-12-12)', () {
     DateTime d(int n) => DateTime(now.year, now.month, now.day + n);
 

@@ -1,4 +1,3 @@
-import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/together/data/together_calendar_mirror.dart';

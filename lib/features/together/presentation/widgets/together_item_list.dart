@@ -35,6 +35,7 @@ class TogetherItemSection extends ConsumerWidget {
     required this.items,
     required this.relationshipId,
     this.lead,
+    this.today,
     this.closeFirst = false,
     this.extras = const [],
     this.newestFirst = false,
@@ -46,6 +47,9 @@ class TogetherItemSection extends ConsumerWidget {
 
   /// A leading phrase for each row's subtitle ("Tomorrow", "Fri 12 Dec").
   final String? Function(TogetherItem)? lead;
+
+  /// Whether an item is today's, for its row's Today pill.
+  final bool Function(TogetherItem)? today;
 
   /// In a sheet (a tapped day): it closes before an item opens, so what
   /// opens isn't left under it. A moment's Edit/Delete menu opens over it.
@@ -93,6 +97,7 @@ class TogetherItemSection extends ConsumerWidget {
                       coupleName: coupleName,
                       last: last,
                       lead: lead?.call(item),
+                      today: today?.call(item) ?? false,
                       onTap: () => _open(row, ref, item, me),
                     ),
               ),
