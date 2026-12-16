@@ -19,7 +19,6 @@ import 'package:attune/features/healing/presentation/providers/healing_providers
 import 'package:attune/features/healing/presentation/widgets/healing_self_report_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/onboarding/presentation/widgets/invite_qr_code.dart';
-import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What a non-couples user sees on the Chat tab.
 ///

@@ -6919,4 +6919,150 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get chat_noRelationshipChat => 'No relationship chat is available yet.';
+
+  @override
+  String get chat_reload => 'Reload chat';
+
+  @override
+  String get chat_ephemeralCameraDenied => 'Camera access is needed to record.';
+
+  @override
+  String get chat_ephemeralTooLong => 'That recording is too long.';
+
+  @override
+  String get chat_ephemeralPrepareFailed => 'Could not prepare that video. Try again.';
+
+  @override
+  String get chat_ephemeralTooShort => 'That clip is too short.';
+
+  @override
+  String get chat_ephemeralUnavailable => 'That video is no longer available.';
+
+  @override
+  String get chat_alreadyViewed => 'Already viewed';
+
+  @override
+  String get chat_videoPlayFailed => 'Couldn\'t play this video';
+
+  @override
+  String get chat_tapToClose => 'Tap to close';
+
+  @override
+  String get chat_addCaption => 'Add a caption';
+
+  @override
+  String get chat_goToMessage => 'Go to message';
+
+  @override
+  String get chat_photoRetry => 'Photo didn\'t load. Tap to retry';
+
+  @override
+  String get chat_videoRetry => 'Video didn\'t load. Tap to retry';
+
+  @override
+  String get chat_videoDownloading => 'Downloading video';
+
+  @override
+  String chat_positionOf(int index, int total) {
+    return '$index of $total';
+  }
+
+  @override
+  String get chat_removeDocument => 'Remove this document';
+
+  @override
+  String get chat_removeVideo => 'Remove this video';
+
+  @override
+  String get chat_removePhoto => 'Remove this photo';
+
+  @override
+  String chat_videoCutLength(String sending, String total) {
+    return '$sending of $total will be sent';
+  }
+
+  @override
+  String get chat_trim => 'Trim';
+
+  @override
+  String chat_videoMaxLength(int minutes) {
+    return 'Videos can be up to $minutes minutes, so the start is sent. Trim to choose a different part.';
+  }
+
+  @override
+  String get chat_messageInfo => 'Message info';
+
+  @override
+  String get chat_messageInfoNone => 'No delivery details yet.';
+
+  @override
+  String get chat_infoDeleted => 'Deleted';
+
+  @override
+  String get chat_infoSent => 'Sent';
+
+  @override
+  String get chat_infoEdited => 'Edited';
+
+  @override
+  String get chat_infoDelivered => 'Delivered';
+
+  @override
+  String get chat_infoRead => 'Read';
+
+  @override
+  String get chat_infoFailed => 'Failed to send';
+
+  @override
+  String get chat_infoViewed => 'Viewed';
+
+  @override
+  String get chat_infoYouViewed => 'You viewed this';
+
+  @override
+  String get chat_previousRelationships => 'Previous relationships';
+
+  @override
+  String get chat_previousNone => 'No previous relationships.';
+
+  @override
+  String get chat_planSearch => 'Search your plans';
+
+  @override
+  String get chat_planLoadFailed => 'Your plans couldn\'t be loaded. Check your connection and try again.';
+
+  @override
+  String get chat_planLoading => 'Loading plans';
+
+  @override
+  String get chat_starredMessages => 'Starred messages';
+
+  @override
+  String get chat_starredNone => 'No starred messages yet.';
+
+  @override
+  String get chat_starredLoadFailed => 'Couldn\'t load starred messages.';
+
+  @override
+  String get chat_streakLoadFailed => 'Couldn\'t load this streak. Try again in a moment.';
+
+  @override
+  String get chat_streakGone => 'This streak is no longer available.';
+
+  @override
+  String get chat_trimVideo => 'Trim video';
+
+  @override
+  String get chat_useClip => 'Use this clip';
+
+  @override
+  String get chat_planNone => 'You have no plans yet. The trips, goals and date nights you make in Planning show here, ready to share.';
+
+  @override
+  String chat_infoDateAtTime(String date, String time) {
+    return '$date at $time';
+  }
 }

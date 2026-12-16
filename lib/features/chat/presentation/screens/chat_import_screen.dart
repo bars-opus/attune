@@ -67,6 +67,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
   }
 
   Future<void> _pickExport() async {
+    final loc = AppLocalizations.of(context)!;
     final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['txt', 'zip'],
@@ -76,7 +77,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
     final file = result.files.single;
     final Uint8List? bytes = file.bytes;
     if (bytes == null) {
-      _showError(AppLocalizations.of(context)!.chat_importFileUnreadable);
+      _showError(loc.chat_importFileUnreadable);
       return;
     }
     try {
@@ -92,7 +93,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
     } on ChatImportParseException catch (error) {
       _showError(error.message);
     } catch (_) {
-      _showError(AppLocalizations.of(context)!.chat_importExportUnreadable);
+      _showError(loc.chat_importExportUnreadable);
     }
   }
 
@@ -158,6 +159,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
   }
 
   Future<void> _run(Future<void> Function() action) async {
+    final loc = AppLocalizations.of(context)!;
     setState(() {
       _working = true;
       _error = null;
@@ -166,7 +168,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
       await action();
     } catch (_) {
       _showError(
-        AppLocalizations.of(context)!.chat_importActionFailed,
+        loc.chat_importActionFailed,
       );
     } finally {
       if (mounted) setState(() => _working = false);

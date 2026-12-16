@@ -85,7 +85,7 @@ class _ImageCaptionScreenState extends State<ImageCaptionScreen> {
               child: ChatTextField(
                 controller: _controller,
                 focusNode: _focusNode,
-                hintText: 'Add a caption',
+                hintText: AppLocalizations.of(context)!.chat_addCaption,
                 onSend: _send,
               ),
             ),

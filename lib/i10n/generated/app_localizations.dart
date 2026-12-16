@@ -12756,6 +12756,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 message queued. It will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}'**
   String chat_bannerOfflineQueued(int count);
+
+  /// Conversations: shown when there is no chat to list.
+  ///
+  /// In en, this message translates to:
+  /// **'No relationship chat is available yet.'**
+  String get chat_noRelationshipChat;
+
+  /// Conversations: button that reloads the chat list.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload chat'**
+  String get chat_reload;
+
+  /// View-once video camera: shown when the camera can't be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is needed to record.'**
+  String get chat_ephemeralCameraDenied;
+
+  /// View-once video camera: snackbar when the recording is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'That recording is too long.'**
+  String get chat_ephemeralTooLong;
+
+  /// View-once video camera: snackbar when the video can't be prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare that video. Try again.'**
+  String get chat_ephemeralPrepareFailed;
+
+  /// View-once video camera: snackbar when the clip is too short.
+  ///
+  /// In en, this message translates to:
+  /// **'That clip is too short.'**
+  String get chat_ephemeralTooShort;
+
+  /// View-once video camera: snackbar for any other rejection.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is no longer available.'**
+  String get chat_ephemeralUnavailable;
+
+  /// View-once video: shown when it has already been opened or expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Already viewed'**
+  String get chat_alreadyViewed;
+
+  /// View-once video: shown when the video fails to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play this video'**
+  String get chat_videoPlayFailed;
+
+  /// View-once video: hint under the play error.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to close'**
+  String get chat_tapToClose;
+
+  /// Hint of the caption field when sending a photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a caption'**
+  String get chat_addCaption;
+
+  /// Photo and video viewer: button that jumps to the message in the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to message'**
+  String get chat_goToMessage;
+
+  /// Photo viewer: retry text when the photo fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo didn\'t load. Tap to retry'**
+  String get chat_photoRetry;
+
+  /// Video viewer: retry text when the video fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Video didn\'t load. Tap to retry'**
+  String get chat_videoRetry;
+
+  /// Video viewer: screen-reader label while the video downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading video'**
+  String get chat_videoDownloading;
+
+  /// Photo, video and review viewers: which item of how many is showing.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {total}'**
+  String chat_positionOf(int index, int total);
+
+  /// Media review: tooltip of the remove button for a document.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this document'**
+  String get chat_removeDocument;
+
+  /// Media review: tooltip of the remove button for a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this video'**
+  String get chat_removeVideo;
+
+  /// Media review: tooltip of the remove button for a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this photo'**
+  String get chat_removePhoto;
+
+  /// Media review: how much of a trimmed video will be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{sending} of {total} will be sent'**
+  String chat_videoCutLength(String sending, String total);
+
+  /// Media review: button that opens the video trimmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim'**
+  String get chat_trim;
+
+  /// Media review: note under a video longer than the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos can be up to {minutes} minutes, so the start is sent. Trim to choose a different part.'**
+  String chat_videoMaxLength(int minutes);
+
+  /// Message info screen: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Message info'**
+  String get chat_messageInfo;
+
+  /// Message info screen: shown when there are no rows.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery details yet.'**
+  String get chat_messageInfoNone;
+
+  /// Message info screen: row title for a message your partner deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get chat_infoDeleted;
+
+  /// Message info screen: row title for when a message was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get chat_infoSent;
+
+  /// Message info screen: row title for when a message was edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get chat_infoEdited;
+
+  /// Message info screen: row title for when a message was delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get chat_infoDelivered;
+
+  /// Message info screen: row title for when your partner read the message. Read-receipt line.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get chat_infoRead;
+
+  /// Message info screen: row title for a message that failed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send'**
+  String get chat_infoFailed;
+
+  /// Message info screen: row title for when your partner opened a view-once message. Seen-receipt line.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewed'**
+  String get chat_infoViewed;
+
+  /// Message info screen: row title for when you opened a view-once message.
+  ///
+  /// In en, this message translates to:
+  /// **'You viewed this'**
+  String get chat_infoYouViewed;
+
+  /// Previous relationships screen: title and settings row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous relationships'**
+  String get chat_previousRelationships;
+
+  /// Previous relationships screen: empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous relationships.'**
+  String get chat_previousNone;
+
+  /// Share a plan screen: search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your plans'**
+  String get chat_planSearch;
+
+  /// Share a plan screen: error when plans can't load.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plans couldn\'t be loaded. Check your connection and try again.'**
+  String get chat_planLoadFailed;
+
+  /// Share a plan screen: screen-reader label while plans load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans'**
+  String get chat_planLoading;
+
+  /// Starred messages screen: title and settings row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred messages'**
+  String get chat_starredMessages;
+
+  /// Starred messages screen: empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No starred messages yet.'**
+  String get chat_starredNone;
+
+  /// Starred messages screen: error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load starred messages.'**
+  String get chat_starredLoadFailed;
+
+  /// Streak viewer: shown when the streak clip fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this streak. Try again in a moment.'**
+  String get chat_streakLoadFailed;
+
+  /// Streak viewer: shown when the streak has expired or been removed.
+  ///
+  /// In en, this message translates to:
+  /// **'This streak is no longer available.'**
+  String get chat_streakGone;
+
+  /// Video trimmer: screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim video'**
+  String get chat_trimVideo;
+
+  /// Video trimmer: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this clip'**
+  String get chat_useClip;
+
+  /// Share a plan screen: shown when there are no plans.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no plans yet. The trips, goals and date nights you make in Planning show here, ready to share.'**
+  String get chat_planNone;
+
+  /// Message info screen: the date and time of an event, such as "Mon Jan 5, 2026 at 10:15 AM".
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String chat_infoDateAtTime(String date, String time);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

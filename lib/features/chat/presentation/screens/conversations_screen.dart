@@ -203,11 +203,11 @@ class ConversationsScreen extends ConsumerWidget {
                       borderRadius: BorderRadiusTokens.floatingNavAll,
                       child:
                           filtered.isEmpty
-                              ? const Padding(
+                              ? Padding(
                                 padding: EdgeInsets.all(24),
                                 child: Center(
                                   child: Text(
-                                    'No relationship chat is available yet.',
+                                    AppLocalizations.of(context)!.chat_noRelationshipChat,
                                     textAlign: TextAlign.center,
                                   ),
                                 ),
@@ -253,7 +253,7 @@ class ConversationsScreen extends ConsumerWidget {
                             ref
                                 .read(conversationsRefreshProvider.notifier)
                                 .state++,
-                    child: const Text('Reload chat'),
+                    child: Text(AppLocalizations.of(context)!.chat_reload),
                   ),
                 )
                 // The screen's own shape while the first load runs.

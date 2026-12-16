@@ -20,6 +20,7 @@ import 'package:attune/features/stories/domain/services/capture_image_preparer.d
 import 'package:video_player/video_player.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/settings/data/sound_preference.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Press-and-hold streak capture, auto-splitting into 60-second segments.
 ///
@@ -146,7 +147,7 @@ class _StreakCameraScreenState extends ConsumerState<StreakCameraScreen> {
       // `preview != null` gate) is left untouched for the same reason
       // the pre-extraction catch left `preview` exactly as it was.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That streak could not be sent.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_streakSendFailed)),
       );
     }
   }
@@ -216,14 +217,14 @@ class _StreakCameraScreenState extends ConsumerState<StreakCameraScreen> {
       ChatLog.diagnostic('streak prepare rejected', rejected);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That streak could not be sent.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_streakSendFailed)),
       );
       return;
     } on CaptureImageRejected catch (rejected) {
       ChatLog.diagnostic('streak photo prepare rejected', rejected);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That streak could not be sent.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_streakSendFailed)),
       );
       return;
     }

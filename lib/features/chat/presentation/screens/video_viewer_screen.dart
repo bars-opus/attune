@@ -12,6 +12,7 @@ import 'package:attune/features/chat/presentation/widgets/video_message_player.d
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Full-screen, swipeable video gallery — the video counterpart of
 /// ImageViewerScreen, opened from ChatMediaScreen's Videos tab grid. Each
@@ -62,7 +63,7 @@ class _VideoViewerScreenState extends State<VideoViewerScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          '${_currentIndex + 1} of ${widget.videos.length}',
+          AppLocalizations.of(context)!.chat_positionOf(_currentIndex + 1, widget.videos.length),
           style: const TextStyle(color: Colors.white, fontSize: 14),
         ),
       ),
@@ -91,8 +92,8 @@ class _VideoViewerScreenState extends State<VideoViewerScreen> {
             top: false,
             child: TextButton(
               onPressed: () => context.pop(widget.videos[_currentIndex].id),
-              child: const Text(
-                'Go to message',
+              child: Text(
+                AppLocalizations.of(context)!.chat_goToMessage,
                 style: TextStyle(color: Colors.white),
               ),
             ),
@@ -147,7 +148,7 @@ class _FullScreenVideo extends ConsumerWidget {
                 mediaKey: message.mediaKey,
                 loading: _VideoPosterBackdrop(message: message),
                 error: const _VideoViewerError(),
-                retryLabel: "Video didn't load. Tap to retry",
+                retryLabel: AppLocalizations.of(context)!.chat_videoRetry,
                 builder: (context, url) {
                   Widget player(
                     String source, [
@@ -272,7 +273,7 @@ class _CachedVideoState extends ConsumerState<_CachedVideo> {
         return _VideoPosterBackdrop(
           message: widget.message,
           overlay: Semantics(
-            label: 'Downloading video',
+            label: AppLocalizations.of(context)!.chat_videoDownloading,
             child: SizedBox(
               width: 56,
               height: 56,

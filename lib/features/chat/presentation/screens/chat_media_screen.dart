@@ -9,7 +9,6 @@ import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.da
 import 'package:attune/features/chat/presentation/widgets/voice_message_player.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Reached from Chat settings' "Media, docs and links" row. Five tabs —
 /// Images/Videos use a GridView of thumbnails (tap opens the same

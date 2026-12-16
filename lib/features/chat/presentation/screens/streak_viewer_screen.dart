@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:video_player/video_player.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// How long one clip may take to become visible (signed, downloaded, first
 /// frame on screen) before the viewer says it couldn't load it. Generous
@@ -591,11 +592,11 @@ class _StreakViewerScreenState extends ConsumerState<StreakViewerScreen> {
                   ),
                 )
               else if (_loadFailed)
-                const Center(
+                Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
-                      "Couldn't load this streak. Try again in a moment.",
+                      AppLocalizations.of(context)!.chat_streakLoadFailed,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white),
                     ),
@@ -639,9 +640,9 @@ class _StreakViewerScreenState extends ConsumerState<StreakViewerScreen> {
                   ),
                 )
               else if (_unavailable)
-                const Center(
+                Center(
                   child: Text(
-                    'This streak is no longer available.',
+                    AppLocalizations.of(context)!.chat_streakGone,
                     style: TextStyle(color: Colors.white),
                   ),
                 )

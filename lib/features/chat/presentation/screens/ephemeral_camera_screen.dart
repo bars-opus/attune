@@ -9,6 +9,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Full-screen live camera preview for press-and-hold ephemeral video
 /// capture. Reached via the 'ephemeralCamera' named route (registered in
@@ -86,7 +87,7 @@ class EphemeralCameraScreenState extends ConsumerState<EphemeralCameraScreen> {
       // hardware-unavailable cases; either way there is no usable preview,
       // so both collapse to the same "can't record" messaging here.
       if (mounted) {
-        setState(() => _permissionError = 'Camera access is needed to record.');
+        setState(() => _permissionError = AppLocalizations.of(context)!.chat_ephemeralCameraDenied);
       }
     }
   }
@@ -218,14 +219,14 @@ class EphemeralCameraScreenState extends ConsumerState<EphemeralCameraScreen> {
   String _rejectionMessage(String code) {
     switch (code) {
       case 'media_too_long':
-        return 'That recording is too long.';
+        return AppLocalizations.of(context)!.chat_ephemeralTooLong;
       case 'media_too_large':
       case 'media_compress_failed':
-        return 'Could not prepare that video. Try again.';
+        return AppLocalizations.of(context)!.chat_ephemeralPrepareFailed;
       case 'media_too_short':
-        return 'That clip is too short.';
+        return AppLocalizations.of(context)!.chat_ephemeralTooShort;
       default:
-        return 'That video is no longer available.';
+        return AppLocalizations.of(context)!.chat_ephemeralUnavailable;
     }
   }
 

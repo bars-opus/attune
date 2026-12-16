@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:attune/features/chat/domain/utils/conversation_preview.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Read-only history: relationships that have ended, each still reachable
 /// as a read-only thread. Kept off the main Chat tab (see
@@ -24,7 +25,7 @@ class PreviousRelationshipsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: CircleAppBar(
         title: Text(
-          'Previous relationships',
+          AppLocalizations.of(context)!.chat_previousRelationships,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -33,7 +34,7 @@ class PreviousRelationshipsScreen extends ConsumerWidget {
       ),
       body:
           previous.isEmpty
-              ? const Center(child: Text('No previous relationships.'))
+              ? Center(child: Text(AppLocalizations.of(context)!.chat_previousNone))
               : ListView.separated(
                 padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
                 itemCount: previous.length,

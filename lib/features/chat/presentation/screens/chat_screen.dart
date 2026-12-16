@@ -127,7 +127,6 @@ import 'package:attune/features/chat/presentation/widgets/linkified_message_text
 import 'package:attune/features/chat/presentation/widgets/chat_list_scroll_controller.dart';
 import 'package:attune/features/chat/presentation/widgets/scroll_to_latest_pill.dart';
 import 'package:attune/features/chat/presentation/widgets/unread_divider.dart';
-import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({

@@ -31,7 +31,7 @@ class MessageInfoScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: Text('Message info', style: textTheme.titleMedium),
+        title: Text(AppLocalizations.of(context)!.chat_messageInfo, style: textTheme.titleMedium),
         leading: CircleBackButton(
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -65,7 +65,7 @@ class MessageInfoScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(vertical: Spacing.md),
                 child: Text(
-                  'No delivery details yet.',
+                  AppLocalizations.of(context)!.chat_messageInfoNone,
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -107,10 +107,10 @@ class MessageInfoScreen extends StatelessWidget {
       rows.add(
         _InfoRow(
           icon: Icons.block_outlined,
-          title: message.isMine ? 'You deleted this message' : 'Deleted',
+          title: message.isMine ? AppLocalizations.of(context)!.chat_youDeletedMessage : AppLocalizations.of(context)!.chat_infoDeleted,
           subtitle:
               message.deletedAt != null
-                  ? _formatFull(message.deletedAt!)
+                  ? _formatFull(context, message.deletedAt!)
                   : null,
         ),
       );
@@ -120,8 +120,8 @@ class MessageInfoScreen extends StatelessWidget {
     rows.add(
       _InfoRow(
         icon: Icons.schedule_rounded,
-        title: 'Sent',
-        subtitle: _formatFull(message.createdAt),
+        title: AppLocalizations.of(context)!.chat_infoSent,
+        subtitle: _formatFull(context, message.createdAt),
       ),
     );
 
@@ -129,8 +129,8 @@ class MessageInfoScreen extends StatelessWidget {
       rows.add(
         _InfoRow(
           icon: Icons.edit_outlined,
-          title: 'Edited',
-          subtitle: _formatFull(message.editedAt!),
+          title: AppLocalizations.of(context)!.chat_infoEdited,
+          subtitle: _formatFull(context, message.editedAt!),
         ),
       );
     }
@@ -145,8 +145,8 @@ class MessageInfoScreen extends StatelessWidget {
         rows.add(
           _InfoRow(
             icon: Icons.done_all_rounded,
-            title: 'Delivered',
-            subtitle: _formatFull(message.deliveredAt!),
+            title: AppLocalizations.of(context)!.chat_infoDelivered,
+            subtitle: _formatFull(context, message.deliveredAt!),
           ),
         );
       }
@@ -155,8 +155,8 @@ class MessageInfoScreen extends StatelessWidget {
           _InfoRow(
             icon: Icons.done_all_rounded,
             iconColor: Theme.of(context).colorScheme.primary,
-            title: 'Read',
-            subtitle: _formatFull(message.readAt!),
+            title: AppLocalizations.of(context)!.chat_infoRead,
+            subtitle: _formatFull(context, message.readAt!),
           ),
         );
       } else if (message.status == MessageStatus.failed) {
@@ -164,7 +164,7 @@ class MessageInfoScreen extends StatelessWidget {
           _InfoRow(
             icon: Icons.error_outline_rounded,
             iconColor: Theme.of(context).colorScheme.error,
-            title: 'Failed to send',
+            title: AppLocalizations.of(context)!.chat_infoFailed,
           ),
         );
       }
@@ -178,8 +178,8 @@ class MessageInfoScreen extends StatelessWidget {
       rows.add(
         _InfoRow(
           icon: Icons.visibility_outlined,
-          title: message.isMine ? 'Viewed' : 'You viewed this',
-          subtitle: _formatFull(message.viewedAt!),
+          title: message.isMine ? AppLocalizations.of(context)!.chat_infoViewed : AppLocalizations.of(context)!.chat_infoYouViewed,
+          subtitle: _formatFull(context, message.viewedAt!),
         ),
       );
     }
@@ -187,9 +187,11 @@ class MessageInfoScreen extends StatelessWidget {
     return rows;
   }
 
-  String _formatFull(DateTime dateTime) =>
-      '${MyDateFormat.toWeekdayMonth(dateTime)} ${dateTime.day}, '
-      '${dateTime.year} at ${MyDateFormat.toTime(dateTime)}';
+  String _formatFull(BuildContext context, DateTime dateTime) =>
+      AppLocalizations.of(context)!.chat_infoDateAtTime(
+        '${MyDateFormat.toWeekdayMonth(dateTime)} ${dateTime.day}, ${dateTime.year}',
+        MyDateFormat.toTime(dateTime),
+      );
 }
 
 class _InfoRow extends StatelessWidget {

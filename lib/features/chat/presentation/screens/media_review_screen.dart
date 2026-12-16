@@ -147,13 +147,13 @@ class _MediaReviewScreenState extends State<MediaReviewScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         leading: IconButton(
-          tooltip: 'Cancel',
+          tooltip: AppLocalizations.of(context)!.chat_cancel,
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
         ),
         centerTitle: true,
         title: Text(
-          '${_index + 1} of ${_items.length}',
+          AppLocalizations.of(context)!.chat_positionOf(_index + 1, _items.length),
           style: const TextStyle(color: Colors.white, fontSize: 16),
         ),
         actions: [
@@ -161,10 +161,10 @@ class _MediaReviewScreenState extends State<MediaReviewScreen> {
             key: const ValueKey('media-review-remove'),
             tooltip:
                 current.isDocument
-                    ? 'Remove this document'
+                    ? AppLocalizations.of(context)!.chat_removeDocument
                     : current.isVideo
-                    ? 'Remove this video'
-                    : 'Remove this photo',
+                    ? AppLocalizations.of(context)!.chat_removeVideo
+                    : AppLocalizations.of(context)!.chat_removePhoto,
             icon: const Icon(Icons.delete_outline),
             onPressed: _remove,
           ),
@@ -215,7 +215,7 @@ class _MediaReviewScreenState extends State<MediaReviewScreen> {
                       key: ValueKey('thumb-${_items[i].path}'),
                       item: _items[i],
                       selected: i == _index,
-                      label: '${i + 1} of ${_items.length}',
+                      label: AppLocalizations.of(context)!.chat_positionOf(i + 1, _items.length),
                       onTap: () => _show(i),
                     ),
               ),
@@ -225,7 +225,7 @@ class _MediaReviewScreenState extends State<MediaReviewScreen> {
               child: ChatTextField(
                 controller: _controller,
                 focusNode: _focusNode,
-                hintText: 'Add a caption',
+                hintText: AppLocalizations.of(context)!.chat_addCaption,
                 onSend: _send,
               ),
             ),
@@ -335,7 +335,7 @@ class _VideoPage extends StatelessWidget {
               Expanded(
                 child: Text(
                   video.isCut
-                      ? '${_clock(sending)} of ${_clock(video.duration!)} will be sent'
+                      ? AppLocalizations.of(context)!.chat_videoCutLength(_clock(sending), _clock(video.duration!))
                       : _clock(sending),
                   style: const TextStyle(color: Colors.white70),
                 ),
@@ -348,8 +348,8 @@ class _VideoPage extends StatelessWidget {
                   color: Colors.white,
                   size: 18,
                 ),
-                label: const Text(
-                  'Trim',
+                label: Text(
+                  AppLocalizations.of(context)!.chat_trim,
                   style: TextStyle(color: Colors.white),
                 ),
               ),
@@ -360,7 +360,7 @@ class _VideoPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
             child: Text(
-              'Videos can be up to ${ChatVideoPreparer.maxDuration.inMinutes} minutes, so the start is sent. Trim to choose a different part.',
+              AppLocalizations.of(context)!.chat_videoMaxLength(ChatVideoPreparer.maxDuration.inMinutes),
               style: const TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ),
