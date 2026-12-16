@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'dart:ui' show Locale;
 import 'package:attune/features/together/data/together_repository.dart';
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/domain/together_story.dart';
@@ -10,25 +12,27 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'together_repository_test.dart' show FakeTogetherGateway;
 
+final _l = lookupAppLocalizations(const Locale('en'));
+
 void main() {
   test('the prompt question names the day plainly', () {
     MemoryPrompt on(DateTime d) =>
         MemoryPrompt(eventId: 'e', title: 'Dinner', day: d);
     final now = DateTime(2026, 11, 9, 10); // a Monday
     expect(
-      memoryPromptQuestion(on(DateTime(2026, 11, 9)), now),
+      memoryPromptQuestion(_l, on(DateTime(2026, 11, 9)), now),
       'Add a line about today?',
     );
     expect(
-      memoryPromptQuestion(on(DateTime(2026, 11, 8)), now),
+      memoryPromptQuestion(_l, on(DateTime(2026, 11, 8)), now),
       'Add a line about yesterday?',
     );
     expect(
-      memoryPromptQuestion(on(DateTime(2026, 11, 7)), now),
+      memoryPromptQuestion(_l, on(DateTime(2026, 11, 7)), now),
       'Add a line about Saturday?',
     );
     expect(
-      memoryPromptQuestion(on(DateTime(2026, 10, 20)), now),
+      memoryPromptQuestion(_l, on(DateTime(2026, 10, 20)), now),
       'Add a line about Oct 20?',
     );
   });
@@ -68,7 +72,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: Builder(
                     builder:

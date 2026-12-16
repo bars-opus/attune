@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +32,7 @@ class TogetherSettingsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Loading settings',
+    label: AppLocalizations.of(context)!.together_loadingSettings,
     child: ExcludeSemantics(
       child: Column(
         children: [

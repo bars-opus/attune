@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/data/repositories/reminders_repository.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
@@ -141,7 +142,7 @@ void main() {
             }),
             remindersRepositoryProvider.overrideWithValue(fakeRepo),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: ScreenUtilInit(
               designSize: const Size(390, 844),
               builder: (_, __) => LogMomentDetailsScreen(eventType: eventType),
@@ -225,7 +226,7 @@ void main() {
               }),
               remindersRepositoryProvider.overrideWithValue(fakeRepo),
             ],
-            child: MaterialApp(
+            child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: ScreenUtilInit(
                 designSize: const Size(390, 844),
                 builder:
@@ -376,7 +377,7 @@ void main() {
               }),
               remindersRepositoryProvider.overrideWithValue(fakeRepo),
             ],
-            child: MaterialApp(
+            child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: ScreenUtilInit(
                 designSize: const Size(390, 844),
                 builder:

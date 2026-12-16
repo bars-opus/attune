@@ -1,3 +1,4 @@
+import 'dart:ui' show Locale;
 import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'dart:async';
@@ -40,6 +41,8 @@ import 'together_repository_test.dart' show FakeTogetherGateway;
 import '../../helpers/fake_couple_profile.dart';
 import '../../helpers/home_harness.dart' show FakeHomeAuth, testUser;
 import '../../helpers/tap_in_reach.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 Map<String, dynamic> _row(
   String id,
@@ -155,7 +158,7 @@ Future<FakeTogetherGateway> _pump(
         builder:
             (_, __) => MaterialApp(
               localizationsDelegates:
-                  aboutUs ? AppLocalizations.localizationsDelegates : null,
+                  AppLocalizations.localizationsDelegates,
               supportedLocales:
                   aboutUs
                       ? AppLocalizations.supportedLocales
@@ -205,15 +208,15 @@ void main() {
       (t) async {
         await _pump(t, embedded: embedded);
         expect(find.text('A journey together'), findsOneWidget);
-        expect(togetherTagline, 'Your plans, rituals and moments, side by side. A journey through time.');
-        expect(find.text(togetherTagline), findsOneWidget);
+        expect(_l.together_tagline, 'Your plans, rituals and moments, side by side. A journey through time.');
+        expect(find.text(_l.together_tagline), findsOneWidget);
         final settings = find.byTooltip('Calendar preferences');
         expect(settings, findsOneWidget);
         // Family is gone (owner 2026-12-08): birthdays are reminders.
         expect(find.byTooltip('Family'), findsNothing);
         // Room between the words and the icon.
         expect(
-          t.getTopLeft(settings).dx - t.getTopRight(find.text(togetherTagline)).dx,
+          t.getTopLeft(settings).dx - t.getTopRight(find.text(_l.together_tagline)).dx,
           greaterThanOrEqualTo(16),
         );
         expect(t.getBottomLeft(settings).dy, lessThanOrEqualTo(t.getTopLeft(find.text('Agenda')).dy));
@@ -522,7 +525,7 @@ void main() {
     expect(find.text('Dinner at Buka'), findsOneWidget);
     await t.tap(find.text('Dinner at Buka'));
     await t.pumpAndSettle();
-    expect(find.text('Kofi suggested'), findsOneWidget);
+    expect(find.text('Kofi made a suggestion'), findsOneWidget);
   });
 
   testWidgets('needs you shows three and a More row, never a count of misses', (

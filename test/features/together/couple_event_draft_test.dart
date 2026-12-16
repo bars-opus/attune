@@ -1,5 +1,9 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'dart:ui' show Locale;
 import 'package:attune/features/together/domain/couple_event_draft.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 CoupleEventDraft _draft({
   String title = 'Date night',
@@ -66,24 +70,24 @@ void main() {
   });
 
   test('validation speaks plainly', () {
-    expect(_draft().validate(), isNull);
-    expect(_draft(title: '  ').validate(), 'Give it a title');
+    expect(_draft().validate(_l), isNull);
+    expect(_draft(title: '  ').validate(_l), 'Give it a title');
     expect(
-      _draft(title: 'x' * 121).validate(),
+      _draft(title: 'x' * 121).validate(_l),
       'Keep the title under 120 characters',
     );
     expect(
-      _draft(end: DateTime(2026, 10, 16, 18)).validate(),
+      _draft(end: DateTime(2026, 10, 16, 18)).validate(_l),
       "It can't end before it starts",
     );
-    expect(_draft(participants: const []).validate(), "Choose who it's for");
+    expect(_draft(participants: const []).validate(_l), "Choose who it's for");
     expect(
       _draft(
         allDay: true,
         start: DateTime(2026, 11, 7),
         end: DateTime(2026, 11, 8),
         repeat: TogetherRepeat.weekly,
-      ).validate(),
+      ).validate(_l),
       'Repeating events last one day',
     );
   });
@@ -97,6 +101,6 @@ void main() {
       repeatUntil: DateTime(2026, 11, 1),
       participantIds: const ['ama'],
     );
-    expect(d.validate(), 'Repeat until must be after the start');
+    expect(d.validate(_l), 'Repeat until must be after the start');
   });
 }

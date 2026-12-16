@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -15,11 +16,12 @@ import 'package:attune/features/planning/presentation/widgets/date_night_hero.da
 import '../../domain/together_item.dart';
 
 String togetherWhoLabel(
+  AppLocalizations l,
   TogetherWho who,
   String partnerName, {
   String? coupleName,
 }) => switch (who) {
-  TogetherWho.me => 'You',
+  TogetherWho.me => l.together_you,
   TogetherWho.partner => partnerName,
   // The couple by the name they chose ("Couples" until they do).
   TogetherWho.us => coupleLabel(coupleName),
@@ -39,6 +41,7 @@ String togetherWhoLabel(
 /// kind). From the feed's category fields (20261214103300); null for a row
 /// without them, which keeps the plain look.
 ({IconData icon, String color, String label})? togetherPlanLook(
+  AppLocalizations l,
   TogetherItem item,
 ) {
   final ref = item.sourceRef;
@@ -48,7 +51,7 @@ String togetherWhoLabel(
   switch (ref['category_key']) {
     case 'date_nights':
       final look = planningDateLook(item.title);
-      return (icon: look.icon, color: look.color, label: 'Date night');
+      return (icon: look.icon, color: look.color, label: l.together_dateNight);
     case 'events':
       final type = PlanningEventType.of(ref['event_type'] as String?);
       final look = planningEventLook(type?.key);
@@ -74,7 +77,7 @@ Color togetherItemColor(BuildContext context, TogetherItem item, String? me) {
   final plan =
       item.kind == TogetherItemKind.planningDate ||
               item.kind == TogetherItemKind.planningItem
-          ? togetherPlanLook(item)
+          ? togetherPlanLook(AppLocalizations.of(context)!, item)
           : null;
   if (plan != null) return planningCategoryFill(context, plan.color);
   final colorScheme = Theme.of(context).colorScheme;
@@ -116,13 +119,13 @@ class TogetherItemRow extends StatelessWidget {
   bool get _masked => item.isMaskedFor(me);
 
   /// A plan's date, to-do or bill: its plan's look (null: the plain one).
-  ({IconData icon, String color, String label})? get _plan =>
+  ({IconData icon, String color, String label})? _plan(AppLocalizations l) =>
       item.kind == TogetherItemKind.planningDate ||
               item.kind == TogetherItemKind.planningItem
-          ? togetherPlanLook(item)
+          ? togetherPlanLook(l, item)
           : null;
 
-  IconData get _icon {
+  IconData _icon(AppLocalizations l) {
     if (_masked) return Icons.do_not_disturb_on_outlined;
     switch (item.kind) {
       case TogetherItemKind.event:
@@ -136,7 +139,7 @@ class TogetherItemRow extends StatelessWidget {
         // Its occasion, in the circle and again at the end of the row.
         return reminderCircleIcon(item.sourceRef['reminder_type'] as String?);
       case TogetherItemKind.planningDate:
-        return _plan?.icon ?? Icons.checklist_rounded;
+        return _plan(l)?.icon ?? Icons.checklist_rounded;
       case TogetherItemKind.planningItem:
         if (_isBill) return Icons.payments_outlined;
         return item.sourceRef['is_complete'] == true
@@ -150,15 +153,17 @@ class TogetherItemRow extends StatelessWidget {
   /// A dated line from a plan's Expenses block: a bill, paid or not.
   bool get _isBill => item.sourceRef['block_type'] == 'expenses';
 
-  String get _when {
+  String _when(AppLocalizations l) {
     final s = item.startsAt;
     if (item.allDay || s == null) {
       return switch (item.kind) {
-        TogetherItemKind.reminder => 'Reminder',
-        TogetherItemKind.planningDate => _plan?.label ?? 'Plan',
-        TogetherItemKind.planningItem => _isBill ? 'Bill' : 'To-do',
-        TogetherItemKind.moment => 'Moment',
-        TogetherItemKind.event => 'All day',
+        TogetherItemKind.reminder => l.together_kindReminder,
+        TogetherItemKind.planningDate =>
+          _plan(l)?.label ?? l.together_kindPlan,
+        TogetherItemKind.planningItem =>
+          _isBill ? l.together_kindBill : l.together_kindTodo,
+        TogetherItemKind.moment => l.together_kindMoment,
+        TogetherItemKind.event => l.together_allDay,
       };
     }
     final e = item.endsAt;
@@ -169,6 +174,7 @@ class TogetherItemRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     final who = me == null ? null : item.whoFor(me!);
     final whoColor = switch (who) {
       TogetherWho.me => colorScheme.tertiary,
@@ -177,15 +183,15 @@ class TogetherItemRow extends StatelessWidget {
     };
     // Today's rows wear a faint Today pill instead of the word
     // (owner 2026-12-12).
-    final today = lead == 'Today';
+    final today = lead == l.together_today;
     final parts = [
       if (lead != null && !today) lead!,
-      _when,
+      _when(l),
       if (item.kind == TogetherItemKind.event && who != null && !_masked)
-        togetherWhoLabel(who, partnerName, coupleName: coupleName),
+        togetherWhoLabel(l, who, partnerName, coupleName: coupleName),
     ];
     // A plan's rows wear its colour; everything else, whose it is.
-    final plan = _plan;
+    final plan = _plan(l);
     final tone = plan == null ? null : planningTone(context, plan.color);
     final done =
         item.kind == TogetherItemKind.planningItem &&
@@ -200,10 +206,10 @@ class TogetherItemRow extends StatelessWidget {
         horizontal: Spacing.md,
         vertical: Spacing.xs,
       ),
-      icon: _icon,
+      icon: _icon(l),
       iconColor: tone?.onContainer ?? whoColor,
       backgroundColor: tone?.container ?? whoColor.withValues(alpha: 0.12),
-      title: item.title.isEmpty ? 'Untitled' : item.title,
+      title: item.title.isEmpty ? l.together_untitled : item.title,
       titleStyle:
           done
               ? Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -226,7 +232,7 @@ class TogetherItemRow extends StatelessWidget {
               )
               : together
               ? Semantics(
-                label: 'With ${coupleLabel(coupleName)}',
+                label: l.together_withCouple(coupleLabel(coupleName)),
                 child: Icon(
                   Icons.people_rounded,
                   size: 16,
@@ -257,7 +263,7 @@ class _TodayPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
       ),
       child: Text(
-        'Today',
+        AppLocalizations.of(context)!.together_today,
         style: theme.textTheme.labelSmall?.copyWith(
           color: primary,
           fontWeight: FontWeight.w600,

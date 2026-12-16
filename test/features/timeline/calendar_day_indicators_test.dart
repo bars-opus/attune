@@ -13,6 +13,7 @@
 // breakdown, so the calendar could only ever say "this date has
 // stories". A test that only checked "an avatar appears" would pass
 // just as well against the old single-row shape and prove nothing.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:attune/features/stories/data/story_read_repository.dart';
@@ -175,7 +176,7 @@ Widget _wrap(
     ],
     child: ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (_, __) => MaterialApp(home: Scaffold(body: child)),
+      builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: child)),
     ),
   );
 }
@@ -206,7 +207,7 @@ void main() {
 
     testWidgets('the key matches: Upcoming filled, Story outlined', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: CalendarLegend(eventTypes: [], hasStories: true, hasUpcoming: true))),
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: CalendarLegend(eventTypes: [], hasStories: true, hasUpcoming: true))),
       );
       final primary = Theme.of(tester.element(find.byType(CalendarLegend))).colorScheme.primary;
       BoxDecoration swatch(String label) => tester.widget<Container>(
@@ -362,7 +363,7 @@ void main() {
 
     testWidgets('the key names each occasion shown, with its icon', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: CalendarLegend(
               eventTypes: [],

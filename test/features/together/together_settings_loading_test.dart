@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -42,7 +43,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: Builder(
                     builder:

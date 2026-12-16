@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/safety/domain/services/quick_exit_service.dart';
 import 'package:attune/features/stories/data/story_device_wipe.dart';
 import 'package:attune/features/together/data/together_live_activity.dart';

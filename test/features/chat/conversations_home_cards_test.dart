@@ -376,7 +376,7 @@ void main() {
           ],
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
-            builder: (_, __) => MaterialApp.router(routerConfig: router),
+            builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router),
           ),
         ),
       );

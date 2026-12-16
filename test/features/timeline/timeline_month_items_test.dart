@@ -1,5 +1,6 @@
 // The Month tab lists its month's items as the Agenda shows them (owner
 // 2026-12-08): the same rows on the same cards, still to come first.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart'
@@ -67,7 +68,7 @@ Future<void> _pump(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => const MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: TimelineScreen(showAppBar: true, showOwnAppBar: false),
             ),
       ),

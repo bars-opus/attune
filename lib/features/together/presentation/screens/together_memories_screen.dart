@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
@@ -105,7 +106,8 @@ class _TogetherMemoriesScreenState
     );
     final me = ref.watch(togetherMeProvider) ?? '';
     final partner =
-        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ?? 'Partner';
+        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
+        AppLocalizations.of(context)!.together_partnerFallback;
     final Widget body;
     if (_items.isEmpty && _loading) {
       body = ListView(
@@ -122,8 +124,11 @@ class _TogetherMemoriesScreenState
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Could not load your memories.'),
-            TextButton(onPressed: _load, child: const Text('Try again')),
+            Text(AppLocalizations.of(context)!.together_loadMemoriesFailed),
+            TextButton(
+              onPressed: _load,
+              child: Text(AppLocalizations.of(context)!.together_tryAgain),
+            ),
           ],
         ),
       );
@@ -149,13 +154,18 @@ class _TogetherMemoriesScreenState
                 child: const Center(child: CircularProgressIndicator()),
               ),
             if (_error != null && _items.isNotEmpty)
-              TextButton(onPressed: _load, child: const Text('Try again')),
+              TextButton(
+                onPressed: _load,
+                child: Text(AppLocalizations.of(context)!.together_tryAgain),
+              ),
           ],
         ),
       );
     }
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('All memories')),
+      appBar: CircleAppBar(
+        title: Text(AppLocalizations.of(context)!.together_allMemories),
+      ),
       body: body,
     );
   }

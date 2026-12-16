@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart' show planningTone;
 import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart' show planningDateLook;
@@ -7,6 +9,8 @@ import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 TogetherItem _event({
   List<String> who = const ['ama', 'kofi'],
@@ -30,7 +34,7 @@ TogetherItem _event({
 Future<void> _pump(WidgetTester t, Widget w) => t.pumpWidget(
   ScreenUtilInit(
     designSize: const Size(375, 812),
-    builder: (_, __) => MaterialApp(home: Scaffold(body: w)),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: w)),
   ),
 );
 
@@ -161,11 +165,11 @@ void main() {
   });
 
   test('who labels', () {
-    expect(togetherWhoLabel(TogetherWho.me, 'Kofi'), 'You');
-    expect(togetherWhoLabel(TogetherWho.partner, 'Kofi'), 'Kofi');
-    expect(togetherWhoLabel(TogetherWho.us, 'Kofi', coupleName: 'The Harolds'), 'The Harolds');
+    expect(togetherWhoLabel(_l, TogetherWho.me, 'Kofi'), 'You');
+    expect(togetherWhoLabel(_l, TogetherWho.partner, 'Kofi'), 'Kofi');
+    expect(togetherWhoLabel(_l, TogetherWho.us, 'Kofi', coupleName: 'The Harolds'), 'The Harolds');
     // No name chosen yet: the placeholder.
-    expect(togetherWhoLabel(TogetherWho.us, 'Kofi'), 'Couples');
+    expect(togetherWhoLabel(_l, TogetherWho.us, 'Kofi'), 'Couples');
   });
 
   testWidgets(

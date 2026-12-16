@@ -6378,4 +6378,1276 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get partnerTicks_see => 'Ver';
+
+  @override
+  String get together_untitled => 'Untitled';
+
+  @override
+  String get together_notNow => 'Not now';
+
+  @override
+  String get together_tryAgain => 'Try again';
+
+  @override
+  String get together_today => 'Today';
+
+  @override
+  String get together_tomorrow => 'Tomorrow';
+
+  @override
+  String together_inDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'In 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String together_yearsAgo(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years ago',
+      one: '1 year ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String together_needProposalSubtitle(String name) {
+    return '$name made a suggestion. Pick a time.';
+  }
+
+  @override
+  String together_needRitualProposalSubtitle(String name) {
+    return '$name suggested a ritual';
+  }
+
+  @override
+  String get together_needSentProposalSubtitle => 'No reply yet';
+
+  @override
+  String together_needHandoffSubtitle(String name) {
+    return '$name asked you to take this on';
+  }
+
+  @override
+  String get together_needUnownedTodo => 'Nobody has this yet';
+
+  @override
+  String together_needUnownedTodoDue(String date) {
+    return 'Nobody has this yet - due $date';
+  }
+
+  @override
+  String get together_needPollSubtitle => 'Pick the dates that work for you';
+
+  @override
+  String get together_onThisDay => 'On this day';
+
+  @override
+  String together_bothFree(String time) {
+    return 'Both free $time';
+  }
+
+  @override
+  String together_partnerWindow(String from, String to, String name) {
+    return 'That\'s $from–$to for $name';
+  }
+
+  @override
+  String get together_tapToSuggest => 'Tap to suggest something';
+
+  @override
+  String together_careBeforeTitle(String name, String title) {
+    return '$name\'s big day: $title';
+  }
+
+  @override
+  String together_careAfterTitle(String title) {
+    return 'How did $title go?';
+  }
+
+  @override
+  String get together_careBeforeSubtitle => 'Send a word of luck';
+
+  @override
+  String together_careAfterSubtitle(String name) {
+    return 'Ask $name how it went';
+  }
+
+  @override
+  String together_careDraftBefore(String title) {
+    return 'Good luck with $title. You’ve got this!';
+  }
+
+  @override
+  String together_careDraftAfter(String title) {
+    return 'How did $title go?';
+  }
+
+  @override
+  String get together_chatUnavailable => 'Chat isn’t available right now.';
+
+  @override
+  String together_ritualWaitingFor(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String get together_paused => 'Paused';
+
+  @override
+  String together_ritualNext(String when) {
+    return 'Next: $when';
+  }
+
+  @override
+  String together_winTitle(String name, String title) {
+    return '$name shared a win: $title';
+  }
+
+  @override
+  String together_winSubtitle(String name) {
+    return 'Ask $name about it — what was the best part?';
+  }
+
+  @override
+  String get together_loadingPlans => 'Loading your plans';
+
+  @override
+  String get together_loadPlansFailedTitle => 'Could not load your plans';
+
+  @override
+  String get together_loadPlansFailedSubtitle => 'Check your connection and try again.';
+
+  @override
+  String get together_sectionNeedsYou => 'Needs you';
+
+  @override
+  String get together_more => 'More';
+
+  @override
+  String together_partnerBusy(String name, String times) {
+    return '$name is busy $times';
+  }
+
+  @override
+  String get together_nothingToday => 'Nothing planned today.';
+
+  @override
+  String get together_sectionThisWeek => 'This week';
+
+  @override
+  String get together_sectionFreeTogether => 'Free together';
+
+  @override
+  String get together_sectionRituals => 'Rituals';
+
+  @override
+  String get together_addRitual => 'Add a ritual';
+
+  @override
+  String get together_addRitualHint => 'Date night, a weekly check-in…';
+
+  @override
+  String get together_sectionComingUp => 'Coming up';
+
+  @override
+  String get together_sectionOurStory => 'Our story';
+
+  @override
+  String get together_allMemories => 'All memories';
+
+  @override
+  String get together_viewAgenda => 'Agenda';
+
+  @override
+  String get together_viewMonth => 'Month';
+
+  @override
+  String get together_noRelationship => 'No active relationship found';
+
+  @override
+  String get together_headerTitle => 'A journey together';
+
+  @override
+  String get together_tagline => 'Your plans, rituals and moments, side by side. A journey through time.';
+
+  @override
+  String get together_calendarPreferences => 'Calendar preferences';
+
+  @override
+  String get together_emptyTitle => 'Your life together starts here';
+
+  @override
+  String get together_emptySubtitle => 'Add the dates that matter, then plan something.';
+
+  @override
+  String get together_emptyStartWith => 'Start with';
+
+  @override
+  String get together_addAnniversary => 'Add your anniversary';
+
+  @override
+  String get together_addBirthday => 'Add a birthday';
+
+  @override
+  String get together_setUpRitual => 'Set up a ritual';
+
+  @override
+  String get together_partnerFallback => 'Partner';
+
+  @override
+  String get together_yourPartner => 'Your partner';
+
+  @override
+  String get together_memoryPromptToday => 'Add a line about today?';
+
+  @override
+  String get together_memoryPromptYesterday => 'Add a line about yesterday?';
+
+  @override
+  String together_memoryPromptDay(String day) {
+    return 'Add a line about $day?';
+  }
+
+  @override
+  String get together_writeLineFirst => 'Write a line first';
+
+  @override
+  String get together_memoryAdded => 'Added to your story.';
+
+  @override
+  String get together_saveFailed => 'Could not save that. Please try again.';
+
+  @override
+  String get together_addMemory => 'Add a memory';
+
+  @override
+  String get together_save => 'Save';
+
+  @override
+  String get together_memoryLineLabel => 'A line to remember it by';
+
+  @override
+  String get together_loadMemoriesFailed => 'Could not load your memories.';
+
+  @override
+  String wins_draft(String title) {
+    return '$title! What was the best part?';
+  }
+
+  @override
+  String get together_you => 'You';
+
+  @override
+  String get together_dateNight => 'Date night';
+
+  @override
+  String get together_kindReminder => 'Reminder';
+
+  @override
+  String get together_kindPlan => 'Plan';
+
+  @override
+  String get together_kindBill => 'Bill';
+
+  @override
+  String get together_kindTodo => 'To-do';
+
+  @override
+  String get together_kindMoment => 'Moment';
+
+  @override
+  String get together_allDay => 'All day';
+
+  @override
+  String together_withCouple(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String get together_edit => 'Edit';
+
+  @override
+  String get together_delete => 'Delete';
+
+  @override
+  String get together_deleteMomentTitle => 'Delete this moment?';
+
+  @override
+  String get together_deleteMomentMessage => 'This cannot be undone.';
+
+  @override
+  String get together_momentDeleted => 'Moment deleted';
+
+  @override
+  String get together_momentDeleteFailed => 'Couldn\'t delete that moment. Please try again.';
+
+  @override
+  String get together_feedSheetTitle => 'Your calendar link';
+
+  @override
+  String get together_feedCopyLink => 'Copy link';
+
+  @override
+  String get together_feedCopyHint => 'Google Calendar: Other calendars → From URL';
+
+  @override
+  String get together_feedCopied => 'Link copied.';
+
+  @override
+  String get together_feedOpenInCalendar => 'Open in Calendar';
+
+  @override
+  String get together_feedOpenHint => 'Apple Calendar subscribes straight away';
+
+  @override
+  String get together_feedNoCalendarApp => 'No calendar app could open it.';
+
+  @override
+  String get together_feedPrivacyTitle => 'Keep this link to yourself';
+
+  @override
+  String get together_feedPrivacyBody => 'Anyone with this link can see your Together calendar. It is shown only this once, so add it to your calendar now. You can turn it off or get a new link in Calendar preferences.';
+
+  @override
+  String get together_feedRefreshNote => 'Google refreshes subscribed calendars every 12–24 hours; Apple lets you choose how often.';
+
+  @override
+  String get together_aiOff => 'AI help isn\'t available for you two right now.';
+
+  @override
+  String get together_aiRateLimited => 'You\'ve used today\'s AI help. Try again later.';
+
+  @override
+  String get together_aiIdeasFailed => 'Couldn\'t get ideas just now. Try again.';
+
+  @override
+  String get together_aiIdeasFailedShort => 'Couldn\'t get ideas just now.';
+
+  @override
+  String together_freeSheetTitle(String date, String time) {
+    return 'Both free $date, $time';
+  }
+
+  @override
+  String get together_freeSuggest => 'Suggest something for this time';
+
+  @override
+  String together_freeSuggestHint(String name) {
+    return '$name picks yes or no';
+  }
+
+  @override
+  String get together_getIdeas => 'Get 3 ideas';
+
+  @override
+  String get together_getIdeasHint => 'Suggestions only; nothing is sent until you choose';
+
+  @override
+  String together_proposalSheetTitle(String name) {
+    return '$name made a suggestion';
+  }
+
+  @override
+  String get together_accept => 'Accept';
+
+  @override
+  String get together_pickTimeFirst => 'Pick a time first';
+
+  @override
+  String get together_addedToTogether => 'Added to Together.';
+
+  @override
+  String get together_addNoteOptional => 'Add a note (optional)';
+
+  @override
+  String get together_cantMakeThese => 'Can\'t make these';
+
+  @override
+  String get together_sent => 'Sent.';
+
+  @override
+  String together_waitingFor(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String get together_withdraw => 'Withdraw';
+
+  @override
+  String get together_withdrawn => 'Withdrawn.';
+
+  @override
+  String together_handoffTitle(String name) {
+    return '$name asked you to take this on';
+  }
+
+  @override
+  String get together_takeIt => 'I\'ll take it';
+
+  @override
+  String get together_itsYours => 'It\'s yours.';
+
+  @override
+  String get together_suggestionExpired => 'This suggestion has expired.';
+
+  @override
+  String get together_actionFailed => 'Could not do that. Please try again.';
+
+  @override
+  String get together_yourPartnerLower => 'your partner';
+
+  @override
+  String together_ritualWeekly(String day, String time) {
+    String _temp0 = intl.Intl.selectLogic(
+      day,
+      {
+        'mon': 'Mondays at $time',
+        'tue': 'Tuesdays at $time',
+        'wed': 'Wednesdays at $time',
+        'thu': 'Thursdays at $time',
+        'fri': 'Fridays at $time',
+        'sat': 'Saturdays at $time',
+        'sun': 'Sundays at $time',
+        'other': 'Every week at $time',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String together_ritualFortnightly(String weekday, String time) {
+    return 'Every other $weekday at $time';
+  }
+
+  @override
+  String together_ritualInZone(String when, String city) {
+    return '$when ($city time)';
+  }
+
+  @override
+  String get together_templateDateNightBlurb => 'Time for just the two of you';
+
+  @override
+  String get together_templateStateOfUnion => 'State of the Union';
+
+  @override
+  String get together_templateStateOfUnionBlurb => 'An hour to check in on how you\'re both doing';
+
+  @override
+  String get together_templateWeeklyCall => 'Weekly call';
+
+  @override
+  String get together_templateWeeklyCallBlurb => 'A longer call when you\'re apart';
+
+  @override
+  String get together_templateBedtime => 'After-bedtime check-in';
+
+  @override
+  String get together_templateBedtimeBlurb => 'Twenty minutes once the kids are down';
+
+  @override
+  String get together_templateCustom => 'Something of our own';
+
+  @override
+  String get together_templateCustomBlurb => 'Name it and choose a time';
+
+  @override
+  String together_lengthMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String together_lengthHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get together_ritualCouldNot => 'Could not do that. Please try again.';
+
+  @override
+  String get together_skipTitle => 'Skip this week?';
+
+  @override
+  String get together_skipMessage => 'No problem — it’ll be back the week after.';
+
+  @override
+  String get together_skipIt => 'Skip it';
+
+  @override
+  String get together_keepIt => 'Keep it';
+
+  @override
+  String get together_giveName => 'Give it a name';
+
+  @override
+  String together_sentTo(String name) {
+    return 'Sent to $name.';
+  }
+
+  @override
+  String get together_saved => 'Saved.';
+
+  @override
+  String get together_newRitual => 'New ritual';
+
+  @override
+  String get together_changeRitual => 'Change ritual';
+
+  @override
+  String together_sendTo(String name) {
+    return 'Send to $name';
+  }
+
+  @override
+  String get together_kind => 'Kind';
+
+  @override
+  String get together_kindHint => 'A ritual is something small you do together on a set day, like a weekly date night or a Sunday check-in. Tap above to change the type of ritual you\'re creating.';
+
+  @override
+  String get together_nameHeading => 'Name';
+
+  @override
+  String get together_nameHint => 'What you\'ll both call it on the calendar.';
+
+  @override
+  String get together_namePlaceholder => 'Sunday walk, Pancake morning...';
+
+  @override
+  String get together_whenHeading => 'When';
+
+  @override
+  String get together_whenHint => 'It comes back on this day and time. Every 2 weeks works if weekly feels like a lot.';
+
+  @override
+  String get together_everyWeek => 'Every week';
+
+  @override
+  String get together_every2Weeks => 'Every 2 weeks';
+
+  @override
+  String get together_time => 'Time';
+
+  @override
+  String get together_howLong => 'How long';
+
+  @override
+  String get together_howLongHint => 'Long enough to enjoy, short enough to keep doing every time.';
+
+  @override
+  String together_ritualIntroTitle(String couple) {
+    return 'A ritual for $couple';
+  }
+
+  @override
+  String together_ritualIntroBody(String name) {
+    return 'It gives you both something to look forward to, and keeps you close when life gets busy. $name gets it to say yes to first.';
+  }
+
+  @override
+  String together_skipDate(String date) {
+    return 'Skip $date';
+  }
+
+  @override
+  String get together_skipSubtitle => 'No problem — it’ll be back the week after';
+
+  @override
+  String get together_skippedWeek => 'Skipped this week.';
+
+  @override
+  String get together_changeTime => 'Change time';
+
+  @override
+  String get together_resume => 'Resume';
+
+  @override
+  String get together_pause => 'Pause';
+
+  @override
+  String get together_backOn => 'Back on.';
+
+  @override
+  String get together_pausedDone => 'Paused.';
+
+  @override
+  String get together_endRitual => 'End this ritual';
+
+  @override
+  String get together_endRitualTitle => 'End this ritual?';
+
+  @override
+  String get together_endRitualMessage => 'Its future weeks come off both calendars.';
+
+  @override
+  String get together_endIt => 'End it';
+
+  @override
+  String get together_ended => 'Ended.';
+
+  @override
+  String get together_memories => 'Memories';
+
+  @override
+  String get together_memoriesEmpty => 'After a week, add a line about it from Together.';
+
+  @override
+  String together_ritualProposalTitle(String name) {
+    return '$name suggested a ritual';
+  }
+
+  @override
+  String get together_weAreIn => 'We\'re in';
+
+  @override
+  String get together_weAreInHint => 'It goes on both calendars every week';
+
+  @override
+  String get together_onYourCalendars => 'On your calendars.';
+
+  @override
+  String together_cadenceInZone(String cadence, String city) {
+    return '$cadence · $city time';
+  }
+
+  @override
+  String get together_day => 'Day';
+
+  @override
+  String get together_whatNext => 'What happens next';
+
+  @override
+  String together_whatNextBody(String name) {
+    return '$name sees it under Needs you. Once they say yes, it goes on both your calendars.';
+  }
+
+  @override
+  String get together_settingsTitle => 'Calendar preferences';
+
+  @override
+  String get together_settingsCouldNotSave => 'Could not save that. Please try again.';
+
+  @override
+  String get together_settingsCalendarAccessOff => 'Calendar access is off. You can allow it in Settings.';
+
+  @override
+  String get together_settingsOpenSettings => 'Open Settings';
+
+  @override
+  String get together_settingsTurnOffTitle => 'Turn off your calendar link?';
+
+  @override
+  String get together_settingsTurnOffMessage => 'Your calendar app stops getting Together. The link stops working.';
+
+  @override
+  String get together_settingsTurnOffConfirm => 'Turn off';
+
+  @override
+  String get together_titlesOnPhone => 'Shows what each plan is called. Anyone who sees your phone can read it.';
+
+  @override
+  String get together_titlesInCalendar => 'Copies each plan’s title and place. Anyone who sees your calendar can read them.';
+
+  @override
+  String get together_showPlanTitles => 'Show plan titles';
+
+  @override
+  String get together_morningSummary => 'Morning summary';
+
+  @override
+  String get together_morningSummaryHint => 'One note at 8am when something involves you. Sundays: your week.';
+
+  @override
+  String together_bigDays(String name) {
+    return '$name\'s big days';
+  }
+
+  @override
+  String get together_bigDaysHint => 'A reminder to wish them luck and ask how it went';
+
+  @override
+  String get together_freeTimeHeading => 'Free time together';
+
+  @override
+  String get together_freeTimePrivacy => 'Only when you’re busy leaves your phone — never titles, places or people. Free times show once you’ve both chosen to. Turning it off deletes your busy times straight away.';
+
+  @override
+  String get together_couldNotLoadThis => 'Couldn\'t load this';
+
+  @override
+  String get together_tapToTryAgain => 'Tap to try again';
+
+  @override
+  String get together_overlayOff => 'Off';
+
+  @override
+  String get together_overlayFree => 'Show when we\'re both free';
+
+  @override
+  String together_overlayStrips(String name) {
+    return 'Also show $name my busy times';
+  }
+
+  @override
+  String get together_widgetTitle => 'Next plans on my home screen';
+
+  @override
+  String get together_widgetPrivacy => 'Off unless you turn it on. Shows “Next plan” and the time — no names, and no titles unless you turn them on. Anyone who sees your phone can see it; quick exit clears it.';
+
+  @override
+  String get together_liveTitle => 'Tonight\'s plan on my lock screen';
+
+  @override
+  String get together_livePrivacy => 'Off unless you turn it on. A plan you’re both in shows as “Next plan” with its time and a countdown from 4 hours before — no names, and no titles unless you turn them on. Anyone who sees your phone can see it; quick exit clears it.';
+
+  @override
+  String get together_mirrorTitle => 'Copy our plans to my phone\'s calendar';
+
+  @override
+  String get together_mirrorPrivacy => 'Off unless you turn it on. Adds a calendar called “Plans” with the next 60 days of plans you’re in, each as “Plan” with its time — never names or notes, and no titles or places unless you turn them on. If your phone keeps calendars in iCloud it may show on your other devices. Turning it off or quick exit deletes it.';
+
+  @override
+  String get together_yourCalendarApp => 'Your calendar app';
+
+  @override
+  String get together_feedCheckFailed => 'Couldn\'t check your calendar link';
+
+  @override
+  String get together_feedActive => 'Together is in your calendar app';
+
+  @override
+  String together_feedOnSince(String date) {
+    return 'On since $date';
+  }
+
+  @override
+  String get together_feedNewLink => 'Get a new link';
+
+  @override
+  String get together_feedNewLinkHint => 'The old one stops working';
+
+  @override
+  String get together_feedShow => 'Show Together in my calendar app';
+
+  @override
+  String get together_feedShowHint => 'Google, Apple or Outlook: a private link only you use';
+
+  @override
+  String get together_cancel => 'Cancel';
+
+  @override
+  String get together_me => 'Me';
+
+  @override
+  String get together_added => 'Added.';
+
+  @override
+  String together_savedCouldntAsk(String name) {
+    return 'Saved, but couldn\'t ask $name.';
+  }
+
+  @override
+  String together_addedCouldntAsk(String name) {
+    return 'Added, but couldn\'t ask $name.';
+  }
+
+  @override
+  String get together_remindNone => 'No reminder';
+
+  @override
+  String get together_remindAtTime => 'At the time';
+
+  @override
+  String get together_remind1Hour => '1 hour before';
+
+  @override
+  String get together_remind1Day => '1 day before';
+
+  @override
+  String get together_repeatNone => 'Does not repeat';
+
+  @override
+  String get together_repeatDaily => 'Every day';
+
+  @override
+  String get together_repeatMonthly => 'Every month';
+
+  @override
+  String get together_repeatYearly => 'Every year';
+
+  @override
+  String get together_errNotFound => 'This is no longer on your calendar.';
+
+  @override
+  String get together_errOwnerHandoff => 'Ask your partner to take it on instead.';
+
+  @override
+  String get together_errForbidden => 'Only the person who made it can change who sees it.';
+
+  @override
+  String get together_scopeChangeTitle => 'Change this one or all repeats?';
+
+  @override
+  String get together_scopeDeleteTitle => 'Delete this one or all repeats?';
+
+  @override
+  String together_scopeThisOne(String date) {
+    return 'This one is $date.';
+  }
+
+  @override
+  String together_scopeThisOneBoth(String date) {
+    return 'This one is $date. It will be removed for both of you.';
+  }
+
+  @override
+  String get together_allRepeats => 'All repeats';
+
+  @override
+  String get together_thisOneOnly => 'This one only';
+
+  @override
+  String get together_deletedThisOne => 'Deleted this one.';
+
+  @override
+  String get together_deleted => 'Deleted.';
+
+  @override
+  String get together_deleteEventTitle => 'Delete this from your calendar?';
+
+  @override
+  String get together_deleteBoth => 'It will be removed for both of you.';
+
+  @override
+  String get together_deleteOnlyYou => 'It will be deleted.';
+
+  @override
+  String get together_youLeft => 'You left it.';
+
+  @override
+  String get together_filledIn => 'Filled in. Check it, then save.';
+
+  @override
+  String together_aiRateLimitedHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return 'You\'ve used today\'s AI help. Try again in $_temp0.';
+  }
+
+  @override
+  String get together_aiReadFailed => 'Couldn\'t read that. Try again, or fill it in yourself.';
+
+  @override
+  String get together_addToCalendar => 'Add to the calendar';
+
+  @override
+  String get together_describeIt => 'Describe it';
+
+  @override
+  String get together_describeHint => 'Type it the way you\'d say it, then tap Fill in and check what it filled.';
+
+  @override
+  String get together_describePlaceholder => 'e.g. dinner with Kofi Sat 7pm';
+
+  @override
+  String get together_fillIn => 'Fill in';
+
+  @override
+  String get together_what => 'What';
+
+  @override
+  String get together_whatHint => 'Give it a name you\'ll both recognise, and a place if it has one.';
+
+  @override
+  String get together_titleLabel => 'Title';
+
+  @override
+  String get together_titlePlaceholder => 'Dinner, a trip, the dentist…';
+
+  @override
+  String get together_whereOptional => 'Where (optional)';
+
+  @override
+  String together_whenProposeHint(String name) {
+    return 'You\'ll offer the times below for $name to choose from.';
+  }
+
+  @override
+  String get together_whenHintDefault => 'Set when it starts. Turn on All day for a trip or a day off.';
+
+  @override
+  String get together_starts => 'Starts';
+
+  @override
+  String get together_ends => 'Ends';
+
+  @override
+  String get together_addEnd => 'Add an end';
+
+  @override
+  String get together_repeats => 'Repeats';
+
+  @override
+  String get together_whoFor => 'Who it’s for';
+
+  @override
+  String together_whoForHintAsk(String name) {
+    return 'Choose who it\'s for. Not sure of the time? Ask $name to pick from up to three.';
+  }
+
+  @override
+  String get together_whoForHint => 'Choose who it\'s for.';
+
+  @override
+  String get together_bigDayForMe => 'A big day for me';
+
+  @override
+  String together_bigDayForMeHint(String name) {
+    return '$name will be reminded to wish you luck';
+  }
+
+  @override
+  String together_askToPick(String name) {
+    return 'Ask $name to pick';
+  }
+
+  @override
+  String get together_askToPickHint => 'Offer up to three times';
+
+  @override
+  String together_option(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get together_addAnotherTime => 'Add another time';
+
+  @override
+  String get together_whoCanSee => 'Who can see it';
+
+  @override
+  String together_whoCanSeeHintShared(String name) {
+    return 'Busy only shows $name you\'re busy, without the details. Whoever holds it makes sure it happens.';
+  }
+
+  @override
+  String together_whoCanSeeHintPrivate(String name) {
+    return 'Busy only shows $name you\'re busy, without the details. Just me keeps it to yourself.';
+  }
+
+  @override
+  String get together_visBoth => 'Both';
+
+  @override
+  String get together_visBusyOnly => 'Busy only';
+
+  @override
+  String get together_visJustMe => 'Just me';
+
+  @override
+  String get together_whoHolding => 'Who\'s holding it';
+
+  @override
+  String get together_holderNobody => 'Nobody';
+
+  @override
+  String get together_remindHeading => 'Remind';
+
+  @override
+  String get together_remindHint => 'Get a notification before it starts.';
+
+  @override
+  String get together_noteHeading => 'Note';
+
+  @override
+  String get together_noteHint => 'Add anything that helps, like what to bring.';
+
+  @override
+  String get together_noteOptional => 'Note (optional)';
+
+  @override
+  String get together_cantMakeIt => 'I can’t make it';
+
+  @override
+  String get together_cantMakeItHint => 'Takes you off it';
+
+  @override
+  String get together_saveToPhone => 'Save to my phone’s calendar';
+
+  @override
+  String get together_saveToPhoneOnlyThis => 'This time only: your calendar can’t repeat it the same way';
+
+  @override
+  String get together_saveToPhoneHint => 'Opens your calendar app, ready to save';
+
+  @override
+  String get together_calendarAppFailed => 'Your calendar app could not be opened.';
+
+  @override
+  String get together_addMemoryHint => 'A line about how it went';
+
+  @override
+  String get together_skipWeek => 'Skip this week';
+
+  @override
+  String get together_errTitleEmpty => 'Give it a title';
+
+  @override
+  String get together_errTitleLong => 'Keep the title under 120 characters';
+
+  @override
+  String get together_errEndBeforeStart => 'It can\'t end before it starts';
+
+  @override
+  String get together_errChooseWho => 'Choose who it\'s for';
+
+  @override
+  String get together_errRepeatUntil => 'Repeat until must be after the start';
+
+  @override
+  String get together_errRepeatOneDay => 'Repeating events last one day';
+
+  @override
+  String get together_loadingSettings => 'Loading settings';
+
+  @override
+  String get reminders_occasionBirthday => 'Birthday';
+
+  @override
+  String get reminders_occasionAnniversary => 'Anniversary';
+
+  @override
+  String get reminders_occasionCheckIn => 'Check-in';
+
+  @override
+  String get reminders_occasionSuggested => 'Suggested';
+
+  @override
+  String get reminders_occasionReminder => 'Reminder';
+
+  @override
+  String get reminders_occasionOther => 'Other';
+
+  @override
+  String get reminders_leadOnTheDay => 'On the day';
+
+  @override
+  String get reminders_leadOneDay => '1 day before';
+
+  @override
+  String get reminders_leadThreeDays => '3 days before';
+
+  @override
+  String get reminders_leadOneWeek => '1 week before';
+
+  @override
+  String get reminders_errTitle => 'Please add a title.';
+
+  @override
+  String get reminders_errType => 'Choose what it’s for.';
+
+  @override
+  String get reminders_errDate => 'Pick a date.';
+
+  @override
+  String get reminders_errPastOneOff => 'Pick today or a later date for a one-off reminder.';
+
+  @override
+  String get reminders_saved => 'Saved.';
+
+  @override
+  String get reminders_added => 'Reminder added.';
+
+  @override
+  String get reminders_addedTimelineFailed => 'Reminder added. It couldn\'t be added to your Timeline.';
+
+  @override
+  String get reminders_saveFailed => 'Could not save that. Please try again.';
+
+  @override
+  String get reminders_deleteTitle => 'Delete this reminder?';
+
+  @override
+  String get reminders_deleteMessage => 'It will be removed for both of you.';
+
+  @override
+  String get reminders_delete => 'Delete';
+
+  @override
+  String get reminders_cancel => 'Cancel';
+
+  @override
+  String get reminders_deleted => 'Reminder deleted.';
+
+  @override
+  String get reminders_deletedMemoryStays => 'Reminder deleted. The memory stays on your Timeline.';
+
+  @override
+  String get reminders_deleteFailed => 'Could not delete that. Please try again.';
+
+  @override
+  String get reminders_timelineTitle => 'Add to your Timeline too?';
+
+  @override
+  String get reminders_timelineMessage => 'This will also log it as a memory you can look back on.';
+
+  @override
+  String get reminders_timelineConfirm => 'Add it';
+
+  @override
+  String get reminders_timelineDecline => 'Not now';
+
+  @override
+  String get reminders_editTitle => 'Edit reminder';
+
+  @override
+  String get reminders_addTitle => 'Add reminder';
+
+  @override
+  String get reminders_save => 'Save';
+
+  @override
+  String get reminders_sectionReminder => 'The reminder';
+
+  @override
+  String get reminders_sectionReminderHint => 'Give it a name you\'ll both recognise. Birthdays and anniversaries come back every year on their own.';
+
+  @override
+  String get reminders_titleLabel => 'Title';
+
+  @override
+  String get reminders_titlePlaceholder => 'Our anniversary, Emma\'s birthday...';
+
+  @override
+  String get reminders_sectionWhen => 'When';
+
+  @override
+  String get reminders_whenLockedHint => 'This date comes from About us, so change it there.';
+
+  @override
+  String get reminders_whenHint => 'Pick the day. Turn off Repeats if it only happens once.';
+
+  @override
+  String get reminders_dateLabel => 'Date';
+
+  @override
+  String get reminders_repeatsYearly => 'Repeats every year';
+
+  @override
+  String get reminders_sectionRemindUs => 'Remind us';
+
+  @override
+  String get reminders_remindUsHint => 'Choose when you\'ll both get a notification. Pick as many as you like; at least one stays on.';
+
+  @override
+  String get reminders_sectionNote => 'Note';
+
+  @override
+  String get reminders_noteHint => 'Add anything that helps, like a gift idea or a place to go.';
+
+  @override
+  String get reminders_noteLabel => 'Note (optional)';
+
+  @override
+  String get reminders_deleteReminder => 'Delete reminder';
+
+  @override
+  String get appreciation_removeFailed => 'Couldn\'t remove it. Try again.';
+
+  @override
+  String get appreciation_removed => 'Removed from your jar';
+
+  @override
+  String get appreciation_undo => 'Undo';
+
+  @override
+  String get appreciation_jarTitle => 'Your appreciation jar';
+
+  @override
+  String get appreciation_comingSoon => 'Coming soon';
+
+  @override
+  String get appreciation_openFailed => 'Couldn\'t open it.';
+
+  @override
+  String get appreciation_empty => 'Notes you keep will be here.';
+
+  @override
+  String get appreciation_remove => 'Remove from my jar';
+
+  @override
+  String get appreciation_sheetTitle => 'I noticed…';
+
+  @override
+  String get appreciation_sheetHint => 'Specific beats sweeping.';
+
+  @override
+  String get appreciation_whatYouNoticed => 'What you noticed';
+
+  @override
+  String get appreciation_tooLong => 'A little shorter, please.';
+
+  @override
+  String get appreciation_send => 'Send';
+
+  @override
+  String get appreciation_sendFailed => 'Couldn\'t send it. Try again.';
+
+  @override
+  String get wins_shareFailed => 'Couldn\'t share it. Try again.';
+
+  @override
+  String get wins_shareTitle => 'Share a win';
+
+  @override
+  String wins_shareIntro(String name) {
+    return 'It goes on your calendar, and $name can ask you about it.';
+  }
+
+  @override
+  String get wins_whatHappened => 'What happened?';
+
+  @override
+  String get wins_anythingToAdd => 'Anything to add? (optional)';
+
+  @override
+  String get wins_share => 'Share';
+
+  @override
+  String get wins_supportTitle => 'What would help?';
+
+  @override
+  String get wins_supportVent => 'I need to vent';
+
+  @override
+  String get wins_supportVentDraft => 'I need to vent. Can you just listen for a bit?';
+
+  @override
+  String get wins_supportDecide => 'Help me decide';
+
+  @override
+  String get wins_supportDecideDraft => 'Can you help me decide something?';
+
+  @override
+  String get wins_supportSit => 'Just sit with me';
+
+  @override
+  String get wins_supportSitDraft => 'Can you just sit with me for a bit?';
 }

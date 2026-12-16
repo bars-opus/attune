@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -38,18 +39,13 @@ class _TogetherSettingsSheet extends ConsumerStatefulWidget {
 
 class _TogetherSettingsSheetState
     extends ConsumerState<_TogetherSettingsSheet> {
-  static const _titlesOnPhone =
-      'Shows what each plan is called. Anyone who sees your phone can read it.';
-  static const _titlesInCalendar =
-      'Copies each plan’s title and place. Anyone who sees your calendar can read them.';
-
   // Spec 1b: a surface shows "Next plan" unless this phone turns titles on.
   Widget _titlesRow(String key, String subtitle) {
     final on = ref.watch(togetherSurfaceTitlesProvider(key)).valueOrNull;
     if (on == null) return const SizedBox.shrink();
     return InfoRowWidget(
       key: ValueKey('together_titles_$key'),
-      title: 'Show plan titles',
+      title: AppLocalizations.of(context)!.together_showPlanTitles,
       subtitle: subtitle,
       icon: Icons.title_outlined,
       showAvatar: false,
@@ -82,7 +78,9 @@ class _TogetherSettingsSheetState
     } catch (_) {
       if (!mounted) return;
       setState(() => _prefs = before);
-      context.showErrorSnackbar('Could not save that. Please try again.');
+      context.showErrorSnackbar(
+        AppLocalizations.of(context)!.together_settingsCouldNotSave,
+      );
     }
   }
 
@@ -90,13 +88,12 @@ class _TogetherSettingsSheetState
     final ok = await ref.read(togetherMirrorEnabledProvider.notifier).set(on);
     if (!ok && mounted) {
       // iOS never shows the prompt twice: offer the way back.
+      final l = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'Calendar access is off. You can allow it in Settings.',
-          ),
+          content: Text(l.together_settingsCalendarAccessOff),
           action: SnackBarAction(
-            label: 'Open Settings',
+            label: l.together_settingsOpenSettings,
             onPressed: () => ref.read(deviceBusySourceProvider).openSettings(),
           ),
         ),
@@ -113,13 +110,12 @@ class _TogetherSettingsSheetState
       if (current == OverlayLevel.off && !await source.requestAccess()) {
         if (mounted) {
           // iOS never shows the prompt twice: offer the way back.
+          final l = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text(
-                'Calendar access is off. You can allow it in Settings.',
-              ),
+              content: Text(l.together_settingsCalendarAccessOff),
               action: SnackBarAction(
-                label: 'Open Settings',
+                label: l.together_settingsOpenSettings,
                 onPressed: () => source.openSettings(),
               ),
             ),
@@ -141,7 +137,9 @@ class _TogetherSettingsSheetState
       ref.invalidate(togetherBusyStripsProvider(widget.relationshipId));
     } catch (_) {
       if (mounted) {
-        context.showErrorSnackbar('Could not save that. Please try again.');
+        context.showErrorSnackbar(
+          AppLocalizations.of(context)!.together_settingsCouldNotSave,
+        );
       }
     } finally {
       if (mounted) setState(() => _overlayBusy = false);
@@ -162,7 +160,9 @@ class _TogetherSettingsSheetState
       );
     } catch (_) {
       if (mounted) {
-        context.showErrorSnackbar('Could not do that. Please try again.');
+        context.showErrorSnackbar(
+          AppLocalizations.of(context)!.together_actionFailed,
+        );
       }
     } finally {
       if (mounted) setState(() => _feedBusy = false);
@@ -170,13 +170,14 @@ class _TogetherSettingsSheetState
   }
 
   Future<void> _turnOff() async {
+    final l = AppLocalizations.of(context)!;
     final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Turn off your calendar link?',
-      message: 'Your calendar app stops getting Together. The link stops working.',
-      confirmText: 'Turn off',
-      cancelText: 'Keep it',
+      title: l.together_settingsTurnOffTitle,
+      message: l.together_settingsTurnOffMessage,
+      confirmText: l.together_settingsTurnOffConfirm,
+      cancelText: l.together_keepIt,
     );
     if (ok != true || !mounted) return;
     try {
@@ -184,16 +185,19 @@ class _TogetherSettingsSheetState
       ref.invalidate(togetherCalendarFeedProvider);
     } catch (_) {
       if (mounted) {
-        context.showErrorSnackbar('Could not do that. Please try again.');
+        context.showErrorSnackbar(
+          AppLocalizations.of(context)!.together_actionFailed,
+        );
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'Your partner';
+        l.together_yourPartner;
     _prefs ??=
         ref.watch(togetherPrefsProvider(widget.relationshipId)).valueOrNull;
     final prefs = _prefs;
@@ -213,16 +217,15 @@ class _TogetherSettingsSheetState
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
-          const BottomSheetHeader(title: 'Calendar preferences'),
+          BottomSheetHeader(title: l.together_settingsTitle),
           AppDivider(),
           if (prefs == null)
             // Morning summary and big days, while they load.
             const TogetherSettingsSkeleton(rows: 2)
           else ...[
             InfoRowWidget(
-              title: 'Morning summary',
-              subtitle:
-                  'One note at 8am when something involves you. Sundays: your week.',
+              title: l.together_morningSummary,
+              subtitle: l.together_morningSummaryHint,
               icon: Icons.wb_twilight_rounded,
               showAvatar: false,
               showDivider: false,
@@ -232,8 +235,8 @@ class _TogetherSettingsSheetState
             ),
             AppDivider(),
             InfoRowWidget(
-              title: "$partner's big days",
-              subtitle: 'A reminder to wish them luck and ask how it went',
+              title: l.together_bigDays(partner),
+              subtitle: l.together_bigDaysHint,
               icon: Icons.favorite_border_rounded,
               showAvatar: false,
               showDivider: false,
@@ -251,16 +254,14 @@ class _TogetherSettingsSheetState
               Spacing.xs,
             ),
             child: Text(
-              'Free time together',
+              l.together_freeTimeHeading,
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
             child: Text(
-              'Only when you’re busy leaves your phone — never titles, places '
-              'or people. Free times show once you’ve both chosen to. Turning '
-              'it off deletes your busy times straight away.',
+              l.together_freeTimePrivacy,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -269,8 +270,8 @@ class _TogetherSettingsSheetState
             loading: () => const TogetherSettingsSkeleton(rows: 3),
             error:
                 (_, __) => InfoRowWidget(
-                  title: "Couldn't load this",
-                  subtitle: 'Tap to try again',
+                  title: l.together_couldNotLoadThis,
+                  subtitle: l.together_tapToTryAgain,
                   icon: Icons.refresh_rounded,
                   showAvatar: false,
                   showDivider: false,
@@ -287,9 +288,9 @@ class _TogetherSettingsSheetState
                     // 2026-12-08).
                     const Gap(Spacing.md),
                     for (final (value, title) in [
-                      (OverlayLevel.off, 'Off'),
-                      (OverlayLevel.freeWindows, "Show when we're both free"),
-                      (OverlayLevel.strips, 'Also show $partner my busy times'),
+                      (OverlayLevel.off, l.together_overlayOff),
+                      (OverlayLevel.freeWindows, l.together_overlayFree),
+                      (OverlayLevel.strips, l.together_overlayStrips(partner)),
                     ])
                       Padding(
                         padding: EdgeInsets.symmetric(
@@ -314,11 +315,8 @@ class _TogetherSettingsSheetState
           if (widgetOn != null) ...[
             AppDivider(),
             InfoRowWidget(
-              title: 'Next plans on my home screen',
-              subtitle:
-                  'Off unless you turn it on. Shows “Next plan” and the time — no '
-                  'names, and no titles unless you turn them on. Anyone who sees '
-                  'your phone can see it; quick exit clears it.',
+              title: l.together_widgetTitle,
+              subtitle: l.together_widgetPrivacy,
               icon: Icons.widgets_outlined,
               showAvatar: false,
               showDivider: false,
@@ -328,17 +326,13 @@ class _TogetherSettingsSheetState
                   (v) =>
                       ref.read(togetherWidgetEnabledProvider.notifier).set(v),
             ),
-            if (widgetOn == true) _titlesRow(widgetTitlesKey, _titlesOnPhone),
+            if (widgetOn == true) _titlesRow(widgetTitlesKey, l.together_titlesOnPhone),
           ],
           if (liveSupported && liveOn != null) ...[
             AppDivider(),
             InfoRowWidget(
-              title: "Tonight's plan on my lock screen",
-              subtitle:
-                  'Off unless you turn it on. A plan you’re both in shows as '
-                  '“Next plan” with its time and a countdown from 4 hours before '
-                  '— no names, and no titles unless you turn them on. Anyone who '
-                  'sees your phone can see it; quick exit clears it.',
+              title: l.together_liveTitle,
+              subtitle: l.together_livePrivacy,
               icon: Icons.lock_clock_outlined,
               showAvatar: false,
               showDivider: false,
@@ -347,19 +341,13 @@ class _TogetherSettingsSheetState
               onToggleChanged:
                   (v) => ref.read(togetherLiveEnabledProvider.notifier).set(v),
             ),
-            if (liveOn == true) _titlesRow(liveTitlesKey, _titlesOnPhone),
+            if (liveOn == true) _titlesRow(liveTitlesKey, l.together_titlesOnPhone),
           ],
           if (mirrorOn != null) ...[
             AppDivider(),
             InfoRowWidget(
-              title: "Copy our plans to my phone's calendar",
-              subtitle:
-                  'Off unless you turn it on. Adds a calendar called “Plans” '
-                  'with the next 60 days of plans you’re in, each as “Plan” with '
-                  'its time — never names or notes, and no titles or places '
-                  'unless you turn them on. If your phone keeps calendars in '
-                  'iCloud it may show on your other devices. Turning it off or '
-                  'quick exit deletes it.',
+              title: l.together_mirrorTitle,
+              subtitle: l.together_mirrorPrivacy,
               icon: Icons.event_available_outlined,
               showAvatar: false,
               showDivider: false,
@@ -367,7 +355,8 @@ class _TogetherSettingsSheetState
               toggleValue: mirrorOn,
               onToggleChanged: (v) => _setMirror(v),
             ),
-            if (mirrorOn == true) _titlesRow(mirrorTitlesKey, _titlesInCalendar),
+            if (mirrorOn == true)
+              _titlesRow(mirrorTitlesKey, l.together_titlesInCalendar),
           ],
           AppDivider(),
           Padding(
@@ -378,14 +367,14 @@ class _TogetherSettingsSheetState
               Spacing.xs,
             ),
             child: Text(
-              'Your calendar app',
+              l.together_yourCalendarApp,
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
           if (feed == null && feedAsync.hasError)
             InfoRowWidget(
-              title: "Couldn't check your calendar link",
-              subtitle: 'Tap to try again',
+              title: l.together_feedCheckFailed,
+              subtitle: l.together_tapToTryAgain,
               icon: Icons.refresh_rounded,
               showAvatar: false,
               showDivider: false,
@@ -397,9 +386,10 @@ class _TogetherSettingsSheetState
             const TogetherSettingsSkeleton(rows: 1)
           else if (feed.active) ...[
             InfoRowWidget(
-              title: 'Together is in your calendar app',
-              subtitle:
-                  'On since ${DateFormat.MMMd().format(feed.since ?? DateTime.now())}',
+              title: l.together_feedActive,
+              subtitle: l.together_feedOnSince(
+                DateFormat.MMMd().format(feed.since ?? DateTime.now()),
+              ),
               icon: Icons.event_available_rounded,
               showAvatar: false,
               showDivider: false,
@@ -407,8 +397,8 @@ class _TogetherSettingsSheetState
             ),
             AppDivider(),
             InfoRowWidget(
-              title: 'Get a new link',
-              subtitle: 'The old one stops working',
+              title: l.together_feedNewLink,
+              subtitle: l.together_feedNewLinkHint,
               icon: Icons.link_rounded,
               showAvatar: false,
               showDivider: false,
@@ -417,7 +407,7 @@ class _TogetherSettingsSheetState
             ),
             AppDivider(),
             InfoRowWidget(
-              title: 'Turn off',
+              title: l.together_settingsTurnOffConfirm,
               subtitle: '',
               icon: Icons.link_off_rounded,
               iconColor: Theme.of(context).colorScheme.error,
@@ -428,8 +418,8 @@ class _TogetherSettingsSheetState
             ),
           ] else
             InfoRowWidget(
-              title: 'Show Together in my calendar app',
-              subtitle: 'Google, Apple or Outlook: a private link only you use',
+              title: l.together_feedShow,
+              subtitle: l.together_feedShowHint,
               icon: Icons.calendar_month_outlined,
               showAvatar: false,
               showDivider: false,

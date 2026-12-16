@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/notifications/chat_push_signal.dart';
@@ -247,7 +248,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => const MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: AppreciationSheet(
                     relationshipId: relId,

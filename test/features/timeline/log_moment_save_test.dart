@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/ui/readable_color.dart';
 import 'package:attune/core/widgets/app_choice_card.dart';
@@ -46,7 +47,7 @@ Future<List<String>> _pump(WidgetTester t, {int fail = 0}) async {
           return _event(p.title);
         }),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (_, __) => const LogMomentDetailsScreen(eventType: 'highlight'),
@@ -110,7 +111,7 @@ void main() {
             return _event(p.title ?? '');
           }),
         ],
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -165,7 +166,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: Builder(
                     builder:
@@ -232,7 +233,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -278,7 +279,7 @@ void main() {
       addTearDown(t.view.reset);
       await t.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: ScreenUtilInit(
               designSize: const Size(390, 844),
               builder:

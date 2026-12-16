@@ -1,4 +1,5 @@
 // Spec 7 (research 06 B2, B9 (b)): "Share a win" and the support chips.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -21,7 +22,7 @@ Widget _app(Widget home, {List<Override> overrides = const []}) =>
       overrides: overrides,
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: Scaffold(body: home)),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: home)),
       ),
     );
 

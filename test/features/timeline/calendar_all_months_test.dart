@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart'
     as planning_providers;
@@ -123,7 +124,7 @@ Widget _app(
     currentUserProvider.overrideWithValue(null),
     storyReadGatewayProvider.overrideWithValue(_NoStories()),
   ],
-  child: ScreenUtilInit(designSize: const Size(390, 844), builder: (_, __) => MaterialApp(home: home)),
+  child: ScreenUtilInit(designSize: const Size(390, 844), builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home)),
 );
 
 void main() {

@@ -11742,6 +11742,2256 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Together hub: placeholder title for a plan, to-do or reminder that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get together_untitled;
+
+  /// Together hub: button and tooltip that puts a suggestion or prompt aside for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get together_notNow;
+
+  /// Together hub: button that retries a failed load.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get together_tryAgain;
+
+  /// Together hub: label for today, in section titles, row lead-ins and widget lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get together_today;
+
+  /// Together hub: label for tomorrow, in row lead-ins and widget lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get together_tomorrow;
+
+  /// Together hub: how far away a plan is, for example 'In 5 days'. {days} is a whole number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{In 1 day} other{In {days} days}}'**
+  String together_inDays(int days);
+
+  /// Together hub: how long ago an 'On this day' memory happened. {years} is a whole number of years.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, one{1 year ago} other{{years} years ago}}'**
+  String together_yearsAgo(int years);
+
+  /// Together hub, Needs you row: the partner proposed times for a plan and this person needs to choose one. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made a suggestion. Pick a time.'**
+  String together_needProposalSubtitle(String name);
+
+  /// Together hub, Needs you row: the partner suggested a ritual (a repeating plan). {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} suggested a ritual'**
+  String together_needRitualProposalSubtitle(String name);
+
+  /// Together hub, Needs you row: this person sent a suggestion and the partner has not replied.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet'**
+  String get together_needSentProposalSubtitle;
+
+  /// Together hub, Needs you row: the partner handed a to-do over to this person. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked you to take this on'**
+  String together_needHandoffSubtitle(String name);
+
+  /// Together hub, Needs you row: a shared to-do that nobody has taken on.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this yet'**
+  String get together_needUnownedTodo;
+
+  /// Together hub, Needs you row: a shared to-do nobody has taken on, with its due date. {date} is a formatted date such as Sat, Dec 20.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this yet - due {date}'**
+  String together_needUnownedTodoDue(String date);
+
+  /// Together hub, Needs you row: a date poll waiting for this person's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the dates that work for you'**
+  String get together_needPollSubtitle;
+
+  /// Together hub, Our story row: the first part of the subtitle of a memory from an earlier year, followed by how long ago.
+  ///
+  /// In en, this message translates to:
+  /// **'On this day'**
+  String get together_onThisDay;
+
+  /// Together hub, Today: title of a time both partners are free. {time} is a time range such as 2:00 PM-4:00 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'Both free {time}'**
+  String together_bothFree(String time);
+
+  /// Together hub: shown when the partner's local time for a shared free window differs from this person's. {from} and {to} are times in the partner's time zone; {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s {from}–{to} for {name}'**
+  String together_partnerWindow(String from, String to, String name);
+
+  /// Together hub: subtitle of a shared free time, inviting this person to suggest a plan for it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to suggest something'**
+  String get together_tapToSuggest;
+
+  /// Together hub, Today: care card before the partner's big day. {name} is the partner's first name; {title} is the event.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s big day: {title}'**
+  String together_careBeforeTitle(String name, String title);
+
+  /// Together hub, Today: care card after the partner's big day. {title} is the event.
+  ///
+  /// In en, this message translates to:
+  /// **'How did {title} go?'**
+  String together_careAfterTitle(String title);
+
+  /// Together hub, Today: care card subtitle before the partner's big day.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a word of luck'**
+  String get together_careBeforeSubtitle;
+
+  /// Together hub, Today: care card subtitle after the partner's big day. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} how it went'**
+  String together_careAfterSubtitle(String name);
+
+  /// Chat draft that opens ready to send from the care card before the partner's big day; the partner can edit it. {title} is the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Good luck with {title}. You’ve got this!'**
+  String together_careDraftBefore(String title);
+
+  /// Chat draft that opens ready to send from the care card after the partner's big day; the partner can edit it. {title} is the event.
+  ///
+  /// In en, this message translates to:
+  /// **'How did {title} go?'**
+  String together_careDraftAfter(String title);
+
+  /// Together hub: error snackbar when the couple's chat cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat isn’t available right now.'**
+  String get together_chatUnavailable;
+
+  /// Together hub, ritual row: this person suggested the ritual and the partner has not answered. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String together_ritualWaitingFor(String name);
+
+  /// Together hub: status of a ritual that is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get together_paused;
+
+  /// Together hub, ritual row: when the ritual happens next. {when} is a formatted date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {when}'**
+  String together_ritualNext(String when);
+
+  /// Together hub, Today: row about a win the partner shared. {name} is the partner's first name; {title} is the win.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} shared a win: {title}'**
+  String together_winTitle(String name, String title);
+
+  /// Together hub, Today: subtitle of the shared-win row, inviting this person to ask about it. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} about it — what was the best part?'**
+  String together_winSubtitle(String name);
+
+  /// Together hub: accessibility label of the loading placeholder while plans load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your plans'**
+  String get together_loadingPlans;
+
+  /// Together hub: title of the error shown when plans cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your plans'**
+  String get together_loadPlansFailedTitle;
+
+  /// Together hub: subtitle of the error shown when plans cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get together_loadPlansFailedSubtitle;
+
+  /// Together hub: section title for things waiting on this person's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs you'**
+  String get together_sectionNeedsYou;
+
+  /// Together hub: row that opens the full list of things waiting on this person.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get together_more;
+
+  /// Together hub, Today: when the partner is busy. {name} is the partner's first name; {times} is a list of time ranges such as 9:00 AM-10:00 AM, 2:00 PM-3:00 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is busy {times}'**
+  String together_partnerBusy(String name, String times);
+
+  /// Together hub, Today: shown when nothing is planned for today.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned today.'**
+  String get together_nothingToday;
+
+  /// Together hub: section title for plans in the coming days.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get together_sectionThisWeek;
+
+  /// Together hub: section title for times both partners are free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free together'**
+  String get together_sectionFreeTogether;
+
+  /// Together hub: section title for repeating plans the couple shares.
+  ///
+  /// In en, this message translates to:
+  /// **'Rituals'**
+  String get together_sectionRituals;
+
+  /// Together hub: row that starts adding a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a ritual'**
+  String get together_addRitual;
+
+  /// Together hub: examples shown under 'Add a ritual' when there are no rituals yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Date night, a weekly check-in…'**
+  String get together_addRitualHint;
+
+  /// Together hub: section title for plans further ahead.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get together_sectionComingUp;
+
+  /// Together hub: section title for memories and moments.
+  ///
+  /// In en, this message translates to:
+  /// **'Our story'**
+  String get together_sectionOurStory;
+
+  /// Together hub: row and screen title that opens every memory.
+  ///
+  /// In en, this message translates to:
+  /// **'All memories'**
+  String get together_allMemories;
+
+  /// Together hub: tab that shows the agenda list.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get together_viewAgenda;
+
+  /// Together hub: tab that shows the month calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get together_viewMonth;
+
+  /// Together hub: shown when this person has no active relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'No active relationship found'**
+  String get together_noRelationship;
+
+  /// Together hub: heading at the top of the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A journey together'**
+  String get together_headerTitle;
+
+  /// Together hub: line under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plans, rituals and moments, side by side. A journey through time.'**
+  String get together_tagline;
+
+  /// Together hub: tooltip of the settings button in the header.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar preferences'**
+  String get together_calendarPreferences;
+
+  /// Together hub: title shown to a couple with nothing planned yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your life together starts here'**
+  String get together_emptyTitle;
+
+  /// Together hub: subtitle shown to a couple with nothing planned yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the dates that matter, then plan something.'**
+  String get together_emptySubtitle;
+
+  /// Together hub: section title of the first steps for a couple with nothing planned yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with'**
+  String get together_emptyStartWith;
+
+  /// Together hub, first steps: row that adds the anniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your anniversary'**
+  String get together_addAnniversary;
+
+  /// Together hub, first steps: row that adds a birthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a birthday'**
+  String get together_addBirthday;
+
+  /// Together hub, first steps: row that sets up a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a ritual'**
+  String get together_setUpRitual;
+
+  /// Together hub: stand-in for the partner's first name when it is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get together_partnerFallback;
+
+  /// Together hub: stand-in for the partner when their name is not known, at the start of a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get together_yourPartner;
+
+  /// Together hub, Today: prompt to write a memory about an event that happened today.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line about today?'**
+  String get together_memoryPromptToday;
+
+  /// Together hub, Today: prompt to write a memory about an event that happened yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line about yesterday?'**
+  String get together_memoryPromptYesterday;
+
+  /// Together hub, Today: prompt to write a memory about an event on an earlier day. {day} is a weekday name such as Saturday or a date such as Nov 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line about {day}?'**
+  String together_memoryPromptDay(String day);
+
+  /// Add a memory sheet: error snackbar when Save is tapped with an empty line.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a line first'**
+  String get together_writeLineFirst;
+
+  /// Add a memory sheet: success snackbar after the memory is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your story.'**
+  String get together_memoryAdded;
+
+  /// Together hub: error snackbar when saving a memory fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that. Please try again.'**
+  String get together_saveFailed;
+
+  /// Add a memory sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a memory'**
+  String get together_addMemory;
+
+  /// Together hub sheets: Save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get together_save;
+
+  /// Add a memory sheet: label of the text field for the memory line.
+  ///
+  /// In en, this message translates to:
+  /// **'A line to remember it by'**
+  String get together_memoryLineLabel;
+
+  /// All memories screen: shown when the memories cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your memories.'**
+  String get together_loadMemoriesFailed;
+
+  /// Chat draft that opens ready to send when a partner asks about a shared win. {title} is the win without its end punctuation.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}! What was the best part?'**
+  String wins_draft(String title);
+
+  /// Together hub: label for this person on an event that is theirs.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get together_you;
+
+  /// Together hub: label of a date night plan on the agenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Date night'**
+  String get together_dateNight;
+
+  /// Together hub: label on an all-day agenda row that is a reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get together_kindReminder;
+
+  /// Together hub: label on an all-day agenda row that is a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get together_kindPlan;
+
+  /// Together hub: label on an agenda row that is a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get together_kindBill;
+
+  /// Together hub: label on an agenda row that is a to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do'**
+  String get together_kindTodo;
+
+  /// Together hub: label on an agenda row that is a logged moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Moment'**
+  String get together_kindMoment;
+
+  /// Together hub: label on an agenda row for an event that lasts all day.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get together_allDay;
+
+  /// Together hub: accessibility label on an agenda row for an event that belongs to both partners. {name} is the couple's chosen name.
+  ///
+  /// In en, this message translates to:
+  /// **'With {name}'**
+  String together_withCouple(String name);
+
+  /// Together hub: menu item that edits a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get together_edit;
+
+  /// Together hub: menu item and confirm button that deletes a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get together_delete;
+
+  /// Together hub: title of the confirmation before deleting a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this moment?'**
+  String get together_deleteMomentTitle;
+
+  /// Together hub: message of the confirmation before deleting a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get together_deleteMomentMessage;
+
+  /// Together hub: snackbar after a moment is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Moment deleted'**
+  String get together_momentDeleted;
+
+  /// Together hub: error snackbar when deleting a moment fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete that moment. Please try again.'**
+  String get together_momentDeleteFailed;
+
+  /// Calendar link sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar link'**
+  String get together_feedSheetTitle;
+
+  /// Calendar link sheet: row that copies the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get together_feedCopyLink;
+
+  /// Calendar link sheet: tells the person where to paste the link in Google Calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Calendar: Other calendars → From URL'**
+  String get together_feedCopyHint;
+
+  /// Calendar link sheet: snackbar after the link is copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied.'**
+  String get together_feedCopied;
+
+  /// Calendar link sheet (iPhone): row that opens the link in Apple Calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Calendar'**
+  String get together_feedOpenInCalendar;
+
+  /// Calendar link sheet (iPhone): subtitle of the Open in Calendar row.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Calendar subscribes straight away'**
+  String get together_feedOpenHint;
+
+  /// Calendar link sheet: error snackbar when no calendar app can open the link.
+  ///
+  /// In en, this message translates to:
+  /// **'No calendar app could open it.'**
+  String get together_feedNoCalendarApp;
+
+  /// Calendar link sheet: title of the privacy warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this link to yourself'**
+  String get together_feedPrivacyTitle;
+
+  /// Calendar link sheet: privacy warning. The link gives read access to the person's Together calendar and is shown once.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this link can see your Together calendar. It is shown only this once, so add it to your calendar now. You can turn it off or get a new link in Calendar preferences.'**
+  String get together_feedPrivacyBody;
+
+  /// Calendar link sheet: note about how often calendar apps refresh the subscribed calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Google refreshes subscribed calendars every 12–24 hours; Apple lets you choose how often.'**
+  String get together_feedRefreshNote;
+
+  /// Free time sheet: error snackbar when AI ideas are switched off or not consented to.
+  ///
+  /// In en, this message translates to:
+  /// **'AI help isn\'t available for you two right now.'**
+  String get together_aiOff;
+
+  /// Free time sheet: error snackbar when the daily AI limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s AI help. Try again later.'**
+  String get together_aiRateLimited;
+
+  /// Free time sheet: error snackbar when getting ideas fails, with a retry hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get ideas just now. Try again.'**
+  String get together_aiIdeasFailed;
+
+  /// Free time sheet: error snackbar on an unexpected failure while getting ideas.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get ideas just now.'**
+  String get together_aiIdeasFailedShort;
+
+  /// Free time sheet: title. {date} is a date such as Sat, Dec 20; {time} is a time range such as 2:00 PM–4:00 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'Both free {date}, {time}'**
+  String together_freeSheetTitle(String date, String time);
+
+  /// Free time sheet: row that starts a suggestion for the shared free time.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest something for this time'**
+  String get together_freeSuggest;
+
+  /// Free time sheet: subtitle saying the partner will answer yes or no. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} picks yes or no'**
+  String together_freeSuggestHint(String name);
+
+  /// Free time sheet: row that asks the AI for three ideas; also the accessibility name of its Plus mark.
+  ///
+  /// In en, this message translates to:
+  /// **'Get 3 ideas'**
+  String get together_getIdeas;
+
+  /// Free time sheet: subtitle of the Get 3 ideas row; nothing is sent to the partner until the person picks one.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions only; nothing is sent until you choose'**
+  String get together_getIdeasHint;
+
+  /// Suggestion sheet: title. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made a suggestion'**
+  String together_proposalSheetTitle(String name);
+
+  /// Suggestion sheet: button that accepts the chosen time.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get together_accept;
+
+  /// Suggestion sheet: error snackbar when Accept is tapped before a time is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time first'**
+  String get together_pickTimeFirst;
+
+  /// Suggestion sheet: snackbar after a suggestion is accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Together.'**
+  String get together_addedToTogether;
+
+  /// Suggestion sheet: label of the optional note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional)'**
+  String get together_addNoteOptional;
+
+  /// Suggestion sheet: row that declines all the suggested times.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t make these'**
+  String get together_cantMakeThese;
+
+  /// Together sheets: snackbar after an answer is sent to the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent.'**
+  String get together_sent;
+
+  /// Sent suggestion sheet: subtitle saying the partner has not answered yet. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String together_waitingFor(String name);
+
+  /// Sent suggestion and sent ritual sheets: row that takes the suggestion back.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get together_withdraw;
+
+  /// Sent suggestion sheet: snackbar after a suggestion is taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn.'**
+  String get together_withdrawn;
+
+  /// Hand-off sheet: title. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked you to take this on'**
+  String together_handoffTitle(String name);
+
+  /// Hand-off sheet: row that accepts the to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll take it'**
+  String get together_takeIt;
+
+  /// Hand-off sheet: snackbar after the person takes the to-do on.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s yours.'**
+  String get together_itsYours;
+
+  /// Together sheets: error snackbar when the suggestion has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion has expired.'**
+  String get together_suggestionExpired;
+
+  /// Together sheets: error snackbar when an action fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not do that. Please try again.'**
+  String get together_actionFailed;
+
+  /// Together hub: stand-in for the partner when their name is not known, in the middle of a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'your partner'**
+  String get together_yourPartnerLower;
+
+  /// Together hub: when a weekly ritual happens, for example 'Fridays at 19:00'. {day} is mon, tue, wed, thu, fri, sat or sun; {time} is a 24-hour time.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, mon{Mondays at {time}} tue{Tuesdays at {time}} wed{Wednesdays at {time}} thu{Thursdays at {time}} fri{Fridays at {time}} sat{Saturdays at {time}} sun{Sundays at {time}} other{Every week at {time}}}'**
+  String together_ritualWeekly(String day, String time);
+
+  /// Together hub: when a ritual that repeats every two weeks happens, for example 'Every other Sunday at 18:00'. {weekday} is a weekday name; {time} is a 24-hour time.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other {weekday} at {time}'**
+  String together_ritualFortnightly(String weekday, String time);
+
+  /// Together hub: a ritual's time with the city whose time zone it is in, when that differs from this person's. {when} is for example 'Fridays at 19:00'; {city} is a city name.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} ({city} time)'**
+  String together_ritualInZone(String when, String city);
+
+  /// Ritual kind menu: description of the Date night kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for just the two of you'**
+  String get together_templateDateNightBlurb;
+
+  /// Ritual kind menu: name of a weekly check-in ritual where the couple talks about how they are doing.
+  ///
+  /// In en, this message translates to:
+  /// **'State of the Union'**
+  String get together_templateStateOfUnion;
+
+  /// Ritual kind menu: description of the State of the Union kind.
+  ///
+  /// In en, this message translates to:
+  /// **'An hour to check in on how you\'re both doing'**
+  String get together_templateStateOfUnionBlurb;
+
+  /// Ritual kind menu: name of a weekly call ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly call'**
+  String get together_templateWeeklyCall;
+
+  /// Ritual kind menu: description of the Weekly call kind.
+  ///
+  /// In en, this message translates to:
+  /// **'A longer call when you\'re apart'**
+  String get together_templateWeeklyCallBlurb;
+
+  /// Ritual kind menu: name of a short check-in ritual for parents once the children are asleep.
+  ///
+  /// In en, this message translates to:
+  /// **'After-bedtime check-in'**
+  String get together_templateBedtime;
+
+  /// Ritual kind menu: description of the After-bedtime check-in kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty minutes once the kids are down'**
+  String get together_templateBedtimeBlurb;
+
+  /// Ritual kind menu: name of the kind where the couple names their own ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Something of our own'**
+  String get together_templateCustom;
+
+  /// Ritual kind menu: description of the custom kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Name it and choose a time'**
+  String get together_templateCustomBlurb;
+
+  /// Ritual editor: a length of time in minutes. {minutes} is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String together_lengthMinutes(int minutes);
+
+  /// Ritual editor: a length of time in hours. {hours} is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{1 hour} other{{hours} hours}}'**
+  String together_lengthHours(int hours);
+
+  /// Ritual sheets: error snackbar when an action fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not do that. Please try again.'**
+  String get together_ritualCouldNot;
+
+  /// Ritual: title of the confirmation before skipping this week's time.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this week?'**
+  String get together_skipTitle;
+
+  /// Ritual: message of the confirmation before skipping this week's time.
+  ///
+  /// In en, this message translates to:
+  /// **'No problem — it’ll be back the week after.'**
+  String get together_skipMessage;
+
+  /// Ritual: confirm button for skipping this week.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip it'**
+  String get together_skipIt;
+
+  /// Ritual: cancel button on the skip and end confirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get together_keepIt;
+
+  /// Ritual editor: error snackbar when Send is tapped without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name'**
+  String get together_giveName;
+
+  /// Ritual editor: snackbar after a new ritual is sent to the partner. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name}.'**
+  String together_sentTo(String name);
+
+  /// Ritual editor: snackbar after a ritual is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get together_saved;
+
+  /// Ritual editor: title when creating a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'New ritual'**
+  String get together_newRitual;
+
+  /// Ritual editor: title when changing a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Change ritual'**
+  String get together_changeRitual;
+
+  /// Ritual editor: button that sends the new ritual to the partner. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {name}'**
+  String together_sendTo(String name);
+
+  /// Ritual editor: heading of the section where the kind of ritual is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get together_kind;
+
+  /// Ritual editor: explains what a ritual is under the kind row.
+  ///
+  /// In en, this message translates to:
+  /// **'A ritual is something small you do together on a set day, like a weekly date night or a Sunday check-in. Tap above to change the type of ritual you\'re creating.'**
+  String get together_kindHint;
+
+  /// Ritual editor: heading and label of the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get together_nameHeading;
+
+  /// Ritual editor: explains the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ll both call it on the calendar.'**
+  String get together_nameHint;
+
+  /// Ritual editor: example names shown in the empty name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday walk, Pancake morning...'**
+  String get together_namePlaceholder;
+
+  /// Ritual editor: heading of the section where day and time are chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get together_whenHeading;
+
+  /// Ritual editor: explains the day and time section.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes back on this day and time. Every 2 weeks works if weekly feels like a lot.'**
+  String get together_whenHint;
+
+  /// Ritual editor and sent ritual sheet: the ritual repeats every week.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get together_everyWeek;
+
+  /// Ritual editor and sent ritual sheet: the ritual repeats every two weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get together_every2Weeks;
+
+  /// Ritual editor and sent ritual sheet: label for the time of day.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get together_time;
+
+  /// Ritual editor and sent ritual sheet: heading and label for how long a ritual lasts.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get together_howLong;
+
+  /// Ritual editor: explains the length section.
+  ///
+  /// In en, this message translates to:
+  /// **'Long enough to enjoy, short enough to keep doing every time.'**
+  String get together_howLongHint;
+
+  /// Ritual editor: title of the note explaining what a ritual is. {couple} is the couple's chosen name, or 'couples' until they choose one.
+  ///
+  /// In en, this message translates to:
+  /// **'A ritual for {couple}'**
+  String together_ritualIntroTitle(String couple);
+
+  /// Ritual editor: note explaining why a ritual helps and that the partner is asked first. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'It gives you both something to look forward to, and keeps you close when life gets busy. {name} gets it to say yes to first.'**
+  String together_ritualIntroBody(String name);
+
+  /// Ritual sheet: row that skips one date of the ritual. {date} is a formatted date such as Sat, Dec 20.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip {date}'**
+  String together_skipDate(String date);
+
+  /// Ritual sheet: subtitle of the skip row.
+  ///
+  /// In en, this message translates to:
+  /// **'No problem — it’ll be back the week after'**
+  String get together_skipSubtitle;
+
+  /// Ritual sheet: snackbar after a week is skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped this week.'**
+  String get together_skippedWeek;
+
+  /// Ritual sheet: row that opens the editor to change the day and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get together_changeTime;
+
+  /// Ritual sheet: row that resumes a paused ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get together_resume;
+
+  /// Ritual sheet: row that pauses a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get together_pause;
+
+  /// Ritual sheet: snackbar after a ritual is resumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Back on.'**
+  String get together_backOn;
+
+  /// Ritual sheet: snackbar after a ritual is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused.'**
+  String get together_pausedDone;
+
+  /// Ritual sheet: row that ends a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'End this ritual'**
+  String get together_endRitual;
+
+  /// Ritual sheet: title of the confirmation before ending a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'End this ritual?'**
+  String get together_endRitualTitle;
+
+  /// Ritual sheet: message of the confirmation before ending a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Its future weeks come off both calendars.'**
+  String get together_endRitualMessage;
+
+  /// Ritual sheet: confirm button for ending a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'End it'**
+  String get together_endIt;
+
+  /// Ritual sheet: snackbar after a ritual is ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended.'**
+  String get together_ended;
+
+  /// Ritual sheet: heading above the memories of a ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories'**
+  String get together_memories;
+
+  /// Ritual sheet: shown when a ritual has no memories yet.
+  ///
+  /// In en, this message translates to:
+  /// **'After a week, add a line about it from Together.'**
+  String get together_memoriesEmpty;
+
+  /// Ritual suggestion sheet: title. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} suggested a ritual'**
+  String together_ritualProposalTitle(String name);
+
+  /// Ritual suggestion sheet: row that accepts the ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re in'**
+  String get together_weAreIn;
+
+  /// Ritual suggestion sheet: subtitle of the accept row.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on both calendars every week'**
+  String get together_weAreInHint;
+
+  /// Ritual suggestion sheet: snackbar after the ritual is accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'On your calendars.'**
+  String get together_onYourCalendars;
+
+  /// Sent ritual sheet: how often the ritual repeats and whose time zone it is in. {cadence} is Every week or Every 2 weeks; {city} is a city name.
+  ///
+  /// In en, this message translates to:
+  /// **'{cadence} · {city} time'**
+  String together_cadenceInZone(String cadence, String city);
+
+  /// Sent ritual sheet: label under the weekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get together_day;
+
+  /// Sent ritual sheet: title of the note explaining what happens after sending.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get together_whatNext;
+
+  /// Sent ritual sheet: explains what happens after sending a ritual suggestion. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees it under Needs you. Once they say yes, it goes on both your calendars.'**
+  String together_whatNextBody(String name);
+
+  /// Calendar preferences sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar preferences'**
+  String get together_settingsTitle;
+
+  /// Calendar preferences sheet: error snackbar when a switch cannot be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that. Please try again.'**
+  String get together_settingsCouldNotSave;
+
+  /// Calendar preferences sheet: snackbar when the phone's calendar permission is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar access is off. You can allow it in Settings.'**
+  String get together_settingsCalendarAccessOff;
+
+  /// Calendar preferences sheet: snackbar action that opens the phone's Settings app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get together_settingsOpenSettings;
+
+  /// Calendar preferences sheet: title of the confirmation before switching off the calendar link.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off your calendar link?'**
+  String get together_settingsTurnOffTitle;
+
+  /// Calendar preferences sheet: message of the confirmation before switching off the calendar link.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar app stops getting Together. The link stops working.'**
+  String get together_settingsTurnOffMessage;
+
+  /// Calendar preferences sheet: confirm button and row that switches off the calendar link.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get together_settingsTurnOffConfirm;
+
+  /// Calendar preferences sheet: privacy note under the Show plan titles switch for the home screen and lock screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows what each plan is called. Anyone who sees your phone can read it.'**
+  String get together_titlesOnPhone;
+
+  /// Calendar preferences sheet: privacy note under the Show plan titles switch for the copy in the phone's calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies each plan’s title and place. Anyone who sees your calendar can read them.'**
+  String get together_titlesInCalendar;
+
+  /// Calendar preferences sheet: switch that lets plan titles appear on the phone surface.
+  ///
+  /// In en, this message translates to:
+  /// **'Show plan titles'**
+  String get together_showPlanTitles;
+
+  /// Calendar preferences sheet: switch for a daily morning note.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning summary'**
+  String get together_morningSummary;
+
+  /// Calendar preferences sheet: subtitle of the Morning summary switch.
+  ///
+  /// In en, this message translates to:
+  /// **'One note at 8am when something involves you. Sundays: your week.'**
+  String get together_morningSummaryHint;
+
+  /// Calendar preferences sheet: switch for care reminders about the partner's big days. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s big days'**
+  String together_bigDays(String name);
+
+  /// Calendar preferences sheet: subtitle of the big days switch.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder to wish them luck and ask how it went'**
+  String get together_bigDaysHint;
+
+  /// Calendar preferences sheet: heading of the free time section.
+  ///
+  /// In en, this message translates to:
+  /// **'Free time together'**
+  String get together_freeTimeHeading;
+
+  /// Calendar preferences sheet: privacy note for sharing busy times. Only busy/free leaves the phone; both partners must opt in; turning it off deletes the busy times.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when you’re busy leaves your phone — never titles, places or people. Free times show once you’ve both chosen to. Turning it off deletes your busy times straight away.'**
+  String get together_freeTimePrivacy;
+
+  /// Calendar preferences sheet: error row when free time settings cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this'**
+  String get together_couldNotLoadThis;
+
+  /// Calendar preferences sheet: subtitle of an error row that retries when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to try again'**
+  String get together_tapToTryAgain;
+
+  /// Calendar preferences sheet: choice that shares no busy times.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get together_overlayOff;
+
+  /// Calendar preferences sheet: choice that shows times when both partners are free.
+  ///
+  /// In en, this message translates to:
+  /// **'Show when we\'re both free'**
+  String get together_overlayFree;
+
+  /// Calendar preferences sheet: choice that also shows the partner this person's busy times. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Also show {name} my busy times'**
+  String together_overlayStrips(String name);
+
+  /// Calendar preferences sheet: switch for the home screen widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Next plans on my home screen'**
+  String get together_widgetTitle;
+
+  /// Calendar preferences sheet: privacy note for the home screen widget. “Next plan” is the neutral title the widget itself shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Off unless you turn it on. Shows “Next plan” and the time — no names, and no titles unless you turn them on. Anyone who sees your phone can see it; quick exit clears it.'**
+  String get together_widgetPrivacy;
+
+  /// Calendar preferences sheet: switch for the lock screen plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s plan on my lock screen'**
+  String get together_liveTitle;
+
+  /// Calendar preferences sheet: privacy note for the lock screen plan. “Next plan” is the neutral title the lock screen itself shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Off unless you turn it on. A plan you’re both in shows as “Next plan” with its time and a countdown from 4 hours before — no names, and no titles unless you turn them on. Anyone who sees your phone can see it; quick exit clears it.'**
+  String get together_livePrivacy;
+
+  /// Calendar preferences sheet: switch that copies plans into the phone's calendar app.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy our plans to my phone\'s calendar'**
+  String get together_mirrorTitle;
+
+  /// Calendar preferences sheet: privacy note for the calendar copy. “Plans” and “Plan” are the neutral names the phone's calendar itself shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Off unless you turn it on. Adds a calendar called “Plans” with the next 60 days of plans you’re in, each as “Plan” with its time — never names or notes, and no titles or places unless you turn them on. If your phone keeps calendars in iCloud it may show on your other devices. Turning it off or quick exit deletes it.'**
+  String get together_mirrorPrivacy;
+
+  /// Calendar preferences sheet: heading of the section about the calendar link.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar app'**
+  String get together_yourCalendarApp;
+
+  /// Calendar preferences sheet: error row when the calendar link status cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check your calendar link'**
+  String get together_feedCheckFailed;
+
+  /// Calendar preferences sheet: row shown while the calendar link is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Together is in your calendar app'**
+  String get together_feedActive;
+
+  /// Calendar preferences sheet: since when the calendar link is on. {date} is a formatted date such as Dec 3.
+  ///
+  /// In en, this message translates to:
+  /// **'On since {date}'**
+  String together_feedOnSince(String date);
+
+  /// Calendar preferences sheet: row that makes a new calendar link.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a new link'**
+  String get together_feedNewLink;
+
+  /// Calendar preferences sheet: subtitle of the new link row.
+  ///
+  /// In en, this message translates to:
+  /// **'The old one stops working'**
+  String get together_feedNewLinkHint;
+
+  /// Calendar preferences sheet: row that makes a calendar link.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Together in my calendar app'**
+  String get together_feedShow;
+
+  /// Calendar preferences sheet: subtitle of the make-a-link row.
+  ///
+  /// In en, this message translates to:
+  /// **'Google, Apple or Outlook: a private link only you use'**
+  String get together_feedShowHint;
+
+  /// Together sheets: Cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get together_cancel;
+
+  /// Calendar event sheet: choice meaning this person.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get together_me;
+
+  /// Calendar event sheet: snackbar after an event is added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added.'**
+  String get together_added;
+
+  /// Calendar event sheet: snackbar when the event was saved but the request asking the partner to take it on failed. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but couldn\'t ask {name}.'**
+  String together_savedCouldntAsk(String name);
+
+  /// Calendar event sheet: snackbar when the event was added but the request asking the partner to take it on failed. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Added, but couldn\'t ask {name}.'**
+  String together_addedCouldntAsk(String name);
+
+  /// Calendar event sheet: reminder choice for no reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get together_remindNone;
+
+  /// Calendar event sheet: reminder choice for a reminder when the event starts.
+  ///
+  /// In en, this message translates to:
+  /// **'At the time'**
+  String get together_remindAtTime;
+
+  /// Calendar event sheet: reminder choice for a reminder one hour before.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour before'**
+  String get together_remind1Hour;
+
+  /// Calendar event sheet: reminder choice for a reminder one day before.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day before'**
+  String get together_remind1Day;
+
+  /// Calendar event sheet: repeat choice for an event that happens once.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get together_repeatNone;
+
+  /// Calendar event sheet: repeat choice for an event that repeats daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get together_repeatDaily;
+
+  /// Calendar event sheet: repeat choice for an event that repeats monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get together_repeatMonthly;
+
+  /// Calendar event sheet: repeat choice for an event that repeats yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get together_repeatYearly;
+
+  /// Calendar event sheet: error snackbar when the event has been removed.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer on your calendar.'**
+  String get together_errNotFound;
+
+  /// Calendar event sheet: error snackbar when the partner holds the event and this person cannot take it.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your partner to take it on instead.'**
+  String get together_errOwnerHandoff;
+
+  /// Calendar event sheet: error snackbar when someone other than the creator changes who can see the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who made it can change who sees it.'**
+  String get together_errForbidden;
+
+  /// Calendar event sheet: title of the question when changing one occurrence of a repeating event.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this one or all repeats?'**
+  String get together_scopeChangeTitle;
+
+  /// Calendar event sheet: title of the question when deleting one occurrence of a repeating event.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this one or all repeats?'**
+  String get together_scopeDeleteTitle;
+
+  /// Calendar event sheet: tells which occurrence is being changed. {date} is a formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'This one is {date}.'**
+  String together_scopeThisOne(String date);
+
+  /// Calendar event sheet: tells which occurrence is being deleted and that the partner loses it too. {date} is a formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'This one is {date}. It will be removed for both of you.'**
+  String together_scopeThisOneBoth(String date);
+
+  /// Calendar event sheet: button that applies a change to every repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'All repeats'**
+  String get together_allRepeats;
+
+  /// Calendar event sheet: button that applies a change to one occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'This one only'**
+  String get together_thisOneOnly;
+
+  /// Calendar event sheet: snackbar after one occurrence is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted this one.'**
+  String get together_deletedThisOne;
+
+  /// Calendar event sheet: snackbar after an event is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted.'**
+  String get together_deleted;
+
+  /// Calendar event sheet: title of the confirmation before deleting an event.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this from your calendar?'**
+  String get together_deleteEventTitle;
+
+  /// Calendar event sheet: message of the delete confirmation for a shared event.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for both of you.'**
+  String get together_deleteBoth;
+
+  /// Calendar event sheet: message of the delete confirmation for an event only this person sees.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be deleted.'**
+  String get together_deleteOnlyYou;
+
+  /// Calendar event sheet: snackbar after this person takes themselves off an event.
+  ///
+  /// In en, this message translates to:
+  /// **'You left it.'**
+  String get together_youLeft;
+
+  /// Calendar event sheet: snackbar after the AI filled in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in. Check it, then save.'**
+  String get together_filledIn;
+
+  /// Calendar event sheet: error snackbar when the daily AI limit is reached, with the wait. {hours} is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s AI help. Try again in {hours, plural, one{1 hour} other{{hours} hours}}.'**
+  String together_aiRateLimitedHours(int hours);
+
+  /// Calendar event sheet: error snackbar when the AI could not read the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read that. Try again, or fill it in yourself.'**
+  String get together_aiReadFailed;
+
+  /// Calendar event sheet: title when adding an event.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the calendar'**
+  String get together_addToCalendar;
+
+  /// Calendar event sheet: heading and label of the field where a person types an event in their own words.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe it'**
+  String get together_describeIt;
+
+  /// Calendar event sheet: explains the Describe it field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it the way you\'d say it, then tap Fill in and check what it filled.'**
+  String get together_describeHint;
+
+  /// Calendar event sheet: example shown in the Describe it field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. dinner with Kofi Sat 7pm'**
+  String get together_describePlaceholder;
+
+  /// Calendar event sheet: button that asks the AI to fill in the form; also the accessibility name of its Plus mark.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in'**
+  String get together_fillIn;
+
+  /// Calendar event sheet: heading of the title and place section.
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get together_what;
+
+  /// Calendar event sheet: explains the title and place section.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name you\'ll both recognise, and a place if it has one.'**
+  String get together_whatHint;
+
+  /// Calendar event sheet: label of the title field.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get together_titleLabel;
+
+  /// Calendar event sheet: example shown in the empty title field.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner, a trip, the dentist…'**
+  String get together_titlePlaceholder;
+
+  /// Calendar event sheet: label of the place field.
+  ///
+  /// In en, this message translates to:
+  /// **'Where (optional)'**
+  String get together_whereOptional;
+
+  /// Calendar event sheet: explains the When section when suggesting times. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll offer the times below for {name} to choose from.'**
+  String together_whenProposeHint(String name);
+
+  /// Calendar event sheet: explains the When section.
+  ///
+  /// In en, this message translates to:
+  /// **'Set when it starts. Turn on All day for a trip or a day off.'**
+  String get together_whenHintDefault;
+
+  /// Calendar event sheet: label under the start time.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get together_starts;
+
+  /// Calendar event sheet: label under the end time.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get together_ends;
+
+  /// Calendar event sheet: row that adds an end time.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an end'**
+  String get together_addEnd;
+
+  /// Calendar event sheet: label of the repeat row.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get together_repeats;
+
+  /// Calendar event sheet: heading and label of the choice of who the event is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Who it’s for'**
+  String get together_whoFor;
+
+  /// Calendar event sheet: explains the Who it's for section and the option to offer times. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who it\'s for. Not sure of the time? Ask {name} to pick from up to three.'**
+  String together_whoForHintAsk(String name);
+
+  /// Calendar event sheet: explains the Who it's for section.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who it\'s for.'**
+  String get together_whoForHint;
+
+  /// Calendar event sheet: switch that marks the event as a big day for this person.
+  ///
+  /// In en, this message translates to:
+  /// **'A big day for me'**
+  String get together_bigDayForMe;
+
+  /// Calendar event sheet: subtitle of the big day switch. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be reminded to wish you luck'**
+  String together_bigDayForMeHint(String name);
+
+  /// Calendar event sheet: switch that offers the partner several times to choose from. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} to pick'**
+  String together_askToPick(String name);
+
+  /// Calendar event sheet: subtitle of the ask-to-pick switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer up to three times'**
+  String get together_askToPickHint;
+
+  /// Calendar event sheet: label of one of the times on offer. {number} is 1, 2 or 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {number}'**
+  String together_option(int number);
+
+  /// Calendar event sheet: row that adds another time on offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another time'**
+  String get together_addAnotherTime;
+
+  /// Calendar event sheet: heading and label of the visibility choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see it'**
+  String get together_whoCanSee;
+
+  /// Calendar event sheet: explains the visibility choices for a shared event. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy only shows {name} you\'re busy, without the details. Whoever holds it makes sure it happens.'**
+  String together_whoCanSeeHintShared(String name);
+
+  /// Calendar event sheet: explains the visibility choices for a private event. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy only shows {name} you\'re busy, without the details. Just me keeps it to yourself.'**
+  String together_whoCanSeeHintPrivate(String name);
+
+  /// Calendar event sheet: visibility choice where both partners see the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get together_visBoth;
+
+  /// Calendar event sheet: visibility choice where the partner only sees that this person is busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy only'**
+  String get together_visBusyOnly;
+
+  /// Calendar event sheet: visibility choice where only this person sees the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Just me'**
+  String get together_visJustMe;
+
+  /// Calendar event sheet: label of the choice of who makes sure the event happens.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s holding it'**
+  String get together_whoHolding;
+
+  /// Calendar event sheet: nobody holds the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get together_holderNobody;
+
+  /// Calendar event sheet: heading and label of the reminder section.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get together_remindHeading;
+
+  /// Calendar event sheet: explains the reminder section.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a notification before it starts.'**
+  String get together_remindHint;
+
+  /// Calendar event sheet: heading of the note section.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get together_noteHeading;
+
+  /// Calendar event sheet: explains the note section.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anything that helps, like what to bring.'**
+  String get together_noteHint;
+
+  /// Calendar event sheet: label of the note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get together_noteOptional;
+
+  /// Calendar event sheet: row that takes this person off an event.
+  ///
+  /// In en, this message translates to:
+  /// **'I can’t make it'**
+  String get together_cantMakeIt;
+
+  /// Calendar event sheet: subtitle of the I can't make it row.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes you off it'**
+  String get together_cantMakeItHint;
+
+  /// Calendar event sheet: row that adds the event to the phone's calendar app.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my phone’s calendar'**
+  String get together_saveToPhone;
+
+  /// Calendar event sheet: subtitle when the repeat cannot be copied to the phone's calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'This time only: your calendar can’t repeat it the same way'**
+  String get together_saveToPhoneOnlyThis;
+
+  /// Calendar event sheet: subtitle of the save-to-phone row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your calendar app, ready to save'**
+  String get together_saveToPhoneHint;
+
+  /// Calendar event sheet: error snackbar when the calendar app cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar app could not be opened.'**
+  String get together_calendarAppFailed;
+
+  /// Calendar event sheet: subtitle of the Add a memory row.
+  ///
+  /// In en, this message translates to:
+  /// **'A line about how it went'**
+  String get together_addMemoryHint;
+
+  /// Calendar event sheet: row that skips this week's ritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this week'**
+  String get together_skipWeek;
+
+  /// Calendar event sheet: validation message when the title is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a title'**
+  String get together_errTitleEmpty;
+
+  /// Calendar event sheet: validation message when the title is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the title under 120 characters'**
+  String get together_errTitleLong;
+
+  /// Calendar event sheet: validation message when the end is before the start.
+  ///
+  /// In en, this message translates to:
+  /// **'It can\'t end before it starts'**
+  String get together_errEndBeforeStart;
+
+  /// Calendar event sheet: validation message when nobody is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who it\'s for'**
+  String get together_errChooseWho;
+
+  /// Calendar event sheet: validation message when the repeat end is before the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat until must be after the start'**
+  String get together_errRepeatUntil;
+
+  /// Calendar event sheet: validation message when a repeating event spans several days.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating events last one day'**
+  String get together_errRepeatOneDay;
+
+  /// Calendar preferences sheet: accessibility label of the loading placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading settings'**
+  String get together_loadingSettings;
+
+  /// Reminders: name of the birthday occasion, on the type choice and as the accessibility label of a reminder's occasion icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get reminders_occasionBirthday;
+
+  /// Reminders: name of the anniversary occasion, on the type choice and as the accessibility label of a reminder's occasion icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary'**
+  String get reminders_occasionAnniversary;
+
+  /// Reminders: accessibility label of the icon of a check-in reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get reminders_occasionCheckIn;
+
+  /// Reminders: accessibility label of the icon of a reminder the app suggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get reminders_occasionSuggested;
+
+  /// Reminders: accessibility label of the icon of an ordinary reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminders_occasionReminder;
+
+  /// Reminder sheet: name of the choice for any other kind of reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reminders_occasionOther;
+
+  /// Reminder sheet: choice to be reminded on the day itself.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get reminders_leadOnTheDay;
+
+  /// Reminder sheet: choice to be reminded one day before.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day before'**
+  String get reminders_leadOneDay;
+
+  /// Reminder sheet: choice to be reminded three days before.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days before'**
+  String get reminders_leadThreeDays;
+
+  /// Reminder sheet: choice to be reminded one week before.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week before'**
+  String get reminders_leadOneWeek;
+
+  /// Reminder sheet: error snackbar when Save is tapped without a title.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a title.'**
+  String get reminders_errTitle;
+
+  /// Reminder sheet: error snackbar when no type is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what it’s for.'**
+  String get reminders_errType;
+
+  /// Reminder sheet: error snackbar when no date is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date.'**
+  String get reminders_errDate;
+
+  /// Reminder sheet: error snackbar when a one-off reminder is set in the past.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick today or a later date for a one-off reminder.'**
+  String get reminders_errPastOneOff;
+
+  /// Reminder sheet: snackbar after a reminder is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get reminders_saved;
+
+  /// Reminder sheet: snackbar after a reminder is added.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder added.'**
+  String get reminders_added;
+
+  /// Reminder sheet: snackbar when the reminder was added but copying it to the Timeline failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder added. It couldn\'t be added to your Timeline.'**
+  String get reminders_addedTimelineFailed;
+
+  /// Reminder sheet: error snackbar when saving fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that. Please try again.'**
+  String get reminders_saveFailed;
+
+  /// Reminder sheet: title of the confirmation before deleting a reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this reminder?'**
+  String get reminders_deleteTitle;
+
+  /// Reminder sheet: message of the confirmation before deleting a reminder; the partner loses it too.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for both of you.'**
+  String get reminders_deleteMessage;
+
+  /// Reminder sheet: confirm button of the delete confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get reminders_delete;
+
+  /// Reminder sheet: cancel button of the confirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get reminders_cancel;
+
+  /// Reminder sheet: snackbar after a reminder is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder deleted.'**
+  String get reminders_deleted;
+
+  /// Reminder sheet: snackbar after deleting a reminder that was linked to a Timeline memory.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder deleted. The memory stays on your Timeline.'**
+  String get reminders_deletedMemoryStays;
+
+  /// Reminder sheet: error snackbar when deleting fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that. Please try again.'**
+  String get reminders_deleteFailed;
+
+  /// Reminder sheet: title of the question offering to also log an anniversary reminder as a Timeline memory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your Timeline too?'**
+  String get reminders_timelineTitle;
+
+  /// Reminder sheet: message of the question offering to also log an anniversary as a memory.
+  ///
+  /// In en, this message translates to:
+  /// **'This will also log it as a memory you can look back on.'**
+  String get reminders_timelineMessage;
+
+  /// Reminder sheet: confirm button for adding the reminder to the Timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it'**
+  String get reminders_timelineConfirm;
+
+  /// Reminder sheet: button that declines adding the reminder to the Timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get reminders_timelineDecline;
+
+  /// Reminder sheet: title when changing a reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reminder'**
+  String get reminders_editTitle;
+
+  /// Reminder sheet: title when adding a reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get reminders_addTitle;
+
+  /// Reminder sheet: Save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get reminders_save;
+
+  /// Reminder sheet: heading of the title and type section.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder'**
+  String get reminders_sectionReminder;
+
+  /// Reminder sheet: explains the title and type section.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name you\'ll both recognise. Birthdays and anniversaries come back every year on their own.'**
+  String get reminders_sectionReminderHint;
+
+  /// Reminder sheet: label of the title field.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get reminders_titleLabel;
+
+  /// Reminder sheet: examples shown in the empty title field.
+  ///
+  /// In en, this message translates to:
+  /// **'Our anniversary, Emma\'s birthday...'**
+  String get reminders_titlePlaceholder;
+
+  /// Reminder sheet: heading of the date section.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get reminders_sectionWhen;
+
+  /// Reminder sheet: explains the date when it follows About us and cannot be changed here.
+  ///
+  /// In en, this message translates to:
+  /// **'This date comes from About us, so change it there.'**
+  String get reminders_whenLockedHint;
+
+  /// Reminder sheet: explains the date section.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the day. Turn off Repeats if it only happens once.'**
+  String get reminders_whenHint;
+
+  /// Reminder sheet: label under the chosen date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get reminders_dateLabel;
+
+  /// Reminder sheet: switch that makes the reminder come back every year.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every year'**
+  String get reminders_repeatsYearly;
+
+  /// Reminder sheet: heading of the section where lead times are chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind us'**
+  String get reminders_sectionRemindUs;
+
+  /// Reminder sheet: explains the lead times section.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose when you\'ll both get a notification. Pick as many as you like; at least one stays on.'**
+  String get reminders_remindUsHint;
+
+  /// Reminder sheet: heading of the note section.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get reminders_sectionNote;
+
+  /// Reminder sheet: explains the note section.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anything that helps, like a gift idea or a place to go.'**
+  String get reminders_noteHint;
+
+  /// Reminder sheet: label of the note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get reminders_noteLabel;
+
+  /// Reminder sheet: button that deletes the reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reminder'**
+  String get reminders_deleteReminder;
+
+  /// Appreciation jar: error snackbar when removing a note fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove it. Try again.'**
+  String get appreciation_removeFailed;
+
+  /// Appreciation jar: snackbar after a note is removed from the jar.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your jar'**
+  String get appreciation_removed;
+
+  /// Appreciation jar: snackbar action that puts a removed note back.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get appreciation_undo;
+
+  /// Appreciation jar: screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appreciation jar'**
+  String get appreciation_jarTitle;
+
+  /// Appreciation jar: shown when the feature is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get appreciation_comingSoon;
+
+  /// Appreciation jar: error title when the jar cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open it.'**
+  String get appreciation_openFailed;
+
+  /// Appreciation jar: shown when the jar has no notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes you keep will be here.'**
+  String get appreciation_empty;
+
+  /// Appreciation jar: tooltip of the button that removes a note.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from my jar'**
+  String get appreciation_remove;
+
+  /// I noticed sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'I noticed…'**
+  String get appreciation_sheetTitle;
+
+  /// I noticed sheet: advice under the title that specific notes are better than general ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Specific beats sweeping.'**
+  String get appreciation_sheetHint;
+
+  /// I noticed sheet: label and accessibility label of the field where the person writes what they noticed.
+  ///
+  /// In en, this message translates to:
+  /// **'What you noticed'**
+  String get appreciation_whatYouNoticed;
+
+  /// I noticed sheet: helper text when the note is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'A little shorter, please.'**
+  String get appreciation_tooLong;
+
+  /// I noticed sheet: button that sends the note.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get appreciation_send;
+
+  /// I noticed sheet: error snackbar when sending fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send it. Try again.'**
+  String get appreciation_sendFailed;
+
+  /// Share a win sheet: error snackbar when sharing fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share it. Try again.'**
+  String get wins_shareFailed;
+
+  /// Share a win sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a win'**
+  String get wins_shareTitle;
+
+  /// Share a win sheet: explains what happens when a win is shared. {name} is the partner's first name, or 'your partner' when it is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on your calendar, and {name} can ask you about it.'**
+  String wins_shareIntro(String name);
+
+  /// Share a win sheet: label and accessibility label of the title field.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get wins_whatHappened;
+
+  /// Share a win sheet: label and accessibility label of the note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to add? (optional)'**
+  String get wins_anythingToAdd;
+
+  /// Share a win sheet: button that shares the win.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get wins_share;
+
+  /// Support chips sheet: title of the sheet where a person says what kind of support they want from their partner.
+  ///
+  /// In en, this message translates to:
+  /// **'What would help?'**
+  String get wins_supportTitle;
+
+  /// Support chips sheet: chip for wanting the partner to listen.
+  ///
+  /// In en, this message translates to:
+  /// **'I need to vent'**
+  String get wins_supportVent;
+
+  /// Support chips sheet: message put in the chat box, to edit or send, when the vent chip is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'I need to vent. Can you just listen for a bit?'**
+  String get wins_supportVentDraft;
+
+  /// Support chips sheet: chip for wanting help deciding.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me decide'**
+  String get wins_supportDecide;
+
+  /// Support chips sheet: message put in the chat box when the decide chip is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you help me decide something?'**
+  String get wins_supportDecideDraft;
+
+  /// Support chips sheet: chip for wanting the partner's company.
+  ///
+  /// In en, this message translates to:
+  /// **'Just sit with me'**
+  String get wins_supportSit;
+
+  /// Support chips sheet: message put in the chat box when the sit-with-me chip is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you just sit with me for a bit?'**
+  String get wins_supportSitDraft;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

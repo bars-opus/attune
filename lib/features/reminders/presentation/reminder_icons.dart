@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart'
     show planningCategoryFill;
@@ -40,13 +41,17 @@ Color reminderOccasionColor(String? type, BuildContext context) =>
     };
 
 /// The occasion in words, for screen readers.
-String reminderOccasionLabel(String? type) => switch (type) {
-  'birthday' => 'Birthday',
-  'anniversary' => 'Anniversary',
-  'checkin' => 'Check-in',
-  'ai_generated' => 'Suggested',
-  _ => 'Reminder',
-};
+/// [l] is the language to say it in; English when a caller has none yet.
+String reminderOccasionLabel(String? type, [AppLocalizations? l]) {
+  final loc = l ?? lookupAppLocalizations(const Locale('en'));
+  return switch (type) {
+    'birthday' => loc.reminders_occasionBirthday,
+    'anniversary' => loc.reminders_occasionAnniversary,
+    'checkin' => loc.reminders_occasionCheckIn,
+    'ai_generated' => loc.reminders_occasionSuggested,
+    _ => loc.reminders_occasionReminder,
+  };
+}
 
 /// The occasion icon as a row's trailing widget, in outline: the glyph's
 /// edge traced in the occasion's colour, its inside left open (Font
@@ -62,7 +67,7 @@ class ReminderOccasionIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = reminderOccasionIcon(type);
     return Semantics(
-      label: reminderOccasionLabel(type),
+      label: reminderOccasionLabel(type, AppLocalizations.of(context)),
       child: ExcludeSemantics(
         child: SizedBox(
           width: size,

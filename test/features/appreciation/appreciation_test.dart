@@ -1,4 +1,5 @@
 // Spec 7 (research 06 B1): "I noticed…" notes and the appreciation jar.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/core/utils/date_formatter.dart';
@@ -59,7 +60,7 @@ Widget _app(Widget home, _Fake fake, {bool on = true}) => ProviderScope(
   ],
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home),
   ),
 );
 
@@ -182,7 +183,7 @@ void main() {
   testWidgets('Save to my jar is offered on a received note only', (t) async {
     late List<Widget> received, own;
     await t.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Builder(
           builder: (context) {
             List<Widget> build(Message m) => buildMessageActionItems(
@@ -213,11 +214,11 @@ void main() {
       ),
     );
     await t.pumpWidget(
-      MaterialApp(home: Scaffold(body: ListView(children: received))),
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: ListView(children: received))),
     );
     expect(find.text('Save to my jar'), findsOneWidget);
     await t.pumpWidget(
-      MaterialApp(home: Scaffold(body: ListView(children: own))),
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: ListView(children: own))),
     );
     expect(find.text('Save to my jar'), findsNothing);
     expect(find.text('Edit'), findsNothing);
@@ -239,7 +240,7 @@ void main() {
   });
 
   testWidgets('a note shows its text with a subtle, labelled leaf', (t) async {
-    await t.pumpWidget(withScreenUtil(MaterialApp(home: Scaffold(body: MessageBubble(message: _note(mine: false))))));
+    await t.pumpWidget(withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: _note(mine: false))))));
     expect(find.text('I noticed you made tea. Thank you.'), findsOneWidget);
     expect(find.byKey(const ValueKey('appreciation-leaf')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('An I noticed note')), findsWidgets);

@@ -1,5 +1,6 @@
 // 04 #5: a calendar month whose story counts failed used to look like a
 // month with no stories. It now says so, with Retry.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/auth/providers/auth_provider.dart';
@@ -21,7 +22,7 @@ Future<void> _pump(WidgetTester tester, RingGateway gateway) async {
         storyReadGatewayProvider.overrideWithValue(gateway),
         chatImageCacheProvider.overrideWithValue(NoopImageCache()),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Scaffold(
           body: StoryMonthLoadErrorRow(
             relationshipId: ringRel,

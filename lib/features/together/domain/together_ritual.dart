@@ -1,18 +1,13 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart' show IconData, Icons;
+import 'package:intl/intl.dart';
 
 enum RitualCadence { weekly, fortnightly }
 
 enum RitualStatus { proposed, active, paused }
 
-const _days = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
+/// Select keys for [AppLocalizations.together_ritualWeekly], Monday first.
+const _dayKeys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
 String _hm(int h, int m) =>
     '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
@@ -83,26 +78,29 @@ class TogetherRitual {
   final DateTime? nextStartsAt;
 
   /// "Fridays at 19:00" / "Every other Sunday at 18:00" (in its own zone).
-  String get when =>
+  String whenText(AppLocalizations l) =>
       cadence == RitualCadence.weekly
-          ? '${_days[weekday - 1]}s at ${_hm(hour, minute)}'
-          : 'Every other ${_days[weekday - 1]} at ${_hm(hour, minute)}';
+          ? l.together_ritualWeekly(_dayKeys[weekday - 1], _hm(hour, minute))
+          : l.together_ritualFortnightly(
+            // 2024-01-01 was a Monday.
+            DateFormat.EEEE().format(DateTime(2024, 1, weekday)),
+            _hm(hour, minute),
+          );
 
-  /// [when], naming the ritual's zone when it isn't the viewer's own, so a
-  /// long-distance partner knows whose 19:00 it is.
-  String whenFor(String? deviceTz) {
-    if (deviceTz == null || deviceTz == tz) return when;
+  /// [whenText], naming the ritual's zone when it isn't the viewer's own, so
+  /// a long-distance partner knows whose 19:00 it is.
+  String whenFor(AppLocalizations l, String? deviceTz) {
+    if (deviceTz == null || deviceTz == tz) return whenText(l);
     final city = tz.split('/').last.replaceAll('_', ' ');
-    return '$when ($city time)';
+    return l.together_ritualInZone(whenText(l), city);
   }
 }
 
 /// A starting point for a ritual (plan R6): a plain name, why, and defaults.
+/// The name and the line under it come from [titleOf] and [blurbOf].
 class RitualTemplate {
   const RitualTemplate({
     required this.id,
-    required this.title,
-    required this.blurb,
     required this.weekday,
     required this.hour,
     required this.durationMin,
@@ -111,21 +109,33 @@ class RitualTemplate {
     this.cadence = RitualCadence.weekly,
   });
   final String id;
-  final String title;
-  final String blurb;
   final RitualCadence cadence;
   final int weekday;
   final int hour;
   final int minute;
   final int durationMin;
   final IconData icon;
+
+  String titleOf(AppLocalizations l) => switch (id) {
+    'date_night' => l.together_dateNight,
+    'state_of_union' => l.together_templateStateOfUnion,
+    'weekly_call' => l.together_templateWeeklyCall,
+    'bedtime_check_in' => l.together_templateBedtime,
+    _ => l.together_templateCustom,
+  };
+
+  String blurbOf(AppLocalizations l) => switch (id) {
+    'date_night' => l.together_templateDateNightBlurb,
+    'state_of_union' => l.together_templateStateOfUnionBlurb,
+    'weekly_call' => l.together_templateWeeklyCallBlurb,
+    'bedtime_check_in' => l.together_templateBedtimeBlurb,
+    _ => l.together_templateCustomBlurb,
+  };
 }
 
 const ritualTemplates = [
   RitualTemplate(
     id: 'date_night',
-    title: 'Date night',
-    blurb: 'Time for just the two of you',
     weekday: DateTime.friday,
     hour: 19,
     durationMin: 120,
@@ -133,8 +143,6 @@ const ritualTemplates = [
   ),
   RitualTemplate(
     id: 'state_of_union',
-    title: 'State of the Union',
-    blurb: "An hour to check in on how you're both doing",
     weekday: DateTime.sunday,
     hour: 18,
     durationMin: 60,
@@ -142,8 +150,6 @@ const ritualTemplates = [
   ),
   RitualTemplate(
     id: 'weekly_call',
-    title: 'Weekly call',
-    blurb: "A longer call when you're apart",
     weekday: DateTime.sunday,
     hour: 19,
     durationMin: 60,
@@ -151,8 +157,6 @@ const ritualTemplates = [
   ),
   RitualTemplate(
     id: 'bedtime_check_in',
-    title: 'After-bedtime check-in',
-    blurb: 'Twenty minutes once the kids are down',
     weekday: DateTime.wednesday,
     hour: 21,
     durationMin: 20,
@@ -160,8 +164,6 @@ const ritualTemplates = [
   ),
   RitualTemplate(
     id: 'custom',
-    title: 'Something of our own',
-    blurb: 'Name it and choose a time',
     weekday: DateTime.saturday,
     hour: 10,
     durationMin: 60,
