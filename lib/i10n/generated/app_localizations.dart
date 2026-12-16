@@ -11742,6 +11742,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Games shell: shared label 'Play' used across every game's screens (GameText.play).
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get games_platform_play;
+
+  /// Games shell: shared label 'Join' used across every game's screens (GameText.join).
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get games_platform_join;
+
+  /// Games shell: shared label 'Your turn' used across every game's screens (GameText.yourTurn).
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get games_platform_yourTurn;
+
+  /// Games shell: shared label 'Play again' used across every game's screens (GameText.playAgain).
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get games_platform_playAgain;
+
+  /// Games shell: shared label 'Coming soon' used across every game's screens (GameText.comingSoon).
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get games_platform_comingSoon;
+
+  /// Games shell: shared label 'Waiting for your partner' used across every game's screens (GameText.waitingForPartner).
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner'**
+  String get games_platform_waitingForPartner;
+
+  /// Games shell: shared label 'Send a reminder' used across every game's screens (GameText.remind).
+  ///
+  /// In en, this message translates to:
+  /// **'Send a reminder'**
+  String get games_platform_remind;
+
+  /// Games shell: shared label 'Open game' used across every game's screens (GameText.openGame).
+  ///
+  /// In en, this message translates to:
+  /// **'Open game'**
+  String get games_platform_openGame;
+
+  /// Games shell: shared label 'Games' used across every game's screens (GameText.games).
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get games_platform_games;
+
+  /// Games shell: shared label 'This game is not available.' used across every game's screens (GameText.notAvailable).
+  ///
+  /// In en, this message translates to:
+  /// **'This game is not available.'**
+  String get games_platform_notAvailable;
+
+  /// Games shell: shared label 'The game could not start. Try again.' used across every game's screens (GameText.couldNotStart).
+  ///
+  /// In en, this message translates to:
+  /// **'The game could not start. Try again.'**
+  String get games_platform_couldNotStart;
+
+  /// Games shell: shared label 'This game unlocks when a relationship is active.' used across every game's screens (GameText.needsRelationship).
+  ///
+  /// In en, this message translates to:
+  /// **'This game unlocks when a relationship is active.'**
+  String get games_platform_needsRelationship;
+
+  /// Games shell: shared label 'Not played yet' used across every game's screens (GameText.notPlayedYet).
+  ///
+  /// In en, this message translates to:
+  /// **'Not played yet'**
+  String get games_platform_notPlayedYet;
+
+  /// Games shell: shared label 'More games' used across every game's screens (GameText.moreGames).
+  ///
+  /// In en, this message translates to:
+  /// **'More games'**
+  String get games_platform_moreGames;
+
+  /// Games shell: shared label 'Continue' used across every game's screens (GameText.continueTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get games_platform_continueTitle;
+
+  /// Games shell: shared label 'Continue playing' used across every game's screens (GameText.continuePlaying).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue playing'**
+  String get games_platform_continuePlaying;
+
+  /// Games shell: shared label 'Previously played' used across every game's screens (GameText.previouslyPlayed).
+  ///
+  /// In en, this message translates to:
+  /// **'Previously played'**
+  String get games_platform_previouslyPlayed;
+
+  /// Games shell: shared label 'Play together' used across every game's screens (GameText.playTogether).
+  ///
+  /// In en, this message translates to:
+  /// **'Play together'**
+  String get games_platform_playTogether;
+
+  /// Games shell: shared label 'Back' used across every game's screens (GameText.back).
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get games_platform_back;
+
+  /// Games shell: shared label 'Settings' used across every game's screens (GameText.settings).
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get games_platform_settings;
+
+  /// Games shell: shared label 'How to play' used across every game's screens (GameText.howToPlay).
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get games_platform_howToPlay;
+
+  /// Games shell: shared label 'Close' used across every game's screens (GameText.close).
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get games_platform_close;
+
+  /// Games shell: shared label 'General' used across every game's screens (GameText.general).
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get games_platform_general;
+
+  /// Games shell: shared label 'Support' used across every game's screens (GameText.support).
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get games_platform_support;
+
+  /// Games shell: shared label 'Sound effects' used across every game's screens (GameText.soundEffects).
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get games_platform_soundEffects;
+
+  /// Games shell: shared label 'Taps, reveals and wins' used across every game's screens (GameText.soundEffectsHint).
+  ///
+  /// In en, this message translates to:
+  /// **'Taps, reveals and wins'**
+  String get games_platform_soundEffectsHint;
+
+  /// Games shell: shared label 'Music' used across every game's screens (GameText.music).
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get games_platform_music;
+
+  /// Games shell: shared label 'A soft tune while you play' used across every game's screens (GameText.musicHint).
+  ///
+  /// In en, this message translates to:
+  /// **'A soft tune while you play'**
+  String get games_platform_musicHint;
+
+  /// Games shell: shared label 'Vibration' used across every game's screens (GameText.haptics).
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get games_platform_haptics;
+
+  /// Games shell: shared label 'A small tap you can feel' used across every game's screens (GameText.hapticsHint).
+  ///
+  /// In en, this message translates to:
+  /// **'A small tap you can feel'**
+  String get games_platform_hapticsHint;
+
+  /// Games shell: shared label 'Report a problem' used across every game's screens (GameText.reportProblem).
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get games_platform_reportProblem;
+
+  /// Games shell: shared label 'Leave game' used across every game's screens (GameText.leaveGame).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave game'**
+  String get games_platform_leaveGame;
+
+  /// Games shell: shared label 'Stay' used across every game's screens (GameText.stay).
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get games_platform_stay;
+
+  /// Games shell: shared label 'Next' used across every game's screens (GameText.next).
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get games_platform_next;
+
+  /// Games shell: shared label 'Skip' used across every game's screens (GameText.skip).
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get games_platform_skip;
+
+  /// Games shell: shared label 'Got it' used across every game's screens (GameText.gotIt).
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get games_platform_gotIt;
+
+  /// Games shell: shared label 'Back to games' used across every game's screens (GameText.backToGames).
+  ///
+  /// In en, this message translates to:
+  /// **'Back to games'**
+  String get games_platform_backToGames;
+
+  /// Games shell: shared label 'Something went wrong.' used across every game's screens (GameText.somethingWentWrong).
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get games_platform_somethingWentWrong;
+
+  /// Games shell: shared label 'Try again' used across every game's screens (GameText.tryAgain).
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get games_platform_tryAgain;
+
+  /// Games shell: shared label 'Please sign in to continue.' used across every game's screens (GameText.signInToContinue).
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to continue.'**
+  String get games_platform_signInToContinue;
+
+  /// Games shell: shared label 'That did not go through. Try again.' used across every game's screens (GameText.notThrough).
+  ///
+  /// In en, this message translates to:
+  /// **'That did not go through. Try again.'**
+  String get games_platform_notThrough;
+
+  /// Games shell: shared label 'Working' used across every game's screens (GameText.working).
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get games_platform_working;
+
+  /// Games shell: Shown while the partner has to act; {name} is the partner's first name or the words your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String games_platform_waitingFor(String name);
+
+  /// Games shell: A numbered entry on the games landing page, for example 3. Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}. {title}'**
+  String games_platform_entryNumber(int number, String title);
+
+  /// Games shell: Round progress label.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} of {total}'**
+  String games_platform_roundOf(int round, int total);
+
+  /// Games shell: Landing page: when the pair last played; {date} is a formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'Last played {date}'**
+  String games_platform_lastPlayedOn(String date);
+
+  /// Games shell: Landing page heading; {name} is the partner's first name or the words your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Play with {name}'**
+  String games_platform_playWith(String name);
+
+  /// Games shell: Semantics label for a game card that is not out yet; {title} is the game name.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, coming soon'**
+  String games_platform_comingSoonNamed(String title);
+
+  /// Landing page: how many times the pair played a game.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Played once} other{Played {n} times}}'**
+  String games_platform_playedTimes(int n);
+
+  /// Games: the stand-in used inside a sentence when the partner's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'your partner'**
+  String get games_platform_partnerLabel;
+
+  /// Games: the stand-in at the start of a sentence when the partner's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get games_platform_partnerLabelStart;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

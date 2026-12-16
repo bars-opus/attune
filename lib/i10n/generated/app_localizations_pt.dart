@@ -6378,4 +6378,177 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get partnerTicks_see => 'Ver';
+
+  @override
+  String get games_platform_play => 'Play';
+
+  @override
+  String get games_platform_join => 'Join';
+
+  @override
+  String get games_platform_yourTurn => 'Your turn';
+
+  @override
+  String get games_platform_playAgain => 'Play again';
+
+  @override
+  String get games_platform_comingSoon => 'Coming soon';
+
+  @override
+  String get games_platform_waitingForPartner => 'Waiting for your partner';
+
+  @override
+  String get games_platform_remind => 'Send a reminder';
+
+  @override
+  String get games_platform_openGame => 'Open game';
+
+  @override
+  String get games_platform_games => 'Games';
+
+  @override
+  String get games_platform_notAvailable => 'This game is not available.';
+
+  @override
+  String get games_platform_couldNotStart => 'The game could not start. Try again.';
+
+  @override
+  String get games_platform_needsRelationship => 'This game unlocks when a relationship is active.';
+
+  @override
+  String get games_platform_notPlayedYet => 'Not played yet';
+
+  @override
+  String get games_platform_moreGames => 'More games';
+
+  @override
+  String get games_platform_continueTitle => 'Continue';
+
+  @override
+  String get games_platform_continuePlaying => 'Continue playing';
+
+  @override
+  String get games_platform_previouslyPlayed => 'Previously played';
+
+  @override
+  String get games_platform_playTogether => 'Play together';
+
+  @override
+  String get games_platform_back => 'Back';
+
+  @override
+  String get games_platform_settings => 'Settings';
+
+  @override
+  String get games_platform_howToPlay => 'How to play';
+
+  @override
+  String get games_platform_close => 'Close';
+
+  @override
+  String get games_platform_general => 'General';
+
+  @override
+  String get games_platform_support => 'Support';
+
+  @override
+  String get games_platform_soundEffects => 'Sound effects';
+
+  @override
+  String get games_platform_soundEffectsHint => 'Taps, reveals and wins';
+
+  @override
+  String get games_platform_music => 'Music';
+
+  @override
+  String get games_platform_musicHint => 'A soft tune while you play';
+
+  @override
+  String get games_platform_haptics => 'Vibration';
+
+  @override
+  String get games_platform_hapticsHint => 'A small tap you can feel';
+
+  @override
+  String get games_platform_reportProblem => 'Report a problem';
+
+  @override
+  String get games_platform_leaveGame => 'Leave game';
+
+  @override
+  String get games_platform_stay => 'Stay';
+
+  @override
+  String get games_platform_next => 'Next';
+
+  @override
+  String get games_platform_skip => 'Skip';
+
+  @override
+  String get games_platform_gotIt => 'Got it';
+
+  @override
+  String get games_platform_backToGames => 'Back to games';
+
+  @override
+  String get games_platform_somethingWentWrong => 'Something went wrong.';
+
+  @override
+  String get games_platform_tryAgain => 'Try again';
+
+  @override
+  String get games_platform_signInToContinue => 'Please sign in to continue.';
+
+  @override
+  String get games_platform_notThrough => 'That did not go through. Try again.';
+
+  @override
+  String get games_platform_working => 'Working';
+
+  @override
+  String games_platform_waitingFor(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String games_platform_entryNumber(int number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String games_platform_roundOf(int round, int total) {
+    return 'Round $round of $total';
+  }
+
+  @override
+  String games_platform_lastPlayedOn(String date) {
+    return 'Last played $date';
+  }
+
+  @override
+  String games_platform_playWith(String name) {
+    return 'Play with $name';
+  }
+
+  @override
+  String games_platform_comingSoonNamed(String title) {
+    return '$title, coming soon';
+  }
+
+  @override
+  String games_platform_playedTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Played $n times',
+      one: 'Played once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_platform_partnerLabel => 'your partner';
+
+  @override
+  String get games_platform_partnerLabelStart => 'Your partner';
 }

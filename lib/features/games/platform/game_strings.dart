@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// Every word the games shell shows.
 ///
 /// In one file, and never inline, because game text is not translated yet:
@@ -88,4 +90,71 @@ abstract final class GameStrings {
   static const String signInToContinue = 'Please sign in to continue.';
   static const String notThrough = 'That did not go through. Try again.';
   static const String working = 'Working';
+}
+
+/// The shared games-shell words, read from the language files. Replaces the
+/// English-only [GameStrings] constants (which are removed at the end of
+/// Wave 7). Pass the `AppLocalizations` of the screen.
+abstract final class GameText {
+  static String play(AppLocalizations l) => l.games_platform_play;
+  static String join(AppLocalizations l) => l.games_platform_join;
+  static String yourTurn(AppLocalizations l) => l.games_platform_yourTurn;
+  static String playAgain(AppLocalizations l) => l.games_platform_playAgain;
+  static String comingSoon(AppLocalizations l) => l.games_platform_comingSoon;
+  static String waitingForPartner(AppLocalizations l) => l.games_platform_waitingForPartner;
+  static String remind(AppLocalizations l) => l.games_platform_remind;
+  static String openGame(AppLocalizations l) => l.games_platform_openGame;
+  static String games(AppLocalizations l) => l.games_platform_games;
+  static String notAvailable(AppLocalizations l) => l.games_platform_notAvailable;
+  static String couldNotStart(AppLocalizations l) => l.games_platform_couldNotStart;
+  static String needsRelationship(AppLocalizations l) => l.games_platform_needsRelationship;
+  static String notPlayedYet(AppLocalizations l) => l.games_platform_notPlayedYet;
+  static String moreGames(AppLocalizations l) => l.games_platform_moreGames;
+  static String continueTitle(AppLocalizations l) => l.games_platform_continueTitle;
+  static String continuePlaying(AppLocalizations l) => l.games_platform_continuePlaying;
+  static String previouslyPlayed(AppLocalizations l) => l.games_platform_previouslyPlayed;
+  static String playTogether(AppLocalizations l) => l.games_platform_playTogether;
+  static String back(AppLocalizations l) => l.games_platform_back;
+  static String settings(AppLocalizations l) => l.games_platform_settings;
+  static String howToPlay(AppLocalizations l) => l.games_platform_howToPlay;
+  static String close(AppLocalizations l) => l.games_platform_close;
+  static String general(AppLocalizations l) => l.games_platform_general;
+  static String support(AppLocalizations l) => l.games_platform_support;
+  static String soundEffects(AppLocalizations l) => l.games_platform_soundEffects;
+  static String soundEffectsHint(AppLocalizations l) => l.games_platform_soundEffectsHint;
+  static String music(AppLocalizations l) => l.games_platform_music;
+  static String musicHint(AppLocalizations l) => l.games_platform_musicHint;
+  static String haptics(AppLocalizations l) => l.games_platform_haptics;
+  static String hapticsHint(AppLocalizations l) => l.games_platform_hapticsHint;
+  static String reportProblem(AppLocalizations l) => l.games_platform_reportProblem;
+  static String leaveGame(AppLocalizations l) => l.games_platform_leaveGame;
+  static String stay(AppLocalizations l) => l.games_platform_stay;
+  static String next(AppLocalizations l) => l.games_platform_next;
+  static String skip(AppLocalizations l) => l.games_platform_skip;
+  static String gotIt(AppLocalizations l) => l.games_platform_gotIt;
+  static String backToGames(AppLocalizations l) => l.games_platform_backToGames;
+  static String somethingWentWrong(AppLocalizations l) => l.games_platform_somethingWentWrong;
+  static String tryAgain(AppLocalizations l) => l.games_platform_tryAgain;
+  static String signInToContinue(AppLocalizations l) => l.games_platform_signInToContinue;
+  static String notThrough(AppLocalizations l) => l.games_platform_notThrough;
+  static String working(AppLocalizations l) => l.games_platform_working;
+  static String waitingFor(AppLocalizations l, String name) => l.games_platform_waitingFor(name);
+  static String entryNumber(AppLocalizations l, int number, String title) => l.games_platform_entryNumber(number, title);
+  static String roundOf(AppLocalizations l, int round, int total) => l.games_platform_roundOf(round, total);
+  static String lastPlayedOn(AppLocalizations l, String date) => l.games_platform_lastPlayedOn(date);
+  static String playWith(AppLocalizations l, String name) => l.games_platform_playWith(name);
+  static String comingSoonNamed(AppLocalizations l, String title) => l.games_platform_comingSoonNamed(title);
+  static String playedTimes(AppLocalizations l, int n) => l.games_platform_playedTimes(n);
+  /// The name, or the stand-in ('Your partner' at sentence start). A known
+  /// name comes back as given.
+  static String partnerLabel(
+    AppLocalizations l,
+    String? name, {
+    bool sentenceStart = false,
+  }) {
+    if (GameStrings.partnerKnown(name)) return name!;
+    return sentenceStart
+        ? l.games_platform_partnerLabelStart
+        : l.games_platform_partnerLabel;
+  }
 }
