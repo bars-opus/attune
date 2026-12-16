@@ -1,4 +1,5 @@
 // Spec 3c: "Download my data" -- the service and the screen.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/data_export/data/data_export_service.dart';
 import 'package:attune/features/data_export/presentation/data_export_screen.dart';
@@ -72,6 +73,9 @@ Future<_Fake> _pump(WidgetTester t, List<Map<String, dynamic>> rows, {bool pinOk
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
           home: DataExportScreen(
             pollEvery: const Duration(milliseconds: 50),
             openUrl: (url) async => fake.opened = url,
@@ -240,6 +244,9 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
             home: DataExportScreen(
               openUrl: (url) async => fake.opened = url,
               now: () => _clock,
@@ -299,6 +306,9 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
               home: DataExportScreen(
                 pollEvery: const Duration(milliseconds: 50),
                 now: () => _clock,

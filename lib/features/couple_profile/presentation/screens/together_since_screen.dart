@@ -9,6 +9,7 @@
 //   - "Together since" and the date, and the days to the anniversary;
 //   - the white sheet: days, hours, minutes, seconds, ticking.
 // The rows will open things later.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -121,8 +122,8 @@ class TogetherSinceScreen extends ConsumerWidget {
             now: now ?? DateTime.now(),
             fixedNow: now,
           ),
-          AsyncValue(hasError: true) => const _Message(
-            'Your time together couldn\'t load. Try again in a moment.',
+          AsyncValue(hasError: true) => _Message(
+            AppLocalizations.of(context)!.coupleProfile_togetherLoadFailed,
           ),
           _ => const _Skeleton(),
         },
@@ -151,13 +152,14 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final since = profile.togetherSince;
     final canAsk = !profile.readOnly;
     // Taken away since the card was tapped: ask again.
     if (since == null) {
       return _Message(
-        'Add when you got together, and your time together shows here.',
-        action: canAsk ? 'Add when you got together' : null,
+        loc.coupleProfile_togetherEmpty,
+        action: canAsk ? loc.coupleProfile_togetherAdd : null,
         onAction: canAsk ? () => _ask(context) : null,
       );
     }
@@ -394,7 +396,7 @@ class _Header extends StatelessWidget {
                 ),
               ),
               Text(
-                'Days together',
+                AppLocalizations.of(context)!.coupleProfile_daysTogetherTitle,
                 textAlign: TextAlign.center,
                 style: text.titleMedium?.copyWith(color: _grey),
               ),
@@ -463,16 +465,20 @@ class _Header extends StatelessWidget {
                     _Trailing(
                       key: const ValueKey('together-to-anniversary'),
                       text: switch (left) {
-                        0 => 'Anniversary today',
-                        1 => '1 day to anniversary',
-                        _ => '${format.format(left)} days to anniversary',
+                        0 =>
+                          AppLocalizations.of(
+                            context,
+                          )!.coupleProfile_anniversaryToday,
+                        _ => AppLocalizations.of(
+                          context,
+                        )!.coupleProfile_anniversaryIn(left),
                       },
                       icon: Icons.cake_outlined,
                     )
                   else if (onAsk != null)
                     _Trailing(
                       key: const ValueKey('together-add-day'),
-                      text: 'Add the day',
+                      text: AppLocalizations.of(context)!.coupleProfile_addTheDay,
                       icon: Icons.add_circle_outline_rounded,
                       onTap: onAsk,
                     ),
@@ -738,21 +744,24 @@ class _StripState extends ConsumerState<_Strip>
 
   String _label(int i, Map<int, int> anniversaries) {
     final days = widget.days!;
-    final format = NumberFormat.decimalPattern();
+    final loc = AppLocalizations.of(context)!;
     if (i == days) {
-      return MyDateFormat.join(['Today', 'Day ${format.format(i)}']);
+      return MyDateFormat.join([
+        loc.coupleProfile_stripToday,
+        loc.coupleProfile_stripDay(i),
+      ]);
     }
     final n = anniversaries[i];
     final what =
         i == 0
-            ? 'The day you got together'
+            ? loc.coupleProfile_stripFirstDay
             : n != null
-            ? 'Your ${ordinal(n)} anniversary'
+            ? loc.coupleProfile_stripAnniversary(ordinal(n), n)
             : i < days
-            ? 'Day ${format.format(i)}'
+            ? loc.coupleProfile_stripDay(i)
             : i - days == 1
-            ? 'Tomorrow'
-            : 'In ${format.format(i - days)} days';
+            ? loc.coupleProfile_stripTomorrow
+            : loc.coupleProfile_stripInDays(i - days);
     return MyDateFormat.join([MyDateFormat.toDate(_dateOf(i)), what]);
   }
 
@@ -850,8 +859,12 @@ class _StripState extends ConsumerState<_Strip>
     final label = _label(_centre, anniversaries);
     return Semantics(
       label:
-          '$days ${days == 1 ? 'day' : 'days'} together, $left '
-          '${left == 1 ? 'day' : 'days'} to your anniversary',
+          AppLocalizations.of(context)!.coupleProfile_stripSemantics(
+            AppLocalizations.of(context)!.coupleProfile_stripDaysTogether(days),
+            AppLocalizations.of(
+              context,
+            )!.coupleProfile_stripDaysToAnniversary(left),
+          ),
       value: label,
       increasedValue:
           _centre + 1 < _count ? _label(_centre + 1, anniversaries) : null,
@@ -859,7 +872,7 @@ class _StripState extends ConsumerState<_Strip>
       onIncrease: _centre + 1 < _count ? () => _goTo(_centre + 1) : null,
       onDecrease: _centre > 0 ? () => _goTo(_centre - 1) : null,
       onTap: () => _open(_centre),
-      hint: 'Opens the day',
+      hint: AppLocalizations.of(context)!.coupleProfile_stripHint,
       excludeSemantics: true,
       child: Column(
         children: [

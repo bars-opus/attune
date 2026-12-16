@@ -16,17 +16,16 @@ class SignedInDevicesScreen extends ConsumerWidget {
   };
 
   void _confirmSignOutOthers(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 400.h,
       context: context,
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.warning,
-        title: 'Sign out all other devices?',
-        message:
-            'Every other phone signed in to your account will be signed out. '
-            'It can take up to an hour for another phone to notice.',
-        confirmText: 'Sign out others',
+        title: loc.account_signOutOthersTitle,
+        message: loc.account_signOutOthersMessage,
+        confirmText: loc.account_signOutOthersConfirm,
         onConfirm: () async {
           try {
             await ref
@@ -34,13 +33,11 @@ class SignedInDevicesScreen extends ConsumerWidget {
                 .signOutOtherDevices();
             ref.invalidate(signedInDevicesProvider);
             if (context.mounted) {
-              context.showSuccessSnackbar('Other devices are signed out.');
+              context.showSuccessSnackbar(loc.account_signedOutOthers);
             }
           } catch (_) {
             if (context.mounted) {
-              context.showErrorSnackbar(
-                "Couldn't sign out other devices. Try again.",
-              );
+              context.showErrorSnackbar(loc.account_signOutOthersFailed);
             }
           }
         },
@@ -50,24 +47,25 @@ class SignedInDevicesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final devices = ref.watch(signedInDevicesProvider);
     return Scaffold(
-      appBar: CircleAppBar(title: const Text("Where you're signed in")),
+      appBar: CircleAppBar(title: Text(loc.account_devicesTitle)),
       body: devices.when(
         // The app's skeleton, a row per phone (owner 2026-12-02).
         loading:
             () => Semantics(
               liveRegion: true,
-              label: 'Loading your devices',
+              label: loc.account_devicesLoading,
               child: const ExcludeSemantics(child: ListviewLoadingShimmer()),
             ),
         error:
             (_, __) => Center(
               child: ErrorStateWidget(
-                title: "Couldn't load your devices",
-                subtitle: 'Try again in a moment.',
+                title: loc.account_devicesLoadFailed,
+                subtitle: loc.account_devicesLoadFailedHint,
                 onPrimaryAction: () => ref.invalidate(signedInDevicesProvider),
               ),
             ),
@@ -86,7 +84,7 @@ class SignedInDevicesScreen extends ConsumerWidget {
                   iconColor: scheme.warning,
                   textTheme: text,
                   child: Text(
-                    'Phones you no longer use stay here until you sign them out.',
+                    loc.account_devicesWarning,
                     style: text.bodyMedium?.copyWith(color: scheme.onSurface),
                   ),
                 ),
@@ -94,11 +92,18 @@ class SignedInDevicesScreen extends ConsumerWidget {
                 for (final d in list)
                   InfoRowWidget(
                     title:
-                        '${d.label ?? 'Unnamed device'}'
-                        '${d.isCurrent ? ' · This phone' : ''}',
+                        d.isCurrent
+                            ? loc.account_deviceThisPhone(
+                              d.label ?? loc.account_unnamedDevice,
+                            )
+                            : d.label ?? loc.account_unnamedDevice,
                     subtitle: MyDateFormat.join([
-                      'Signed in ${MyDateFormat.toDate(d.signedInAt.toLocal())}',
-                      'Last active ${MyDateFormat.toDate(d.lastActiveAt.toLocal())}',
+                      loc.account_deviceSignedIn(
+                        MyDateFormat.toDate(d.signedInAt.toLocal()),
+                      ),
+                      loc.account_deviceLastActive(
+                        MyDateFormat.toDate(d.lastActiveAt.toLocal()),
+                      ),
                     ]),
                     icon: _icon(d.platform),
                     showAvatar: false,
@@ -106,10 +111,10 @@ class SignedInDevicesScreen extends ConsumerWidget {
                   ),
                 Gap(Spacing.lg.h),
                 if (list.length <= 1)
-                  Text('Only this phone is signed in.', style: text.bodyMedium)
+                  Text(loc.account_onlyThisPhone, style: text.bodyMedium)
                 else
                   AppButton(
-                    label: 'Sign out all other devices',
+                    label: loc.account_signOutOthers,
                     width: double.infinity,
                     onPressed: () => _confirmSignOutOthers(context, ref),
                   ),

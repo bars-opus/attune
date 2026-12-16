@@ -6,6 +6,7 @@ import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/account/data/account_sessions.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/safety/presentation/safety_lock_controller.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -228,6 +229,7 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final d = notice.device;
@@ -242,19 +244,18 @@ class _Banner extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (d == null) ...[
-              Text("Review where you're signed in", style: text.titleSmall),
+              Text(loc.account_noticeReviewTitle, style: text.titleSmall),
               const SizedBox(height: 4),
               Text(
-                "You can now see the phones on your account and sign out any "
-                "you don't use.",
+                loc.account_noticeReviewBody,
                 style: text.bodyMedium,
               ),
             ] else
               Text(
-                'A new device signed in to your account: '
-                '${d.label ?? 'Unnamed device'}, '
-                '${MyDateFormat.toDate(d.signedInAt.toLocal())}. '
-                'Not you? Review your devices.',
+                loc.account_noticeNewDevice(
+                  d.label ?? loc.account_unnamedDevice,
+                  MyDateFormat.toDate(d.signedInAt.toLocal()),
+                ),
                 style: text.bodyMedium,
               ),
             Row(
@@ -262,12 +263,12 @@ class _Banner extends StatelessWidget {
               children: [
                 Flexible(
                   flex: isTextScaledUp(context) ? 1 : 0,
-                  child: TextButton(onPressed: onDismiss, child: const Text('Dismiss')),
+                  child: TextButton(onPressed: onDismiss, child: Text(loc.account_noticeDismiss)),
                 ),
                 const SizedBox(width: 8),
                 Flexible(
                   flex: isTextScaledUp(context) ? 1 : 0,
-                  child: FilledButton(onPressed: onReview, child: const Text('Review')),
+                  child: FilledButton(onPressed: onReview, child: Text(loc.account_noticeReview)),
                 ),
               ],
             ),

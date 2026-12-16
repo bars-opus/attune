@@ -10,6 +10,7 @@ import 'dart:async';
 
 import 'package:attune/app/theme/app_colors.dart';
 import 'package:attune/features/couple_profile/domain/together_time.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
@@ -68,16 +69,39 @@ class _TogetherBreakdownCardState extends State<TogetherBreakdownCard> {
   @override
   Widget build(BuildContext context) {
     final b = togetherBreakdown(widget.since, widget.now ?? DateTime.now());
+    final loc = AppLocalizations.of(context)!;
     final rows = [
-      ('days', 'Days', b.days, LightColors.luxury, Icons.wb_sunny_rounded),
-      ('hours', 'Hours', b.hours, LightColors.primary, Icons.schedule_rounded),
-      ('minutes', 'Minutes', b.minutes, LightColors.info, Icons.timer_rounded),
+      (
+        'days',
+        loc.coupleProfile_unitDays,
+        b.days,
+        LightColors.luxury,
+        Icons.wb_sunny_rounded,
+        loc.coupleProfile_semanticsDays(b.days),
+      ),
+      (
+        'hours',
+        loc.coupleProfile_unitHours,
+        b.hours,
+        LightColors.primary,
+        Icons.schedule_rounded,
+        loc.coupleProfile_semanticsHours(b.hours),
+      ),
+      (
+        'minutes',
+        loc.coupleProfile_unitMinutes,
+        b.minutes,
+        LightColors.info,
+        Icons.timer_rounded,
+        loc.coupleProfile_semanticsMinutes(b.minutes),
+      ),
       (
         'seconds',
-        'Seconds',
+        loc.coupleProfile_unitSeconds,
         b.seconds,
         LightColors.warning,
         Icons.hourglass_bottom_rounded,
+        loc.coupleProfile_semanticsSeconds(b.seconds),
       ),
     ];
     return Column(
@@ -90,6 +114,7 @@ class _TogetherBreakdownCardState extends State<TogetherBreakdownCard> {
             value: rows[i].$3,
             color: rows[i].$4,
             icon: rows[i].$5,
+            semanticsLabel: rows[i].$6,
           ),
         ],
       ],
@@ -104,8 +129,10 @@ class _Row extends StatelessWidget {
     required this.value,
     required this.color,
     required this.icon,
+    required this.semanticsLabel,
   });
 
+  final String semanticsLabel;
   final String label;
   final int value;
   final Color color;
@@ -116,7 +143,7 @@ class _Row extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final figure = NumberFormat.decimalPattern().format(value);
     return Semantics(
-      label: '$figure ${label.toLowerCase()}',
+      label: semanticsLabel,
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),

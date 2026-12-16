@@ -1,6 +1,7 @@
 // Sync audit I-8 follow-up: when a stored invite link is refused because the
 // person is already in a relationship (active or paused), they are told why,
 // instead of the link vanishing without a word.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/relationships/data/relationship_invite_service.dart';
@@ -41,6 +42,9 @@ void main() {
     late BuildContext ctx;
     await tester.pumpWidget(
       MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
         home: Scaffold(
           body: Builder(
             builder: (c) {

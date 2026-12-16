@@ -1,5 +1,6 @@
 // Spec 2 (research 06 §3 F7 (2); review I6, M9): the in-app notice when a new
 // device signs in, and the one-time "review where you're signed in" notice.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/account/data/account_sessions.dart';
 import 'package:attune/features/account/presentation/new_device_notice.dart';
@@ -227,6 +228,9 @@ void main() {
             newDeviceNoticeProvider.overrideWith(() => _Fixed(notice)),
           ],
           child: MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
             routerConfig: router,
             builder:
                 (_, child) => NewDeviceNotice(router: router, child: child!),

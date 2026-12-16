@@ -54,7 +54,8 @@ class RelationshipEndedSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final name = lifecycle.partnerFirstName ?? 'Your partner';
+    final loc = AppLocalizations.of(context)!;
+    final name = lifecycle.partnerFirstName;
     final until =
         lifecycle.windowEndsAt == null
             ? ''
@@ -75,11 +76,15 @@ class RelationshipEndedSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('$name has ended your shared space.', style: text.titleLarge),
+            Text(
+              name == null
+                  ? loc.relationships_endedByPartnerUnnamed
+                  : loc.relationships_endedByPartnerNamed(name),
+              style: text.titleLarge,
+            ),
             Gap(Spacing.sm.h),
             Text(
-              'For 30 days you can read what you shared. After $until it '
-              'closes, and 12 months later it is deleted.',
+              loc.relationships_endedSheetBody(until),
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Gap(Spacing.lg.h),
@@ -89,22 +94,22 @@ class RelationshipEndedSheet extends StatelessWidget {
                     '${RouteNames.chatChannel}?relationshipId='
                     '${lifecycle.relationshipId}',
                   ),
-              child: const Text('Read our chat'),
+              child: Text(loc.relationships_readChat),
             ),
             Gap(Spacing.sm.h),
             OutlinedButton(
               onPressed: () => go(RouteNames.healingJourney),
-              child: const Text('Healing from a breakup?'),
+              child: Text(loc.relationships_healingButton),
             ),
             Gap(Spacing.sm.h),
             OutlinedButton(
               onPressed: () => go(RouteNames.safetyResources),
-              child: const Text('Support resources'),
+              child: Text(loc.relationships_supportButton),
             ),
             Gap(Spacing.xs.h),
             TextButton(
               onPressed: () => Navigator.of(context).pop(_close),
-              child: const Text('Close'),
+              child: Text(loc.relationships_endedSheetClose),
             ),
           ],
         ),

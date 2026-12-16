@@ -11742,6 +11742,822 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// App bar title of the Quiet for a while settings screen, and the settings row's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet for a while'**
+  String get quietStates_title;
+
+  /// Empty state shown on the Quiet for a while screen when the feature is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get quietStates_comingSoon;
+
+  /// Intro paragraph on the Quiet for a while screen. 'On this day' is a feature name. 14 is the fixed length of a quiet state.
+  ///
+  /// In en, this message translates to:
+  /// **'For a while, Attune stops celebrating: no sparkles, no goal notices, a plainer daily summary and no On this day. It ends on its own after 14 days. Only you can see this.'**
+  String get quietStates_intro;
+
+  /// Toggle row on the Quiet for a while screen: the person is going through a hard time.
+  ///
+  /// In en, this message translates to:
+  /// **'Having a hard time'**
+  String get quietStates_hardTime;
+
+  /// Toggle row on the Quiet for a while screen: the person is grieving a loss.
+  ///
+  /// In en, this message translates to:
+  /// **'Going through a loss'**
+  String get quietStates_loss;
+
+  /// Line under the toggles on the Quiet for a while screen while a quiet state is on. {date} is when it ends on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String quietStates_until(String date);
+
+  /// Button on the Quiet for a while screen that ends the quiet state straight away.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get quietStates_endNow;
+
+  /// Snackbar when turning a quiet state on or off, or hiding or showing a period, did not go through.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change it. Try again.'**
+  String get quietStates_changeFailed;
+
+  /// Snackbar when the one-time quiet-state line could not be sent to the partner in chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send it. Try again.'**
+  String get quietStates_sendFailed;
+
+  /// Heading of the sheet offered after turning a quiet state on, when a partner can receive the line. The fixed line follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to let them know? You can send this, once:'**
+  String get quietStates_offerCanSend;
+
+  /// Heading of the sheet offered after turning a quiet state on, when there is no partner to send to. The fixed line follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'If you want to, you could tell them:'**
+  String get quietStates_offerCannotSend;
+
+  /// The fixed line a person may choose to send once to their partner in chat when they start a quiet state. It is sent as an ordinary chat message.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m in a heavy patch. I may be quieter; it isn\'t about you.'**
+  String get quietStates_line;
+
+  /// Button on the quiet-state line sheet that sends the line to the partner in chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get quietStates_send;
+
+  /// Button on the quiet-state line sheet that closes it without sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get quietStates_notNow;
+
+  /// App bar title of the Hide a period settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide a period'**
+  String get hiddenPeriods_title;
+
+  /// Intro paragraph on the Hide a period screen. 'On this day' is a feature name.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates you hide never come back on On this day or as memory prompts, for you only. Your moments stay where they are.'**
+  String get hiddenPeriods_intro;
+
+  /// Error line on the Hide a period screen when the list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your hidden periods. Check your connection and try again.'**
+  String get hiddenPeriods_loadFailed;
+
+  /// Button under the load error on the Hide a period screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get hiddenPeriods_tryAgain;
+
+  /// Screen reader label while the hidden periods load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your hidden periods'**
+  String get hiddenPeriods_loading;
+
+  /// One hidden period in the list on the Hide a period screen. {start} and {end} are short dates.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String hiddenPeriods_range(String start, String end);
+
+  /// Tooltip of the close button that stops hiding a period.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get hiddenPeriods_showAgain;
+
+  /// Button on the Hide a period screen that opens a date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a period'**
+  String get hiddenPeriods_add;
+
+  /// App bar title of the Download my data settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get dataExport_title;
+
+  /// Intro on the Download my data screen: what the data copy contains and what it never contains (privacy line).
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of what\'s yours: your messages and the photos you shared, plans, calendar, stories, check-ins, journal, quiz answers, and the insights and readouts Attune showed you. Never anything about safety, and never the behind-the-scenes analysis of your chats.'**
+  String get dataExport_intro;
+
+  /// Title of the privacy warning card on the Download my data screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it somewhere private'**
+  String get dataExport_privateTitle;
+
+  /// Body of the privacy warning card on the Download my data screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The download holds your journal, check-ins and messages. Save it where only you can open it, not on a shared device or folder.'**
+  String get dataExport_privateBody;
+
+  /// Button that downloads the data copy when it is a single file.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get dataExport_download;
+
+  /// Button that downloads one file of a data copy made of several files. {part} is the file's number, {total} how many files.
+  ///
+  /// In en, this message translates to:
+  /// **'Download part {part} of {total}'**
+  String dataExport_downloadPart(int part, int total);
+
+  /// Line shown while a new data copy is not ready yet: the earlier copy can still be downloaded until {date}.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier download is ready until {date}.'**
+  String dataExport_earlierReady(String date);
+
+  /// Screen reader label while the Download my data status loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your data'**
+  String get dataExport_loading;
+
+  /// Error line when the status of the data copy could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check your download. Check your connection and try again.'**
+  String get dataExport_checkFailed;
+
+  /// Button on the Download my data screen: asks again after a load error, or prepares the copy again after it failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dataExport_tryAgain;
+
+  /// Shown while the data copy is being prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting it ready… you can leave this screen.'**
+  String get dataExport_gettingReady;
+
+  /// Shown when the data copy is ready. {date} is when the download link stops working.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready until {date}.'**
+  String dataExport_readyUntil(String date);
+
+  /// Shown when a new data copy cannot be asked for yet. {when} is a time today, or a short date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask for a new one after {when}.'**
+  String dataExport_askAfter(String when);
+
+  /// Button that asks for a new data copy when the current one is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a new one'**
+  String get dataExport_prepareNew;
+
+  /// Shown when preparing the data copy failed and another try is not allowed yet. {when} is a time or a short date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t prepare it. You can try again after {when}.'**
+  String dataExport_failedTryAfter(String when);
+
+  /// Shown when preparing the data copy failed and the person can try again now; also the snackbar-style error under the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t prepare it. Try again.'**
+  String get dataExport_failedTryNow;
+
+  /// Shown when the earlier data copy's link has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last download has expired.'**
+  String get dataExport_expired;
+
+  /// Button that asks for a data copy for the first time.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare my download'**
+  String get dataExport_prepare;
+
+  /// Error under the buttons when the download link could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the download. Try again.'**
+  String get dataExport_openFailed;
+
+  /// App bar title of the signed-in devices settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'re signed in'**
+  String get account_devicesTitle;
+
+  /// Title of the confirmation sheet for signing out every other phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all other devices?'**
+  String get account_signOutOthersTitle;
+
+  /// Message of the confirmation sheet for signing out every other phone (security line).
+  ///
+  /// In en, this message translates to:
+  /// **'Every other phone signed in to your account will be signed out. It can take up to an hour for another phone to notice.'**
+  String get account_signOutOthersMessage;
+
+  /// Confirm button on the sheet for signing out every other phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out others'**
+  String get account_signOutOthersConfirm;
+
+  /// Success snackbar after every other phone was signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices are signed out.'**
+  String get account_signedOutOthers;
+
+  /// Error snackbar when signing out the other phones failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign out other devices. Try again.'**
+  String get account_signOutOthersFailed;
+
+  /// Screen reader label while the signed-in devices load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your devices'**
+  String get account_devicesLoading;
+
+  /// Title of the error state on the signed-in devices screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your devices'**
+  String get account_devicesLoadFailed;
+
+  /// Hint under the error title on the signed-in devices screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get account_devicesLoadFailedHint;
+
+  /// Warning box at the top of the signed-in devices screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones you no longer use stay here until you sign them out.'**
+  String get account_devicesWarning;
+
+  /// Name shown for a signed-in phone that has no name, in the devices list and in the new-device banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed device'**
+  String get account_unnamedDevice;
+
+  /// Title of the row for the phone being used, in the signed-in devices list. {device} is the phone's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{device} · This phone'**
+  String account_deviceThisPhone(String device);
+
+  /// First half of a device row's subtitle: when the phone signed in. {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in {date}'**
+  String account_deviceSignedIn(String date);
+
+  /// Second half of a device row's subtitle: when the phone was last used. {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Last active {date}'**
+  String account_deviceLastActive(String date);
+
+  /// Shown on the signed-in devices screen when there are no other phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this phone is signed in.'**
+  String get account_onlyThisPhone;
+
+  /// Button on the signed-in devices screen that opens the sign-out confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all other devices'**
+  String get account_signOutOthers;
+
+  /// Title of the one-time banner on the home screen inviting the person to check their signed-in phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Review where you\'re signed in'**
+  String get account_noticeReviewTitle;
+
+  /// Body of the one-time banner inviting the person to check their signed-in phones.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now see the phones on your account and sign out any you don\'t use.'**
+  String get account_noticeReviewBody;
+
+  /// Security banner shown when a new phone signed in to the account. {device} is the phone's name; {date} is the sign-in date.
+  ///
+  /// In en, this message translates to:
+  /// **'A new device signed in to your account: {device}, {date}. Not you? Review your devices.'**
+  String account_noticeNewDevice(String device, String date);
+
+  /// Button on the signed-in banner that closes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get account_noticeDismiss;
+
+  /// Button on the signed-in banner that opens the signed-in devices screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get account_noticeReview;
+
+  /// Title of the confirmation sheet for ending the shared space (relationship). Safety/legal-adjacent: copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'End your shared space?'**
+  String get relationships_endTitle;
+
+  /// Message of the confirmation sheet for ending the shared space. Safety/legal-adjacent (data retention, deletion): copy exactly. 'Download my data' is the settings screen's name.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll both be able to read your chat for 30 days, then it closes. Stories close for both of you now. You can download yours from Download my data in those 30 days, and delete them there any time. If you seal your side, that ends at once: download first if you want a copy. Closed chats are deleted after 12 months. Your partner won\'t get a notification; they\'ll see it the next time they open Attune.'**
+  String get relationships_endMessage;
+
+  /// Confirm button on the sheet for ending the shared space; also the End button on the paused card.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get relationships_endConfirm;
+
+  /// Error snackbar when ending the shared space failed for an unexpected reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not end this relationship. Please try again.'**
+  String get relationships_endFailed;
+
+  /// Success snackbar after the shared space was ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship ended.'**
+  String get relationships_endedSnack;
+
+  /// Title of the confirmation sheet for pausing the shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause your shared space?'**
+  String get relationships_pauseTitle;
+
+  /// Message of the confirmation sheet for pausing the shared space. The five named games are abandoned on pause; every other game waits and picks up again on resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat becomes read-only for both of you and nothing new is shared. Stories and the story calendar are hidden for both of you until you resume. Either of you can resume or end it within 30 days. Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool end; other games wait. Your partner won\'t get a notification.'**
+  String get relationships_pauseMessage;
+
+  /// Confirm button on the sheet for pausing the shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get relationships_pauseConfirm;
+
+  /// Error snackbar when pausing the shared space failed for an unexpected reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t pause. Please try again.'**
+  String get relationships_pauseFailed;
+
+  /// Success snackbar after the shared space was paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused.'**
+  String get relationships_pausedSnack;
+
+  /// Title of the confirmation sheet for resuming a paused shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume your shared space?'**
+  String get relationships_resumeTitle;
+
+  /// Message of the confirmation sheet for resuming a paused shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat opens again for both of you, and stories come back. Your partner won\'t get a notification.'**
+  String get relationships_resumeMessage;
+
+  /// Confirm button on the resume sheet; also the Resume button on the paused card.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get relationships_resumeConfirm;
+
+  /// Error snackbar when resuming the shared space failed for an unexpected reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t resume. Please try again.'**
+  String get relationships_resumeFailed;
+
+  /// Success snackbar after the shared space was resumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed.'**
+  String get relationships_resumedSnack;
+
+  /// Error snackbar when pause, resume, end or seal found the shared space already in another state.
+  ///
+  /// In en, this message translates to:
+  /// **'This shared space has already changed. Reopen Chat to see the latest.'**
+  String get relationships_alreadyChanged;
+
+  /// Error snackbar when a pause, resume, end or seal failed for any other reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t do that. Please try again.'**
+  String get relationships_couldntDoThat;
+
+  /// Body of the paused card: how long is left to resume or end the shared space. {count} is whole days; 0 means under a day.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Chat is read-only. Less than a day left to decide.} =1{Chat is read-only. 1 day left to decide.} other{Chat is read-only. {count} days left to decide.}}'**
+  String relationships_pausedDaysLeft(int count);
+
+  /// Title of the confirmation sheet for sealing the person's side of an ended shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal your side now?'**
+  String get relationships_sealTitle;
+
+  /// Message of the confirmation sheet for sealing the person's side. Irreversible: copy exactly. 'Download my data' is the settings screen's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat closes for you now. It can\'t be opened again. Download what you shared first: Settings → Download my data.'**
+  String get relationships_sealMessage;
+
+  /// Confirm button on the seal sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal'**
+  String get relationships_sealConfirm;
+
+  /// Title of the card once the chat window has closed, and of the card while the chat can still be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared space has ended'**
+  String get relationships_endedTitle;
+
+  /// Body of the card when the chat window has closed after an ending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat has closed. It is deleted 12 months from now.'**
+  String get relationships_closedBody;
+
+  /// Single line on the card after the person sealed their side or it was archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared space has ended.'**
+  String get relationships_endedShort;
+
+  /// Title of the card while the shared space is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared space is paused'**
+  String get relationships_pausedTitle;
+
+  /// Body of the card after an ending while the chat can still be read. {date} is when the 30-day window closes.
+  ///
+  /// In en, this message translates to:
+  /// **'You can read your chat until {date}. After that it closes, and 12 months later it is deleted.'**
+  String relationships_endedReadUntil(String date);
+
+  /// Button on the lifecycle card and on the ended sheet that opens the chat to read it.
+  ///
+  /// In en, this message translates to:
+  /// **'Read our chat'**
+  String get relationships_readChat;
+
+  /// Button on the ended card that opens Download my data.
+  ///
+  /// In en, this message translates to:
+  /// **'Download what we shared'**
+  String get relationships_downloadShared;
+
+  /// Button on the ended card that opens the seal confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal my side now'**
+  String get relationships_sealMySide;
+
+  /// Title of the sheet the other partner sees once, after the partner ended the shared space. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has ended your shared space.'**
+  String relationships_endedByPartnerNamed(String name);
+
+  /// Title of the sheet the other partner sees once, after the partner ended the shared space, when the partner's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner has ended your shared space.'**
+  String get relationships_endedByPartnerUnnamed;
+
+  /// Body of the ending sheet the other partner sees once. {date} is when the 30-day window closes.
+  ///
+  /// In en, this message translates to:
+  /// **'For 30 days you can read what you shared. After {date} it closes, and 12 months later it is deleted.'**
+  String relationships_endedSheetBody(String date);
+
+  /// Button on the ending sheet that opens Healing.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing from a breakup?'**
+  String get relationships_healingButton;
+
+  /// Button on the ending sheet that opens the support resources.
+  ///
+  /// In en, this message translates to:
+  /// **'Support resources'**
+  String get relationships_supportButton;
+
+  /// Button that closes the ending sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get relationships_endedSheetClose;
+
+  /// Days together screen (Our time together): message when the couple profile could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time together couldn\'t load. Try again in a moment.'**
+  String get coupleProfile_togetherLoadFailed;
+
+  /// Days together screen (Our time together): message when no together-since date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Add when you got together, and your time together shows here.'**
+  String get coupleProfile_togetherEmpty;
+
+  /// Button under the empty message on the days together screen; opens the About us question about when they got together.
+  ///
+  /// In en, this message translates to:
+  /// **'Add when you got together'**
+  String get coupleProfile_togetherAdd;
+
+  /// Title above the big day count on the days together screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Days together'**
+  String get coupleProfile_daysTogetherTitle;
+
+  /// Label beside the cake icon on the days together screen when today is the anniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary today'**
+  String get coupleProfile_anniversaryToday;
+
+  /// Label beside the cake icon on the days together screen: days until the next anniversary (never 0 here). {count} is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day to anniversary} other{{count} days to anniversary}}'**
+  String coupleProfile_anniversaryIn(int count);
+
+  /// Button-like label on the days together screen when only a month or year was given; opens the About us question to add the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the day'**
+  String get coupleProfile_addTheDay;
+
+  /// First half of the day-strip label for today, joined with the day number.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get coupleProfile_stripToday;
+
+  /// Day-strip label (and second half of today's label): the day's number since they got together. {count} is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {count}'**
+  String coupleProfile_stripDay(int count);
+
+  /// Day-strip label for the first day.
+  ///
+  /// In en, this message translates to:
+  /// **'The day you got together'**
+  String get coupleProfile_stripFirstDay;
+
+  /// Day-strip label for an anniversary day. {ordinal} is the English ordinal such as 5th; {count} is the plain number (5) for languages that write it differently.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {ordinal} anniversary'**
+  String coupleProfile_stripAnniversary(String ordinal, int count);
+
+  /// Day-strip label for the day after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get coupleProfile_stripTomorrow;
+
+  /// Day-strip label for a future day more than one day away. {count} is a whole number of 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} days'**
+  String coupleProfile_stripInDays(int count);
+
+  /// Screen reader label of the day strip: two phrases, the days together and the days to the anniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'{together}, {untilAnniversary}'**
+  String coupleProfile_stripSemantics(String together, String untilAnniversary);
+
+  /// Screen reader phrase: how many days they have been together. Also the hearts hero's label.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day together} other{{count} days together}}'**
+  String coupleProfile_stripDaysTogether(int count);
+
+  /// Screen reader phrase: days until the anniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day to your anniversary} other{{count} days to your anniversary}}'**
+  String coupleProfile_stripDaysToAnniversary(int count);
+
+  /// Screen reader hint of the day strip: a tap opens that day's calendar sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the day'**
+  String get coupleProfile_stripHint;
+
+  /// Screen reader label of the animated hearts when the day count is not shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearts'**
+  String get coupleProfile_heartsLabel;
+
+  /// Screen reader hint of the animated hearts: a tap plays the animation again.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get coupleProfile_heartsHint;
+
+  /// Row label in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get coupleProfile_unitDays;
+
+  /// Row label in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get coupleProfile_unitHours;
+
+  /// Row label in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get coupleProfile_unitMinutes;
+
+  /// Row label in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get coupleProfile_unitSeconds;
+
+  /// Screen reader label of the Days row in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String coupleProfile_semanticsDays(int count);
+
+  /// Screen reader label of the Hours row in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String coupleProfile_semanticsHours(int count);
+
+  /// Screen reader label of the Minutes row in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String coupleProfile_semanticsMinutes(int count);
+
+  /// Screen reader label of the Seconds row in the time-together breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
+  String coupleProfile_semanticsSeconds(int count);
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you chose each other is in these numbers.'**
+  String get coupleProfile_loveNote1;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'The small moments add up to something big. Here\'s yours.'**
+  String get coupleProfile_loveNote2;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Every second here is one you spent side by side.'**
+  String get coupleProfile_loveNote3;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve built something only the two of you know.'**
+  String get coupleProfile_loveNote4;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s to the ordinary days that made you two.'**
+  String get coupleProfile_loveNote5;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Love grows in the little things you do for each other.'**
+  String get coupleProfile_loveNote6;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Every laugh, every hard day, every hello: all of it counts.'**
+  String get coupleProfile_loveNote7;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Time together is the best gift you\'ve given each other.'**
+  String get coupleProfile_loveNote8;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep choosing each other, one day at a time.'**
+  String get coupleProfile_loveNote9;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is still being written, one second at a time.'**
+  String get coupleProfile_loveNote10;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'What you share took time. It shows.'**
+  String get coupleProfile_loveNote11;
+
+  /// One of 12 short romantic messages under the seconds on the days together screen; one is shown each day, in turn. Warm, never a judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Love isn\'t counted in days, but every one of these mattered.'**
+  String get coupleProfile_loveNote12;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10,11 +10,8 @@ String _date(DateTime? at) =>
     at == null ? '' : MyDateFormat.toDate(at.toLocal());
 
 /// Paused: "{N} days left to decide."; under a day: "Less than a day…".
-String pausedDaysCopy(int days) => switch (days) {
-  0 => 'Chat is read-only. Less than a day left to decide.',
-  1 => 'Chat is read-only. 1 day left to decide.',
-  _ => 'Chat is read-only. $days days left to decide.',
-};
+String pausedDaysCopy(AppLocalizations loc, int days) =>
+    loc.relationships_pausedDaysLeft(days);
 
 /// The lifecycle hub at the top of the couples-locked chat screen (Spec 3a;
 /// research 06 §3 F1 (2)-(4), (6)). Paused: read, resume, end. Ended and
@@ -46,10 +43,11 @@ class _RelationshipLifecycleCardState
       relationshipModeResyncSignal.value++;
     } catch (error) {
       if (mounted) {
+        final loc = AppLocalizations.of(context)!;
         context.showErrorSnackbar(
-          error is RelationshipLifecycleException
-              ? error.message
-              : "Couldn't do that. Please try again.",
+          error is RelationshipLifecycleException && error.alreadyChanged
+              ? loc.relationships_alreadyChanged
+              : loc.relationships_couldntDoThat,
         );
       }
     } finally {
@@ -62,17 +60,16 @@ class _RelationshipLifecycleCardState
   );
 
   void _confirmSeal(RelationshipLifecycle l) {
+    final loc = AppLocalizations.of(context)!;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 380.h,
       context: context,
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.warning,
-        title: 'Seal your side now?',
-        message:
-            "Your chat closes for you now. It can't be opened again. "
-            'Download what you shared first: Settings → Download my data.',
-        confirmText: 'Seal',
+        title: loc.relationships_sealTitle,
+        message: loc.relationships_sealMessage,
+        confirmText: loc.relationships_sealConfirm,
         onConfirm: () => _run((s) => s.seal(l.relationshipId)),
       ),
     );
@@ -82,6 +79,7 @@ class _RelationshipLifecycleCardState
   Widget build(BuildContext context) {
     final lifecycle = ref.watch(relationshipLifecycleProvider).valueOrNull;
     if (lifecycle == null) return const SizedBox.shrink();
+    final loc = AppLocalizations.of(context)!;
 
     final now = ref.read(lifecycleClockProvider)();
     final paused = lifecycle.status == LifecycleStatus.paused;
@@ -106,12 +104,12 @@ class _RelationshipLifecycleCardState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Your shared space has ended',
+                        loc.relationships_endedTitle,
                         style: text.titleMedium,
                       ),
                       Gap(Spacing.xs.h),
                       Text(
-                        'Your chat has closed. It is deleted 12 months from now.',
+                        loc.relationships_closedBody,
                         style: text.bodyMedium?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),
@@ -119,7 +117,7 @@ class _RelationshipLifecycleCardState
                     ],
                   )
                   : Text(
-                    'Your shared space has ended.',
+                    loc.relationships_endedShort,
                     style: text.bodyMedium,
                   ),
         ),
@@ -134,17 +132,17 @@ class _RelationshipLifecycleCardState
           children: [
             Text(
               paused
-                  ? 'Your shared space is paused'
-                  : 'Your shared space has ended',
+                  ? loc.relationships_pausedTitle
+                  : loc.relationships_endedTitle,
               style: text.titleMedium,
             ),
             Gap(Spacing.xs.h),
             Text(
               paused
-                  ? pausedDaysCopy(daysLeft(lifecycle.decideBy, now))
-                  : 'You can read your chat until '
-                      '${_date(lifecycle.windowEndsAt)}. After that it closes, '
-                      'and 12 months later it is deleted.',
+                  ? pausedDaysCopy(loc, daysLeft(lifecycle.decideBy, now))
+                  : loc.relationships_endedReadUntil(
+                    _date(lifecycle.windowEndsAt),
+                  ),
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Gap(Spacing.sm.h),
@@ -155,7 +153,7 @@ class _RelationshipLifecycleCardState
                 if (lifecycle.chatReadable)
                   OutlinedButton(
                     onPressed: _busy ? null : () => _readChat(lifecycle),
-                    child: const Text('Read our chat'),
+                    child: Text(loc.relationships_readChat),
                   ),
                 if (paused) ...[
                   FilledButton(
@@ -164,7 +162,7 @@ class _RelationshipLifecycleCardState
                             ? null
                             : () =>
                                 _run((s) => s.resume(lifecycle.relationshipId)),
-                    child: const Text('Resume'),
+                    child: Text(loc.relationships_resumeConfirm),
                   ),
                   TextButton(
                     onPressed:
@@ -183,18 +181,18 @@ class _RelationshipLifecycleCardState
                                 ref.invalidate(activeRelationshipIdProvider);
                               },
                             ),
-                    child: const Text('End'),
+                    child: Text(loc.relationships_endConfirm),
                   ),
                 ] else ...[
                   // Spec 3c: what's theirs, before the window closes.
                   OutlinedButton(
                     onPressed:
                         _busy ? null : () => context.push(RouteNames.dataExport),
-                    child: const Text('Download what we shared'),
+                    child: Text(loc.relationships_downloadShared),
                   ),
                   TextButton(
                     onPressed: _busy ? null : () => _confirmSeal(lifecycle),
-                    child: const Text('Seal my side now'),
+                    child: Text(loc.relationships_sealMySide),
                   ),
                 ],
               ],

@@ -19,6 +19,7 @@ class EndRelationshipAction {
     if (_running) return;
     var ended = false;
     String? failure;
+    final loc = AppLocalizations.of(context)!;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 420.h,
       context: context,
@@ -28,17 +29,9 @@ class EndRelationshipAction {
         // Spec 3a (F1 (1), (2)): no one is notified, and the chat stays
         // readable for both for 30 days. Stories close at once (Wave 5
         // copy, owner ruling 4).
-        title: 'End your shared space?',
-        confirmText: 'End',
-        message:
-            "You'll both be able to read your chat for 30 days, then it closes. "
-            'Stories close for both of you now. You can download yours from '
-            'Download my data in those 30 days, and delete them there any time. '
-            'If you seal your side, that ends at once: download first if you '
-            'want a copy. '
-            'Closed chats are deleted after 12 months. '
-            "Your partner won't get a notification; they'll see it the next "
-            'time they open Attune.',
+        title: loc.relationships_endTitle,
+        confirmText: loc.relationships_endConfirm,
+        message: loc.relationships_endMessage,
         // Settings audit R1: busy while it runs, and only once.
         onConfirmAsync: () async {
           if (_running) return;
@@ -51,8 +44,10 @@ class EndRelationshipAction {
           } catch (error) {
             failure =
                 error is RelationshipLifecycleException
-                    ? error.message
-                    : 'Could not end this relationship. Please try again.';
+                    ? (error.alreadyChanged
+                        ? loc.relationships_alreadyChanged
+                        : loc.relationships_couldntDoThat)
+                    : loc.relationships_endFailed;
           } finally {
             _running = false;
           }
@@ -85,7 +80,7 @@ class EndRelationshipAction {
           // from the server itself, so no local write happens here.
           relationshipModeResyncSignal.value++;
           if (!context.mounted) return;
-          context.showSuccessSnackbar('Relationship ended.');
+          context.showSuccessSnackbar(loc.relationships_endedSnack);
           context.push(RouteNames.healingJourney);
         },
       ),

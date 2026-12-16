@@ -1,4 +1,5 @@
 // Spec 2 (research 06 §3 F7 (1), (2)): Settings → Where you're signed in.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/account/data/account_sessions.dart';
 import 'package:attune/features/account/presentation/signed_in_devices_screen.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +48,10 @@ Future<int> _pump(
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => const MaterialApp(home: SignedInDevicesScreen()),
+        builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+home: SignedInDevicesScreen()),
       ),
     ),
   );
@@ -85,7 +89,10 @@ void main() {
         ],
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => const MaterialApp(home: SignedInDevicesScreen()),
+          builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+home: SignedInDevicesScreen()),
         ),
       ),
     );

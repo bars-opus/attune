@@ -11,11 +11,7 @@ import 'package:attune/features/safety/presentation/widgets/confirm_safety_pin.d
 import 'package:attune/features/stories/presentation/screens/past_chapter_stories_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-const _intro =
-    "A copy of what's yours: your messages and the photos you shared, plans, "
-    'calendar, stories, check-ins, journal, quiz answers, and the insights '
-    'and readouts Attune showed you. Never anything about safety, and never '
-    'the behind-the-scenes analysis of your chats.';
+enum _ExportError { prepare, open }
 
 Future<void> _launch(String url) =>
     launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -51,7 +47,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
   // never the "Prepare" state over a download that may be running.
   bool _loadFailed = false;
   bool _busy = false;
-  String? _error;
+  _ExportError? _error;
   Timer? _poll;
 
   // One PIN and one set of links per visit (re-review M3). The links last
@@ -131,7 +127,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
       // Too soon or already running: the refreshed status says when
       // (final review I4).
       if (e.reason == ExportRefusal.other) {
-        _error = "Couldn't prepare it. Try again.";
+        _error = _ExportError.prepare;
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -157,7 +153,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
       final urls = _urls!;
       await widget.openUrl(urls[part.clamp(0, urls.length - 1)]);
     } catch (_) {
-      _error = "Couldn't open the download. Try again.";
+      _error = _ExportError.open;
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -188,20 +184,19 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final s = _status;
     final children = <Widget>[
       Text(
-        _intro,
+        loc.dataExport_intro,
         style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       ),
       Gap(Spacing.md.h),
       SemanticContainerWidget(
-        title: 'Keep it somewhere private',
-        content:
-            'The download holds your journal, check-ins and messages. Save it '
-            'where only you can open it, not on a shared device or folder.',
+        title: loc.dataExport_privateTitle,
+        content: loc.dataExport_privateBody,
         icon: Icons.lock_outline,
         backgroundColor: scheme.warning.withValues(alpha: 0.1),
         borderColor: scheme.warning,
@@ -222,7 +217,9 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
           FilledButton(
             onPressed: _busy ? null : () => _download(i, key),
             child: Text(
-              parts == 1 ? 'Download' : 'Download part ${i + 1} of $parts',
+              parts == 1
+                  ? loc.dataExport_download
+                  : loc.dataExport_downloadPart(i + 1, parts),
             ),
           ),
           Gap(Spacing.sm.h),
@@ -237,7 +234,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
             : [
               Gap(Spacing.lg.h),
               Text(
-                'Your earlier download is ready until ${_date(s.earlierExpiresAt)}.',
+                loc.dataExport_earlierReady(_date(s.earlierExpiresAt)),
                 style: text.bodyLarge,
               ),
               Gap(Spacing.md.h),
@@ -247,77 +244,77 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
     if (!_loaded) {
       // The app's skeleton (owner 2026-12-02).
       children.add(
-        const SchimmerSkeletonLines(semanticsLabel: 'Loading your data'),
+        SchimmerSkeletonLines(semanticsLabel: loc.dataExport_loading),
       );
     } else if (_loadFailed) {
       children.addAll([
         FlowErrorLine(
-          text: "Couldn't check your download. Check your connection and try again.",
+          text: loc.dataExport_checkFailed,
           liveRegion: true,
           style: text.bodyLarge?.copyWith(color: scheme.onSurface),
         ),
         Gap(Spacing.md.h),
         OutlinedButton(
           onPressed: _busy ? null : _retryLoad,
-          child: const Text('Try again'),
+          child: Text(loc.dataExport_tryAgain),
         ),
       ]);
     } else if (s != null && s.inProgress) {
       children.add(
         Text(
-          'Getting it ready… you can leave this screen.',
+          loc.dataExport_gettingReady,
           style: text.bodyLarge,
         ),
       );
       children.addAll(earlier());
     } else if (s != null && s.state == ExportState.ready) {
       children.addAll([
-        Text('Ready until ${_date(s.expiresAt)}.', style: text.bodyLarge),
+        Text(loc.dataExport_readyUntil(_date(s.expiresAt)), style: text.bodyLarge),
         Gap(Spacing.md.h),
         ...downloads(s.parts ?? 1, s.expiresAt),
         if (_waitingUntil(s.nextAllowedAt))
           Text(
-            'You can ask for a new one after ${_when(s.nextAllowedAt)}.',
+            loc.dataExport_askAfter(_when(s.nextAllowedAt)),
             style: text.bodySmall,
           )
         else
           OutlinedButton(
             onPressed: _busy ? null : _request,
-            child: const Text('Prepare a new one'),
+            child: Text(loc.dataExport_prepareNew),
           ),
       ]);
     } else if (s != null && s.state == ExportState.failed) {
       if (_waitingUntil(s.nextAllowedAt)) {
         children.add(
           Text(
-            "Couldn't prepare it. You can try again after ${_when(s.nextAllowedAt)}.",
+            loc.dataExport_failedTryAfter(_when(s.nextAllowedAt)),
             style: text.bodyLarge,
           ),
         );
       } else {
         children.addAll([
-          Text("Couldn't prepare it. Try again.", style: text.bodyLarge),
+          Text(loc.dataExport_failedTryNow, style: text.bodyLarge),
           Gap(Spacing.md.h),
-          prepare('Try again'),
+          prepare(loc.dataExport_tryAgain),
         ]);
       }
       children.addAll(earlier());
     } else {
       if (s != null && s.state == ExportState.expired) {
         children.addAll([
-          Text('Your last download has expired.', style: text.bodyLarge),
+          Text(loc.dataExport_expired, style: text.bodyLarge),
           Gap(Spacing.md.h),
         ]);
       }
       if (s != null && _waitingUntil(s.nextAllowedAt)) {
         children.add(
           Text(
-            'You can ask for a new one after ${_when(s.nextAllowedAt)}.',
+            loc.dataExport_askAfter(_when(s.nextAllowedAt)),
             style: text.bodyLarge,
           ),
         );
       } else {
-        children.add(prepare('Prepare my download'));
+        children.add(prepare(loc.dataExport_prepare));
       }
       children.addAll(earlier());
     }
@@ -325,7 +322,10 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
       children.addAll([
         Gap(Spacing.sm.h),
         Text(
-          _error!,
+          switch (_error!) {
+            _ExportError.prepare => loc.dataExport_failedTryNow,
+            _ExportError.open => loc.dataExport_openFailed,
+          },
           style: text.bodySmall?.copyWith(color: scheme.error),
         ),
       ]);
@@ -334,7 +334,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
     // be deleted from here. Draws nothing for most people.
     children.add(const PastChapterStoriesEntry());
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Download my data')),
+      appBar: CircleAppBar(title: Text(loc.dataExport_title)),
       body: ListView(padding: EdgeInsets.all(Spacing.lg.w), children: children),
     );
   }

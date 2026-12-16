@@ -70,7 +70,9 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't change it. Try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quietStates_changeFailed),
+          ),
         );
       }
     } finally {
@@ -84,22 +86,24 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
     await _run(() => _service.add(range.start, range.end));
   }
 
-  String _label(HiddenPeriod p) =>
-      '${MyDateFormat.toDateShort(p.startsOn)} to ${MyDateFormat.toDateShort(p.endsOn)}';
+  String _label(HiddenPeriod p) => AppLocalizations.of(context)!.hiddenPeriods_range(
+    MyDateFormat.toDateShort(p.startsOn),
+    MyDateFormat.toDateShort(p.endsOn),
+  );
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final periods = _periods;
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Hide a period')),
+      appBar: CircleAppBar(title: Text(loc.hiddenPeriods_title)),
       body: ListView(
         padding: EdgeInsets.all(Spacing.lg.w),
         children: [
           Text(
-            "Dates you hide never come back on On this day or as memory "
-            'prompts, for you only. Your moments stay where they are.',
+            loc.hiddenPeriods_intro,
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           Gap(Spacing.lg.h),
@@ -107,9 +111,7 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
           // 2026-12-02); read out once.
           if (_loadFailed) ...[
             FlowErrorLine(
-              text:
-                  "Couldn't load your hidden periods. Check your connection "
-                  'and try again.',
+              text: loc.hiddenPeriods_loadFailed,
               liveRegion: true,
               style: text.bodyLarge?.copyWith(color: scheme.onSurface),
             ),
@@ -124,13 +126,13 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
                           setState(() => _loadFailed = false);
                           _load();
                         },
-                child: const Text('Try again'),
+                child: Text(loc.hiddenPeriods_tryAgain),
               ),
             ),
           ] else if (periods == null)
             Semantics(
               liveRegion: true,
-              label: 'Loading your hidden periods',
+              label: loc.hiddenPeriods_loading,
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -146,7 +148,7 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
                 leading: const Icon(Icons.visibility_off_outlined),
                 title: Text(_label(p)),
                 trailing: IconButton(
-                  tooltip: 'Show again',
+                  tooltip: loc.hiddenPeriods_showAgain,
                   icon: const Icon(Icons.close),
                   onPressed:
                       _busy ? null : () => _run(() => _service.remove(p.id)),
@@ -156,7 +158,7 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
           OutlinedButton.icon(
             onPressed: _busy ? null : _add,
             icon: const Icon(Icons.add),
-            label: const Text('Add a period'),
+            label: Text(loc.hiddenPeriods_add),
           ),
         ],
       ),

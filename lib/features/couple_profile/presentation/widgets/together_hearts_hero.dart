@@ -15,6 +15,7 @@
 // A soft chime plays as the hearts burst and rise, each play.
 // Reduce motion: the big heart and the count, still, at once, silent.
 // Moments, not loops: nothing runs once it rests.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -140,9 +141,14 @@ class _TogetherHeartsHeroState extends ConsumerState<TogetherHeartsHero>
       button: !reduce,
       label:
           widget.showCount
-              ? '${format.format(widget.days)} days together'
-              : 'Hearts',
-      hint: reduce ? null : 'Play again',
+              ? AppLocalizations.of(
+                context,
+              )!.coupleProfile_stripDaysTogether(widget.days)
+              : AppLocalizations.of(context)!.coupleProfile_heartsLabel,
+      hint:
+          reduce
+              ? null
+              : AppLocalizations.of(context)!.coupleProfile_heartsHint,
       excludeSemantics: true,
       onTap: reduce ? null : _replay,
       child: GestureDetector(
