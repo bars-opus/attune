@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,9 @@ class PlusMark extends ConsumerWidget {
     if (!ref.watch(premiumAccessProvider).shouldMark(need)) {
       return const SizedBox.shrink();
     }
-    return PlusChip(semanticsLabel: '$feature, Plus feature');
+    return PlusChip(
+      semanticsLabel: AppLocalizations.of(context)!.subscriptions_plusFeature(feature),
+    );
   }
 }
 
@@ -52,7 +55,7 @@ class PlusChip extends StatelessWidget {
         children: [
           Text('✦', style: style),
           const SizedBox(width: Spacing.xs),
-          Text('Plus', style: style),
+          Text(AppLocalizations.of(context)!.subscriptions_plusName, style: style),
         ],
       ),
     );

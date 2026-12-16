@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -139,6 +140,8 @@ Widget gameHost(
       ...overrides,
     ],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: theme ?? ThemeData(fontFamily: 'Roboto'),
       builder:

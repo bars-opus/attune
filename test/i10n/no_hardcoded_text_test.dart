@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Folders under lib/ whose wave is finished.
 const doneAreas = <String>[
+  'features/subscriptions',
   'features/community',
   'features/conflict_toolkit',
   'features/conflict_translator',

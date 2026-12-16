@@ -1,6 +1,7 @@
 // Subscriptions phase 3, Task 5: Pulse history, Planning templates and
 // Bills v2 need Couples. This week's score, the check-in, a blank plan and
 // the bills already made stay open.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/planning/data/planning_error.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
@@ -72,7 +73,7 @@ void main() {
             yourWeekProvider.overrideWith((ref) async => const YourWeek()),
           ],
           child: withScreenUtil(
-            MaterialApp(
+            MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: NestedScrollView(
                   headerSliverBuilder:

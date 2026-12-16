@@ -10,6 +10,7 @@ import '../../data/subscription_state.dart';
 import '../manage_subscription.dart';
 import '../paywall_sheet.dart';
 import '../subscription_providers.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// One quiet note from the server (design §6, §7): its words, one button,
 /// and Dismiss. Never a pop-up, never a countdown; the words are the
@@ -61,10 +62,10 @@ class _PlanNoteCardState extends ConsumerState<PlanNoteCard> {
     final state = ref.watch(subscriptionStateProvider).valueOrNull;
     final mine = state?.mine;
     final label = switch (widget.note.action) {
-      PlanNoteAction.plans => 'See plans',
-      PlanNoteAction.solo => 'See Solo',
+      PlanNoteAction.plans => AppLocalizations.of(context)!.subscriptions_seePlans,
+      PlanNoteAction.solo => AppLocalizations.of(context)!.subscriptions_seeSolo,
       PlanNoteAction.manage =>
-        mine == null ? 'Manage your plan' : manageLabel(mine),
+        mine == null ? AppLocalizations.of(context)!.subscriptions_manageYourPlan : manageLabel(AppLocalizations.of(context)!, mine),
     };
     return CardInkWell(
       padding: const EdgeInsets.all(Spacing.md),
@@ -85,7 +86,7 @@ class _PlanNoteCardState extends ConsumerState<PlanNoteCard> {
                 ),
               ),
               IconButton(
-                tooltip: 'Dismiss',
+                tooltip: AppLocalizations.of(context)!.subscriptions_dismiss,
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 onPressed: _dismissing ? null : _dismiss,
                 icon: const Icon(Icons.close),

@@ -12503,7 +12503,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Used {count, plural, =1{1 time} other{{count} times}}'**
-  String community_usedTimes(int count, String 1);
+  String community_usedTimes(int count);
 
   /// Community question card: save button after the question is saved.
   ///
@@ -12516,6 +12516,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save →'**
   String get community_save;
+
+  /// MONEY: paywall sheet title when the Couples plan is offered.
+  ///
+  /// In en, this message translates to:
+  /// **'Go deeper together'**
+  String get subscriptions_couplesTitle;
+
+  /// MONEY: paywall sheet title when the Solo plan is offered.
+  ///
+  /// In en, this message translates to:
+  /// **'More for you'**
+  String get subscriptions_soloTitle;
+
+  /// MONEY: paywall sheet: what the Couples plan includes. Product names (Pulse) stay.
+  ///
+  /// In en, this message translates to:
+  /// **'36 Questions, AI insights and sessions, Pulse history, more packs'**
+  String get subscriptions_couplesWhat;
+
+  /// MONEY: paywall sheet: one Couples plan covers both people. {couple} is the couple's chosen name.
+  ///
+  /// In en, this message translates to:
+  /// **'One plan covers {couple}'**
+  String subscriptions_couplesCovers(String couple);
+
+  /// MONEY: paywall sheet: what the Solo plan includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal reflections and your own Pulse history'**
+  String get subscriptions_soloWhat;
+
+  /// MONEY: paywall sheet: Solo is for one person; couple features need the Couples plan. {couple} is the couple's chosen name in a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you — {couple} features need Couples'**
+  String subscriptions_soloJustYou(String couple);
+
+  /// MONEY: paywall sheet: shown during the free month. {date} is when the free month ends.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on your free month until {date}. Subscribing now starts your plan today.'**
+  String subscriptions_trialLine(String date);
+
+  /// MONEY: paywall sheet: yearly price button. {price} is the store's formatted price.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / year'**
+  String subscriptions_annualPrice(String price);
+
+  /// MONEY: paywall sheet: monthly price button. {price} is the store's formatted price.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String subscriptions_monthlyPrice(String price);
+
+  /// MONEY: paywall sheet: the partner's plan already covers the couple. {name} is the partner's first name, {couple} the couple's chosen name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already covers {couple}.'**
+  String subscriptions_coveredBy(String name, String couple);
+
+  /// MONEY: paywall sheet: shown when upgrading from Solo to Couples; the remaining Solo time counts toward the new plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Solo time left counts toward it.'**
+  String get subscriptions_upgradeLine;
+
+  /// MONEY: paywall sheet: shown when purchases are not available in this app build.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans aren\'t available on this build.'**
+  String get subscriptions_unavailable;
+
+  /// MONEY: paywall and plan screen: the plans could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans couldn\'t load. Try again in a moment.'**
+  String get subscriptions_loadFailed;
+
+  /// Paywall sheet: button to reload the plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get subscriptions_retry;
+
+  /// MONEY: paywall sheet and plan screen: button that restores earlier store purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get subscriptions_restore;
+
+  /// Paywall sheet: link to the terms of use.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get subscriptions_terms;
+
+  /// Paywall sheet: link to the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get subscriptions_privacy;
+
+  /// MONEY: snackbar after a purchase succeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set.'**
+  String get subscriptions_purchased;
+
+  /// MONEY: snackbar after a purchase is waiting for the store to confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll unlock it as soon as the store confirms.'**
+  String get subscriptions_pending;
+
+  /// MONEY: paywall sheet: a purchase failed; tells the person a charge would still show up.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t go through. If you were charged, it will show here shortly.'**
+  String get subscriptions_failed;
+
+  /// MONEY: snackbar after earlier purchases were restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored.'**
+  String get subscriptions_restored;
+
+  /// MONEY: shown when restore finds no earlier purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases found for this account.'**
+  String get subscriptions_nothingToRestore;
+
+  /// MONEY: shown when restoring purchases failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore right now. Try again in a moment.'**
+  String get subscriptions_restoreFailed;
+
+  /// MONEY: paywall sheet: shown instead of prices when the person already has the Couples plan.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have Couples.'**
+  String get subscriptions_alreadyHaveCouples;
+
+  /// MONEY: paywall sheet: shown instead of prices when the person already has the Solo plan.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have Solo.'**
+  String get subscriptions_alreadyHaveSolo;
+
+  /// MONEY: paywall sheet: the person's other plan is billed by Google Play and cannot be replaced from here. {plan} is the plan name (Couples or Solo).
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} plan is billed by Google Play. Cancel it there so you don\'t pay for both.'**
+  String subscriptions_otherStorePlay(String plan);
+
+  /// MONEY: paywall sheet: the person's other plan is billed by the App Store and cannot be replaced from here. {plan} is the plan name (Couples or Solo).
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} plan is billed by the App Store. Cancel it there so you don\'t pay for both.'**
+  String subscriptions_otherStoreApple(String plan);
+
+  /// Plan name. Product name: stays "Couples" in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples'**
+  String get subscriptions_planCouples;
+
+  /// Plan name for the one-person plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo'**
+  String get subscriptions_planSolo;
+
+  /// Plan name when the person has no paid plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get subscriptions_planFree;
+
+  /// Product name on the small Plus badge. Stays "Plus" in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus'**
+  String get subscriptions_plusName;
+
+  /// Screen-reader label for the Plus badge next to a feature. {feature} is the feature's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}, Plus feature'**
+  String subscriptions_plusFeature(String feature);
+
+  /// Plus notice: default line shown where a feature needs Plus.
+  ///
+  /// In en, this message translates to:
+  /// **'This is part of Plus.'**
+  String get subscriptions_partOfPlus;
+
+  /// Plan screen: fallback name for the partner at the start of a sentence, when their name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get subscriptions_yourPartner;
+
+  /// Plan row: fallback name for the partner inside a sentence, when their name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'your partner'**
+  String get subscriptions_yourPartnerLower;
+
+  /// MONEY: settings row under Plan during the free month. {date} is when the free month ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples — free month until {date}'**
+  String subscriptions_rowTrial(String date);
+
+  /// MONEY: settings row under Plan when the partner's plan covers the person. {name} is the partner's first name or "your partner".
+  ///
+  /// In en, this message translates to:
+  /// **'Couples — covered by {name}'**
+  String subscriptions_rowCovered(String name);
+
+  /// MONEY: plan screen: the store could not take payment; the plan stays on while it retries.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s a problem with your payment. Your plan stays on while the store retries.'**
+  String get subscriptions_paymentProblem;
+
+  /// MONEY/LEGAL: plan screen: the partner's plan covers the couple, so the person's own is not needed; cancelling is in the store; no refund by Attune. {partner} is the partner's first name or "Your partner".
+  ///
+  /// In en, this message translates to:
+  /// **'{partner}\'s plan already covers {couple}, so yours isn\'t needed right now. Attune can\'t cancel it for you — you can in your store settings. The time already paid can\'t be refunded by Attune.'**
+  String subscriptions_redundant(String partner, String couple);
+
+  /// MONEY: plan screen: the partner's plan covers the couple.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner}\'s plan covers {couple}.'**
+  String subscriptions_partnerCovers(String partner, String couple);
+
+  /// MONEY: plan screen: heading of the person's own yearly plan. {plan} is the plan name.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} — yearly'**
+  String subscriptions_planYearly(String plan);
+
+  /// MONEY: plan screen: heading of the person's own monthly plan. {plan} is the plan name.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} — monthly'**
+  String subscriptions_planMonthly(String plan);
+
+  /// MONEY: plan screen: the plan renews automatically on this date.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String subscriptions_renewsOn(String date);
+
+  /// MONEY: plan screen: the plan will not renew and ends on this date.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String subscriptions_endsOn(String date);
+
+  /// MONEY: plan screen: a Couples plan with no partner linked; switching or cancelling is done in the store.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Couples plan is for two. You can switch to Solo or cancel in your store settings.'**
+  String get subscriptions_couplesForTwo;
+
+  /// MONEY: plan screen: the free month ends on this date.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free month runs until {date}.'**
+  String subscriptions_freeMonthUntil(String date);
+
+  /// MONEY: plan screen: the person has no paid plan.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on the free plan.'**
+  String get subscriptions_onFree;
+
+  /// MONEY: plan screen: the relationship is paused; the plan is still active.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused — your plan is still active.'**
+  String get subscriptions_paused;
+
+  /// Settings row title and plan screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get subscriptions_plan;
+
+  /// MONEY/LEGAL: shown when deleting the account: the store subscription continues until cancelled in the store. {plan} is the plan name.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account doesn\'t cancel your {plan} plan — the store keeps charging until you cancel it.'**
+  String subscriptions_deleteNotice(String plan);
+
+  /// Account deletion notice: button that opens the store's subscription page.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get subscriptions_manage;
+
+  /// Plan screen: button that opens the subscription page in Google Play.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage in Google Play'**
+  String get subscriptions_manageGooglePlay;
+
+  /// Plan screen: button that opens the subscription page in the App Store.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage in the App Store'**
+  String get subscriptions_manageAppStore;
+
+  /// Plan screen: button that opens the Solo plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Solo'**
+  String get subscriptions_switchToSolo;
+
+  /// Plan screen, plan notes and Plus notice: button that opens the plans sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get subscriptions_seePlans;
+
+  /// Plan screen: screen-reader label while the plan loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your plan'**
+  String get subscriptions_loadingPlan;
+
+  /// Paywall sheet: screen-reader label while the plans load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans'**
+  String get subscriptions_loadingPlans;
+
+  /// Plan note: button that opens the Solo plans.
+  ///
+  /// In en, this message translates to:
+  /// **'See Solo'**
+  String get subscriptions_seeSolo;
+
+  /// Plan note: button that opens the store's subscription page when the plan is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your plan'**
+  String get subscriptions_manageYourPlan;
+
+  /// Plan note: tooltip of the close button.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get subscriptions_dismiss;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

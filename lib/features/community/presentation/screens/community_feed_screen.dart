@@ -114,7 +114,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
       setState(() => _isLoading = false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.community_loadFailed(e))),
+          SnackBar(content: Text(AppLocalizations.of(context)!.community_loadFailed(e.toString()))),
         );
       }
     }
@@ -165,7 +165,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text(AppLocalizations.of(context)!.community_title),
+        title: Text(AppLocalizations.of(context)!.community_title),
         leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
         ),

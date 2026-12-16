@@ -1,6 +1,7 @@
 // Subscriptions phase 3, Task 4: the AI starts ask for Couples. A refused
 // start (HTTP 402) shows the Plus card, never an error; sessions already
 // open are not touched.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/ai_assistant/data/models/ai_session_model.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_session_error.dart';
@@ -197,7 +198,7 @@ void main() {
         withScreenUtil(
           UncontrolledProviderScope(
             container: container,
-            child: MaterialApp.router(
+            child: MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               routerConfig: GoRouter(
                 initialLocation: '/',
                 routes: [

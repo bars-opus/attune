@@ -1,6 +1,7 @@
 // Subscriptions phase 3, Task 4: Together's AI help (ideas for a free
 // window, Fill in on an event) asks for Couples; a server refusal opens the
 // paywall, never the error snackbar.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart'
     show planningChangeSignalProvider;
@@ -79,7 +80,7 @@ Future<void> _pump(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: Builder(
                   builder:

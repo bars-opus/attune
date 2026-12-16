@@ -44,7 +44,7 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.community_saveFailed(e))),
+          SnackBar(content: Text(AppLocalizations.of(context)!.community_saveFailed(e.toString()))),
         );
       }
     } finally {
@@ -89,12 +89,12 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text(l.community_reportTitle),
-        content: const Text(l.community_reportWhy),
+        title: Text(l.community_reportTitle),
+        content: Text(l.community_reportWhy),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(l.community_cancel),
+            child: Text(l.community_cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -109,11 +109,11 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
               )).future);
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text(l.community_reportThanks)),
+                  SnackBar(content: Text(l.community_reportThanks)),
                 );
               }
             },
-            child: const Text(l.community_reasonInappropriate),
+            child: Text(l.community_reasonInappropriate),
           ),
           TextButton(
             onPressed: () async {
@@ -128,11 +128,11 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
               )).future);
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text(AppLocalizations.of(context)!.community_reportThanks)),
+                  SnackBar(content: Text(AppLocalizations.of(context)!.community_reportThanks)),
                 );
               }
             },
-            child: const Text(l.community_reasonOffensive),
+            child: Text(l.community_reasonOffensive),
           ),
         ],
       ),
@@ -207,7 +207,7 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
                 onSelected: (value) {
                   if (value == 'report') _showReportDialog();
                 },
-                itemBuilder: (context) => const [
+                itemBuilder: (context) => [
                   GlassMenuItem(value: 'report', label: AppLocalizations.of(context)!.community_report),
                 ],
               ),

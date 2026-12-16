@@ -4,6 +4,9 @@
 import 'package:attune/features/pulse/data/my_pulse_history_repository.dart';
 import 'package:attune/features/pulse/presentation/screens/my_pulse_history_screen.dart';
 import 'package:attune/features/subscriptions/presentation/paywall_copy.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
@@ -14,6 +17,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
 import 'support/subscription_harness.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 Map<String, dynamic> _row(String week, int score, {String user = 'u-a'}) => {
   'user_id': user,
@@ -149,8 +155,8 @@ void main() {
       expect(find.byType(PlusChip), findsOneWidget);
       await t.tap(find.text('Your weeks'));
       await t.pumpAndSettle();
-      expect(find.text(paywallSoloTitle), findsOneWidget);
-      Navigator.of(t.element(find.text(paywallSoloTitle))).pop();
+      expect(find.text(paywallSoloTitle(_l10n)), findsOneWidget);
+      Navigator.of(t.element(find.text(paywallSoloTitle(_l10n)))).pop();
       await t.pumpAndSettle();
       expect(find.byType(MyPulseHistoryScreen), findsNothing);
     });

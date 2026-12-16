@@ -6780,7 +6780,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get community_report => 'Report';
 
   @override
-  String community_usedTimes(int count, String 1) {
+  String community_usedTimes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -6795,4 +6795,222 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get community_save => 'Save →';
+
+  @override
+  String get subscriptions_couplesTitle => 'Go deeper together';
+
+  @override
+  String get subscriptions_soloTitle => 'More for you';
+
+  @override
+  String get subscriptions_couplesWhat => '36 Questions, AI insights and sessions, Pulse history, more packs';
+
+  @override
+  String subscriptions_couplesCovers(String couple) {
+    return 'One plan covers $couple';
+  }
+
+  @override
+  String get subscriptions_soloWhat => 'Journal reflections and your own Pulse history';
+
+  @override
+  String subscriptions_soloJustYou(String couple) {
+    return 'Just for you — $couple features need Couples';
+  }
+
+  @override
+  String subscriptions_trialLine(String date) {
+    return 'You\'re on your free month until $date. Subscribing now starts your plan today.';
+  }
+
+  @override
+  String subscriptions_annualPrice(String price) {
+    return '$price / year';
+  }
+
+  @override
+  String subscriptions_monthlyPrice(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String subscriptions_coveredBy(String name, String couple) {
+    return '$name already covers $couple.';
+  }
+
+  @override
+  String get subscriptions_upgradeLine => 'Your Solo time left counts toward it.';
+
+  @override
+  String get subscriptions_unavailable => 'Plans aren\'t available on this build.';
+
+  @override
+  String get subscriptions_loadFailed => 'Plans couldn\'t load. Try again in a moment.';
+
+  @override
+  String get subscriptions_retry => 'Try again';
+
+  @override
+  String get subscriptions_restore => 'Restore purchases';
+
+  @override
+  String get subscriptions_terms => 'Terms';
+
+  @override
+  String get subscriptions_privacy => 'Privacy';
+
+  @override
+  String get subscriptions_purchased => 'You\'re all set.';
+
+  @override
+  String get subscriptions_pending => 'We\'ll unlock it as soon as the store confirms.';
+
+  @override
+  String get subscriptions_failed => 'That didn\'t go through. If you were charged, it will show here shortly.';
+
+  @override
+  String get subscriptions_restored => 'Restored.';
+
+  @override
+  String get subscriptions_nothingToRestore => 'No purchases found for this account.';
+
+  @override
+  String get subscriptions_restoreFailed => 'Couldn\'t restore right now. Try again in a moment.';
+
+  @override
+  String get subscriptions_alreadyHaveCouples => 'You already have Couples.';
+
+  @override
+  String get subscriptions_alreadyHaveSolo => 'You already have Solo.';
+
+  @override
+  String subscriptions_otherStorePlay(String plan) {
+    return 'Your $plan plan is billed by Google Play. Cancel it there so you don\'t pay for both.';
+  }
+
+  @override
+  String subscriptions_otherStoreApple(String plan) {
+    return 'Your $plan plan is billed by the App Store. Cancel it there so you don\'t pay for both.';
+  }
+
+  @override
+  String get subscriptions_planCouples => 'Couples';
+
+  @override
+  String get subscriptions_planSolo => 'Solo';
+
+  @override
+  String get subscriptions_planFree => 'Free';
+
+  @override
+  String get subscriptions_plusName => 'Plus';
+
+  @override
+  String subscriptions_plusFeature(String feature) {
+    return '$feature, Plus feature';
+  }
+
+  @override
+  String get subscriptions_partOfPlus => 'This is part of Plus.';
+
+  @override
+  String get subscriptions_yourPartner => 'Your partner';
+
+  @override
+  String get subscriptions_yourPartnerLower => 'your partner';
+
+  @override
+  String subscriptions_rowTrial(String date) {
+    return 'Couples — free month until $date';
+  }
+
+  @override
+  String subscriptions_rowCovered(String name) {
+    return 'Couples — covered by $name';
+  }
+
+  @override
+  String get subscriptions_paymentProblem => 'There\'s a problem with your payment. Your plan stays on while the store retries.';
+
+  @override
+  String subscriptions_redundant(String partner, String couple) {
+    return '$partner\'s plan already covers $couple, so yours isn\'t needed right now. Attune can\'t cancel it for you — you can in your store settings. The time already paid can\'t be refunded by Attune.';
+  }
+
+  @override
+  String subscriptions_partnerCovers(String partner, String couple) {
+    return '$partner\'s plan covers $couple.';
+  }
+
+  @override
+  String subscriptions_planYearly(String plan) {
+    return '$plan — yearly';
+  }
+
+  @override
+  String subscriptions_planMonthly(String plan) {
+    return '$plan — monthly';
+  }
+
+  @override
+  String subscriptions_renewsOn(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String subscriptions_endsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get subscriptions_couplesForTwo => 'Your Couples plan is for two. You can switch to Solo or cancel in your store settings.';
+
+  @override
+  String subscriptions_freeMonthUntil(String date) {
+    return 'Your free month runs until $date.';
+  }
+
+  @override
+  String get subscriptions_onFree => 'You\'re on the free plan.';
+
+  @override
+  String get subscriptions_paused => 'Paused — your plan is still active.';
+
+  @override
+  String get subscriptions_plan => 'Plan';
+
+  @override
+  String subscriptions_deleteNotice(String plan) {
+    return 'Deleting your account doesn\'t cancel your $plan plan — the store keeps charging until you cancel it.';
+  }
+
+  @override
+  String get subscriptions_manage => 'Manage subscription';
+
+  @override
+  String get subscriptions_manageGooglePlay => 'Manage in Google Play';
+
+  @override
+  String get subscriptions_manageAppStore => 'Manage in the App Store';
+
+  @override
+  String get subscriptions_switchToSolo => 'Switch to Solo';
+
+  @override
+  String get subscriptions_seePlans => 'See plans';
+
+  @override
+  String get subscriptions_loadingPlan => 'Loading your plan';
+
+  @override
+  String get subscriptions_loadingPlans => 'Loading plans';
+
+  @override
+  String get subscriptions_seeSolo => 'See Solo';
+
+  @override
+  String get subscriptions_manageYourPlan => 'Manage your plan';
+
+  @override
+  String get subscriptions_dismiss => 'Dismiss';
 }
