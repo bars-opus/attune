@@ -6380,347 +6380,347 @@ class AppLocalizationsEs extends AppLocalizations {
   String get partnerTicks_see => 'Ver';
 
   @override
-  String get quietStates_title => 'Quiet for a while';
+  String get quietStates_title => 'Un tiempo en calma';
 
   @override
-  String get quietStates_comingSoon => 'Coming soon';
+  String get quietStates_comingSoon => 'Próximamente';
 
   @override
-  String get quietStates_intro => 'For a while, Attune stops celebrating: no sparkles, no goal notices, a plainer daily summary and no On this day. It ends on its own after 14 days. Only you can see this.';
+  String get quietStates_intro => 'Durante un tiempo, Attune deja de celebrar: sin destellos, sin avisos de metas, un resumen diario más sencillo y sin «Un día como hoy». Termina solo a los 14 días. Solo tú puedes verlo.';
 
   @override
-  String get quietStates_hardTime => 'Having a hard time';
+  String get quietStates_hardTime => 'Estoy pasando un momento difícil';
 
   @override
-  String get quietStates_loss => 'Going through a loss';
+  String get quietStates_loss => 'Estoy pasando por una pérdida';
 
   @override
   String quietStates_until(String date) {
-    return 'Until $date';
+    return 'Hasta el $date';
   }
 
   @override
-  String get quietStates_endNow => 'End now';
+  String get quietStates_endNow => 'Terminar ahora';
 
   @override
-  String get quietStates_changeFailed => 'Couldn\'t change it. Try again.';
+  String get quietStates_changeFailed => 'No se pudo cambiar. Inténtalo de nuevo.';
 
   @override
-  String get quietStates_sendFailed => 'Couldn\'t send it. Try again.';
+  String get quietStates_sendFailed => 'No se pudo enviar. Inténtalo de nuevo.';
 
   @override
-  String get quietStates_offerCanSend => 'Want to let them know? You can send this, once:';
+  String get quietStates_offerCanSend => '¿Quieres avisar? Puedes enviar esto, una sola vez:';
 
   @override
-  String get quietStates_offerCannotSend => 'If you want to, you could tell them:';
+  String get quietStates_offerCannotSend => 'Si quieres, podrías decirle:';
 
   @override
-  String get quietStates_line => 'I\'m in a heavy patch. I may be quieter; it isn\'t about you.';
+  String get quietStates_line => 'Estoy en una etapa pesada. Puede que se me oiga menos; no tiene que ver contigo.';
 
   @override
-  String get quietStates_send => 'Send';
+  String get quietStates_send => 'Enviar';
 
   @override
-  String get quietStates_notNow => 'Not now';
+  String get quietStates_notNow => 'Ahora no';
 
   @override
-  String get hiddenPeriods_title => 'Hide a period';
+  String get hiddenPeriods_title => 'Ocultar un periodo';
 
   @override
-  String get hiddenPeriods_intro => 'Dates you hide never come back on On this day or as memory prompts, for you only. Your moments stay where they are.';
+  String get hiddenPeriods_intro => 'Las fechas que ocultes nunca vuelven en «Un día como hoy» ni como sugerencias de recuerdos, solo para ti. Tus momentos se quedan donde están.';
 
   @override
-  String get hiddenPeriods_loadFailed => 'Couldn\'t load your hidden periods. Check your connection and try again.';
+  String get hiddenPeriods_loadFailed => 'No se pudieron cargar tus periodos ocultos. Revisa tu conexión e inténtalo de nuevo.';
 
   @override
-  String get hiddenPeriods_tryAgain => 'Try again';
+  String get hiddenPeriods_tryAgain => 'Intentar de nuevo';
 
   @override
-  String get hiddenPeriods_loading => 'Loading your hidden periods';
+  String get hiddenPeriods_loading => 'Cargando tus periodos ocultos';
 
   @override
   String hiddenPeriods_range(String start, String end) {
-    return '$start to $end';
+    return '$start a $end';
   }
 
   @override
-  String get hiddenPeriods_showAgain => 'Show again';
+  String get hiddenPeriods_showAgain => 'Mostrar de nuevo';
 
   @override
-  String get hiddenPeriods_add => 'Add a period';
+  String get hiddenPeriods_add => 'Añadir un periodo';
 
   @override
-  String get dataExport_title => 'Download my data';
+  String get dataExport_title => 'Descargar mis datos';
 
   @override
-  String get dataExport_intro => 'A copy of what\'s yours: your messages and the photos you shared, plans, calendar, stories, check-ins, journal, quiz answers, and the insights and readouts Attune showed you. Never anything about safety, and never the behind-the-scenes analysis of your chats.';
+  String get dataExport_intro => 'Una copia de lo que es tuyo: tus mensajes y las fotos que compartiste, planes, calendario, historias, check-ins, diario, respuestas de cuestionarios, y las ideas y lecturas que Attune te mostró. Nunca nada sobre seguridad, y nunca el análisis de tus chats que se hace entre bastidores.';
 
   @override
-  String get dataExport_privateTitle => 'Keep it somewhere private';
+  String get dataExport_privateTitle => 'Guárdala en un lugar privado';
 
   @override
-  String get dataExport_privateBody => 'The download holds your journal, check-ins and messages. Save it where only you can open it, not on a shared device or folder.';
+  String get dataExport_privateBody => 'La descarga contiene tu diario, tus check-ins y tus mensajes. Guárdala donde solo tú puedas abrirla, no en un dispositivo ni en una carpeta compartidos.';
 
   @override
-  String get dataExport_download => 'Download';
+  String get dataExport_download => 'Descargar';
 
   @override
   String dataExport_downloadPart(int part, int total) {
-    return 'Download part $part of $total';
+    return 'Descargar la parte $part de $total';
   }
 
   @override
   String dataExport_earlierReady(String date) {
-    return 'Your earlier download is ready until $date.';
+    return 'Tu descarga anterior está lista hasta el $date.';
   }
 
   @override
-  String get dataExport_loading => 'Loading your data';
+  String get dataExport_loading => 'Cargando tus datos';
 
   @override
-  String get dataExport_checkFailed => 'Couldn\'t check your download. Check your connection and try again.';
+  String get dataExport_checkFailed => 'No se pudo comprobar tu descarga. Revisa tu conexión e inténtalo de nuevo.';
 
   @override
-  String get dataExport_tryAgain => 'Try again';
+  String get dataExport_tryAgain => 'Intentar de nuevo';
 
   @override
-  String get dataExport_gettingReady => 'Getting it ready… you can leave this screen.';
+  String get dataExport_gettingReady => 'Preparándola… puedes salir de esta pantalla.';
 
   @override
   String dataExport_readyUntil(String date) {
-    return 'Ready until $date.';
+    return 'Lista hasta el $date.';
   }
 
   @override
   String dataExport_askAfter(String when) {
-    return 'You can ask for a new one after $when.';
+    return 'Puedes pedir una nueva después de $when.';
   }
 
   @override
-  String get dataExport_prepareNew => 'Prepare a new one';
+  String get dataExport_prepareNew => 'Preparar una nueva';
 
   @override
   String dataExport_failedTryAfter(String when) {
-    return 'Couldn\'t prepare it. You can try again after $when.';
+    return 'No se pudo preparar. Podrás intentarlo de nuevo después de $when.';
   }
 
   @override
-  String get dataExport_failedTryNow => 'Couldn\'t prepare it. Try again.';
+  String get dataExport_failedTryNow => 'No se pudo preparar. Inténtalo de nuevo.';
 
   @override
-  String get dataExport_expired => 'Your last download has expired.';
+  String get dataExport_expired => 'Tu última descarga ha caducado.';
 
   @override
-  String get dataExport_prepare => 'Prepare my download';
+  String get dataExport_prepare => 'Preparar mi descarga';
 
   @override
-  String get dataExport_openFailed => 'Couldn\'t open the download. Try again.';
+  String get dataExport_openFailed => 'No se pudo abrir la descarga. Inténtalo de nuevo.';
 
   @override
-  String get account_devicesTitle => 'Where you\'re signed in';
+  String get account_devicesTitle => 'Dónde tienes la sesión iniciada';
 
   @override
-  String get account_signOutOthersTitle => 'Sign out all other devices?';
+  String get account_signOutOthersTitle => '¿Cerrar la sesión en todos los demás dispositivos?';
 
   @override
-  String get account_signOutOthersMessage => 'Every other phone signed in to your account will be signed out. It can take up to an hour for another phone to notice.';
+  String get account_signOutOthersMessage => 'Se cerrará la sesión en todos los demás teléfonos con tu cuenta. Puede tardar hasta una hora en que otro teléfono lo note.';
 
   @override
-  String get account_signOutOthersConfirm => 'Sign out others';
+  String get account_signOutOthersConfirm => 'Cerrar otras sesiones';
 
   @override
-  String get account_signedOutOthers => 'Other devices are signed out.';
+  String get account_signedOutOthers => 'Se cerró la sesión en los demás dispositivos.';
 
   @override
-  String get account_signOutOthersFailed => 'Couldn\'t sign out other devices. Try again.';
+  String get account_signOutOthersFailed => 'No se pudo cerrar la sesión en los demás dispositivos. Inténtalo de nuevo.';
 
   @override
-  String get account_devicesLoading => 'Loading your devices';
+  String get account_devicesLoading => 'Cargando tus dispositivos';
 
   @override
-  String get account_devicesLoadFailed => 'Couldn\'t load your devices';
+  String get account_devicesLoadFailed => 'No se pudieron cargar tus dispositivos';
 
   @override
-  String get account_devicesLoadFailedHint => 'Try again in a moment.';
+  String get account_devicesLoadFailedHint => 'Inténtalo de nuevo en un momento.';
 
   @override
-  String get account_devicesWarning => 'Phones you no longer use stay here until you sign them out.';
+  String get account_devicesWarning => 'Los teléfonos que ya no usas se quedan aquí hasta que cierres su sesión.';
 
   @override
-  String get account_unnamedDevice => 'Unnamed device';
+  String get account_unnamedDevice => 'Dispositivo sin nombre';
 
   @override
   String account_deviceThisPhone(String device) {
-    return '$device · This phone';
+    return '$device · Este teléfono';
   }
 
   @override
   String account_deviceSignedIn(String date) {
-    return 'Signed in $date';
+    return 'Sesión iniciada el $date';
   }
 
   @override
   String account_deviceLastActive(String date) {
-    return 'Last active $date';
+    return 'Última actividad: $date';
   }
 
   @override
-  String get account_onlyThisPhone => 'Only this phone is signed in.';
+  String get account_onlyThisPhone => 'Solo este teléfono tiene la sesión iniciada.';
 
   @override
-  String get account_signOutOthers => 'Sign out all other devices';
+  String get account_signOutOthers => 'Cerrar sesión en todos los demás dispositivos';
 
   @override
-  String get account_noticeReviewTitle => 'Review where you\'re signed in';
+  String get account_noticeReviewTitle => 'Revisa dónde tienes la sesión iniciada';
 
   @override
-  String get account_noticeReviewBody => 'You can now see the phones on your account and sign out any you don\'t use.';
+  String get account_noticeReviewBody => 'Ahora puedes ver los teléfonos con tu cuenta y cerrar la sesión de los que no uses.';
 
   @override
   String account_noticeNewDevice(String device, String date) {
-    return 'A new device signed in to your account: $device, $date. Not you? Review your devices.';
+    return 'Un dispositivo nuevo inició sesión en tu cuenta: $device, $date. ¿No fuiste tú? Revisa tus dispositivos.';
   }
 
   @override
-  String get account_noticeDismiss => 'Dismiss';
+  String get account_noticeDismiss => 'Descartar';
 
   @override
-  String get account_noticeReview => 'Review';
+  String get account_noticeReview => 'Revisar';
 
   @override
-  String get relationships_endTitle => 'End your shared space?';
+  String get relationships_endTitle => '¿Terminar su espacio compartido?';
 
   @override
-  String get relationships_endMessage => 'You\'ll both be able to read your chat for 30 days, then it closes. Stories close for both of you now. You can download yours from Download my data in those 30 days, and delete them there any time. If you seal your side, that ends at once: download first if you want a copy. Closed chats are deleted after 12 months. Your partner won\'t get a notification; they\'ll see it the next time they open Attune.';
+  String get relationships_endMessage => 'Los dos podrán leer su chat durante 30 días y después se cierra. Las historias se cierran ahora para los dos. Puedes descargar las tuyas desde «Descargar mis datos» durante esos 30 días, y eliminarlas allí cuando quieras. Si sellas tu parte, eso termina de inmediato: descarga antes si quieres una copia. Los chats cerrados se eliminan a los 12 meses. Tu pareja no recibirá una notificación; lo verá la próxima vez que abra Attune.';
 
   @override
-  String get relationships_endConfirm => 'End';
+  String get relationships_endConfirm => 'Terminar';
 
   @override
-  String get relationships_endFailed => 'Could not end this relationship. Please try again.';
+  String get relationships_endFailed => 'No se pudo terminar esta relación. Inténtalo de nuevo.';
 
   @override
-  String get relationships_endedSnack => 'Relationship ended.';
+  String get relationships_endedSnack => 'Relación terminada.';
 
   @override
-  String get relationships_pauseTitle => 'Pause your shared space?';
+  String get relationships_pauseTitle => '¿Pausar su espacio compartido?';
 
   @override
-  String get relationships_pauseMessage => 'Chat becomes read-only for both of you and nothing new is shared. Stories and the story calendar are hidden for both of you until you resume. Either of you can resume or end it within 30 days. Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool end; other games wait. Your partner won\'t get a notification.';
+  String get relationships_pauseMessage => 'El chat pasa a ser de solo lectura para los dos y no se comparte nada nuevo. Las historias y el calendario de historias se ocultan para los dos hasta que reanuden. Cualquiera de los dos puede reanudar o terminar en un plazo de 30 días. Paint Ball, Word Hunt, Snakes and Ladders, Chess y Pool terminan; los demás juegos esperan. Tu pareja no recibirá una notificación.';
 
   @override
-  String get relationships_pauseConfirm => 'Pause';
+  String get relationships_pauseConfirm => 'Pausar';
 
   @override
-  String get relationships_pauseFailed => 'Couldn\'t pause. Please try again.';
+  String get relationships_pauseFailed => 'No se pudo pausar. Inténtalo de nuevo.';
 
   @override
-  String get relationships_pausedSnack => 'Paused.';
+  String get relationships_pausedSnack => 'En pausa.';
 
   @override
-  String get relationships_resumeTitle => 'Resume your shared space?';
+  String get relationships_resumeTitle => '¿Reanudar su espacio compartido?';
 
   @override
-  String get relationships_resumeMessage => 'Chat opens again for both of you, and stories come back. Your partner won\'t get a notification.';
+  String get relationships_resumeMessage => 'El chat vuelve a abrirse para los dos y las historias regresan. Tu pareja no recibirá una notificación.';
 
   @override
-  String get relationships_resumeConfirm => 'Resume';
+  String get relationships_resumeConfirm => 'Reanudar';
 
   @override
-  String get relationships_resumeFailed => 'Couldn\'t resume. Please try again.';
+  String get relationships_resumeFailed => 'No se pudo reanudar. Inténtalo de nuevo.';
 
   @override
-  String get relationships_resumedSnack => 'Resumed.';
+  String get relationships_resumedSnack => 'Reanudado.';
 
   @override
-  String get relationships_alreadyChanged => 'This shared space has already changed. Reopen Chat to see the latest.';
+  String get relationships_alreadyChanged => 'Este espacio compartido ya cambió. Vuelve a abrir Chat para ver lo más reciente.';
 
   @override
-  String get relationships_couldntDoThat => 'Couldn\'t do that. Please try again.';
+  String get relationships_couldntDoThat => 'No se pudo hacer. Inténtalo de nuevo.';
 
   @override
   String relationships_pausedDaysLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Chat is read-only. $count days left to decide.',
-      one: 'Chat is read-only. 1 day left to decide.',
-      zero: 'Chat is read-only. Less than a day left to decide.',
+      other: 'El chat es de solo lectura. Quedan $count días para decidir.',
+      one: 'El chat es de solo lectura. Queda 1 día para decidir.',
+      zero: 'El chat es de solo lectura. Queda menos de un día para decidir.',
     );
     return '$_temp0';
   }
 
   @override
-  String get relationships_sealTitle => 'Seal your side now?';
+  String get relationships_sealTitle => '¿Sellar ahora tu parte?';
 
   @override
-  String get relationships_sealMessage => 'Your chat closes for you now. It can\'t be opened again. Download what you shared first: Settings → Download my data.';
+  String get relationships_sealMessage => 'Tu chat se cierra para ti ahora. No se puede volver a abrir. Descarga antes lo que compartieron: Ajustes → Descargar mis datos.';
 
   @override
-  String get relationships_sealConfirm => 'Seal';
+  String get relationships_sealConfirm => 'Sellar';
 
   @override
-  String get relationships_endedTitle => 'Your shared space has ended';
+  String get relationships_endedTitle => 'Su espacio compartido ha terminado';
 
   @override
-  String get relationships_closedBody => 'Your chat has closed. It is deleted 12 months from now.';
+  String get relationships_closedBody => 'Tu chat se ha cerrado. Se eliminará dentro de 12 meses.';
 
   @override
-  String get relationships_endedShort => 'Your shared space has ended.';
+  String get relationships_endedShort => 'Su espacio compartido ha terminado.';
 
   @override
-  String get relationships_pausedTitle => 'Your shared space is paused';
+  String get relationships_pausedTitle => 'Su espacio compartido está en pausa';
 
   @override
   String relationships_endedReadUntil(String date) {
-    return 'You can read your chat until $date. After that it closes, and 12 months later it is deleted.';
+    return 'Puedes leer tu chat hasta el $date. Después se cierra, y 12 meses más tarde se elimina.';
   }
 
   @override
-  String get relationships_readChat => 'Read our chat';
+  String get relationships_readChat => 'Leer nuestro chat';
 
   @override
-  String get relationships_downloadShared => 'Download what we shared';
+  String get relationships_downloadShared => 'Descargar lo que compartimos';
 
   @override
-  String get relationships_sealMySide => 'Seal my side now';
+  String get relationships_sealMySide => 'Sellar mi parte ahora';
 
   @override
   String relationships_endedByPartnerNamed(String name) {
-    return '$name has ended your shared space.';
+    return '$name terminó su espacio compartido.';
   }
 
   @override
-  String get relationships_endedByPartnerUnnamed => 'Your partner has ended your shared space.';
+  String get relationships_endedByPartnerUnnamed => 'Tu pareja terminó su espacio compartido.';
 
   @override
   String relationships_endedSheetBody(String date) {
-    return 'For 30 days you can read what you shared. After $date it closes, and 12 months later it is deleted.';
+    return 'Durante 30 días puedes leer lo que compartieron. Después del $date se cierra, y 12 meses más tarde se elimina.';
   }
 
   @override
-  String get relationships_healingButton => 'Healing from a breakup?';
+  String get relationships_healingButton => '¿Sanar tras una ruptura?';
 
   @override
-  String get relationships_supportButton => 'Support resources';
+  String get relationships_supportButton => 'Recursos de apoyo';
 
   @override
-  String get relationships_endedSheetClose => 'Close';
+  String get relationships_endedSheetClose => 'Cerrar';
 
   @override
-  String get coupleProfile_togetherLoadFailed => 'Your time together couldn\'t load. Try again in a moment.';
+  String get coupleProfile_togetherLoadFailed => 'No se pudo cargar su tiempo juntos. Inténtalo de nuevo en un momento.';
 
   @override
-  String get coupleProfile_togetherEmpty => 'Add when you got together, and your time together shows here.';
+  String get coupleProfile_togetherEmpty => 'Añade cuándo empezaron, y aquí aparecerá su tiempo juntos.';
 
   @override
-  String get coupleProfile_togetherAdd => 'Add when you got together';
+  String get coupleProfile_togetherAdd => 'Añadir cuándo empezaron';
 
   @override
-  String get coupleProfile_daysTogetherTitle => 'Days together';
+  String get coupleProfile_daysTogetherTitle => 'Días juntos';
 
   @override
-  String get coupleProfile_anniversaryToday => 'Anniversary today';
+  String get coupleProfile_anniversaryToday => 'Hoy es su aniversario';
 
   @override
   String coupleProfile_anniversaryIn(int count) {
@@ -6730,43 +6730,43 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days to anniversary',
-      one: '1 day to anniversary',
+      other: '$countString días para el aniversario',
+      one: '1 día para el aniversario',
     );
     return '$_temp0';
   }
 
   @override
-  String get coupleProfile_addTheDay => 'Add the day';
+  String get coupleProfile_addTheDay => 'Añadir el día';
 
   @override
-  String get coupleProfile_stripToday => 'Today';
+  String get coupleProfile_stripToday => 'Hoy';
 
   @override
   String coupleProfile_stripDay(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'Day $countString';
+    return 'Día $countString';
   }
 
   @override
-  String get coupleProfile_stripFirstDay => 'The day you got together';
+  String get coupleProfile_stripFirstDay => 'El día en que empezaron';
 
   @override
   String coupleProfile_stripAnniversary(String ordinal, int count) {
-    return 'Your $ordinal anniversary';
+    return 'Tu $count.º aniversario';
   }
 
   @override
-  String get coupleProfile_stripTomorrow => 'Tomorrow';
+  String get coupleProfile_stripTomorrow => 'Mañana';
 
   @override
   String coupleProfile_stripInDays(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'In $countString days';
+    return 'Dentro de $countString días';
   }
 
   @override
@@ -6782,8 +6782,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days together',
-      one: '1 day together',
+      other: '$countString días juntos',
+      one: '1 día juntos',
     );
     return '$_temp0';
   }
@@ -6793,32 +6793,32 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days to your anniversary',
-      one: '1 day to your anniversary',
+      other: '$count días para su aniversario',
+      one: '1 día para su aniversario',
     );
     return '$_temp0';
   }
 
   @override
-  String get coupleProfile_stripHint => 'Opens the day';
+  String get coupleProfile_stripHint => 'Abre el día';
 
   @override
-  String get coupleProfile_heartsLabel => 'Hearts';
+  String get coupleProfile_heartsLabel => 'Corazones';
 
   @override
-  String get coupleProfile_heartsHint => 'Play again';
+  String get coupleProfile_heartsHint => 'Reproducir de nuevo';
 
   @override
-  String get coupleProfile_unitDays => 'Days';
+  String get coupleProfile_unitDays => 'Días';
 
   @override
-  String get coupleProfile_unitHours => 'Hours';
+  String get coupleProfile_unitHours => 'Horas';
 
   @override
-  String get coupleProfile_unitMinutes => 'Minutes';
+  String get coupleProfile_unitMinutes => 'Minutos';
 
   @override
-  String get coupleProfile_unitSeconds => 'Seconds';
+  String get coupleProfile_unitSeconds => 'Segundos';
 
   @override
   String coupleProfile_semanticsDays(int count) {
@@ -6828,8 +6828,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days',
-      one: '1 day',
+      other: '$countString días',
+      one: '1 día',
     );
     return '$_temp0';
   }
@@ -6842,8 +6842,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString hours',
-      one: '1 hour',
+      other: '$countString horas',
+      one: '1 hora',
     );
     return '$_temp0';
   }
@@ -6856,8 +6856,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString minutes',
-      one: '1 minute',
+      other: '$countString minutos',
+      one: '1 minuto',
     );
     return '$_temp0';
   }
@@ -6870,45 +6870,45 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString seconds',
-      one: '1 second',
+      other: '$countString segundos',
+      one: '1 segundo',
     );
     return '$_temp0';
   }
 
   @override
-  String get coupleProfile_loveNote1 => 'Every day you chose each other is in these numbers.';
+  String get coupleProfile_loveNote1 => 'Cada día que se eligieron está en estos números.';
 
   @override
-  String get coupleProfile_loveNote2 => 'The small moments add up to something big. Here\'s yours.';
+  String get coupleProfile_loveNote2 => 'Los pequeños momentos suman algo grande. Aquí está el suyo.';
 
   @override
-  String get coupleProfile_loveNote3 => 'Every second here is one you spent side by side.';
+  String get coupleProfile_loveNote3 => 'Cada segundo aquí lo pasaron lado a lado.';
 
   @override
-  String get coupleProfile_loveNote4 => 'You\'ve built something only the two of you know.';
+  String get coupleProfile_loveNote4 => 'Han construido algo que solo ustedes dos conocen.';
 
   @override
-  String get coupleProfile_loveNote5 => 'Here\'s to the ordinary days that made you two.';
+  String get coupleProfile_loveNote5 => 'Por los días normales que los hicieron ser ustedes dos.';
 
   @override
-  String get coupleProfile_loveNote6 => 'Love grows in the little things you do for each other.';
+  String get coupleProfile_loveNote6 => 'El amor crece en las pequeñas cosas que hacen el uno por el otro.';
 
   @override
-  String get coupleProfile_loveNote7 => 'Every laugh, every hard day, every hello: all of it counts.';
+  String get coupleProfile_loveNote7 => 'Cada risa, cada día difícil, cada hola: todo cuenta.';
 
   @override
-  String get coupleProfile_loveNote8 => 'Time together is the best gift you\'ve given each other.';
+  String get coupleProfile_loveNote8 => 'El tiempo juntos es el mejor regalo que se han dado.';
 
   @override
-  String get coupleProfile_loveNote9 => 'Keep choosing each other, one day at a time.';
+  String get coupleProfile_loveNote9 => 'Sigan eligiéndose, un día a la vez.';
 
   @override
-  String get coupleProfile_loveNote10 => 'Your story is still being written, one second at a time.';
+  String get coupleProfile_loveNote10 => 'Su historia sigue escribiéndose, un segundo a la vez.';
 
   @override
-  String get coupleProfile_loveNote11 => 'What you share took time. It shows.';
+  String get coupleProfile_loveNote11 => 'Lo que comparten llevó tiempo. Se nota.';
 
   @override
-  String get coupleProfile_loveNote12 => 'Love isn\'t counted in days, but every one of these mattered.';
+  String get coupleProfile_loveNote12 => 'El amor no se cuenta en días, pero cada uno de ellos importó.';
 }
