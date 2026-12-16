@@ -1,5 +1,20 @@
 ## ATTUNE — TRUTH OR DARE GAME SPECIFICATION (UPDATED v1.1)
 
+> **Superseded in part (2026-12-13):** the envelope game in
+> `docs/superpowers/specs/2026-12-13-truth-or-dare-envelopes-design.md`
+> replaces this document for turn order (whoever accepted goes first),
+> the choice (the player picks the Truth or Dare envelope; no random type,
+> no face-down card flip), the dare (Done, then the partner confirms Yes or
+> Not yet) and the skip (the one-a-game swap is removed). Where they
+> conflict, the spec wins.
+>
+> **As built 2026-12-14:** approving a dare (Yes) shows the same tick a
+> sent answer gets, with "Done", once the confirm has gone through (after
+> the paper is crumpled and thrown). Every tick (Send it, Done, Yes) sits
+> where the tapped button is or was, never over the paper or the screen's
+> middle; its word goes above the badge when the button is at the foot of
+> the screen. Not yet, a failed confirm and Reduce Motion show no tick.
+
 **Version:** 1.1 (updated after grill review)  
 **Created:** June 2026  
 **Last updated:** June 2026  

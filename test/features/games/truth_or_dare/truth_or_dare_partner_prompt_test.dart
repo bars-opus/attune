@@ -1,17 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -200,33 +199,7 @@ void main() {
     });
     tearDown(() => calls.close());
 
-    testWidgets('a swap to the partner\'s truth names no question id', (
-      tester,
-    ) async {
-      await pumpTruthOrDareScreen(tester, (
-        build: () => dareOnRound(),
-        overrides: () => roundOverrides(calls, repository: repository),
-        then: null,
-      ));
-      await tester.tap(find.text('Swap this for a truth'));
-      await tester.pumpAndSettle();
-
-      expect(calls.swaps, hasLength(1));
-      expect(calls.swaps.single.values, {
-        'question_id': null,
-        'chosen_type': 'truth',
-        'is_skip': true,
-        'skip_replaced_type': 'dare',
-        'is_custom': true,
-        // The prompt itself, and the dare it replaced (final review, F5).
-        'custom_question_data': jsonEncode({
-          ...truthOrDarePartnerPrompt()['custom_question_data'] as Map,
-          'swapped_from_question_id': 'q-r3',
-        }),
-      });
-    });
-
-    testWidgets('through the router: the card lands on the partner\'s '
+    testWidgets('through the router: the envelope opens on the partner\'s '
         'prompt, the round is saved, and the prompt says who wrote it', (
       tester,
     ) async {
@@ -267,9 +240,9 @@ void main() {
           reduceMotion: true,
           overrides: [
             ...roundOverrides(calls, repository: repository),
-            // Round 3 of user-a's game: user-a is up, no card drawn yet.
+            // Round 2 of user-a's game: user-a is up, no envelope chosen.
             truthOrDareSessionProvider.overrideWith(
-              (_, __) async => truthOrDareSession(),
+              (_, __) async => truthOrDareSession(currentRound: 2),
             ),
             truthOrDareSessionRoundsProvider.overrideWith(
               (_, __) async => saved,
@@ -281,22 +254,16 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(CardFlipScreen), findsOneWidget);
+      expect(find.byType(TruthOrDarePlayerTurnScreen), findsOneWidget);
 
-      final card = find.descendant(
-        of: find.byType(CardFlipScreen),
-        matching: find.byType(GameTile),
-      );
-      expect(card, findsOneWidget);
-      await tester.tap(card);
+      final envelope = find.byKey(const Key('tod-envelope-truth'));
+      expect(envelope, findsOneWidget);
+      await tester.tap(envelope);
       await tester.pumpAndSettle();
 
       expect(inserted, hasLength(1));
-      expect(
-        find.text('The card could not be turned. Try again.'),
-        findsNothing,
-      );
-      expect(find.byType(TruthRevealScreen), findsOneWidget);
+      expect(find.text('Your envelope could not be opened.'), findsNothing);
+      expect(find.byType(TextField), findsOneWidget);
       expect(
         find.text('What is one thing about me you would never change?'),
         findsOneWidget,

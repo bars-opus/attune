@@ -27,8 +27,8 @@ const _gamesRoutes = <String, String>{
   'customTruthOrDareList': '/customTruthOrDareList',
   'customTruthOrDareCreate': '/customTruthOrDareCreate',
   'truthOrDareHistory': '/truthOrDareHistory',
-  'truthReveal': '/truthReveal',
-  'dareReveal': '/dareReveal',
+  // The envelope game (2026-12-13) removed /truthReveal and /dareReveal on
+  // purpose: the reveal now happens inside the session screen.
   'thirtySixQuestions': '/thirtySixQuestions',
   'thirtySixJourneyOverview': '/thirtySixJourneyOverview',
   'thirtySixSession': '/thirtySixSession',
@@ -46,6 +46,9 @@ const _gamesRoutes = <String, String>{
   'paintBallHistory': '/games/paint-ball/history/:relationshipId',
   'paintBallKnockout': '/games/paint-ball/knockout/:sessionId',
   'snakesGame': '/games/snakes/:relationshipId',
+  'chessGame': '/games/chess/:relationshipId',
+  // Pool's session route (eight-ball Task 25), added on purpose.
+  'poolGame': '/games/pool/:relationshipId',
   'constellationPrototype': '/games/constellation/prototype',
   'dotsBoxesPrototype': '/games/dots-and-boxes/prototype',
   'wordHuntGame': '/games/word-hunt/:relationshipId',
@@ -79,10 +82,6 @@ const _gamesRouteSource = <String, String>{
       '9b58ce629efa0ddeed170909bd727f7e0c3ec736fc0cf15a32da4df0d1459aad',
   'truthOrDareHistory':
       'a3f7409a75fbb15561bd40be4510d6c52bc58f89bb25cabccb3da5e8ae62aa6b',
-  'truthReveal':
-      '45d17c5d7f4fbbb859e1a746c5d9539fb60d930d19a804a3e7b092f621cd18e9',
-  'dareReveal':
-      'c33a89652fca6aa9d775f869186600ba2204e5ad3ac922183abe4cff0ea4a54d',
   'thirtySixQuestions':
       '8e1f3cfb9cabf7efcaca84752f9f97374d984c194ca764bf0a68b771ec3235d3',
   'thirtySixJourneyOverview':
@@ -116,6 +115,10 @@ const _gamesRouteSource = <String, String>{
       '0a8bcd3e350234f4a150ae6e8a485518d0e9691a01b1249b1dcc8b9983534815',
   'snakesGame':
       'a9182569b4ac717dc67abd741781219aa7f1c34e243af3098355ae1898a4de2a',
+  'chessGame':
+      'be9f5f6431042f57864fe02e0920f3f5a658e3fe2e1e179b6fd30540aec66da7',
+  'poolGame':
+      'c63b2d7b73bf199b8c72ae6b2c84308567981ae58515a39d7684d739af949f11',
   'constellationPrototype':
       '1505763b07ead71898bafe408e956043d7f986ed7bd9740e3ba7bffe22fd90d2',
   'dotsBoxesPrototype':

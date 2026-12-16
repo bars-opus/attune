@@ -138,7 +138,9 @@ class MessageInfoScreen extends StatelessWidget {
     // Delivered/read only mean something for a message the viewer SENT —
     // there is no "delivered to you" concept for your own inbox, and this
     // app never tracked it for the other direction.
-    if (message.isMine) {
+    // A location request shows neither (send location phase 3): not
+    // answering looks the same as not seeing it.
+    if (message.isMine && !message.isLocationRequest) {
       if (message.deliveredAt != null) {
         rows.add(
           _InfoRow(

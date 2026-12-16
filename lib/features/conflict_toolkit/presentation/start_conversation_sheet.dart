@@ -9,11 +9,11 @@ Future<String?> showStartConversationSheet(BuildContext context) =>
     showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
+      // 750 tall (owner 2026-12-16); the keyboard's room is kept inside
+      // the scroll, so a field can always scroll up above it.
       builder:
-          (context) => Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.viewInsetsOf(context).bottom,
-            ),
+          (context) => SizedBox(
+            height: 750.h,
             child: const StartConversationSheet(),
           ),
     );
@@ -69,9 +69,16 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final preview = _text;
-    return SafeArea(
+    // A tap outside a field puts the keyboard away (owner 2026-12-16).
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: SafeArea(
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(Spacing.lg.w),
+        padding: EdgeInsets.all(Spacing.lg.w).copyWith(
+          bottom: Spacing.lg.w + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,6 +121,7 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
           ],
         ),
       ),
+    ),
     );
   }
 }

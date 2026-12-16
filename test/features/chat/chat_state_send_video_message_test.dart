@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/features/chat/domain/services/chat_blurhash.dart';
 import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
 import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
@@ -11,6 +12,7 @@ import 'package:file/local.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -256,7 +258,7 @@ void main() {
 
       final loaded = container.read(chatControllerProvider(conversation));
       expect(loaded.messages.single.id, 'recent-video');
-      expect(ChatPosterPrewarmer.readyPosterPathFor(posterKey), posterPath);
+      expect(ChatPosterPrewarmer.readyPathFor(posterKey), posterPath);
     },
   );
 
@@ -388,6 +390,60 @@ void main() {
       expect(repo.sendCallCount, 1);
     });
 
+    test('a video carries its poster\'s preview code; a view-once one '
+        'never does (owner 2026-12-12)', () async {
+      final repo = FakeChatRepository(currentUserId: userId);
+      final b = await boot(repo);
+      final videoPath = await writeFile('hash.mp4');
+      final posterPath = p.join(tempDir.path, 'hash_poster.png');
+      File(posterPath).writeAsBytesSync(
+        img.encodePng(img.Image(width: 40, height: 30)..clear(img.ColorRgb8(200, 80, 40))),
+      );
+
+      await b.controller.sendVideoMessage(
+        localPath: videoPath,
+        durationMs: 4200,
+        thumbnailLocalPath: posterPath,
+        width: 1280,
+        height: 720,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      // Its own files: the first send's staging is cleaned once it lands.
+      final oncePoster = p.join(tempDir.path, 'once_poster.png');
+      File(oncePoster).writeAsBytesSync(File(posterPath).existsSync()
+          ? File(posterPath).readAsBytesSync()
+          : img.encodePng(img.Image(width: 40, height: 30)));
+      await b.controller.sendEphemeralVideoMessage(
+        localPath: await writeFile('once.mp4'),
+        durationMs: 4200,
+        thumbnailLocalPath: oncePoster,
+        width: 1280,
+        height: 720,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+
+      expect(repo.sentBlurhashes, hasLength(2));
+      expect(ChatBlurhash.isValid(repo.sentBlurhashes.first ?? ''), isTrue);
+      expect(repo.sentBlurhashes.last, isNull, reason: 'view-once');
+    });
+
+    test('a poster that is not a picture still sends, with no code', () async {
+      final repo = FakeChatRepository(currentUserId: userId);
+      final b = await boot(repo);
+
+      await b.controller.sendVideoMessage(
+        localPath: await writeFile('nohash.mp4'),
+        durationMs: 4200,
+        thumbnailLocalPath: await writeFile('nohash_poster.jpg'),
+        width: 1280,
+        height: 720,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+
+      expect(repo.sendCallCount, 1);
+      expect(repo.sentBlurhashes, [null]);
+    });
+
     test('thumbnail upload failure (2nd intent) is non-fatal: send still '
         'completes with a null mediaThumbnailKey', () async {
       final repo = FakeChatRepository(currentUserId: userId)
@@ -469,7 +525,7 @@ void main() {
         expect(message.localThumbnailPath, cachedPosterPath);
         expect(File(cachedPosterPath).existsSync(), isTrue);
         expect(
-          ChatPosterPrewarmer.readyPosterPathFor(message.mediaThumbnailKey),
+          ChatPosterPrewarmer.readyPathFor(message.mediaThumbnailKey),
           cachedPosterPath,
         );
       },

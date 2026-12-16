@@ -15,6 +15,11 @@
 
 ---
 
+
+> **As built 2026-12-14, the question laid down.** 36 Questions has its own deal, not the other games' (owner: share the plumbing, give each game its own feel). As a question screen opens, the card (`ThirtySixLaidDown` around `ThirtySixQuestionCard`) comes in like a letter set on the table: from 28pt below, turned about 2°, a touch small, fading in, then settling flat over 680ms on an ease-out with no bounce. Nothing else on the screen moves. Once an answer or a skip has gone, the old card is set aside: a copy (`showThirtySixCardLeaving`, on the app's top overlay because the game shows the next screen as soon as the write lands) lifts away from where it lay, up and a little left, turning a touch and fading over 560ms, while the next screen comes in under it. Never on a write that failed or was refused. Neither plays under reduced motion. The tutorial bubble sits under the answer box, and a tap outside the box puts the keyboard away.
+
+> **As built 2026-12-13, answer ahead** (spec `docs/superpowers/specs/2026-12-13-thirty-six-answer-ahead-design.md`, migration `20270113100600_thirty_six_answer_ahead.sql`). A player answers at their own pace: the waiting screen offers **Next question** whenever another question is open. Each round still reveals on its own as soon as both have answered. The server records each player's reveals seen (`thirty_six_reveals_seen`, `mark_thirty_six_reveal_seen`, `thirty_six_play_state` — round ids and a count, never answer text); a revealed round the player has not seen opens first, one at a time in question order, before their next question. The landing page and the chat card say "n answers to read". Rounds revealed before the migration count as seen. Skips are unchanged: a question cannot be skipped once the partner has answered it.
+
 ## HOW TO USE THIS DOCUMENT
 
 This spec defines the **36 Questions Journey** — a 3-chapter, 36-question intimacy experience.  

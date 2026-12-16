@@ -2,6 +2,7 @@
 // the /games/ prefix, and no older Games route takes either path.
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
+import 'package:attune/app/text_scale_policy.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
 import 'package:attune/features/games/platform/shell/games_hub_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -54,9 +55,51 @@ void main() {
     // Positive controls: the older three-segment routes still resolve to
     // themselves.
     expect(_routeAt(router, '/games/snakes/abc'), _named('snakesGame'));
+    expect(_routeAt(router, '/games/chess/abc'), _named('chessGame'));
     expect(_routeAt(router, '/games/word-hunt/abc'), _named('wordHuntGame'));
     // The hub is two segments; no older /games/:something takes it.
     expect(_routeAt(router, '/games/hub'), _named('gamesHub'));
+  });
+
+  test('the chess route is a Games route: text kept at 1.0 (chess Task 16)',
+      () {
+    final router = createAppRouter(RoutingNotifier());
+    addTearDown(router.dispose);
+    expect(
+      router.namedLocation(
+        'chessGame',
+        pathParameters: {'relationshipId': 'abc'},
+        queryParameters: {'session': 's1'},
+      ),
+      '/games/chess/abc?session=s1',
+    );
+    // By the '/games/' prefix, as Snakes' route.
+    expect(TextScalePolicy.keepsDefaultSize('/games/chess/abc'), isTrue);
+    expect(
+      TextScalePolicy.capFor(cap: 1.3, topLocation: '/games/chess/abc'),
+      TextScalePolicy.offCap,
+    );
+    expect(TextScalePolicy.offCap, 1.0);
+  });
+
+  test('the pool route is a Games route: text kept at 1.0 (eight-ball '
+      'Task 25)', () {
+    final router = createAppRouter(RoutingNotifier());
+    addTearDown(router.dispose);
+    expect(_routeAt(router, '/games/pool/abc'), _named('poolGame'));
+    expect(
+      router.namedLocation(
+        'poolGame',
+        pathParameters: {'relationshipId': 'abc'},
+        queryParameters: {'session': 's1'},
+      ),
+      '/games/pool/abc?session=s1',
+    );
+    expect(TextScalePolicy.keepsDefaultSize('/games/pool/abc'), isTrue);
+    expect(
+      TextScalePolicy.capFor(cap: 1.3, topLocation: '/games/pool/abc'),
+      TextScalePolicy.offCap,
+    );
   });
 
   testWidgets('the routes build the hub, and the landing page for the type '

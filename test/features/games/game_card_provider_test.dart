@@ -137,6 +137,56 @@ void main() {
     );
   });
 
+  test('a This or That card reads the play state', () {
+    final source =
+        File(
+          'lib/features/games/presentation/providers/game_card_provider.dart',
+        ).readAsStringSync();
+    expect(source.contains("'this_or_that_play_state'"), isTrue);
+  });
+
+  test('withThisOrThatPlayState reads counts, lock-in and the reveal', () {
+    final state = GameCardState.fromRow({
+      'game_type': 'this_or_that',
+      'status': 'completed',
+      'total_rounds': 10,
+    });
+    final read = state.withThisOrThatPlayState({
+      'my_answered_count': 10,
+      'partner_answered_count': 9,
+      'my_locked_at': '2026-12-13T09:00:00Z',
+      'partner_locked_at': null,
+      'my_reveal_seen_at': null,
+    });
+    expect(read.answeredCount, 10);
+    expect(read.partnerAnsweredCount, 9);
+    expect(read.viewerLockedIn, isTrue);
+    expect(read.revealUnseen, isTrue);
+    expect(read.totalRounds, 10);
+
+    final seen = state.withThisOrThatPlayState({
+      'my_answered_count': 10,
+      'partner_answered_count': 10,
+      'my_locked_at': '2026-12-13T09:00:00Z',
+      'partner_locked_at': '2026-12-13T10:00:00Z',
+      'my_reveal_seen_at': '2026-12-13T11:00:00Z',
+    });
+    expect(seen.revealUnseen, isFalse);
+  });
+
+  test('a 36 Questions card reads the answers waiting to be read', () {
+    final source =
+        File(
+          'lib/features/games/presentation/providers/game_card_provider.dart',
+        ).readAsStringSync();
+    expect(source.contains("'thirty_six_play_state'"), isTrue);
+    final read = GameCardState.fromRow({
+      'game_type': '36_questions',
+      'status': 'active',
+    }).withThirtySixPlayState({'seen_round_ids': [], 'unseen_reveals': 3});
+    expect(read.unseenReveals, 3);
+  });
+
   test('the card watches rounds, not only the session', () {
     // Answering writes to game_session_rounds; the game_sessions row does
     // not change. Streaming only the session meant the card computed its

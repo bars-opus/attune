@@ -3,7 +3,10 @@ import 'dart:io';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/domain/services/chat_media_cache.dart';
+import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.dart';
 import 'package:attune/features/chat/presentation/widgets/resolved_media_url.dart';
 import 'package:attune/features/chat/presentation/widgets/video_message_player.dart';
 import 'package:flutter/material.dart';
@@ -132,7 +135,7 @@ class _FullScreenVideo extends ConsumerWidget {
                 key: ValueKey(message.clientMessageId),
                 messageId: message.clientMessageId,
                 videoUrl: playableLocalPath,
-                thumbnailUrl: message.signedThumbnailUrl,
+                thumbnailUrl: viewerPosterSource(message),
                 durationMs: message.mediaDurationMs ?? 0,
                 width: message.mediaWidth ?? 16,
                 height: message.mediaHeight ?? 9,
@@ -142,7 +145,7 @@ class _FullScreenVideo extends ConsumerWidget {
               : ResolvedMediaUrl(
                 signedMediaUrl: message.signedMediaUrl,
                 mediaKey: message.mediaKey,
-                loading: const CircularProgressIndicator(color: Colors.white),
+                loading: _VideoPosterBackdrop(message: message),
                 error: const _VideoViewerError(),
                 retryLabel: "Video didn't load. Tap to retry",
                 builder: (context, url) {
@@ -153,7 +156,7 @@ class _FullScreenVideo extends ConsumerWidget {
                     key: ValueKey(message.clientMessageId),
                     messageId: message.clientMessageId,
                     videoUrl: source,
-                    thumbnailUrl: message.signedThumbnailUrl,
+                    thumbnailUrl: viewerPosterSource(message),
                     durationMs: message.mediaDurationMs ?? 0,
                     width: message.mediaWidth ?? 16,
                     height: message.mediaHeight ?? 9,
@@ -168,6 +171,7 @@ class _FullScreenVideo extends ConsumerWidget {
                     return player(url);
                   }
                   return _CachedVideo(
+                    message: message,
                     mediaKey: mediaKey,
                     url: url,
                     relationshipId: message.relationshipId,
@@ -185,12 +189,14 @@ class _FullScreenVideo extends ConsumerWidget {
 /// real progress ring instead of a buffering spinner.
 class _CachedVideo extends ConsumerStatefulWidget {
   const _CachedVideo({
+    required this.message,
     required this.mediaKey,
     required this.url,
     required this.relationshipId,
     required this.messageIds,
     required this.builder,
   });
+  final Message message;
   final String mediaKey;
   final String url;
 
@@ -262,18 +268,22 @@ class _CachedVideoState extends ConsumerState<_CachedVideo> {
             path == widget.url ? null : _streamInstead,
           );
         }
-        return Semantics(
-          label: 'Downloading video',
-          child: SizedBox(
-            width: 56,
-            height: 56,
-            child: CircularProgressIndicator(
-              key: const ValueKey('video_download_ring'),
-              // Before the first byte count: indeterminate, or a still arc
-              // under reduce motion.
-              value: _progress ?? (reduceMotionOf(context) ? 0.75 : null),
-              color: Colors.white,
-              backgroundColor: Colors.white24,
+        // The ring over the video's own poster, like WhatsApp.
+        return _VideoPosterBackdrop(
+          message: widget.message,
+          overlay: Semantics(
+            label: 'Downloading video',
+            child: SizedBox(
+              width: 56,
+              height: 56,
+              child: CircularProgressIndicator(
+                key: const ValueKey('video_download_ring'),
+                // Before the first byte count: indeterminate, or a still
+                // arc under reduce motion.
+                value: _progress ?? (reduceMotionOf(context) ? 0.75 : null),
+                color: Colors.white,
+                backgroundColor: Colors.white24,
+              ),
             ),
           ),
         );
@@ -301,6 +311,58 @@ class _VideoViewerError extends StatelessWidget {
         Icons.broken_image_outlined,
         color: Colors.white54,
         size: 64,
+      ),
+    );
+  }
+}
+
+/// Where the player draws its poster from before the first frame: the
+/// poster file on this phone, then its disk-cached copy, and only then the
+/// signed link (owner 2026-12-12: nothing re-downloads that is already here).
+@visibleForTesting
+String? viewerPosterSource(Message message) {
+  final own = message.localThumbnailPath;
+  if (own != null && own.isNotEmpty && File(own).existsSync()) return own;
+  final cached = ChatPosterPrewarmer.readyPathFor(message.mediaThumbnailKey);
+  if (cached != null) return cached;
+  return message.signedThumbnailUrl;
+}
+
+/// The video's poster while the video itself is on its way: the chat
+/// bubble's own picture (from this phone first), else its blur, in the
+/// video's shape. Never a bare spinner on black (owner 2026-12-12).
+class _VideoPosterBackdrop extends StatelessWidget {
+  const _VideoPosterBackdrop({required this.message, this.overlay});
+
+  final Message message;
+  final Widget? overlay;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = message.mediaWidth;
+    final h = message.mediaHeight;
+    final aspect = w != null && h != null && w > 0 && h > 0 ? w / h : 9 / 16;
+    return Center(
+      child: AspectRatio(
+        aspectRatio: aspect,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ChatCachedPicture(
+              mediaKey: message.mediaThumbnailKey,
+              localPath: message.localThumbnailPath,
+              signedUrl: message.signedThumbnailUrl,
+              fit: BoxFit.cover,
+              retryOnTap: false,
+              placeholder: ChatBlurPlaceholder(
+                blurHash: message.mediaBlurhash,
+                fallback: const SizedBox.shrink(),
+              ),
+              error: const SizedBox.shrink(),
+            ),
+            if (overlay != null) Center(child: overlay),
+          ],
+        ),
       ),
     );
   }

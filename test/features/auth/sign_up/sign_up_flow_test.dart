@@ -212,6 +212,21 @@ void main() {
     expect(SignUpDraftStore.readFrom(h.prefs, _now), isNull);
   });
 
+  // Owner 2026-12-15: Back from the name step keeps the path chosen on
+  // Welcome.
+  testWidgets('Back from the name step returns the chosen path to Welcome', (
+    tester,
+  ) async {
+    final h = await pumpFlowScreen(
+      tester,
+      () => const SignUpFlow(entry: SignUpEntry.newAccount, path: AppPath.dating),
+      overrides: _deps(FakeCodeSender(), FakeSignUpAuth(), FakeAccountGateway()),
+    );
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(h.landedAt, '/welcome?path=dating');
+  });
+
   testWidgets('under 18 at A2 opens X1 and nothing is sent', (tester) async {
     final sender = FakeCodeSender();
     final gateway = FakeAccountGateway();

@@ -68,6 +68,8 @@ class TruthOrDareEndScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final pickText = mostInterestingPick['text']?.toString().trim();
     final pickAnswer = mostInterestingPick['answer']?.toString().trim();
+    // A confirmed dare: who did it ("You" or the partner's name).
+    final dareBy = mostInterestingPick['dareBy']?.toString().trim();
     // On the backdrop, which is still the game's red on a short screen:
     // white, where nothing else reads.
     const tallyStyle = TextStyle(
@@ -108,7 +110,13 @@ class TruthOrDareEndScreen extends StatelessWidget {
           ),
           if (pickText != null && pickText.isNotEmpty) ...[
             const SizedBox(height: 24),
-            _PickTile(text: pickText, answer: pickAnswer),
+            _PickTile(
+              text: pickText,
+              answer:
+                  dareBy != null && dareBy.isNotEmpty
+                      ? '$dareBy did the dare'
+                      : pickAnswer,
+            ),
           ],
         ],
       ),

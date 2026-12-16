@@ -40,8 +40,18 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const {});
-    expect(find.text('Pausing, ending and your space'), findsOneWidget);
-    expect(find.text('Your privacy and data'), findsOneWidget);
+    // Built lazily: scroll to each (one more topic, Chess, moved them down).
+    for (final title in const [
+      'Your privacy and data',
+      'Pausing, ending and your space',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        400,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text(title), findsOneWidget);
+    }
     expect(find.text('In a hard moment'), findsNothing);
     expect(find.text('Quiet for a while'), findsNothing);
     expect(find.text('Your map'), findsNothing);

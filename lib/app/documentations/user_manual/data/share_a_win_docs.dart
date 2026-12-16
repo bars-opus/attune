@@ -42,14 +42,14 @@ class ShareAWinDocs implements DocumentationModule {
           title: 'Where to find it',
           numberPrefix: '1',
           content:
-              'In Chat, tap the heart at the top to open Quick actions and choose "Share a win", or tap + in Planning → Calendar and choose "Share a win". Write what happened in a few words and, if you like, add a note.',
+              'In Chat, tap the heart at the top, then Quick actions, and choose "Share a win"; or tap + in Planning → Calendar and choose "Share a win". Write what happened in a few words and, if you like, add a note.',
         ),
         ManualContent(
           id: 'win_partner',
           title: 'What your partner sees',
           numberPrefix: '2',
           content:
-              'For three days, your partner sees a card on their Together screen: "{your name} shared a win" with a suggestion to ask you about it. They can open Chat with a ready-to-edit question or put the card aside. There is no push notification.',
+              'The win also appears in your chat with a small trophy, and under it your partner can tap "What was the best part?" to start a reply they can edit. For three days, they also see a card on their Together screen: "{your name} shared a win". There is no push notification.',
         ),
         ManualContent(
           id: 'win_moment',

@@ -74,21 +74,22 @@ DO $$
 DECLARE s public.planning_starter_templates; v_it jsonb; v_rel uuid := pg_temp.couple('it2'); v_cat uuid; v_tpl uuid := pg_temp.id('it2 tpl');
 BEGIN
   SELECT * INTO s FROM public.planning_starter_templates WHERE seed_key = 'trips';
-  PERFORM pg_temp.want('trips version', s.version::text, '4');
+  -- v5 (20270110101100) only adds Trip contacts.
+  PERFORM pg_temp.want('trips version', s.version::text, '5');
   SELECT b INTO v_it FROM jsonb_array_elements(s.blocks) b WHERE b ->> 'type' = 'table';
   PERFORM pg_temp.want('group_by', v_it -> 'payload' ->> 'group_by', 'c4');
   PERFORM pg_temp.want('columns', (v_it -> 'payload' -> 'columns')::text,
     '[{"key": "c4", "type": "date", "label": "Day"}, {"key": "c1", "hint": "Beach, then dinner", "type": "text", "label": "Plan"}, {"key": "c2", "hint": "Old town", "type": "text", "label": "Where"}, {"key": "c3", "type": "money", "label": "Cost"}]');
   PERFORM pg_temp.want('other blocks', (SELECT jsonb_agg(b ORDER BY o) FROM jsonb_array_elements(s.blocks) WITH ORDINALITY x(b, o)
                                         WHERE b ->> 'type' <> 'table')::text,
-    (SELECT jsonb_agg(b ORDER BY o) FROM jsonb_array_elements('[{"type":"photo","payload":{"title":"Cover"}},{"type":"date_poll","payload":{"title":"Pick dates"}},{"type":"countdown","payload":{}},{"type":"place","payload":{"title":"Destination"}},{"type":"budget","payload":{}},{"type":"expenses","items":[{"text":"Flights"},{"text":"Stay"}],"payload":{}},{"type":"link","payload":{"label":"Places to stay"}},{"type":"checklist","items":[{"text":"Passports"},{"text":"Chargers"},{"text":"Toiletries"}],"payload":{"title":"Packing"}},{"type":"text","payload":{"delta":[{"insert":"Notes"},{"insert":"\n","attributes":{"header":2}},{"insert":"\n"}]}}]'::jsonb) WITH ORDINALITY x(b, o))::text);
-  PERFORM pg_temp.want('position kept', (SELECT o::text FROM jsonb_array_elements(s.blocks) WITH ORDINALITY x(b, o) WHERE b ->> 'type' = 'table'), '8');
+    (SELECT jsonb_agg(b ORDER BY o) FROM jsonb_array_elements('[{"type":"photo","payload":{"title":"Cover"}},{"type":"date_poll","payload":{"title":"Pick dates"}},{"type":"countdown","payload":{}},{"type":"place","payload":{"title":"Destination"}},{"type":"budget","payload":{}},{"type":"expenses","items":[{"text":"Flights"},{"text":"Stay"}],"payload":{}},{"type":"link","payload":{"label":"Places to stay"}},{"type":"contacts","payload":{"title":"Trip contacts"}},{"type":"checklist","items":[{"text":"Passports"},{"text":"Chargers"},{"text":"Toiletries"}],"payload":{"title":"Packing"}},{"type":"text","payload":{"delta":[{"insert":"Notes"},{"insert":"\n","attributes":{"header":2}},{"insert":"\n"}]}}]'::jsonb) WITH ORDINALITY x(b, o))::text);
+  PERFORM pg_temp.want('position kept', (SELECT o::text FROM jsonb_array_elements(s.blocks) WITH ORDINALITY x(b, o) WHERE b ->> 'type' = 'table'), '9');
   -- An unedited v3 template re-seeds to v4.
   v_cat := pg_temp.cat(v_rel, 'it2 cat', 'trips');
   INSERT INTO public.planning_entries (id, relationship_id, category_id, is_template, seed_version, title)
   VALUES (v_tpl, v_rel, v_cat, true, 3, 'Trip');
   PERFORM public.planning_v2_ensure_starters(v_rel);
-  PERFORM pg_temp.want('reseeded', (SELECT seed_version::text FROM public.planning_entries WHERE id = v_tpl), '4');
+  PERFORM pg_temp.want('reseeded', (SELECT seed_version::text FROM public.planning_entries WHERE id = v_tpl), '5');
   PERFORM pg_temp.want('reseeded grouped', (SELECT payload ->> 'group_by' FROM public.planning_blocks
     WHERE entry_id = v_tpl AND block_type = 'table' AND deleted_at IS NULL), 'c4');
   -- The flag.

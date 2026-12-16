@@ -210,20 +210,30 @@ class _AnimatedRollingCounterState extends State<AnimatedRollingCounter>
     final paddedOld = oldChars.reversed.toList();
     final paddedNew = newChars.reversed.toList();
     bool isDigit(String c) => int.tryParse(c) != null;
+    // Every plain character (prefix, sign, ".", "K", suffix) sits in the
+    // same fixed slot as a rolling digit, so all of them are centred alike.
+    // As bare text at the style's own line height they sat a little off the
+    // digits (owner 2026-12-12). Not baseline alignment: counters are
+    // measured inside IntrinsicWidth, which cannot ask a slot for a dry
+    // baseline.
+    Widget plain(String text) => SizedBox(
+      height: _RollingDigit.slotHeight(style),
+      child: Center(child: Text(text, style: style)),
+    );
 
     final children = <Widget>[];
     if (widget.prefix.isNotEmpty) {
-      children.add(Text(widget.prefix, style: style));
+      children.add(plain(widget.prefix));
     }
     if (widget.format == null && widget.count < 0) {
-      children.add(Text('-', style: style));
+      children.add(plain('-'));
     }
     for (var i = width - 1; i >= 0; i--) {
       final newChar = i < paddedNew.length ? paddedNew[i] : null;
       final oldChar = i < paddedOld.length ? paddedOld[i] : null;
       if (newChar == null) continue;
       if (!isDigit(newChar)) {
-        children.add(Text(newChar, style: style));
+        children.add(plain(newChar));
         continue;
       }
       children.add(
@@ -242,7 +252,7 @@ class _AnimatedRollingCounterState extends State<AnimatedRollingCounter>
       );
     }
     if (widget.suffix.isNotEmpty) {
-      children.add(Text(widget.suffix, style: style));
+      children.add(plain(widget.suffix));
     }
 
     return Row(
@@ -274,6 +284,9 @@ class _RollingDigit extends StatefulWidget {
   final TextStyle style;
   final Duration duration;
   final Curve curve;
+
+  /// The fixed height every character of a digit row sits in.
+  static double slotHeight(TextStyle style) => (style.fontSize ?? 24) * 1.2;
 
   @override
   State<_RollingDigit> createState() => _RollingDigitState();
@@ -322,7 +335,7 @@ class _RollingDigitState extends State<_RollingDigit>
     // Stack/SizedBox in the animating branch centers its glyph slightly
     // differently than a bare Text does and every digit that isn't mid-roll
     // reads as vertically offset from the ones that are (or just settled).
-    final height = (widget.style.fontSize ?? 24) * 1.2;
+    final height = _RollingDigit.slotHeight(widget.style);
 
     if (oldDigit == null || oldDigit == widget.newDigit) {
       return SizedBox(

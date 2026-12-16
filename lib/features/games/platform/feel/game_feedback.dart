@@ -47,6 +47,56 @@ enum GameEvent {
 
   /// A token went down a snake.
   slide,
+
+  /// An envelope's seal cracked and its flap lifted.
+  unseal,
+
+  /// A folded paper slid out of its envelope.
+  paperOut,
+
+  /// A folded paper opened.
+  unfold,
+
+  /// A pen wrote a few strokes. Fired again and again while it writes:
+  /// heard, never felt.
+  write,
+
+  /// A paper was balled up and thrown out.
+  crumple,
+
+  /// A guess that was not it: Word Hunt's dragged letters shake their head.
+  wrong,
+
+  /// The word was found: Word Hunt's letters hop.
+  found,
+
+  /// A chess piece went to an empty square.
+  pieceMove,
+
+  /// A chess piece took another.
+  capture,
+
+  /// A king castled: the king and the rook moved together.
+  castle,
+
+  /// A king was put in check. Fired a moment after the move's own sound.
+  check,
+
+  /// Pool: the cue's tip struck the cue ball.
+  cueStrike,
+
+  /// Pool: two balls met gently.
+  ballClick,
+
+  /// Pool: two balls met hard.
+  ballClickHard,
+
+  /// Pool: a ball reached a cushion. Heard, never felt (a break would be a
+  /// rattle).
+  railHit,
+
+  /// Pool: a ball dropped into a pocket.
+  pocketDrop,
 }
 
 class GameFeedback {
@@ -69,6 +119,22 @@ class GameFeedback {
     GameEvent.step: AppSound.gameStep,
     GameEvent.climb: AppSound.gameLadder,
     GameEvent.slide: AppSound.gameSnake,
+    GameEvent.unseal: AppSound.gameEnvelopeOpen,
+    GameEvent.paperOut: AppSound.gamePaperSlide,
+    GameEvent.unfold: AppSound.gamePaperUnfold,
+    GameEvent.write: AppSound.gamePenWrite,
+    GameEvent.crumple: AppSound.gamePaperCrumple,
+    GameEvent.wrong: AppSound.gameWordWrong,
+    GameEvent.found: AppSound.gameWordFound,
+    GameEvent.pieceMove: AppSound.gameChessMove,
+    GameEvent.capture: AppSound.gameChessCapture,
+    GameEvent.castle: AppSound.gameChessCastle,
+    GameEvent.check: AppSound.gameChessCheck,
+    GameEvent.cueStrike: AppSound.gamePoolCue,
+    GameEvent.ballClick: AppSound.gamePoolClickSoft,
+    GameEvent.ballClickHard: AppSound.gamePoolClickHard,
+    GameEvent.railHit: AppSound.gamePoolRail,
+    GameEvent.pocketDrop: AppSound.gamePoolPocket,
   };
 
   void fire(GameEvent event) {
@@ -81,23 +147,58 @@ class GameFeedback {
 
     final haptics = _ref.read(hapticsProvider);
     switch (event) {
+      case GameEvent.write:
+      case GameEvent.railHit:
+        // Repeats while the pen moves, or a break's balls hit the cushions:
+        // a buzz for each would be a rattle.
+        return;
       case GameEvent.tap:
       case GameEvent.flip:
       case GameEvent.step:
+      case GameEvent.paperOut:
         haptics.selection();
       case GameEvent.place:
       case GameEvent.reveal:
       case GameEvent.turn:
       case GameEvent.truth:
       case GameEvent.climb:
+      case GameEvent.unseal:
+      case GameEvent.unfold:
+      case GameEvent.crumple:
+      case GameEvent.pieceMove:
+      case GameEvent.castle:
+      case GameEvent.cueStrike:
+      case GameEvent.ballClick:
+      case GameEvent.ballClickHard:
         haptics.light();
       case GameEvent.match:
       case GameEvent.complete:
       case GameEvent.dare:
       case GameEvent.roll:
       case GameEvent.slide:
+      case GameEvent.wrong:
+      case GameEvent.found:
+      case GameEvent.capture:
+      case GameEvent.check:
+      case GameEvent.pocketDrop:
         haptics.medium();
     }
+  }
+
+  /// [event]'s clip alone, never felt; follows the Sound switch. For a
+  /// game that chooses its own haptics and spaces them out (Pool's
+  /// PoolFeel).
+  void play(GameEvent event) {
+    if (!_ref.read(gamePrefsProvider).sound) return;
+    _ref.read(soundServiceProvider).play(sounds[event]!);
+  }
+
+  /// A tap felt, never heard: light, or [medium]; follows the Vibration
+  /// switch.
+  void buzz({bool medium = false}) {
+    if (!_ref.read(gamePrefsProvider).haptics) return;
+    final haptics = _ref.read(hapticsProvider);
+    medium ? haptics.medium() : haptics.light();
   }
 
   /// One step of something continuous under a finger: a letter crossed, a

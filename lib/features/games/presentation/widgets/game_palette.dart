@@ -1,3 +1,4 @@
+import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:flutter/material.dart';
 
 /// A colour identity per game, used by its tile, its icon and its rows.
@@ -129,6 +130,24 @@ class GamePalette {
       end: Color(0xFFB88A1E),
       glow: Color(0xFF6FCB84),
       onTile: Color(0xFF06220E),
+    ),
+
+    // Chess: the board's own teal (GameColors.chess), light into deep —
+    // calm, for a game played a move at a time.
+    'chess': GamePalette(
+      start: Color(0xFF6FD6E0),
+      end: GameColors.chess,
+      glow: Color(0xFF4CC3CF),
+      onTile: Color(0xFF021E22),
+    ),
+
+    // Pool: the rail's brass (GameColors.pool), light into deep — warm,
+    // like the lamp over the table.
+    'pool': GamePalette(
+      start: Color(0xFFE8C06A),
+      end: GameColors.pool,
+      glow: Color(0xFFD9A443),
+      onTile: Color(0xFF2A1A02),
     ),
 
     // Word Hunt: the grid, the found word. Bright lime — quick and sharp,

@@ -58,7 +58,7 @@ class RelationshipLifecycleDocs implements DocumentationModule {
             'Nothing new is shared — no reactions, places, ticks or "here now" signals.',
             'Pending notifications and reminders for your space stop.',
             'Calendar links keep working until the space ends.',
-            'Paint Ball, Word Hunt and Snakes and Ladders end; other games wait.',
+            'Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool end; other games wait.',
           ],
         ),
         ManualContent(

@@ -415,7 +415,11 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
     if (_busy) return;
     switch (_step) {
       case SignUpStepId.name:
-        _leave();
+        // Welcome keeps the path chosen (owner 2026-12-15).
+        final path = widget.path;
+        widget.backTo == null && path != null
+            ? context.go('${RouteNames.welcome}?path=${path.name}')
+            : _leave();
       case SignUpStepId.birthDate:
         _go(SignUpStepId.name, forward: false);
       case SignUpStepId.notifications:

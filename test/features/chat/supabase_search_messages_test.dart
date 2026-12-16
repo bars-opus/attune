@@ -63,7 +63,7 @@ Future<(SupabaseClient, List<http.Request>)> _client() async {
 }
 
 void main() {
-  test('search excludes game trails and keeps plain text rows', () async {
+  test('search excludes game trails and places and keeps plain text rows', () async {
     final (client, requests) = await _client();
     addTearDown(client.dispose);
 
@@ -73,7 +73,13 @@ void main() {
 
     expect(requests, hasLength(1));
     final params = requests.single.url.queryParameters;
-    expect(params['or'], '(media_type.is.null,media_type.neq.game_trail)');
+    // A place's text is a place name: location never reaches search. Nor
+    // a live share's card (send location phase 2), nor a location
+    // request (phase 3).
+    expect(
+      params['or'],
+      '(media_type.is.null,media_type.not.in.(game_trail,place,live_location,location_request))',
+    );
     // ...alongside the other filters, unchanged.
     expect(params['relationship_id'], 'eq.rel-1');
     expect(params['content'], r'ilike.%50\% off\_now%');

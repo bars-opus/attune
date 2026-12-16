@@ -25,6 +25,7 @@
 // identity fields -- see ACTOR_NAMING_FIELDS and its test.
 
 import { premiumDenied, type PremiumDeps, type TrialFeature } from "../_shared/premium_gate.ts";
+import { rpcScalar } from "../_shared/rpc_scalar.ts";
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { isOrdinaryTextRow } from "../_shared/ai_context_loader.ts";
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
@@ -403,15 +404,16 @@ export async function checkEligibility(
     if (flag.error) {
       return { ok: false, error: sessionError("INTERNAL_ERROR") };
     }
-    // Scalar RPC returns arrive as [{ <function_name>: value }] from
-    // both PostgREST and pg_rls_client.ts's RpcCaller.
-    const row = flag.data?.[0] as Record<string, unknown> | undefined;
+    // A scalar RPC return is bare from PostgREST and wrapped as
+    // [{ <function_name>: value }] by pg_rls_client.ts: rpcScalar reads
+    // both.
+    const enabled = rpcScalar(flag.data, "ai_capability_enabled");
     // FAILS CLOSED on anything that is not an explicit `true`: a NULL,
     // a missing row, an absent key or an unexpected shape all mean
     // disabled. The SQL predicate already COALESCEs an absent key to
     // false; this is the second half of the same rule, so a transport
     // that drops the value cannot read as enabled.
-    if (row?.ai_capability_enabled !== true) {
+    if (enabled !== true) {
       return { ok: false, error: sessionError("FEATURE_DISABLED") };
     }
   }
@@ -459,11 +461,11 @@ export async function checkEligibility(
   if (consent.error) {
     return { ok: false, error: sessionError("INTERNAL_ERROR") };
   }
-  // A scalar RPC return arrives as [{ <function_name>: value }] from
-  // both PostgREST and pg_rls_client.ts's RpcCaller -- see
-  // claimProviderStart's note in _shared/attune_auth.ts.
-  const consentRow = consent.data?.[0] as Record<string, unknown> | undefined;
-  if (consentRow?.ai_consent_granted_for_relationship !== true) {
+  // A scalar RPC return: bare from PostgREST, wrapped by pg_rls_client.ts
+  // (rpcScalar reads both).
+  if (
+    rpcScalar(consent.data, "ai_consent_granted_for_relationship") !== true
+  ) {
     return { ok: false, error: sessionError("CONSENT_REQUIRED") };
   }
 
@@ -1151,10 +1153,10 @@ async function handleReviewContext(branch: BranchContext): Promise<Response> {
   if (policyVersion.error) {
     return errorResponse(sessionError("INTERNAL_ERROR"));
   }
-  const policyRow = policyVersion.data?.[0] as
-    | Record<string, unknown>
-    | undefined;
-  const policy = policyRow?.ai_current_consent_policy_version;
+  const policy = rpcScalar(
+    policyVersion.data,
+    "ai_current_consent_policy_version",
+  );
   if (typeof policy !== "string") {
     // §4.3 binds "policy version" into the digest, so a missing one
     // cannot be defaulted -- two callers defaulting differently is the
@@ -3181,10 +3183,10 @@ async function handleApprove(branch: BranchContext): Promise<Response> {
   if (currentPolicy.error) {
     return errorResponse(sessionError("INTERNAL_ERROR"));
   }
-  const policyRow = currentPolicy.data?.[0] as
-    | Record<string, unknown>
-    | undefined;
-  const policy = policyRow?.ai_current_consent_policy_version;
+  const policy = rpcScalar(
+    currentPolicy.data,
+    "ai_current_consent_policy_version",
+  );
   if (typeof policy !== "string") {
     return errorResponse(sessionError("INTERNAL_ERROR"));
   }

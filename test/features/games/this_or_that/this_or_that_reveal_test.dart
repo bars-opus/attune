@@ -5,11 +5,13 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_burst.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/core/ui/motion/love_rise.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/reveal_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/match_indicator.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,7 +30,6 @@ void main() {
   const partnerTile = ValueKey('this-or-that-reveal-partner');
   const youFlip = ValueKey('this-or-that-reveal-you-flip');
   const partnerFlip = ValueKey('this-or-that-reveal-partner-flip');
-  const lockedTile = ValueKey('this-or-that-locked-pick');
 
   RevealScreen reveal({
     Key? key,
@@ -39,8 +40,7 @@ void main() {
     String partnerName = 'Ama',
     String question = 'Friday night: stay in or go out?',
     bool celebrate = true,
-    bool hasPrevious = false,
-    VoidCallback? onPrevious,
+    VoidCallback? onSkip,
     FutureOr<void> Function()? onNext,
   }) {
     String text(String side) => side == 'a' ? optionA : optionB;
@@ -59,33 +59,19 @@ void main() {
       totalRounds: 10,
       isMatch: you == partner,
       celebrate: celebrate,
-      hasPrevious: hasPrevious,
-      onPrevious: onPrevious,
+      onSkip: onSkip,
       onNext: onNext ?? () {},
     );
   }
 
   WaitingScreen waiting({
     String partnerName = 'Ama',
-    String optionA = 'Stay in',
-    String optionB = 'Go out',
-    DateTime? answeredAt,
+    DateTime? lockedAt,
   }) => WaitingScreen(
     sessionId: 'session-1',
-    roundId: 'round-3',
-    questionText: 'Friday night: stay in or go out?',
-    userChoice: 'a',
-    userChoiceText: optionA,
-    userChoiceEmoji: '🛋️',
-    optionA: optionA,
-    optionB: optionB,
-    emojiA: '🛋️',
-    emojiB: '✨',
-    roundNumber: 3,
     totalRounds: 10,
-    isPartnerA: true,
     partnerName: partnerName,
-    answeredAt: answeredAt,
+    lockedAt: lockedAt,
   );
 
   List<Override> waitingOverrides() => [
@@ -137,8 +123,16 @@ void main() {
     fail('the burst draws nothing');
   }
 
-  Color faceOf(WidgetTester tester, Key key) =>
-      tester.widget<GameTile>(find.byKey(key)).color;
+  /// The face colour of the playing card under [key].
+  Color faceOf(WidgetTester tester, Key key) {
+    final face = tester.widget<AnimatedContainer>(
+      find.descendant(
+        of: find.byKey(key),
+        matching: find.byType(AnimatedContainer),
+      ),
+    );
+    return (face.decoration! as BoxDecoration).color!;
+  }
 
   /// Every word drawn on the tile under [key], and how well it reads
   /// against the face it is drawn on: the nearest painted box above it,
@@ -232,6 +226,58 @@ void main() {
       expect(haptics.mediumCount, 1);
       expect(burst(tester).count, 1);
       expect(tester.binding.transientCallbackCount, 0);
+    });
+
+    testWidgets('a match lets hearts and flowers rise over the screen, '
+        'once (owner 2026-12-14)', (tester) async {
+      final rebuild = ValueNotifier(0);
+      addTearDown(rebuild.dispose);
+      await pump(
+        tester,
+        ValueListenableBuilder<int>(
+          valueListenable: rebuild,
+          builder: (context, value, child) => reveal(),
+        ),
+      );
+      expect(find.byType(LoveRise), findsNothing, reason: 'not before landing');
+
+      var seen = false;
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+        if (find.byType(LoveRise).evaluate().isNotEmpty) seen = true;
+      }
+      expect(seen, isTrue);
+      // The whole screen: it fills the reveal.
+      expect(
+        tester.getSize(find.byType(LoveRise)).height,
+        greaterThan(phone.height * 0.8),
+      );
+
+      await tester.pumpAndSettle();
+      expect(find.byType(LoveRise), findsNothing, reason: 'gone once played');
+      rebuild.value++;
+      await tester.pumpAndSettle();
+      expect(find.byType(LoveRise), findsNothing);
+    });
+
+    testWidgets('different answers, or a round looked back on, raise no '
+        'hearts', (tester) async {
+      for (final screen in [reveal(partner: 'b'), reveal(celebrate: false)]) {
+        await tester.pumpWidget(const SizedBox());
+        await pump(tester, screen);
+        for (var i = 0; i < 60; i++) {
+          await tester.pump(const Duration(milliseconds: 20));
+          expect(find.byType(LoveRise), findsNothing);
+        }
+        await tester.pumpAndSettle();
+      }
+    });
+
+    testWidgets('under reduce motion a match raises no hearts', (tester) async {
+      await pump(tester, reveal(), reduceMotion: true);
+      await tester.pumpAndSettle();
+      expect(find.text('Same wavelength'), findsOneWidget);
+      expect(find.byType(LoveRise), findsNothing);
     });
 
     testWidgets('different answers reveal without a burst', (tester) async {
@@ -337,6 +383,34 @@ void main() {
       expect(faceOf(tester, partnerTile), palette.thatColor);
     });
 
+    testWidgets('each pick is the game\'s playing card, its side\'s word in '
+        'the corner (owner 2026-12-13)', (tester) async {
+      await pump(tester, reveal(partner: 'b'), reduceMotion: true);
+
+      for (final (tile, word, answer) in [
+        (youTile, 'THIS', 'Stay in'),
+        (partnerTile, 'THAT', 'Go out'),
+      ]) {
+        expect(
+          find.descendant(
+            of: find.byKey(tile),
+            matching: find.byType(ThisOrThatCard),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: find.byKey(tile), matching: find.text(word)),
+          findsOneWidget,
+          reason: word,
+        );
+        expect(
+          find.descendant(of: find.byKey(tile), matching: find.text(answer)),
+          findsOneWidget,
+        );
+      }
+      expect(find.byType(GameTile), findsNothing);
+    });
+
     testWidgets('"You" and the partner\'s name sit above their picks', (
       tester,
     ) async {
@@ -375,15 +449,14 @@ void main() {
     });
 
     testWidgets('next is the shell\'s pill and stays busy while advancing; '
-        'previous is the quieter pill', (tester) async {
+        'skip is the quieter pill', (tester) async {
       final advance = Completer<void>();
       var nexts = 0;
-      var previous = 0;
+      var skips = 0;
       await pump(
         tester,
         reveal(
-          hasPrevious: true,
-          onPrevious: () => previous++,
+          onSkip: () => skips++,
           onNext: () {
             nexts++;
             return advance.future;
@@ -396,7 +469,7 @@ void main() {
       expect(next, findsOneWidget);
       expect(tester.widget<GamePrimaryButton>(next).busy, isFalse);
       await tester.tap(find.byType(GameSecondaryButton));
-      expect(previous, 1);
+      expect(skips, 1);
 
       await tester.tap(next);
       await tester.pump();
@@ -421,8 +494,7 @@ void main() {
               optionA: longOption,
               optionB: longOption,
               partnerName: 'Kwame Mensah',
-              hasPrevious: true,
-              onPrevious: () {},
+              onSkip: () {},
             ),
             size: small,
             theme: theme,
@@ -438,8 +510,10 @@ void main() {
     }
   });
 
+  // All at once (owner 2026-12-13): waiting is after locking in all ten,
+  // for the partner to finish theirs.
   group('waiting', () {
-    testWidgets('the waiting line names the partner', (tester) async {
+    testWidgets('says the partner\'s progress', (tester) async {
       await pump(
         tester,
         waiting(),
@@ -447,89 +521,22 @@ void main() {
         overrides: waitingOverrides(),
       );
 
+      expect(find.text('Your answers are locked in'), findsOneWidget);
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(find.textContaining('is answering'), findsNothing);
+      // No count of the partner's answers (owner 2026-12-14): nobody is
+      // watched or hurried.
       expect(
-        find.text(
-          'Your answer is tucked away. The reveal begins as soon as Ama '
-          'locks theirs in.',
-        ),
+        find.text('The reveal opens as soon as they lock theirs in.'),
         findsOneWidget,
       );
+      expect(find.textContaining('of 10'), findsNothing);
+      expect(find.textContaining('has answered'), findsNothing);
+      expect(find.textContaining('not started'), findsNothing);
     });
 
-    testWidgets('with no name known, the line says "your partner"', (
-      tester,
-    ) async {
-      // Control: the test above, where the name is known.
-      await pump(
-        tester,
-        waiting(partnerName: 'Partner'),
-        reduceMotion: true,
-        overrides: waitingOverrides(),
-      );
-
-      expect(
-        find.text(
-          'Your answer is tucked away. The reveal begins as soon as your '
-          'partner locks theirs in.',
-        ),
-        findsOneWidget,
-      );
-      expect(find.textContaining('both of you'), findsNothing);
-    });
-
-    testWidgets('the locked pick is one tile in the pick\'s colour, and '
-        'follows a changed pick', (tester) async {
-      final repository = MockThisOrThatRepository();
-      when(
-        () => repository.submitAnswer(
-          roundId: any(named: 'roundId'),
-          userId: any(named: 'userId'),
-          choice: any(named: 'choice'),
-          isPartnerA: any(named: 'isPartnerA'),
-        ),
-      ).thenAnswer((_) async {});
-      await pump(
-        tester,
-        waiting(),
-        reduceMotion: true,
-        overrides: [
-          thisOrThatRepositoryProvider.overrideWithValue(repository),
-          currentUserIdProvider.overrideWithValue('user-a'),
-        ],
-      );
-      final palette = ThisOrThatPalette.of(
-        tester.element(find.byType(WaitingScreen)),
-      );
-
-      final tile = find.byKey(lockedTile);
-      expect(tile, findsOneWidget);
-      expect(
-        find.descendant(of: tile, matching: find.text('YOUR LOCKED PICK')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: tile, matching: find.text('🛋️ Stay in')),
-        findsOneWidget,
-      );
-      expect(faceOf(tester, lockedTile), palette.thisColor);
-
-      await tester.tap(
-        find.widgetWithText(GameSecondaryButton, 'Change my pick'),
-      );
-      await tester.pump();
-      await tester.ensureVisible(find.text('Go out'));
-      await tester.tap(find.text('Go out'));
-      await tester.pump();
-      await tester.pump();
-
-      expect(
-        find.descendant(of: tile, matching: find.text('✨ Go out')),
-        findsOneWidget,
-      );
-      expect(faceOf(tester, lockedTile), palette.thatColor);
-    });
-
-    testWidgets('every word on the locked pick reads on its face', (
+    testWidgets('shows the game\'s two cards, then the lock, then who is '
+        'answering, then that yours are locked in (owner 2026-12-14)', (
       tester,
     ) async {
       await pump(
@@ -539,48 +546,68 @@ void main() {
         overrides: waitingOverrides(),
       );
 
-      final ink = inkOnTile(tester, lockedTile);
-      expect(ink.map((piece) => piece.text), contains('🛋️ Stay in'));
-      expect(ink.length, greaterThanOrEqualTo(3));
+      expect(find.byType(ThisOrThatWaitingMark), findsNothing);
+      final cards = find.byKey(const ValueKey('tot-waiting-cards'));
+      expect(cards, findsOneWidget);
+      double top(Finder f) => tester.getRect(f).top;
+      final lock = find.byKey(const ValueKey('tot-locked-seal'));
+      expect(top(cards), lessThan(top(lock)));
+      expect(top(lock), lessThan(top(find.text('Waiting for Ama'))));
       expect(
-        ink
-            .where((piece) => piece.contrast < 4.5)
-            .map((p) => '${p.text} (${p.contrast.toStringAsFixed(2)})'),
-        isEmpty,
+        top(find.text('Waiting for Ama')),
+        lessThan(top(find.text('Your answers are locked in'))),
+      );
+      expect(
+        top(find.text('Your answers are locked in')),
+        lessThan(top(find.textContaining('The reveal opens'))),
       );
     });
 
-    testWidgets('nudge and change are the shell\'s quieter pills', (
-      tester,
-    ) async {
+    testWidgets('has no change-pick control', (tester) async {
       await pump(
         tester,
-        waiting(answeredAt: DateTime.now().subtract(const Duration(hours: 3))),
+        waiting(lockedAt: DateTime.now().subtract(const Duration(hours: 3))),
         reduceMotion: true,
         overrides: waitingOverrides(),
       );
 
+      expect(find.text('Change my pick'), findsNothing);
+      expect(find.byKey(const Key('tot-card-a')), findsNothing);
+      expect(find.byKey(const Key('tot-card-b')), findsNothing);
+    });
+
+    testWidgets('the nudge appears two hours after locking in', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        waiting(lockedAt: DateTime.now().subtract(const Duration(hours: 1))),
+        reduceMotion: true,
+        overrides: waitingOverrides(),
+      );
+      expect(find.text('Nudge Ama'), findsNothing);
+
+      await pump(
+        tester,
+        waiting(lockedAt: DateTime.now().subtract(const Duration(hours: 3))),
+        reduceMotion: true,
+        overrides: waitingOverrides(),
+      );
       expect(
         find.widgetWithText(GameSecondaryButton, 'Nudge Ama'),
-        findsOneWidget,
-      );
-      expect(
-        find.widgetWithText(GameSecondaryButton, 'Change my pick'),
         findsOneWidget,
       );
     });
 
     for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
-      testWidgets('on the smallest phone, a long pick and a long name fit'
+      testWidgets('on the smallest phone, a long name fit'
           '${fitThemeSuffix(themeName, theme)}', (tester) async {
         const small = Size(320, 568);
         await pump(
           tester,
           waiting(
             partnerName: 'Kwame Mensah',
-            optionA: longOption,
-            optionB: longOption,
-            answeredAt: DateTime.now().subtract(const Duration(hours: 3)),
+            lockedAt: DateTime.now().subtract(const Duration(hours: 3)),
           ),
           size: small,
           reduceMotion: true,
@@ -590,7 +617,6 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);
-        expect(find.text('🛋️ $longOption'), findsOneWidget);
         expect(find.text('Nudge Kwame Mensah'), findsOneWidget);
         expectNothingClipped(tester, small);
       });
@@ -622,7 +648,7 @@ void main() {
           (themed.key, themed.value, sized.key, sized.value),
     ]) {
       for (final previous in [true, false]) {
-        testWidgets('$name${previous ? ', with Previous round' : ''}: the '
+        testWidgets('$name${previous ? ', with Skip' : ''}: the '
             'verdict is in view without scrolling'
             '${fitThemeSuffix(themeName, theme)}', (tester) async {
           // A question on one line and one on two (at 320 wide, the short
@@ -639,8 +665,7 @@ void main() {
                 key: ValueKey('$partner $question'),
                 partner: partner,
                 question: question,
-                hasPrevious: previous,
-                onPrevious: previous ? () {} : null,
+                onSkip: previous ? () {} : null,
               ),
               size: size,
               reduceMotion: true,
@@ -683,9 +708,10 @@ void main() {
         overrides: waitingOverrides(),
       );
       room = rectOf(bodyOf(WaitingScreen));
+      // The game's cards lead; the progress line ends it.
       content = rectOf(
-        find.byKey(lockedTile),
-      ).expandToInclude(rectOf(find.byType(GameSecondaryButton)));
+        find.byKey(const ValueKey('tot-waiting-cards')),
+      ).expandToInclude(rectOf(find.textContaining('The reveal opens')));
       expect(content.height, lessThan(room.height));
       expect(content.center.dy, closeTo(room.center.dy, 12));
     });
@@ -699,13 +725,12 @@ void main() {
           optionA: longOption,
           optionB: longOption,
           partner: 'b',
-          hasPrevious: true,
-          onPrevious: () {},
+          onSkip: () {},
         ),
         size: small,
         reduceMotion: true,
       );
-      var room = tester.getRect(bodyOf(RevealScreen));
+      final room = tester.getRect(bodyOf(RevealScreen));
       expect(
         tester.getRect(find.byType(MatchIndicator)).bottom,
         greaterThan(room.bottom),
@@ -714,46 +739,30 @@ void main() {
         tester.getRect(find.text('THE REVEAL')).top - room.top,
         lessThan(12),
       );
-
-      await tester.pumpWidget(const SizedBox());
-      await pump(
-        tester,
-        waiting(
-          optionA: longOption,
-          optionB: longOption,
-          answeredAt: DateTime.now().subtract(const Duration(hours: 3)),
-        ),
-        size: small,
-        reduceMotion: true,
-        overrides: waitingOverrides(),
-      );
-      room = tester.getRect(bodyOf(WaitingScreen));
-      expect(
-        tester.getRect(find.text('Nudge Ama')).bottom,
-        greaterThan(room.bottom),
-      );
-      expect(
-        tester.getRect(find.byKey(lockedTile)).top - room.top,
-        lessThan(12),
-      );
+      // Waiting (all at once) carries no cards and fits the smallest
+      // phone: its fit is checked in the waiting group.
     });
   });
 
   group('when the partner\'s name is not known', () {
     testWidgets('waiting says "your partner" everywhere', (tester) async {
-      // Control: 'nudge and change are the shell\'s quieter pills' and
-      // 'the waiting line names the partner', where Ama is named.
+      // Control: 'the nudge appears two hours after locking in' and
+      // 'says the partner\'s progress', where Ama is named.
       await pump(
         tester,
         waiting(
           partnerName: 'Partner',
-          answeredAt: DateTime.now().subtract(const Duration(hours: 3)),
+          lockedAt: DateTime.now().subtract(const Duration(hours: 3)),
         ),
         reduceMotion: true,
         overrides: waitingOverrides(),
       );
 
-      expect(find.text('Your partner is choosing'), findsOneWidget);
+      expect(find.text('Waiting for your partner'), findsOneWidget);
+      expect(
+        find.text('The reveal opens as soon as they lock theirs in.'),
+        findsOneWidget,
+      );
       expect(find.text('Nudge your partner'), findsOneWidget);
       expect(find.textContaining('Partner is'), findsNothing);
       expect(find.textContaining('Nudge Partner'), findsNothing);
@@ -784,7 +793,7 @@ void main() {
     ).thenAnswer((_) => sending.future);
     await pump(
       tester,
-      waiting(answeredAt: DateTime.now().subtract(const Duration(hours: 3))),
+      waiting(lockedAt: DateTime.now().subtract(const Duration(hours: 3))),
       reduceMotion: true,
       overrides: [
         thisOrThatRepositoryProvider.overrideWithValue(repository),

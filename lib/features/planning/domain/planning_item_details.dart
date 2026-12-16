@@ -1,8 +1,9 @@
 /// The optional details of a Planning item (Round 1): notes, quantity,
-/// sub-items, repeat, reminder. Pure value types plus the wire diff the
+/// sub-items, repeat, reminder, and (Contacts phase 3) who to call. Pure value types plus the wire diff the
 /// server's update_planning_block_item takes as `p_details`.
 library;
 
+import 'package:attune/core/contacts/contact_card.dart';
 import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/material.dart' show TimeOfDay;
 
@@ -215,6 +216,7 @@ class PlanningItemDetails {
     this.reminderTime,
     this.priceMinor,
     this.takeTurns = false,
+    this.contact,
   }) : assert(!takeTurns || repeat != null, 'take turns needs a repeat');
 
   final String? notes;
@@ -235,6 +237,10 @@ class PlanningItemDetails {
   /// inside `repeat`; only ever true with a [repeat].
   final bool takeTurns;
 
+  /// Contacts phase 3: who to call for it (a checklist item's one contact).
+  /// Wire: the item's `contact`; sent as `contact` (null takes it off).
+  final ContactCard? contact;
+
   /// Reads the details out of an item's JSON; every key may be missing.
   factory PlanningItemDetails.fromJson(Map<String, dynamic> j) {
     final repeat = PlanningRepeat.fromJson(j['repeat_rule']);
@@ -253,6 +259,7 @@ class PlanningItemDetails {
         priceMinor: (j['amount_minor'] as num?)?.toInt(),
         takeTurns:
             repeat != null && (j['repeat_rule'] as Map?)?['turns'] == true,
+        contact: ContactCard.tryParse(j['contact']),
       );
   }
 
@@ -273,6 +280,8 @@ class PlanningItemDetails {
     int? priceMinor,
     bool clearPriceMinor = false,
     bool? takeTurns,
+    ContactCard? contact,
+    bool clearContact = false,
   }) => PlanningItemDetails(
     notes: clearNotes ? null : (notes ?? this.notes),
     quantity: clearQuantity ? null : (quantity ?? this.quantity),
@@ -288,6 +297,7 @@ class PlanningItemDetails {
         !clearRepeat &&
         (repeat ?? this.repeat) != null &&
         (takeTurns ?? this.takeTurns),
+    contact: clearContact ? null : (contact ?? this.contact),
   );
 
   /// These details with a [diffJson] patch applied (absent keys kept): how
@@ -306,6 +316,7 @@ class PlanningItemDetails {
       'reminder': reminder.wire,
       'reminder_time': reminderTime == null ? null : _hhmm(reminderTime!),
       'amount_minor': priceMinor,
+      'contact': contact?.toJson(),
     };
     for (final e in patch.entries) {
       j[switch (e.key) {
@@ -337,5 +348,6 @@ class PlanningItemDetails {
     if (reminderTime != base.reminderTime)
       'reminder_time': reminderTime == null ? null : _hhmm(reminderTime!),
     if (priceMinor != base.priceMinor) 'price_minor': priceMinor,
+    if (contact != base.contact) 'contact': contact?.normalized().toJson(),
   };
 }

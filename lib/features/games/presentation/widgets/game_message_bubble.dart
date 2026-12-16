@@ -1,4 +1,5 @@
-import 'package:attune/features/games/presentation/widgets/game_palette.dart';
+import 'dart:async';
+
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -8,9 +9,13 @@ import 'package:attune/features/games/presentation/providers/games_hub_providers
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:attune/features/games/platform/game_destinations.dart';
-import 'package:attune/features/games/presentation/widgets/game_icon.dart';
+import 'package:attune/features/games/platform/games_catalogue.dart';
+import 'package:attune/features/games/platform/shell/game_artwork_tile.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
+import 'package:attune/features/games/chess/domain/chess_strings.dart';
+import 'package:attune/features/games/pool/domain/pool_strings.dart';
 
 /// The status line a game card shows, from the viewer's perspective.
 ///
@@ -31,15 +36,33 @@ String gameCardLabel({
   /// with a hole in it is worse than a formal one.
   String partnerName = 'your partner',
 }) {
+  // 36 Questions, answer ahead: answers waiting to be read come first, in
+  // a chapter in play (played through while still invited, too).
+  final toRead = state.unseenReveals ?? 0;
+  if (state.gameType == '36_questions' &&
+      toRead > 0 &&
+      (state.status == 'active' || state.status == 'invited')) {
+    return toRead == 1 ? '1 answer to read' : '$toRead answers to read';
+  }
   switch (state.status) {
     case 'invited':
       // The sender is waiting; the recipient is being asked.
       return viewerIsSender ? 'Waiting for $partnerName' : "Let's play!";
     case 'completed':
+      // This or That: both have locked in and the reveal waits for this
+      // viewer, who has not watched it yet.
+      if (state.gameType == 'this_or_that' && state.revealUnseen == true) {
+        return 'Reveal ready';
+      }
       final winner = state.winnerUserId;
       // Not every game names a winner -- 36 Questions and the session
       // games simply finish -- so a null winner is "done", not a loss.
-      if (winner == null) return 'Finished';
+      if (winner == null) {
+        // A chess game with no winner is a draw, not merely over.
+        if (state.gameType == 'chess') return ChessStrings.cardDraw;
+        if (state.gameType == 'pool') return PoolStrings.cardDraw;
+        return 'Finished';
+      }
       if (state.gameType == 'snakes_and_ladders') {
         return winner == viewerId
             ? SnakesStrings.headlineMine
@@ -51,6 +74,19 @@ String gameCardLabel({
     case 'abandoned':
       return 'Ended';
     case 'active':
+      // This or That, all at once: each partner answers all of the cards,
+      // then locks in. Until then it is the viewer's turn; after, it waits
+      // on the partner's count.
+      final total = state.totalRounds;
+      final lockedIn = state.viewerLockedIn;
+      if (state.gameType == 'this_or_that' &&
+          lockedIn != null &&
+          total != null) {
+        return lockedIn
+            // No count of the partner's answers (owner 2026-12-14).
+            ? 'Waiting for $partnerName'
+            : 'Your turn · ${state.answeredCount ?? 0} of $total';
+      }
       final turn = state.currentTurnUserId;
       if (turn == null) {
         // Session games have no turn order -- both partners answer the
@@ -73,7 +109,6 @@ String gameCardLabel({
         // showing it read "Round 0 of 8", which is not a round anyone can
         // be on. Displayed as 1-based, and only when it is a real round.
         final round = state.currentRound;
-        final total = state.totalRounds;
         if (round != null && total != null && total > 1 && round > 0) {
           return 'Round $round of $total';
         }
@@ -85,24 +120,47 @@ String gameCardLabel({
   }
 }
 
-/// The games whose finished and ended cards open: each has a router that
-/// draws its result, or says how the game ended.
-const Set<String> _cardsOpenWhenOver = {'word_hunt', 'snakes_and_ladders'};
+/// The games whose finished and ended cards open their own result: each
+/// has a router that draws it, or says how the game ended.
+const Set<String> _cardsOpenWhenOver = {
+  'word_hunt',
+  'snakes_and_ladders',
+  'chess',
+  'pool',
+};
 
 /// Whether a card of [gameType] whose session reads [status] takes a tap.
-/// A game in play does. A finished or ended game is a record -- except a
-/// Word Hunt's or a Snakes and Ladders': a finished one opens its result
-/// (the partner who did not finish it has not seen it), and an ended one
-/// opens what its router draws (how far the game got, or that it ended
-/// before it was played). An opened ended card accepts nothing. One not
+/// A game in play does, and so does a finished or ended one (owner
+/// 2026-12-13): a Word Hunt's or a Snakes and Ladders' opens its result
+/// (see [gameCardOpensResult]); every other game's opens its landing page,
+/// where a new game starts. An opened ended card accepts nothing. One not
 /// read yet never opens, and neither does a game this app has nowhere to
 /// take (an unknown or retired game_type: games review M-4), nor a status
 /// it does not know.
 bool gameCardOpens({required String gameType, required String? status}) {
   if (status == null) return false;
   if (chatGameDestinationForType(gameType) == null) return false;
-  if (status == 'abandoned') return _cardsOpenWhenOver.contains(gameType);
-  if (status == 'completed') return _cardsOpenWhenOver.contains(gameType);
+  return status == 'invited' ||
+      status == 'active' ||
+      status == 'completed' ||
+      status == 'abandoned';
+}
+
+/// Whether a card that opens takes the viewer into the session itself (a
+/// game in play, a Word Hunt's or Snakes and Ladders' result, or a This or
+/// That reveal the viewer has not watched yet) rather than to the game's
+/// landing page.
+bool gameCardOpensResult({
+  required String gameType,
+  required String? status,
+  bool revealUnseen = false,
+}) {
+  if (status == 'completed' && gameType == 'this_or_that' && revealUnseen) {
+    return true;
+  }
+  if (status == 'completed' || status == 'abandoned') {
+    return _cardsOpenWhenOver.contains(gameType);
+  }
   return status == 'invited' || status == 'active';
 }
 
@@ -130,6 +188,7 @@ class GameMessageBubble extends ConsumerWidget {
     required this.viewerIsSender,
     required this.onTap,
     this.fallbackLabel,
+    this.onOpenLanding,
   });
 
   final String sessionId;
@@ -142,9 +201,30 @@ class GameMessageBubble extends ConsumerWidget {
   /// draws its own accept step (see openGameRoute).
   final void Function(String gameType, String sessionId, bool autoAccept) onTap;
 
+  /// Opens [gameType]'s landing page, for a finished or ended card whose
+  /// game has no result to show: the place a new game starts. Null pushes
+  /// the gameLanding route, the page the games hub opens.
+  final void Function(String gameType)? onOpenLanding;
+
   /// Shown while the session is still loading -- the game's name, already
   /// on the message row. Without it the card flashes empty on every build.
   final String? fallbackLabel;
+
+  /// The last state each card showed this session, per viewer: memory
+  /// only, bounded, the same data the live stream already gave this phone.
+  static final Map<String, GameCardState> _lastKnown = {};
+  static const int _lastKnownCap = 200;
+
+  static void _remember(String key, GameCardState state) {
+    _lastKnown.remove(key);
+    _lastKnown[key] = state;
+    if (_lastKnown.length > _lastKnownCap) {
+      _lastKnown.remove(_lastKnown.keys.first);
+    }
+  }
+
+  /// Signing out and tests start from nothing.
+  static void clearLastKnown() => _lastKnown.clear();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -168,7 +248,18 @@ class GameMessageBubble extends ConsumerWidget {
             ? chatColors.onSenderBubble
             : chatColors.onReceiverBubble;
 
-    final state = session.valueOrNull;
+    // While the subscription starts over (its 30 s keep-alive lapsed, or
+    // the chat was re-opened), a card seen before shows what it last said
+    // rather than '…' again; the live value replaces it as soon as it
+    // lands (owner 2026-12-12).
+    final lastKnownKey = '$viewerId|$sessionId';
+    final live = session.valueOrNull;
+    if (live != null) GameMessageBubble._remember(lastKnownKey, live);
+    final state =
+        live ??
+        (session.isLoading && !session.hasValue && !session.hasError
+            ? GameMessageBubble._lastKnown[lastKnownKey]
+            : null);
     final gameType = state?.gameType ?? '';
     final title =
         gameType.isEmpty
@@ -196,21 +287,41 @@ class GameMessageBubble extends ConsumerWidget {
               partnerName: partnerNameOr(ref, fallback: 'your partner'),
             );
 
-    // A finished or abandoned game is a record, not a destination, except
-    // Word Hunt's and Snakes and Ladders' (`_cardsOpenWhenOver`):
-    // gameCardOpens says which open.
+    // A finished or ended card opens too: into its result where the game
+    // has one, otherwise to the game's landing page to start a new one.
     final isOpenable = gameCardOpens(gameType: gameType, status: state?.status);
+    final opensResult = gameCardOpensResult(
+      gameType: gameType,
+      status: state?.status,
+      revealUnseen: state?.revealUnseen ?? false,
+    );
 
     // Whether this is an invitation SOMEBODY ELSE sent. Passed on, not
     // acted on: the game's own session route asks "X invited you to play"
     // and accepts there.
     final autoAccept = state?.status == 'invited' && !viewerIsSender;
 
+    void open(BuildContext context) {
+      if (opensResult) {
+        onTap(gameType, sessionId, autoAccept);
+      } else if (onOpenLanding != null) {
+        onOpenLanding!(gameType);
+      } else {
+        // Not awaited: the push lasts until the landing page is closed.
+        unawaited(
+          context.pushNamed(
+            'gameLanding',
+            pathParameters: {'gameType': gameType},
+          ),
+        );
+      }
+    }
+
     return Semantics(
       button: isOpenable,
       label: '$title. $label',
       child: InkWell(
-        onTap: isOpenable ? () => onTap(gameType, sessionId, autoAccept) : null,
+        onTap: isOpenable ? () => open(context) : null,
         borderRadius: BorderRadius.circular(BorderRadiusTokens.lg.r),
         child: Container(
           width: 240.w,
@@ -255,22 +366,15 @@ class GameMessageBubble extends ConsumerWidget {
           // piece of state -- whose move it is -- and a row says that in
           // the space it deserves.
           //
-          // The glyph and colour go straight to the row rather than
-          // through GameIcon: InfoRowWidget sizes a leadingWidget to
-          // avatarRadius and centres it, so passing a pre-sized tile
-          // fights it for control. Its own IconAvatar does the sizing.
+          // The game's own scene, as its hub card shows it (owner
+          // 2026-12-11), sized to the row's avatarRadius.
           child: InfoRowWidget(
             pinAvatar: true,
             title: title,
             subtitle: label,
-            icon: gameGlyphFor(gameType),
-            iconColor: Colors.white,
-            backgroundColor: GamePalette.of(gameType).end,
+            leadingWidget: _art(ref, gameType),
             avatarRadius: 44.h,
-            iconSize: 22.h,
             circularRadius: 12.r,
-            // TRUE, or IconAvatar drops its coloured container and the
-            // game's identity with it.
             showAvatar: true,
             showDivider: false,
             showTrailingArrow: isOpenable,
@@ -281,12 +385,42 @@ class GameMessageBubble extends ConsumerWidget {
             // must still read against a green bubble, so it is the same
             // ink at lower opacity rather than a grey from the app theme.
             subTitleFontColor: onSurface.withValues(alpha: 0.65),
-            onTap:
-                isOpenable
-                    ? () => onTap(gameType, sessionId, autoAccept)
-                    : null,
+            onTap: isOpenable ? () => open(context) : null,
           ),
         ),
+      ),
+    );
+  }
+
+  /// The game's picture. While the session loads the message's own name
+  /// says which game it is, so its picture shows at once; with nothing to
+  /// go on, a quiet grey square (owner 2026-12-12: never the dark
+  /// unknown-game tile as a loading state).
+  Widget _art(WidgetRef ref, String loadedType) {
+    final type =
+        loadedType.isNotEmpty
+            ? loadedType
+            : gameTypeForDisplayName(
+              fallbackLabel,
+              ref.watch(gameRegistryProvider).all.map((d) => d.gameType),
+            );
+    if (type == null) return const _ArtWaiting();
+    return GameArtworkTile(gameType: type, size: 44.h, radius: 12.r);
+  }
+}
+
+class _ArtWaiting extends StatelessWidget {
+  const _ArtWaiting();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('game-card-art-loading'),
+      width: 44.h,
+      height: 44.h,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12.r),
       ),
     );
   }

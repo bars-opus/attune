@@ -281,9 +281,14 @@ class FlowSecondaryButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.busy = false,
+    this.textStyle,
   });
 
   final String label;
+
+  /// The label's style; null keeps the theme's (owner 2026-12-15: Dating's
+  /// "Not ready?" is a size smaller).
+  final TextStyle? textStyle;
   final VoidCallback? onPressed;
 
   /// As [FlowPrimaryButton.busy]: takes no taps at once, keeping its
@@ -352,6 +357,7 @@ class _FlowSecondaryButtonState extends State<FlowSecondaryButton> {
           // Busy is not disabled: the button keeps its look while it waits.
           disabledForegroundColor: busy ? accent : null,
           side: BorderSide(color: accent),
+          textStyle: widget.textStyle,
           minimumSize: const Size.fromHeight(48),
           padding: EdgeInsets.symmetric(
             horizontal: Spacing.md.w,

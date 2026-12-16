@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:attune/core/contacts/contact_card.dart';
+import 'package:attune/core/notifications/chat_push_signal.dart';
 import 'package:attune/core/services/media/voice_recorder_service.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
@@ -18,6 +20,7 @@ import 'package:attune/features/chat/domain/services/chat_image_picker.dart';
 import 'package:attune/features/chat/domain/services/chat_image_preparer.dart';
 import 'package:attune/features/chat/domain/services/chat_image_cache.dart';
 import 'package:attune/features/chat/domain/services/chat_media_cache.dart';
+import 'package:attune/features/chat/domain/services/chat_blurhash.dart';
 import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
 import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
@@ -340,6 +343,33 @@ final chatVideoSharingEnabledProvider = FutureProvider<bool>((ref) {
   );
 });
 
+/// Gates the attach menu's Plans entry (owner 2026-12-11). The server
+/// refuses a shared plan on its own when this is off.
+final chatPlanSharingEnabledProvider = FutureProvider<bool>((ref) {
+  return ChatFeatureFlags.isEnabled(
+    ref.watch(supabaseClientProvider),
+    ChatFeatureFlags.planSharing,
+  );
+});
+
+/// Gates the attach menu's Contact entry (Contacts phase 1, 2026-12-11).
+/// The server refuses a contact message on its own when this is off.
+final chatContactSharingEnabledProvider = FutureProvider<bool>((ref) {
+  return ChatFeatureFlags.isEnabled(
+    ref.watch(supabaseClientProvider),
+    ChatFeatureFlags.contactSharing,
+  );
+});
+
+/// Gates the attach menu's Files entry (owner 2026-12-11). The server
+/// refuses a file's upload intent on its own when this is off.
+final chatFileSharingEnabledProvider = FutureProvider<bool>((ref) {
+  return ChatFeatureFlags.isEnabled(
+    ref.watch(supabaseClientProvider),
+    ChatFeatureFlags.fileSharing,
+  );
+});
+
 /// Gates offering the ephemeral (view-once) camera capture entry point.
 /// This flag alone is NOT sufficient to enable capture — the RPC behind it
 /// (create_chat_media_upload_intent) cannot distinguish an ephemeral video
@@ -399,6 +429,25 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
   Future<void>? _refreshRunning;
   Future<void>? _refreshQueued;
 
+  /// A refresh that failed or went unanswered is asked again on its own, on
+  /// a bounded backoff (1, 2, 4, 8, 16 s). It used to be dropped: the list
+  /// then stayed as it was until another frame happened to arrive. Past the
+  /// last try the next cue (a frame, a push, the app returning, the network
+  /// returning, the open chat) starts over.
+  static const _retryBase = Duration(seconds: 1);
+  static const _maxRetries = 5;
+  int _retries = 0;
+  Timer? _retryTimer;
+
+  /// Fetches in the order they started, and the newest one applied. An
+  /// answer that lands after a later-started one already has is older news.
+  int _fetchSeq = 0;
+  int _appliedSeq = 0;
+
+  /// The newest row each active chat was last told about (see [_tellChats]),
+  /// as `id|sortAt`.
+  final Map<String, String> _toldChats = {};
+
   /// ref.onDispose fires on every rebuild AND on real disposal, and the
   /// notifier object survives rebuilds — which is why the subscription must
   /// not be torn down in onDispose. While this is false (after a dispose
@@ -448,10 +497,14 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
       _cancelPendingRefresh();
     });
     ref.watch(conversationsRefreshProvider);
+    // A chat push reached this phone: the row it announces may have no
+    // realtime frame (the socket was reconnecting, or missed it).
+    ref.listen<int>(chatPushReceivedProvider, (_, __) => refreshSoon());
     final repository = ref.watch(chatRepositoryProvider);
     final user = ref.watch(currentUserProvider);
     if (user == null) {
       _dropInbox();
+      _toldChats.clear();
       return const [];
     }
     // The inbox subscription outlives rebuilds on purpose: a bump of
@@ -460,6 +513,7 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
     // signed-in user changes.
     if (_subscribedUserId != null && _subscribedUserId != user.id) {
       _dropInbox();
+      _toldChats.clear();
     }
 
     final cache = ref.read(chatCacheServiceProvider);
@@ -472,16 +526,28 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
         // network fetch, and without this a cold start that painted from
         // cache would leave the list unsubscribed until the next rebuild.
         _subscribeToInbox(repository, user.id, cached);
+        // The chat starts reading beside the list's own refresh.
+        _tellChats(cached);
         unawaited(refreshQuietly());
         return cached;
       }
     }
 
+    final seq = ++_fetchSeq;
     try {
       final conversations = await repository.getConversations();
+      if (seq < _appliedSeq) {
+        // An in-place refresh that started after this fetch has already
+        // landed: what the list holds is newer than this answer.
+        final newer = state.valueOrNull;
+        if (newer != null) return newer;
+      }
+      _appliedSeq = seq;
+      _retries = 0;
       unawaited(cache.writeConversations(user.id, conversations));
       _subscribeToInbox(repository, user.id, conversations);
       _markDeliveredForFetched(repository, conversations);
+      if (_isBuilt) _tellChats(conversations);
       return conversations;
     } catch (_) {
       final cached = await cache.readConversations(user.id);
@@ -489,6 +555,8 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
       // fetch failed stays deaf until something rebuilds it, and the next
       // message is exactly what should refresh it.
       _subscribeToInbox(repository, user.id, cached);
+      // And asked again: the cached list is what the phone last knew.
+      _retryLater();
       return cached;
     }
   }
@@ -560,6 +628,24 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
     _refreshDebounce = null;
     _refreshMaxWaitTimer?.cancel();
     _refreshMaxWaitTimer = null;
+    _retryTimer?.cancel();
+    _retryTimer = null;
+  }
+
+  /// Asks again after a refresh that failed or went unanswered (see
+  /// [_retryBase]). One timer at a time; a refresh that lands resets it.
+  void _retryLater() {
+    if (!_isBuilt || _retryTimer != null) return;
+    if (_retries >= _maxRetries) {
+      _retries = 0;
+      return;
+    }
+    final delay = _retryBase * (1 << _retries);
+    _retries++;
+    _retryTimer = Timer(delay, () {
+      _retryTimer = null;
+      unawaited(refreshQuietly());
+    });
   }
 
   void _runPendingRefresh() {
@@ -596,27 +682,165 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
 
   /// One fetch behind an already-painted list. Never surfaces an
   /// AsyncLoading (that would flash the list away) and swallows failure —
-  /// the user keeps reading what they have until a later refresh succeeds.
+  /// the user keeps reading what they have, and [_retryLater] asks again.
+  ///
+  /// The wait is bounded (ChatConfig.networkTimeout): a request the network
+  /// black-holes never completes, and it used to stay "the refresh running
+  /// now" for the rest of the session with every later refresh queued
+  /// behind it — a list that was stale until the app restarted. Only the
+  /// wait is bounded, not the answer: on a slow link the fetch (several
+  /// requests in a row) may simply take longer, so a late answer still
+  /// lands unless a later-started fetch already has ([_land]).
   Future<void> _fetchInPlace(
     ChatRepository repository,
     ChatCacheService cache,
     String userId,
   ) async {
+    final seq = ++_fetchSeq;
+    final fetch = repository.getConversations();
     try {
-      final conversations = await repository.getConversations();
-      if (!_isBuilt) return;
-      // Signed out or into another account while the fetch was in flight:
-      // this list (and its inbox ids) belongs to the previous user.
-      if (ref.read(currentUserProvider)?.id != userId) return;
-      state = AsyncData(conversations);
-      unawaited(cache.writeConversations(userId, conversations));
-      _markDeliveredForFetched(repository, conversations);
-      // A new relationship (or a first fetch behind the cache) means new
-      // ids to filter on, and the subscription is per relationship.
-      _subscribeToInbox(repository, userId, conversations);
+      final conversations = await fetch.timeout(
+        ref.read(chatConfigProvider).networkTimeout,
+      );
+      _land(conversations, seq, repository, cache, userId);
     } catch (error) {
+      if (error is TimeoutException) {
+        unawaited(
+          fetch.then<void>(
+            (late) => _land(late, seq, repository, cache, userId),
+            onError: (Object _) {},
+          ),
+        );
+      }
       ChatLog.e('conversations background refresh failed', error);
+      _retryLater();
     }
+  }
+
+  /// Applies one fetched list, unless it is older news: the notifier was
+  /// rebuilt away, the account changed, or a later-started fetch landed.
+  void _land(
+    List<Conversation> conversations,
+    int seq,
+    ChatRepository repository,
+    ChatCacheService cache,
+    String userId,
+  ) {
+    if (!_isBuilt || seq < _appliedSeq) return;
+    // Signed out or into another account while the fetch was in flight:
+    // this list (and its inbox ids) belongs to the previous user.
+    if (ref.read(currentUserProvider)?.id != userId) return;
+    _appliedSeq = seq;
+    _retries = 0;
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    state = AsyncData(conversations);
+    unawaited(cache.writeConversations(userId, conversations));
+    _markDeliveredForFetched(repository, conversations);
+    // A new relationship (or a first fetch behind the cache) means new
+    // ids to filter on, and the subscription is per relationship.
+    _subscribeToInbox(repository, userId, conversations);
+    _tellChats(conversations);
+  }
+
+  /// Hands each active chat the newest row the list now holds, so the chat
+  /// has it before the person taps the row (owner 2026-12-15: the preview
+  /// showed and the bubble arrived a moment after the chat opened).
+  ///
+  /// The chat's history was only ever read by its own controller, which
+  /// lives while the chat is open and five minutes after. A message that
+  /// arrived later reached the list and nothing else: the tap then painted
+  /// the old cache and waited on the network. Now a running chat is told
+  /// the row (it reads what it is missing — which also repairs a chat whose
+  /// own channel missed the frame), and a chat that is not running is woken
+  /// the way the outbox drainer wakes one: it opens, reads its first page,
+  /// writes its cache, and is let go on the usual keep-alive.
+  ///
+  /// Once per new row: a refresh that changes nothing costs the chat no
+  /// request. Only for a relationship that can still send — an ended one
+  /// is opened on purpose, rarely.
+  void _tellChats(List<Conversation> conversations) {
+    for (final conversation in conversations) {
+      final latest = conversation.lastMessage;
+      if (latest == null || !conversation.canSend) continue;
+      final mark = '${latest.id}|${latest.sortAt.microsecondsSinceEpoch}';
+      if (_toldChats[conversation.relationshipId] == mark) continue;
+      _toldChats[conversation.relationshipId] = mark;
+      try {
+        final provider = chatControllerProvider(conversation);
+        if (ref.exists(provider)) {
+          ref.read(provider.notifier).noteLatestFromList(latest);
+          continue;
+        }
+        final awake = ref.listen<ChatState>(provider, (_, __) {});
+        final timeout = ref.read(chatConfigProvider).networkTimeout;
+        unawaited(
+          ref
+              .read(provider.notifier)
+              .whenOpened
+              .timeout(timeout * _wakeBoundRequests)
+              .catchError((Object _) {})
+              .whenComplete(awake.close),
+        );
+      } catch (error) {
+        // Never the list's problem: the chat reads for itself when opened.
+        ChatLog.e('telling the chat its newest row failed', error);
+      }
+    }
+  }
+
+  /// A woken chat's open is a few bounded requests in a row (first page,
+  /// header, pins, delivered), as the outbox drainer counts them.
+  static const _wakeBoundRequests = 4;
+
+  /// The open chat holds [latest] as its newest row. When that is news to
+  /// the list (a newer row, or the row it shows changed), the row shows it
+  /// at once and the list refetches for what only the server knows (the
+  /// unread count).
+  ///
+  /// Until 2026-12-15 the list had one cue for a new message, its own
+  /// realtime channel. No send told it anything — not a typed message, and
+  /// not a row a server function writes (send_appreciation's "I noticed…",
+  /// a game card's move). When that one frame was missed the list kept its
+  /// old preview until the app restarted, beside a chat that showed the
+  /// row.
+  ///
+  /// Never the other way: a chat that holds less than the list (it opened
+  /// from an old cache) is not news, and costs no fetch.
+  void noteLatestFromChat(String relationshipId, Message latest) {
+    if (!_isBuilt || latest.id.startsWith('_local_')) return;
+    final held = state.valueOrNull;
+    if (held == null) return;
+    final index = held.indexWhere((c) => c.relationshipId == relationshipId);
+    if (index < 0) return;
+    final shown = held[index].lastMessage;
+    final news =
+        shown == null ||
+        (shown.id == latest.id
+            ? !_samePreview(shown, latest)
+            : _sortsAfter(latest, shown));
+    if (!news) return;
+    state = AsyncData([
+      for (var i = 0; i < held.length; i++)
+        if (i == index)
+          held[i].copyWith(lastMessage: latest, updatedAt: latest.createdAt)
+        else
+          held[i],
+    ]);
+    refreshSoon();
+  }
+
+  /// Whether two copies of one row read the same in the list.
+  static bool _samePreview(Message a, Message b) =>
+      a.sortAt.isAtSameMomentAs(b.sortAt) &&
+      a.content == b.content &&
+      a.deletedAt == b.deletedAt &&
+      a.editedAt == b.editedAt;
+
+  /// The server's order, (sort_at, id): whether [a] is the later row.
+  static bool _sortsAfter(Message a, Message b) {
+    final bySort = a.sortAt.compareTo(b.sortAt);
+    return bySort != 0 ? bySort > 0 : a.id.compareTo(b.id) > 0;
   }
 }
 
@@ -679,7 +903,43 @@ final chatControllerProvider = StateNotifierProvider.autoDispose
       });
       ref.onDispose(() => evictionTimer?.cancel());
 
-      return controller = ChatController(ref, conversation);
+      final created = controller = ChatController(ref, conversation);
+      // The newest row this chat holds, as last handed to the conversations
+      // list (ConversationsNotifier.noteLatestFromChat): every send, every
+      // row a server function writes and every partner message passes
+      // through here once it is in the chat.
+      String? toldList;
+      final stopTelling = created.addListener((state) {
+        // Newest by the server's order, not the screen's: a row can hold
+        // an earlier slot on screen than the one the server gave it.
+        Message? newest;
+        for (final message in state.messages) {
+          if (message.id.startsWith('_local_')) continue;
+          if (newest == null ||
+              ConversationsNotifier._sortsAfter(message, newest)) {
+            newest = message;
+          }
+        }
+        if (newest == null) return;
+        final mark =
+            '${newest.id}|${newest.sortAt.microsecondsSinceEpoch}|'
+            '${newest.editedAt?.microsecondsSinceEpoch}|'
+            '${newest.deletedAt?.microsecondsSinceEpoch}';
+        if (mark == toldList) return;
+        toldList = mark;
+        try {
+          if (!ref.exists(conversationsProvider)) return;
+          ref
+              .read(conversationsProvider.notifier)
+              .noteLatestFromChat(conversation.relationshipId, newest);
+        } catch (error) {
+          // A listener that throws would fail the chat's own state write.
+          ChatLog.e('telling the list its newest row failed', error);
+        }
+      }, fireImmediately: false);
+      ref.onDispose(stopTelling);
+
+      return created;
     });
 
 /// Whether a single message (by id) within [conversation] currently has
@@ -934,7 +1194,10 @@ class ChatController extends StateNotifier<ChatState> {
       ChatLog.e('chat cache read failed; starting cold', error);
     }
     if (!mounted) return;
-    final restoredMessages = _mergeInitialMessages(cached, restoredPending);
+    final restoredMessages = _mergeInitialMessages(
+      _withListLatest(cached),
+      restoredPending,
+    );
     final hasWarmCache = restoredMessages.isNotEmpty;
     if (hasWarmCache && mounted) {
       // Publish the local snapshot before optional poster work. Persisted
@@ -1030,6 +1293,89 @@ class ChatController extends StateNotifier<ChatState> {
       _openReadsDone.add('delivered');
     }
     _openReadsAt = DateTime.now();
+  }
+
+  /// The cached history with the row the conversations list was showing
+  /// when it opened this chat (owner 2026-12-15: "the preview shows, and the
+  /// bubble appears a moment after the chat opens"). The list fetched that
+  /// row; the chat's cache was written before it existed, so the first
+  /// paint lacked it until the chat's own page read came back.
+  ///
+  /// Only over a warm cache, and only when the row is news to it: newer
+  /// than everything cached, or a cached card that has since moved (same
+  /// id, later sort_at). A cold open keeps its loading state and its
+  /// failure banner. Rows between the cache and this one are not here yet;
+  /// the first page, which every open reads next and every resync reads
+  /// again, brings them and is authoritative for the row itself (one the
+  /// server no longer returns leaves with it).
+  List<Message> _withListLatest(List<Message> cached) {
+    final latest = initialConversation.lastMessage;
+    if (latest == null || latest.id.startsWith('_local_')) return cached;
+    Message? newestCached;
+    Message? cachedCopy;
+    for (final message in cached) {
+      if (message.id.startsWith('_local_')) continue;
+      if (message.id == latest.id) cachedCopy = message;
+      if (newestCached == null ||
+          ConversationsNotifier._sortsAfter(message, newestCached)) {
+        newestCached = message;
+      }
+    }
+    if (newestCached == null) return cached;
+    if (cachedCopy != null) {
+      if (!latest.sortAt.isAfter(cachedCopy.sortAt)) return cached;
+      return [
+        for (final message in cached)
+          if (message.id == latest.id) latest else message,
+      ];
+    }
+    if (!ConversationsNotifier._sortsAfter(latest, newestCached)) {
+      return cached;
+    }
+    return [latest, ...cached];
+  }
+
+  /// The conversations list fetched [latest] as this chat's newest row
+  /// (ConversationsNotifier._tellChats). A row this chat does not hold —
+  /// or holds where it sat before it moved — is read now, through the same
+  /// batch a realtime frame for it runs: the forward catch-up from the
+  /// newest row held (so every row in between comes too), then by id.
+  ///
+  /// This is what repairs a chat in its keep-alive whose own channel
+  /// missed the frame; it used to show the row only after the next frame
+  /// or reconnect. While the open is still reading it waits for it: the
+  /// open's page may have been asked for before the row existed.
+  void noteLatestFromList(Message latest) {
+    if (!mounted || latest.id.startsWith('_local_')) return;
+    if (!_opened.isCompleted) {
+      unawaited(_opened.future.then((_) => noteLatestFromList(latest)));
+      return;
+    }
+    if (state.conversation.availability == ConversationAvailability.archived) {
+      return;
+    }
+    Message? held;
+    for (final message in state.messages) {
+      if (message.id == latest.id) {
+        held = message;
+        break;
+      }
+    }
+    if (held == null) {
+      _onRealtimeEvent(
+        ChatRealtimeEvent(
+          ChatRealtimeKind.messageInsert,
+          messageId: latest.id,
+        ),
+      );
+    } else if (latest.sortAt.isAfter(held.sortAt)) {
+      _onRealtimeEvent(
+        ChatRealtimeEvent(
+          ChatRealtimeKind.messageUpdate,
+          messageId: latest.id,
+        ),
+      );
+    }
   }
 
   /// Pulls video posters into the disk cache ahead of the tiles that show
@@ -2129,6 +2475,180 @@ class ChatController extends StateNotifier<ChatState> {
     await _enqueueAndFlush(user.id, pending);
   }
 
+  /// Sends a shared document (owner 2026-12-11), mirroring
+  /// sendVoiceMessage: nothing to prepare, so the bubble and the outbox row
+  /// go at once and the upload runs behind the bubble. [localPath] is the
+  /// staged copy (ChatFilePicker); [fileName] is the name it was picked
+  /// with, shown in the bubble and kept by the server.
+  Future<void> sendFileMessage({
+    required String localPath,
+    required String fileName,
+    required String mimeType,
+    required int sizeBytes,
+    // Under the document, as a photo's (owner 2026-12-12). Empty: none.
+    String caption = '',
+    ValueChanged<Message>? onOptimisticMessage,
+  }) async {
+    if (!state.conversation.canSend) return;
+    final user = ref.read(currentUserProvider);
+    if (user == null) return;
+
+    if (!_localFileExists(localPath)) {
+      if (mounted) {
+        state = state.copyWith(error: 'That file is no longer available.');
+      }
+      return;
+    }
+
+    final clientMessageId = const Uuid().v4();
+    final optimisticId = '_local_$clientMessageId';
+    final now = DateTime.now();
+    final pending = PendingSend(
+      clientMessageId: clientMessageId,
+      relationshipId: relationshipId,
+      senderId: user.id,
+      text: caption.trim(),
+      localMediaPath: localPath,
+      mediaMimeType: mimeType,
+      mediaType: 'file',
+      fileName: fileName,
+      fileSizeBytes: sizeBytes,
+      createdAt: now,
+    );
+    final optimistic = Message.optimistic(
+      id: optimisticId,
+      clientMessageId: clientMessageId,
+      relationshipId: relationshipId,
+      senderId: user.id,
+      content: caption.trim(),
+      createdAt: now,
+      mediaType: 'file',
+      localMediaPath: localPath,
+      fileName: fileName,
+      fileSizeBytes: sizeBytes,
+    );
+    state = state.copyWith(
+      isSending: true,
+      error: null,
+      messages: [optimistic, ...state.messages],
+    );
+    onOptimisticMessage?.call(optimistic);
+
+    await _enqueueAndFlush(user.id, pending);
+  }
+
+  /// Shares one of the couple's plans (owner 2026-12-11): a card that opens
+  /// it, with the sender's [caption] under it like a photo's
+  /// (20270110101200). Sent like a text (nothing to upload). The title and
+  /// category here only draw the card until the server's row lands; the
+  /// server writes its own from the plan (validate_message_plan_share).
+  /// True when queued (the outbox sends it); false when this chat can't
+  /// take it.
+  Future<bool> sendPlanMessage({
+    required String planningEntryId,
+    required String title,
+    required String categoryName,
+    required String categoryIcon,
+    required String categoryColor,
+    String caption = '',
+    ValueChanged<Message>? onOptimisticMessage,
+  }) async {
+    if (!state.conversation.canSend) return false;
+    final user = ref.read(currentUserProvider);
+    if (user == null) return false;
+
+    final clientMessageId = const Uuid().v4();
+    final optimisticId = '_local_$clientMessageId';
+    final now = DateTime.now();
+    final text = caption.trim();
+    final card = <String, dynamic>{
+      'title': title,
+      'category_name': categoryName,
+      'category_icon': categoryIcon,
+      'category_color': categoryColor,
+    };
+    final pending = PendingSend(
+      clientMessageId: clientMessageId,
+      relationshipId: relationshipId,
+      senderId: user.id,
+      text: text,
+      mediaType: 'plan',
+      planningEntryId: planningEntryId,
+      planCard: card,
+      createdAt: now,
+    );
+    final optimistic = Message.optimistic(
+      id: optimisticId,
+      clientMessageId: clientMessageId,
+      relationshipId: relationshipId,
+      senderId: user.id,
+      content: text,
+      createdAt: now,
+      mediaType: 'plan',
+      planningEntryId: planningEntryId,
+      planCard: card,
+    );
+    state = state.copyWith(
+      isSending: true,
+      error: null,
+      messages: [optimistic, ...state.messages],
+    );
+    onOptimisticMessage?.call(optimistic);
+
+    await _enqueueAndFlush(user.id, pending);
+    return true;
+  }
+
+  /// Shares a contact card (Contacts phase 1, 2026-12-11). Sent like a
+  /// text (nothing to upload). The card is trimmed first; an invalid card
+  /// is never queued (the server would refuse it for good). The server
+  /// checks it again (contact_card_ok) and sets the text to the name.
+  /// True once the contact is in the chat (queued, the outbox sends it);
+  /// false when nothing was queued, so a caller never reports a send that
+  /// did not happen (Contacts final review M-6).
+  Future<bool> sendContactMessage(
+    ContactCard card, {
+    ValueChanged<Message>? onOptimisticMessage,
+  }) async {
+    if (!state.conversation.canSend) return false;
+    final user = ref.read(currentUserProvider);
+    if (user == null) return false;
+    final normalized = card.normalized();
+    if (!normalized.isValid) return false;
+
+    final clientMessageId = const Uuid().v4();
+    final optimisticId = '_local_$clientMessageId';
+    final now = DateTime.now();
+    final pending = PendingSend(
+      clientMessageId: clientMessageId,
+      relationshipId: relationshipId,
+      senderId: user.id,
+      text: normalized.name,
+      mediaType: 'contact',
+      contactCard: normalized.toJson(),
+      createdAt: now,
+    );
+    final optimistic = Message.optimistic(
+      id: optimisticId,
+      clientMessageId: clientMessageId,
+      relationshipId: relationshipId,
+      senderId: user.id,
+      content: normalized.name,
+      createdAt: now,
+      mediaType: 'contact',
+      contactCard: normalized,
+    );
+    state = state.copyWith(
+      isSending: true,
+      error: null,
+      messages: [optimistic, ...state.messages],
+    );
+    onOptimisticMessage?.call(optimistic);
+
+    await _enqueueAndFlush(user.id, pending);
+    return true;
+  }
+
   /// Queues a streak, mirroring sendEphemeralVideoMessage's shape.
   ///
   /// Returns as soon as the row is queued: the upload happens behind the
@@ -2333,7 +2853,14 @@ class ChatController extends StateNotifier<ChatState> {
     );
     onOptimisticMessage?.call(optimistic);
 
-    await _enqueueAndFlush(user.id, pending);
+    // Already prepared: its preview code (owner 2026-12-12) from the
+    // poster, made once before it is queued.
+    final blurhash = await _blurhashFor(pending);
+    if (!mounted) return;
+    await _enqueueAndFlush(
+      user.id,
+      blurhash == null ? pending : pending.copyWith(mediaBlurhash: blurhash),
+    );
   }
 
   /// Gallery-pick entry point for video: shows the optimistic bubble the
@@ -2446,6 +2973,19 @@ class ChatController extends StateNotifier<ChatState> {
   /// pipeline (upload outside the queue, then the insert in queue order —
   /// Design 3). This is deliberately shared by first send, manual retry, and
   /// process-restart outbox recovery so those paths cannot drift apart.
+  /// The tail of the media preparation line. Photos and videos sent
+  /// together (owner 2026-12-11: up to 10 at once) are prepared one after
+  /// another, never side by side: the video compressor is one job at a
+  /// time, and ten full-size photo decodes at once would spike memory. The
+  /// bubbles still all show at once; only the work behind them queues.
+  static Future<void> _preparationTail = Future<void>.value();
+
+  static Future<T> _oneAtATime<T>(Future<T> Function() task) {
+    final run = _preparationTail.then((_) => task());
+    _preparationTail = run.then<void>((_) {}, onError: (_) {});
+    return run;
+  }
+
   Future<void> _prepareAndAttemptSend(PendingSend pending) async {
     // Reached after a caller's await (the enqueue write, Retry's write): a
     // disposed controller has no ref to read.
@@ -2489,14 +3029,14 @@ class ChatController extends StateNotifier<ChatState> {
       await ref.read(chatCacheServiceProvider).putOutbox(user.id, preparing);
       if (!mounted || _purgedSince(epoch)) return;
 
-      late final PendingSend prepared;
+      late PendingSend prepared;
       if (preparing.mediaType == 'image') {
-        final image = await const ChatImagePreparer().prepare(
+        final image = await _oneAtATime(() => const ChatImagePreparer().prepare(
           preparing.localMediaPath!,
           // Durable, chat-owned (ChatImagePicker.ownsPath): the queued
           // upload must outlive an OS temp purge.
           outputDirectory: ref.read(chatImagePickerProvider).preparedDirectory,
-        );
+        ));
         if (!mounted || _purgedSince(epoch)) {
           // The purge already cleaned what it could see; this file landed
           // after it, in a folder nothing else reads. Disposed: the next
@@ -2515,7 +3055,7 @@ class ChatController extends StateNotifier<ChatState> {
           (message) => message.copyWith(localMediaPath: image.file.path),
         );
       } else if (preparing.mediaType == 'video') {
-        final video = await const ChatVideoPreparer().prepare(
+        final video = await _oneAtATime(() => const ChatVideoPreparer().prepare(
           localPath: preparing.localMediaPath!,
           trimStart:
               preparing.trimStartMs == null
@@ -2541,7 +3081,7 @@ class ChatController extends StateNotifier<ChatState> {
               (message) => message.copyWith(localThumbnailPath: posterPath),
             );
           },
-        );
+        ));
         if (!mounted || _purgedSince(epoch)) return;
         prepared = preparing.copyWith(
           localMediaPath: video.file.path,
@@ -2576,6 +3116,20 @@ class ChatController extends StateNotifier<ChatState> {
           epoch: epoch,
         );
         return;
+      }
+
+      // The picture's preview code (owner 2026-12-12), made once here and
+      // kept on the row, so a retry never makes it again.
+      final blurhash = await _blurhashFor(prepared);
+      if (!mounted || _purgedSince(epoch)) {
+        // As above: the purge could not see a file made after it.
+        if (prepared.mediaType == 'image') {
+          await ChatImagePicker.discard(prepared.localMediaPath);
+        }
+        return;
+      }
+      if (blurhash != null) {
+        prepared = prepared.copyWith(mediaBlurhash: blurhash);
       }
 
       // Commit the prepared paths before upload. A crash after this point
@@ -2969,7 +3523,15 @@ class ChatController extends StateNotifier<ChatState> {
               .map(
                 (entry) =>
                     entry.id == message.id
-                        ? entry.copyWith(deletedAt: DateTime.now(), content: '')
+                        // A shared plan or contact keeps no card once
+                        // deleted (Contacts final review M-5), as on the
+                        // server (messages_clear_file_on_delete).
+                        ? entry.copyWith(
+                          deletedAt: DateTime.now(),
+                          content: '',
+                          planCard: null,
+                          contactCard: null,
+                        )
                         : entry,
               )
               .toList(),
@@ -3595,7 +4157,8 @@ class ChatController extends StateNotifier<ChatState> {
         (pending.mediaType == 'image' ||
             pending.mediaType == 'audio' ||
             pending.mediaType == 'video' ||
-            pending.mediaType == 'streak') &&
+            pending.mediaType == 'streak' ||
+            pending.mediaType == 'file') &&
         pending.localMediaPath != null &&
         pending.mediaMimeType != null;
     return isMediaSend;
@@ -3871,14 +4434,34 @@ class ChatController extends StateNotifier<ChatState> {
           mediaDurationMs: pending.mediaDurationMs,
           waveform: pending.waveform,
           mediaThumbnailKey: pending.uploadedThumbnailKey,
+          mediaBlurhash: pending.mediaBlurhash,
           mediaWidth: pending.mediaWidth,
           mediaHeight: pending.mediaHeight,
+          fileName: pending.fileName,
+          planningEntryId: pending.planningEntryId,
+          contactCard: pending.contactCard,
           isViewOnce: pending.isViewOnce,
           streakViewsRemaining: pending.streakViewsRemaining,
           replyToMessageId: pending.replyToMessageId,
           quotedText: pending.quotedText,
         );
     return _bounded(insert);
+  }
+
+  /// The picture's preview code (owner 2026-12-12): a photo from its
+  /// prepared file, a video from its poster. Never for view-once media or
+  /// a streak (the server refuses it too), and null on any failure — the
+  /// send never waits long on it or fails for it (ChatBlurhash is bounded
+  /// and never throws).
+  Future<String?> _blurhashFor(PendingSend pending) async {
+    if (pending.isViewOnce) return null;
+    final source = switch (pending.mediaType) {
+      'image' => pending.localMediaPath,
+      'video' => pending.localThumbnailPath,
+      _ => null,
+    };
+    if (source == null) return null;
+    return ChatBlurhash.fromFile(source);
   }
 
   /// This relationship's outbox row for [clientMessageId], or null.
@@ -4324,7 +4907,11 @@ class ChatController extends StateNotifier<ChatState> {
     if (mediaKey != null && localMediaPath != null) {
       cachedMediaPath = await ref
           .read(chatPosterPrewarmerProvider)
-          .cacheLocalFile(key: mediaKey, localPath: localMediaPath);
+          .cacheLocalFile(
+            key: mediaKey,
+            localPath: localMediaPath,
+            rememberPath: pending.mediaType == 'image',
+          );
     }
 
     final cachedPosterPath = await _promotePosterToCache(
@@ -5658,6 +6245,11 @@ class ChatController extends StateNotifier<ChatState> {
         waveform: pending.waveform,
         mediaWidth: pending.mediaWidth,
         mediaHeight: pending.mediaHeight,
+        fileName: pending.fileName,
+        fileSizeBytes: pending.fileSizeBytes,
+        planningEntryId: pending.planningEntryId,
+        planCard: pending.planCard,
+        contactCard: ContactCard.tryParse(pending.contactCard),
         isViewOnce: pending.isViewOnce,
         streakViewsRemaining: pending.streakViewsRemaining,
         replyToMessageId: pending.replyToMessageId,

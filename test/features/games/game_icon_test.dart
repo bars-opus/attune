@@ -20,6 +20,7 @@ void main() {
     'paint_ball',
     'snakes_and_ladders',
     'word_hunt',
+    'pool',
   ];
 
   test('every shipped game has its own palette', () {

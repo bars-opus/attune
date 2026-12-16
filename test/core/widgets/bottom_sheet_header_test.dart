@@ -95,4 +95,19 @@ void main() {
       tester.getTopLeft(find.byKey(const ValueKey('content'))).dx,
     );
   });
+
+  testWidgets('with the close, a trailing button sits on the right (location picker 2026-12-11)', (tester) async {
+    var refreshed = 0;
+    await tester.pumpWidget(_app(Scaffold(
+      body: BottomSheetHeader(
+        title: 'Send location',
+        close: true,
+        trailing: IconButton(tooltip: 'Refresh', onPressed: () => refreshed++, icon: const Icon(Icons.refresh)),
+      ),
+    )));
+    expect(find.byTooltip('Close'), findsOneWidget);
+    expect(tester.getCenter(find.byTooltip('Refresh')).dx, greaterThan(tester.getCenter(find.text('Send location')).dx));
+    await tester.tap(find.byTooltip('Refresh'));
+    expect(refreshed, 1);
+  });
 }

@@ -1,6 +1,8 @@
 // Spec 7 (research 06 B2, B9 (b)): "Share a win" and the support chips.
 import 'dart:io';
 
+import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
+    show partnerNameProvider;
 import 'package:attune/features/together/data/together_repository.dart';
 import 'package:attune/features/together/presentation/together_providers.dart';
 import 'package:attune/features/wins/domain/win_card.dart';
@@ -43,6 +45,31 @@ void main() {
       'created_at': '2026-10-18T09:00:00Z',
     });
     expect([c.eventId, c.title], ['e1', 'Got the grant!']);
+  });
+
+  testWidgets('the line names the calendar and the partner', (t) async {
+    final g = FakeTogetherGateway({'share_a_win': (_) => 'e1'});
+    final repo = togetherRepositoryProvider.overrideWithValue(TogetherRepository(g));
+    await t.pumpWidget(_app(
+      const ShareWinSheet(relationshipId: 'r1'),
+      overrides: [repo, partnerNameProvider.overrideWith((ref) async => 'Harold')],
+    ));
+    await t.pumpAndSettle();
+    expect(
+      find.text('It goes on your calendar, and Harold can ask you about it.'),
+      findsOneWidget,
+    );
+    // No name yet: "your partner", never "they".
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(_app(
+      const ShareWinSheet(relationshipId: 'r1'),
+      overrides: [repo, partnerNameProvider.overrideWith((ref) async => null)],
+    ));
+    await t.pumpAndSettle();
+    expect(
+      find.text('It goes on your calendar, and your partner can ask you about it.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a prefilled title starts ready; none starts empty', (t) async {

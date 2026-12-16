@@ -1,0 +1,639 @@
+{
+  "engine": 1,
+  "table": {
+    "unitMetres": 0.00005,
+    "ballRadius": 571.5,
+    "halfWidth": 9906,
+    "halfLength": 19812,
+    "headString": -9906,
+    "footSpot": [
+      0,
+      9906
+    ],
+    "pockets": [
+      {
+        "id": 0,
+        "mouthA": [
+          -8128,
+          -19812
+        ],
+        "mouthB": [
+          -9906,
+          -18034
+        ],
+        "throatA": [
+          -8838,
+          -20366
+        ],
+        "throatB": [
+          -10460,
+          -18744
+        ],
+        "capture": [
+          -10066,
+          -19972
+        ],
+        "captureRadius": 1300
+      },
+      {
+        "id": 1,
+        "mouthA": [
+          8128,
+          -19812
+        ],
+        "mouthB": [
+          9906,
+          -18034
+        ],
+        "throatA": [
+          8838,
+          -20366
+        ],
+        "throatB": [
+          10460,
+          -18744
+        ],
+        "capture": [
+          10066,
+          -19972
+        ],
+        "captureRadius": 1300
+      },
+      {
+        "id": 2,
+        "mouthA": [
+          -9906,
+          -1370
+        ],
+        "mouthB": [
+          -9906,
+          1370
+        ],
+        "throatA": [
+          -10585,
+          -1201
+        ],
+        "throatB": [
+          -10585,
+          1201
+        ],
+        "capture": [
+          -10906,
+          0
+        ],
+        "captureRadius": 1260
+      },
+      {
+        "id": 3,
+        "mouthA": [
+          9906,
+          -1370
+        ],
+        "mouthB": [
+          9906,
+          1370
+        ],
+        "throatA": [
+          10585,
+          -1201
+        ],
+        "throatB": [
+          10585,
+          1201
+        ],
+        "capture": [
+          10906,
+          0
+        ],
+        "captureRadius": 1260
+      },
+      {
+        "id": 4,
+        "mouthA": [
+          -8128,
+          19812
+        ],
+        "mouthB": [
+          -9906,
+          18034
+        ],
+        "throatA": [
+          -8838,
+          20366
+        ],
+        "throatB": [
+          -10460,
+          18744
+        ],
+        "capture": [
+          -10066,
+          19972
+        ],
+        "captureRadius": 1300
+      },
+      {
+        "id": 5,
+        "mouthA": [
+          8128,
+          19812
+        ],
+        "mouthB": [
+          9906,
+          18034
+        ],
+        "throatA": [
+          8838,
+          20366
+        ],
+        "throatB": [
+          10460,
+          18744
+        ],
+        "capture": [
+          10066,
+          19972
+        ],
+        "captureRadius": 1300
+      }
+    ],
+    "rails": [
+      "bottom",
+      "right",
+      "top",
+      "left"
+    ]
+  },
+  "shots": [
+    {
+      "name": "straight_in_soft",
+      "balls": [
+        [
+          3,
+          2835,
+          12741
+        ]
+      ],
+      "input": {
+        "place": [
+          -2822,
+          7084
+        ],
+        "aim": [
+          1000,
+          1000
+        ],
+        "power": 300,
+        "spin": [
+          0,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBAc4HAgAC6gEBAAMUvwYDAwUJABMAAAD69KwbHQB09iYdQAAd+M8eXgBu+SAgfwDE+nYh2QAe/tAkOwGzAWUoqAGcBU4s6gHrB50uCQIBCLMuIAIjCNUu8gL1CacwqgNWCwgyVgRtDB8z8AQ9De8zlgXxDaM0SwaBDjM1/AbZDos1rgf9Dq81Aw8A6QETC8Ux6gEYC8oxBgIBDLMyJwL3DKkzRAK2DWg0agKWDkg1zwLYEIo3QQNQEwI6qgODFTU8FwS4F2o+ugTgGpJBdAVEHvZEGgYaIcxHewatIl9Jvwa7I21K",
+      "after": [
+        [
+          0,
+          3837,
+          13743
+        ]
+      ]
+    },
+    {
+      "name": "straight_in_medium",
+      "balls": [
+        [
+          3,
+          2835,
+          12741
+        ]
+      ],
+      "input": {
+        "place": [
+          -2822,
+          7084
+        ],
+        "aim": [
+          1000,
+          1000
+        ],
+        "power": 550,
+        "spin": [
+          0,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBAYYGAgACjAABAANKZwEDAwU6ABEAAAD69KwbKACh+lMhTgDW/4gmdgAmBdgriwDeB5AujADrB50utgAuCOAuHgEmCdgvdAHmCZgwLwJdCw8y2gKBDDMzjwOBDTM06QPsDZ40TgRUDgY1AAXiDpQ1ugU+D/A1agZgDxI2AwsAiwATC8UxjAAmC9gxpAAbDs00xgAvEuE42wCkFFY7+gAuGOA+HAHxG6NCOAHyHqRFWAFGIvhIZgGyI2RKZwG7I21K",
+      "after": [
+        [
+          0,
+          3936,
+          13842
+        ]
+      ]
+    },
+    {
+      "name": "straight_in_full",
+      "balls": [
+        [
+          3,
+          2835,
+          12741
+        ]
+      ],
+      "input": {
+        "place": [
+          -2822,
+          7084
+        ],
+        "aim": [
+          1000,
+          1000
+        ],
+        "power": 1000,
+        "spin": [
+          0,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBARwHAgACLAABAAP9ZgADAwXyABMAAAD69KwbKwDiB5QuLADuB6AuiAD6CKwv9AAfCtEwYQEzC+Ux3QFVDAczTwJJDfsztQIRDsM0HQPLDn01gQNtDx82+AMYEMo2bASoEFo31gQYEco3RgV6ESw4wAXNEX84JQb/EbE4lwYjEtU4AAcxEuM4AwYAKwATC8UxLAB4CyoyRACeFVA8YQDMIX5IZQB4IypKZgC7I21K",
+      "after": [
+        [
+          0,
+          4657,
+          14563
+        ]
+      ]
+    },
+    {
+      "name": "rail_square",
+      "balls": [],
+      "input": {
+        "place": [
+          0,
+          10000
+        ],
+        "aim": [
+          1,
+          0
+        ],
+        "power": 400,
+        "spin": [
+          0,
+          400
+        ],
+        "call": null
+      },
+      "rec": "UDgBAQAQAgABSAECAAEtKwcCAAMRACUAAAAAABAnpABcEhAnSAF2JBAnaAEpIhAnjAHDHxAnqwHbHRAn0AHGGxAnQALgFRAnuQKiDxAnRQOUCBAn1AOPARAnOATD/BAnrARQ9xAnGQVO8hAnhgVo7RAn8wWe6BAnYQbl4xAn4wZ13hAnKQeY2xAnKweO2xAnRQc+3BAnXgfO3BAnCwgv4BAnpAjx4hAnPwmE5RAn0Qm95xAnZgrO6RAn6wp66xAngAso7RAnEAyW7hAnnQzN7xAnLg3c8BAnsw2p8RAnQQ5W8hAnzQ7S8hAnWQ8g8xAn6g9A8xAn",
+      "after": [
+        [
+          0,
+          -3264,
+          10000
+        ]
+      ]
+    },
+    {
+      "name": "bank_45",
+      "balls": [],
+      "input": {
+        "place": [
+          -7000,
+          9000
+        ],
+        "aim": [
+          1,
+          1
+        ],
+        "power": 480,
+        "spin": [
+          0,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBAZYWAgABuAECAAIhuAMCAAESADcAAACo5CgjGABU59QlMQAL6osoSQCW7BYrYQAR75EteQB88fwvkQDX81cyqQAi9qI0xgDS+FI38ACN/A07HQFWANY+twGmDCZLuAGzDB1LzAGnDQ1K5QHYDtBIAgI5EH9HGwJqEXdGkQL9FuZB9gKuGw4+YwOpIPk5uANzJNc21gOVI7U17AMJI+A0SwTuIFExuwSBHjctWwUkG4cnBQazF7UhrQZuFC4cRQeWEV8X1Qf+DvwSaAhyDK0O9wgQCqYKoAlfBxkGMAovBWYCwQoUA9f+VQsIAWH77wsD//b3hgwj/cv0HQ1f+87xrg3G+RvvRA46+H3szg7l9j3qcQ9w9cbn+w9N9NrlkxAn8+njIxEq8j3ixxEo8YngYhJS8B/f+hKc7+vdlBMA7+PcJhSG7hXcsRQq7nnbVBXb7fTa5RWw7avafxae7Yza",
+      "after": [
+        [
+          0,
+          -4706,
+          -9588
+        ]
+      ]
+    },
+    {
+      "name": "bank_45_running",
+      "balls": [],
+      "input": {
+        "place": [
+          -7000,
+          9000
+        ],
+        "aim": [
+          1,
+          1
+        ],
+        "power": 480,
+        "spin": [
+          -500,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBAfQTAwAB4AECAAIe0gICAAEl1AkCAAMOADQAAACo5CgjFwAj54olLQB06cQnSQBT7IYqXwCF7qIseQAL8Q8vkQBP8zwxrQDe9bIzyABC+P017QBm+wI5FAGM/gg8iAGJB6tE4AFLDihLCQITEjZJMQLFFZBH0QJyJMpB0gJqJL1B/gLTIT0/GgNVIKU9MwMaHzk8kwPSGso2DASHFQkwmASCD1ooKQVkCYsgqwUCBKwZNQZm/oMSnQY++jUNGQde9fwGjgfZ8DcBDAgR7B37fQjb57319whk4wrwbQkn36Hq1AmN2wHm+AlV3HPlKAot3bXkmgoa3wLj8wqL4LzhoQs042PfPwxw5Wrd3QyA55jbeQ1e6fLZHg4p613Yxw7N7OrWcg9D7qDVChBk76HUshB08LHTVBFL8fPS9RHz8V/SkRJq8vbRNhO58rDR1hPY8pXR",
+      "after": [
+        [
+          0,
+          -3368,
+          -11883
+        ]
+      ]
+    },
+    {
+      "name": "bank_45_reverse",
+      "balls": [],
+      "input": {
+        "place": [
+          -7000,
+          9000
+        ],
+        "aim": [
+          1,
+          1
+        ],
+        "power": 480,
+        "spin": [
+          500,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBATwSAQABywECAAIfAC8AAACo5CgjFwAK56MlLQBE6fQnSQAG7NMqXwAi7gUteQCP8IsvkQC88s8xqADD9OszxQA993827QCC+uY5FAGI/Qw9iAErBglGyQH3CghLywEXCyRL4gEJC/dJ/gH4CqVIKgLdCtBG0gJ6CplAdgMdCsg6DQTLCaU1nASACfkwKgU5CYUsswX3CGYoOAa6CJAktgaCCBQhOwdKCI8dxQcTCBQaVgjbB5wWxgiyBxAUUAmDBxUR2QlWB0wOZgorB5wL5goHB1QJawvkBh4H8gvCBgoFcAymBkAD/AyJBm8Bgg1wBt3/AQ5aBof+jA5GBjz9Eg80Bij8mg8mBjv7GRAaBoX6oxARBur5IhEKBoP5nhEGBkP5LxIEBib5",
+      "after": [
+        [
+          0,
+          1540,
+          -1754
+        ]
+      ]
+    },
+    {
+      "name": "side_pocket_thin",
+      "balls": [],
+      "input": {
+        "place": [
+          9334,
+          -6000
+        ],
+        "aim": [
+          0,
+          1
+        ],
+        "power": 180,
+        "spin": [
+          0,
+          400
+        ],
+        "call": null
+      },
+      "rec": "UDgBARoQAAABACEAAAB2JJDohwB2JJntBgF2JC7yhQF2JJ32CgJ2JBn7jQJ2JFv/BQN2JB4DggN2JOUGBQR2JLMKlwR2JMEO/gR2JH8RhAV2JOsUAQZ2JPYXfwZ2JOIaBgd2JNodgQd2JGkgCAh2JA8jjwh2JIolEQl2JMUnlgl2JOQpFAp2JMAroAp2JKUtFgt2JBovlAt2JIQwDgx2JL8xmAx2JPkyGQ12JPYziw12JLU0FA52JHI1kA52JPc1Dg92JFk2kA92JJc2CxB2JK02",
+      "after": [
+        [
+          0,
+          9334,
+          13997
+        ]
+      ]
+    },
+    {
+      "name": "jaw_rattle_firm",
+      "balls": [],
+      "input": {
+        "place": [
+          686,
+          -12380
+        ],
+        "aim": [
+          -86603,
+          -50000
+        ],
+        "power": 600,
+        "spin": [
+          0,
+          400
+        ],
+        "call": null
+      },
+      "rec": "UDgBAdoKAwABxgACAARD9gACAAQwlQECAAMGABoAAACuAqTPhwDf5yrAxQCc2xW5xgB82/i44gD03NS19gDr3aKzGQFl3Ym1PgHX3Fe3VQF93Fu4lQGM2/+6IQKe3Ma9tAKk3YLAQgOQ3vnC2wN832/FcARP4KPHAgUM4ZzJlwW74W/LKgZV4gzNzQbs4p7OWAdb48bP2we147fQdAgM5KDRAAlL5EjSoAl/5NPSKwqb5B7Tvwqn5D/T",
+      "after": [
+        [
+          0,
+          -7001,
+          -11457
+        ]
+      ]
+    },
+    {
+      "name": "jaw_rattle_soft",
+      "balls": [],
+      "input": {
+        "place": [
+          686,
+          -12380
+        ],
+        "aim": [
+          -86603,
+          -50000
+        ],
+        "power": 260,
+        "spin": [
+          0,
+          400
+        ],
+        "call": null
+      },
+      "rec": "UDgBAfQDAgABPAMCAAQP8wMDAAAKAA0AAACuAqTPaABz/Z/MzwBb+K7JMgGK8+bGowEj7sjDEwLi6L/AfgL14+e98ALP3u66OQOR2w+5PAN62/y4XgPX2yS4tAOE3Bq28wP93Ky0",
+      "after": []
+    },
+    {
+      "name": "break",
+      "balls": [
+        [
+          1,
+          0,
+          9906
+        ],
+        [
+          2,
+          572,
+          10896
+        ],
+        [
+          3,
+          -1144,
+          11886
+        ],
+        [
+          4,
+          -572,
+          12876
+        ],
+        [
+          5,
+          1716,
+          12876
+        ],
+        [
+          6,
+          -2288,
+          13866
+        ],
+        [
+          7,
+          0,
+          13866
+        ],
+        [
+          8,
+          0,
+          11886
+        ],
+        [
+          9,
+          2288,
+          13866
+        ],
+        [
+          10,
+          -572,
+          10896
+        ],
+        [
+          11,
+          1144,
+          11886
+        ],
+        [
+          12,
+          -1716,
+          12876
+        ],
+        [
+          13,
+          572,
+          12876
+        ],
+        [
+          14,
+          -1144,
+          13866
+        ],
+        [
+          15,
+          1144,
+          13866
+        ]
+      ],
+      "input": {
+        "place": [
+          0,
+          -9906
+        ],
+        "aim": [
+          0,
+          1
+        ],
+        "power": 1000,
+        "spin": [
+          0,
+          0
+        ],
+        "call": null
+      },
+      "rec": "UDgBAVYYPgAQdwABAAH5dwABAQLRdwABAQrRdwABAghQdwABAguidwABAwqidwABCApQdwABAwRJdwABAwyVdwABBAgvdwABBQuVdwABCA0vdwABCw1JdwABBAcrdwABBA4sdwABBQmKdwABBQ9DdwABBgyKdwABBw0rdwABDA5DdwABDQ8sdwABAAEudwABAQIHdwABAQoHdwABAwoFdwABAgsFdwABAwwFdwABBQsFxwACBgJpxwACCQJpTwECDgIhTwECDwIhVgECBwIgYQECBgMkYQECCQEkQQIBAwYTQQIBCQsTTwIBAgkeTwIBBgoeNAMCBgMNNAMCCQENUgMBBAcMUgMBBw0MVwMBBAgEVwMBCA0EWQMBDQ8LWQMBBA4LWwMBBAgGWwMBCA0GpAMCBQENpAMCDAMNcgUBAQgIbgcBDA4JbgcBBQ8J7gcCBgAc7gcCCQAc2AgCAAAQLQkBAwwCLQkBBQsC4gkBBgkYfw0CAgAKfw0CCgAKAC0AAAAAAE7ZKQAAAM/yVQAAAOQNdgAAAAEidwAAAC0ipAAAAEwevQAAAEcc2QAAACEa8gAAAFAYCAEAAMsWIQEAACgVPAEAAH8TkQEAAKAO9gEAAPAIpAIAAFz/WwMAAJb1DQQAAGDsnQQAACPlSAUAAMrc3AUAAMjVdgYAALTOFAcAAKvHrQcAABPBVQgAABW6yAgAAHK11wgAANq02AgAAN208AgAAHy1CAkAAAS2ZQkAANO3yQkAAK65ZQoAAGS88QoAAKK+egsAAKfAAAwAAHbCmAwAAFDEGA0AALXFlA0AAOrGFA4AAAPIpA4AABHJNg8AAPHJtg8AAIzKThAAABLL2RAAAF3LXREAAHrLARQAdwAAALImFwEAAPMkrgEAAIEjSgIAADsi4wIAADMhggMAAFsgIwQAAL0fxAQAAFwfcgUAADUflAUAAKce8wUAAHkdWAYAAFAcwgYAADIbcAcAAJYZJQgAADUY3ggAABwXigkAAF8W3gkAABwWRgoAAOAV7goAALUVAjIAdgA8ApAqdwBGAosqkQC7A5wprgBBBaMozQDEBq4n6wAdCNUmRQHWC4IknAFeD04iCAKrE58fTQJeFvAdTwJoFt4dbgK+FRccjgIyFVUasQLBFH4Y0QJ/FOQWTQPjE/YQxwNPE0QLPQTCEuMFvgQsEicALwWsEUH7ggVQEbv34AXqENHzQwaBEMjvpgYaENbrAge8D0DoZwdYD2fkxwf6DtXgJAiiDnTdkAg+DqHZNwmpDe3T5wkTDTHOSQrDDB/LoAp+DHjI/wo0DKfFWgvwCwjDDQxvCxm+cQwqC3i7xwzxCki5Lg2vCsC2fw19Ctq0mw1zCkG1/g1QCmG2rg4ZCii4Cg//Cfm4aw/nCcC5AhDHCcq6rhCqCbi7UBGXCVm88xGKCb28lhKGCeO8Ax4AdgCI+24udwB/+2kukwAO+n4tsACs+JsszABw99Er6ABP9hcrmwGh780m+QE57J0kQQKw6foiZQLX6aEihQLR6UQi/AJB6c4gUwPe6NAftgN16MMeIAQO6LsdhgS059Qc6gRk5wgcUwUa50kbvwXX5p4aKQaf5g8aiAZ15qQZ9AZP5kIZXAc05vwYwAci5s8YFQga5roYLQkY5rQYjAkb5mQY8wke5igYWgof5gUYrQof5vsXBBcAdgDE/UwydwDE/U0ywwC4/agyJQGs/QUzyAGf/W4zYAKZ/ZgzUgOZ/ZkzVwOI/YEzWQOB/XozWwOB/W0zfwNb/doy3gMC/awxTASi/GgwsgRQ/FQvDAUO/HQudAXI+4gtyAWV+9ssMwZb+xYs6QYK+wIroAfO+jgqUgip+rwpvQid+pQpHAmZ+oYpBRsAdgC0BkwydwC8BkgyowDzCGMxvAAWCu4w1AAYC4cwOQHvDvsupgH3ElwtKQKtF3crqgIsHKgpMgPCINAnpAN0JFImzgOkI/4lbgQpIc0k+wQnH9YjhQVYHfgiBgbMGzoihgZmGo4hAwcqGfcgbgc5GIAglgeQGBogJAg8GewerQjLGfAdLQk+GikdlQmOGgEd+AnFGuUcUQrlGtUctAr1Gs0cBkoAdgAQ9yo2dwD39lQ2jwAy8688qABR7zlDxQDh6rRKxgC66vVKxwCV6iFL7ACq5itGFQGK4slAQQFe3iQ7XwGt2143YQGP2yA3iQGV3QAzrAE034cvQQKI5UUhTgKM5dwfTwKD5cYfawLj47EdhgJv4qkboAIj4a4ZuwLm35kX2gKc3i4V8gK23UkTNAOL2wYOUgMo3KkLkwM63Y0G/QPw3k3+WwRw4BL3/wQE46XqlQVU5X7fIwZ75x/VvgbJ6QLKXQca7NW+7gct7ti0DAgl7zC2KQgV8Fu3bAg+8qy5xwgi9bG8JgkY+Mm/lgmD+1vD4gnA/bvF+Qkn/XHGEwqT/EDHPQrc+43IwApd+o7MUwvF+N/Q2gte96zUVgwh9gbY3gzU9IzbXw2m877e0w2i8n7hSA6n8Sbkwg6t8MvmMA/W7xHppA/+7lrrGBAx7oXtgxB+7WvvBBGy7JPxeREF7Gjz5RFv6/70UxLg6oH2zRJN6g/4OBPW6VH5sBNc6Zz6LRTp6NP7mRSQ6MT8DRU76Kr9hxXu53z+7xW15xX/aRZ+56r/5BZT5x8AVRc2520AzRcj56EAQRgc57UABxkAdgAAACo2dwAAADs2lgAAAJo5sQAAAGo80wAAAMw/7AAAACxCBwEAAKFEIwEAAA9HRQEAANlJVQEAAB1LVgEAACJLcgEAAKxJjwEAAElIrAEAAAdHxQEAAApGKwIAACFCkgIAAEc++QIAAIY6UgMAAF03aAMAAG43ggMAAGk3FgQAAMY2rgQAAFE2JgUAABs2nAUAAAc2CBEAdgAAAG4udwAAAG8uFQEAAB4vzQEAAJsvZAIAAMYvVwMAAMcvWwMAALYvdQMAAOkukQMAACouMgQAAGoq1gQAANcmcgUAAK8jjQUAAJwjOAYAANgioAYAAIMiMQcAADcisgcAAB0iCUoAdgDwCCo2dwAJCVQ2jwDODK88qACvEDlDxQAfFbRKxgBGFfVKxwBrFSFL7ABWGStGFQF2HclAQQGiISQ7XwFTJF43YQFxJCA3iQFrIgAzrAHMIIcvQQJ4GkUhTgJ0GtwfTwJ9GsYfawIdHLEdhgKRHakboALdHq4ZuwIaIJkX2gJkIS4V8gJKIkkTNAN1JAYOUgPYI6kLkwPGIo0G/QMQIU3+WwSQHxL3/wT8HKXqlQWsGn7fIwaFGB/VvgY3FgLKXQfmE9W+7gfTEdi0DAjbEDC2KQjrD1u3bAjCDay5xwjeCrG8JgnoB8m/lgl9BFvD4glAArvF+QnZAnHGEwptA0DHPQokBI3IwAqjBY7MUws7B9/Q2guiCKzUVgzfCQbY3gwsC4zbXw1aDL7e0w1eDX7hSA5ZDibkwg5TD8vmMA8qEBHppA8CEVrrGBDPEYXtgxCCEmvvBBFOE5PxeRH7E2jz5RGRFP70UxIgFYH2zRKzFQ/4OBMqFlH5sBOkFpz6LRQXF9P7mRRwF8T8DRXFF6r9hxUSGHz+7xVLGBX/aRaCGKr/5BatGB8AVRfKGG0AzRfdGKEAQRjkGLUACjIAdgDE/ZAqdwC6/YsqkQBF/JwprgC/+qMozQA8+a4n6wDj99UmRQEq9IIknAGi8E4iCAJV7J8fTQKi6fAdTwKY6d4dbgJC6hccjgLO6lUasQI/634Y0QKB6+QWTQMd7PYQxwOx7EQLPQQ+7eMFvgTU7ScALwVU7kH7ggWw7rv34AUW79HzQwZ/78jvpgbm79brAgdE8EDoZweo8GfkxwcG8dXgJAhe8XTdkAjC8aHZNwlX8u3T5wnt8jHOSQo98x/LoAqC83jI/wrM86fFWgsQ9AjDDQyR9Bm+cQzW9Hi7xwwP9Ui5Lg1R9cC2fw2D9dq0mw2N9UG1/g2w9WG2rg7n9Si4Cg8B9vm4aw8Z9sC5AhA59sq6rhBW9ri7UBFp9lm88xF29r28lhJ69uO8Cx4AdgB4BG4udwCBBGkukwDyBX4tsABUB5sszACQCNEr6ACxCRcrmwFfEM0m+QHHE50kQQJQFvoiZQIpFqEihQIvFkQi/AK/Fs4gUwMiF9AftgOLF8MeIATyF7sdhgRMGNQc6gScGAgcUwXmGEkbvwUpGZ4aKQZhGQ8aiAaLGaQZ9AaxGUIZXAfMGfwYwAfeGc8YFQjmGboYLQnoGbQYjAnlGWQY8wniGSgYWgrhGQUYrQrhGfsXDBsAdgBM+UwydwBE+UgyowAN92MxvADq9e4w1ADo9IcwOQER8fsupgEJ7VwtKQJT6HcrqgLU46gpMgM+39AnpAOM21ImzgNc3P4lbgTX3s0k+wTZ4NYjhQWo4vgiBgY05Doihgaa5Y4hAwfW5vcgbgfH54Aglgdw5xogJAjE5uwerQg15vAdLQnC5SkdlQly5QEd+Ak75eUcUQob5dUctAoL5c0cDRcAdgA8AkwydwA8Ak0ywwBIAqgyJQFUAgUzyAFhAm4zYAJnApgzUgNnApkzVwN4AoEzWQN/AnozWwN/Am0zfwOlAtoy3gP+AqwxTAReA2gwsgSwA1QvDAXyA3QudAU4BIgtyAVrBNssMwalBBYs6Qb2BAIroAcyBTgqUghXBbwpvQhjBZQpHAlnBYYpDiUAdgCI+yo2dwCH+zw2mABp++Y5sABV+3U8ywA++zs/5AAq+7NB/wAV+0JEGwEA+8tGOwHq+otJTgHd+hpLTwHc+iRLagHR+rFJgwHH+nNInwG8+ixHuAGy+iJGJgKH+tBBhgJj+iI+8AI7+is6WQMU+lg2fQNq+ZY16gO39xQzZATj9WEw+wS78zItdQUT8sAq5gWc8JYoaQb+7jMm7gZx7ekjbgcM7NchiwdB7JAh9gey7HsgnQhN7f0eSAnT7bUd4gk17sQcegqB7gkcJgu+7nIbvwvf7iIbVwzr7gUbDyUAdgB4BCo2dwB5BDw2mACXBOY5sACrBHU8ywDCBDs/5ADWBLNB/wDrBEJEGwEABctGOwEWBYtJTgEjBRpLTwEkBSRLagEvBbFJgwE5BXNInwFEBSxHuAFOBSJGJgJ5BdBBhgKdBSI+8ALFBSs6WQPsBVg2fQOWBpY16gNJCBQzZAQdCmEw+wRFDDItdQXtDcAq5gVkD5YoaQYCETMm7gaPEukjbgf0E9chiwe/E5Ah9gdOE3sgnQizEv0eSAktErUd4gnLEcQcegp/EQkcJgtCEXIbvwshESIbVwwVEQUb",
+      "after": [
+        [
+          0,
+          0,
+          -13446
+        ],
+        [
+          1,
+          0,
+          5557
+        ],
+        [
+          2,
+          2438,
+          -17181
+        ],
+        [
+          3,
+          -6625,
+          6139
+        ],
+        [
+          4,
+          -1383,
+          10630
+        ],
+        [
+          5,
+          6901,
+          7373
+        ],
+        [
+          6,
+          -6372,
+          181
+        ],
+        [
+          7,
+          0,
+          13831
+        ],
+        [
+          8,
+          0,
+          8733
+        ],
+        [
+          9,
+          6372,
+          181
+        ],
+        [
+          10,
+          -2438,
+          -17181
+        ],
+        [
+          11,
+          6625,
+          6139
+        ],
+        [
+          12,
+          -6901,
+          7373
+        ],
+        [
+          13,
+          1383,
+          10630
+        ],
+        [
+          14,
+          -4373,
+          6917
+        ],
+        [
+          15,
+          4373,
+          6917
+        ]
+      ]
+    }
+  ]
+}

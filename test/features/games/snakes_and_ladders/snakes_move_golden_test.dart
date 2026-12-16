@@ -107,7 +107,7 @@ void main() {
   testWidgets('the die, ready', (tester) async {
     await die(
       tester,
-      SnakesDieTile(face: 5, look: SnakesDieLook.ready, onTap: () {}),
+      SnakesDieTile(face: 5, look: SnakesDieLook.ready, onRoll: (_) {}),
       'die_ready',
     );
   }, skip: !comparedHere);

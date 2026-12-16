@@ -442,27 +442,18 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                   color: colorScheme.onSurface.withValues(alpha: 0.8),
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedRollingCounter(
-                    count:
-                        commentsAsync.valueOrNull?.length ??
-                        widget.opinion.commentCount,
-                    compact: true,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colorScheme.onSurface.withOpacity(.4),
-                    ),
-                  ),
-                  Text(
-                    ' Comments',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colorScheme.onSurface.withOpacity(.4),
-                    ),
-                  ),
-                ],
+              // The word rides on the counter, so it sits on the digits'
+              // line (owner 2026-12-12).
+              AnimatedRollingCounter(
+                count:
+                    commentsAsync.valueOrNull?.length ??
+                    widget.opinion.commentCount,
+                compact: true,
+                suffix: ' Comments',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: colorScheme.onSurface.withOpacity(.4),
+                ),
               ),
             ],
           ),

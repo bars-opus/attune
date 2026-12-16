@@ -284,7 +284,7 @@ void main() {
     testWidgets('with reduce motion, pin and delete land at once', (t) async {
       await t.pumpWidget(
         MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
+          data: MediaQueryData.fromView(t.view).copyWith(disableAnimations: true),
           child: _categoryScreen(_category(['1', '2', '3'])),
         ),
       );

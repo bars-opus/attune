@@ -144,6 +144,27 @@ void main() {
     expect((screen as TogetherSinceScreen).relationshipId, 'rel-1');
   });
 
+  testWidgets('tapping a milestone greeting opens your time together too '
+      '(owner 2026-12-11)', (tester) async {
+    final pushes = _Pushes();
+    await _pump(
+      tester,
+      prefs,
+      const ChatPatternChoice(
+        ChatPatternKey.milestone,
+        greeting: 'Day 1,000 together 💛',
+        windowId: 'milestone-1000',
+      ),
+      observer: pushes,
+    );
+    final before = pushes.routes.length;
+    await tester.tap(find.text('Day 1,000 together 💛'));
+    expect(pushes.routes.length, before + 1);
+    final route = pushes.routes.last as MaterialPageRoute<void>;
+    final screen = route.builder(tester.element(find.byType(Scaffold)));
+    expect(screen, isA<TogetherSinceScreen>());
+  });
+
   testWidgets('a season greeting is not a button', (tester) async {
     await _pump(
       tester,

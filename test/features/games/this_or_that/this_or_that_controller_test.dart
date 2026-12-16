@@ -11,6 +11,7 @@ import 'package:attune/features/games/presentation/providers/game_partner_name_p
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
     as hub;
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
@@ -73,6 +74,7 @@ void main() {
   late List<Map<String, dynamic>> recent;
   late Map<String, GameCardState?> cards;
   late List<GameRound> rounds;
+  ThisOrThatPlayState? play;
 
   /// When true, the session read fails.
   late bool sessionFails;
@@ -102,6 +104,7 @@ void main() {
     recent = [];
     cards = {};
     rounds = [];
+    play = null;
     sessionFails = false;
     holdSession = null;
     stored = {};
@@ -140,6 +143,7 @@ void main() {
       (ref, id) async => (userA: 'user-a', userB: 'user-b'),
     ),
     sessionRoundsProvider.overrideWith((ref, id) async => rounds),
+    thisOrThatPlayStateProvider.overrideWith((ref, id) async => play),
   ];
 
   void listenToEvents() {
@@ -152,6 +156,8 @@ void main() {
     listenToEvents();
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Probe((state, context, ref) {
           seen = state;
           probeContext = context;
@@ -167,11 +173,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> pumpPage(WidgetTester tester) async {
-    useSurface(tester, phone);
+  Future<void> pumpPage(WidgetTester tester, {Size surface = phone}) async {
+    useSurface(tester, surface);
     listenToEvents();
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'this_or_that'),
         prefs: await testPrefs(stored),
         overrides: overrides(),
@@ -418,25 +426,19 @@ void main() {
   });
 
   group('the nudge', () {
-    /// Round 3: the viewer (partner A) answered three hours ago, Ama has not.
-    List<GameRound> waitingRounds() => [
-      GameRound(
-        id: 'r3',
-        sessionId: 's1',
-        roundNumber: 3,
-        hasAnswerA: true,
-        hasAnswerB: false,
-        answerASubmittedAt: DateTime.now().subtract(const Duration(hours: 3)),
-        bothAnswered: false,
-      ),
-    ];
+    /// The viewer locked in three hours ago; Ama has not locked in.
+    ThisOrThatPlayState waitingPlay() => ThisOrThatPlayState(
+      myAnsweredCount: 10,
+      partnerAnsweredCount: 6,
+      myLockedAt: DateTime.now().subtract(const Duration(hours: 3)),
+    );
 
     testWidgets('a nudge is sent, and says so', (tester) async {
       sessions = [thisOrThatSession()];
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpProbe(tester);
       expect(seen.status, GameLandingStatus.waiting);
       expect(seen.canRemind, isTrue);
@@ -455,7 +457,7 @@ void main() {
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpProbe(tester);
       // The control: before any send, it is offered.
       expect(seen.canRemind, isTrue);
@@ -475,7 +477,7 @@ void main() {
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpPage(tester);
       expect(find.text('Waiting for Ama'), findsOneWidget);
 
@@ -496,7 +498,7 @@ void main() {
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpProbe(tester);
       expect(seen.canRemind, isTrue);
 
@@ -518,7 +520,7 @@ void main() {
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpProbe(tester);
       expect(seen.canRemind, isTrue);
 
@@ -546,7 +548,7 @@ void main() {
         cards = {
           's1': _card('active', viewerAnswered: true, partnerAnswered: false),
         };
-        rounds = waitingRounds();
+        play = waitingPlay();
         await pumpProbe(tester);
         final haptics =
             ProviderScope.containerOf(probeContext).read(hapticsProvider)
@@ -591,7 +593,7 @@ void main() {
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpProbe(tester);
       expect(seen.canRemind, isTrue);
 
@@ -611,7 +613,7 @@ void main() {
       // active session in 'a nudge is sent, and says so'.
       sessions = [thisOrThatSession(status: 'invited')];
       cards = {'s1': _card('invited')};
-      rounds = waitingRounds();
+      play = waitingPlay();
       await pumpProbe(tester);
 
       expect(seen.status, GameLandingStatus.waiting);
@@ -906,17 +908,11 @@ void main() {
       cards = {
         's1': _card('active', viewerAnswered: true, partnerAnswered: false),
       };
-      rounds = [
-        GameRound(
-          id: 'r3',
-          sessionId: 's1',
-          roundNumber: 3,
-          hasAnswerA: true,
-          hasAnswerB: false,
-          answerASubmittedAt: DateTime.now().subtract(const Duration(hours: 3)),
-          bothAnswered: false,
-        ),
-      ];
+      play = ThisOrThatPlayState(
+        myAnsweredCount: 10,
+        partnerAnsweredCount: 6,
+        myLockedAt: DateTime.now().subtract(const Duration(hours: 3)),
+      );
       await pumpPage(tester);
       // Before the re-read: what must still be there during it.
       expect(find.text('Waiting for Ama'), findsOneWidget);
@@ -1027,8 +1023,15 @@ void main() {
           idempotencyKey: any(named: 'idempotencyKey'),
         ),
       ).thenAnswer((_) => creating.future);
-      await pumpPage(tester);
-      await scrollTo(tester, '5. Intimate');
+      // A tall phone, nudged up a little: the landing page's artwork
+      // pushes the last tone just below the fold, and this test needs the
+      // button and the rows on screen together. (Scrolling to the row
+      // would now bring it to the top, More games having made the page
+      // long enough, and take the button off screen.)
+      await pumpPage(tester, surface: widePhone);
+      await tester.drag(find.text('3. Playful'), const Offset(0, -150));
+      await tester.pumpAndSettle();
+      expect(find.text('5. Intimate').hitTestable(), findsOneWidget);
       // The other row and the button this test taps are still on screen,
       // so a tap below that does nothing has landed.
       expect(find.text('3. Playful').hitTestable(), findsOneWidget);

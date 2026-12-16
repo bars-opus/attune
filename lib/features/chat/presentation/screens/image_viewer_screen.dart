@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:attune/core/ui/motion/shimmer.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
-import 'package:attune/features/chat/presentation/widgets/resolved_media_url.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.dart';
+import 'package:attune/features/chat/presentation/widgets/message_status_rule.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -139,6 +139,11 @@ class _ZoomableImageState extends State<_ZoomableImage>
     final localPath = message.localMediaPath;
     final playableLocalPath =
         localPath != null && File(localPath).existsSync() ? localPath : null;
+    final bubbleDecode = thumbnailDecodeSize(
+      displayPx: (220 * MediaQuery.devicePixelRatioOf(context)).round(),
+      mediaWidth: message.mediaWidth,
+      mediaHeight: message.mediaHeight,
+    );
     return GestureDetector(
       onDoubleTapDown: _handleDoubleTapDown,
       onDoubleTap: _handleDoubleTap,
@@ -156,39 +161,66 @@ class _ZoomableImageState extends State<_ZoomableImage>
           // navigation carry the same tag.
           child: Hero(
             tag: message.clientMessageId,
-            child:
-                playableLocalPath != null
-                    ? Image.file(
-                      File(playableLocalPath),
-                      fit: BoxFit.contain,
-                      errorBuilder:
-                          (context, error, stackTrace) => const _ViewerError(),
-                    )
-                    : ResolvedMediaUrl(
-                      signedMediaUrl: message.signedMediaUrl,
-                      mediaKey: message.mediaKey,
-                      loading: const Center(
-                        child: CircularProgressIndicator(color: Colors.white),
-                      ),
-                      error: const _ViewerError(),
-                      retryLabel: "Photo didn't load. Tap to retry",
-                      builder:
-                          (context, url) => CachedNetworkImage(
-                            imageUrl: url,
-                            cacheKey: message.mediaKey,
-                            fit: BoxFit.contain,
-                            placeholder:
-                                (context, url) => const Center(
-                                  child: Shimmer(
-                                    sweeps: null,
-                                    child: SizedBox(width: 220, height: 220),
-                                  ),
-                                ),
-                            errorWidget:
-                                (context, url, error) => const _ViewerError(),
-                          ),
-                    ),
+            // No spinner and no shimmer (owner 2026-12-12). Underneath: the
+            // very picture the chat bubble drew (same source, same decode
+            // size), so it is usually already in memory and the Hero lands
+            // on it; else the photo's own blur. On top: the full picture,
+            // fading in over it once it is here.
+            child: SizedBox.expand(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ChatCachedPicture(
+                    mediaKey: message.mediaKey,
+                    localPath: playableLocalPath,
+                    signedUrl: message.signedMediaUrl,
+                    decodeWidth: bubbleDecode.width,
+                    decodeHeight: bubbleDecode.height,
+                    fit: BoxFit.contain,
+                    retryOnTap: false,
+                    placeholder: _ViewerBlur(message: message),
+                    error: const SizedBox.shrink(),
+                  ),
+                  ChatCachedPicture(
+                    mediaKey: message.mediaKey,
+                    localPath: playableLocalPath,
+                    signedUrl: message.signedMediaUrl,
+                    fit: BoxFit.contain,
+                    retryLabel: "Photo didn't load. Tap to retry",
+                    placeholder: const SizedBox.shrink(),
+                    error: const _ViewerError(),
+                  ),
+                ],
+              ),
+            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The photo's own colours, blurred, in its shape, while nothing of it is
+/// here yet. Nothing at all when it has no code (black, like before).
+class _ViewerBlur extends StatelessWidget {
+  const _ViewerBlur({required this.message});
+
+  final Message message;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = message.mediaWidth;
+    final h = message.mediaHeight;
+    if (message.mediaBlurhash == null || w == null || h == null) {
+      return const SizedBox.shrink();
+    }
+    if (w <= 0 || h <= 0) return const SizedBox.shrink();
+    return Center(
+      child: AspectRatio(
+        aspectRatio: w / h,
+        child: ChatBlurPlaceholder(
+          blurHash: message.mediaBlurhash,
+          fallback: const SizedBox.shrink(),
         ),
       ),
     );

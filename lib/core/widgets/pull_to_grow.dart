@@ -9,7 +9,17 @@ import 'package:flutter/material.dart';
 /// The page's list needs an elastic top on every phone:
 /// `BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics())`.
 class PullToGrow extends StatelessWidget {
-  const PullToGrow({super.key, required this.scroll, required this.child});
+  const PullToGrow({
+    super.key,
+    required this.scroll,
+    required this.child,
+    this.alignment = Alignment.bottomCenter,
+  });
+
+  /// The point it grows from. Its foot by default; [Alignment.center] for
+  /// a child centred in a box that itself grows with the pull (the games'
+  /// artwork), whose top then stays put the same way.
+  final Alignment alignment;
 
   /// The page's scroll; nothing grows while it has no list.
   final ScrollController? scroll;
@@ -31,7 +41,7 @@ class PullToGrow extends StatelessWidget {
         final height = box is RenderBox && box.hasSize ? box.size.height : 0.0;
         return Transform.scale(
           scale: pull > 0 && height > 0 ? 1 + pull / height : 1,
-          alignment: Alignment.bottomCenter,
+          alignment: alignment,
           child: child,
         );
       },

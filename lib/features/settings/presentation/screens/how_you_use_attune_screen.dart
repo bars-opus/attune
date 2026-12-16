@@ -38,7 +38,11 @@ SettingsConfig? howYouUseSetting(BuildContext context, WidgetRef ref) {
 /// lines; every switch is silent to everyone else. An open or paused
 /// shared space has to be paused or ended first (the Spec 3a actions).
 class HowYouUseAttuneScreen extends ConsumerStatefulWidget {
-  const HowYouUseAttuneScreen({super.key});
+  const HowYouUseAttuneScreen({super.key, this.offerDating = true});
+
+  /// False from Me's "More ways" inside an ending window (ruling M-4): no
+  /// Dating card, unless Dating is already the way in use.
+  final bool offerDating;
 
   @override
   ConsumerState<HowYouUseAttuneScreen> createState() =>
@@ -167,6 +171,10 @@ class _HowYouUseAttuneScreenState extends ConsumerState<HowYouUseAttuneScreen> {
                 children: [
                   PathCards(
                     selected: picked,
+                    hidden: {
+                      if (!widget.offerDating && current != AppPath.dating)
+                        AppPath.dating,
+                    },
                     onPick: (path) {
                       if (!_busy) setState(() => _picked = path);
                     },

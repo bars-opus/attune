@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
+import 'package:attune/features/games/platform/game_play_stats.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
@@ -333,13 +334,13 @@ void main() {
       for (final game in named.keys.where((game) => game != 'platform')) {
         expect(met['header']?[game] ?? 0, greaterThan(0), reason: game);
       }
-      // The tutorials: Snakes and Ladders', Word Hunt's, 36 Questions' and
-      // This or That's hands were each measured.
+      // The tutorials: Snakes and Ladders', Word Hunt's and 36 Questions'
+      // hands were each measured. This or That's tutorial draws no ring and
+      // so no hand (owner 2026-12-14: its ring read as a stray box).
       for (final game in [
         'snakes',
         'word_hunt',
         'thirty_six',
-        'this_or_that',
       ]) {
         expect(met['hand']?[game] ?? 0, greaterThan(0), reason: game);
       }
@@ -439,11 +440,11 @@ void main() {
           await _pump(tester, name, unnamed[game]![name]!);
           if (names && name.startsWith('hub_')) {
             // The hub's "Play with Ama" is an empty line while no name is
-            // known, by design (games_hub_screen.dart): "Play together"
-            // under it already says what the section is.
+            // known, by design (games_hub_screen.dart): the title "Games"
+            // above it already says what the page is.
             meet('names', game);
             expect(find.textContaining('Play with'), findsNothing);
-            expect(find.text(GameStrings.playTogether), findsOneWidget);
+            expect(find.text(GameStrings.games), findsOneWidget);
             expect(find.textContaining(ama), findsNothing);
           } else if (names) {
             meet('names', game);
@@ -531,6 +532,68 @@ void main() {
 
     test('every game was measured', () => expectMetEveryGame('still'));
   });
+
+  for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+    testWidgets('a landing page at text 2.0 on 320x568 scrolls to its last '
+        'More games card with nothing cut${fitThemeSuffix(themeName, theme)}', (
+      tester,
+    ) async {
+      final screen = _hub(
+        partnerName: longName,
+        home: const GameLandingPage(gameType: 'this_or_that'),
+      );
+      await pumpGameScreen(
+        tester,
+        (
+          build: screen.build,
+          overrides:
+              () => [
+                ...screen.overrides(),
+                gamePlayStatsProvider.overrideWith(
+                  (ref, gameType) async => GamePlayStats(
+                    played: 12,
+                    lastPlayed: DateTime(2026, 12, 5),
+                  ),
+                ),
+              ],
+          then: null,
+        ),
+        size: small,
+        textScale: 2,
+        theme: theme,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text(GameStrings.playedTimes(12)), findsOneWidget);
+
+      final last = find.byKey(
+        const ValueKey('game-landing-more-snakes_and_ladders'),
+      );
+      await tester.scrollUntilVisible(
+        last,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(last);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      final screenRect = (Offset.zero & small).inflate(0.5);
+      final card = tester.getRect(last);
+      expect(screenRect.contains(card.topLeft), isTrue, reason: '$card');
+      expect(screenRect.contains(card.bottomRight), isTrue, reason: '$card');
+      for (final words in find
+          .descendant(of: last, matching: find.byType(RichText))
+          .evaluate()) {
+        final box = tester.getRect(find.byElementPredicate((e) => e == words));
+        expect(
+          card.inflate(0.5).contains(box.topLeft) &&
+              card.inflate(0.5).contains(box.bottomRight),
+          isTrue,
+          reason: 'a name is cut off',
+        );
+      }
+    });
+  }
 }
 
 /// The most frames a screen under reduce motion may ask for after it is
@@ -721,7 +784,7 @@ Map<String, _Screen> _platformScreens(String? partnerName) {
           's2': _card('this_or_that', viewer: true, partner: true),
         },
         then: (tester) async {
-          expect(find.text(GameStrings.inPlay), findsOneWidget);
+          expect(find.text(GameStrings.continuePlaying), findsOneWidget);
           expect(find.text(GameStrings.yourTurn), findsOneWidget);
           expect(find.textContaining('Waiting'), findsNothing);
           expect(find.text(GameStrings.openGame), findsNothing);

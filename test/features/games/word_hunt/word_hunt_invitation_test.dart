@@ -5,13 +5,14 @@ import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_invitation_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_start_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -106,6 +107,18 @@ void main() {
       wordHuntHostContainer(tester).read(gameWriteLandedProvider('s1'));
 
   group('what they say', () {
+    testWidgets('both faces stand on the shared invite screen, with the '
+        'hunt\'s art (owner 2026-12-12)', (tester) async {
+      await pump(tester);
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.byType(GameArtwork), findsOneWidget);
+      expect(find.text('Waiting for you'), findsOneWidget);
+
+      await pump(tester, hunt: mine);
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
     testWidgets('their invitation: who started it, Join the hunt and Not now', (
       tester,
     ) async {
@@ -679,7 +692,7 @@ void main() {
         testWidgets('${face.key} is readable in a light app (under '
             '${themed.key})', (tester) async {
           await pump(tester, hunt: face.value, theme: themed.value);
-          expect(find.byType(GameMessage), findsOneWidget);
+          expect(find.byType(GameInviteScreen), findsOneWidget);
           final ink = inkWhereItSits(tester, theme: wordHuntTheme);
           expect(ink, isNotEmpty);
           expect(inkBelowItsBar(ink), isEmpty);
@@ -727,7 +740,7 @@ void main() {
                 tester,
                 surface: size,
                 pinned: pinned[face.key]!(),
-                lead: find.byType(GameMessage),
+                lead: find.byKey(const ValueKey('game-invite-status')),
               );
             });
           }

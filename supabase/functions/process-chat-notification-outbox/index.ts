@@ -138,6 +138,7 @@ export async function processJob(
         sender_id,
         content,
         media_type,
+        media_url,
         deleted_at,
         is_system_notice,
         relationships!inner (
@@ -224,7 +225,7 @@ export async function processJob(
     const previewEnabled = settings?.chat_message_preview_enabled === true;
     const title = isReaction ? REACTION_PUSH_TITLE : CHAT_PUSH_TITLE;
     const body = isReaction
-      ? reactionBody(job, previewEnabled ? previewBody(message) : null)
+      ? reactionPushBody(job, message, previewEnabled)
       : (previewEnabled ? previewBody(message) : CHAT_PUSH_BODY);
 
     const inAppResult = await supabase
@@ -343,14 +344,61 @@ export function chatPushAllowed(
   return settings?.push_enabled !== false;
 }
 
-function previewBody(message: Record<string, unknown>) {
+export function previewBody(message: Record<string, unknown>) {
+  // A shared plan's text is its title, which Spec 1b keeps off lock
+  // screens (owner 2026-12-11; 20270110100700).
+  if (message.media_type === "plan") {
+    return "Shared a plan";
+  }
+  // A shared contact's text is the person's name; neither the name nor a
+  // number ever reaches a lock screen (20270110100800).
+  if (message.media_type === "contact") {
+    return "Shared a contact";
+  }
+  // A shared place's text is the place's name; where someone is never
+  // reaches a lock screen or a notification (send location, 20270110101300).
+  if (message.media_type === "place") {
+    // Sent with a photo (owner 2026-12-12; 20270110101600): it says so,
+    // still never where.
+    return message.media_url ? "Shared a location with a photo" : "Shared a location";
+  }
+  // A live share says only that it started (send location phase 2,
+  // 20270110101400): never a place, a coordinate or how long.
+  if (message.media_type === "live_location") {
+    return "Started sharing live location";
+  }
+  // A location request (send location phase 3, 20270110101500) pushes the
+  // neutral chat body even with previews on: no name, no location words,
+  // nothing that says someone asked where the person is.
+  if (message.media_type === "location_request") {
+    return CHAT_PUSH_BODY;
+  }
   if (typeof message.content === "string" && message.content.trim().length > 0) {
     return message.content.trim().slice(0, 140);
   }
   if (message.media_type === "image") {
     return "Photo";
   }
+  // Never the file's name: on a lock screen it can say as much as the
+  // file itself (owner 2026-12-11).
+  if (message.media_type === "file") {
+    return "File";
+  }
   return CHAT_PUSH_BODY;
+}
+
+// A reaction's body. Send location fix pass (final review M-10): a request
+// or a live card is never quoted (its preview is the neutral body or a
+// location sentence), so it reads "reacted to your message".
+export function reactionPushBody(
+  job: Record<string, unknown>,
+  message: Record<string, unknown>,
+  previewEnabled: boolean,
+) {
+  const quotable = previewEnabled &&
+    message.media_type !== "location_request" &&
+    message.media_type !== "live_location";
+  return reactionBody(job, quotable ? previewBody(message) : null);
 }
 
 function reactionBody(job: Record<string, unknown>, messagePreview: string | null) {

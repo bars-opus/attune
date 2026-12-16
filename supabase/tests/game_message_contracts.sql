@@ -528,18 +528,38 @@ BEGIN
   )
   VALUES (v_session, 1, b, 'truth');
 
+  -- The card sits with whoever acted last, as every game's does: the
+  -- partner is up, so the player who just played (the initiator) keeps it
+  -- (20270113100000; owner 2026-12-13: on your own turn it showed on your
+  -- own side). truth_or_dare_card_side_contracts.sql covers the moves.
   SELECT sender_id INTO v_sender
   FROM public.messages WHERE game_session_id = v_session;
-  IF v_sender <> b THEN
-    RAISE EXCEPTION 'the card did not move to the player whose turn it is';
+  IF v_sender <> a THEN
+    RAISE EXCEPTION 'the card left the player who just played';
   END IF;
 
+  -- The partner plays: the next round is the initiator's, and the card
+  -- crosses to the partner, leaving a trail.
   SELECT count(*) INTO v_trails
   FROM public.messages
   WHERE relationship_id = v_rel AND media_type = 'game_trail';
-  IF v_trails < 1 THEN
+  INSERT INTO public.game_session_rounds(
+    session_id, round_number, active_partner_id, chosen_type
+  )
+  VALUES (v_session, 2, a, 'dare');
+  SELECT sender_id INTO v_sender
+  FROM public.messages WHERE game_session_id = v_session;
+  IF v_sender <> b THEN
+    RAISE EXCEPTION 'the card did not move to the player who just played';
+  END IF;
+  IF (SELECT count(*) FROM public.messages
+       WHERE relationship_id = v_rel AND media_type = 'game_trail')
+     <> v_trails + 1 THEN
     RAISE EXCEPTION 'moving the card left no trail behind';
   END IF;
+  -- Back to round 1's turn for the turn checks below.
+  DELETE FROM public.game_session_rounds
+   WHERE session_id = v_session AND round_number = 2;
 
   -- The player whose turn it is reads "your turn".
   PERFORM set_config('request.jwt.claims',
@@ -632,6 +652,67 @@ BEGIN
     SELECT 1 FROM public.messages WHERE game_session_id = v_session
   ) THEN
     RAISE EXCEPTION 'paint_ball: no card was created';
+  END IF;
+END $$;
+
+-- A game that ends on its own stays where it is (owner 2026-12-13): an
+-- old card that times out ('inactivity') or whose invitation lapses
+-- ('invite_expired', also the one-open cleanup) must not jump to the
+-- bottom of the chat as if it were news. A partner ending it
+-- ('user_initiated') still moves it, as does finishing.
+DO $$
+DECLARE
+  v_rel uuid;
+  v_sess uuid;
+  v_sort timestamptz;
+  v_reason text;
+BEGIN
+  SELECT id INTO v_rel FROM public.relationships
+   WHERE user_a = '00000000-0000-0000-0000-00000000ce01'
+     AND user_b = '00000000-0000-0000-0000-00000000ce02'
+   LIMIT 1;
+
+  FOREACH v_reason IN ARRAY ARRAY['inactivity', 'invite_expired'] LOOP
+    PERFORM pg_temp.end_open(v_rel, 'this_or_that');
+    INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status,
+                                     current_turn_user_id)
+    VALUES (v_rel, '00000000-0000-0000-0000-00000000ce01', 'this_or_that', 'active',
+            '00000000-0000-0000-0000-00000000ce02')
+    RETURNING id INTO v_sess;
+    SELECT sort_at INTO v_sort FROM public.messages WHERE game_session_id = v_sess;
+
+    UPDATE public.game_sessions
+       SET status = 'abandoned', abandoned_at = now(),
+           abandon_reason = v_reason, current_turn_user_id = NULL
+     WHERE id = v_sess;
+
+    IF (SELECT sort_at FROM public.messages WHERE game_session_id = v_sess) <> v_sort THEN
+      RAISE EXCEPTION 'a game that ended on its own (%) moved its card', v_reason;
+    END IF;
+  END LOOP;
+
+  -- Ended by a partner: moves.
+  PERFORM pg_temp.end_open(v_rel, 'this_or_that');
+  INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
+  VALUES (v_rel, '00000000-0000-0000-0000-00000000ce01', 'this_or_that', 'active')
+  RETURNING id INTO v_sess;
+  SELECT sort_at INTO v_sort FROM public.messages WHERE game_session_id = v_sess;
+  UPDATE public.game_sessions
+     SET status = 'abandoned', abandoned_at = now(), abandon_reason = 'user_initiated'
+   WHERE id = v_sess;
+  IF (SELECT sort_at FROM public.messages WHERE game_session_id = v_sess) <= v_sort THEN
+    RAISE EXCEPTION 'a game a partner ended did not move its card';
+  END IF;
+
+  -- Finished: moves.
+  PERFORM pg_temp.end_open(v_rel, 'this_or_that');
+  INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
+  VALUES (v_rel, '00000000-0000-0000-0000-00000000ce01', 'this_or_that', 'active')
+  RETURNING id INTO v_sess;
+  SELECT sort_at INTO v_sort FROM public.messages WHERE game_session_id = v_sess;
+  UPDATE public.game_sessions SET status = 'completed' WHERE id = v_sess;
+  IF (SELECT sort_at FROM public.messages WHERE game_session_id = v_sess) <= v_sort THEN
+    RAISE EXCEPTION 'a finished game did not move its card';
   END IF;
 END $$;
 

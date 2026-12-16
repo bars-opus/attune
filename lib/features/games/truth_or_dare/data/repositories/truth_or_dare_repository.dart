@@ -9,25 +9,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The columns of a round row that say which prompt it plays, from a prompt
 /// as [TruthOrDareRepository.selectQuestionForRound] hands one back: what a
-/// new round is saved with, and what the dare's swap writes.
+/// new round is saved with.
 ///
 /// A partner's own prompt names no question: `question_id` is a foreign key
 /// to game_questions, where its id is not, and the row would be refused
-/// (23503). Its text and author travel in `custom_question_data`.
-///
-/// A swap passes the dare it replaces as [swappedFromQuestionId]: kept in
-/// `custom_question_data` beside the prompt, so the game's later draws
-/// keep it out ([truthOrDareQuestionIdsUsed]).
+/// (23503). Its text and author travel in `custom_question_data` (which the
+/// server rewrites from the partner's row).
 Map<String, dynamic> truthOrDarePromptColumns(
-  Map<String, dynamic> questionData, {
-  String? swappedFromQuestionId,
-}) {
+  Map<String, dynamic> questionData,
+) {
   final isCustom = questionData['is_custom'] == true;
   final custom = questionData['custom_question_data'];
   final data = <String, dynamic>{
     if (custom is Map) ...Map<String, dynamic>.from(custom),
-    if (swappedFromQuestionId != null)
-      _swappedFromQuestionId: swappedFromQuestionId,
   };
   return {
     'question_id': isCustom ? null : questionData['question_id'],
@@ -48,8 +42,7 @@ Map<String, dynamic> truthOrDarePromptColumns(
 /// game; and only when every one has been played in this game, among all.
 ///
 /// A prompt played in this game counts as seen here even before it is
-/// marked so: a dare swapped away is never marked seen, and was the next
-/// dare drawn. Null when there is nothing to choose from.
+/// marked so. Null when there is nothing to choose from.
 Map<String, dynamic>? chooseTruthOrDarePrompt({
   required List<Map<String, dynamic>> candidates,
   required Set<String> seenIds,
@@ -69,16 +62,12 @@ Map<String, dynamic>? chooseTruthOrDarePrompt({
   return pool[random.nextInt(pool.length)];
 }
 
-/// The catalogue prompts played in a game, from its rounds' rows: each
-/// round's own, and the dare a swap replaced (kept in the swapped round's
-/// `custom_question_data`, as written or as read back).
+/// The catalogue prompts played in a game, from its rounds' rows.
 Set<String> truthOrDareQuestionIdsUsed(List<Map<String, dynamic>> rounds) {
   final used = <String>{};
   for (final row in rounds) {
     final id = row['question_id'];
     if (id is String) used.add(id);
-    final swappedFrom = _roundCustomData(row)?[_swappedFromQuestionId];
-    if (swappedFrom is String) used.add(swappedFrom);
   }
   return used;
 }
@@ -127,10 +116,6 @@ Map<dynamic, dynamic>? _roundCustomData(Map<String, dynamic> row) {
   return data is Map ? data : null;
 }
 
-/// Where a swapped round keeps the dare it replaced: there is no column for
-/// it, and the next draws of the game keep it out.
-const String _swappedFromQuestionId = 'swapped_from_question_id';
-
 /// The row [TruthOrDareRepository.createRoundForTurn] inserts.
 Map<String, dynamic> truthOrDareRoundInsertValues({
   required String sessionId,
@@ -148,6 +133,16 @@ Map<String, dynamic> truthOrDareRoundInsertValues({
     'is_custom': prompt['is_custom'],
     'custom_question_data': prompt['custom_question_data'],
   };
+}
+
+/// The server refused a Truth or Dare move; [code] says why (e.g.
+/// NOT_READER, CONSENT_REQUIRED).
+class TruthOrDareRefused implements Exception {
+  const TruthOrDareRefused(this.code);
+  final String code;
+
+  @override
+  String toString() => 'TruthOrDareRefused($code)';
 }
 
 class TruthOrDareRepository {
@@ -219,38 +214,24 @@ class TruthOrDareRepository {
     return GameSession.fromJson(response);
   }
 
+  /// The invitee joins, through accept_truth_or_dare_session
+  /// (20270113100100): the server checks it is theirs to accept and, for
+  /// an intimate game, that they agreed. [userId] is the caller; the
+  /// server reads it from the session's token.
   Future<GameSession> acceptSession({
     required String sessionId,
     required String userId,
     required bool intimateConsent,
     String? fallbackTone,
   }) async {
-    final session =
-        await _supabase
-            .from('game_sessions')
-            .select('*')
-            .eq('id', sessionId)
-            .single();
-
-    final tone = fallbackTone ?? session['tone'];
-    final intimateConsentB =
-        session['tone'] == 'intimate' ? intimateConsent : false;
-
-    final response =
-        await _supabase
-            .from('game_sessions')
-            .update({
-              'status': 'active',
-              'tone': tone,
-              'current_round': 1,
-              'intimate_consent_b': intimateConsentB,
-              'started_at': DateTime.now().toIso8601String(),
-            })
-            .eq('id', sessionId)
-            .select()
-            .single();
-
-    return GameSession.fromJson(response);
+    final result = await _call('accept_truth_or_dare_session', {
+      'p_session_id': sessionId,
+      'p_intimate_consent': intimateConsent,
+      'p_fallback_tone': fallbackTone,
+    });
+    return GameSession.fromJson(
+      Map<String, dynamic>.from(result['session'] as Map),
+    );
   }
 
   Future<GameSession?> getSession(String sessionId) async {
@@ -279,29 +260,31 @@ class TruthOrDareRepository {
     return response == null ? null : GameSession.fromJson(response);
   }
 
+  /// Ends an invite or a game in play, for both (leave_truth_or_dare_session).
   Future<void> abandonSession(String sessionId) async {
-    await _supabase
-        .from('game_sessions')
-        .update({
-          'status': 'abandoned',
-          'abandoned_at': DateTime.now().toIso8601String(),
-        })
-        .eq('id', sessionId);
+    await _call('leave_truth_or_dare_session', {'p_session_id': sessionId});
   }
 
-  Future<void> advanceSession({
-    required String sessionId,
-    required int nextRound,
-    required bool isCompleted,
-  }) async {
-    await _supabase
-        .from('game_sessions')
-        .update({
-          'current_round': nextRound,
-          if (isCompleted) 'status': 'completed',
-          if (isCompleted) 'completed_at': DateTime.now().toIso8601String(),
-        })
-        .eq('id', sessionId);
+  /// The reader's Next round after a truth (advance_truth_or_dare_round):
+  /// the next round, or the end after the last. A dare moves on through
+  /// the partner's confirm instead.
+  Future<void> advanceRound(String roundId) async {
+    await _call('advance_truth_or_dare_round', {'p_round_id': roundId});
+  }
+
+  /// Calls a Truth or Dare RPC; a refusal (`{error: true, code}`) is thrown
+  /// as [TruthOrDareRefused].
+  Future<Map<String, dynamic>> _call(
+    String name,
+    Map<String, dynamic> params,
+  ) async {
+    final result = Map<String, dynamic>.from(
+      await _supabase.rpc(name, params: params) as Map,
+    );
+    if (result['error'] == true) {
+      throw TruthOrDareRefused('${result['code']}');
+    }
+    return result;
   }
 
   Future<String?> getRelationshipId(String userId) async {
@@ -477,11 +460,8 @@ class TruthOrDareRepository {
       playedInSession: truthOrDareCustomPromptIdsPlayed(sessionRounds),
     );
     if (custom != null) {
-      // Increment usage count
-      await _supabase.rpc(
-        'increment_custom_question_usage',
-        params: {'p_question_id': custom['id']},
-      );
+      // Its use is counted by the server with the round that lands
+      // (guard_truth_or_dare_round_write): a save that fails counts nothing.
       return {
         'is_custom': true,
         'question_id': custom['id'],
@@ -593,41 +573,6 @@ class TruthOrDareRepository {
   }
 
   // ============================================================
-  // Random Type Selection (50/50)
-  // ============================================================
-
-  String selectRandomType() {
-    return Random.secure().nextBool() ? 'truth' : 'dare';
-  }
-
-  // ============================================================
-  // Skip Mechanic (private — atomic increment)
-  // ============================================================
-
-  /// Spends the player's one swap in the game. True when the server took
-  /// it; false when it refused -- the swap already used, or the game not in
-  /// play -- which it says by raising 'skip_unavailable'. Any other failure
-  /// is thrown.
-  Future<bool> useSkip(String sessionId, String userId, bool isPartnerA) async {
-    final field = isPartnerA ? 'skips_used_a' : 'skips_used_b';
-
-    try {
-      final taken = await _supabase.rpc(
-        'increment_skip_count',
-        params: {
-          'p_session_id': sessionId,
-          'p_user_id': userId,
-          'p_field': field,
-        },
-      );
-      return taken != false;
-    } on PostgrestException catch (error) {
-      if (error.message.contains('skip_unavailable')) return false;
-      rethrow;
-    }
-  }
-
-  // ============================================================
   // Mark Question as Seen (preset only)
   // ============================================================
 
@@ -661,7 +606,8 @@ class TruthOrDareRepository {
         .eq('relationship_id', relationshipId)
         .eq('game_type', 'truth_or_dare')
         .eq('status', 'completed')
-        .not('hidden_by_user_ids', 'cs', jsonEncode([userId]))
+        // A uuid[]: an array literal, never JSON (malformed array literal).
+        .not('hidden_by_user_ids', 'cs', '{$userId}')
         .order('created_at', ascending: false);
 
     final response = await query;

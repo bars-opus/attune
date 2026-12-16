@@ -1,8 +1,15 @@
 // Dictation (speech to text in place): every timeout and budget in one
 // place (plan docs/superpowers/plans/2026-12-03-dictation.md, Scoping C).
 
-/// Silence that ends a session (the platform's `pauseFor`).
+/// Silence after the words that ends a session.
 const Duration kDictationPauseFor = Duration(seconds: 3);
+
+/// How long a session waits for its first words. The platform's quiet clock
+/// runs from the tap and resets only on recognised words, so a breath
+/// before speaking, or a slow first word, ended a 3 s session with nothing
+/// ("didn't catch that", owner 2026-12-12). Shortened to
+/// [kDictationPauseFor] once words arrive.
+const Duration kDictationLeadIn = Duration(seconds: 8);
 
 /// The longest session. Server recognisers stop near one minute.
 const Duration kDictationListenFor = Duration(seconds: 60);

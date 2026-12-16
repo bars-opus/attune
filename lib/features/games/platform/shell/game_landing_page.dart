@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_play_stats.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
@@ -12,8 +13,12 @@ import 'package:attune/features/games/platform/shell/game_landing_screen.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_tap_guard.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    show gameSessionEventsProvider;
 import 'package:flutter/material.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// The page a game opens on. Route: /games/play/:gameType.
 ///
@@ -49,6 +54,24 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
         .byType(widget.gameType)
         ?.controller
         ?.onResume(ref);
+    // A game played from here may have started or ended: the count again.
+    ref.invalidate(gamePlayStatsProvider(widget.gameType));
+  }
+
+  /// Another game's landing page, from More games. Through the tap guard,
+  /// so two quick taps open one page.
+  void _openGame(GameDefinition definition) {
+    unawaited(
+      runOnce(definition.gameType, () {
+        // Not awaited: the push lasts until that page is closed.
+        unawaited(
+          context.pushNamed(
+            'gameLanding',
+            pathParameters: {'gameType': definition.gameType},
+          ),
+        );
+      }),
+    );
   }
 
   Future<void> _runOnce(FutureOr<void> Function() action) =>
@@ -56,8 +79,21 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
 
   @override
   Widget build(BuildContext context) {
-    final definition = ref.watch(gameRegistryProvider).byType(widget.gameType);
+    final registry = ref.watch(gameRegistryProvider);
+    final definition = registry.byType(widget.gameType);
     if (definition == null) return const _UnknownGame();
+
+    // The other launch games, at the foot of the page.
+    final moreGames = [
+      for (final other in registry.launch)
+        if (other.gameType != definition.gameType) other,
+    ];
+
+    // The hub's rule: 36 Questions starts need Couples.
+    final access = ref.watch(premiumAccessProvider);
+    bool plusFor(GameDefinition d) =>
+        d.gameType == '36_questions' &&
+        access.shouldMark(PremiumNeed.couples);
 
     final controller = definition.controller;
     final live = controller?.watchLanding(ref);
@@ -69,8 +105,16 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
         definition: definition,
         state: const GameLandingState(status: GameLandingStatus.comingSoon),
         onHowToPlay: _howToPlay(definition),
+        moreGames: moreGames,
+        onOpenGame: _openGame,
+        plusFor: plusFor,
       );
     }
+
+    // Kept live while the page is open: a game starting or ending on
+    // either phone counts at once (the events invalidate the stats).
+    ref.listen<AsyncValue<void>>(gameSessionEventsProvider, (_, __) {});
+    final stats = ref.watch(gamePlayStatsProvider(widget.gameType));
 
     final waitingOn = live.sessionId;
     final entries = [
@@ -112,6 +156,10 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
               ? () => _runOnce(() => controller.onRemind(context, ref, live))
               : null,
       onHowToPlay: _howToPlay(definition),
+      stats: stats,
+      moreGames: moreGames,
+      onOpenGame: _openGame,
+      plusFor: plusFor,
     );
   }
 

@@ -381,7 +381,9 @@ void main() {
       chat.indexOf('void _openGames() {'),
       chat.indexOf('void _toggleHeaderExpanded()'),
     );
-    expect(body, contains("pushNamed('gamesHub')"));
+    // The hub opens in a sheet over the chat (owner 2026-12-10, a trial);
+    // the gamesHub route stays for pushes and "Back to games".
+    expect(body, contains('showGamesHubSheet(context)'));
     expect(body, isNot(contains('showChatGamesPicker(')));
   });
 

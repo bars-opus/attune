@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:attune/features/games/platform/game_play_stats.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
@@ -14,6 +15,10 @@ import 'package:attune/features/games/this_or_that/data/models/this_or_that_sess
 import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
+import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
+import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +73,7 @@ void main() {
     ThisOrThatSession? session,
     bool loading = false,
     List<GameRound> rounds = const [],
+    ThisOrThatPlayState? play,
   }) => [
     hub.currentUserIdProvider.overrideWithValue('user-a'),
     currentUserIdProvider.overrideWithValue('user-a'),
@@ -85,6 +91,13 @@ void main() {
       (ref, id) async => (userA: 'user-a', userB: 'user-b'),
     ),
     sessionRoundsProvider.overrideWith((ref, id) async => rounds),
+    if (play != null)
+      thisOrThatPlayStateProvider.overrideWith((ref, id) async => play),
+    // The landing pages' stats row, as a couple who has played.
+    gamePlayStatsProvider.overrideWith(
+      (ref, gameType) async =>
+          GamePlayStats(played: 12, lastPlayed: DateTime(2026, 12, 5)),
+    ),
   ];
 
   Future<void> pump(
@@ -97,6 +110,9 @@ void main() {
     useSurface(tester, size);
     await tester.pumpWidget(
       gameRouterHost(
+        // The scenes stand still (their first frame), so pumpAndSettle
+        // settles and every picture is the same each run.
+        reduceMotion: true,
         home: home,
         prefs: await testPrefs(),
         overrides: overrides,
@@ -129,10 +145,15 @@ void main() {
     },
   );
 
-  /// This or That's round 3, Ama still to answer it; you answered three
-  /// hours ago, so a reminder can go.
+  /// This or That, all at once: you locked in your ten answers three hours
+  /// ago and Ama has answered four, so a reminder can go.
   List<Override> waitingWithReminder() => overrides(
     session: thisOrThatSession(),
+    play: ThisOrThatPlayState(
+      myAnsweredCount: 10,
+      partnerAnsweredCount: 4,
+      myLockedAt: DateTime.now().subtract(const Duration(hours: 3)),
+    ),
     cards: {
       's1': card(
         gameType: 'this_or_that',
@@ -206,15 +227,15 @@ void main() {
       overrides: overrides,
       check: (tester) {
         expect(find.text('Play with Ama'), findsOneWidget);
-        // The control for In play is hub_in_play.
-        expect(find.text('In play'), findsNothing);
+        // The control for Continue playing is hub_in_play.
+        expect(find.text(GameStrings.continuePlaying), findsNothing);
       },
     ),
     'hub_in_play': (
       home: () => const GamesHubScreen(),
       overrides: twoInPlay,
       check: (tester) {
-        expect(find.text('In play'), findsOneWidget);
+        expect(find.text(GameStrings.continuePlaying), findsOneWidget);
         expect(find.text('Your turn'), findsOneWidget);
         expect(find.text('Waiting for Ama'), findsOneWidget);
       },
@@ -258,7 +279,8 @@ void main() {
       overrides: waitingWithReminder,
       check: (tester) {
         expect(find.text('Waiting for Ama'), findsOneWidget);
-        expect(find.text('ROUND 3 OF 10'), findsOneWidget);
+        // All at once: the caption says the answers are in, in capitals.
+        expect(find.text('YOUR ANSWERS ARE LOCKED IN'), findsOneWidget);
         expect(
           find.widgetWithText(GameSecondaryButton, 'Send a reminder'),
           findsOneWidget,
@@ -308,8 +330,12 @@ void main() {
       check: (tester) {
         expect(find.text('Truth or Dare'), findsOneWidget);
         expect(find.text('Play'), findsOneWidget);
-        expect(find.text('TRUTH'), findsOneWidget);
-        expect(find.text('DARE'), findsOneWidget);
+        // The envelopes scene (owner 2026-12-11) stands in for the old
+        // TRUTH and DARE cards.
+        expect(
+          tester.widget<GameArtwork>(find.byType(GameArtwork).first).definition,
+          same(truthOrDareGame),
+        );
         // The first tone's row is in view; the rest are below it.
         expect(find.text('1. Connecting'), findsOneWidget);
       },
@@ -406,12 +432,12 @@ void main() {
         // Says what it will most likely say, with its icon, and cannot
         // be pressed until the state arrives.
         expect(play.label, 'Play');
-        expect(play.icon, Icons.play_arrow_rounded);
+        expect(play.icon, Icons.sports_esports_rounded);
         expect(play.onTap, isNull);
         expect(
           find.descendant(
             of: find.byType(GamePrimaryButton),
-            matching: find.byIcon(Icons.play_arrow_rounded),
+            matching: find.byIcon(Icons.sports_esports_rounded),
           ),
           findsOneWidget,
         );
@@ -440,9 +466,13 @@ void main() {
     await tester.pumpAndSettle();
 
     final switches = tester.widgetList<Switch>(find.byType(Switch)).toList();
-    expect(switches, hasLength(2));
-    // Sound off, vibration on: one of each, so both looks are in the frame.
-    expect(switches.map((s) => s.value), unorderedEquals([false, true]));
+    // Sound effects, Music (owner 2026-12-13) and Vibration.
+    expect(switches, hasLength(3));
+    // Sound off, the rest on: both looks are in the frame.
+    expect(
+      switches.map((s) => s.value),
+      unorderedEquals([false, true, true]),
+    );
 
     await expectPicture(tester, 'settings_sound_off.phone');
   }, skip: !comparedHere);

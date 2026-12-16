@@ -41,6 +41,23 @@ BEGIN
   END IF;
 END $$;
 GRANT EXECUTE ON FUNCTION pg_temp.as_user(uuid, text) TO authenticated;
+-- As as_user, but under the owner role: for a write the phone can no
+-- longer make directly (a Truth or Dare session, 20270113100100) whose
+-- premium lock, keyed on auth.uid(), must still hold for the server's own
+-- writes on the caller's behalf.
+CREATE FUNCTION pg_temp.as_sub(p_user uuid, p_sql text) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v text := 'ok';
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', p_user::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  BEGIN
+    EXECUTE p_sql;
+  EXCEPTION WHEN OTHERS THEN v := SQLERRM;
+  END;
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '', true);
+  RETURN v;
+END $$;
 
 DO $$
 DECLARE
@@ -56,11 +73,11 @@ DECLARE
 BEGIN
   -- tod_spicy_refused_without_couples / tod_playful_allowed (direct insert)
   PERFORM pg_temp.expect('tod_spicy_refused_without_couples', pg_temp.as_user(A, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''spicy'')', REL, A)), false);
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''spicy'', 10, 1)', REL, A)), false);
   PERFORM pg_temp.expect('tod_intimate_refused', pg_temp.as_user(A, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''intimate'')', REL, A)), false);
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''intimate'', 10, 1)', REL, A)), false);
   PERFORM pg_temp.expect('tod_playful_allowed', pg_temp.as_user(A, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''playful'')', REL, A)), true);
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''playful'', 10, 1)', REL, A)), true);
 
   -- tot_intimate_refused / tot_connecting_allowed (through the start RPC)
   PERFORM pg_temp.expect('tot_intimate_refused', pg_temp.as_user(A, format(
@@ -127,10 +144,10 @@ BEGIN
   PERFORM set_config('request.jwt.claims', '', true);
   INSERT INTO public.game_sessions (id, relationship_id, initiator_id, game_type, tone)
   VALUES ('5b310000-0000-0000-0000-0000000000c1', REL::uuid, A, 'truth_or_dare', 'playful');
-  PERFORM pg_temp.expect('tone_update_refused', pg_temp.as_user(A,
+  PERFORM pg_temp.expect('tone_update_refused', pg_temp.as_sub(A,
     'UPDATE public.game_sessions SET tone = ''spicy'' WHERE id = ''5b310000-0000-0000-0000-0000000000c1'''), false);
   UPDATE public.game_sessions SET tone = 'intimate' WHERE id = '5b310000-0000-0000-0000-0000000000c1';
-  PERFORM pg_temp.expect('intimate_to_spicy_fallback_allowed', pg_temp.as_user(A,
+  PERFORM pg_temp.expect('intimate_to_spicy_fallback_allowed', pg_temp.as_sub(A,
     'UPDATE public.game_sessions SET tone = ''spicy'' WHERE id = ''5b310000-0000-0000-0000-0000000000c1'''), true);
   DELETE FROM public.game_sessions WHERE relationship_id = REL::uuid;
   UPDATE public.thirty_six_question_journeys SET status = 'completed' WHERE id = v_journey;
@@ -171,7 +188,7 @@ BEGIN
   DELETE FROM public.thirty_six_question_journeys WHERE relationship_id = REL::uuid;
   UPDATE public.feature_flags SET enabled = false WHERE key = 'subscriptions_enabled';
   PERFORM pg_temp.expect('flag_off tod', pg_temp.as_user(A, format(
-    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone) VALUES (%L, %L, ''truth_or_dare'', ''spicy'')', REL, A)), true);
+    'INSERT INTO public.game_sessions (relationship_id, initiator_id, game_type, tone, total_rounds, current_round) VALUES (%L, %L, ''truth_or_dare'', ''spicy'', 10, 1)', REL, A)), true);
   PERFORM pg_temp.expect('flag_off journey', pg_temp.as_user(A, format(
     'INSERT INTO public.thirty_six_question_journeys (relationship_id) VALUES (%L)', REL)), true);
   PERFORM pg_temp.expect('flag_off template', pg_temp.as_user(A, format(

@@ -4,10 +4,14 @@
 // AuthOperations refuses (busy) or fails -- skips AuthOperations, so it
 // releases this phone's push subscription itself before the direct auth
 // sign-out. The normal path leaves that to AuthOperations.
+import 'dart:async';
+
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
+import 'package:attune/features/location/live_location_device_wipes.dart'
+    show liveLocationStopBeforeSignOutProvider;
 import 'package:attune/features/safety/data/safety_sign_out.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +48,7 @@ final _refProvider = Provider<Ref>((ref) => ref);
 ({ProviderContainer container, List<String> released}) _build({
   required bool authOpsFail,
   required bool stillSignedIn,
+  Future<void> Function()? liveStop,
 }) {
   final released = <String>[];
   final router = GoRouter(
@@ -63,6 +68,10 @@ final _refProvider = Provider<Ref>((ref) => ref);
       ),
       signOutHooksProvider.overrideWithValue(
         SignOutHooks(beforeSignOut: () async => released.add('released')),
+      ),
+      // Send location fix pass (final review I-3): the live-location stop.
+      liveLocationStopBeforeSignOutProvider.overrideWithValue(
+        liveStop ?? () async {},
       ),
       routingNotifierProvider.overrideWith((ref) => RoutingNotifier()),
       appRouterProvider.overrideWithValue(router),
@@ -90,4 +99,29 @@ void main() {
       expect(t.released, isEmpty);
     },
   );
+
+  test('fallback: live location is stopped while the session still exists '
+      '(send location fix pass, final review I-3)', () async {
+    final stops = <String>[];
+    final t = _build(
+      authOpsFail: true,
+      stillSignedIn: true,
+      liveStop: () async => stops.add('live-stop'),
+    );
+    await safetySignOut(t.container.read(_refProvider));
+    expect(stops, ['live-stop']);
+  });
+
+  test('fallback: a hanging live-location stop never holds sign-out long',
+      () async {
+    final t = _build(
+      authOpsFail: true,
+      stillSignedIn: true,
+      liveStop: () => Completer<void>().future,
+    );
+    final watch = Stopwatch()..start();
+    await safetySignOut(t.container.read(_refProvider));
+    expect(watch.elapsed, lessThan(const Duration(seconds: 4)));
+    expect(t.released, contains('released'));
+  });
 }

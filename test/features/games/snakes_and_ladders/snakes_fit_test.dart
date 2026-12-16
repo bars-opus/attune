@@ -207,32 +207,35 @@ void main() {
       'invitation_join_failed': (
         screen: invitations['invitation_join_failed']!,
         pinned: [find.text(SnakesStrings.joinFailed), join, notNow],
-        lead: find.byType(GameMessage),
+        lead: find.byKey(const ValueKey('game-invite-status')),
         isBoard: false,
         names: true,
       ),
       'invitation_not_now_failed': (
         screen: invitations['invitation_not_now_failed']!,
         pinned: [find.text(GameStrings.notThrough), join, notNow],
-        lead: find.byType(GameMessage),
+        lead: find.byKey(const ValueKey('game-invite-status')),
         isBoard: false,
         names: true,
       ),
       'invitation_cancel_failed': (
         screen: invitations['invitation_cancel_failed']!,
         pinned: [find.text(GameStrings.notThrough), cancel],
-        lead: find.byType(GameMessage),
+        lead: find.byKey(const ValueKey('game-invite-status')),
         isBoard: false,
         names: true,
       ),
+      // On the play screen the die comes first, right under the board,
+      // and what is said sits under it: a pull needs room below the die
+      // (owner 2026-12-14).
       // Both tokens on the start: the opening of every game.
       'play_no_rolls': (
         screen: boards['play_no_rolls']!,
         pinned: [
+          die(),
           find.text(SnakesStrings.readoutYou(0)),
           find.text(SnakesStrings.noRollsYet),
           find.text(SnakesStrings.yourRoll),
-          die(),
         ],
         lead: board(),
         isBoard: true,
@@ -241,10 +244,10 @@ void main() {
       'play_from_94': (
         screen: boards['play_from_94']!,
         pinned: [
+          die(),
           find.text(SnakesStrings.readoutYou(94)),
           find.text(SnakesStrings.noRollsYet),
           find.text(SnakesStrings.yourRollExact(6)),
-          die(),
         ],
         lead: board(),
         isBoard: true,
@@ -253,10 +256,10 @@ void main() {
       'play_longest': (
         screen: boards['play_longest']!,
         pinned: [
+          die(),
           find.text(SnakesStrings.readoutYou(40)),
           find.text(longest),
           find.text(SnakesStrings.yourRoll),
-          die(),
         ],
         lead: board(),
         isBoard: true,
@@ -265,9 +268,9 @@ void main() {
       'play_roll_failed': (
         screen: boards['play_roll_failed']!,
         pinned: [
+          die(),
           find.text(SnakesStrings.readoutYou(3)),
           find.text(SnakesStrings.rollFailed),
-          die(),
         ],
         lead: board(),
         isBoard: true,

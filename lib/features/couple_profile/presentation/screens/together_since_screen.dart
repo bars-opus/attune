@@ -544,7 +544,7 @@ const double _markRow = 12;
 /// A day's dot, and the dot of the day in the middle (larger, owner
 /// 2026-12-10).
 const double _dot = 5;
-const double _dotFocused = 9;
+const double _dotFocused = 14; // owner 2026-12-11: bigger when centred
 
 class _StripState extends ConsumerState<_Strip>
     with SingleTickerProviderStateMixin {
@@ -889,7 +889,7 @@ class _StripState extends ConsumerState<_Strip>
             color: Colors.white,
           ),
           SizedBox(
-            height: _focusHeight + Spacing.sm + _markRow,
+            height: _focusHeight + Spacing.sm + _dotFocused,
             child: LayoutBuilder(
               builder: (context, box) {
                 // The bars' width: [togetherBars] of them fill the row.
@@ -952,9 +952,12 @@ class _StripState extends ConsumerState<_Strip>
                                 _dayBar(i, color, i == _centre),
                                 const SizedBox(height: Spacing.sm),
                                 SizedBox(
-                                  height: _markRow,
+                                  // As tall as the centred dot, so the strip
+                                  // doesn't cut it off.
+                                  height: _dotFocused,
                                   child: OverflowBox(
-                                    maxWidth: _markRow,
+                                    maxWidth: _dotFocused,
+                                    maxHeight: _dotFocused,
                                     child: mark,
                                   ),
                                 ),

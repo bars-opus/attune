@@ -179,13 +179,31 @@ class _GamePrimaryButtonState extends State<GamePrimaryButton> {
 
 /// The quieter outlined pill beside or under a primary button.
 class GameSecondaryButton extends StatelessWidget {
-  const GameSecondaryButton({super.key, required this.label, this.onTap});
+  const GameSecondaryButton({
+    super.key,
+    required this.label,
+    this.onTap,
+    this.leading,
+  });
 
   final String label;
   final VoidCallback? onTap;
 
+  /// Drawn before the label (chess's promotion picker: the piece). Says
+  /// nothing: the button is named by [label].
+  final Widget? leading;
+
   @override
   Widget build(BuildContext context) {
+    final text = Text(
+      label,
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        color: GameTheme.onGround,
+        fontSize: 17,
+        fontWeight: FontWeight.w700,
+      ),
+    );
     return Semantics(
       button: true,
       enabled: onTap != null,
@@ -207,15 +225,17 @@ class GameSecondaryButton extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(999),
           ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: GameTheme.onGround,
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          child:
+              leading == null
+                  ? text
+                  : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExcludeSemantics(child: leading!),
+                      const SizedBox(width: 12),
+                      Flexible(child: text),
+                    ],
+                  ),
         ),
       ),
     );

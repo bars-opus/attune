@@ -12,10 +12,11 @@ void main() {
     //
     // Reads the LATEST migration to define the allowlist: an earlier one
     // narrowed it to six while four games were unfinished, and a test
-    // anchored on that file would now be asserting history.
+    // anchored on that file would now be asserting history. Pool's
+    // migration (20270113100900) restates it with chess and pool added.
     final migration =
         File(
-          'supabase/migrations/20260937120000_game_invite_all_games.sql',
+          'supabase/migrations/20270113100900_pool_schema_and_sessions.sql',
         ).readAsStringSync();
 
     final body = migration.substring(
@@ -32,7 +33,8 @@ void main() {
       kInvitableGameTypes,
       reason: 'the client would stage a game the server refuses',
     );
-    expect(allowed, hasLength(10), reason: 'a game lost its invitation');
+    expect(allowed, hasLength(12), reason: 'a game lost its invitation');
+
   });
 
   test('every invitable game has a display name and a destination', () {

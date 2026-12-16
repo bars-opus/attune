@@ -1,4 +1,5 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
@@ -8,6 +9,7 @@ import 'package:attune/features/me/presentation/widgets/your_space_section.dart'
 import 'package:attune/home/home_seams.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -73,44 +75,42 @@ class _StartHere extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Spacing.md),
-      child: Card(
-        margin: EdgeInsets.zero,
-        elevation: 0,
-        color: theme.colorScheme.secondaryContainer,
-        child: Padding(
-          padding: const EdgeInsets.all(Spacing.md),
-          child: Column(
+    // The couples journal card's spacing and dividers (owner 2026-12-15).
+    return CardInkWell(
+      borderRadius: BorderRadiusTokens.floatingNavAll,
+      enableFeedback: false,
+      child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              SizedBox(height: Spacing.sm.h),
               Semantics(
                 header: true,
                 child: Text(
                   loc.flow_firstStartHere,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
+                    color: theme.colorScheme.onSurface,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
+              SizedBox(height: Spacing.md.h),
               SpaceRow(
                 title: loc.flow_firstWriteNote,
-                subtitle: '',
+                subtitle: loc.flow_firstWriteNoteLine,
                 icon: Icons.edit_note_outlined,
+                divider: true,
                 onTap: () => context.pushNamed('reflectionJournal'),
               ),
               SpaceRow(
                 title: loc.flow_firstQuiz,
-                subtitle: '',
+                subtitle: loc.flow_firstQuizLine,
                 icon: Icons.psychology_outlined,
                 onTap:
                     () => context.pushNamed('quizEntry', extra: 'attachment'),
               ),
+              SizedBox(height: Spacing.sm.h),
             ],
           ),
-        ),
-      ),
     );
   }
 }

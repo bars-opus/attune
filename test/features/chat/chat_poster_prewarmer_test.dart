@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:attune/features/chat/domain/entities/message.dart';
@@ -17,7 +18,15 @@ class _RecordingCacheManager implements BaseCacheManager {
     Map<String, File> alreadyCached = const {},
     this.onDownload,
     this.seedTargetPath,
+    this.downloadGate,
   }) : alreadyCached = Map.of(alreadyCached);
+
+  /// When set, downloads wait on it (an in-flight download).
+  final Future<void>? downloadGate;
+  final List<String> removedKeys = [];
+
+  @override
+  Future<void> removeFile(String key) async => removedKeys.add(key);
 
   /// Keys that a previous session already left on disk.
   final Map<String, File> alreadyCached;
@@ -56,6 +65,8 @@ class _RecordingCacheManager implements BaseCacheManager {
   }) async {
     onDownload?.call(key ?? url);
     downloadedKeys.add(key ?? url);
+    final gate = downloadGate;
+    if (gate != null) await gate;
     downloadedUrls.add(url);
     return FileInfo(
       const LocalFileSystem().file('/dev/null'),
@@ -110,6 +121,28 @@ Message videoMessage(String id, {String? thumbKey, bool isViewOnce = false}) {
   );
 }
 
+Message photoMessage(
+  String id, {
+  bool isViewOnce = false,
+  String mediaType = 'image',
+  DateTime? deletedAt,
+}) {
+  return Message(
+    id: id,
+    clientMessageId: 'cid-$id',
+    relationshipId: 'rel-1',
+    senderId: 'partner',
+    content: '',
+    createdAt: DateTime.now(),
+    mediaKey: 'chat-media/rel-1/$id.jpg',
+    mediaType: mediaType,
+    isViewOnce: isViewOnce,
+    deletedAt: deletedAt,
+    status: MessageStatus.sent,
+    isMine: false,
+  );
+}
+
 void main() {
   late FakeChatRepository repo;
 
@@ -137,7 +170,7 @@ void main() {
 
       await prewarmer.discoverCached([videoMessage('m1', thumbKey: key)]);
 
-      expect(ChatPosterPrewarmer.readyPosterPathFor(key), existing.path);
+      expect(ChatPosterPrewarmer.readyPathFor(key), existing.path);
       expect(repo.signedUrlRequests, isEmpty);
     },
   );
@@ -162,7 +195,7 @@ void main() {
     expect(cachedPath, targetPath);
     expect(cache.seededKeys, [key]);
     expect(File(targetPath).readAsStringSync(), 'poster');
-    expect(ChatPosterPrewarmer.readyPosterPathFor(key), targetPath);
+    expect(ChatPosterPrewarmer.readyPathFor(key), targetPath);
   });
 
   test(
@@ -298,5 +331,180 @@ void main() {
       cache.downloadedKeys,
       isNot(contains('chat-media/rel-1/m0-poster.jpg')),
     );
+  });
+
+  group('photos (owner 2026-12-12: no loading when you come back)', () {
+    test('a photo already on disk is found for first paint, no signing',
+        () async {
+      final dir = Directory.systemTemp.createTempSync('photo_discovery');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final existing = File('${dir.path}/p.jpg')..writeAsStringSync('x');
+      const key = 'chat-media/rel-1/p1.jpg';
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: _RecordingCacheManager(alreadyCached: {key: existing}),
+      );
+
+      await prewarmer.discoverCached([photoMessage('p1')]);
+
+      expect(ChatPosterPrewarmer.readyPathFor(key), existing.path);
+      expect(repo.signedUrlRequests, isEmpty);
+    });
+
+    test('a photo not on disk is downloaded under its storage key', () async {
+      final cache = _RecordingCacheManager();
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: cache,
+      );
+
+      await prewarmer.prewarm([photoMessage('p1')]);
+
+      expect(cache.downloadedKeys, ['chat-media/rel-1/p1.jpg']);
+    });
+
+    test('view-once photos and streaks are never fetched ahead', () async {
+      final cache = _RecordingCacheManager();
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: cache,
+      );
+
+      await prewarmer.prewarm([
+        photoMessage('p1', isViewOnce: true),
+        photoMessage('p2', mediaType: 'streak'),
+      ]);
+
+      expect(cache.downloadedKeys, isEmpty);
+    });
+
+    test('photos have their own cap, so posters still warm', () async {
+      final cache = _RecordingCacheManager();
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: cache,
+      );
+
+      await prewarmer.prewarm([
+        for (var i = 39; i >= 0; i--) photoMessage('p$i'),
+        videoMessage('v1', thumbKey: 'chat-media/rel-1/v1-poster.jpg'),
+      ]);
+
+      final photos = cache.downloadedKeys.where((k) => k.contains('/p'));
+      expect(photos.length, ChatPosterPrewarmer.maxPhotosPerPass);
+      expect(photos, contains('chat-media/rel-1/p39.jpg'));
+      expect(cache.downloadedKeys, contains('chat-media/rel-1/v1-poster.jpg'));
+    });
+
+    test('a just-sent photo seeded into the cache is ready at once', () async {
+      final dir = Directory.systemTemp.createTempSync('photo_seed');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final source = File('${dir.path}/staged.jpg')..writeAsStringSync('x');
+      final target = '${dir.path}/cached.jpg';
+      const key = 'chat-media/rel-1/sent.jpg';
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: _RecordingCacheManager(seedTargetPath: target),
+      );
+
+      await prewarmer.cacheLocalFile(key: key, localPath: source.path);
+
+      expect(ChatPosterPrewarmer.readyPathFor(key), target);
+    });
+
+    test('tiles hear when a new path becomes ready', () async {
+      final dir = Directory.systemTemp.createTempSync('photo_ready');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final existing = File('${dir.path}/p.jpg')..writeAsStringSync('x');
+      const key = 'chat-media/rel-1/p1.jpg';
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: _RecordingCacheManager(alreadyCached: {key: existing}),
+      );
+      var heard = 0;
+      void listener() => heard++;
+      ChatPosterPrewarmer.readyPaths.addListener(listener);
+      addTearDown(() => ChatPosterPrewarmer.readyPaths.removeListener(listener));
+
+      await prewarmer.discoverCached([photoMessage('p1')]);
+      await prewarmer.discoverCached([photoMessage('p1')]);
+
+      expect(heard, 1, reason: 'once for the new path, not again for the same');
+    });
+  });
+
+  group('privacy (review 2026-12-12)', () {
+    test('a photo deleted for everyone is never fetched or found', () async {
+      final dir = Directory.systemTemp.createTempSync('deleted_photo');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final existing = File('${dir.path}/p.jpg')..writeAsStringSync('x');
+      final cache = _RecordingCacheManager(
+        alreadyCached: {'chat-media/rel-1/gone.jpg': existing},
+      );
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: cache,
+      );
+      final deleted = photoMessage('gone', deletedAt: DateTime.now());
+
+      await prewarmer.discoverCached([deleted]);
+      await prewarmer.prewarm([deleted]);
+
+      expect(ChatPosterPrewarmer.readyPathFor('chat-media/rel-1/gone.jpg'),
+          isNull);
+      expect(cache.downloadedKeys, isEmpty);
+    });
+
+    test('a photo removed while its download is in flight stays gone',
+        () async {
+      final gate = Completer<void>();
+      final cache = _RecordingCacheManager(downloadGate: gate.future);
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: cache,
+      );
+      const key = 'chat-media/rel-1/p1.jpg';
+
+      final running = prewarmer.prewarm([photoMessage('p1')]);
+      await Future<void>.delayed(Duration.zero);
+      ChatPosterPrewarmer.forgetReadyPosterPath(key);
+      gate.complete();
+      await running;
+
+      expect(ChatPosterPrewarmer.readyPathFor(key), isNull);
+      expect(cache.removedKeys, [key], reason: 'its bytes go too');
+    });
+
+    test('signing out during a download keeps nothing of it, and the next '
+        'person starts fresh', () async {
+      final gate = Completer<void>();
+      final cache = _RecordingCacheManager(downloadGate: gate.future);
+      final prewarmer = ChatPosterPrewarmer(
+        repository: repo,
+        cacheManager: cache,
+      );
+      const key = 'chat-media/rel-1/p1.jpg';
+
+      final running = prewarmer.prewarm([photoMessage('p1')]);
+      await Future<void>.delayed(Duration.zero);
+      ChatPosterPrewarmer.forgetAllReadyPosterPaths();
+      gate.complete();
+      await running;
+
+      expect(ChatPosterPrewarmer.readyPathFor(key), isNull);
+      expect(cache.removedKeys, [key]);
+      await prewarmer.prewarm([photoMessage('p1')]);
+      expect(cache.downloadedKeys, [key, key],
+          reason: 'not skipped as already tried');
+    });
+  });
+
+  test('a message deleted on this phone keeps no preview code in its store',
+      () {
+    final deleted = photoMessage('p1').copyWith(
+      mediaBlurhash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj',
+      deletedAt: DateTime.now(),
+    );
+    expect(Message.fromJson(deleted.toJson()).mediaBlurhash, isNull);
   });
 }

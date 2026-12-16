@@ -15,6 +15,7 @@ import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.da
 import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/state/snakes_provider.dart'
     show snakesGatewayProvider;
+import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_and_ladders_artwork.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_past_games_sheet.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_tile_board.dart'
     show SnakesSample;
@@ -35,6 +36,7 @@ final GameDefinition snakesGame = GameDefinition(
   icon: gameGlyphFor('snakes_and_ladders'),
   // The landing page's hero slot is 220 high.
   heroBuilder: (context, theme) => const SnakesSample(side: 168),
+  artworkBuilder: snakesAndLaddersArtwork,
   howToPlay: SnakesStrings.howToPlay,
   controller: const SnakesController(),
   // At most two rows, each named for what it opens (decision 30).

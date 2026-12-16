@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
+import 'package:attune/features/games/platform/shell/game_round_count.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
@@ -99,8 +100,8 @@ Widget thisOrThatDarkTheme(BuildContext context, {required Widget child}) {
 
 /// Every This or That screen's frame: the games shell, in the game's colour.
 ///
-/// With a round, the header reads the round under the screen's [title];
-/// without, the [title] alone. The gear opens the games' settings, with How
+/// The header is the screen's [title]; with a round, "Round 3/10" rolls
+/// under the gear. The gear opens the games' settings, with How
 /// to play in Support. There is no Leave game there: a screen that needs to
 /// ask before leaving does it through [onBack].
 class ThisOrThatGameScaffold extends StatelessWidget {
@@ -134,16 +135,17 @@ class ThisOrThatGameScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasProgress = roundNumber != null && totalRounds != null;
+    // Under the round count the body starts a little higher: the count
+    // already holds it off the header, and the smallest phone needs the
+    // room for the cards and a tutorial's bubble.
     final content = Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      padding: EdgeInsets.fromLTRB(20, hasProgress ? 8 : 16, 20, 20),
       child: child,
     );
 
     return GameScaffold(
       theme: thisOrThatTheme,
-      title:
-          hasProgress ? GameStrings.roundOf(roundNumber!, totalRounds!) : title,
-      subtitle: hasProgress ? title : null,
+      title: title,
       onBack: onBack,
       onSettings:
           () => openGameSettings(
@@ -160,12 +162,20 @@ class ThisOrThatGameScaffold extends StatelessWidget {
               ),
       body: Column(
         children: [
+          // The round, rolling to its number, centred under the header
+          // (owner 2026-12-14); no progress bar (owner 2026-12-13).
           if (hasProgress)
-            _GameProgressTrack(
-              value:
-                  totalRounds == 0
-                      ? 0
-                      : roundNumber!.clamp(0, totalRounds!) / totalRounds!,
+            Align(
+              alignment: Alignment.center,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: GameRoundCount(
+                  key: const Key('tot-round-count'),
+                  game: 'this_or_that',
+                  round: roundNumber!,
+                  total: totalRounds!,
+                ),
+              ),
             ),
           Expanded(
             child:
@@ -205,32 +215,6 @@ class ThisOrThatCentredBody extends StatelessWidget {
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: Center(child: builder(context, constraints)),
             ),
-          ),
-    );
-  }
-}
-
-class _GameProgressTrack extends StatelessWidget {
-  const _GameProgressTrack({required this.value});
-
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = ThisOrThatPalette.of(context);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: value),
-      duration:
-          reduceMotionOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 420),
-      curve: Curves.easeOutCubic,
-      builder:
-          (context, progress, _) => LinearProgressIndicator(
-            value: progress,
-            minHeight: 5,
-            backgroundColor: palette.line,
-            valueColor: AlwaysStoppedAnimation<Color>(palette.thisColor),
           ),
     );
   }
@@ -299,194 +283,6 @@ class ThisOrThatStageLabel extends StatelessWidget {
   }
 }
 
-class ThisOrThatChoiceCard extends StatelessWidget {
-  const ThisOrThatChoiceCard({
-    super.key,
-    required this.side,
-    required this.text,
-    required this.selected,
-    this.emoji,
-    this.onTap,
-    this.compact = false,
-    this.revealed = true,
-    this.badge,
-  }) : assert(side == 'a' || side == 'b');
-
-  final String side;
-  final String text;
-  final bool selected;
-  final String? emoji;
-  final VoidCallback? onTap;
-  final bool compact;
-  final bool revealed;
-  final String? badge;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = ThisOrThatPalette.of(context);
-    final isThis = side == 'a';
-    final accent = isThis ? palette.thisColor : palette.thatColor;
-    final surface = isThis ? palette.thisSurface : palette.thatSurface;
-    final reduceMotion = reduceMotionOf(context);
-
-    return Semantics(
-      button: onTap != null,
-      selected: selected,
-      label: '${isThis ? 'This' : 'That'}: $text',
-      child: AnimatedScale(
-        scale: selected ? 1 : 0.975,
-        duration:
-            reduceMotion ? Duration.zero : const Duration(milliseconds: 180),
-        curve: Curves.easeOutCubic,
-        child: AnimatedContainer(
-          duration:
-              reduceMotion ? Duration.zero : const Duration(milliseconds: 220),
-          curve: Curves.easeOutCubic,
-          decoration: BoxDecoration(
-            color: selected ? surface : palette.panel.withValues(alpha: 0.94),
-            borderRadius: BorderRadius.circular(compact ? 18 : 24),
-            border: Border.all(
-              color: selected ? accent : palette.line,
-              width: selected ? 2.5 : 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: accent.withValues(alpha: selected ? 0.20 : 0.07),
-                blurRadius: selected ? 22 : 8,
-                offset: Offset(0, selected ? 8 : 3),
-              ),
-            ],
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(compact ? 18 : 24),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: compact ? 14 : 18,
-                  vertical: compact ? 14 : 20,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 7,
-                          height: 7,
-                          decoration: BoxDecoration(
-                            color: accent,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 7),
-                        Text(
-                          isThis ? 'THIS' : 'THAT',
-                          style: Theme.of(
-                            context,
-                          ).textTheme.labelMedium?.copyWith(
-                            color: accent,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: compact ? 10 : 16),
-                    AnimatedSwitcher(
-                      duration:
-                          reduceMotion
-                              ? Duration.zero
-                              : const Duration(milliseconds: 240),
-                      transitionBuilder:
-                          (child, animation) => FadeTransition(
-                            opacity: animation,
-                            child: ScaleTransition(
-                              scale: Tween(begin: 0.88, end: 1.0).animate(
-                                CurvedAnimation(
-                                  parent: animation,
-                                  curve: Curves.easeOutBack,
-                                ),
-                              ),
-                              child: child,
-                            ),
-                          ),
-                      child:
-                          revealed
-                              ? Column(
-                                key: ValueKey('revealed-$text'),
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  if (emoji != null && emoji!.isNotEmpty) ...[
-                                    Text(
-                                      emoji!,
-                                      style: TextStyle(
-                                        fontSize: compact ? 32 : 46,
-                                        height: 1,
-                                      ),
-                                    ),
-                                    SizedBox(height: compact ? 8 : 14),
-                                  ],
-                                  Text(
-                                    text,
-                                    maxLines: compact ? 2 : 4,
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.center,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleLarge?.copyWith(
-                                      color: palette.ink,
-                                      fontSize: compact ? 17 : 21,
-                                      fontWeight: FontWeight.w700,
-                                      height: 1.15,
-                                      letterSpacing: 0,
-                                    ),
-                                  ),
-                                ],
-                              )
-                              : Icon(
-                                Icons.question_mark_rounded,
-                                key: const ValueKey('hidden'),
-                                size: compact ? 42 : 56,
-                                color: accent,
-                              ),
-                    ),
-                    if (badge != null) ...[
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Text(
-                          badge!,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.labelSmall?.copyWith(
-                            color: accent,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class ThisOrThatPrimaryAction extends StatelessWidget {
   const ThisOrThatPrimaryAction({
     super.key,
@@ -515,20 +311,18 @@ class ThisOrThatPrimaryAction extends StatelessWidget {
   }
 }
 
+/// "Ama is done": the partner has locked in. Shown only then (owner
+/// 2026-12-14): their progress while they answer is not shown, so nobody
+/// is watched or hurried.
 class ThisOrThatPartnerPresence extends StatelessWidget {
-  const ThisOrThatPartnerPresence({
-    super.key,
-    required this.partnerName,
-    required this.answered,
-  });
+  const ThisOrThatPartnerPresence({super.key, required this.partnerName});
 
   final String partnerName;
-  final bool answered;
 
   @override
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
-    final color = answered ? palette.thisColor : palette.mutedInk;
+    final color = palette.thisColor;
     final partner = thisOrThatPartnerLabel(partnerName, sentenceStart: true);
     final duration =
         reduceMotionOf(context)
@@ -558,7 +352,7 @@ class ThisOrThatPartnerPresence extends StatelessWidget {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                answered ? '$partner picked' : '$partner is choosing',
+                '$partner is done',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(

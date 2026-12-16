@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
@@ -13,9 +15,41 @@ import 'package:flutter/foundation.dart';
 
 /// Every number Snakes and Ladders waits or counts by.
 abstract final class SnakesTiming {
-  /// The die tumbles at least this long after a tap. A movement: through
+  /// The die tumbles at least this long after it is let go. A movement: through
   /// GameMotion.of.
   static const Duration tumbleMin = Duration(milliseconds: 600);
+
+  /// The die tumbles this long after the hardest throw. A movement.
+  static const Duration tumbleMost = Duration(milliseconds: 1300);
+
+  /// How long a die thrown with [power] (0 to 1: how far it was pulled)
+  /// tumbles before it lands (owner 2026-12-14): [tumbleMin] for the
+  /// shortest pull, [tumbleMost] for a full one.
+  static Duration tumbleFor(double power) =>
+      tumbleMin + (tumbleMost - tumbleMin) * power.clamp(0.0, 1.0);
+
+  /// One square of the walk: a beat on the square, then a hop to the next
+  /// (owner 2026-12-14). A movement.
+  static const Duration step = Duration(milliseconds: 220);
+
+  /// Along a ladder or a snake from [from] to [to]: longer the longer it
+  /// is, 520 ms at least and 1600 ms at most. A movement.
+  static Duration featureFor(int from, int to) {
+    // Each square's column and row; rows run left to right, then back.
+    (int, int) at(int square) {
+      final index = square.clamp(1, 100) - 1;
+      final row = index ~/ 10;
+      final along = index % 10;
+      return (row.isEven ? along : 9 - along, row);
+    }
+
+    final (fromColumn, fromRow) = at(from);
+    final (toColumn, toRow) = at(to);
+    final apart = math.sqrt(
+      math.pow(toColumn - fromColumn, 2) + math.pow(toRow - fromRow, 2),
+    );
+    return Duration(milliseconds: (300 + 130 * apart).round().clamp(520, 1600));
+  }
 
   /// Before a climb or a slide. A movement.
   static const Duration featurePause = Duration(milliseconds: 200);

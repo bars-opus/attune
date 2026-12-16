@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -33,6 +34,11 @@ final snakesClockProvider = Provider<Duration Function() Function()>((ref) {
     return () => watch.elapsed;
   };
 });
+
+/// What a throw of the die draws its axis, speed and drift from. Null in
+/// the app: each throw makes its own Random. A test hands a seeded one, so
+/// a picture of a throw is the same every run.
+final snakesDieRandomProvider = Provider<math.Random?>((ref) => null);
 
 /// Waits. Future.delayed in the app; a test hands its own.
 final snakesWaitProvider = Provider<Future<void> Function(Duration)>((ref) {

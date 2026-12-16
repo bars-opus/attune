@@ -225,14 +225,17 @@ class _Summary extends StatelessWidget {
             return Center(
               child: SizedBox.square(
                 dimension: side,
-                child: SnakesTileBoard(
-                  board: session.board,
-                  mine: at.mine,
-                  theirs: at.theirs,
-                  label: SnakesStrings.boardLabel(
-                    at.mine,
-                    at.theirs,
-                    partnerName,
+                // In its thick frame, like a chess board's (owner 2026-12-14).
+                child: SnakesBoardFrame(
+                  child: SnakesTileBoard(
+                    board: session.board,
+                    mine: at.mine,
+                    theirs: at.theirs,
+                    label: SnakesStrings.boardLabel(
+                      at.mine,
+                      at.theirs,
+                      partnerName,
+                    ),
                   ),
                 ),
               ),

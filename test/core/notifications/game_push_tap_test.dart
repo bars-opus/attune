@@ -22,7 +22,7 @@ class _Tap {
   final List<String> asked = [];
 }
 
-Future<_Tap> _pump(WidgetTester tester) async {
+Future<_Tap> _pump(WidgetTester tester, {String gameType = 'word_hunt'}) async {
   final tap = _Tap();
   final router = GoRouter(
     initialLocation: '/somewhere',
@@ -49,6 +49,24 @@ Future<_Tap> _pump(WidgetTester tester) async {
         builder:
             (_, s) => Text(
               'WORD HUNT ${s.pathParameters['relationshipId']} '
+              '${s.uri.queryParameters['session']}',
+            ),
+      ),
+      GoRoute(
+        path: '/games/chess/:relationshipId',
+        name: 'chessGame',
+        builder:
+            (_, s) => Text(
+              'CHESS ${s.pathParameters['relationshipId']} '
+              '${s.uri.queryParameters['session']}',
+            ),
+      ),
+      GoRoute(
+        path: '/games/pool/:relationshipId',
+        name: 'poolGame',
+        builder:
+            (_, s) => Text(
+              'POOL ${s.pathParameters['relationshipId']} '
               '${s.uri.queryParameters['session']}',
             ),
       ),
@@ -81,7 +99,7 @@ Future<_Tap> _pump(WidgetTester tester) async {
         ),
         gamePushSessionReadProvider.overrideWithValue((sessionId) async {
           tap.asked.add(sessionId);
-          return (gameType: 'word_hunt', relationshipId: 'r1');
+          return (gameType: gameType, relationshipId: 'r1');
         }),
       ],
       child: MaterialApp.router(routerConfig: router),
@@ -116,7 +134,36 @@ void main() {
     });
   }
 
+  testWidgets('a chess push opens chessGame with its session', (tester) async {
+    final tap = await _pump(tester, gameType: 'chess');
+    _tap(tap, {
+      'type': 'game_turn',
+      'game_type': 'chess',
+      'session_id': 's1',
+      'relationship_id': 'r1',
+    });
+    await tester.pumpAndSettle();
+    expect(tap.asked, ['s1']);
+    expect(find.text('CHESS r1 s1'), findsOneWidget);
+    expect(find.text('HOME'), findsNothing);
+  });
+
+  testWidgets('a pool push opens poolGame with its session', (tester) async {
+    final tap = await _pump(tester, gameType: 'pool');
+    _tap(tap, {
+      'type': 'game_turn',
+      'game_type': 'pool',
+      'session_id': 's1',
+      'relationship_id': 'r1',
+    });
+    await tester.pumpAndSettle();
+    expect(tap.asked, ['s1']);
+    expect(find.text('POOL r1 s1'), findsOneWidget);
+    expect(find.text('HOME'), findsNothing);
+  });
+
   testWidgets('an unknown type still opens Home', (tester) async {
+
     final tap = await _pump(tester);
     _tap(tap, {'type': 'something_from_later', 'session_id': 's1'});
     await tester.pumpAndSettle();

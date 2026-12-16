@@ -8,10 +8,19 @@ const double _minTarget = 44;
 /// button (owner 2026-11-28): the sheets' and the manual's Done. Without
 /// [onPressed] it closes what it is on.
 class PillTextButton extends StatelessWidget {
-  const PillTextButton({super.key, this.label = 'Done', this.onPressed});
+  const PillTextButton({
+    super.key,
+    this.label = 'Done',
+    this.onPressed,
+    this.enabled = true,
+  });
 
   final String label;
   final VoidCallback? onPressed;
+
+  /// False greys the word and ignores taps (a Save with nothing valid to
+  /// save yet, Contacts 2026-12-11). True by default: unchanged elsewhere.
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +31,8 @@ class PillTextButton extends StatelessWidget {
     return Semantics(
       container: true,
       button: true,
+      // Only a greyed pill says so; an enabled one keeps its old node.
+      enabled: enabled ? null : false,
       child: DecoratedBox(
       // The round back button's soft shadow.
       decoration: BoxDecoration(
@@ -39,7 +50,10 @@ class PillTextButton extends StatelessWidget {
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onPressed ?? () => Navigator.maybePop(context),
+          onTap:
+              enabled
+                  ? (onPressed ?? () => Navigator.maybePop(context))
+                  : null,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minHeight: _minTarget,
@@ -52,7 +66,10 @@ class PillTextButton extends StatelessWidget {
                 child: Text(
                   label,
                   style: theme.textTheme.labelLarge?.copyWith(
-                    color: scheme.onSurface,
+                    color:
+                        enabled
+                            ? scheme.onSurface
+                            : scheme.onSurface.withValues(alpha: 0.38),
                     fontWeight: FontWeight.w600,
                   ),
                 ),

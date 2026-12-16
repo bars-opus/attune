@@ -75,7 +75,7 @@ class SnakesPlayScreen extends ConsumerStatefulWidget {
 const String _coachGame = 'snakes_and_ladders';
 
 class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
-    with SingleTickerProviderStateMixin, GameWriteGates<SnakesPlayScreen> {
+    with TickerProviderStateMixin, GameWriteGates<SnakesPlayScreen> {
   /// The newest round whose showing has begun.
   int _seen = 0;
 
@@ -112,10 +112,18 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   int? _rollFailedAt;
   int? _leaveFailedAt;
 
-  /// The round the die was last tapped for, and the time since that tap
-  /// (snakesClockProvider: it cannot jump).
+  /// The round the die was last thrown for, the time since it was let go
+  /// (snakesClockProvider: it cannot jump), and how hard it was thrown, 0
+  /// to 1: the harder, the longer it tumbles.
   int? _tapRound;
   Duration Function()? _sinceTap;
+  double _tapPower = 0;
+
+  /// How long the die of the move in play tumbles on before it lands.
+  Duration _playingLead = Duration.zero;
+
+  /// How far the die is pulled, 0 to 1: the lines under it make way.
+  final ValueNotifier<double> _pull = ValueNotifier<double>(0);
 
   /// The first reading has been met.
   bool _opened = false;
@@ -143,10 +151,41 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   final GlobalKey _dieKey = GlobalKey();
   final GlobalKey _boardKey = GlobalKey();
 
+  /// The board landing as the game opens (owner 2026-12-14): see
+  /// [SnakesBoardIntro]. Run once, on opening; at its end at once under
+  /// Reduce Motion.
+  late final AnimationController _intro = AnimationController(
+    vsync: this,
+    duration: SnakesBoardIntro.length,
+  )..addStatusListener(_onIntro);
+
+  /// The opening's replay, held until the board has landed: no token walks
+  /// a board still arriving.
+  VoidCallback? _heldPlay;
+
+  /// The landing was run (not skipped under Reduce Motion).
+  bool _landed = false;
+
   @override
   void initState() {
     super.initState();
     _player = SnakesMovePlayer(vsync: this, fire: _fire);
+  }
+
+  void _onIntro(AnimationStatus status) {
+    if (status != AnimationStatus.completed || !mounted) return;
+    final held = _heldPlay;
+    _heldPlay = null;
+    // The board's tap (skip the landing) goes with it. Not when the landing
+    // was never run (Reduce Motion sets it at its end while this State is
+    // still being set up).
+    if (_landed) setState(() {});
+    held?.call();
+  }
+
+  /// The landing at its end now, and what waited on it begun.
+  void _skipIntro() {
+    if (_intro.isAnimating) _intro.value = 1;
   }
 
   @override
@@ -155,6 +194,12 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     // The first reading, once: the move's times need the context.
     if (_opened) return;
     _opened = true;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _intro.value = 1;
+    } else {
+      _landed = true;
+      _intro.forward();
+    }
     _consider(widget.reading, opening: true);
     // Drawn anew over a leave that failed: said, until a move begins.
     if (widget.leaveFailed) _leaveFailedAt = _seen;
@@ -179,7 +224,10 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   void dispose() {
     _endTimer?.cancel();
     _endTimer = null;
+    _heldPlay = null;
+    _intro.dispose();
     _player.dispose();
+    _pull.dispose();
     super.dispose();
   }
 
@@ -200,7 +248,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   /// What to do about [reading]'s newest roll. A move in play: nothing now;
   /// asked again when it ends.
   void _consider(SnakesReading reading, {required bool opening}) {
-    if (_player.playing) return;
+    if (_player.playing || _heldPlay != null) return;
     final session = reading.session;
     if (session == null || !snakesIsMember(session, reading.viewerId)) return;
     final watched = ref.read(snakesWatchedProvider);
@@ -225,11 +273,20 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
 
     final mine = newest.playerId == reading.viewerId;
     var lead = Duration.zero;
+    var most = Duration.zero;
     final sinceTap = _sinceTap;
     if (mine && sinceTap != null && _tapRound == round) {
-      lead = SnakesTiming.tumbleMin - sinceTap();
+      most = SnakesTiming.tumbleFor(_tapPower);
+      lead = most - sinceTap();
     }
     final path = snakesPathOfTurn(newest, session.board);
+    final times = SnakesMoveTimes.of(
+      context,
+      lead: lead,
+      most: most,
+      path: path,
+    );
+    _playingLead = times.lead;
     setState(() {
       _seen = round;
       _shown = round - 1;
@@ -238,12 +295,25 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     });
     _playingFromOpening = opening;
     // Under reduce motion the move is at its end before this returns.
-    _player.play(
-      path,
-      mine: mine,
-      times: SnakesMoveTimes.of(context, lead: lead),
-      onDone: () => _moveEnded(path, mine: mine),
-    );
+    void start() {
+      if (!mounted) return;
+      _player.play(
+        path,
+        mine: mine,
+        times: times,
+        onDone: () => _moveEnded(path, mine: mine),
+      );
+    }
+
+    // The opening's replay waits while the board lands; the landing's end,
+    // or a tap that skips it, begins it. A move that arrives live while the
+    // board is still landing does not wait: it ends the landing and plays.
+    if (opening && _intro.isAnimating) {
+      _heldPlay = start;
+    } else {
+      _skipIntro();
+      start();
+    }
   }
 
   /// The player's value is already cleared: the resting square moves in
@@ -281,7 +351,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   /// once -- after the beat when a move was just played to its end, after
   /// the frame otherwise.
   void _maybeEnd({required bool afterMove}) {
-    if (_endingScheduled || _player.playing) return;
+    if (_endingScheduled || _player.playing || _heldPlay != null) return;
     final session = widget.reading.session;
     if (session == null || session.status != 'completed') return;
     final newest = snakesNewestRoll(session);
@@ -305,15 +375,23 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
 
   /// A tap over the board while the partner's move plays: it ends now.
   void _endReplay() {
+    // While the board lands, a tap skips the landing instead.
+    if (_intro.isAnimating) {
+      _skipIntro();
+      return;
+    }
     if (_player.playing && !_playingMine) _player.finishNow();
   }
 
   // ---- The roll.
 
-  Future<void> _onRoll() async {
-    // One roll at a time: a second tap in the same frame is refused here,
+  /// The die was let go, thrown with [power] (0 to 1).
+  Future<void> _onRoll(double power) async {
+    // One roll at a time: a second throw in the same frame is refused here,
     // and changes nothing.
     if (_roll.quiet) return;
+    // A roll ends the landing first: no token walks a board still arriving.
+    _skipIntro();
     if (widget.leaving || _player.playing) return;
     final session = widget.reading.session!;
     // Read before the first await: the reply reaches the read even if this
@@ -328,6 +406,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     final coach = ref.read(gameCoachStoreProvider);
     if (!coach.seen(_coachGame)) unawaited(coach.markSeen(_coachGame));
     _tapRound = round;
+    _tapPower = power;
     _sinceTap = ref.read(snakesClockProvider)();
     // The board as it was at the tap: a move shown while the roll is out
     // (its own live event) already makes a later failure stale.
@@ -491,8 +570,18 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
         child: SnakesDieTile(
           face: face,
           look: look,
-          onTap:
-              look == SnakesDieLook.ready ? () => unawaited(_onRoll()) : null,
+          onRoll:
+              look == SnakesDieLook.ready
+                  ? (power) => unawaited(_onRoll(power))
+                  : null,
+          // Once the move is in play its roll is known: the die turns down
+          // to it over what is left of its tumble.
+          landing:
+              mineInPlay && !_player.landed ? _playingTurn?.dieRoll : null,
+          landIn: _playingLead,
+          pull: _pull,
+          onNotch: () => ref.read(gameFeedbackProvider).tick(),
+          random: ref.watch(snakesDieRandomProvider),
         ),
       );
     } else if (active) {
@@ -569,116 +658,154 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           excludeFromSemantics: true,
-          onTap: theirsInPlay && !widget.leaving ? _endReplay : null,
+          onTap:
+              (theirsInPlay || _intro.isAnimating) && !widget.leaving
+                  ? _endReplay
+                  : null,
           child: LayoutBuilder(
             builder: (context, area) {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // The board gives up height first: it takes what the
-                  // tray leaves, a square 12 px clear of each side.
+                  // tray leaves, a square whose frame is 8 px clear of each
+                  // side (the frame sits in what was the 12 px margin, so
+                  // the squares keep their room).
                   Flexible(
                     child: LayoutBuilder(
                       builder: (context, room) {
                         final side = math.max(
                           0.0,
-                          math.min(area.maxWidth - 24, room.maxHeight),
+                          math.min(area.maxWidth - 16, room.maxHeight),
                         );
                         return SizedBox.square(
                           key: _boardKey,
                           dimension: side,
-                          child: SnakesTileBoard(
-                            board: session.board,
-                            mine: rests.mine,
-                            theirs: rests.theirs,
-                            moving: _player,
-                            label: SnakesStrings.boardLabel(
-                              rests.mine,
-                              rests.theirs,
-                              name,
+                          // In its thick frame (owner 2026-12-14).
+                          child: SnakesBoardFrame(
+                            intro: _intro,
+                            child: SnakesTileBoard(
+                              intro: _intro,
+                              board: session.board,
+                              mine: rests.mine,
+                              theirs: rests.theirs,
+                              moving: _player,
+                              label: SnakesStrings.boardLabel(
+                                rests.mine,
+                                rests.theirs,
+                                name,
+                              ),
+                              burstAt: _burstAt,
+                              burst: _burst,
+                              burstColor: _burstColor,
                             ),
-                            burstAt: _burstAt,
-                            burst: _burst,
-                            burstColor: _burstColor,
                           ),
                         );
                       },
                     ),
                   ),
+                  // The die sits right under the board, and what is said
+                  // sits under the die: a pull needs room below it (owner
+                  // 2026-12-14). The die is drawn over the lines, which
+                  // make way while it is pulled.
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                    child: Stack(
+                      clipBehavior: Clip.none,
                       children: [
-                        const SizedBox(height: 10),
-                        // One line, always: centred when it fits; when it
-                        // does not, the partner's name is cut, never "you".
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            readout(
-                              mine: true,
-                              mark: SnakesStrings.tokenYou,
-                              words: oneLine(
-                                SnakesStrings.readoutYou(rests.mine),
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Flexible(
-                              child: readout(
-                                mine: false,
-                                mark: SnakesStrings.tokenPartner(name),
-                                // The name gives way, never the square:
-                                // two texts, said as one.
-                                words: Semantics(
-                                  label: SnakesStrings.readoutPartner(
-                                    name,
-                                    rests.theirs,
+                            // The die's room.
+                            const SizedBox(height: 10 + 72 + 8),
+                            ValueListenableBuilder<double>(
+                              valueListenable: _pull,
+                              builder:
+                                  (context, pulled, lines) => Opacity(
+                                    opacity: 1 - 0.8 * pulled,
+                                    child: lines,
                                   ),
-                                  excludeSemantics: true,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // One line, always: centred when it fits; when it
+                                  // does not, the partner's name is cut, never "you".
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Flexible(
-                                        child: oneLine(
-                                          SnakesStrings.readoutPartnerName(
-                                            name,
-                                          ),
-                                          cut: true,
+                                      readout(
+                                        mine: true,
+                                        mark: SnakesStrings.tokenYou,
+                                        words: oneLine(
+                                          SnakesStrings.readoutYou(rests.mine),
                                         ),
                                       ),
-                                      oneLine(
-                                        SnakesStrings.readoutPartnerSquare(
-                                          rests.theirs,
+                                      const SizedBox(width: 16),
+                                      Flexible(
+                                        child: readout(
+                                          mine: false,
+                                          mark: SnakesStrings.tokenPartner(name),
+                                          // The name gives way, never the square:
+                                          // two texts, said as one.
+                                          words: Semantics(
+                                            label: SnakesStrings.readoutPartner(
+                                              name,
+                                              rests.theirs,
+                                            ),
+                                            excludeSemantics: true,
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Flexible(
+                                                  child: oneLine(
+                                                    SnakesStrings.readoutPartnerName(
+                                                      name,
+                                                    ),
+                                                    cut: true,
+                                                  ),
+                                                ),
+                                                oneLine(
+                                                  SnakesStrings.readoutPartnerSquare(
+                                                    rests.theirs,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ],
                                   ),
-                                ),
+                                  const SizedBox(height: 6),
+                                  slot(lineARoom, lineA),
+                                  const SizedBox(height: 4),
+                                  slot(
+                                    lineBRoom,
+                                    lineB == null
+                                        ? const SizedBox.shrink()
+                                        : Semantics(
+                                          container: true,
+                                          liveRegion: true,
+                                          child: Text(
+                                            lineB,
+                                            textAlign: TextAlign.center,
+                                            style: _turnStyle,
+                                          ),
+                                        ),
+                                  ),
+                                ],
                               ),
                             ),
+                            const SizedBox(height: 8),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        slot(lineARoom, lineA),
-                        const SizedBox(height: 4),
-                        slot(
-                          lineBRoom,
-                          lineB == null
-                              ? const SizedBox.shrink()
-                              : Semantics(
-                                container: true,
-                                liveRegion: true,
-                                child: Text(
-                                  lineB,
-                                  textAlign: TextAlign.center,
-                                  style: _turnStyle,
-                                ),
-                              ),
+                        Positioned(
+                          top: 10,
+                          left: 0,
+                          right: 0,
+                          height: 72,
+                          child: Center(child: dieRow),
                         ),
-                        const SizedBox(height: 8),
-                        SizedBox(height: 72, child: Center(child: dieRow)),
-                        const SizedBox(height: 8),
                       ],
                     ),
                   ),

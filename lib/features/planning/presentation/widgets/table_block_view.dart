@@ -19,6 +19,10 @@ import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/widgets/app_filer_chip.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
+import 'package:attune/core/contacts/contact_actions_sheet.dart';
+import 'package:attune/core/contacts/contact_card.dart';
+import 'package:attune/core/contacts/contact_form_sheet.dart';
+import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,9 +36,11 @@ import '../../domain/planning_itinerary.dart';
 import '../../domain/planning_limits.dart';
 import '../../domain/planning_money.dart';
 import '../../domain/planning_table_counts.dart';
+import '../planning_contact_share.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
+import 'planning_contact_widgets.dart';
 import 'planning_rolling_amount.dart';
 
 const _maxColumns = 12;
@@ -66,7 +72,14 @@ Object? _typed(PlanningColumnType type, Object? v) => switch (type) {
   PlanningColumnType.text ||
   PlanningColumnType.person ||
   PlanningColumnType.choice => v is String ? v : null,
+  // Contacts phase 3: a contact card.
+  PlanningColumnType.contact => ContactCard.tryParse(v) == null ? null : v,
 };
+
+/// What a cell that no longer fits its column shows: a contact by its name
+/// (never its numbers), anything else as it is.
+String _stale(Object raw) =>
+    raw is Map ? (ContactCard.tryParse(raw)?.name ?? '–') : '$raw';
 
 /// The columns as edited, each keeping its hint while it keeps its type (a
 /// rename keeps it; a text hint means nothing on a money column). A new
@@ -301,17 +314,128 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
     );
   }
 
+  /// Saves [card] (null: none) into [row]'s [col], leaving its other cells.
+  Future<void> _saveContactCell(
+    BuildContext context,
+    PlanningItem row,
+    PlanningTableColumn col,
+    ContactCard? card,
+  ) async {
+    final now = block.items.where((i) => i.id == row.id).firstOrNull ?? row;
+    try {
+      await ref
+          .read(planningEntryProvider(args).notifier)
+          .saveRichItem(
+            block.id,
+            existing: now,
+            fields: {
+              'cells': {col.key: card?.normalized().toJson()},
+            },
+          );
+    } on PlanningStaleVersion {
+      if (context.mounted) {
+        context.showInfoSnackbar(
+          'Your partner just changed this row. Showing theirs.',
+        );
+      }
+    } catch (e) {
+      if (context.mounted) showPlanningError(context, e);
+    }
+  }
+
+  /// An empty contact cell: the shared form (choose from my contacts, or
+  /// type it in), saved into the cell.
+  Future<void> _addContact(
+    BuildContext context,
+    PlanningItem row,
+    PlanningTableColumn col,
+  ) async {
+    final card = await showContactFormSheet(
+      context,
+      title: 'Add a contact',
+      saveLabel: 'Add',
+    );
+    if (card == null || !context.mounted) return;
+    await _saveContactCell(context, row, col, card);
+  }
+
+  /// A contact cell's tap: Call, Text, WhatsApp, Email, Copy, Save to my
+  /// contacts, and from here Send in chat, Edit contact and Remove from
+  /// this row (with Undo).
+  Future<void> _openContact(
+    BuildContext context,
+    PlanningItem row,
+    PlanningTableColumn col,
+    ContactCard card,
+  ) => showContactActionsSheet(
+    context,
+    card: card,
+    extraActions: [
+      ...planningSendInChatAction(context, ref, args.relationshipId, card),
+      ContactExtraAction(
+        key: const ValueKey('contact-edit'),
+        label: 'Edit contact',
+        icon: Icons.edit_outlined,
+        onTap: () async {
+          final edited = await showContactFormSheet(
+            context,
+            initial: card,
+            title: 'Edit contact',
+          );
+          if (edited == null || edited == card || !context.mounted) return;
+          await _saveContactCell(context, row, col, edited);
+        },
+      ),
+      ContactExtraAction(
+        key: const ValueKey('contact-remove'),
+        label: 'Remove from this row',
+        icon: Icons.person_remove_outlined,
+        onTap: () async {
+          await _saveContactCell(context, row, col, null);
+          if (!context.mounted) return;
+          context.showInfoSnackbar(
+            'Removed ${card.name} from this row',
+            actionLabel: 'Undo',
+            onAction: () => _saveContactCell(context, row, col, card),
+          );
+        },
+      ),
+    ],
+  );
+
   Widget _cell(
     BuildContext context,
     PlanningTableColumn col,
     Object? raw,
-    List<PlanningMember> members,
-  ) {
+    List<PlanningMember> members, {
+    required PlanningItem row,
+  }) {
     final scheme = Theme.of(context).colorScheme;
+    // Contacts phase 3: a contact is a small chip that opens its actions;
+    // an empty contact cell adds one.
+    if (col.type == PlanningColumnType.contact) {
+      final card = ContactCard.tryParse(raw);
+      if (card != null) {
+        return PlanningContactChip(
+          key: ValueKey('planning-table-contact-${row.id}-${col.key}'),
+          card: card,
+          onTap: () => _openContact(context, row, col, card),
+        );
+      }
+      if (raw == null) {
+        return IconButton(
+          key: ValueKey('planning-table-add-contact-${row.id}-${col.key}'),
+          tooltip: 'Add a contact to ${col.label}',
+          visualDensity: VisualDensity.compact,
+          icon: Icon(Icons.person_add_alt_outlined, color: scheme.outline),
+          onPressed: () => _addContact(context, row, col),
+        );
+      }
+    }
     if (raw == null) return Text('–', style: TextStyle(color: scheme.outline));
     final v = _typed(col.type, raw);
     if (v == null)
-      return Text('$raw', maxLines: 2, overflow: TextOverflow.ellipsis);
+      return Text(_stale(raw), maxLines: 2, overflow: TextOverflow.ellipsis);
     return switch (col.type) {
       PlanningColumnType.check => Icon(
         v == true
@@ -347,6 +471,8 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
+      // Handled above (a chip); never reached.
+      PlanningColumnType.contact => const SizedBox.shrink(),
     };
   }
 
@@ -428,7 +554,13 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
                                 vertical: Spacing.sm,
                                 horizontal: Spacing.sm,
                               ),
-                              _cell(context, c, row.cells[c.key], members),
+                              _cell(
+                                context,
+                                c,
+                                row.cells[c.key],
+                                members,
+                                row: row,
+                              ),
                             ),
                         ]),
                       ),
@@ -664,6 +796,12 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
         if (c.type == PlanningColumnType.money) c,
     ];
     final r6 = ref.watch(planningWorkspaceR6OnProvider);
+    if (columns.any((c) => c.type == PlanningColumnType.contact)) {
+      // Watched so a contact's Send in chat (and the chat's name) are known
+      // before a cell is tapped.
+      ref.watch(planningContactSendEnabledProvider);
+      ref.watch(coupleNameProvider(args.relationshipId));
+    }
     final counts =
         r6 ? planningTableCounts(columns, block.items) : <PlanningTableCount>[];
     // A chip whose answer no longer exists filters nothing.
@@ -693,7 +831,9 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
               textKeys: [
                 for (final c in columns)
                   if (c.type == PlanningColumnType.text ||
-                      c.type == PlanningColumnType.choice)
+                      c.type == PlanningColumnType.choice ||
+                      // Contacts phase 3: by name and role, never a number.
+                      c.type == PlanningColumnType.contact)
                     c.key,
               ],
             );
@@ -941,7 +1081,8 @@ class _RowEditorState extends State<_RowEditor> {
       c.type == PlanningColumnType.date ||
       c.type == PlanningColumnType.check ||
       c.type == PlanningColumnType.person ||
-      c.type == PlanningColumnType.choice;
+      c.type == PlanningColumnType.choice ||
+      c.type == PlanningColumnType.contact;
 
   /// Null when a field doesn't parse for its column type.
   Map<String, dynamic>? _collect() {
@@ -970,7 +1111,8 @@ class _RowEditorState extends State<_RowEditor> {
         case PlanningColumnType.date ||
             PlanningColumnType.check ||
             PlanningColumnType.person ||
-            PlanningColumnType.choice:
+            PlanningColumnType.choice ||
+            PlanningColumnType.contact:
           out[c.key] = _values[c.key];
       }
     }
@@ -1238,6 +1380,19 @@ class _RowEditorState extends State<_RowEditor> {
                         ],
                         onChanged: (v) => setState(() => _values[c.key] = v),
                       ),
+                      // Contacts phase 3: the shared contact row (choose
+                      // from my contacts, or type it in), and a clear.
+                      PlanningColumnType.contact => PlanningContactField(
+                        key: ValueKey('planning-table-contact-field-${c.key}'),
+                        label: c.label,
+                        contact: ContactCard.tryParse(_values[c.key]),
+                        onChanged:
+                            (card) => setState(
+                              () =>
+                                  _values[c.key] =
+                                      card?.normalized().toJson(),
+                            ),
+                      ),
                     },
                   ],
                         ],
@@ -1487,15 +1642,28 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
     PlanningColumnType.check: 'Yes / no',
     PlanningColumnType.person: 'Person',
     PlanningColumnType.choice: 'Choice',
+    PlanningColumnType.contact: 'Contact',
   };
 
+  /// At most this many Contact columns in one table, so a row of full
+  /// cards fits the server's cells limit (planning_v2_validate_block;
+  /// Contacts final review M-7).
+  static const _maxContactColumns = 3;
+
+  int get _contactColumns =>
+      _cols.where((c) => c.$3 == PlanningColumnType.contact).length;
+
   /// The types offered for the column at [i]: Choice only with the flag on,
-  /// or when the column is already one.
+  /// or when the column is already one; Contact only while the table has
+  /// fewer than [_maxContactColumns], or when the column is already one.
   List<(PlanningColumnType, String)> _typesFor(int i) => [
     for (final t in PlanningColumnType.values)
-      if (t != PlanningColumnType.choice ||
-          widget.r6 ||
-          _cols[i].$3 == PlanningColumnType.choice)
+      if ((t != PlanningColumnType.choice ||
+              widget.r6 ||
+              _cols[i].$3 == PlanningColumnType.choice) &&
+          (t != PlanningColumnType.contact ||
+              _cols[i].$3 == PlanningColumnType.contact ||
+              _contactColumns < _maxContactColumns))
         (t, _typeLabels[t]!),
   ];
 
@@ -1629,6 +1797,21 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                     if (_cols[i].$3 == PlanningColumnType.choice)
                       _optionsEditor(i),
                   ],
+                  // Why Contact is no longer offered (M-7).
+                  if (_contactColumns >= _maxContactColumns)
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: Spacing.lg,
+                        top: Spacing.xs,
+                        bottom: Spacing.xs,
+                      ),
+                      child: Text(
+                        'A table can have up to $_maxContactColumns Contact columns.',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                   if (_cols.length < _maxColumns)
                     Align(
                       alignment: Alignment.centerLeft,

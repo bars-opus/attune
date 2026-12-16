@@ -127,10 +127,18 @@ BEGIN
   END IF;
   IF has_function_privilege(
     'anon',
-    'public.choose_this_or_that_next_question(uuid,integer,text,uuid)',
+    'public.lock_in_this_or_that_answers(uuid)',
+    'EXECUTE'
+  ) OR has_function_privilege(
+    'anon',
+    'public.mark_this_or_that_reveal_seen(uuid)',
+    'EXECUTE'
+  ) OR has_function_privilege(
+    'anon',
+    'public.this_or_that_play_state(uuid)',
     'EXECUTE'
   ) THEN
-    RAISE EXCEPTION 'anon can choose a This or That question';
+    RAISE EXCEPTION 'anon can lock in or read This or That play state';
   END IF;
   IF has_function_privilege(
     'anon',
@@ -139,10 +147,6 @@ BEGIN
   ) OR has_function_privilege(
     'anon',
     'public.accept_this_or_that_session(uuid,boolean,text)',
-    'EXECUTE'
-  ) OR has_function_privilege(
-    'anon',
-    'public.complete_this_or_that_session(uuid)',
     'EXECUTE'
   ) THEN
     RAISE EXCEPTION 'anon can mutate the This or That lifecycle';
@@ -229,16 +233,17 @@ BEGIN
   END IF;
 
   BEGIN
-    PERFORM public.complete_this_or_that_session(created_session_id);
+    PERFORM public.lock_in_this_or_that_answers(created_session_id);
   EXCEPTION WHEN OTHERS THEN
-    rejected := true;
+    rejected := SQLERRM LIKE '%Answer every question first%';
   END;
   IF NOT rejected THEN
-    RAISE EXCEPTION 'an incomplete session was marked completed';
+    RAISE EXCEPTION 'an unanswered deck was locked in';
   END IF;
 END $$;
 RESET ROLE;
 
+-- Completion is server-derived: the second lock-in reveals and scores.
 SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000d704');
 DO $$
 DECLARE
@@ -246,12 +251,17 @@ DECLARE
     SELECT session_id FROM public.session_idempotency_keys
     WHERE key = 'tot-lifecycle-key'
   );
+  round_row record;
 BEGIN
-  PERFORM public.submit_this_or_that_answer(
-    (SELECT id FROM public.game_session_rounds
-     WHERE session_id = created_session_id AND round_number = 1),
-    'a'
-  );
+  -- Every card, in reverse order: any order is allowed (20270113100500).
+  FOR round_row IN
+    SELECT id FROM public.game_session_rounds
+    WHERE session_id = created_session_id
+    ORDER BY round_number DESC
+  LOOP
+    PERFORM public.submit_this_or_that_answer(round_row.id, 'a');
+  END LOOP;
+  PERFORM public.lock_in_this_or_that_answers(created_session_id);
 END $$;
 RESET ROLE;
 
@@ -262,35 +272,18 @@ DECLARE
     SELECT session_id FROM public.session_idempotency_keys
     WHERE key = 'tot-lifecycle-key'
   );
+  round_row record;
 BEGIN
-  PERFORM public.submit_this_or_that_answer(
-    (SELECT id FROM public.game_session_rounds
-     WHERE session_id = created_session_id AND round_number = 1),
-    'a'
-  );
+  -- Every card, in reverse order: any order is allowed (20270113100500).
+  FOR round_row IN
+    SELECT id FROM public.game_session_rounds
+    WHERE session_id = created_session_id
+    ORDER BY round_number DESC
+  LOOP
+    PERFORM public.submit_this_or_that_answer(round_row.id, 'a');
+  END LOOP;
+  PERFORM public.lock_in_this_or_that_answers(created_session_id);
 END $$;
-RESET ROLE;
-
--- Completion remains server-derived. Prepare the rest of this synthetic deck
--- as the database owner so the lifecycle assertion stays independent of the
--- alternating next-question contract exercised below.
-UPDATE public.game_session_rounds
-   SET answer_a = 'a',
-       answer_b = 'a',
-       answer_a_submitted_at = now(),
-       answer_b_submitted_at = now(),
-       both_answered = true,
-       reveal_triggered_at = now()
- WHERE session_id = (
-   SELECT session_id FROM public.session_idempotency_keys
-   WHERE key = 'tot-lifecycle-key'
- );
-
-SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000e705');
-SELECT public.complete_this_or_that_session(
-  (SELECT session_id FROM public.session_idempotency_keys
-   WHERE key = 'tot-lifecycle-key')
-);
 RESET ROLE;
 
 DO $$
@@ -402,7 +395,7 @@ SELECT public.submit_this_or_that_answer(
   '30000000-0000-0000-0000-00000000a701',
   'a'
 );
--- A player may change their private pick until the partner answers.
+-- A player may change their private pick until they lock in.
 SELECT public.submit_this_or_that_answer(
   '30000000-0000-0000-0000-00000000a701',
   'b'
@@ -491,50 +484,15 @@ RESET ROLE;
 
 DO $$
 BEGIN
-  IF NOT EXISTS (
+  -- Both answers in is not a reveal: only the second lock-in reveals.
+  IF EXISTS (
     SELECT 1 FROM public.game_session_rounds
     WHERE id = '30000000-0000-0000-0000-00000000a701'
-      AND both_answered = true
-      AND reveal_triggered_at IS NOT NULL
+      AND (both_answered OR answer_a IS NOT NULL OR answer_b IS NOT NULL)
   ) THEN
-    RAISE EXCEPTION 'second answer did not reveal the round';
-  END IF;
-  IF NOT EXISTS (
-    SELECT 1 FROM public.game_questions_seen
-    WHERE relationship_id = '10000000-0000-0000-0000-00000000a701'
-      AND question_id = (
-        SELECT question_id FROM public.game_session_rounds
-        WHERE id = '30000000-0000-0000-0000-00000000a701'
-      )
-  ) THEN
-    RAISE EXCEPTION 'completed preset question was not marked seen';
+    RAISE EXCEPTION 'a round turned over before both locked in';
   END IF;
 END $$;
-
--- Round 2 belongs to partner A. Partner B cannot choose it.
-SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000b702');
-DO $$
-DECLARE
-  rejected boolean := false;
-BEGIN
-  BEGIN
-    PERFORM public.choose_this_or_that_next_question(
-      '20000000-0000-0000-0000-00000000a701', 2, 'preset', NULL
-    );
-  EXCEPTION WHEN OTHERS THEN
-    rejected := true;
-  END;
-  IF NOT rejected THEN
-    RAISE EXCEPTION 'partner B chose partner A''s round';
-  END IF;
-END $$;
-RESET ROLE;
-
-SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000a701');
-SELECT public.choose_this_or_that_next_question(
-  '20000000-0000-0000-0000-00000000a701', 2, 'preset', NULL
-);
-RESET ROLE;
 
 -- Partner B answers first. Partner A may see that an answer exists, but the
 -- private choice itself must not reach A's client before the reveal.
@@ -567,27 +525,36 @@ SELECT public.submit_this_or_that_answer(
 );
 RESET ROLE;
 
-SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000b702');
-SELECT public.choose_this_or_that_next_question(
-  '20000000-0000-0000-0000-00000000a701',
-  3,
-  'custom',
-  '00000000-0000-0000-0000-00000000b702'
-);
-RESET ROLE;
-
--- Reminders are available only after the answering partner has waited, target
--- the unanswered partner, and cannot be repeated inside the cooldown window.
+-- Reminders are available only two hours after the caller locked in, target
+-- the partner who has not, and cannot be repeated inside the cooldown window.
 SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000b702');
 SELECT public.submit_this_or_that_answer(
   '30000000-0000-0000-0000-00000000a703',
   'a'
 );
+SELECT public.lock_in_this_or_that_answers(
+  '20000000-0000-0000-0000-00000000a701'
+);
+DO $$
+DECLARE
+  rejected boolean := false;
+BEGIN
+  BEGIN
+    PERFORM public.request_this_or_that_reminder(
+      '20000000-0000-0000-0000-00000000a701'
+    );
+  EXCEPTION WHEN OTHERS THEN
+    rejected := SQLERRM LIKE '%not ready yet%';
+  END;
+  IF NOT rejected THEN
+    RAISE EXCEPTION 'reminder was available right after locking in';
+  END IF;
+END $$;
 RESET ROLE;
 
-UPDATE public.this_or_that_round_answers
-   SET submitted_at = now() - interval '3 hours'
- WHERE round_id = '30000000-0000-0000-0000-00000000a703'
+UPDATE public.this_or_that_players
+   SET locked_at = now() - interval '3 hours'
+ WHERE session_id = '20000000-0000-0000-0000-00000000a701'
    AND user_id = '00000000-0000-0000-0000-00000000b702';
 
 SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000b702');
@@ -605,7 +572,7 @@ BEGIN
        WHERE id = '20000000-0000-0000-0000-00000000a701'
          AND remind_last_sent_at IS NOT NULL
      ) THEN
-    RAISE EXCEPTION 'reminder did not target the unanswered partner';
+    RAISE EXCEPTION 'reminder did not target the partner still answering';
   END IF;
 
   BEGIN
@@ -621,31 +588,52 @@ BEGIN
 END $$;
 RESET ROLE;
 
+-- Partner A answers the last card and locks in: every round turns over,
+-- the preset questions are marked seen and the score is derived.
+SELECT public.test_set_tot_auth('00000000-0000-0000-0000-00000000a701');
+SELECT public.submit_this_or_that_answer(
+  '30000000-0000-0000-0000-00000000a703',
+  'a'
+);
+SELECT public.lock_in_this_or_that_answers(
+  '20000000-0000-0000-0000-00000000a701'
+);
+RESET ROLE;
+
 DO $$
 BEGIN
-  IF NOT EXISTS (
+  IF EXISTS (
     SELECT 1 FROM public.game_session_rounds
-    WHERE id = '30000000-0000-0000-0000-00000000a703'
-      AND question_id IS NULL
-      AND is_custom = true
-      AND custom_question_data->>'custom_question_id' =
-          '40000000-0000-0000-0000-00000000b702'
+    WHERE session_id = '20000000-0000-0000-0000-00000000a701'
+      AND (NOT both_answered OR reveal_triggered_at IS NULL)
   ) THEN
-    RAISE EXCEPTION 'custom deck did not prepare an FK-safe custom round';
+    RAISE EXCEPTION 'the second lock-in did not reveal every round';
   END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.game_questions_seen
+    WHERE relationship_id = '10000000-0000-0000-0000-00000000a701'
+      AND question_id = (
+        SELECT question_id FROM public.game_session_rounds
+        WHERE id = '30000000-0000-0000-0000-00000000a701'
+      )
+  ) THEN
+    RAISE EXCEPTION 'completed preset question was not marked seen';
+  END IF;
+  -- Round 1: b/b match; round 2: a/b; round 3: a/a match.
   IF NOT EXISTS (
     SELECT 1 FROM public.game_sessions
     WHERE id = '20000000-0000-0000-0000-00000000a701'
+      AND status = 'completed'
       AND current_round = 3
-      AND total_rounds_completed = 2
-      AND match_count = 1
+      AND total_rounds_completed = 3
+      AND match_count = 2
   ) THEN
     RAISE EXCEPTION 'server did not derive session progress';
   END IF;
 END $$;
 
--- Invitations and stalled rounds use This or That's shorter lifecycle
--- windows. A fresh active session must survive the same sweep.
+-- Invitations (48 hours) and unfinished games (72 hours from the start,
+-- 20270113100500) use This or That's shorter lifecycle windows. A fresh active session must survive the same sweep.
 --
 -- One open session per couple and game (20261214100200): the three
 -- sessions are made one at a time, each after the one before it is no
@@ -688,11 +676,11 @@ BEGIN
   ) VALUES (
     stale_active, rel, '00000000-0000-0000-0000-00000000a701',
     'this_or_that', 'connecting', 'active', 10, 1,
-    now() - interval '25 hours', now() - interval '25 hours'
+    now() - interval '73 hours', now() - interval '73 hours'
   );
   swept := public.expire_stale_session_games();
   IF swept < 1 THEN
-    RAISE EXCEPTION 'stale-session sweep reported only % rows (stalled round)', swept;
+    RAISE EXCEPTION 'stale-session sweep reported only % rows (stalled game)', swept;
   END IF;
   IF NOT EXISTS (
     SELECT 1 FROM public.game_sessions
@@ -700,7 +688,7 @@ BEGIN
       AND status = 'abandoned'
       AND abandon_reason = 'inactivity'
   ) THEN
-    RAISE EXCEPTION '25-hour stalled This or That round was not abandoned';
+    RAISE EXCEPTION '73-hour unfinished This or That game was not abandoned';
   END IF;
 
   INSERT INTO public.game_sessions(

@@ -23,7 +23,7 @@ void main() {
       expect(layout.hiddenIndices, {1, 2});
     });
 
-    test('groups videos but keeps mixed media in separate runs', () {
+    test('photos and videos share one album (owner 2026-12-11)', () {
       final messages = [
         _media('video-new', type: 'video', minute: 4),
         _media('video-old', type: 'video', minute: 3),
@@ -36,12 +36,60 @@ void main() {
       expect(layout.runs[0]!.map((message) => message.id), [
         'video-new',
         'video-old',
-      ]);
-      expect(layout.runs[2]!.map((message) => message.id), [
         'image-new',
         'image-old',
       ]);
-      expect(layout.hiddenIndices, {1, 3});
+      expect(layout.hiddenIndices, {1, 2, 3});
+    });
+
+    test('a pick sent with a caption stays one album (owner 2026-12-11)', () {
+      final messages = [
+        _media('captioned', type: 'image', minute: 4, content: 'For you'),
+        _media('three', type: 'image', minute: 3),
+        _media('two', type: 'image', minute: 3),
+        _media('one', type: 'image', minute: 2),
+      ];
+
+      final layout = ChatMediaRunLayout.fromMessages(messages);
+
+      expect(layout.runs[0]!.map((message) => message.id), [
+        'captioned',
+        'three',
+        'two',
+        'one',
+      ]);
+      expect(mediaRunCaption(layout.runs[0]!)?.id, 'captioned');
+      expect(layout.hiddenIndices, {1, 2, 3});
+    });
+
+    test('a caption does not pull in photos sent long before it', () {
+      final messages = [
+        _media('captioned', type: 'image', minute: 40, content: 'Later'),
+        _media('earlier', type: 'image', minute: 10),
+        _media('earliest', type: 'image', minute: 9),
+      ];
+
+      final layout = ChatMediaRunLayout.fromMessages(messages);
+
+      // The earlier pair keeps its own album; the captioned photo stands
+      // alone.
+      expect(layout.runs.keys, [1]);
+      expect(layout.runs[1]!.map((message) => message.id), [
+        'earlier',
+        'earliest',
+      ]);
+      expect(mediaRunCaption(layout.runs[1]!), isNull);
+    });
+
+    test('two captioned photos are two messages, never one album', () {
+      final messages = [
+        _media('second', type: 'image', minute: 2, content: 'Two'),
+        _media('first', type: 'image', minute: 2, content: 'One'),
+      ];
+
+      final layout = ChatMediaRunLayout.fromMessages(messages);
+
+      expect(layout.runs, isEmpty);
     });
 
     test(
@@ -61,6 +109,55 @@ void main() {
         expect(layout.hiddenIndices, isEmpty);
       },
     );
+  });
+
+  group('album caption (owner 2026-12-11)', () {
+    Future<void> pumpAlbum(WidgetTester tester, List<Message> run) async {
+      final repo = FakeChatRepository(currentUserId: 'me');
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [chatRepositoryProvider.overrideWithValue(repo)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: MessageBubble(
+                message: run.first,
+                mediaGroup: run,
+                onTimestampRevealChanged: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    bool isCaptionKey(Widget widget) =>
+        widget.key is ValueKey<String> &&
+        (widget.key! as ValueKey<String>).value.startsWith('album-caption-');
+
+    testWidgets('a captioned album shows the caption under it', (
+      tester,
+    ) async {
+      await pumpAlbum(tester, [
+        _media('p3', type: 'image', minute: 4, content: 'For your Sunday'),
+        _media('p2', type: 'image', minute: 3),
+        _media('p1', type: 'image', minute: 3),
+      ]);
+
+      expect(find.text('For your Sunday'), findsOneWidget);
+      expect(find.byKey(const ValueKey('album-caption-client-p3')), findsOne);
+    });
+
+    testWidgets('an album without a caption draws no caption bubble', (
+      tester,
+    ) async {
+      await pumpAlbum(tester, [
+        _media('p2', type: 'image', minute: 2),
+        _media('p1', type: 'image', minute: 1),
+      ]);
+
+      expect(find.byWidgetPredicate(isCaptionKey), findsNothing);
+    });
   });
 
   testWidgets(

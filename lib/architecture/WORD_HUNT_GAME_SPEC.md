@@ -281,6 +281,35 @@ DARLING  FOREVER  PARTNER  INTIMATE SNUGGLE  BLUSH
 
 ---
 
+> **As built 2026-12-14, the shake and the wave.** A miss shakes its head:
+> the dragged tiles sway side to side as they go grey, damped
+> (`GameMotion.burst`, 2.5 swings, 9% of a tile's pitch), and the shake
+> travels down the word letter by letter (each a 12% lag behind the one
+> before), so the "no" runs along the line the finger drew; then the grey
+> holds and fades back as before. A find waves: the word's tiles hop one
+> after another along the word (one `GameMotion.enter` hop per letter, a
+> `stagger` apart, 22% of a pitch high, up fast and down soft), under the
+> existing burst. Both painted in the board's one painter
+> (`_TilesPainter._shiftOf`); at rest nothing shifts, and neither plays
+> under Reduce Motion.
+
+**As built 2026-12-14 — the chat card moves to whoever finished.** When a
+player finds the word or gives up, the game card moves to their side of the
+chat with a trail where it was, as every other game's card does
+(`20270113100700_word_hunt_card_moves.sql`). A timed-out attempt never moves
+it: the clock can be written by the other player's call and the sweeps time
+out both attempts. Pinned by `supabase/tests/word_hunt_card_moves_contracts.sql`.
+
+**As built 2026-12-14 — the shake and the hop are heard and felt.** A wrong
+word plays `game_word_wrong.wav` (a soft two-note "uh-uh") with a firm tap as
+the shake starts and a second tick on its return swing. A found word plays
+`game_word_found.wav` (a quick rising run of bells) with a firm tap, then a
+tick as each later letter hops, so the find ripples under the finger. The
+sound and the first tap play under Reduce Motion too; the second beat and
+the ripple follow the motion. Both clips come from
+`tool/generate_word_hunt_sounds.dart`, and the Sound and Vibration switches
+apply as everywhere.
+
 ## 7. The interaction
 
 ### 7.1 Dragging

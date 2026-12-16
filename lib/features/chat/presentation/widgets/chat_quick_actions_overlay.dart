@@ -21,10 +21,16 @@ class ChatQuickActionsOverlay extends StatelessWidget {
     required this.closing,
     required this.onDismiss,
     this.originKey,
+    this.holdBackdrop = false,
   });
 
   final List<ChatMoment> moments;
   final bool closing;
+
+  /// The pills go back into the heart but the blurred backdrop stays, full,
+  /// under a menu opened from one of them (owner 2026-12-16: Quick actions'
+  /// glass + menu sits on the same backdrop).
+  final bool holdBackdrop;
   final VoidCallback onDismiss;
   final GlobalKey? originKey;
 
@@ -36,25 +42,44 @@ class ChatQuickActionsOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reduce = reduceMotionOf(context);
+    final pillsAway = closing || holdBackdrop;
     return Material(
       type: MaterialType.transparency,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: closing ? 0 : 1),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: closing ? 0 : 1),
+              duration:
+                  reduce
+                      ? Duration.zero
+                      : closing
+                      ? closeDuration
+                      : openDuration,
+              builder:
+                  (context, value, _) => ChatBlurScrim(
+                    progress: Curves.easeOutCubic.transform(value),
+                    onTap: onDismiss,
+                  ),
+            ),
+          ),
+          Positioned.fill(
+            child: IgnorePointer(
+              ignoring: holdBackdrop,
+              child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: pillsAway ? 0 : 1),
         duration:
-            reduceMotionOf(context)
+            reduce
                 ? Duration.zero
-                : closing
+                : pillsAway
                 ? closeDuration
                 : openDuration,
         builder: (context, value, _) {
-          final t = Curves.easeOutCubic.transform(value);
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: ChatBlurScrim(progress: t, onTap: onDismiss),
-              ),
-              Positioned.fill(
-                child: SafeArea(
+          final closing = pillsAway;
+          // Back in the heart: nothing left to draw or reach.
+          if (closing && value == 0) return const SizedBox.shrink();
+          return SafeArea(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onDismiss,
@@ -109,11 +134,12 @@ class ChatQuickActionsOverlay extends StatelessWidget {
                       ],
                     ),
                   ),
-                ),
-              ),
-            ],
-          );
+                );
         },
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

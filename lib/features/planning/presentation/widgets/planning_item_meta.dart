@@ -149,6 +149,7 @@ class PlanningItemMeta extends StatelessWidget {
     final d = item.details;
     return (showDue && item.dueDate != null) ||
         d.repeat != null ||
+        d.contact != null ||
         (d.notes?.isNotEmpty ?? false) ||
         d.subitems.isNotEmpty ||
         (item.isChecked && item.checkedBy != null) ||
@@ -231,6 +232,21 @@ class PlanningItemMeta extends StatelessWidget {
         Semantics(
           label: 'Has notes',
           child: Icon(Icons.notes_rounded, size: glyph, color: theme.colorScheme.onSurfaceVariant),
+        ),
+      // Contacts phase 3: who to call, by name (never a number).
+      if (d.contact case final contact?)
+        Semantics(
+          container: true,
+          label: 'Contact: ${contact.name}',
+          excludeSemantics: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.person_outline_rounded, size: glyph, color: theme.colorScheme.onSurfaceVariant),
+              const SizedBox(width: 2),
+              Flexible(child: Text(contact.name, style: muted, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            ],
+          ),
         ),
       if (d.subitems.isNotEmpty)
         Semantics(

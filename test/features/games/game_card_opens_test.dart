@@ -20,12 +20,23 @@ GameCardState _finished(String gameType, {String? status}) => GameCardState(
 );
 
 void main() {
+  // Each card starts unseen: a card shown in an earlier test would
+  // otherwise reload on what it last said.
+  setUp(GameMessageBubble.clearLastKnown);
+
   test('which cards take a tap', () {
     final types = gameCatalogue.map((game) => game.gameType).toList();
     expect(types, isNotEmpty);
     expect(types, contains('word_hunt'));
     expect(types, contains('snakes_and_ladders'));
-    const opensWhenOver = {'word_hunt', 'snakes_and_ladders'};
+    expect(types, contains('chess'));
+    expect(types, contains('pool'));
+    const opensWhenOver = {
+      'word_hunt',
+      'snakes_and_ladders',
+      'chess',
+      'pool',
+    };
 
     for (final type in types) {
       // Games review M-4: a game in play opens only when the app has
@@ -38,19 +49,21 @@ void main() {
           reason: '$type $status',
         );
       }
-      expect(
-        gameCardOpens(gameType: type, status: 'completed'),
-        opensWhenOver.contains(type),
-        reason: '$type completed',
-      );
-      // An ended Word Hunt or Snakes and Ladders opens (its result, or
-      // that it ended before it was played); every other ended game stays
-      // a record.
-      expect(
-        gameCardOpens(gameType: type, status: 'abandoned'),
-        opensWhenOver.contains(type),
-        reason: '$type abandoned',
-      );
+      // A finished or ended card opens too (owner 2026-12-13): Word Hunt's
+      // and Snakes and Ladders' to their result, every other game's to its
+      // landing page, where a new game starts.
+      for (final status in ['completed', 'abandoned']) {
+        expect(
+          gameCardOpens(gameType: type, status: status),
+          hasDestination,
+          reason: '$type $status',
+        );
+        expect(
+          gameCardOpensResult(gameType: type, status: status),
+          opensWhenOver.contains(type),
+          reason: '$type $status result',
+        );
+      }
       expect(
         gameCardOpens(gameType: type, status: null),
         isFalse,
@@ -142,8 +155,33 @@ void main() {
     });
   });
 
+  test('a finished This or That opens its reveal until it is watched', () {
+    expect(
+      gameCardOpensResult(
+        gameType: 'this_or_that',
+        status: 'completed',
+        revealUnseen: true,
+      ),
+      isTrue,
+    );
+    expect(
+      gameCardOpensResult(gameType: 'this_or_that', status: 'completed'),
+      isFalse,
+    );
+    // Only This or That has a reveal to watch.
+    expect(
+      gameCardOpensResult(
+        gameType: 'mirror',
+        status: 'completed',
+        revealUnseen: true,
+      ),
+      isFalse,
+    );
+  });
+
   group('a finished card', () {
     late List<(String, String, bool)> taps;
+    late List<String> landings;
 
     Future<void> pumpCard(
       WidgetTester tester,
@@ -151,6 +189,7 @@ void main() {
       String status = 'completed',
     }) async {
       taps = [];
+      landings = [];
       useSurface(tester, phone);
       await tester.pumpWidget(
         ProviderScope(
@@ -176,6 +215,7 @@ void main() {
                         onTap:
                             (type, sessionId, autoAccept) =>
                                 taps.add((type, sessionId, autoAccept)),
+                        onOpenLanding: landings.add,
                       ),
                     ),
                   ),
@@ -184,9 +224,18 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // The session has landed: the card reads it as finished, or ended.
+      // The session has landed: the card reads it as finished, or ended
+      // (a chess or pool game with no winner is a draw).
       expect(
-        find.text(status == 'abandoned' ? 'Ended' : 'Finished'),
+        find.text(
+          status == 'abandoned'
+              ? 'Ended'
+              : gameType == 'chess' || gameType == 'pool'
+
+              ? 'Draw'
+              : 'Finished',
+        ),
+
         findsOneWidget,
       );
     }
@@ -203,15 +252,39 @@ void main() {
       },
     );
 
-    testWidgets('a finished This or That card still takes no tap', (
+    testWidgets('a finished This or That card opens its landing page', (
       tester,
     ) async {
       await pumpCard(tester, 'this_or_that');
 
-      await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
+      expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+      await tester.tap(find.byType(GameMessageBubble));
       await tester.pump();
 
+      expect(landings, ['this_or_that']);
       expect(taps, isEmpty);
+    });
+
+    testWidgets('a finished Truth or Dare card opens its landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester, 'truth_or_dare');
+
+      await tester.tap(find.byType(GameMessageBubble));
+      await tester.pump();
+
+      expect(landings, ['truth_or_dare']);
+      expect(taps, isEmpty);
+    });
+
+    testWidgets('a finished Word Hunt card opens its result, not the landing '
+        'page', (tester) async {
+      await pumpCard(tester, 'word_hunt');
+
+      await tester.tap(find.byType(GameMessageBubble));
+      await tester.pump();
+
+      expect(landings, isEmpty);
     });
 
     testWidgets('an ended Word Hunt card opens, without accepting anything', (
@@ -249,12 +322,54 @@ void main() {
       },
     );
 
-    testWidgets('an ended This or That card takes no tap', (tester) async {
+    for (final status in ['completed', 'abandoned']) {
+      testWidgets('a $status chess card opens its result, without accepting '
+          'anything', (tester) async {
+        expect(gameCardOpens(gameType: 'chess', status: status), isTrue);
+        expect(gameCardOpensResult(gameType: 'chess', status: status), isTrue);
+        await pumpCard(tester, 'chess', status: status);
+
+        await tester.tap(find.byType(GameMessageBubble));
+        await tester.pump();
+
+        expect(taps, [('chess', 's1', false)]);
+      });
+
+      testWidgets('a $status pool card opens its result, without accepting '
+          'anything', (tester) async {
+        expect(gameCardOpens(gameType: 'pool', status: status), isTrue);
+        expect(gameCardOpensResult(gameType: 'pool', status: status), isTrue);
+        await pumpCard(tester, 'pool', status: status);
+
+        await tester.tap(find.byType(GameMessageBubble));
+        await tester.pump();
+
+        expect(taps, [('pool', 's1', false)]);
+      });
+    }
+
+
+    testWidgets('an ended This or That card opens its landing page', (
+      tester,
+    ) async {
       await pumpCard(tester, 'this_or_that', status: 'abandoned');
 
-      await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
+      await tester.tap(find.byType(GameMessageBubble));
       await tester.pump();
 
+      expect(landings, ['this_or_that']);
+      expect(taps, isEmpty);
+    });
+
+    testWidgets('an ended 36 Questions card opens its landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester, '36_questions', status: 'abandoned');
+
+      await tester.tap(find.byType(GameMessageBubble));
+      await tester.pump();
+
+      expect(landings, ['36_questions']);
       expect(taps, isEmpty);
     });
   });

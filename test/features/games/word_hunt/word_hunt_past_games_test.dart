@@ -93,6 +93,8 @@ void main() {
     useSurface(tester, surface);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Opener(opened.add),
         prefs: await testPrefs(),
         overrides: wordHuntLandingOverrides(
@@ -162,6 +164,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'word_hunt'),
         prefs: await testPrefs(),
         overrides: wordHuntLandingOverrides(

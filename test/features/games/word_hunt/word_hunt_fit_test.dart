@@ -7,7 +7,6 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
-import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_game_screen.dart';
@@ -166,7 +165,7 @@ void main() {
                   partnerName: longName,
                 )['invitation_join_failed']!,
             pinned: [find.text(WordHuntStrings.joinFailed), join, notNow],
-            lead: find.byType(GameMessage),
+            lead: find.byKey(const ValueKey('game-invite-status')),
           ),
           'invitation_not_now_failed': (
             screen:
@@ -174,7 +173,7 @@ void main() {
                   partnerName: longName,
                 )['invitation_not_now_failed']!,
             pinned: [find.text(GameStrings.notThrough), join, notNow],
-            lead: find.byType(GameMessage),
+            lead: find.byKey(const ValueKey('game-invite-status')),
           ),
           'invitation_cancel_failed': (
             screen:
@@ -182,7 +181,7 @@ void main() {
                   partnerName: longName,
                 )['invitation_cancel_failed']!,
             pinned: [find.text(GameStrings.notThrough), cancel],
-            lead: find.byType(GameMessage),
+            lead: find.byKey(const ValueKey('game-invite-status')),
           ),
           'start_failed': (
             screen: wordHuntStartFailed(partnerName: longName),

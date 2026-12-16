@@ -260,7 +260,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
             _inFlight = null;
             _held = null;
           });
-          feedback.fire(GameEvent.match);
+          feedback.fire(GameEvent.found);
           unawaited(
             SemanticsService.announce(
               WordHuntStrings.foundAnnounced,

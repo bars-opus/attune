@@ -144,6 +144,7 @@ class PresenceRepository {
     double? longitude,
     String? city,
     String? country,
+    String? mediaKey,
   }) async {
     try {
       await _gateway.rpc(
@@ -156,6 +157,8 @@ class PresenceRepository {
           'p_longitude': longitude,
           'p_city': city,
           'p_country': country,
+          // A photo added to the place, already uploaded (20270110101600).
+          'p_media_url': mediaKey,
         },
       );
       return true;

@@ -82,7 +82,7 @@ class SnakesAndLaddersDocs implements DocumentationModule {
           title: 'A roll',
           numberPrefix: '2',
           content:
-              'On your turn, tap the die. It tumbles, lands, and your token walks square by square, then climbs a ladder or slides down a snake. Two quick taps roll once.',
+              'On your turn, pull the die down and let go. The further you pull, the more it tumbles before it lands. The number it lands on is still pure chance. Then your token walks square by square, and climbs a ladder or slides down a snake.',
           type: ManualContentType.text,
         ),
         ManualContent(

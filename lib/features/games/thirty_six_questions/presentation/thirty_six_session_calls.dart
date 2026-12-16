@@ -51,11 +51,28 @@ final thirtySixChapterReaderProvider =
                     .from('thirty_six_question_answers')
                     .select('*')
                     .inFilter('round_id', roundIds);
+        // Answer ahead: which reveals the viewer has seen. Unknown (a failed
+        // read) replays nothing.
+        Set<String>? seen;
+        try {
+          final play = await supabase.rpc(
+            'thirty_six_play_state',
+            params: {'p_session_id': sessionId},
+          );
+          if (play is Map && play['seen_round_ids'] is List) {
+            seen = {
+              for (final id in play['seen_round_ids'] as List) id.toString(),
+            };
+          }
+        } catch (_) {
+          seen = null;
+        }
         return ThirtySixChapterSnapshot.fromRows(
           session: session,
           rounds: rounds,
           answers: answers,
           viewerId: viewerId,
+          seenRoundIds: seen,
         );
       };
     });

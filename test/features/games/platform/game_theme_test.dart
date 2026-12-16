@@ -24,9 +24,12 @@ void main() {
     expect(theme.backdrop.stops!.last, greaterThan(0.4));
   });
 
-  test('the five launch colours are five different colours', () {
-    expect(GameColors.all, hasLength(5));
-    expect(GameColors.all.toSet(), hasLength(5));
+  test('the seven game colours are seven different colours (Chess the '
+      'sixth, owner 2026-12-14; Pool the seventh)', () {
+    expect(GameColors.all, hasLength(7));
+    expect(GameColors.all.toSet(), hasLength(7));
+    expect(GameColors.all[5], GameColors.chess);
+    expect(GameColors.all.last, GameColors.pool);
   });
 
   test('white titles stay readable on every game colour', () {
@@ -41,6 +44,15 @@ void main() {
         reason: 'white on $colour',
       );
     }
+  });
+
+  test('Pool\'s brass keeps white titles at 3:1', () {
+    expect(GameColors.all, isNot(contains(GameColors.comingSoon)));
+    expect(GameColors.pool, isNot(GameColors.comingSoon));
+    expect(
+      contrast(GameTheme.onGround, GameColors.pool),
+      greaterThanOrEqualTo(3.0),
+    );
   });
 
   test('body text is comfortably readable on the ground', () {

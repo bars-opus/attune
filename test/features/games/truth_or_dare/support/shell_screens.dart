@@ -1,18 +1,15 @@
 import 'package:attune/features/games/data/models/game_session.dart';
-import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_player_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_watcher_turn_screen.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -151,9 +148,9 @@ Map<String, TruthOrDareShellScreen> truthOrDareShellScreens({
     truthOrDareSession(status: 'abandoned'),
     partnerName: partnerName,
   ),
-  // Round 3, with no card drawn yet: the initiator, user-b, is up.
+  // Round 3, with no envelope chosen yet: user-b's turn (user-a started).
   'partner_up': routerScreen(
-    truthOrDareSession(initiatorId: 'user-b'),
+    truthOrDareSession(),
     partnerName: partnerName,
   ),
   'past_games': (
@@ -217,58 +214,26 @@ List<({String text, double contrast, double needed})> truthOrDareInkWhereItSits(
   WidgetTester tester,
 ) => inkWhereItSits(tester, theme: truthOrDareTheme);
 
-/// Round 3 of 10's truth for user-a, partner A, in Connecting.
-TruthRevealScreen truthOnRound({
+/// user-a's own turn (round 2 of 10, theirs as the initiator): the two
+/// envelopes when [round] is null, else the paper of [round].
+TruthOrDarePlayerTurnScreen playerTurn({
   String partnerName = 'Ama',
-  bool isCustom = false,
-}) => TruthRevealScreen(
-  sessionId: 's1',
-  roundId: 'r3',
-  roundNumber: 3,
-  totalRounds: 10,
-  tone: 'connecting',
-  isPartnerA: true,
+  TruthOrDareRound? round,
+}) => TruthOrDarePlayerTurnScreen(
+  session: truthOrDareSession(currentRound: 2),
+  round: round,
   partnerName: partnerName,
-  questionText: 'What made you smile today?',
-  isCustom: isCustom,
-  customQuestionId: isCustom ? 'c1' : null,
 );
 
-/// Round 3 of 10's dare for user-a, partner A, in Connecting.
-DareRevealScreen dareOnRound({
+/// user-a watching user-b's round 3 of 10: the partner choosing when
+/// [round] is null, else the paper of [round].
+TruthOrDareWatcherTurnScreen watcherTurn({
   String partnerName = 'Ama',
-  bool isCustom = false,
-}) => DareRevealScreen(
-  sessionId: 's1',
-  roundId: 'r3',
-  roundNumber: 3,
-  totalRounds: 10,
-  tone: 'connecting',
-  isPartnerA: true,
+  TruthOrDareRound? round,
+}) => TruthOrDareWatcherTurnScreen(
+  session: truthOrDareSession(),
+  round: round,
   partnerName: partnerName,
-  dareText: 'Do your best impression of me.',
-  isCustom: isCustom,
-  customQuestionId: isCustom ? 'c1' : null,
-);
-
-/// user-a watching the partner's round 3 of 10, a [questionType].
-PartnerWatchingScreen watchingRound({
-  String partnerName = 'Ama',
-  String questionType = 'truth',
-}) => PartnerWatchingScreen(
-  sessionId: 's1',
-  roundId: 'r3',
-  roundNumber: 3,
-  totalRounds: 10,
-  tone: 'connecting',
-  isPartnerA: true,
-  partnerName: partnerName,
-  questionType: questionType,
-  content:
-      questionType == 'dare'
-          ? 'Do your best impression of me.'
-          : 'What made you smile today?',
-  hasAnswered: false,
 );
 
 /// What a round's screens read, answered: Truth or Dare's providers over a
@@ -286,40 +251,58 @@ List<Override> roundOverrides(
   ];
 }
 
-/// The three screens of a round in play, settled under reduced motion: the
-/// truth (an answer typed), the dare (with the swap still to use, and
-/// used), and watching the partner's truth.
+/// The turn screens in play, settled under reduced motion: the player
+/// choosing an envelope, the player's truth (an answer typed) and dare, and
+/// the watcher's view of the partner choosing and of their dare.
 Map<String, TruthOrDareShellScreen> truthOrDareRoundScreens({
   String partnerName = 'Ama',
-}) => {
-  // With an answer typed, as a player sees it before sending: the hint is
-  // judged by the round test's own look at the field.
-  'truth': (
-    build: () => truthOnRound(partnerName: partnerName),
+}) {
+  TruthOrDareShellScreen shown(
+    Widget Function() build, {
+    Future<void> Function(WidgetTester)? then,
+  }) => (
+    build: build,
     overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-    then: (tester) async {
-      final field = find.byType(TextField);
-      expect(field, findsOneWidget);
-      await tester.enterText(field, 'The way you laughed at breakfast.');
-      await tester.pumpAndSettle();
-    },
-  ),
-  'dare': (
-    build: () => dareOnRound(partnerName: partnerName),
-    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-    then: null,
-  ),
-  'dare_swapped': (
-    build: () => dareOnRound(partnerName: partnerName),
-    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls(skipsUsed: 1)),
-    then: null,
-  ),
-  'watching': (
-    build: () => watchingRound(partnerName: partnerName),
-    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-    then: null,
-  ),
-};
+    then: then,
+  );
+  return {
+    'turn_envelopes': shown(() => playerTurn(partnerName: partnerName)),
+    'turn_truth': shown(
+      () => playerTurn(
+        partnerName: partnerName,
+        round: truthOrDareRound(id: 'r2', roundNumber: 2),
+      ),
+      then: (tester) async {
+        final field = find.byType(TextField);
+        expect(field, findsOneWidget);
+        await tester.enterText(field, 'The way you laughed at breakfast.');
+        await tester.pumpAndSettle();
+      },
+    ),
+    'turn_dare': shown(
+      () => playerTurn(
+        partnerName: partnerName,
+        round: truthOrDareRound(
+          id: 'r2',
+          roundNumber: 2,
+          questionType: 'dare',
+          questionText: 'Do your best impression of me.',
+        ),
+      ),
+    ),
+    'watching_choosing': shown(() => watcherTurn(partnerName: partnerName)),
+    'watching_dare': shown(
+      () => watcherTurn(
+        partnerName: partnerName,
+        round: truthOrDareRound(
+          questionType: 'dare',
+          questionText: 'Do your best impression of me.',
+          activePartnerId: 'user-b',
+        ),
+      ),
+    ),
+  };
+}
 
 /// Round 3 of 10, closed: [questionType] played by [activePartnerId], who
 /// answered [answer] in their own column.
@@ -347,6 +330,7 @@ TruthOrDareRound finishedRound({
     answerA: isA ? answer : null,
     answerB: isA ? null : answer,
     bothAnswered: true,
+    dareConfirmedAt: questionType == 'dare' ? DateTime(2026, 12, 13) : null,
   );
 }
 
@@ -397,17 +381,6 @@ Map<String, TruthOrDareShellScreen> truthOrDareEndScreens({
     partnerName: partnerName,
     rounds: [finishedRound()],
   ),
-  'result_dare_self': routerScreen(
-    truthOrDareSession(),
-    partnerName: partnerName,
-    rounds: [
-      finishedRound(
-        questionType: 'dare',
-        activePartnerId: 'user-a',
-        answer: 'completed',
-      ),
-    ],
-  ),
   'end': routerScreen(
     truthOrDareSession(status: 'completed', totalRounds: 5, currentRound: 5),
     partnerName: partnerName,
@@ -415,60 +388,8 @@ Map<String, TruthOrDareShellScreen> truthOrDareEndScreens({
   ),
 };
 
-/// The card flip for user-a on round 3 of 10, partner A, in Connecting.
-CardFlipScreen flipOnRound({String partnerName = 'Ama'}) => CardFlipScreen(
-  sessionId: 's1',
-  roundNumber: 3,
-  totalRounds: 10,
-  tone: 'connecting',
-  isPartnerA: true,
-  partnerName: partnerName,
-  activePartnerId: 'user-a',
-);
-
-/// The card flip, its tutorial already seen, settled under reduced motion:
-/// face down, and turned to land on a truth and on a dare.
-Map<String, TruthOrDareShellScreen> truthOrDareFlipScreens({
-  String partnerName = 'Ama',
-}) {
-  TruthOrDareShellScreen flip({String? landsOn}) => (
-    build: () => flipOnRound(partnerName: partnerName),
-    overrides: () {
-      final repository = MockTruthOrDareRepository();
-      flipAnswers(repository, types: [landsOn ?? 'truth']);
-      return [
-        ...truthOrDareOverrides(repository: repository),
-        tutorialsSeen(),
-      ];
-    },
-    then:
-        landsOn == null
-            ? null
-            : (tester) async {
-              final card = find.descendant(
-                of: find.byType(CardFlipScreen),
-                matching: find.byType(GameTile),
-              );
-              expect(card, findsOneWidget);
-              await tester.tap(card);
-              await tester.pumpAndSettle();
-              expect(
-                find.text(landsOn == 'dare' ? 'DARE' : 'TRUTH'),
-                findsOneWidget,
-              );
-            },
-  );
-  return {
-    'flip_face_down': flip(),
-    'flip_truth': flip(landsOn: 'truth'),
-    'flip_dare': flip(landsOn: 'dare'),
-  };
-}
-
 /// Every Truth or Dare screen a player can reach, settled under reduced
-/// motion, by name: the flip in its three states, the truth (empty and
-/// with an answer typed), the dare (with its swap, and with it used),
-/// watching, the result (a truth, and a dare the player did), the end, the
+/// motion, by name: the turn screens (choosing, truth, dare, watching), the result (a truth, and a dare the player did), the end, the
 /// invitations, an expired game, a failed read with Try again, the partner
 /// being up, past games, the prompt list and the prompt form.
 ///
@@ -481,14 +402,7 @@ Map<String, TruthOrDareShellScreen> truthOrDareFlipScreens({
 Map<String, TruthOrDareShellScreen> truthOrDarePlayScreens({
   String? partnerName = 'Ama',
 }) => {
-  ...truthOrDareFlipScreens(partnerName: partnerName ?? ''),
   ...truthOrDareRoundScreens(partnerName: partnerName ?? ''),
-  // The truth as a player first sees it: the hint in the field.
-  'truth_empty': (
-    build: () => truthOnRound(partnerName: partnerName ?? ''),
-    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
-    then: null,
-  ),
   ...truthOrDareEndScreens(partnerName: partnerName),
   ...truthOrDareShellScreens(partnerName: partnerName),
   'error': (

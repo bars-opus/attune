@@ -12,7 +12,7 @@
 // rather than a fixture interpreter: with a handful of cases, a JSON
 // matcher DSL would be more code than the cases themselves, and a failure
 // would report "fixture gt_001 mismatched" instead of naming the field.
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { loadMessages, loadPriorMessages, markMessageDone, processMessage, validateLayerOne } from "./index.ts";
 import {
   getSharedPgClient,
@@ -366,6 +366,82 @@ Deno.test({
     );
     assertEquals(rows[0].message_analysis_skipped, true);
     assertEquals(rows[0].tone_score, null);
+  },
+});
+
+// Contacts final review I-1: a shared contact (its text is a third party's
+// name) or a plan shared before 20270110101200 (its text was the plan's
+// title; its card has no title) is never analysed.
+// The insert trigger sets these rows aside; this is the backstop for any
+// row it did not (a plan shared before that migration). Replica mode
+// stands in for such a row by skipping the trigger.
+// Send location (20270110101300): a shared place (its text is a place name)
+// is never analysed either, nor a live share (20270110101400), nor a
+// location request (20270110101500).
+for (const mediaType of ["contact", "plan", "place", "live_location", "location_request"]) {
+  Deno.test({
+    name: `processMessage sets a shared ${mediaType} aside without analysing it`,
+    fn: async () => {
+      await resetTask5Fixtures();
+      const id = mediaType === "contact"
+        ? "a5100000-0000-0000-0000-000000000104"
+        : mediaType === "plan"
+        ? "a5100000-0000-0000-0000-000000000105"
+        : mediaType === "place"
+        ? "a5100000-0000-0000-0000-000000000107"
+        : mediaType === "live_location"
+        ? "a5100000-0000-0000-0000-000000000108"
+        : "a5100000-0000-0000-0000-000000000109";
+      await serviceRoleQuery(`DO $do$ BEGIN
+        PERFORM set_config('session_replication_role', 'replica', true);
+        INSERT INTO public.messages (id, relationship_id, sender_id, client_message_id, content, source,
+          media_type, message_analysis_done, message_analysis_skipped, safety_processed_at)
+        VALUES ('${id}', '${REL_T5}', '${USER_T5_A}', gen_random_uuid(), 'Kofi Mensah 024 123 4567', 'native',
+          '${mediaType}', false, false, now());
+        PERFORM set_config('session_replication_role', 'origin', true);
+      END $do$`);
+      if (mediaType === "plan") {
+        // An old-format plan share: a card with no title.
+        await serviceRoleQuery(`DO $do$ BEGIN
+          PERFORM set_config('session_replication_role', 'replica', true);
+          UPDATE public.messages SET plan_card = '{"category_name":"Trips"}' WHERE id = '${id}';
+          PERFORM set_config('session_replication_role', 'origin', true);
+        END $do$`);
+      }
+      const client = await makeServiceRoleClient();
+      const [job] = await loadMessages(client as never, { messageId: id, limit: 5 });
+      const result = await processMessage(client as never, job);
+      assertEquals(result, { message_id: id, status: "skipped_shared_card" });
+      const rows = await serviceRoleQuery(
+        `SELECT message_analysis_done, message_analysis_skipped, tone_score FROM public.messages WHERE id = $1`,
+        [id],
+      );
+      assertEquals(rows[0].message_analysis_done, true);
+      assertEquals(rows[0].message_analysis_skipped, true);
+      assertEquals(rows[0].tone_score, null);
+    },
+  });
+}
+
+// 20270110101200: a plan share's text is the sender's caption and its card
+// holds the title, so it is analysed like any text (the title never is).
+Deno.test({
+  name: "processMessage analyses a captioned plan share like any text",
+  fn: async () => {
+    await resetTask5Fixtures();
+    const id = "a5100000-0000-0000-0000-000000000106";
+    await serviceRoleQuery(`DO $do$ BEGIN
+      PERFORM set_config('session_replication_role', 'replica', true);
+      INSERT INTO public.messages (id, relationship_id, sender_id, client_message_id, content, source,
+        media_type, plan_card, message_analysis_done, message_analysis_skipped, safety_processed_at)
+      VALUES ('${id}', '${REL_T5}', '${USER_T5_A}', gen_random_uuid(), 'Shall we book this?', 'native',
+        'plan', '{"title":"Trip to Accra","category_name":"Trips"}', false, false, now());
+      PERFORM set_config('session_replication_role', 'origin', true);
+    END $do$`);
+    const client = await makeServiceRoleClient();
+    const [job] = await loadMessages(client as never, { messageId: id, limit: 5 });
+    const result = await processMessage(client as never, job);
+    assertNotEquals(result.status, "skipped_shared_card");
   },
 });
 

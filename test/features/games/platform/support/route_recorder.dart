@@ -40,6 +40,7 @@ Widget gameRouterHost({
   double textScale = 1,
   List<RouteBase> routes = const [],
   ThemeData? theme,
+  bool reduceMotion = false,
 }) {
   GoRoute standIn(String name, String path) => GoRoute(
     path: path,
@@ -76,7 +77,10 @@ Widget gameRouterHost({
           (context, app) => MediaQuery(
             data: MediaQuery.of(
               context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            ).copyWith(
+              textScaler: TextScaler.linear(textScale),
+              disableAnimations: reduceMotion,
+            ),
             child: app!,
           ),
     ),

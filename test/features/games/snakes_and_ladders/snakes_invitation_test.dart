@@ -4,13 +4,14 @@ import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
-import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_invitation_screen.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_game_ui.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -118,6 +119,18 @@ void main() {
       .after([3], startAt: const Duration(minutes: -4));
 
   group('what they say', () {
+    testWidgets('both faces stand on the shared invite screen, with the '
+        'game\'s art (owner 2026-12-12)', (tester) async {
+      await pump(tester);
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.byType(GameArtwork), findsOneWidget);
+      expect(find.text('Waiting for you'), findsOneWidget);
+
+      await pump(tester, game: mine);
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
     testWidgets('their invitation: who started it, Join the game and Not now', (
       tester,
     ) async {
@@ -916,7 +929,7 @@ void main() {
                       : SnakesStrings.cancelInvitation,
                 ),
               ],
-              lead: find.byType(GameMessage),
+              lead: find.byKey(const ValueKey('game-invite-status')),
             );
           });
         }

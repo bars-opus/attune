@@ -1,7 +1,10 @@
 import 'package:attune/app/routing/app_router.dart';
+import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
@@ -9,6 +12,7 @@ import 'package:attune/features/games/this_or_that/presentation/screens/session_
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_create_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_list_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/review_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +35,66 @@ void main() {
   // Real glyph widths: the test font's square glyphs overflow a popup menu
   // row ('Hide from my view') that fits with the real font.
   setUpAll(loadGameTestFonts);
+
+  group('the invite stands on the shared invite screen (owner 2026-12-12)', () {
+    ShellScreen invite({required String initiatorId, String tone = 'playful'}) {
+      final base = thisOrThatShellScreens()['invitation']!;
+      return (
+        build: base.build,
+        overrides:
+            () => [
+              ...base.overrides(),
+              sessionProvider.overrideWith(
+                (_, __) async => thisOrThatSession(
+                  initiatorId: initiatorId,
+                  tone: tone,
+                  status: 'invited',
+                  currentRound: 1,
+                ),
+              ),
+            ],
+        then: null,
+      );
+    }
+
+    testWidgets('the partner\'s: the art, the game, its mood and length', (
+      tester,
+    ) async {
+      await pumpShellScreen(tester, invite(initiatorId: 'user-b'));
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.byType(GameArtwork), findsOneWidget);
+      expect(find.text('Waiting for you'), findsOneWidget);
+      expect(find.text('Ama picked a game for you'), findsOneWidget);
+      expect(find.text('Playful mood'), findsOneWidget);
+      expect(find.text('About 5 minutes'), findsOneWidget);
+      expect(find.widgetWithText(GamePrimaryButton, "Let's play"), findsOneWidget);
+      expect(
+        find.widgetWithText(GameSecondaryButton, 'Maybe later'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('an intimate one carries its note', (tester) async {
+      await pumpShellScreen(
+        tester,
+        invite(initiatorId: 'user-b', tone: 'intimate'),
+      );
+      expect(find.byKey(const ValueKey('game-invite-note')), findsOneWidget);
+      expect(find.text('I am in'), findsOneWidget);
+      expect(find.text('Play at Spicy instead'), findsOneWidget);
+    });
+
+    testWidgets('the sender\'s: sent, and Cancel invitation', (tester) async {
+      await pumpShellScreen(tester, invite(initiatorId: 'user-a'));
+      expect(find.byType(GameInviteScreen), findsOneWidget);
+      expect(find.text('Invitation sent'), findsOneWidget);
+      expect(find.text('Ama has the next move'), findsOneWidget);
+      expect(
+        find.widgetWithText(GameSecondaryButton, 'Cancel invitation'),
+        findsOneWidget,
+      );
+    });
+  });
 
   /// [child] in the shell's host, with the screen's own providers on top.
   Future<Widget> host(
@@ -63,16 +127,7 @@ void main() {
 
   WaitingScreen waiting() => const WaitingScreen(
     sessionId: 'session-1',
-    roundId: 'round-3',
-    questionText: 'Stay in or go out?',
-    userChoice: 'a',
-    userChoiceText: 'Stay in',
-    userChoiceEmoji: '',
-    optionA: 'Stay in',
-    optionB: 'Go out',
-    roundNumber: 3,
     totalRounds: 10,
-    isPartnerA: true,
     partnerName: 'Ama',
   );
 
@@ -133,8 +188,10 @@ void main() {
     }
   });
 
-  testWidgets('with a round, the header reads the round over the game\'s '
-      'name', (tester) async {
+  testWidgets('with a round, the header is the game\'s name and the round '
+      'rolls under the gear, as in Truth or Dare (owner 2026-12-13)', (
+    tester,
+  ) async {
     useSurface(tester, phone);
     await tester.pumpWidget(
       await host(
@@ -145,13 +202,31 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
-    expect(find.text('Round 3 of 10'), findsOneWidget);
     expect(find.text('This or That'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('This or That')).dy,
-      lessThan(tester.getTopLeft(find.text('Round 3 of 10')).dy),
+    expect(find.textContaining(' of 10'), findsNothing);
+    // No progress bar under the header.
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+
+    final count = find.byKey(const Key('tot-round-count'));
+    expect(count, findsOneWidget);
+    expect(find.bySemanticsLabel('Round 3 of 10'), findsOneWidget);
+    final rolling = tester.widget<AnimatedRollingCounter>(
+      find.descendant(of: count, matching: find.byType(AnimatedRollingCounter)),
     );
+    expect(rolling.count, 3);
+    // Just the numbers (owner 2026-12-14); read out in full.
+    expect(rolling.prefix, '');
+    expect(find.textContaining('Round'), findsNothing);
+    expect(rolling.suffix, '/10');
+
+    final gear = tester.getRect(find.byIcon(Icons.settings_rounded));
+    final where = tester.getRect(count);
+    expect(where.top, greaterThan(gear.bottom));
+    expect(where.top - gear.bottom, lessThan(40));
+    // Centred across the screen (owner 2026-12-14).
+    expect(where.center.dx, closeTo(phone.width / 2, 1));
   });
 
   testWidgets('without a round, the header is the screen\'s title alone', (
@@ -503,36 +578,29 @@ void main() {
     );
   });
 
-  testWidgets('the next-card chooser\'s error can be read, in a light app', (
+  testWidgets('the review\'s lock-in error can be read, in a light app', (
     tester,
   ) async {
-    final repository = MockThisOrThatRepository();
-    when(
-      () => repository.prepareNextRound(
-        sessionId: any(named: 'sessionId'),
-        roundNumber: any(named: 'roundNumber'),
-        source: any(named: 'source'),
-        customOwnerId: any(named: 'customOwnerId'),
-      ),
-    ).thenThrow(Exception('offline'));
-    final screen = thisOrThatShellScreens()['next_card']!;
-    // With motion: the error's AnimatedSize asserts when reduced motion
-    // makes its duration zero, which is the screen's own matter, not this
-    // test's.
+    final screen = thisOrThatShellScreens()['review']!;
     await pumpShellScreen(tester, (
-      build: screen.build,
-      overrides:
-          () => [
-            ...screen.overrides(),
-            thisOrThatRepositoryProvider.overrideWithValue(repository),
-          ],
+      build:
+          () => ThisOrThatReviewScreen(
+            rounds: const [],
+            picks: const {},
+            onEdit: (_) {},
+            onLockIn: () async => throw Exception('offline'),
+            totalRounds: 10,
+          ),
+      overrides: screen.overrides,
       then: null,
     ), reduceMotion: false);
 
-    await tester.tap(find.text('Preset deck'));
+    await tester.tap(find.text('Lock in my answers'));
     await tester.pumpAndSettle();
 
-    const error = 'The next card could not be prepared. Try once more.';
+    const error =
+        'Some answers have not reached us yet. Check your connection and '
+        'try again.';
     expect(find.text(error), findsOneWidget);
     expect(contrast(inkOf(tester, error), GameTheme.ground), greaterThan(4.5));
   });

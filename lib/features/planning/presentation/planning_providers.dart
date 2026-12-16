@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/core/contacts/contact_card.dart';
 import 'package:attune/core/utils/timezone_utils.dart';
 import 'package:uuid/uuid.dart';
 
@@ -1332,10 +1333,12 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   static PlanningItem _richItem(String id, PlanningItem? existing, Map<String, dynamic> f) {
     T? pick<T>(String key, T? old) => f.containsKey(key) ? f[key] as T? : old;
     final due = f['due_date'];
+    // A Contacts block's person (Contacts phase 2): its name is the text.
+    final card = f.containsKey('contact') ? ContactCard.tryParse(f['contact']) : existing?.contact;
     return PlanningItem(
       id: id,
       sortKey: existing?.sortKey ?? '~',
-      text: pick<String>('label', existing?.text) ?? '',
+      text: f.containsKey('contact') ? card?.name ?? '' : pick<String>('label', existing?.text) ?? '',
       section: existing?.section,
       checkedAt: existing?.checkedAt,
       checkedBy: existing?.checkedBy,
@@ -1361,6 +1364,7 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
       lastDone: existing?.lastDone,
       cells: existing?.cells ?? const {},
       topup: pick<bool>('topup', existing?.topup) ?? false,
+      contact: card,
     );
   }
 
@@ -2103,8 +2107,9 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
       final at = rest.indexWhere((i) => i.id == afterId);
       return at < 0 ? [...rest, row] : [...rest.take(at + 1), row, ...rest.skip(at + 1)];
     }
-    // Expense lines also save offline (Round 1); other rich rows need a connection.
-    final offline = block.type == PlanningBlockType.expenses;
+    // Expense lines also save offline (Round 1), and so do contacts
+    // (Contacts phase 2, as checklist items); other rich rows need a connection.
+    final offline = block.type == PlanningBlockType.expenses || block.type == PlanningBlockType.contacts;
     Future<PlanningItem> queue() async {
       final local = _richItem(itemId, existing, fields);
       final before = _current;
@@ -2194,6 +2199,18 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
       unawaited(_media.requestWishPreview(saved.id).then((_) {}, onError: (Object _) {}));
     }
     return saved;
+  }
+
+  // ---- contacts (Contacts phase 2) ----
+
+  /// Adds ([existing] null) or edits a Contacts block's person. Pass the
+  /// same [id] when retrying an add. Saves offline like a checklist item:
+  /// the row shows at once and the outbox sends it later. [card] is saved
+  /// normalized; an invalid card is refused here as the server would.
+  Future<PlanningItem> saveContact(String blockId, {PlanningItem? existing, String? id, required ContactCard card}) {
+    final normalized = card.normalized();
+    if (!normalized.isValid) return Future.error(const PlanningInvalidInput('contact'));
+    return saveRichItem(blockId, existing: existing, id: id, fields: {'contact': normalized.toJson()});
   }
 
   // ---- photos ----

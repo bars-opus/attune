@@ -366,6 +366,8 @@ void main() {
         '/rest/v1/game_sessions',
         '/rest/v1/game_session_rounds',
         '/rest/v1/thirty_six_question_answers',
+        // Answer ahead: which reveals the viewer has seen.
+        '/rest/v1/rpc/thirty_six_play_state',
       ]);
       expect(requests[0].url.queryParameters['id'], 'eq.s1');
       expect(requests[1].url.queryParameters['session_id'], 'eq.s1');

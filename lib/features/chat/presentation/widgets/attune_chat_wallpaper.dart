@@ -23,7 +23,8 @@ class AttuneChatWallpaper extends StatefulWidget {
   /// point this and ChatPatternKey.standard.asset at it.
   static const standardPatternAsset =
       'assets/images/attune_chat_pattern_v2.png';
-  static const _showDarkGradient = true;
+  // Off (owner 2026-12-11): dark mode's background is one plain colour.
+  static const _showDarkGradient = false;
   // Restore the background accent independently of the pattern tint/glow.
   static const _showPatternGlow = false;
 
@@ -163,6 +164,10 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
         AttuneChatWallpaper._showDarkGradient;
     final showPatternGlow =
         isDark && AttuneChatWallpaper._showPatternGlow && widget.showPattern;
+    // The everyday dark look only (a day's own tint keeps its fade).
+    final plainDark =
+        Theme.of(context).brightness == Brightness.dark &&
+        widget.patternTint == null;
     final ownColors = Theme.of(context).chatColors;
     final chatColors =
         widget.patternTint == null
@@ -292,11 +297,17 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
               child: ShaderMask(
                 blendMode: BlendMode.dstIn,
                 shaderCallback:
-                    (bounds) => const LinearGradient(
+                    (bounds) => LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Colors.white, Colors.white, Colors.transparent],
-                      stops: [0, 0.78, 1],
+                      // Dark mode: the pattern even all the way down, on
+                      // a plain background (owner 2026-12-11).
+                      colors: [
+                        Colors.white,
+                        Colors.white,
+                        plainDark ? Colors.white : Colors.transparent,
+                      ],
+                      stops: const [0, 0.78, 1],
                     ).createShader(bounds),
                 child:
                     showPatternGlow

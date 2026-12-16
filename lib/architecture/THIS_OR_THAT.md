@@ -63,6 +63,8 @@ This or That is a fast, fun binary choice game for couples. Each round presents 
 
 ## 2. GAME FLOW OVERVIEW
 
+> **As built 2026-12-13, all at once** (owner; spec `docs/superpowers/specs/2026-12-13-this-or-that-all-at-once-design.md`, migration `20270113100500_this_or_that_all_at_once.sql`). The round-by-round flow below is history. Accepting deals all ten questions (up to three shared custom ones for the tone). Each partner answers all ten privately, in any order, on the answering screens (`ThisOrThatAnswerFlow`; picks save one by one through `submit_this_or_that_answer` and an on-device outbox), checks them on the review (`ThisOrThatReviewScreen`) and locks in (`lock_in_this_or_that_answers`). A locked-in player waits (`WaitingScreen`: "{Partner} has answered n of 10"). The second lock-in reveals every round and completes the game in one transaction. Each partner then watches the reveal reel (`ThisOrThatRevealReel`, one question at a time, "Skip to our result") once — `mark_this_or_that_reveal_seen` — and lands on the end screen. Where the game stands for the viewer comes from `this_or_that_play_state` (answered counts, lock-in times, reveal seen); the partner's picks are never readable before both have locked in.
+
 ### 2.1 Complete flow diagram
 
 ```
@@ -150,6 +152,8 @@ Round 1: Question displayed (from preset or custom bank)
 
 ### 2.3 Question source selection between rounds
 
+> **Removed 2026-12-13 (all at once).** There is no choosing between rounds: all ten questions are dealt when the game is accepted. `this_or_that_chooser`, `choose_this_or_that_next_question` and `complete_this_or_that_session` are dropped (20270113100500).
+
 After reveal, before next round, the partner whose **turn it is to choose** (alternates each round, starting with Partner A for round 2) selects the source:
 
 ```
@@ -223,6 +227,8 @@ If the selected partner has no custom questions (or none left for this tone), fa
 | `abandoned` | No activity for defined timeouts or explicit decline | "Session expired — start new game" |
 
 ### 3.3 Timeout definitions
+
+> **As built 2026-12-13, all at once:** an active game expires 72 hours after it started (`expire_stale_session_games`); the per-round and post-reveal timeouts below no longer apply.
 
 | Timeout | Value | Applies to |
 |---------|-------|------------|
@@ -411,14 +417,20 @@ Tapping opens the invitation screen.
 └─────────────────────────────────────┘
 ```
 
+**As built (owner 2026-12-13, `ThisOrThatPickCards`):** the question in white over two playing cards in the style of the game's art: THIS (red word, left) and THAT (black word, right), each with its answer on it. The cards lean with their feet toward each other and OR sits in the gap between their heads. Tapping a card picks it (it lifts and takes its colour, coral or blue); the Lock in button sends the pick. This replaced the three-tab card.
+
+> **As built 2026-12-14, the deal:** each question's two cards arrive together in the middle, one on the other and standing straight, then part to their places and lean, and OR comes in between their heads. After a pick the picked card lifts, then the two gather back together in the middle, the picked one on top, as the flow moves on, so the next pair is dealt from the same place (owner 2026-12-14). With reduced motion they are already dealt and do not gather.
+
 **Rules:**
 - Both choices tappable, full card area
-- Selected card highlights with Attune green border
+- Selected card lifts and takes its side's colour (coral for This, blue for That)
 - Answers can be changed until **both** have answered, then choices are locked
 - After selecting, answer saved locally; if offline, queued for sync
 - Partner status updates via Realtime; if connection lost, fallback to polling every 10 seconds
 
 ### 4.6 Waiting screen (after your answer, before partner)
+
+> **As built 2026-12-13, all at once:** the wait comes after locking in all ten, not after each answer. It shows the locked seal ("Your answers are locked in"), "{Partner} is answering", their answered count, and a nudge two hours after the lock-in. Picks cannot be changed once locked in.
 
 ```
 ┌─────────────────────────────────────┐
@@ -464,6 +476,14 @@ Tapping opens the invitation screen.
 - Partner status remains unchanged
 
 ### 4.7 Reveal screen (both answered)
+
+> **As built 2026-12-13, all at once:** the reveal is a reel over all ten, opened once both have locked in: "Next answer", "N matches so far", "Skip to our result", and "See our result" on the last. Each partner watches it on their own phone; it opens once per player, then the game opens on its end.
+>
+> **As built 2026-12-14:** the review ("Your ten answers") deals in: the heading, then each of the ten picks a stagger (45ms) after the one before, fading in and rising into place with a small spring. Only the first time it shows; back from changing a pick, the rows are just there. Not under reduced motion.
+
+> **As built 2026-12-14:** a lock-in that goes through shows Truth or Dare's sent tick (`showGameSentTick`, now shared in `platform/feel/game_sent_tick.dart`) on the Lock in my answers button (owner 2026-12-14: the tick always sits where the tapped button is or was), with "Locked in"; the session router holds the answer flow (`onHold`) until the tick has played, and only then shows the wait or the reveal (let go after 12s whatever happens). Not on a refused lock-in, not under reduced motion.
+
+> **As built 2026-12-14:** the reel opens on a short moment: the game's two cards come in, two padlocks pop up and spring open, "You're both locked in" and "Here comes the reveal"; it moves on to the first answer by itself after about two seconds, or at once on a tap. On a match, hearts and flowers rise over the whole screen (the chat's Valentine's moment, `LoveRise`), as well as the spark burst. Neither plays under reduced motion or on a reveal looked back on.
 
 ```
 ┌─────────────────────────────────────┐
@@ -514,7 +534,9 @@ Tapping opens the invitation screen.
 
 ### 4.8 Question source selection (between rounds)
 
-After reveal, before round 2-10, the partner whose turn it is to choose selects the source. Turns alternate: Round 2 = Partner A chooses, Round 3 = Partner B chooses, etc.
+> **Removed 2026-12-13 (all at once)**, with §2.3. The screen (`question_source_screen.dart`) is deleted.
+
+After reveal, before round 2-10, the partner whose turn it is to choose selects the source. The partner who accepted the invite chooses first (round 2), then the choosing alternates from the choices saved: round 3 is the inviter's, round 4 the acceptor's, and so on (owner 2026-12-13, the rule Truth or Dare's turns follow; server `this_or_that_chooser`, migration 20270113100300, which the app reads as `next_chooser_id` on each round).
 
 ```
 ┌─────────────────────────────────────┐
@@ -1123,6 +1145,8 @@ USING (
 
 ## 9. EDGE CASES
 
+> **As built 2026-12-13, all at once:** a pick that cannot be sent stays on the phone and is sent again (lock-in waits for every pick to reach the server); a pick refused by the server goes back to the saved one; a second lock-in on a finished game is a no-op; a lock-in with any question unanswered is refused ("Answer every question first").
+
 | Scenario | Behavior |
 |----------|----------|
 | Partner declines invitation | Session status → `abandoned`. Initiator notified: "Jordan can't play right now – start a new game." |
@@ -1148,6 +1172,8 @@ USING (
 ## 10. NOTIFICATIONS
 
 ### 10.1 Notification triggers
+
+> **As built 2026-12-13, all at once:** the first lock-in queues the partner's neutral "Your move" push (once); the second lock-in completes the game, and the game-ended push comes from the session change. A pick sends no push. The reminder is offered only to a player who has locked in when the partner has not, two hours after the lock-in, at most once per four hours. Pushes never name the partner.
 
 | Event | Title | Body | Data | Rate limit |
 |-------|-------|------|------|-------------|

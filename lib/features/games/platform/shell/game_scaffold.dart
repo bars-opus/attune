@@ -1,10 +1,12 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/features/games/platform/feel/game_music.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_backdrop.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 
 /// The frame every game is played in.
@@ -47,6 +49,12 @@ class GameScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Every game screen holds the games' music while it is up (owner
+    // 2026-12-13): the same track for every game.
+    return GameMusicHold(child: _screen(context));
+  }
+
+  Widget _screen(BuildContext context) {
     return Scaffold(
       backgroundColor: GameTheme.ground,
       body: GameBackdrop(
@@ -59,7 +67,7 @@ class GameScaffold extends StatelessWidget {
                 child: Row(
                   children: [
                     GameRoundButton(
-                      icon: Icons.arrow_back_rounded,
+                      icon: circleBackIcon(context),
                       semanticLabel: GameStrings.back,
                       onTap: onBack ?? () => leaveGameScreen(context),
                     ),

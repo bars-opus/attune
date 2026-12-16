@@ -20,6 +20,8 @@ enum ChatGameDestination {
   slidingScale,
   scenario,
   loveMap,
+  chess,
+  pool,
 }
 
 /// The game_type behind a catalogue destination.
@@ -40,6 +42,8 @@ String? chatGameTypeForDestination(ChatGameDestination destination) {
     'paint_ball',
     'snakes_and_ladders',
     'word_hunt',
+    'chess',
+    'pool',
   ]) {
     if (chatGameDestinationForType(gameType) == destination) return gameType;
   }
@@ -70,6 +74,8 @@ ChatGameDestination? chatGameDestinationForType(String gameType) {
     'paint_ball': ChatGameDestination.paintBall,
     'snakes_and_ladders': ChatGameDestination.snakesAndLadders,
     'word_hunt': ChatGameDestination.wordHunt,
+    'chess': ChatGameDestination.chess,
+    'pool': ChatGameDestination.pool,
   };
 
   return byType[gameType];
@@ -91,6 +97,8 @@ const Map<ChatGameDestination, IconData> _iconByDestination = {
   ChatGameDestination.wordHunt: Icons.grid_on_outlined,
   ChatGameDestination.dotsAndBoxesPrototype: Icons.grid_4x4_outlined,
   ChatGameDestination.constellationPrototype: Icons.auto_awesome_outlined,
+  ChatGameDestination.chess: Icons.castle_outlined,
+  ChatGameDestination.pool: Icons.circle_outlined,
 };
 
 /// The small icon for a game type, where the chat names a game without its tile art.
@@ -216,6 +224,32 @@ Future<void> openGameRoute(
         await context.pushNamed(
           'gameLanding',
           pathParameters: {'gameType': 'word_hunt'},
+        );
+      }
+    case ChatGameDestination.chess:
+      if (sessionId != null) {
+        await context.pushNamed(
+          'chessGame',
+          pathParameters: {'relationshipId': relationshipId},
+          queryParameters: {'session': sessionId},
+        );
+      } else {
+        await context.pushNamed(
+          'gameLanding',
+          pathParameters: {'gameType': 'chess'},
+        );
+      }
+    case ChatGameDestination.pool:
+      if (sessionId != null) {
+        await context.pushNamed(
+          'poolGame',
+          pathParameters: {'relationshipId': relationshipId},
+          queryParameters: {'session': sessionId},
+        );
+      } else {
+        await context.pushNamed(
+          'gameLanding',
+          pathParameters: {'gameType': 'pool'},
         );
       }
     // Prototypes take no relationship: they are pass-and-play on one

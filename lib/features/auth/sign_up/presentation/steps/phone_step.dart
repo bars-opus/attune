@@ -409,7 +409,14 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
             const SizedBox(height: 16),
             Semantics(
               liveRegion: true,
-              child: Text(loc.flow_sending, style: theme.textTheme.bodyMedium),
+              // Centred under the number card (owner 2026-12-15).
+              child: Center(
+                child: Text(
+                  loc.flow_sending,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ),
             ),
           ],
         ],

@@ -6,6 +6,8 @@ import 'dart:math' as math;
 import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/platform/feel/game_sent_tick.dart'
+    show gameOverlayRectOf;
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_answer_field.dart';
@@ -241,6 +243,14 @@ class _ThirtySixQuestionScreenState
   /// the partner is asked about.
   void _bind(_Round round) {
     _round = round;
+    // This visit is looking at this question: a round revealing meanwhile
+    // (answer ahead) does not replace it while the answer is written.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _round?.id != round.id) return;
+      final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+      if (visit.state.writingRoundId == round.id) return;
+      visit.state = visit.state.writing(round.id);
+    });
     final draft =
         ref.read(thirtySixAnswerDraftProvider(widget.sessionId))?[round.id];
     // Only the words this account typed, on this round.
@@ -438,6 +448,25 @@ class _ThirtySixQuestionScreenState
     if (mounted) setState(() {});
   }
 
+  /// Where the question card lies now, taken before a write goes out: once
+  /// it lands the game moves on and this screen goes, and the card lifts
+  /// away from here ([showThirtySixCardLeaving]). Null under Reduce Motion.
+  VoidCallback? _leaveLater() {
+    if (MediaQuery.disableAnimationsOf(context)) return null;
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    final from = gameOverlayRectOf(context, _cardKey);
+    final round = _round;
+    if (overlay == null || from == null || round == null) return null;
+    final question = _questionOf(round, _chapter());
+    final theme = Theme.of(context);
+    return () => showThirtySixCardLeaving(
+      overlay,
+      from: from,
+      question: question,
+      theme: theme,
+    );
+  }
+
   Future<void> _submit() async {
     final round = _round;
     final text = _answer.text.trim();
@@ -451,6 +480,7 @@ class _ThirtySixQuestionScreenState
       _last = _Write.submit;
       _sawTutorial();
     });
+    VoidCallback? leave;
     final sent = await _write.run(() async {
       if (text.length < _shortAnswer) {
         final send = await _askShortAnswer();
@@ -463,6 +493,7 @@ class _ThirtySixQuestionScreenState
       // account signed out since, whose answer the server refuses.
       final userId = _signedInNow(container);
       if (userId == null) throw StateError('signed out');
+      leave = _leaveLater();
       _setInFlight(true);
       try {
         await container
@@ -474,6 +505,7 @@ class _ThirtySixQuestionScreenState
     }, control: _Write.submit);
     // Failed: said in place, the words still there, and nothing read again.
     if (!sent) return;
+    leave?.call();
     container.read(gameFeedbackProvider).fire(GameEvent.place);
     // Sent: this round keeps nothing; another round's words stay.
     final drafts = container.read(
@@ -506,11 +538,13 @@ class _ThirtySixQuestionScreenState
     });
     var refused = false;
     var noneLeft = false;
+    VoidCallback? leave;
     final skipped = await _write.run(() async {
       final skip = await _askSkip(skipsUsed);
       // Gone while the dialog was up: the question it asked about has been
       // replaced, and a skip now would skip one the player has not read.
       if (skip != true || !mounted) throw const GameWriteDeclined();
+      leave = _leaveLater();
       _setInFlight(true);
       try {
         await container
@@ -566,6 +600,7 @@ class _ThirtySixQuestionScreenState
     }
     // Failed: said in place, and nothing read again.
     if (!skipped) return;
+    leave?.call();
     container.read(gameFeedbackProvider).fire(GameEvent.tap);
     refreshThirtySixChapter(container, sessionId);
   }
@@ -728,11 +763,9 @@ class _ThirtySixQuestionScreenState
       key: _bodyKey,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ThirtySixQuestionCard(key: _cardKey, question: question),
-        if (coachIn == _CoachFit.room) ...[
-          const SizedBox(height: 8),
-          coach(SizedBox(height: _coachRoomHeight, width: double.infinity)),
-        ],
+        ThirtySixLaidDown(
+          child: ThirtySixQuestionCard(key: _cardKey, question: question),
+        ),
         const SizedBox(height: 24),
         // White: the body sits on the game's colour.
         Text(
@@ -752,6 +785,11 @@ class _ThirtySixQuestionScreenState
           maxLength: 400,
           onChanged: _onEdited,
         ),
+        // The tutorial's room: under the answer box (owner 2026-12-14).
+        if (coachIn == _CoachFit.room) ...[
+          const SizedBox(height: 8),
+          coach(SizedBox(height: _coachRoomHeight, width: double.infinity)),
+        ],
         const SizedBox(height: 10),
         _line(
           Icons.lock_outline_rounded,
@@ -781,7 +819,7 @@ class _ThirtySixQuestionScreenState
       ],
     );
 
-    return ThirtySixScaffold(
+    final screen = ThirtySixScaffold(
       chapter: widget.chapter,
       question: round.number,
       questions: thirtySixQuestionsPerChapter,
@@ -823,6 +861,16 @@ class _ThirtySixQuestionScreenState
         ],
       ),
       child: coachIn == _CoachFit.body ? coach(body) : body,
+    );
+    // A tap anywhere outside the field puts the keyboard away (owner
+    // 2026-12-14), so the question and buttons can be seen whole.
+    // Translucent, so taps still reach the buttons; out of semantics, so it
+    // is not one screen-wide unlabelled button.
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      excludeFromSemantics: true,
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: screen,
     );
   }
 

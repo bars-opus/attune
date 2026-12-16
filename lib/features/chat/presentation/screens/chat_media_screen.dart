@@ -4,7 +4,8 @@ import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:attune/features/chat/presentation/widgets/message_status_rule.dart';
-import 'package:attune/features/chat/presentation/widgets/resolved_media_url.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.dart';
 import 'package:attune/features/chat/presentation/widgets/voice_message_player.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -202,69 +203,53 @@ class _MediaGridTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final thumbnail = ResolvedMediaUrl(
-      // Videos are keyed by their thumbnail (media_thumbnail_url), not the
-      // video file itself — the grid shows a poster, not a decoded video
-      // frame. Images use their own media key directly.
-      signedMediaUrl:
-          message.mediaType == 'video'
-              ? message.signedThumbnailUrl
-              : message.signedMediaUrl,
-      mediaKey:
-          message.mediaType == 'video'
-              ? message.mediaThumbnailKey
-              : message.mediaKey,
-      loading: Container(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    final isVideo = message.mediaType == 'video';
+    final fill = ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    );
+    final broken = Container(
+      color: Theme.of(context).colorScheme.errorContainer,
+      child: Icon(
+        Icons.broken_image_outlined,
+        color: Theme.of(context).colorScheme.onErrorContainer,
       ),
-      error: Container(
-        color: Theme.of(context).colorScheme.errorContainer,
-        child: Icon(
-          Icons.broken_image_outlined,
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
-      ),
-      // A broken video poster still opens the video on tap; a broken photo
-      // is the retry button.
-      retryOnTap: message.mediaType != 'video',
-      retryLabel: "Photo didn't load. Tap to retry",
-      // Decoded at the tile's size, in memory only (the viewer shares the
-      // disk entry): a full-size photo behind every tile adds up fast.
-      builder:
-          (context, url) => LayoutBuilder(
-            builder: (context, constraints) {
-              final decode = thumbnailDecodeSize(
-                displayPx:
-                    (constraints.maxWidth *
-                            MediaQuery.devicePixelRatioOf(context))
-                        .round(),
-                mediaWidth: message.mediaWidth,
-                mediaHeight: message.mediaHeight,
-              );
-              return CachedNetworkImage(
-            imageUrl: url,
-            cacheKey:
-                message.mediaType == 'video'
-                    ? message.mediaThumbnailKey
-                    : message.mediaKey,
-            memCacheWidth: decode.width,
-            memCacheHeight: decode.height,
-            fit: BoxFit.cover,
-            placeholder:
-                (context, url) => Container(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                ),
-            errorWidget:
-                (context, url, error) => Container(
-                  color: Theme.of(context).colorScheme.errorContainer,
-                  child: Icon(
-                    Icons.broken_image_outlined,
-                    color: Theme.of(context).colorScheme.onErrorContainer,
-                  ),
-                ),
-              );
-            },
+    );
+    // From this phone first, like the chat bubble (owner 2026-12-12): the
+    // sender's own file, then the disk cache under the storage key, so a
+    // picture already here paints at once with no link to sign. Videos
+    // show their poster (media_thumbnail_url), never a decoded video frame.
+    // Decoded at the tile's size: a full-size photo behind every tile adds
+    // up fast.
+    final thumbnail = LayoutBuilder(
+      builder: (context, constraints) {
+        final decode = thumbnailDecodeSize(
+          displayPx:
+              (constraints.maxWidth * MediaQuery.devicePixelRatioOf(context))
+                  .round(),
+          mediaWidth: message.mediaWidth,
+          mediaHeight: message.mediaHeight,
+        );
+        return ChatCachedPicture(
+          mediaKey: isVideo ? message.mediaThumbnailKey : message.mediaKey,
+          localPath:
+              isVideo ? message.localThumbnailPath : message.localMediaPath,
+          signedUrl:
+              isVideo ? message.signedThumbnailUrl : message.signedMediaUrl,
+          width: constraints.maxWidth,
+          height: constraints.maxHeight,
+          decodeWidth: decode.width,
+          decodeHeight: decode.height,
+          // Its own colours, blurred, until it lands.
+          placeholder: ChatBlurPlaceholder(
+            blurHash: message.mediaBlurhash,
+            fallback: fill,
           ),
+          error: broken,
+          // A broken video poster still opens the video on tap; a broken
+          // photo is the retry button.
+          retryOnTap: !isVideo,
+        );
+      },
     );
 
     return GestureDetector(

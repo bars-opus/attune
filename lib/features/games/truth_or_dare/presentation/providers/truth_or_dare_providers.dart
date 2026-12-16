@@ -229,18 +229,15 @@ final abandonTruthOrDareSessionProvider = FutureProvider.family<void, String>((
   ref.invalidate(activeTruthOrDareSessionProvider);
 });
 
-final advanceTruthOrDareSessionProvider = FutureProvider.family<
-  void,
-  ({String sessionId, int nextRound, bool isCompleted})
->((ref, params) async {
+/// The reader's Next round after a truth, by the round's id: the server
+/// moves the game on (advance_truth_or_dare_round). Cached for the app run
+/// per round: a caller drops it first so a failed advance is asked again.
+final advanceTruthOrDareSessionProvider = FutureProvider.family<void, String>((
+  ref,
+  roundId,
+) async {
   final repository = ref.read(truthOrDareRepositoryProvider);
-  await repository.advanceSession(
-    sessionId: params.sessionId,
-    nextRound: params.nextRound,
-    isCompleted: params.isCompleted,
-  );
-  ref.invalidate(truthOrDareSessionProvider(params.sessionId));
-  ref.invalidate(truthOrDareSessionRoundsProvider(params.sessionId));
+  await repository.advanceRound(roundId);
   ref.invalidate(activeTruthOrDareSessionProvider);
 });
 

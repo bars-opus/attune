@@ -22,6 +22,13 @@ enum AppSound {
   gameCardFlip, // Truth or Dare card flip
   gameTruth, // the flip landed on TRUTH -- a descending fifth, at rest
   gameDare, // the flip landed on DARE -- a rising third, leaning forward
+  gameEnvelopeOpen, // Truth or Dare: the seal cracks and the flap lifts
+  gamePaperSlide, // Truth or Dare: the folded paper slides out
+  gamePaperUnfold, // Truth or Dare: the paper unfolds
+  gamePaperCrumple, // Truth or Dare: the round's paper balled up and thrown out
+  gamePenWrite, // Truth or Dare: a few strokes of the pen writing an answer
+  gameWordWrong, // Word Hunt: a dragged word that is not the word -- a soft "uh-uh"
+  gameWordFound, // Word Hunt: the word found -- a rising run of bright notes
   gameAnswer, // a partner's answer landing on the result screen
   gameDice, // Snakes and Ladders: the die landing
   gameStep, // Snakes and Ladders: one cell of a token's walk
@@ -35,6 +42,15 @@ enum AppSound {
   gameMiss, // Paint Ball miss/opening reveal
   gameKnockout, // Paint Ball final life
   gamePenaltyReveal, // Paint Ball loser sees the persisted prompt
+  gameChessMove, // Chess: a move -- one soft wooden knock
+  gameChessCapture, // Chess: a capture -- two knocks, the second lower
+  gameChessCastle, // Chess: castling -- two equal knocks, king and rook
+  gameChessCheck, // Chess: check -- two rising bell notes
+  gamePoolCue, // Pool: the cue's tip striking the cue ball
+  gamePoolClickSoft, // Pool: two balls meeting gently
+  gamePoolClickHard, // Pool: two balls meeting hard
+  gamePoolRail, // Pool: a ball reaching a cushion -- a dull thud
+  gamePoolPocket, // Pool: a ball dropping into a pocket
   // Our time together
   togetherHearts, // the two hearts become one; little hearts burst and rise
   togetherCountTick, // each number as the days together count up
@@ -112,6 +128,13 @@ class AudioPlayerSoundService implements SoundService {
     AppSound.gameCardFlip: 'sounds/game_card_flip.wav',
     AppSound.gameTruth: 'sounds/game_truth.wav',
     AppSound.gameDare: 'sounds/game_dare.wav',
+    AppSound.gameEnvelopeOpen: 'sounds/game_envelope_open.wav',
+    AppSound.gamePaperSlide: 'sounds/game_paper_slide.wav',
+    AppSound.gamePaperUnfold: 'sounds/game_paper_unfold.wav',
+    AppSound.gamePenWrite: 'sounds/game_pen_write.wav',
+    AppSound.gamePaperCrumple: 'sounds/game_paper_crumple.wav',
+    AppSound.gameWordWrong: 'sounds/game_word_wrong.wav',
+    AppSound.gameWordFound: 'sounds/game_word_found.wav',
     AppSound.gameAnswer: 'sounds/game_answer.wav',
     AppSound.gameDice: 'sounds/game_dice.wav',
     AppSound.gameStep: 'sounds/game_step.wav',
@@ -125,6 +148,15 @@ class AudioPlayerSoundService implements SoundService {
     AppSound.gameMiss: 'sounds/game_miss.wav',
     AppSound.gameKnockout: 'sounds/game_knockout.wav',
     AppSound.gamePenaltyReveal: 'sounds/game_penalty_reveal.wav',
+    AppSound.gameChessMove: 'sounds/game_chess_move.wav',
+    AppSound.gameChessCapture: 'sounds/game_chess_capture.wav',
+    AppSound.gameChessCastle: 'sounds/game_chess_castle.wav',
+    AppSound.gameChessCheck: 'sounds/game_chess_check.wav',
+    AppSound.gamePoolCue: 'sounds/game_pool_cue.wav',
+    AppSound.gamePoolClickSoft: 'sounds/game_pool_click_soft.wav',
+    AppSound.gamePoolClickHard: 'sounds/game_pool_click_hard.wav',
+    AppSound.gamePoolRail: 'sounds/game_pool_rail.wav',
+    AppSound.gamePoolPocket: 'sounds/game_pool_pocket.wav',
     AppSound.togetherHearts: 'sounds/together_hearts.wav',
     AppSound.togetherCountTick: 'sounds/together_count_tick.wav',
     AppSound.togetherBarTick: 'sounds/together_bar_tick.wav',

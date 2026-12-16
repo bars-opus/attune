@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
@@ -28,6 +29,7 @@ class VideoMessageThumbnail extends StatefulWidget {
     super.key,
     required this.thumbnailUrl,
     this.cacheKey,
+    this.blurHash,
     required this.durationMs,
     required this.width,
     required this.height,
@@ -60,6 +62,10 @@ class VideoMessageThumbnail extends StatefulWidget {
   /// instant thumbnails and a grid of blank boxes that fill in over the
   /// network. Null falls back to URL-keyed caching.
   final String? cacheKey;
+
+  /// The poster's BlurHash (owner 2026-12-12): its colours, blurred, under
+  /// the poster until it paints. Null: the plain dark fill.
+  final String? blurHash;
 
   final int durationMs;
 
@@ -175,7 +181,7 @@ class _VideoMessageThumbnailState extends State<VideoMessageThumbnail> {
   @override
   void initState() {
     super.initState();
-    _cachedPosterPath = ChatPosterPrewarmer.readyPosterPathFor(widget.cacheKey);
+    _cachedPosterPath = ChatPosterPrewarmer.readyPathFor(widget.cacheKey);
   }
 
   double get _aspectRatio {
@@ -285,7 +291,7 @@ class _VideoMessageThumbnailState extends State<VideoMessageThumbnail> {
 
     // Different poster: any disk copy found for the previous one is no
     // longer this tile's, so drop it before looking the new one up.
-    _cachedPosterPath = ChatPosterPrewarmer.readyPosterPathFor(widget.cacheKey);
+    _cachedPosterPath = ChatPosterPrewarmer.readyPathFor(widget.cacheKey);
     _cacheLookupIdentity = null;
     _lookUpCachedPoster();
 
@@ -373,6 +379,11 @@ class _VideoMessageThumbnailState extends State<VideoMessageThumbnail> {
           child: Stack(
             fit: StackFit.expand,
             children: [
+              // Under the poster: what shows until its first frame.
+              ChatBlurPlaceholder(
+                blurHash: widget.blurHash,
+                fallback: ColoredBox(color: _placeholderColor(colorScheme)),
+              ),
               if (provider != null)
                 Image(
                   image: provider,
@@ -394,12 +405,10 @@ class _VideoMessageThumbnailState extends State<VideoMessageThumbnail> {
                   // showing through. WhatsApp and iMessage both cut straight
                   // to the poster.
                   frameBuilder: (context, child, frame, wasSyncLoaded) => child,
+                  // The blur (or plain fill) underneath stays visible.
                   errorBuilder:
-                      (context, error, stackTrace) =>
-                          ColoredBox(color: _placeholderColor(colorScheme)),
-                )
-              else
-                ColoredBox(color: _placeholderColor(colorScheme)),
+                      (context, error, stackTrace) => const SizedBox.shrink(),
+                ),
 
               // Dim the poster while busy so the ring stays legible over a
               // bright frame.

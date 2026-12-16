@@ -88,6 +88,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Opener(opened.add),
         prefs: await testPrefs(),
         overrides: snakesLandingOverrides(
@@ -165,6 +167,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'snakes_and_ladders'),
         prefs: await testPrefs(),
         overrides: snakesLandingOverrides(

@@ -1,6 +1,8 @@
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
+import 'package:attune/features/chat/presentation/state/chat_state.dart'
+    show conversationsProvider;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -13,6 +15,8 @@ Future<bool?> showAppreciationSheet(
 }) => showModalBottomSheet<bool>(
   context: context,
   isScrollControlled: true,
+  // The drag handle, as other sheets (owner 2026-12-12).
+  showDragHandle: true,
   builder:
       (context) => Padding(
         padding: EdgeInsets.only(
@@ -69,7 +73,14 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
             clientMessageId: _clientId,
             text: text,
           );
-      // The note arrives through the chat stream (plan review M10).
+      // The note arrives through the chat stream (plan review M10). The
+      // conversations list is asked directly (2026-12-15): send_appreciation
+      // writes the row on the server, so no client send path tells the list,
+      // and this sheet also opens from the timeline with no chat running.
+      // The list then hands the row to the chat (see _tellChats).
+      if (mounted && ref.exists(conversationsProvider)) {
+        ref.read(conversationsProvider.notifier).refreshSoon();
+      }
       if (mounted) Navigator.maybePop(context, true);
     } catch (_) {
       if (mounted) {

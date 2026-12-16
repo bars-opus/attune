@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:flutter/material.dart';
 
 import 'animated_rolling_counter.dart';
@@ -44,6 +45,23 @@ class RollingDuration extends StatelessWidget {
       );
     }
 
+    // The colon and the padding 0 sit in the same fixed slot as a rolling
+    // digit (AnimatedRollingCounter's digit height), so every character is
+    // centred alike. As plain text at the style's own line height they sat
+    // a little off the digits (owner 2026-12-12, a playing voice note's
+    // "0:06"). Not baseline alignment: the bubble measures this row with
+    // IntrinsicWidth, which cannot ask a digit slot for a dry baseline.
+    final slotStyle = style ?? DefaultTextStyle.of(context).style;
+    // Under reduce motion the counters are plain text too: so is this.
+    final slotted = !reduceMotionOf(context);
+    Widget plain(String text) =>
+        slotted
+            ? SizedBox(
+              height: (slotStyle.fontSize ?? 24) * 1.2,
+              child: Center(child: Text(text, style: style)),
+            )
+            : Text(text, style: style);
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -52,10 +70,10 @@ class RollingDuration extends StatelessWidget {
           count: minutes,
           style: style,
         ),
-        Text(':', style: style),
+        plain(':'),
         // Zero-padded: "1:5" reads as one-and-a-half minutes to as many
         // people as read it as one minute five.
-        if (seconds < 10) Text('0', style: style),
+        if (seconds < 10) plain('0'),
         AnimatedRollingCounter(
           key: ValueKey('$keyPrefix-seconds'),
           count: seconds,

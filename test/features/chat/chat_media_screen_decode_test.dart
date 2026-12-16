@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
 import 'package:attune/features/chat/presentation/screens/chat_media_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -49,6 +52,58 @@ void main() {
     expect(image.memCacheWidth, tilePx * 2);
     expect(image.memCacheHeight, isNull);
     expect(image.maxWidthDiskCache, isNull, reason: 'memory only');
+
+    await tester.pumpWidget(const SizedBox());
+    container.dispose();
+    await tester.pump(const Duration(milliseconds: 600));
+  });
+
+  // Owner 2026-12-12: a photo already on this phone paints at once, with no
+  // wait for a signed link — in the media grid as in the chat.
+  testWidgets('a grid photo already on disk paints from the file', (
+    tester,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('media_grid');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/p1.jpg')..writeAsBytesSync([0, 1, 2]);
+    ChatPosterPrewarmer.debugClearReadyPosterPaths();
+    addTearDown(ChatPosterPrewarmer.debugClearReadyPosterPaths);
+    final repo = FakeChatRepository(currentUserId: 'user-a')
+      ..signMediaUrls = true;
+    final seeded = repo.seedIncoming(
+      id: 'p1',
+      relationshipId: 'rel-1',
+      senderId: 'partner',
+      content: '',
+      createdAt: DateTime.now(),
+      mediaType: 'image',
+    );
+    ChatPosterPrewarmer.debugRememberReadyPosterPath(
+      seeded.mediaKey!,
+      file.path,
+    );
+    final container = buildChatContainer(repository: repo, userId: 'user-a');
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: withScreenUtil(
+          MaterialApp(
+            home: ChatMediaScreen(conversation: activeConversation('rel-1')),
+          ),
+        ),
+      ),
+    );
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(find.byType(CachedNetworkImage), findsNothing);
+    final paths = [
+      for (final image in tester.widgetList<Image>(find.byType(Image)))
+        if (image.image case ResizeImage(imageProvider: FileImage(:final file)))
+          file.path,
+    ];
+    expect(paths, [file.path]);
 
     await tester.pumpWidget(const SizedBox());
     container.dispose();

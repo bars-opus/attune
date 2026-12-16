@@ -12,6 +12,15 @@ class ChatFeatureFlags {
   static const String historicalImport = 'chat_historical_import';
   static const String ephemeralVideo = 'chat_ephemeral_video';
 
+  /// Documents in chat (owner 2026-12-11; 20270110100600).
+  static const String fileSharing = 'chat_file_sharing';
+
+  /// Plans shared in chat (owner 2026-12-11; 20270110100700).
+  static const String planSharing = 'chat_plan_sharing';
+
+  /// Contacts phase 1 (2026-12-11): a contact card in the chat.
+  static const String contactSharing = 'chat_contact_sharing';
+
   /// Spec 5 (R5-6): communication and conflict quizzes after clinical
   /// sign-off. Read through this same shape (plan review I1).
   static const String quizClinicalSignoff = 'quiz_clinical_signoff';

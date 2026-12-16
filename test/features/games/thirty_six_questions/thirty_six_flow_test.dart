@@ -226,6 +226,10 @@ void main() {
     expect(calls.reads, hasLength(before));
     final visit = routerContainer(tester).read(thirtySixVisitProvider('s1'));
     expect(visit.lookingAtRoundId, isNull);
+    // Answer ahead: the reveal left is read, and the question now on
+    // screen is the one being written.
+    expect(visit.readRoundIds, contains('r5'));
+    expect(visit.writingRoundId, 'r6');
     expect(visit.begun, isTrue);
     expect(sound.played, [AppSound.gameReveal, AppSound.gameTap]);
     verifyNoWrite();

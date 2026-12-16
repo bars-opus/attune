@@ -68,6 +68,7 @@ Future<void> openAddFlow(
   required String relationshipId,
   DateTime? day,
   Rect? anchor,
+  VoidCallback? onMenuClosed,
 }) async {
   final container = ProviderScope.containerOf(context, listen: false);
   final choice = await AddMomentOrReminderSheet.show(
@@ -75,6 +76,9 @@ Future<void> openAddFlow(
     day: day,
     anchor: anchor,
   );
+  // As soon as the menu itself is gone, before any sheet it leads to (the
+  // chat clears the backdrop it kept under the menu, owner 2026-12-16).
+  onMenuClosed?.call();
   if (choice == null || !context.mounted) return;
   switch (choice) {
     case AddChoice.event:

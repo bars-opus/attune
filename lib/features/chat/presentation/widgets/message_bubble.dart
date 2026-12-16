@@ -1,11 +1,13 @@
 import 'package:attune/app/routing/app_router.dart';
 import 'live_message_motion.dart';
 import 'emoji_message_content.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_file_tile.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_contact_card.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_plan_card.dart';
 import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/motion/icon_crossfade.dart';
-import 'package:attune/core/ui/motion/shimmer.dart';
 import 'package:attune/core/utils/animations/animated_scale_fade.dart';
 import 'package:attune/core/widgets/focused_action_menu.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
@@ -16,7 +18,6 @@ import 'package:attune/features/chat/presentation/state/voice_playback_controlle
 import 'package:attune/features/stories/data/story_read_repository.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:attune/features/stories/presentation/screens/story_reel_screen.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
@@ -26,6 +27,8 @@ import 'package:attune/features/chat/presentation/widgets/linkified_message_text
 import 'package:attune/features/chat/presentation/widgets/chat_media_group.dart';
 import 'package:attune/features/chat/presentation/widgets/message_status_rule.dart';
 import 'package:attune/features/chat/presentation/widgets/resolved_media_url.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.dart';
 import 'package:attune/features/chat/presentation/screens/message_info_screen.dart';
 import 'package:attune/features/ai_assistant/presentation/screens/ask_attune_mode_sheet.dart';
 import 'package:attune/features/chat/presentation/widgets/video_message_thumbnail.dart';
@@ -41,6 +44,8 @@ import 'dart:io';
 import 'package:attune/features/chat/presentation/widgets/streak_bubble.dart';
 import 'package:attune/features/chat/presentation/screens/streak_viewer_screen.dart';
 import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
+import 'package:attune/features/location/presentation/widgets/live_location_bubble.dart';
+import 'package:attune/features/location/presentation/widgets/location_request_bubble.dart';
 import 'package:attune/features/location/presentation/widgets/place_update_bubble.dart';
 import 'package:attune/features/games/presentation/widgets/game_trail_line.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/attune_assist_bubble.dart';
@@ -134,6 +139,7 @@ class MessageBubble extends StatelessWidget {
     required this.message,
     this.conversation,
     this.onGameTap,
+    this.onShareLocation,
     this.onRetry,
     this.onRemove,
     this.showStatus = true,
@@ -152,6 +158,7 @@ class MessageBubble extends StatelessWidget {
     this.isStarred = false,
     this.isPinned = false,
     this.isInJar = false,
+    this.onOpenJar,
     this.onSaveToJar,
     this.onRemoveFromJar,
     this.onCopy,
@@ -245,6 +252,10 @@ class MessageBubble extends StatelessWidget {
   final void Function(String gameType, String sessionId, bool autoAccept)?
   onGameTap;
 
+  /// Opens the location picker from a location request's "Share my
+  /// location" (send location phase 3). Null: the card has no button.
+  final VoidCallback? onShareLocation;
+
   final VoidCallback? onRetry;
   final VoidCallback? onRemove;
   final bool showStatus;
@@ -306,6 +317,27 @@ class MessageBubble extends StatelessWidget {
   /// Spec 7 (B1): a received "I noticed…" note this person kept, and the
   /// actions to keep or let it go (null: not offered).
   final bool isInJar;
+
+  /// Opens the jar, for an "I noticed" note kept in it: a tap on the note
+  /// opens where it lives (owner 2026-12-11). Null: not tappable (the jar
+  /// is off, or the note isn't kept; Save to jar is on its long-press).
+  final VoidCallback? onOpenJar;
+
+  /// [body] as a button that opens the jar, for a kept "I noticed" note.
+  Widget _withJarTap(Widget body) {
+    final open = onOpenJar;
+    if (!message.isAppreciation || !isInJar || open == null) return body;
+    return Semantics(
+      button: true,
+      hint: 'Opens the jar',
+      child: GestureDetector(
+        key: const ValueKey('appreciation-open-jar'),
+        behavior: HitTestBehavior.opaque,
+        onTap: open,
+        child: body,
+      ),
+    );
+  }
   final VoidCallback? onSaveToJar;
   final VoidCallback? onRemoveFromJar;
   final VoidCallback? onCopy;
@@ -429,7 +461,7 @@ class MessageBubble extends StatelessWidget {
         !message.isSystemNotice;
     final hasVisibleFooter =
         showLatestTimestamp ||
-        (showStatus && isMine) ||
+        (showStatus && isMine && !message.isLocationRequest) ||
         isEdited ||
         (message.isFailed && (onRetry != null || onRemove != null));
 
@@ -472,6 +504,7 @@ class MessageBubble extends StatelessWidget {
             playbackEnabled: emojiPlaybackEnabled,
           )
         else
+          _withJarTap(
           _BubbleBody(
             message: message,
             mediaGroup: mediaGroup,
@@ -483,10 +516,11 @@ class MessageBubble extends StatelessWidget {
             onCancelSend: onCancelSend,
             onStreakViewSpent: onStreakViewSpent,
             onGameTap: onGameTap,
+            onShareLocation: onShareLocation,
             viewerId: viewerUserId ?? currentUserId,
             onRetry: onRetry,
             onBubbleColor: onBubbleColor,
-          ),
+          )),
       ],
     );
     final footer =
@@ -891,7 +925,7 @@ class _RevealTimestamp extends StatelessWidget {
               ),
             ),
           ),
-          if (message.isMine) ...[
+          if (message.isMine && !message.isLocationRequest) ...[
             const SizedBox(width: 4),
             ExcludeSemantics(
               excluding: footerShowsStatus,
@@ -1517,6 +1551,7 @@ class _BubbleBody extends StatelessWidget {
     this.onCancelSend,
     this.onStreakViewSpent,
     this.onGameTap,
+    this.onShareLocation,
     this.viewerId,
     this.onRetry,
   });
@@ -1540,6 +1575,9 @@ class _BubbleBody extends StatelessWidget {
   /// Opens a game card's session, by game_type.
   final void Function(String gameType, String sessionId, bool autoAccept)?
   onGameTap;
+
+  /// A location request's "Share my location" (send location phase 3).
+  final VoidCallback? onShareLocation;
 
   /// The viewer, used to phrase a game card as "Your move" vs "Their
   /// move". Nullable so an unauthenticated preview still renders.
@@ -1583,12 +1621,38 @@ class _BubbleBody extends StatelessWidget {
     }
 
     if (message.isSystemNotice) {
-      return Text(
+      final notice = Text(
         message.content,
         style: TextStyle(
           color: color,
-          fontStyle: FontStyle.italic,
           fontSize: 13,
+        ),
+      );
+      final entryId = message.noticeEntryId;
+      if (entryId == null) return notice;
+      // A notice about a plan ("🎉 Goal reached: …") opens it (owner
+      // 2026-12-11), the way a Planning push does.
+      return Semantics(
+        button: true,
+        hint: 'Opens the plan',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap:
+              () => GoRouter.of(context).push(
+                RouteNames.planningEntry,
+                extra: (
+                  relationshipId: message.relationshipId,
+                  entryId: entryId,
+                ),
+              ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: notice),
+              const SizedBox(width: 4),
+              Icon(Icons.chevron_right_rounded, size: 16, color: color),
+            ],
+          ),
         ),
       );
     }
@@ -1609,7 +1673,6 @@ class _BubbleBody extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: deletedColor,
-                fontStyle: FontStyle.italic,
               ),
             ),
           ),
@@ -1618,17 +1681,62 @@ class _BubbleBody extends StatelessWidget {
     }
 
     if (mediaGroup.length > 1) {
-      return ChatMediaGroup(
+      final album = ChatMediaGroup(
         messages: mediaGroup,
         isMine: isMine,
         bubbleColor: bubbleColor,
         onImageTap: onImageTap,
         onVideoTap: onVideoTap,
       );
+      final caption = mediaRunCaption(mediaGroup);
+      if (caption == null) return album;
+      // The pick's caption under its album, in the bubble's own colour
+      // (the album itself is drawn bare).
+      return Column(
+        crossAxisAlignment:
+            isMine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          album,
+          const SizedBox(height: 6),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 264),
+            child: DecoratedBox(
+              key: ValueKey('album-caption-${caption.clientMessageId}'),
+              decoration: BoxDecoration(
+                color: bubbleColor,
+                gradient: _bubbleGradient(context, isMine: isMine),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                child: LinkifiedMessageText(
+                  text: caption.content,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: color,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    height: 1.2,
+                  ),
+                  linkColor: color,
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
     }
 
     final children = <Widget>[];
+    // The width of a fixed-size photo or video tile, when there is one: a
+    // caption wraps to it instead of widening the bubble past the picture
+    // and leaving a gap on its right (owner 2026-12-12).
+    double? mediaWidth;
     if (message.hasImage) {
+      mediaWidth = 220;
       final localImagePath = _playableLocalPath(message.localMediaPath);
       final decode = thumbnailDecodeSize(
         displayPx: (220 * MediaQuery.devicePixelRatioOf(context)).round(),
@@ -1645,64 +1753,26 @@ class _BubbleBody extends StatelessWidget {
         // message id (only assigned once the server round-trip lands).
         child: Hero(
           tag: message.clientMessageId,
-          child:
-              localImagePath != null
-                  ? Image(
-                    // A local file can be the full-resolution pick (#20)
-                    // until preparation swaps in the 1600 px upload: cap
-                    // the decode. Unknown dimensions (optimistic rows) get
-                    // twice the width so a 2:1 landscape still covers the
-                    // square; known ones decode the constrained side only.
-                    // ResizeImage never upscales.
-                    image: ResizeImage(
-                      FileImage(File(localImagePath)),
-                      width: decode.width,
-                      height: decode.height,
-                    ),
-                    width: 220,
-                    height: 220,
-                    fit: BoxFit.cover,
-                    errorBuilder:
-                        (context, error, stackTrace) => const _ImageLoadError(),
-                  )
-                  : ResolvedMediaUrl(
-                    signedMediaUrl: message.signedMediaUrl,
-                    mediaKey: message.mediaKey,
-                    loading: const Shimmer(
-                      sweeps: null,
-                      child: _ImagePlaceholder(),
-                    ),
-                    error: const _ImageLoadError(),
-                    retryLabel: "Photo didn't load. Tap to retry",
-                    builder:
-                        (context, url) => CachedNetworkImage(
-                          imageUrl: url,
-                          // The signed URL's token/expiry changes on every
-                          // fetch (createSignedMediaUrl re-signs with a
-                          // fresh ~10min TTL each call), so caching by the
-                          // URL string itself would never hit — every
-                          // reopen looks like a brand-new image. mediaKey
-                          // is the stable storage path underneath, so this
-                          // key survives across signed-URL refreshes and
-                          // actually serves from disk on repeat opens.
-                          cacheKey: message.mediaKey,
-                          // In-memory decode only: never the disk-cache caps,
-                          // the full-screen viewer shares this entry.
-                          memCacheWidth: decode.width,
-                          memCacheHeight: decode.height,
-                          width: 220,
-                          height: 220,
-                          fit: BoxFit.cover,
-                          fadeInDuration: const Duration(milliseconds: 150),
-                          placeholder:
-                              (context, url) => const Shimmer(
-                                sweeps: null,
-                                child: _ImagePlaceholder(),
-                              ),
-                          errorWidget:
-                              (context, url, error) => const _ImageLoadError(),
-                        ),
-                  ),
+          // From this phone first (the sender's file, then the disk cache
+          // under the storage key), so a photo already here paints on its
+          // first frame with no link to sign (owner 2026-12-12). A local
+          // file can be the full-resolution pick (#20) until preparation
+          // swaps in the 1600 px upload: the decode is capped either way.
+          child: ChatCachedPicture(
+            mediaKey: message.mediaKey,
+            localPath: localImagePath,
+            signedUrl: message.signedMediaUrl,
+            width: 220,
+            height: 220,
+            decodeWidth: decode.width,
+            decodeHeight: decode.height,
+            // Its own colours, blurred, until it lands (owner 2026-12-12).
+            placeholder: ChatBlurPlaceholder(
+              blurHash: message.mediaBlurhash,
+              fallback: const _ImagePlaceholder(),
+            ),
+            error: const _ImageLoadError(),
+          ),
         ),
       );
       // Busy overlay while the image is still on its way out, matching the
@@ -1730,6 +1800,28 @@ class _BubbleBody extends StatelessWidget {
               onTap: () => onImageTap!(message),
               child: imageTile,
             ),
+      );
+    }
+    if (message.isPlanShare) {
+      // A shared plan (owner 2026-12-11): a card that opens it; the
+      // message text is its caption, drawn under it by the text block
+      // below like a photo's (20270110101200).
+      children.add(ChatPlanCard(message: message, color: color));
+    }
+    if (message.isContactShare) {
+      // A shared contact (Contacts phase 1): a card with the ways to reach
+      // them; its name is the message text, so the text block skips it.
+      children.add(ChatContactCard(message: message, color: color));
+    }
+    if (message.hasFile) {
+      // A shared document (owner 2026-12-11): opens on tap; its upload
+      // ring stops the send like a photo's.
+      children.add(
+        ChatFileTile(
+          message: message,
+          color: color,
+          onCancel: _cancelFor(message),
+        ),
       );
     }
     if (message.hasAudio) {
@@ -1830,13 +1922,60 @@ class _BubbleBody extends StatelessWidget {
           ),
         ),
       );
-    } else if (message.isPlace) {
-      // The label lives on the message content, so the card renders from
-      // the row alone -- no second fetch, and it still shows if the
-      // place_updates row is ever missing.
+    } else if (message.isWin) {
+      // A shared win (owner 2026-12-16): a small trophy above the title,
+      // like the noticed leaf; the text block below draws the words.
       children.add(
-        PlaceUpdateBubble(
+        Semantics(
+          label: 'A win',
+          child: Icon(
+            Icons.emoji_events_outlined,
+            key: const ValueKey('win-trophy'),
+            size: 16,
+            color: onBubbleColor.withValues(alpha: 0.75),
+          ),
+        ),
+      );
+    } else if (message.isPlace) {
+      // The label lives on the message content, so the name shows from the
+      // row alone; the map picture and note come from its place_updates row
+      // (send location 2026-12-11), and the name still shows without them.
+      children.add(
+        PlaceMessageBubble(
+          messageId: message.id,
           label: message.content,
+          foregroundColor: onBubbleColor,
+          // A photo sent with the place (owner 2026-12-12): a small square
+          // beside its name that opens in the photo viewer.
+          photo: message.hasPlacePhoto ? _placePhoto(context, message) : null,
+          onPhotoTap:
+              message.hasPlacePhoto && onImageTap != null
+                  ? () => onImageTap!(message)
+                  : null,
+        ),
+      );
+    } else if (message.isLiveLocation) {
+      // A live share (send location phase 2): the card reads its share
+      // (times, and the latest point only while live) through
+      // get_live_location; the message's own text is fixed words.
+      children.add(
+        LiveLocationMessageBubble(
+          messageId: message.id,
+          relationshipId: message.relationshipId,
+          isMine: isMine,
+          senderName: conversation?.partnerName ?? 'Your partner',
+          foregroundColor: onBubbleColor,
+        ),
+      );
+    } else if (message.isLocationRequest) {
+      // A location request (send location phase 3): the card's words come
+      // from the side reading it, never from the message's fixed text; no
+      // status of any kind.
+      children.add(
+        LocationRequestMessageBubble(
+          isMine: isMine,
+          partnerName: conversation?.partnerName,
+          onShareLocation: onShareLocation,
           foregroundColor: onBubbleColor,
         ),
       );
@@ -1946,7 +2085,7 @@ class _BubbleBody extends StatelessWidget {
             Flexible(
               child: Text(
               'Video expired',
-              style: TextStyle(color: color, fontStyle: FontStyle.italic),
+              style: TextStyle(color: color),
             ),
             ),
           ],
@@ -1973,6 +2112,7 @@ class _BubbleBody extends StatelessWidget {
           conv != null &&
           message.status != MessageStatus.sending;
       if (videoUrl != null) {
+        mediaWidth = 220;
         children.add(
           GestureDetector(
             onTap:
@@ -2045,6 +2185,7 @@ class _BubbleBody extends StatelessWidget {
         // instead of being re-fetched behind a blank box every open, and a
         // re-signed URL still hits the same cache entry.
         cacheKey: posterCacheKey,
+        blurHash: message.mediaBlurhash,
         durationMs: message.mediaDurationMs ?? 0,
         width: message.mediaWidth ?? 0,
         height: message.mediaHeight ?? 0,
@@ -2069,6 +2210,7 @@ class _BubbleBody extends StatelessWidget {
                 : () => onVideoTap!(message),
       );
 
+      mediaWidth = 220;
       children.add(
         SizedBox(
           width: 220,
@@ -2108,7 +2250,12 @@ class _BubbleBody extends StatelessWidget {
     final hasText =
         message.content.trim().isNotEmpty &&
         !message.isGame &&
-        !message.isGameTrail;
+        !message.isGameTrail &&
+        !message.isContactShare &&
+        // Send location fix pass (M-1): PlaceMessageBubble draws the name.
+        !message.isPlace &&
+        !message.isLiveLocation &&
+        !message.isLocationRequest;
     if (hasText) {
       if (children.isNotEmpty) {
         children.add(const SizedBox(height: 8));
@@ -2148,21 +2295,23 @@ class _BubbleBody extends StatelessWidget {
       final isPendingMedia =
           message.mediaType == 'image' ||
           message.mediaType == 'audio' ||
-          message.mediaType == 'video';
+          message.mediaType == 'video' ||
+          message.mediaType == 'file';
       children.add(
         isPendingMedia
-            ? const Shimmer(sweeps: null, child: _ImagePlaceholder())
+            ? const _ImagePlaceholder()
             : Text('Unsupported message', style: TextStyle(color: color)),
       );
     }
 
-    return IntrinsicWidth(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: children,
-      ),
+    final column = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: children,
     );
+    return mediaWidth == null
+        ? IntrinsicWidth(child: column)
+        : SizedBox(width: mediaWidth, child: column);
   }
 }
 
@@ -2242,7 +2391,10 @@ class _MessageMeta extends StatelessWidget {
           ),
         ),
       if (editedLabel != null) editedLabel,
-      if (showStatus && isMine)
+      // Send location phase 3: a location request never shows a delivery or
+      // seen tick (the server never writes its read receipt either), so not
+      // answering looks the same as not seeing it.
+      if (showStatus && isMine && !message.isLocationRequest)
         _StatusChip(
           message: message,
           onRetry: onRetry,
@@ -2298,7 +2450,6 @@ class _MessageMeta extends StatelessWidget {
             child: Text(
               'edited',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontStyle: FontStyle.italic,
                 color: onBubbleColor,
                 decoration: TextDecoration.underline,
               ),
@@ -2389,9 +2540,6 @@ class _StatusChip extends StatelessWidget {
 /// intentionally doesn't try to build a player around one. [progress] is
 /// null before the first video_compress progress tick arrives, in which
 /// case the indicator just spins indeterminately rather than sitting at 0%.
-/// Solid-fill placeholder swept by [Shimmer] while a network image loads —
-/// shown only on a genuine first fetch, since CachedNetworkImage skips
-/// straight to the decoded image on every subsequent open (disk cache hit).
 /// Dim + spinner drawn over a media tile that is still being sent. The
 /// media itself stays fully visible underneath — WhatsApp's treatment,
 /// where hitting send puts the real picture on screen immediately and only
@@ -2451,6 +2599,34 @@ class _MediaBusyOverlay extends StatelessWidget {
   }
 }
 
+/// A place's photo, square beside its name (owner 2026-12-12): the same
+/// signed URL, disk cache key and Hero as a photo bubble, so the viewer
+/// opens it the same way. Decoded at its small size only.
+Widget _placePhoto(BuildContext context, Message message) {
+  final side = thumbnailDecodeSize(
+    displayPx:
+        (PlaceUpdateBubble.photoSize * MediaQuery.devicePixelRatioOf(context))
+            .round(),
+    mediaWidth: message.mediaWidth,
+    mediaHeight: message.mediaHeight,
+  );
+  return Hero(
+    tag: message.clientMessageId,
+    child: ChatCachedPicture(
+      mediaKey: message.mediaKey,
+      localPath: null,
+      signedUrl: message.signedMediaUrl,
+      decodeWidth: side.width,
+      decodeHeight: side.height,
+      placeholder: const _ImagePlaceholder(),
+      error: const _ImageLoadError(),
+    ),
+  );
+}
+
+/// The calm, solid fill a photo tile shows while its picture loads — no
+/// shimmer sweep (owner 2026-12-12). A photo already on this phone never
+/// shows it: ChatCachedPicture paints the file on the first frame.
 class _ImagePlaceholder extends StatelessWidget {
   const _ImagePlaceholder();
 

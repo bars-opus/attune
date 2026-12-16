@@ -353,6 +353,143 @@ void main() {
     );
   });
 
+  group('answer ahead (2026-12-13)', () {
+    test('a reveal not yet seen comes before the next question', () {
+      // Ahead: rounds 1-5 answered by the viewer, the partner caught up on
+      // 2 and 3 while the viewer was elsewhere.
+      final chapter = thirtySixSnapshot(mine: 5, revealed: 3, unseen: {2, 3});
+      expect(
+        thirtySixStepFor(chapter, _none),
+        _step(ThirtySixStepKind.reveal, chapter.round('r2')),
+      );
+      expect(chapter.unseenRevealCount, 2);
+      expect(chapter.unseenReveal, chapter.round('r2'));
+    });
+
+    test('seen reveals are not shown again', () {
+      final chapter = thirtySixSnapshot(mine: 5, revealed: 3);
+      expect(chapter.unseenRevealCount, 0);
+      expect(
+        thirtySixStepFor(chapter, _none),
+        _step(ThirtySixStepKind.question, chapter.round('r6')),
+      );
+    });
+
+    test('every round revealed and one unseen: that reveal, then completion',
+        () {
+      final last = thirtySixSnapshot(mine: 12, revealed: 12, unseen: {12});
+      expect(
+        thirtySixStepFor(last, _none),
+        _step(ThirtySixStepKind.reveal, last.round('r12')),
+      );
+      expect(
+        thirtySixStepFor(thirtySixSnapshot(mine: 12, revealed: 12), _none),
+        _step(ThirtySixStepKind.completion),
+      );
+    });
+
+    test('a reveal read on this visit is not shown again before the chapter '
+        'is read anew', () {
+      final chapter = thirtySixSnapshot(mine: 5, revealed: 3, unseen: {2, 3});
+      final visit = const ThirtySixVisit(begun: true).read('r2');
+      expect(visit.readRoundIds, {'r2'});
+      expect(visit.begun, isTrue);
+      expect(
+        thirtySixStepFor(chapter, visit),
+        _step(ThirtySixStepKind.reveal, chapter.round('r3')),
+      );
+      expect(
+        thirtySixStepFor(chapter, visit.read('r3')),
+        _step(ThirtySixStepKind.question, chapter.round('r6')),
+      );
+      // Looking at a round keeps what was read.
+      expect(visit.lookingAt('r4').readRoundIds, {'r2'});
+    });
+
+    test('the round this visit is looking at still comes first', () {
+      final chapter = thirtySixSnapshot(mine: 5, revealed: 3, unseen: {1});
+      expect(
+        thirtySixStepFor(chapter, const ThirtySixVisit(lookingAtRoundId: 'r5')),
+        _step(ThirtySixStepKind.waiting, chapter.round('r5')),
+      );
+    });
+
+    test('a completed chapter still shows its unseen reveals, then its '
+        'completion', () {
+      // The slower partner finishing closes the chapter: the faster one's
+      // last reveals are still read on their own screens.
+      final closed = thirtySixSnapshot(
+        status: 'completed',
+        mine: 12,
+        revealed: 12,
+        unseen: {11, 12},
+      );
+      expect(
+        thirtySixStepFor(closed, _none),
+        _step(ThirtySixStepKind.reveal, closed.round('r11')),
+      );
+      expect(
+        thirtySixStepFor(closed, _none.read('r11').read('r12')),
+        _step(ThirtySixStepKind.completion),
+      );
+    });
+
+    test('a question on screen is kept when an earlier round reveals', () {
+      // Writing the answer to 6 when the partner answers 4.
+      final chapter = thirtySixSnapshot(mine: 5, revealed: 4, unseen: {4});
+      expect(
+        thirtySixStepFor(
+          chapter,
+          const ThirtySixVisit(begun: true, writingRoundId: 'r6'),
+        ),
+        _step(ThirtySixStepKind.question, chapter.round('r6')),
+      );
+      // The control: opened afresh, the reveal comes first.
+      expect(
+        thirtySixStepFor(chapter, const ThirtySixVisit(begun: true)),
+        _step(ThirtySixStepKind.reveal, chapter.round('r4')),
+      );
+    });
+
+    test('fromRows takes the seen rounds: a revealed round not in them is '
+        'unseen', () {
+      final snapshot = ThirtySixChapterSnapshot.fromRows(
+        session: {'id': 's1', 'chapter': 1, 'status': 'active'},
+        rounds: [
+          for (var n = 1; n <= 3; n++)
+            {
+              'id': 'r$n',
+              'round_number': n,
+              'question_text_snapshot': 'Q$n',
+              'both_answered': n <= 2,
+            },
+        ],
+        answers: const [],
+        viewerId: 'me',
+        seenRoundIds: const {'r1'},
+      );
+      expect(snapshot.round('r1')!.revealUnseen, isFalse);
+      expect(snapshot.round('r2')!.revealUnseen, isTrue);
+      // Not revealed: nothing to see yet.
+      expect(snapshot.round('r3')!.revealUnseen, isFalse);
+      // Unknown (the read failed): nothing replays.
+      final unknown = ThirtySixChapterSnapshot.fromRows(
+        session: {'id': 's1', 'chapter': 1, 'status': 'active'},
+        rounds: [
+          {
+            'id': 'r1',
+            'round_number': 1,
+            'question_text_snapshot': 'Q1',
+            'both_answered': true,
+          },
+        ],
+        answers: const [],
+        viewerId: 'me',
+      );
+      expect(unknown.round('r1')!.revealUnseen, isFalse);
+    });
+  });
+
   test('all answered and the partner behind is the wait, not a dead end', () {
     final snapshot = thirtySixSnapshot(mine: 12, revealed: 7);
     expect(snapshot.openRound, isNull);
@@ -517,6 +654,41 @@ void main() {
       GameLandingStatus.yourTurn,
       sessionId: 's2',
       caption: 'Chapter 2 · Question 12 of 12',
+    );
+
+    // Answer ahead: answers waiting to be read come before the next
+    // question, and before a wait.
+    row(
+      thirtySixLandingState(
+        playing(
+          thirtySixSnapshot(
+            sessionId: 's2',
+            chapter: 2,
+            mine: 6,
+            revealed: 4,
+            unseen: {3, 4},
+          ),
+        ),
+      ),
+      GameLandingStatus.yourTurn,
+      sessionId: 's2',
+      caption: 'Chapter 2 · 2 answers to read',
+    );
+    row(
+      thirtySixLandingState(
+        playing(
+          thirtySixSnapshot(
+            sessionId: 's2',
+            chapter: 2,
+            mine: 12,
+            revealed: 9,
+            unseen: {9},
+          ),
+        ),
+      ),
+      GameLandingStatus.yourTurn,
+      sessionId: 's2',
+      caption: 'Chapter 2 · 1 answer to read',
     );
 
     // The viewer has answered all; some are not yet revealed.

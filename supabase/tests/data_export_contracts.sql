@@ -123,6 +123,26 @@ VALUES (pg_temp.r1(), pg_temp.p(), 'Paa at work', 5.6037, -0.1870, 'Accra'),
 INSERT INTO public.reflection_journal_blocks (entry_id, user_id, position, kind, payload)
 VALUES ('9f600000-0000-0000-0000-000000000001', pg_temp.u(), 1, 'photo',
         jsonb_build_object('path', pg_temp.u() || '/9f600000-0000-0000-0000-000000000001/pic.jpg'));
+-- Contacts (final review I-2, M-4): a shared contact, a view-once contact
+-- (the trigger now refuses one; replica mode stands in for an old row), and
+-- a plan table whose row holds a Contact cell.
+INSERT INTO public.messages (id, relationship_id, sender_id, client_message_id, content, created_at,
+  media_type, contact_card, is_view_once, message_origin)
+VALUES
+  ('9f300000-0000-0000-0000-00000000000a', pg_temp.r1(), pg_temp.u(), gen_random_uuid(), 'Kofi Plumber', now() - interval '1 day',
+   'contact', '{"name":"Kofi Plumber","phones":["024 111 2222"]}', false, 'user'),
+  ('9f300000-0000-0000-0000-00000000000b', pg_temp.r1(), pg_temp.p(), gen_random_uuid(), 'Esi Sitter', now() - interval '1 day',
+   'contact', '{"name":"Esi Sitter","phones":["024 333 4444"]}', true, 'user');
+INSERT INTO public.planning_categories (id, relationship_id, name, icon, color, sort_key)
+VALUES ('9f700000-0000-0000-0000-000000000001', pg_temp.r1(), 'Events', 'star', 'teal', 'm');
+INSERT INTO public.planning_entries (id, relationship_id, category_id, title, last_activity_at)
+VALUES ('9f700000-0000-0000-0000-000000000002', pg_temp.r1(), '9f700000-0000-0000-0000-000000000001', 'Party', now());
+INSERT INTO public.planning_blocks (id, relationship_id, entry_id, block_type, sort_key, payload)
+VALUES ('9f700000-0000-0000-0000-000000000003', pg_temp.r1(), '9f700000-0000-0000-0000-000000000002', 'table', 'm',
+        '{"title":"Suppliers","columns":[{"key":"c0","label":"What","type":"text"},{"key":"c1","label":"Who","type":"contact"}]}');
+INSERT INTO public.planning_block_items (id, relationship_id, block_id, sort_key, cells)
+VALUES ('9f700000-0000-0000-0000-000000000004', pg_temp.r1(), '9f700000-0000-0000-0000-000000000003', 'm',
+        '{"c0":"Flowers","c1":{"name":"Ama Florist","phones":["020 555 6666"]}}');
 SET LOCAL session_replication_role = origin;
 
 -- 1. The bundle.
@@ -166,6 +186,21 @@ BEGIN
   IF NOT (c @> '[{"text":"shared from assist","from_attune_assist":true}]') THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: an Assist share lost its text or flag';
   END IF;
+  -- Contacts: a shared contact's card is exported; a view-once one's never
+  -- is (final review M-4).
+  IF NOT (c @> '[{"kind":"contact","contact":{"name":"Kofi Plumber","phones":["024 111 2222"]}}]') THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a shared contact''s card is missing';
+  END IF;
+  IF c::text LIKE '%024 333 4444%' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a view-once contact''s card was exported (final review M-4)';
+  END IF;
+  -- A plan table's columns and each row's cells, a Contact cell included
+  -- (final review I-2).
+  IF NOT (r->'planning' @> '[{"title":"Party","blocks":[{"type":"table",
+            "columns":[{"key":"c1","label":"Who","type":"contact"}],
+            "items":[{"cells":{"c0":"Flowers","c1":{"name":"Ama Florist","phones":["020 555 6666"]}}}]}]}]') THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a plan table''s contact cells are missing: %', r->'planning';
+  END IF;
   IF c::text LIKE '%view-once caption%' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: a view-once message''s text was exported (final review I7)';
   END IF;
@@ -184,7 +219,17 @@ BEGIN
   -- Allowlist, not denylist: a renamed column cannot slip in (review I9).
   IF EXISTS (SELECT 1 FROM jsonb_array_elements(c) x, jsonb_object_keys(x) AS ok(key)
              WHERE ok.key NOT IN ('ref', 'from', 'at', 'text', 'quoted', 'reply_to', 'media', 'media_file',
-                             'view_once', 'edited_at', 'deleted', 'source', 'from_attune_assist', 'kind')) THEN
+                             'view_once', 'edited_at', 'deleted', 'source', 'from_attune_assist', 'kind',
+                             -- A shared file's name (20270110100600), a
+                             -- shared contact's card (20270110100800) and a
+                             -- shared plan's title (20270110101200).
+                             'file_name', 'contact', 'plan_title',
+                             -- A live share's start and end times, never a
+                             -- point (20270110101400). A location request
+                             -- (20270110101500) adds no key: it is a fixed
+                             -- line in 'text' with kind 'location_request'
+                             -- (location_request_contracts.sql section 7).
+                             'live')) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: a chat row carries an unexpected key';
   END IF;
   IF EXISTS (SELECT 1 FROM jsonb_array_elements(b->'personal'->'weekly_checkins') x, jsonb_object_keys(x) AS ok(key)

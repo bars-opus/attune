@@ -2,6 +2,7 @@ import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -222,93 +223,37 @@ class _RoundRecapCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: _AnswerTile(
-                  label: 'YOU',
-                  text: yourText ?? 'No answer',
-                  emoji: _emojiFor(round, yourAnswer),
-                  color: palette.thisColor,
-                  surface: palette.thisSurface,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _AnswerTile(
-                  label: 'PARTNER',
-                  text: partnerText ?? 'No answer',
-                  emoji: _emojiFor(round, partnerAnswer),
-                  color: palette.thatColor,
-                  surface: palette.thatSurface,
-                ),
-              ),
-            ],
+          // Each pick on the game's playing card, on its own side
+          // (owner 2026-12-13). No answer is a plain card.
+          ThisOrThatCardRow(
+            gap: 10,
+            maxCardHeight: 150,
+            captionColor: palette.mutedInk,
+            left: ThisOrThatCardPick(
+              owner: 'You',
+              side: _sideOf(yourAnswer),
+              answer: yourText ?? 'No answer',
+              emoji: _emojiFor(round, yourAnswer),
+            ),
+            right: ThisOrThatCardPick(
+              owner: 'Partner',
+              side: _sideOf(partnerAnswer),
+              answer: partnerText ?? 'No answer',
+              emoji: _emojiFor(round, partnerAnswer),
+            ),
           ),
         ],
       ),
     );
   }
+
+  static String? _sideOf(String? answer) =>
+      answer == 'a' || answer == 'b' ? answer : null;
 
   static String _emojiFor(GameRound round, String? answer) {
     if (answer == 'a') return round.emojiA ?? '';
     if (answer == 'b') return round.emojiB ?? '';
     return '';
-  }
-}
-
-class _AnswerTile extends StatelessWidget {
-  const _AnswerTile({
-    required this.label,
-    required this.text,
-    required this.emoji,
-    required this.color,
-    required this.surface,
-  });
-
-  final String label;
-  final String text;
-  final String emoji;
-  final Color color;
-  final Color surface;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = ThisOrThatPalette.of(context);
-    return Container(
-      constraints: const BoxConstraints(minHeight: 92),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: surface.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: color.withValues(alpha: 0.32)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            '$emoji $text'.trim(),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: palette.ink,
-              fontWeight: FontWeight.w700,
-              height: 1.2,
-              letterSpacing: 0,
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 

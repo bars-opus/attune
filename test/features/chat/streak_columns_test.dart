@@ -27,6 +27,16 @@ void main() {
     // dropped column fails silently at parse time, never at compile time.
     expect(block, contains('media_type'));
     expect(block, contains('is_view_once'));
+    // A goal notice opens its plan only if its target is read.
+    expect(block, contains('notice_target'));
+    // A shared file shows its name and size only if both are read.
+    expect(block, contains('file_name'));
+    expect(block, contains('file_size_bytes'));
+    // A shared plan opens and draws its card only if both are read.
+    expect(block, contains('planning_entry_id'));
+    expect(block, contains('plan_card'));
+    // A shared contact draws its card only if it is read.
+    expect(block, contains('contact_card'));
   });
 
   test('Message.fromRow keeps a streak budget of zero distinct from null', () {

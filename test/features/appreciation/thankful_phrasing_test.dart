@@ -23,7 +23,9 @@ void main() {
   test('the Settings switch exists and the chat offers the phrasing from it', () {
     expect(File('lib/features/settings/screens/settings_screen.dart').readAsStringSync(),
         contains("ValueKey('thankful_phrasing_switch')"));
-    expect(File('lib/features/chat/presentation/screens/chat_screen.dart').readAsStringSync(),
-        contains('offerThankful: ref.read(thankfulPhrasingProvider)'));
+    // Owner 2026-12-16: I noticed… opens from the calendar's + menu (the
+    // chat heart's Quick actions opens that same menu).
+    expect(File('lib/features/timeline/presentation/widgets/add_moment_or_reminder_sheet.dart').readAsStringSync(),
+        contains('offerThankful: container.read(thankfulPhrasingProvider)'));
   });
 }

@@ -572,7 +572,7 @@ DECLARE
     'public.follow_opinion_author(text)', 'public.repost_opinion(uuid)',
     'public.edit_opinion(uuid,text)', 'public.edit_opinion_comment(uuid,text)',
     'public.cast_poll_vote(uuid)', 'public.attach_opinion_tags(uuid,text[])',
-    'public.post_place_update(uuid,text,text,numeric,numeric,text,text)',
+    'public.post_place_update(uuid,text,text,numeric,numeric,text,text,text,integer,integer)',
     'public.add_event_memory(uuid,text)', 'public.share_a_win(uuid,text,text,date)',
     'public.increment_opinion_like_count(uuid)', 'public.increment_opinion_dislike_count(uuid)',
     'public.increment_opinion_comment_count(uuid)', 'public.increment_comment_like_count(uuid)',

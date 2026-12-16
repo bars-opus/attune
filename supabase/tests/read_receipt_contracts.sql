@@ -61,7 +61,17 @@ DECLARE
     'streak_views_remaining','story_item_id','message_origin','assistant_payload',
     -- Chat robustness plan 1a (20261019100000/100010): the sync cursor
     -- reads updated_at to pick up edits, deletes and receipts on any row.
-    'updated_at'];
+    'updated_at',
+    -- 20270110100500/100510: a goal notice names the goal it opens.
+    'notice_target',
+    -- 20270110100600/100610: a shared file's name and size.
+    'file_name','file_size_bytes',
+    -- 20270110100700/100710: a plan shared in the chat.
+    'planning_entry_id','plan_card',
+    -- 20270110100800/100810: a contact shared in the chat.
+    'contact_card',
+    -- 20270110101700/101710: a photo's or video's preview code.
+    'media_blurhash'];
   v_private text[] := ARRAY[
     'read_at','tone_score','nvc_violations','bid_type','sentiment',
     'message_analysis_done','message_analysis_skipped','included_in_session_id',

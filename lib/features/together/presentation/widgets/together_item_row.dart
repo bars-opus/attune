@@ -175,8 +175,11 @@ class TogetherItemRow extends StatelessWidget {
       TogetherWho.partner => colorScheme.secondary,
       _ => colorScheme.primary,
     };
+    // Today's rows wear a faint Today pill instead of the word
+    // (owner 2026-12-12).
+    final today = lead == 'Today';
     final parts = [
-      if (lead != null) lead!,
+      if (lead != null && !today) lead!,
       _when,
       if (item.kind == TogetherItemKind.event && who != null && !_masked)
         togetherWhoLabel(who, partnerName, coupleName: coupleName),
@@ -188,6 +191,10 @@ class TogetherItemRow extends StatelessWidget {
         item.kind == TogetherItemKind.planningItem &&
         item.sourceRef['is_complete'] == true;
     final lines = togetherRowLines(context);
+    final together =
+        item.kind == TogetherItemKind.event &&
+        who == TogetherWho.us &&
+        !_masked;
     return InfoRowWidget(
       padding: const EdgeInsets.symmetric(
         horizontal: Spacing.md,
@@ -205,18 +212,57 @@ class TogetherItemRow extends StatelessWidget {
               )
               : null,
       subtitle: MyDateFormat.join(parts),
+      subtitleLeading: today ? const _TodayPill() : null,
       titleMaxLines: lines.title,
       subTitleMaxLines: lines.subtitle,
       showDivider: !last,
-      // A reminder ends with its occasion (cake, celebration, …).
+      // A reminder ends with its occasion (cake, celebration, …); an event
+      // that is both of yours with the two-person mark (owner 2026-12-12).
+      // Plans and reminders are always both of yours, so never marked.
       trailing:
           item.kind == TogetherItemKind.reminder
               ? ReminderOccasionIcon(
                 type: item.sourceRef['reminder_type'] as String?,
               )
+              : together
+              ? Semantics(
+                label: 'With ${coupleLabel(coupleName)}',
+                child: Icon(
+                  Icons.people_rounded,
+                  size: 16,
+                  color: colorScheme.primary,
+                ),
+              )
               : null,
-      disableTrailing: item.kind != TogetherItemKind.reminder,
+      disableTrailing: item.kind != TogetherItemKind.reminder && !together,
       onTap: _masked ? null : onTap,
+    );
+  }
+}
+
+/// A small "Today" on a faint primary fill with a very faint outline (owner 2026-12-12).
+class _TodayPill extends StatelessWidget {
+  const _TodayPill();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+    return Container(
+      key: const ValueKey('together-today-pill'),
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.xs + 2, vertical: 1),
+      decoration: BoxDecoration(
+        color: primary.withValues(alpha: 0.12),
+        border: Border.all(color: primary.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
+      ),
+      child: Text(
+        'Today',
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: primary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
   }
 }

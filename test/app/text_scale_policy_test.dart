@@ -143,8 +143,6 @@ void main() {
         '/thirtySixQuestions',
         '/truthOrDareGame',
         '/customTruthOrDareList',
-        '/truthReveal',
-        '/dareReveal',
         '/thisOrThatGamesHub',
         '/customQuestionCreate',
         '/mirrorGame',

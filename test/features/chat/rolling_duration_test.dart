@@ -1,5 +1,6 @@
 import 'package:attune/core/widgets/rolling_duration.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// AnimatedRollingCounter renders each digit as its own Text so it can roll
@@ -50,4 +51,62 @@ void main() {
       reason: 'saw "$mid" — the digit cut instead of rolling',
     );
   });
+
+  // Owner 2026-12-12: a playing voice note's "0:06" sat crooked — the colon
+  // and the padding 0 are plain text, the digits sit in fixed slots, and the
+  // row centred their boxes instead of lining up their letters.
+  for (final reduceMotion in [false, true]) {
+  testWidgets('every character of 0:06 sits on one baseline'
+      '${reduceMotion ? ' (reduce motion)' : ''}', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        builder:
+            (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(disableAnimations: reduceMotion),
+              child: child!,
+            ),
+        home: Scaffold(
+          body: Center(
+            child: RollingDuration(
+              value: const Duration(seconds: 6),
+              alwaysShowMinutes: true,
+              // The voice bubble's style: bodySmall, whose line height is
+              // taller than a digit slot.
+              style: const TextStyle(fontSize: 12, height: 1.33),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // One style throughout, so the glyph line's top stands for its
+    // baseline.
+    double baselineOf(Element e) {
+      final paragraph = e.findRenderObject()! as RenderParagraph;
+      final glyph =
+          paragraph
+              .getBoxesForSelection(
+                const TextSelection(baseOffset: 0, extentOffset: 1),
+              )
+              .first;
+      return paragraph.localToGlobal(Offset.zero).dy + glyph.top;
+    }
+
+    final texts =
+        find
+            .descendant(
+              of: find.byType(RollingDuration),
+              matching: find.byType(Text),
+            )
+            .evaluate()
+            .toList();
+    expect(texts, hasLength(4));
+    final first = baselineOf(texts.first);
+    for (final t in texts.skip(1)) {
+      expect(baselineOf(t), moreOrLessEquals(first, epsilon: 0.01));
+    }
+  });
+  }
 }

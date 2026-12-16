@@ -10,11 +10,11 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/core/widgets/line_with_read_more.dart';
 import 'package:attune/features/auth/sign_up/data/path_docs.dart';
 import 'package:attune/features/auth/sign_up/domain/country_names.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
-import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +29,12 @@ class PathCards extends ConsumerStatefulWidget {
     required this.selected,
     required this.onPick,
     this.notes = const {},
+    this.hidden = const {},
   });
+
+  /// Paths not offered here (inside an ending window, from Me: Dating,
+  /// ruling M-4).
+  final Set<AppPath> hidden;
 
   final AppPath? selected;
 
@@ -101,7 +106,9 @@ class _PathCardsState extends ConsumerState<PathCards>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (i, path) in AppPath.values.indexed) ...[
+          for (final (i, path) in AppPath.values
+              .where((p) => !widget.hidden.contains(p))
+              .indexed) ...[
             // Between the sm and smMd steps (owner 2026-11-27).
             if (i > 0) Gap(10.h),
             FadeTransition(
@@ -288,7 +295,11 @@ class PathCard extends StatelessWidget {
               rows: [
                 Padding(
                   padding: EdgeInsets.only(top: Spacing.xs.h),
-                  child: _LineWithReadMore(
+                  child: LineWithReadMore(
+                    lineInLabel: true,
+                    color: colorScheme.onPrimaryContainer.withValues(
+                      alpha: 0.85,
+                    ),
                     line: line,
                     onReadMore: onReadMore,
                   ),
@@ -298,63 +309,6 @@ class PathCard extends StatelessWidget {
               ],
             ),
         ),
-      ),
-    );
-  }
-}
-
-/// The card's line with "Read more" at its end, in the app's green, on the
-/// same line (owner 2026-11-27). The line is already in the card's label,
-/// so a screen reader hears only the "Read more" button here.
-class _LineWithReadMore extends StatefulWidget {
-  const _LineWithReadMore({required this.line, required this.onReadMore});
-
-  final String line;
-  final VoidCallback onReadMore;
-
-  @override
-  State<_LineWithReadMore> createState() => _LineWithReadMoreState();
-}
-
-class _LineWithReadMoreState extends State<_LineWithReadMore> {
-  late final TapGestureRecognizer _tap =
-      TapGestureRecognizer()..onTap = () => widget.onReadMore();
-
-  @override
-  void dispose() {
-    _tap.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    return Semantics(
-      button: true,
-      label: loc.flow_readMore,
-      onTap: widget.onReadMore,
-      excludeSemantics: true,
-      child: Text.rich(
-          TextSpan(
-            text: '${widget.line} ',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onPrimaryContainer.withValues(alpha: 0.85),
-            ),
-            children: [
-              TextSpan(
-                text: loc.flow_readMore,
-                recognizer: _tap,
-                style: TextStyle(
-                  color: colorScheme.primary,
-                  fontWeight: FontWeight.w600,
-                  decoration: TextDecoration.underline,
-                  decorationColor: colorScheme.primary,
-                ),
-              ),
-            ],
-          ),
       ),
     );
   }

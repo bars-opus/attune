@@ -6,14 +6,15 @@ import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/this_or_that/data/models/custom_this_or_that_question.dart';
+import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_custom_providers.dart'
     as custom;
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/end_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/question_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/question_source_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/reveal_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/review_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_history_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_create_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_list_screen.dart';
@@ -66,8 +67,9 @@ ThisOrThatSession _finished({
   createdAt: on,
 );
 
-/// A round's reveal: you chose Stay in; the partner, named [partnerName]
-/// (the router's stand-in when no name was found), chose [partner].
+/// A question of the reveal reel: you chose Stay in; the partner, named
+/// [partnerName] (the router's stand-in when no name was found), chose
+/// [partner].
 RevealScreen _reveal({required String partner, String partnerName = 'Ama'}) =>
     RevealScreen(
   questionText: 'Friday night: stay in or go out?',
@@ -81,10 +83,36 @@ RevealScreen _reveal({required String partner, String partnerName = 'Ama'}) =>
   roundNumber: 3,
   totalRounds: 10,
   isMatch: partner == 'a',
-  hasPrevious: true,
-  onPrevious: () {},
+  matchesSoFar: partner == 'a' ? 2 : 1,
+  nextLabel: 'Next answer',
+  onSkip: () {},
   onNext: () {},
 );
+
+/// Ten questions, every one picked: the review before locking in.
+final List<GameRound> _reviewRounds = [
+  for (final (i, q) in const [
+    ('Friday night: stay in or go out?', 'Stay in', 'Go out'),
+    ('Coffee or tea?', 'Coffee', 'Tea'),
+    ('Beach or mountains?', 'Beach', 'Mountains'),
+    ('Sunrise or sunset?', 'Sunrise', 'Sunset'),
+    ('Text or call?', 'Text', 'Call'),
+    ('Cook or order in?', 'Cook', 'Order in'),
+    ('Plan it or wing it?', 'Plan it', 'Wing it'),
+    ('Books or films?', 'Books', 'Films'),
+    ('City or countryside?', 'City', 'Countryside'),
+    ('Early bird or night owl?', 'Early bird', 'Night owl'),
+  ].indexed)
+    GameRound(
+      id: 'r${i + 1}',
+      sessionId: 'session-1',
+      roundNumber: i + 1,
+      questionText: q.$1,
+      optionA: q.$2,
+      optionB: q.$3,
+      bothAnswered: false,
+    ),
+];
 
 /// The end of a game with the partner named [partnerName] (null: no name
 /// found): [matches] of 10, and the round worth talking about.
@@ -111,8 +139,8 @@ ShellScreen _end({required int matches, String? partnerName = 'Ama'}) => (
 );
 
 /// The screens moved onto the shell that have pictures: the question deck
-/// list, the write-a-question form, past games, the next-card chooser, the
-/// invitation decision, waiting for the partner, the reveal on a match
+/// list, the write-a-question form, past games, the review before locking
+/// in, the invitation decision, waiting for the partner, the reveal on a match
 /// and on a difference, and the end on a high score and a low one. The
 /// reveal's burst and the end's tiles are animations; these are the
 /// settled screens, under reduced motion.
@@ -171,25 +199,19 @@ Map<String, ShellScreen> thisOrThatShellScreens({
         ],
     then: null,
   ),
-  'next_card': (
+  'review': (
     build:
-        () => QuestionSourceScreen(
-          sessionId: 'session-1',
-          nextRound: 4,
+        () => ThisOrThatReviewScreen(
+          rounds: _reviewRounds,
+          picks: {
+            for (final (i, round) in _reviewRounds.indexed)
+              round.id: i.isEven ? 'a' : 'b',
+          },
+          onEdit: (_) {},
+          onLockIn: () async {},
           totalRounds: 10,
-          isChooser: true,
-          chooserName: 'You',
-          currentUserId: 'user-a',
-          partnerUserId: 'user-b',
-          partnerName: partnerName ?? 'Partner',
         ),
-    overrides:
-        () => [
-          thisOrThatRepositoryProvider.overrideWithValue(
-            MockThisOrThatRepository(),
-          ),
-          currentUserIdProvider.overrideWithValue('user-a'),
-        ],
+    overrides: () => const [],
     then: null,
   ),
   'invitation': (
@@ -221,18 +243,7 @@ Map<String, ShellScreen> thisOrThatShellScreens({
     build:
         () => WaitingScreen(
           sessionId: 'session-1',
-          roundId: 'round-3',
-          questionText: 'Friday night: stay in or go out?',
-          userChoice: 'a',
-          userChoiceText: 'Stay in',
-          userChoiceEmoji: '🛋️',
-          optionA: 'Stay in',
-          optionB: 'Go out',
-          emojiA: '🛋️',
-          emojiB: '✨',
-          roundNumber: 3,
           totalRounds: 10,
-          isPartnerA: true,
           partnerName: partnerName ?? 'Partner',
         ),
     overrides:
@@ -278,8 +289,11 @@ thisOrThatQuestionScreens({String? partnerName = 'Ama'}) {
           roundNumber: 3,
           totalRounds: 10,
           tone: 'playful',
-          isPartnerA: true,
           partnerName: partnerName ?? 'Partner',
+          picked: null,
+          onPick: (_) {},
+          onPrevious: () {},
+          partnerLockedIn: false,
         ),
     overrides: () {
       final repository = MockThisOrThatRepository();

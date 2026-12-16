@@ -2,11 +2,13 @@
 /// the app's model style. JSON shapes: migrations 20261012200200..0400.
 library;
 
+import 'package:attune/core/contacts/contact_card.dart';
+
 import '../domain/planning_item_details.dart';
 
 enum PlanningBlockType {
   text, checklist, date, table, photo, link, place, expenses, budget,
-  datePoll, countdown, progress, dualClock, wishlist, pickList, unsupported
+  datePoll, countdown, progress, dualClock, wishlist, pickList, contacts, unsupported
 }
 
 PlanningBlockType planningBlockTypeFromWire(String wire) => switch (wire) {
@@ -25,6 +27,7 @@ PlanningBlockType planningBlockTypeFromWire(String wire) => switch (wire) {
       'dual_clock' => PlanningBlockType.dualClock,
       'wishlist' => PlanningBlockType.wishlist,
       'pick_list' => PlanningBlockType.pickList,
+      'contacts' => PlanningBlockType.contacts,
       _ => PlanningBlockType.unsupported,
     };
 
@@ -38,8 +41,9 @@ String planningBlockTypeToWire(PlanningBlockType type) => switch (type) {
 
 /// A table column's value type; cells are validated per type by the server.
 /// [person]: one of the couple, by member id. [choice] (Round 6): one of
-/// the column's [PlanningTableColumn.options].
-enum PlanningColumnType { text, number, money, date, check, person, choice }
+/// the column's [PlanningTableColumn.options]. [contact] (Contacts phase 3):
+/// a contact card (public.contact_card_ok), shown by name.
+enum PlanningColumnType { text, number, money, date, check, person, choice, contact }
 
 class PlanningTableColumn {
   const PlanningTableColumn({
@@ -475,6 +479,7 @@ class PlanningItem {
     this.likedByMe = false,
     this.matched = false,
     this.matchedAt,
+    this.contact,
   });
 
   final String id;
@@ -556,6 +561,10 @@ class PlanningItem {
   final bool matched;
   final DateTime? matchedAt;
 
+  /// A Contacts block's person (Contacts phase 2): name, role, numbers and
+  /// addresses, as public.contact_card_ok allows. Null on every other item.
+  final ContactCard? contact;
+
   bool get isChecked => checkedAt != null;
 
   factory PlanningItem.fromJson(Map<String, dynamic> j) => PlanningItem(
@@ -610,6 +619,7 @@ class PlanningItem {
         likedByMe: j['liked_by_me'] == true,
         matched: j['matched'] == true,
         matchedAt: _ts(j['matched_at']),
+        contact: ContactCard.tryParse(j['contact']),
       );
 
   PlanningItem withVotes(List<String> votes) => PlanningItem(
@@ -621,6 +631,7 @@ class PlanningItem {
         url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
         wishGotSelf: wishGotSelf, topup: topup,
         countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched, matchedAt: matchedAt,
+        contact: contact,
       );
 
   /// This row with a new heart state (Round 6), everything else kept.
@@ -634,6 +645,7 @@ class PlanningItem {
         wishGotSelf: wishGotSelf, topup: topup,
         countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched,
         matchedAt: matched ? matchedAt : null,
+        contact: contact,
       );
 
   PlanningItem copyWith({
@@ -659,6 +671,7 @@ class PlanningItem {
     bool clearGiven = false,
     bool? wishGotSelf,
     int? amountMinor,
+    ContactCard? contact,
   }) =>
       PlanningItem(
         id: id,
@@ -698,6 +711,7 @@ class PlanningItem {
         likedByMe: likedByMe,
         matched: matched,
         matchedAt: matchedAt,
+        contact: contact ?? this.contact,
       );
 }
 

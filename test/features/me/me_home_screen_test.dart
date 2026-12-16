@@ -1,7 +1,11 @@
 // Spec 1 W3b (§3.10, §3.12): the Me home. Your space (Journal, Quizzes,
 // Healing after a breakup or a loss); J1 and its one celebration; J4's
 // More ways to use Attune.
+import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/me/data/journal_reminder_service.dart';
+import 'package:attune/features/me/presentation/widgets/dating_slot.dart';
+import 'package:attune/features/me/presentation/widgets/your_space_section.dart';
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/presentation/screens/me_home_screen.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
@@ -66,7 +70,8 @@ Future<(FlowHarness, FakeHomeStateGateway)> _pump(
 void main() {
   testWidgets('Just for me: your space, no Dating slot', (tester) async {
     await _pump(tester, homeJson(path: 'just_me', datingEnabled: true));
-    expect(find.text('Your space'), findsOneWidget);
+    // No title at the top (owner 2026-12-15).
+    expect(find.text('Your space'), findsNothing);
     for (final row in ['Journal', 'Quizzes', 'Healing']) {
       expect(find.text(row, skipOffstage: false), findsOneWidget);
     }
@@ -88,13 +93,34 @@ void main() {
     expect(tester.getTopLeft(j3).dy, lessThan(tester.getTopLeft(j4).dy));
   });
 
+  testWidgets('Dating: the same room above the Personal journal card as below it (owner '
+      '2026-12-16)', (tester) async {
+    await _pump(
+      tester,
+      homeJson(path: 'dating', datingEnabled: true),
+      first: (hasNote: false, hasQuiz: false),
+    );
+    final dating = tester.getRect(find.byType(DatingSlot, skipOffstage: false));
+    final card = tester.getRect(
+      find.ancestor(
+        of: find.text('Personal journal', skipOffstage: false),
+        matching: find.byType(CardInkWell),
+      ),
+    );
+    // The same room above it as below it (owner 2026-12-16).
+    final below = tester.getRect(
+      find.byType(YourSpaceSection, skipOffstage: false),
+    );
+    expect(card.top - dating.bottom, moreOrLessEquals(below.top - card.bottom));
+  });
+
   testWidgets('J1: "Start here" before any note or quiz', (tester) async {
     final (h, _) = await _pump(
       tester,
       homeJson(path: 'just_me'),
       first: (hasNote: false, hasQuiz: false),
     );
-    expect(find.text('Start here'), findsOneWidget);
+    expect(find.text('Personal journal'), findsOneWidget);
     expect(find.text('Write your first note'), findsOneWidget);
     expect(
       find.text('Take a 3-minute look at how you connect'),
@@ -122,11 +148,13 @@ void main() {
       prefsValues: {'attune.flow.$_uid.first_action': 'celebrated'},
     );
     expect(find.text('Saved, just for you.'), findsNothing);
-    expect(find.text('Start here'), findsNothing);
+    expect(find.text('Personal journal'), findsNothing);
   });
 
-  testWidgets('J4: More ways offers the other two paths', (tester) async {
-    final (_, gateway) = await _pump(tester, homeJson(path: 'just_me'));
+  // Owner 2026-12-16: one screen for this, Settings' How you use Attune,
+  // not a second sheet.
+  testWidgets('J4: More ways opens How you use Attune', (tester) async {
+    await _pump(tester, homeJson(path: 'just_me'));
     await tester.scrollUntilVisible(
       find.text('More ways to use Attune'),
       200,
@@ -134,16 +162,7 @@ void main() {
     );
     await tapInReach(tester, find.text('More ways to use Attune'));
     await tester.pumpAndSettle();
-    expect(find.text('Invite a partner'), findsOneWidget);
-    expect(find.text('To meet someone'), findsOneWidget);
-    expect(find.text('Just for me'), findsNothing);
-    gateway.state = homeJson(path: 'dating');
-    await tester.tap(find.text('To meet someone'));
-    await tester.pumpAndSettle();
-    expect(gateway.calls.firstWhere((c) => c.$1 == 'set_my_path').$2, {
-      'p_path': 'dating',
-      'p_confirmed': false,
-    });
+    expect(find.text('at /settings/how-you-use-attune'), findsOneWidget);
   });
 
   testWidgets('meets the tap-target, label and contrast guidelines', (

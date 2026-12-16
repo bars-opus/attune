@@ -9,8 +9,10 @@
 //   4. the big heart beats three times (a heartbeat's double thump) and
 //      rests, while the days together count up inside it.
 //
-// Tapping the heart plays it again, with a firm haptic (only a tap has
-// one). A soft chime plays as the hearts burst and rise, each play.
+// Tapping the heart plays only the hearts coming out (owner 2026-12-12):
+// the big heart stays, gives a little squeeze, the ring bursts and the
+// hearts float up, then the beats; a firm haptic (only a tap has one).
+// A soft chime plays as the hearts burst and rise, each play.
 // Reduce motion: the big heart and the count, still, at once, silent.
 // Moments, not loops: nothing runs once it rests.
 import 'dart:math' as math;
@@ -71,6 +73,9 @@ class _TogetherHeartsHeroState extends ConsumerState<TogetherHeartsHero>
   bool _merged = false;
   int _playsLeft = 0;
 
+  /// A tap's play: from the merge, the big heart never leaving.
+  bool _tapPlay = false;
+
   @override
   void initState() {
     super.initState();
@@ -88,6 +93,7 @@ class _TogetherHeartsHeroState extends ConsumerState<TogetherHeartsHero>
     // rests on its last frame.
     _play.addStatusListener((status) {
       if (status == AnimationStatus.completed && --_playsLeft > 0) {
+        _tapPlay = false;
         _play.forward(from: 0);
       }
     });
@@ -118,7 +124,11 @@ class _TogetherHeartsHeroState extends ConsumerState<TogetherHeartsHero>
     // A firm tap you can feel (owner 2026-12-08: haptic only on a tap).
     ref.read(hapticsProvider).medium();
     _playsLeft = 1;
-    _play.forward(from: 0);
+    // Straight to the hearts coming out: the chime with them, now.
+    ref.read(soundServiceProvider).play(AppSound.togetherHearts);
+    _merged = true;
+    _tapPlay = true;
+    _play.forward(from: _Phase.merge);
   }
 
   @override
@@ -145,8 +155,12 @@ class _TogetherHeartsHeroState extends ConsumerState<TogetherHeartsHero>
             animation: _play,
             builder: (context, _) {
               final t = _play.value;
-              final heart = _Phase.heartScale(t);
-              final shown = (widget.days * _Phase.countProgress(t)).round();
+              final heart =
+                  _tapPlay ? _Phase.tapScale(t) : _Phase.heartScale(t);
+              final shown =
+                  _tapPlay
+                      ? widget.days
+                      : (widget.days * _Phase.countProgress(t)).round();
               return Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.center,
@@ -182,6 +196,7 @@ class _TogetherHeartsHeroState extends ConsumerState<TogetherHeartsHero>
                       ),
                     ),
                   Transform.scale(
+                    key: const ValueKey('together-heart-scale'),
                     scale: heart,
                     child: SizedBox(
                       width: widget.size,
@@ -261,6 +276,17 @@ abstract final class _Phase {
     }
 
     return 1 + bump(0.18, 0.16, 0.09) + bump(0.48, 0.14, 0.05);
+  }
+
+  /// A tap's play: the big heart stays, with a soft squeeze as the hearts
+  /// burst out, then the same beats.
+  static double tapScale(double t) {
+    if (t < merge) return 1;
+    if (t < popped) {
+      final p = (t - merge) / (popped - merge);
+      return 1 + 0.08 * math.sin(p * math.pi);
+    }
+    return heartScale(t);
   }
 
   /// How far the count has run: from the pop to most of the way through.

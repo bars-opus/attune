@@ -25,6 +25,16 @@ void main() {
     expect(home.moments, {WipeMoment.signOut});
   });
 
+  // Contacts final review M-3: "Save to my contacts" .vcf files (a third
+  // party's numbers) left in the temp folder go at sign-out.
+  test('sign-out clears the contact .vcf temp folder', () {
+    final registry = DeviceWipeRegistry();
+    registerDeviceWipes(registry);
+    final entry = registry.entries.where((e) => e.id == 'contacts.vcf_files');
+    expect(entry, hasLength(1));
+    expect(entry.single.moments, contains(WipeMoment.signOut));
+  });
+
   test(
     'sign-out removes every account\'s home-state cache and nothing else',
     () async {

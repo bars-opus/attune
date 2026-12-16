@@ -17,6 +17,8 @@ const planningBlockTools = <(PlanningBlockType, IconData, String)>[
   (PlanningBlockType.countdown, Icons.hourglass_bottom_rounded, 'Countdown'),
   (PlanningBlockType.progress, Icons.trending_up_rounded, 'Progress'),
   (PlanningBlockType.dualClock, Icons.schedule_rounded, 'Dual clock'),
+  // Contacts phase 2: who to call for this plan.
+  (PlanningBlockType.contacts, Icons.contact_phone_outlined, 'Contacts'),
 ];
 
 /// The Wishlist block (Round 2): offered by Insert only with

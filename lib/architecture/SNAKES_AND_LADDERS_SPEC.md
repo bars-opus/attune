@@ -203,6 +203,23 @@ coin flip would be the opposite of cooling off.
 - Two tokens, distinguished as Paint Ball distinguishes rows: yours in the
   mint green, theirs in red.
 - The die is the only control. Tapping it is the whole game.
+- **As built (owner 2026-12-14): the die is pulled, not tapped.** It is a
+  3D die that sits right under the board, with the readouts and the turn
+  lines under it, so a pull has room below. A finger draws it down against
+  a band that resists more the further it goes (a full pull is 1.5 die
+  widths of finger travel; a haptic tick at each eighth); letting go throws
+  it. How far it was pulled sets how much it tumbles (0.6 s for the
+  shortest pull, 1.3 s for a full one, faster spin the harder the pull),
+  about an axis drawn at random. It never sets the number: the die is
+  still the server's (§5.3), and the die turns down to the server's face
+  once the reply is in. A tap only dips the die to show the pull. A screen
+  reader's activation rolls at a half pull, and under Reduce Motion a tap
+  rolls, as before.
+- **As built (owner 2026-12-14): the board lands when the game opens**
+  (2.6 s; a tap skips it; none under Reduce Motion): the frame, the lines
+  ruling themselves, the numbers counting in, the ladders growing, then
+  each snake crawling in from the bottom edge along a winding track, its
+  body following its head.
 - Position readouts under the board, because a token on a 10×10 grid on a
   phone is small and "where am I" should never require squinting.
 
@@ -222,10 +239,10 @@ Who arrived, and `Play again`. Nothing else.
 
 | Beat | Motion | Sound |
 |---|---|---|
-| Die roll | Tumble, ~700ms, settling on the face | `game_dice` |
-| Token walk | Cell by cell, ~90ms per cell | `game_step` per cell |
-| Ladder | Token rises along the ladder line | `game_ladder` (rising) |
-| Snake | Token slides down the snake's curve | `game_snake` (falling) |
+| Die roll | 3D tumble, 600–1300ms by how far the die was pulled, settling on the face | `game_dice` |
+| Token walk | Cell by cell, 220ms per cell: a beat on the square, then a hop to the next (as built, owner 2026-12-14) | `game_step` per cell |
+| Ladder | Token climbs the ladder line rung by rung; 520–1600ms by its length | `game_ladder` (rising) |
+| Snake | Token slides through the snake along its body, head to tail, slow at first and smaller while inside; 520–1600ms by its length | `game_snake` (falling) |
 | Exact-finish bounce | Walk to 100, pause, walk back | `game_step` |
 | Arrival | Token settles on 100 | `game_complete` (existing) |
 

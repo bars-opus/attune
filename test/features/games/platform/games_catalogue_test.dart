@@ -6,7 +6,7 @@ import 'package:attune/features/games/presentation/providers/games_hub_providers
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('the five launch games, in order', () {
+  test('the seven launch games, in order, pool last', () {
     final registry = GameRegistry(gameCatalogue);
     expect(registry.launch.map((g) => g.gameType), [
       'this_or_that',
@@ -14,6 +14,8 @@ void main() {
       '36_questions',
       'word_hunt',
       'snakes_and_ladders',
+      'chess',
+      'pool',
     ]);
   });
 
@@ -30,7 +32,7 @@ void main() {
 
   test('every launch game can be opened', () {
     final launch = GameRegistry(gameCatalogue).launch;
-    expect(launch, hasLength(5));
+    expect(launch, hasLength(7));
     for (final game in launch) {
       expect(game.controller, isNotNull, reason: game.gameType);
     }
@@ -55,7 +57,8 @@ void main() {
     expect(comingSoon, isNotEmpty);
 
     final launchColours = launch.map((g) => g.theme.primary).toList();
-    // Five games, five colours, each one of the tested launch colours.
+    // Seven games, seven colours, each one of the tested launch colours.
+
     expect(launchColours.toSet(), hasLength(launch.length));
     expect(launchColours.toSet(), GameColors.all.toSet());
 

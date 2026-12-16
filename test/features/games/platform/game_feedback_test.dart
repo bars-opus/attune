@@ -62,7 +62,7 @@ void main() {
     }
   });
 
-  test('every event plays its sound and one tap you can feel', () async {
+  test('every event plays its sound, and all but the pen one tap you can feel', () async {
     final c = await container();
     final feedback = c.read(gameFeedbackProvider);
 
@@ -73,7 +73,9 @@ void main() {
     expect(sound.played, [
       for (final event in GameEvent.values) GameFeedback.sounds[event],
     ]);
-    expect(hapticTotal(), GameEvent.values.length);
+    // All but the pen writing, which repeats while it writes, and a pool
+    // ball reaching a cushion: heard only.
+    expect(hapticTotal(), GameEvent.values.length - 2);
   });
 
   test('bigger moments tap harder', () async {
@@ -141,6 +143,23 @@ void main() {
     ]);
   });
 
+  test('the envelope\'s sounds, and the pen\'s, are in the app', () {
+    for (final clip in [
+      'game_envelope_open.wav',
+      'game_paper_slide.wav',
+      'game_paper_unfold.wav',
+      'game_pen_write.wav',
+      'game_paper_crumple.wav',
+      'game_word_wrong.wav',
+      'game_word_found.wav',
+    ]) {
+      final file = File('assets/sounds/$clip');
+      expect(file.existsSync(), isTrue, reason: clip);
+      // A clip, not an empty header.
+      expect(file.lengthSync(), greaterThan(4000), reason: clip);
+    }
+  });
+
   test('every event keeps the sound and the tap it had', () async {
     // The whole map, pinned: four events were added for Snakes and Ladders,
     // and no event that was there before them changed its clip or its tap.
@@ -160,6 +179,32 @@ void main() {
       GameEvent.step: (AppSound.gameStep, 'selection'),
       GameEvent.climb: (AppSound.gameLadder, 'light'),
       GameEvent.slide: (AppSound.gameSnake, 'medium'),
+      // Truth or Dare's envelope opening (owner 2026-12-13).
+      GameEvent.unseal: (AppSound.gameEnvelopeOpen, 'light'),
+      GameEvent.paperOut: (AppSound.gamePaperSlide, 'selection'),
+      GameEvent.unfold: (AppSound.gamePaperUnfold, 'light'),
+      // The answer written out on the result's paper: heard, not felt
+      // (it repeats while the pen moves).
+      GameEvent.write: (AppSound.gamePenWrite, 'none'),
+      // The result's paper balled up and thrown out on Next round.
+      GameEvent.crumple: (AppSound.gamePaperCrumple, 'light'),
+      // Word Hunt: a wrong word shakes its head, a found word hops
+      // (owner 2026-12-14).
+      GameEvent.wrong: (AppSound.gameWordWrong, 'medium'),
+      GameEvent.found: (AppSound.gameWordFound, 'medium'),
+      // Chess: a move knocks, a capture knocks twice and lands harder,
+      // castling knocks twice evenly, check rings (2026-12-14 plan).
+      GameEvent.pieceMove: (AppSound.gameChessMove, 'light'),
+      GameEvent.capture: (AppSound.gameChessCapture, 'medium'),
+      GameEvent.castle: (AppSound.gameChessCastle, 'light'),
+      GameEvent.check: (AppSound.gameChessCheck, 'medium'),
+      // Pool (Spec §9): the cue's tap, a ball's click soft and hard, a
+      // cushion (heard only), a ball dropping into a pocket.
+      GameEvent.cueStrike: (AppSound.gamePoolCue, 'light'),
+      GameEvent.ballClick: (AppSound.gamePoolClickSoft, 'light'),
+      GameEvent.ballClickHard: (AppSound.gamePoolClickHard, 'light'),
+      GameEvent.railHit: (AppSound.gamePoolRail, 'none'),
+      GameEvent.pocketDrop: (AppSound.gamePoolPocket, 'medium'),
     };
     expect(expected.keys.toSet(), GameEvent.values.toSet());
     expect(GameFeedback.sounds, {
@@ -180,9 +225,46 @@ void main() {
       expect(felt, switch (tap) {
         'selection' => (1, 0, 0),
         'light' => (0, 1, 0),
+        'none' => (0, 0, 0),
         _ => (0, 0, 1),
       }, reason: '$event');
     }
+  });
+
+  test('a chess move, a capture, castling and check each have their own '
+      'clip', () {
+    expect(GameFeedback.sounds[GameEvent.pieceMove], AppSound.gameChessMove);
+    expect(GameFeedback.sounds[GameEvent.capture], AppSound.gameChessCapture);
+    expect(GameFeedback.sounds[GameEvent.castle], AppSound.gameChessCastle);
+    expect(GameFeedback.sounds[GameEvent.check], AppSound.gameChessCheck);
+  });
+
+  test('chess with Sound off plays nothing, with Vibration off taps nothing',
+      () async {
+    const chess = [
+      GameEvent.pieceMove,
+      GameEvent.capture,
+      GameEvent.castle,
+      GameEvent.check,
+    ];
+    final quiet = await container({GamePrefsNotifier.soundKey: false});
+    for (final event in chess) {
+      quiet.read(gameFeedbackProvider).fire(event);
+    }
+    expect(sound.played, isEmpty);
+    expect(hapticTotal(), 4);
+
+    final still = await container({GamePrefsNotifier.hapticsKey: false});
+    for (final event in chess) {
+      still.read(gameFeedbackProvider).fire(event);
+    }
+    expect(sound.played, [
+      AppSound.gameChessMove,
+      AppSound.gameChessCapture,
+      AppSound.gameChessCastle,
+      AppSound.gameChessCheck,
+    ]);
+    expect(hapticTotal(), 0);
   });
 
   test('sound off silences the clips but keeps the vibration', () async {
@@ -236,5 +318,28 @@ void main() {
     final on = await container();
     on.read(gameFeedbackProvider).tick();
     expect(haptics.selectionCount, 1);
+  });
+
+  test('play is heard and not felt; buzz is felt and not heard; each follows '
+      'its switch', () async {
+    final c = await container();
+    final feedback = c.read(gameFeedbackProvider);
+    feedback.play(GameEvent.pocketDrop);
+    expect(sound.played, [AppSound.gamePoolPocket]);
+    expect(hapticTotal(), 0);
+    feedback.buzz();
+    feedback.buzz(medium: true);
+    expect((haptics.lightCount, haptics.mediumCount), (1, 1));
+    expect(sound.played, [AppSound.gamePoolPocket]);
+
+    final quiet = await container({
+      GamePrefsNotifier.soundKey: false,
+      GamePrefsNotifier.hapticsKey: false,
+    });
+    quiet.read(gameFeedbackProvider)
+      ..play(GameEvent.pocketDrop)
+      ..buzz(medium: true);
+    expect(sound.played, isEmpty);
+    expect(hapticTotal(), 0);
   });
 }

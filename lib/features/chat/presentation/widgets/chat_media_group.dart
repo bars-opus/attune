@@ -1,11 +1,10 @@
 import 'dart:io';
 
-import 'package:attune/core/ui/motion/shimmer.dart';
 import 'package:attune/core/widgets/media/stacked_media_cards.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/presentation/widgets/message_status_rule.dart';
-import 'package:attune/features/chat/presentation/widgets/resolved_media_url.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -34,15 +33,32 @@ class ChatMediaRunLayout {
         continue;
       }
 
+      // A caption belongs to the pick it was sent with (owner 2026-12-11:
+      // four photos and a caption are one album with the caption under
+      // it). So one captioned item may join, and only when every item in
+      // the run was sent close together; uncaptioned runs keep the
+      // same-day rule.
+      var hasCaption = _hasCaption(first);
+      var allClose = true;
       var end = index + 1;
       while (end < messages.length) {
         final older = messages[end];
         if (!_canJoinMediaRun(older) ||
             older.senderId != first.senderId ||
-            older.mediaType != first.mediaType ||
+            // Photos and videos share an album, as on WhatsApp (owner
+            // 2026-12-11: picked together, sent together).
             !_sameLocalDay(first.createdAt, older.createdAt)) {
           break;
         }
+        final olderCaptioned = _hasCaption(older);
+        if (olderCaptioned && hasCaption) break;
+        final close =
+            allClose &&
+            messages[end - 1].createdAt.difference(older.createdAt).abs() <=
+                captionedAlbumGap;
+        if ((hasCaption || olderCaptioned) && !close) break;
+        hasCaption = hasCaption || olderCaptioned;
+        allClose = close;
         end++;
       }
 
@@ -59,13 +75,28 @@ class ChatMediaRunLayout {
   }
 }
 
+/// How far apart two items of a captioned album may land. They are sent
+/// together, but each is stamped when its upload finishes.
+const captionedAlbumGap = Duration(minutes: 5);
+
+bool _hasCaption(Message message) => message.content.trim().isNotEmpty;
+
+/// The album's caption, carried by at most one of its items.
+Message? mediaRunCaption(List<Message> run) {
+  for (final message in run) {
+    if (_hasCaption(message)) return message;
+  }
+  return null;
+}
+
 bool _canJoinMediaRun(Message message) {
   final isRegularMedia =
       message.hasImage || (message.hasVideo && !message.isViewOnce);
   return isRegularMedia &&
       !message.isDeleted &&
       !message.isSystemNotice &&
-      message.content.trim().isEmpty &&
+      // A caption only on a photo: video rows carry none of their own.
+      (message.hasImage || !_hasCaption(message)) &&
       message.replyToMessageId == null &&
       message.reactions.isEmpty;
 }
@@ -244,41 +275,34 @@ class _MediaPoster extends StatelessWidget {
       mediaHeight: message.mediaHeight,
     );
 
-    if (localPath != null) {
-      return Image(
-        image: ResizeImage(
-          FileImage(File(localPath)),
-          width: decode.width,
-          height: decode.height,
-        ),
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => const _PosterFallback(),
-      );
-    }
-
-    return ResolvedMediaUrl(
-      signedMediaUrl: signedUrl,
+    // From this phone first, so a picture already here paints on its
+    // first frame with no link to sign (owner 2026-12-12).
+    return ChatCachedPicture(
       mediaKey: mediaKey,
-      loading: const Shimmer(sweeps: null, child: _PosterFallback()),
+      localPath: localPath,
+      signedUrl: signedUrl,
+      decodeWidth: decode.width,
+      decodeHeight: decode.height,
+      placeholder: ChatBlurPlaceholder(
+        blurHash: message.mediaBlurhash,
+        fallback: const _PosterLoading(),
+      ),
       error: const _PosterFallback(),
       // A broken video poster still opens the video on tap, as in the
       // single-video bubble; a broken photo is the retry button.
       retryOnTap: !message.hasVideo,
-      retryLabel: "Photo didn't load. Tap to retry",
-      builder:
-          (context, url) => CachedNetworkImage(
-            imageUrl: url,
-            cacheKey: mediaKey,
-            // In-memory decode only; the viewer shares the disk entry.
-            memCacheWidth: decode.width,
-            memCacheHeight: decode.height,
-            fit: BoxFit.cover,
-            fadeInDuration: const Duration(milliseconds: 150),
-            placeholder:
-                (_, __) =>
-                    const Shimmer(sweeps: null, child: _PosterFallback()),
-            errorWidget: (_, __, ___) => const _PosterFallback(),
-          ),
+    );
+  }
+}
+
+/// The calm fill while a tile's picture loads — no shimmer sweep.
+class _PosterLoading extends StatelessWidget {
+  const _PosterLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
     );
   }
 }

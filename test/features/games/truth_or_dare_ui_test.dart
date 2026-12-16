@@ -77,7 +77,7 @@ void main() {
 
   group('write path', () {
     test('no screen writes an answer column directly', () {
-      // THE BUG THIS GUARDS. Both reveal screens updated the round row
+      // THE BUG THIS GUARDS. Both old reveal screens updated the round row
       // from the client and set the PARTNER's answer column to a
       // '__revealed__' sentinel -- so whoever answered second destroyed
       // what the first person had said, in a game whose whole point is
@@ -96,7 +96,7 @@ void main() {
         isTrue,
         reason: '$callsPath does not submit through the server-side RPC',
       );
-      // Its one write to a round row is the swap's, which sets no answer.
+      // It writes no answer column.
       expect(
         RegExp(r"'answer_[ab]'").hasMatch(calls),
         isFalse,
@@ -104,9 +104,7 @@ void main() {
       );
       for (final path in [
         'lib/features/games/truth_or_dare/presentation/screens/'
-            'truth_reveal_screen.dart',
-        'lib/features/games/truth_or_dare/presentation/screens/'
-            'dare_reveal_screen.dart',
+            'truth_or_dare_player_turn_screen.dart',
       ]) {
         final source = File(path).readAsStringSync();
 

@@ -2525,6 +2525,24 @@ Deno.test({
       true,
       "an explicit boolean true must enable the capability",
     );
+
+    // Production PostgREST answers a RETURNS boolean RPC with the bare
+    // value, not [{ fn: value }]. Reading only the wrapped shape refused
+    // every session with FEATURE_DISABLED on hosted (2026-12-15).
+    const bare = await checkEligibility(
+      withFlagResponse({ data: true, error: null }),
+      USER_C1_A,
+      REL_C1,
+      ["ai_sessions_private_enabled"] as never,
+    );
+    assertEquals(bare.ok, true, "the bare true PostgREST sends must enable");
+    const bareFalse = await checkEligibility(
+      withFlagResponse({ data: false, error: null }),
+      USER_C1_A,
+      REL_C1,
+      ["ai_sessions_private_enabled"] as never,
+    );
+    assertEquals(bareFalse.ok, false, "a bare false stays off");
   },
 });
 

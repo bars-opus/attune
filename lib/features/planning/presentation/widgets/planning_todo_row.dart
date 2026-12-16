@@ -10,6 +10,7 @@ import '../../data/planning_models.dart';
 import '../../domain/planning_todos.dart';
 import '../planning_ui.dart';
 import '../screens/planning_entry_screen.dart';
+import 'planning_contact_widgets.dart';
 import 'planning_entry_actions.dart';
 import 'planning_item_meta.dart';
 
@@ -418,6 +419,16 @@ class PlanningTodoRow extends StatelessWidget {
                         ),
                       ),
             ),
+            // Contacts phase 3: call the to-do's contact in one tap, its
+            // own button outside the row's merged node.
+            if (!bill &&
+                !ticked &&
+                todo.item != null &&
+                PlanningContactCallButton.shows(todo.item!))
+              PlanningContactCallButton(
+                key: ValueKey('planning-todo-call-${todo.id}'),
+                card: todo.item!.details.contact,
+              ),
           ],
         ),
         // Outside the row's one merged node: Accept and Hand back stay

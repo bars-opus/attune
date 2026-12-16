@@ -41,8 +41,6 @@ abstract final class TextScalePolicy {
     '/thirtySix',
     '/truthOrDare',
     '/customTruthOrDare',
-    '/truthReveal',
-    '/dareReveal',
     '/thisOrThat',
     '/customQuestion',
     '/mirrorGame',

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:attune/features/chat/domain/services/chat_blurhash.dart';
 import 'package:attune/features/chat/data/cache/chat_cache_service.dart';
 import 'package:attune/features/chat/data/cache/pending_send.dart';
 import 'package:attune/features/chat/data/repositories/chat_media_uploader.dart';
@@ -151,6 +152,34 @@ void main() {
       raw: raw.path,
     );
   }
+
+  test('a photo carries its preview code (owner 2026-12-12)', () async {
+    final repo = _FileReadingRepository();
+    final b = await boot(repo);
+
+    await b.controller.sendImageMessage(localPath: b.raw);
+    await settle();
+
+    expect(repo.sentBlurhashes, hasLength(1));
+    expect(ChatBlurhash.isValid(repo.sentBlurhashes.single ?? ''), isTrue);
+  });
+
+  test('the preview code is made once, at preparation, and kept with the '
+      'queued row for the retry (review 2026-12-12)', () async {
+    final repo = _FileReadingRepository();
+    // Call 2 is the image's upload: offline the first time.
+    repo.mediaCallFailures[2] = const SocketException('offline');
+    final b = await boot(repo);
+
+    await b.controller.sendImageMessage(localPath: b.raw);
+    await settle();
+
+    final row = (await b.container.outbox()).single;
+    expect(ChatBlurhash.isValid(row.mediaBlurhash ?? ''), isTrue);
+    await b.controller.flushOutbox(force: true);
+    await settle();
+    expect(repo.sentBlurhashes.single, row.mediaBlurhash);
+  });
 
   test('a prepared photo survives a temp-dir wipe and still uploads', () async {
     final repo = _FileReadingRepository();

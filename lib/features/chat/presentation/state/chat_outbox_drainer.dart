@@ -21,6 +21,12 @@ import 'package:supabase_flutter/supabase_flutter.dart' show User;
 /// that has waiting rows (or lands on the one already running — the family
 /// keys on the relationship), flushes it, and releases it so it is evicted
 /// on the usual keep-alive. Warmed once from App.initState.
+///
+/// On the same two signals the conversations list refetches (2026-12-15):
+/// they are the only ones that say "this phone may have missed something"
+/// before the realtime socket has noticed, and the list used to wait for
+/// the socket — 25 to 45 seconds after a resume whose socket had died in
+/// the background, with the preview and unread count stale meanwhile.
 final chatOutboxDrainerProvider = Provider<ChatOutboxDrainer>((ref) {
   final drainer = ChatOutboxDrainer(ref);
   ref.onDispose(drainer.dispose);
@@ -29,9 +35,15 @@ final chatOutboxDrainerProvider = Provider<ChatOutboxDrainer>((ref) {
 
 class ChatOutboxDrainer {
   ChatOutboxDrainer(this._ref) {
-    _lifecycle = AppLifecycleListener(onResume: () => unawaited(drain()));
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        _refreshConversations();
+        unawaited(drain());
+      },
+    );
     _ref.listen<AsyncValue<bool>>(chatConnectivityProvider, (previous, next) {
       if (previous?.valueOrNull == false && next.valueOrNull == true) {
+        _refreshConversations();
         unawaited(drain());
       }
     });
@@ -53,6 +65,20 @@ class ChatOutboxDrainer {
   /// The pass running now, and the one queued behind it.
   Future<void>? _running;
   Future<void>? _queued;
+
+  /// Asks a conversations list that is already built to refetch, inside
+  /// its own coalescing window (a resume's channel rejoin lands in it too).
+  /// A list nobody has built fetches fresh when it is.
+  void _refreshConversations() {
+    if (_disposed) return;
+    try {
+      if (_ref.exists(conversationsProvider)) {
+        _ref.read(conversationsProvider.notifier).refreshSoon();
+      }
+    } catch (error) {
+      ChatLog.e('conversations refresh on resume failed', error);
+    }
+  }
 
   /// One pass over the outbox. A call made while a pass runs joins one
   /// more pass after it (connectivity can return while a resume's pass is

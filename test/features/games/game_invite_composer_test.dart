@@ -291,7 +291,10 @@ void main() {
         'paint_ball': 'Paint Ball',
         'snakes_and_ladders': 'Snakes and Ladders',
         'word_hunt': 'Word Hunt',
+        'chess': 'Chess',
+        'pool': 'Pool',
       };
+
       // The composer only ever stages invitable games, so this covers
       // every game it can show.
       expect(expected.keys.toSet(), kInvitableGameTypes);

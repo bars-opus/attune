@@ -269,5 +269,21 @@ class CouplesJournalDocs implements DocumentationModule {
       category: 'Couples journal',
       order: 3,
     ),
+    FAQModel(
+      id: 'faq_couples_journal_either',
+      question: 'Can either of us change or delete things?',
+      answer:
+          'Yes. Either of you can add, change or delete anything in it, and you both see every change. Nothing in it ranks who did more.',
+      category: 'Couples journal',
+      order: 4,
+    ),
+    FAQModel(
+      id: 'faq_couples_journal_set_aside',
+      question: 'A plan has become a sore point. Can we set it aside?',
+      answer:
+          'Yes. Choose "Put away gently" in the plan\'s menu: it is archived without telling anyone, and Reopen brings it back when you are ready.',
+      category: 'Couples journal',
+      order: 5,
+    ),
   ];
 }

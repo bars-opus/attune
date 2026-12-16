@@ -95,6 +95,8 @@ void main() {
           'journal_offline_search',
           // Subscriptions phase 3: Plans and what Plus adds (seeded off).
           'subscriptions_enabled',
+          // Contacts phase 1: sharing a contact in the chat.
+          'chat_contact_sharing',
         }),
       );
     }

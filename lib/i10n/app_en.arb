@@ -1259,9 +1259,17 @@
   "flow_spaceQuizzesLine": "Short, private, about you",
   "flow_spaceHealing": "Healing",
   "flow_spaceHealingLine": "After a breakup or a loss",
-  "flow_firstStartHere": "Start here",
+  "flow_firstStartHere": "Personal journal",
   "flow_firstWriteNote": "Write your first note",
+  "flow_firstWriteNoteLine": "A private place to put your day and your thoughts into words.",
+  "@flow_firstWriteNoteLine": {
+    "description": "Me home, Personal journal card: the line under \"Write your first note\". Private journal, only the user sees it."
+  },
   "flow_firstQuiz": "Take a 3-minute look at how you connect",
+  "flow_firstQuizLine": "A short, private quiz on how you tend to love and lean on people.",
+  "@flow_firstQuizLine": {
+    "description": "Me home, Personal journal card: the line under the attachment quiz row. The quiz is private."
+  },
   "flow_firstSaved": "Saved, just for you.",
   "flow_moreWays": "More ways to use Attune",
   "flow_moreInvite": "Invite a partner",
@@ -1285,6 +1293,12 @@
   },
 
   "flow_slotDatingTitle": "Dating",
+  "flow_slotReadyToDate": "Ready to\nmeet someone?",
+  "@flow_slotReadyToDate": {
+    "description": "Me home, Dating card heading before Dating is set up. Shown on two lines; keep the line break where it reads naturally."
+  },
+  "flow_slotDatingHow": "Attune introduces you to up to 3 people a day, at a time you choose, and tells you why you two were introduced. There is no swiping and no browsing, and you can only talk when you both say yes.",
+  "@flow_slotDatingHow": {"description": "Dating card, not started: how Dating works, followed by Read more (owner 2026-12-15)."},
   "flow_slotDatingBody": "Up to 3 introductions a day. A match only when you both say yes.",
   "flow_slotSetUp": "Set up Dating",
   "flow_slotNotReady": "Not ready? Use Attune just for me",

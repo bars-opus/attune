@@ -95,6 +95,34 @@ _opens = {
       extra: null,
     ),
   ),
+  ChatGameDestination.chess: (
+    withSession: (
+      name: 'chessGame',
+      path: {'relationshipId': 'r1'},
+      query: {'session': 's1'},
+      extra: null,
+    ),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': 'chess'},
+      query: {},
+      extra: null,
+    ),
+  ),
+  ChatGameDestination.pool: (
+    withSession: (
+      name: 'poolGame',
+      path: {'relationshipId': 'r1'},
+      query: {'session': 's1'},
+      extra: null,
+    ),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': 'pool'},
+      query: {},
+      extra: null,
+    ),
+  ),
   ChatGameDestination.mirror: (
     withSession: (name: 'mirrorGame', path: {}, query: {}, extra: null),
     without: (name: 'mirrorGame', path: {}, query: {}, extra: null),
@@ -154,6 +182,8 @@ const Map<String, IconData> _iconByType = {
   'paint_ball': Icons.sports_esports_outlined,
   'snakes_and_ladders': Icons.casino_outlined,
   'word_hunt': Icons.grid_on_outlined,
+  'chess': Icons.castle_outlined,
+  'pool': Icons.circle_outlined,
 };
 
 /// [opened]'s channels, each named: how a stand-in shows what it received.
@@ -230,6 +260,8 @@ final List<RouteBase> _routes = [
   _standIn('thirtySixSession', '/stand-in/thirty-six-session'),
   _standIn('snakesGame', '/stand-in/snakes/:relationshipId'),
   _standIn('wordHuntGame', '/stand-in/word-hunt/:relationshipId'),
+  _standIn('chessGame', '/stand-in/chess/:relationshipId'),
+  _standIn('poolGame', '/stand-in/pool/:relationshipId'),
   _standIn('mirrorGame', '/stand-in/mirror'),
   _standIn('slidingScaleGame', '/stand-in/sliding-scale'),
   _standIn('scenarioGame', '/stand-in/scenario'),
@@ -335,7 +367,18 @@ void main() {
     }
   });
 
+  test('chess goes to its destination and back', () {
+    expect(chatGameDestinationForType('chess'), ChatGameDestination.chess);
+    expect(chatGameTypeForDestination(ChatGameDestination.chess), 'chess');
+  });
+
+  test('pool goes to its destination and back', () {
+    expect(chatGameDestinationForType('pool'), ChatGameDestination.pool);
+    expect(chatGameTypeForDestination(ChatGameDestination.pool), 'pool');
+  });
+
   test('every game type has the icon it had', () {
+
     final types = [
       for (final destination in ChatGameDestination.values)
         if (chatGameTypeForDestination(destination) case final type?) type,
@@ -491,6 +534,8 @@ void main() {
       'customQuestionCreate',
       'truthOrDareGame',
       'truthOrDareToneSelector',
+      'truthReveal',
+      'dareReveal',
     ];
 
     Map<String, String> registered() {
@@ -567,8 +612,9 @@ void main() {
     test('the doors that stay are still registered', () {
       final routes = registered();
       for (final name in [
-        // The six older 36 Questions doors, its entry, the two reveals and
-        // This or That's own question lists.
+        // The six older 36 Questions doors, its entry and This or That's
+        // own question lists. (Truth or Dare's two reveals went with the
+        // envelope game, 2026-12-13.)
         'thirtySixChapterInvitation',
         'thirtySixChapterIntroduction',
         'thirtySixQuestion',
@@ -576,8 +622,6 @@ void main() {
         'thirtySixWaiting',
         'thirtySixReveal',
         'thirtySixQuestions',
-        'truthReveal',
-        'dareReveal',
         'thisOrThatCustomList',
         'thisOrThatCustomCreate',
       ]) {
@@ -606,7 +650,10 @@ void main() {
           'thirtySixSession',
           'snakesGame',
           'wordHuntGame',
+          'chessGame',
+          'poolGame',
           'mirrorGame',
+
           'slidingScaleGame',
           'scenarioGame',
           'loveMap',
@@ -651,12 +698,9 @@ void main() {
         r'Navigator\s*\.\s*(?:of\([^)]*\)\s*\.\s*)?pushReplacement\(|'
         r'navigator\s*\.\s*pushReplacement\(',
       );
-      // The one replace that stays: a round recap, a pageless route the
-      // session router pushed itself, replaced by the recap before it.
-      const allowed = {
-        'this_or_that_session_router_screen.dart':
-            'await Navigator.of(context).pushReplacement(route);',
-      };
+      // No replace stays: This or That's round recaps, the one pageless
+      // route a router replaced, went with all at once (2026-12-13).
+      const allowed = <String, String>{};
       final found = <String>[];
       final used = <String>{};
       var byName = 0;

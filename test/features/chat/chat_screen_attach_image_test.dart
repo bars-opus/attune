@@ -27,6 +27,16 @@ class _FakePicker extends ChatImagePicker {
 
   @override
   Future<String?> pickFromGallery() => onPick();
+
+  @override
+  Future<ChatMediaPick> pickMediaFromGallery({
+    int limit = ChatImagePicker.maxMediaPick,
+  }) async {
+    final path = await onPick();
+    return ChatMediaPick([
+      if (path != null) ChatPickedMedia(path: path, isVideo: false),
+    ]);
+  }
 }
 
 void main() {
@@ -74,7 +84,7 @@ void main() {
   Future<void> tapPhotos(WidgetTester tester) async {
     await tester.tap(find.byIcon(Icons.attach_file_rounded));
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.tap(find.text('Photos'));
+    await tester.tap(find.text('Photos & videos'));
     await tester.pump(const Duration(milliseconds: 400));
   }
 

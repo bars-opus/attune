@@ -1,0 +1,144 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "Skip to content":
+      - /url: "#"
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - link "Pinterest Home" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - button "Explore" [ref=e33] [cursor=pointer]:
+          - generic "Explore" [ref=e36]
+      - search [ref=e41]:
+        - generic [ref=e43]:
+          - generic:
+            - img "Search icon"
+          - generic [ref=e44]:
+            - combobox "Search" [ref=e45]
+            - generic:
+              - generic:
+                - generic:
+                  - generic: Search for
+                  - generic:
+                    - generic:
+                      - generic: goal app
+                      - generic: digital retail
+                      - generic: mobile ui patterns
+                      - generic: app interface design
+                      - generic: mobile app design inspiration
+                      - generic: goal app
+      - generic [ref=e46]:
+        - button "Log in" [ref=e48] [cursor=pointer]
+        - button "Sign up" [ref=e52] [cursor=pointer]
+        - button "Setting" [ref=e57] [cursor=pointer]
+  - main [ref=e63]:
+    - list [ref=e78]:
+      - listitem [ref=e79]:
+        - generic [ref=e81]:
+          - generic [ref=e87]:
+            - generic [ref=e89]:
+              - generic [ref=e90]: Enam sent you an idea from Pinterest
+              - img "Enam" [ref=e96]:
+                - generic [ref=e97]: E
+            - button "Reply" [ref=e100] [cursor=pointer]
+          - generic [ref=e107]:
+            - generic:
+              - generic [ref=e113]:
+                - generic [ref=e115]:
+                  - generic [ref=e116]:
+                    - generic [ref=e117]:
+                      - button "Pause" [ref=e120] [cursor=pointer]
+                      - 'generic "Video duration: 0:01 of 0:13" [ref=e124]':
+                        - text: 0:01
+                        - generic [ref=e125]: / 0:13
+                    - generic [ref=e126]:
+                      - button "Unmute" [ref=e129] [cursor=pointer]
+                      - button "Maximise" [ref=e134] [cursor=pointer]
+                  - slider "Video scrubber" [ref=e137]
+                - button [ref=e144] [cursor=pointer]
+              - generic [ref=e154]:
+                - generic [ref=e160]:
+                  - generic [ref=e162]:
+                    - generic "React" [ref=e165]:
+                      - button "React to pin" [ref=e166] [cursor=pointer]
+                    - generic "Share" [ref=e175]:
+                      - button "Send" [ref=e177] [cursor=pointer]
+                    - generic [ref=e182]:
+                      - generic "More actions" [ref=e184]:
+                        - button "More actions" [ref=e185] [cursor=pointer]
+                      - generic [ref=e190]:
+                        - generic [ref=e191]:
+                          - heading "More about this Pin" [level=2] [ref=e192]
+                          - button "Close modal" [ref=e194] [cursor=pointer]
+                        - generic [ref=e200]:
+                          - generic [ref=e205]:
+                            - generic [ref=e207]:
+                              - link "Explore" [ref=e208] [cursor=pointer]:
+                                - /url: /ideas/
+                              - img "breadcrumb arrow" [ref=e212]
+                            - generic [ref=e214]: Design
+                          - generic [ref=e219]:
+                            - generic:
+                              - heading "Board containing this Pin" [level=3]
+                            - generic:
+                              - link "Selected board cover image Language 63 Pins 3 mo":
+                                - /url: /rrremtse/language/
+                                - generic [ref=e220] [cursor=pointer]:
+                                  - img "Selected board cover image" [ref=e224]
+                                  - generic [ref=e226]:
+                                    - generic [ref=e227]: Language
+                                    - generic [ref=e230]:
+                                      - generic [ref=e231]: 63 Pins
+                                      - generic [ref=e234]: 3 mo
+                          - generic [ref=e238]:
+                            - generic:
+                              - heading "Related interests" [level=3]
+                            - generic [ref=e239]:
+                              - link "Goal App" [ref=e243] [cursor=pointer]:
+                                - /url: /ideas/goal-app/908510814548/
+                              - link "Digital Retail" [ref=e247] [cursor=pointer]:
+                                - /url: /ideas/digital-retail/906607786572/
+                              - link "Mobile Ui Patterns" [ref=e251] [cursor=pointer]:
+                                - /url: /ideas/mobile-ui-patterns/923554788348/
+                              - link "App Interface Design" [ref=e255] [cursor=pointer]:
+                                - /url: /ideas/app-interface-design/899295154239/
+                              - link "Mobile App Design Inspiration" [ref=e259] [cursor=pointer]:
+                                - /url: /ideas/mobile-app-design-inspiration/906544034722/
+                              - link "App Design Inspiration" [ref=e263] [cursor=pointer]:
+                                - /url: /ideas/app-design-inspiration/940545827827/
+                              - link "Ui Design Inspiration" [ref=e267] [cursor=pointer]:
+                                - /url: /ideas/ui-design-inspiration/959677182976/
+                              - link "App Logo" [ref=e271] [cursor=pointer]:
+                                - /url: /ideas/app-logo/951122024799/
+                              - link "App Interface" [ref=e275] [cursor=pointer]:
+                                - /url: /ideas/app-interface/939406701865/
+                  - button "Download image" [ref=e277] [cursor=pointer]
+                - heading "Telegram UI" [level=1] [ref=e281]
+                - generic [ref=e284]:
+                  - link [ref=e286] [cursor=pointer]:
+                    - /url: /rrremtse/
+                    - img "roman avatar link" [ref=e293]
+                  - link "roman" [ref=e297] [cursor=pointer]:
+                    - /url: /rrremtse/
+                - heading "Comments" [level=2] [ref=e301]
+                - generic [ref=e309]:
+                  - generic [ref=e311]:
+                    - button [ref=e313]
+                    - generic [ref=e317]:
+                      - generic: Add a comment
+                      - combobox "Add a comment" [ref=e319]
+                  - generic [ref=e326]:
+                    - button "Select an emoji" [ref=e328] [cursor=pointer]
+                    - button "Select a sticker" [ref=e334] [cursor=pointer]
+                    - button "Select a photo" [ref=e341] [cursor=pointer]
+      - listitem [ref=e346]:
+        - button [ref=e351] [cursor=pointer]:
+          - img "Pin" [ref=e356]
+      - listitem [ref=e357]:
+        - button [ref=e362] [cursor=pointer]:
+          - img "Pin" [ref=e367]
+      - listitem [ref=e368]:
+        - button [ref=e373] [cursor=pointer]:
+          - img "Pin" [ref=e378]
+      - listitem [ref=e379]:
+        - button [ref=e384] [cursor=pointer]:
+          - img "Pin" [ref=e389]

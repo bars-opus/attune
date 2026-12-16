@@ -108,16 +108,18 @@ BEGIN
   PERFORM pg_temp.want('E1 template title', (SELECT title FROM public.planning_entries WHERE id = v_tpl), 'Event');
   PERFORM pg_temp.want('E1 template has no kind', (SELECT event_type FROM public.planning_entries WHERE id = v_tpl), NULL);
   PERFORM pg_temp.want('E1 template blocks', pg_temp.blocks(v_tpl),
-    'countdown,date:The day,budget,expenses,checklist:To book,table:Guests,link:Inspiration');
+    -- Suppliers after To book (20270110101100).
+    'countdown,date:The day,budget,expenses,checklist:To book,contacts:Suppliers,table:Guests,link:Inspiration');
   PERFORM pg_temp.want('E1 template general list', pg_temp.book(v_tpl), 'Venue|Food and drinks|Invites');
   PERFORM pg_temp.want('E1 template general costs, no amounts', pg_temp.costs(v_tpl),
     'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits');
-  PERFORM pg_temp.want('E1 starter row: no fit, deletable, v3, rank 10',
+  -- v4: Suppliers (20270110101100).
+  PERFORM pg_temp.want('E1 starter row: no fit, deletable, v4, rank 10',
     (SELECT coalesce(fit::text, '-') || '/' || deletable || '/' || version || '/' || rank
-     FROM public.planning_starter_templates WHERE seed_key = 'events'), '-/true/3/10');
-  PERFORM pg_temp.want('E1 gallery row: no fit, v4, rank 5',
+     FROM public.planning_starter_templates WHERE seed_key = 'events'), '-/true/4/10');
+  PERFORM pg_temp.want('E1 gallery row: no fit, v5, rank 5',
     (SELECT coalesce(fit::text, '-') || '/' || version || '/' || rank FROM public.planning_gallery_templates WHERE key = 'events'),
-    '-/4/5');
+    '-/5/5');
   PERFORM pg_temp.want('E1 starter and gallery blocks identical',
     ((SELECT blocks FROM public.planning_starter_templates WHERE seed_key = 'events')
       = (SELECT blocks FROM public.planning_gallery_templates WHERE key = 'events'))::text, 'true');
@@ -233,7 +235,7 @@ BEGIN
   v_today := public.planning_v2_local_today(pg_temp.id('e4-a'));
   v_e := pg_temp.plan(v_rel, 'e4 dated', '{"event_type":"birthday","date":"2027-08-14"}');
   PERFORM pg_temp.want('E4 The day set', pg_temp.blocks(v_e),
-    'countdown,date:The day@2027-08-14,budget,expenses,checklist:To book,table:Guests,link:Inspiration');
+    'countdown,date:The day@2027-08-14,budget,expenses,checklist:To book,contacts:Suppliers,table:Guests,link:Inspiration');
   PERFORM pg_temp.want('E4 countdown follows The day',
     (SELECT public.planning_v2_countdown_target(b)::text FROM public.planning_blocks b
      WHERE b.entry_id = v_e AND b.block_type = 'countdown' AND b.deleted_at IS NULL), '2027-08-14');

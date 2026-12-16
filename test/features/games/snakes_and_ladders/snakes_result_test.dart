@@ -258,6 +258,14 @@ void main() {
         'roll did, the rolls, the final board', (tester) async {
       await pump(tester);
       expect(find.byType(SnakesResultScreen), findsOneWidget);
+      // The final board in its thick frame (owner 2026-12-14).
+      expect(
+        find.ancestor(
+          of: find.byType(SnakesTileBoard),
+          matching: find.byType(SnakesBoardFrame),
+        ),
+        findsOneWidget,
+      );
       final shell = complete(tester);
       expect(shell.headline, 'You reached 100');
       expect(shell.word, SnakesStrings.resultWord);

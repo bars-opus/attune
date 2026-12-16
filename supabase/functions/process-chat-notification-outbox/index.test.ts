@@ -1,7 +1,7 @@
 // Sync audit M-5: a deleted message or a system notice ("Goal reached:
 // <plan>") is never pushed; Spec 1b keeps plan titles off lock screens.
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { chatPushAllowed, drainJobs, messagePushable, processJob } from "./index.ts";
+import { chatPushAllowed, drainJobs, messagePushable, previewBody, processJob, reactionPushBody } from "./index.ts";
 
 Deno.test("only live, ordinary messages are pushed", () => {
   assertEquals(messagePushable({ deleted_at: null, is_system_notice: false }), true);
@@ -211,4 +211,78 @@ Deno.test("a fresh queued push wakes the sender", async () => {
   });
   assertEquals(wakes, 1);
   assertEquals(run.results, [{ outbox_id: "o1", status: "completed", queued: true }]);
+});
+
+// Contacts phase 1 (20270110100800): a shared contact's text is the
+// person's name; the push says only "Shared a contact", never the name or
+// a number. A shared plan likewise never shows its title.
+Deno.test("a shared contact or plan pushes a fixed line, never its text", () => {
+  assertEquals(
+    previewBody({ media_type: "contact", content: "Kofi Mensah", contact_card: { name: "Kofi Mensah", phones: ["+233 24 123 4567"] } }),
+    "Shared a contact",
+  );
+  assertEquals(previewBody({ media_type: "contact", content: "" }), "Shared a contact");
+  assertEquals(previewBody({ media_type: "plan", content: "Trip to Accra" }), "Shared a plan");
+  // Send location: never the place's name, on a lock screen or in the app's
+  // notification list.
+  assertEquals(previewBody({ media_type: "place", content: "Osu Castle" }), "Shared a location");
+  assertEquals(previewBody({ media_type: "place", content: "" }), "Shared a location");
+  // A place sent with its photo (owner 2026-12-12; 20270110101600).
+  assertEquals(
+    previewBody({ media_type: "place", content: "Osu Castle", media_url: "chat-media/p.jpg" }),
+    "Shared a location with a photo",
+  );
+  assertEquals(previewBody({ media_type: null, content: "  hello " }), "hello");
+});
+
+// Send location, phase 2 (20270110101400): a live share pushes that it
+// started, never a place or a number, whatever its text says.
+Deno.test("a live share pushes that it started, never where", () => {
+  assertEquals(
+    previewBody({ media_type: "live_location", content: "Live location" }),
+    "Started sharing live location",
+  );
+  const body = previewBody({ media_type: "live_location", content: "Osu Castle 5.6037,-0.1870" });
+  assertEquals(body, "Started sharing live location");
+  assertEquals(/[0-9]/.test(body), false);
+  assertEquals(previewBody({ media_type: "live_location", content: "" }), "Started sharing live location");
+});
+
+// Send location, phase 3 (20270110101500): a request pushes the neutral
+// chat body, previews on or off: no name, no location words, nothing that
+// says it is a request.
+Deno.test("a location request pushes only the neutral chat body", () => {
+  assertEquals(
+    previewBody({ media_type: "location_request", content: "Location request" }),
+    "Open Attune to read it.",
+  );
+  assertEquals(previewBody({ media_type: "location_request", content: "" }), "Open Attune to read it.");
+  const body = previewBody({ media_type: "location_request", content: "Where are you? Osu 5.6" });
+  assertEquals(/where|location|[0-9]/i.test(body), false);
+});
+
+Deno.test("the worker never selects the contact card", async () => {
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  assertEquals(src.includes("contact_card"), false);
+});
+
+// Send location fix pass (final review M-10): a reaction to a request or a
+// live card reads "reacted to your message", never quotes the neutral body
+// ("reacted to "Open Attune to read it."") or a location sentence.
+Deno.test("reaction to a location request or live card: plain wording", () => {
+  for (const media_type of ["location_request", "live_location"]) {
+    assertEquals(
+      reactionPushBody({ reaction_emoji: "❤️" }, { media_type, content: "Location request" }, true),
+      "❤️ reacted to your message",
+    );
+  }
+  // Control: an ordinary message is still quoted with previews on, never off.
+  assertEquals(
+    reactionPushBody({ reaction_emoji: "❤️" }, { content: "see you soon" }, true),
+    '❤️ reacted to "see you soon"',
+  );
+  assertEquals(
+    reactionPushBody({ reaction_emoji: "❤️" }, { content: "see you soon" }, false),
+    "❤️ reacted to your message",
+  );
 });

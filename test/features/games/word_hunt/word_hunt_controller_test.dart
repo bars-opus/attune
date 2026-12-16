@@ -14,6 +14,8 @@ import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_sample.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
+import 'package:attune/features/games/platform/shell/game_artwork.dart';
+import 'package:attune/features/games/platform/shell/game_art_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -132,6 +134,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'word_hunt'),
         prefs: await testPrefs(),
         overrides: overrides(
@@ -148,6 +152,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: _Probe((state, context, ref) {
           seen = state;
           probeContext = context;
@@ -573,6 +579,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const _Opener(),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -617,6 +625,8 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameRouterHost(
+        // The landing page's scene stands still, so pumpAndSettle settles.
+        reduceMotion: true,
         home: const GameLandingPage(gameType: 'word_hunt'),
         prefs: await testPrefs(),
         overrides: overrides(),
@@ -707,6 +717,8 @@ void main() {
     await quietly(() async {
       await tester.pumpWidget(
         gameRouterHost(
+          // The landing page's scene stands still, so pumpAndSettle settles.
+          reduceMotion: true,
           home: const GameLandingPage(gameType: 'word_hunt'),
           prefs: await testPrefs(),
           overrides: [
@@ -891,9 +903,19 @@ void main() {
     },
   );
 
-  testWidgets('the hero is the sample grid', (tester) async {
+  testWidgets('the top of the page is the game\'s drawn scene', (tester) async {
+    // The approved scene (owner 2026-12-11) stands in for the old sample
+    // grid: the landing page draws the game's artwork, not its hero.
     await pumpPage(tester);
-    expect(find.byType(WordHuntSample), findsOneWidget);
-    expect(tester.getSize(find.byType(WordHuntSample)), const Size(168, 168));
+    // The first artwork is the page's own; More games' thumbnails follow.
+    final top = find.byType(GameArtwork).first;
+    final art = tester.widget<GameArtwork>(top);
+    expect(art.definition, same(wordHuntGame));
+    expect(
+      find.descendant(of: top, matching: find.byType(GameArtScene)),
+      findsOneWidget,
+    );
+    expect(find.byType(WordHuntSample), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

@@ -25,6 +25,31 @@ void main() {
     expect(c.read(gamePrefsProvider).haptics, isTrue);
   });
 
+  test('music is on until someone turns it off, and the choice is kept, '
+      'leaving sound and vibration alone', () async {
+    final c = await container();
+    expect(c.read(gamePrefsProvider).music, isTrue);
+
+    c.read(gamePrefsProvider.notifier).setMusic(false);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(c.read(gamePrefsProvider).music, isFalse);
+    expect(c.read(gamePrefsProvider).sound, isTrue);
+    expect(c.read(gamePrefsProvider).haptics, isTrue);
+    expect(
+      c.read(sharedPreferencesProvider).getBool(GamePrefsNotifier.musicKey),
+      isFalse,
+    );
+
+    // Sound and vibration changing leave the music as it was set.
+    c.read(gamePrefsProvider.notifier).setSound(false);
+    c.read(gamePrefsProvider.notifier).setHaptics(false);
+    expect(c.read(gamePrefsProvider).music, isFalse);
+
+    final again = await container({GamePrefsNotifier.musicKey: false});
+    expect(again.read(gamePrefsProvider).music, isFalse);
+  });
+
   test('a stored choice is read back', () async {
     final c = await container({
       GamePrefsNotifier.soundKey: false,

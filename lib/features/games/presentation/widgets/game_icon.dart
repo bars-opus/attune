@@ -98,6 +98,8 @@ const Map<String, IconData> _glyphs = {
   'paint_ball': Icons.gps_fixed_rounded,
   // The die. The whole game is the die.
   'snakes_and_ladders': Icons.casino_rounded,
+  'chess': Icons.castle_outlined,
+  'pool': Icons.circle_outlined,
   // The grid you search.
   'word_hunt': Icons.grid_view_rounded,
 };

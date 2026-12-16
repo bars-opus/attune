@@ -1,9 +1,12 @@
 // Spec 1 §3.9 slot, Spec 2 W3a body: the Dating lock's one row, then
 // DatingSection; the unlock is shared with the Dating routes and ends when
 // the app is put away.
+import 'dart:async';
+
 import 'package:attune/features/dating/data/dating_home.dart';
 import 'package:attune/features/dating/lock/dating_unlock.dart';
 import 'package:attune/features/me/presentation/screens/me_home_screen.dart';
+import 'package:attune/features/me/presentation/widgets/me_home_skeleton.dart';
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/data/journal_reminder_service.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
@@ -24,6 +27,7 @@ import '../dating/support/dating_fakes.dart';
 import '../dating/support/dating_shell.dart';
 
 List<Override> _overrides({
+  FakeDatingHomeGateway? gateway,
   bool locked = false,
   // Fix round 1 (Minor 7): J1's card under the slot, as Spec 1 had it.
   ({bool? hasNote, bool? hasQuiz}) first = (hasNote: true, hasQuiz: true),
@@ -32,7 +36,7 @@ List<Override> _overrides({
   final json = homeJson(path: 'dating', datingEnabled: true);
   return [
     ...datingHomeOnlyOverrides(
-      home: FakeDatingHomeGateway(home: home),
+      home: gateway ?? FakeDatingHomeGateway(home: home),
       account: 'u-slot',
     ),
     datingLockStoreProvider.overrideWithValue(FakeLock(locked)),
@@ -68,6 +72,47 @@ Future<void> _pump(
 }
 
 void main() {
+  testWidgets('the screen\'s own skeleton until Dating\'s first read', (
+    t,
+  ) async {
+    final gateway = FakeDatingHomeGateway()..hold = Completer<DatingHome>();
+    await t.pumpWidget(const SizedBox());
+    FlutterSecureStorage.setMockInitialValues({});
+    await pumpFlowScreen(
+      t,
+      () => MeHomeScreen(
+        home: snapshotOf(homeJson(path: 'dating', datingEnabled: true)),
+      ),
+      overrides: _overrides(gateway: gateway),
+    );
+    expect(find.byType(MeHomeSkeleton), findsOneWidget);
+    expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+    // Nothing of the real screen under it: it lands all at once.
+    expect(find.text('Quizzes'), findsNothing);
+    gateway.hold!.complete(
+      const DatingHome(state: DatingHomeState.notStarted),
+    );
+    await t.pumpAndSettle();
+    expect(find.byType(MeHomeSkeleton), findsNothing);
+    expect(find.text('Set up Dating'), findsOneWidget);
+    expect(find.text('Quizzes'), findsOneWidget);
+  });
+
+  testWidgets('locked: no skeleton, the lock row needs no read', (t) async {
+    final gateway = FakeDatingHomeGateway()..hold = Completer<DatingHome>();
+    await t.pumpWidget(const SizedBox());
+    FlutterSecureStorage.setMockInitialValues({});
+    await pumpFlowScreen(
+      t,
+      () => MeHomeScreen(
+        home: snapshotOf(homeJson(path: 'dating', datingEnabled: true)),
+      ),
+      overrides: _overrides(gateway: gateway, locked: true),
+    );
+    expect(find.byType(MeHomeSkeleton), findsNothing);
+    expect(find.text('Dating is locked'), findsOneWidget);
+  });
+
   testWidgets('no lock: the section shows at once', (t) async {
     await _pump(t);
     expect(find.text('Set up Dating'), findsOneWidget);
@@ -142,6 +187,18 @@ void main() {
       'me_dating_open',
       () => MeHomeScreen(home: snapshotOf(json)),
       overrides: _overrides(first: (hasNote: false, hasQuiz: false)),
+    );
+  });
+
+  testWidgets('me_home_skeleton goldens', (t) async {
+    final json = homeJson(path: 'dating', datingEnabled: true);
+    await expectFlowGoldens(
+      t,
+      'me_home_skeleton',
+      () => MeHomeScreen(home: snapshotOf(json)),
+      overrides: _overrides(
+        gateway: FakeDatingHomeGateway()..hold = Completer<DatingHome>(),
+      ),
     );
   });
 }

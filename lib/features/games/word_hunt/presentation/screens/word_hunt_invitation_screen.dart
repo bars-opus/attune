@@ -1,8 +1,7 @@
-import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
-import 'package:attune/features/games/platform/shell/game_message.dart';
+import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
@@ -10,7 +9,6 @@ import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:attune/features/games/word_hunt/presentation/state/word_hunt_provider.dart'
     show wordHuntGatewayProvider;
-import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_game_ui.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
@@ -178,8 +176,12 @@ class _WordHuntInvitationScreenState
 
   Widget _receivedFace() {
     final quiet = _quiet;
-    return WordHuntScaffold(
-      bottom: Column(
+    return GameInviteScreen(
+      definition: wordHuntGame,
+      status: 'Waiting for you',
+      heading: WordHuntStrings.invitationTitle(widget.partnerName),
+      message: WordHuntStrings.invitationBody,
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -202,18 +204,17 @@ class _WordHuntInvitationScreenState
           ),
         ],
       ),
-      child: GameMessage(
-        icon: wordHuntGame.icon,
-        title: WordHuntStrings.invitationTitle(widget.partnerName),
-        message: WordHuntStrings.invitationBody,
-      ),
     );
   }
 
   Widget _sentFace() {
     final quiet = _quiet;
-    return WordHuntScaffold(
-      bottom: Column(
+    return GameInviteScreen(
+      definition: wordHuntGame,
+      status: 'Invitation sent',
+      heading: WordHuntStrings.sentTitle(widget.partnerName),
+      message: WordHuntStrings.sentBody(widget.partnerName),
+      actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -228,12 +229,6 @@ class _WordHuntInvitationScreenState
             onTap: quiet ? null : _declineHunt,
           ),
         ],
-      ),
-      child: GameMessage(
-        icon: Icons.send_rounded,
-        title: WordHuntStrings.sentTitle(widget.partnerName),
-        message: WordHuntStrings.sentBody(widget.partnerName),
-        below: const GameWaitingMark(),
       ),
     );
   }

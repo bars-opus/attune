@@ -202,7 +202,8 @@ void main() {
 
   Future<void> tapDie(WidgetTester tester) async {
     expect(dieTile(tester).look, SnakesDieLook.ready);
-    await tester.tap(die());
+    // The shortest throw: see snakes_play_test.dart.
+    dieTile(tester).onRoll!(0);
     await tester.pump();
   }
 
@@ -446,7 +447,7 @@ void main() {
     await tapDie(tester);
     await tester.pump();
     expect(gateway.count('rollDie'), 1);
-    expect(dieTile(tester).onTap, isNull);
+    expect(dieTile(tester).onRoll, isNull);
     expect(dieTile(tester).look, isNot(SnakesDieLook.ready));
     rolled.complete();
     await tester.pumpAndSettle();
@@ -499,7 +500,7 @@ void main() {
     await tapDie(tester);
     for (var frame = 0; frame < 6; frame++) {
       await tester.pump(const Duration(milliseconds: 50));
-      expect(dieTile(tester).onTap, isNull, reason: 'frame $frame');
+      expect(dieTile(tester).onRoll, isNull, reason: 'frame $frame');
       expect(dieTile(tester).look, isNot(SnakesDieLook.ready));
       expect(find.byType(SnakesResultScreen), findsNothing);
     }
@@ -643,7 +644,7 @@ void main() {
     await fire(tester);
     expect(moving(tester), isNotNull, reason: 'still walking as it landed');
     sample();
-    await frames(tester, 60, sample);
+    await frames(tester, 150, sample);
 
     expect(at, isNotEmpty);
     for (var i = 1; i < at.length; i++) {
@@ -667,7 +668,7 @@ void main() {
       var resultFrames = 0;
       void noResult() =>
           resultFrames += find.byType(SnakesResultScreen).evaluate().length;
-      // The tumble's 600 ms, then three squares.
+      // The tumble's 600 ms, then three squares of 220 ms.
       await frames(
         tester,
         7,
@@ -677,7 +678,7 @@ void main() {
       expect(moving(tester), isNotNull, reason: 'the walk is in progress');
       await frames(
         tester,
-        3,
+        6,
         noResult,
         every: const Duration(milliseconds: 100),
       );
@@ -713,7 +714,7 @@ void main() {
     await frames(tester, 1, noResult, every: const Duration(milliseconds: 100));
     expect(moving(tester), isNotNull, reason: 'their walk is in progress');
     expect(moving(tester)!.mine, isFalse);
-    await frames(tester, 3, noResult, every: const Duration(milliseconds: 100));
+    await frames(tester, 6, noResult, every: const Duration(milliseconds: 100));
     expect(moving(tester), isNull);
     expect(boardOf(tester).theirs, 100);
     expect(find.text('Ama rolled 3 and reached 100.'), findsOneWidget);
@@ -909,10 +910,10 @@ void main() {
     gateway
       ..failNext('rollDie', snakesRefusal('NOT_YOUR_TURN'))
       ..holdNext('getState', reread);
-    await tester.tap(die());
+    dieTile(tester).onRoll!(0);
     void quiet(String when) {
       expect(dieTile(tester).look, isNot(SnakesDieLook.ready), reason: when);
-      expect(dieTile(tester).onTap, isNull, reason: when);
+      expect(dieTile(tester).onRoll, isNull, reason: when);
     }
 
     for (var frame = 0; frame < 10; frame++) {
@@ -948,8 +949,9 @@ void main() {
       'its failure line gives way once the roll is shown, and the moves after '
       'it are said', (tester) async {
     await pump(tester, game: myTurn, reduceMotion: false, settle: false);
-    // Ama's roll, not yet watched on this phone, is replayed first.
-    await frames(tester, 30, () {}, every: const Duration(milliseconds: 50));
+    // The board lands (2.6 s, owner 2026-12-14); then Ama's roll, not yet
+    // watched on this phone, is replayed.
+    await frames(tester, 90, () {}, every: const Duration(milliseconds: 50));
     expect(moving(tester), isNull);
     final handle = tester.ensureSemantics();
     final amasFive = sentence(5, 5, who: 'Ama');
@@ -1576,7 +1578,7 @@ void main() {
     expect(playScreen(tester).leaving, isTrue);
     expect(find.byType(GameWriteStatus), findsOneWidget);
     expect(dieTile(tester).look, SnakesDieLook.resting);
-    expect(dieTile(tester).onTap, isNull);
+    expect(dieTile(tester).onRoll, isNull);
     await tester.tap(die(), warnIfMissed: false);
     await tester.pump();
     expect(gateway.count('rollDie'), 0);
@@ -1632,7 +1634,7 @@ void main() {
     // Still leaving: the die takes no tap.
     expect(playScreen(tester).leaving, isTrue);
     expect(dieTile(tester).look, isNot(SnakesDieLook.ready));
-    expect(dieTile(tester).onTap, isNull);
+    expect(dieTile(tester).onRoll, isNull);
     held.complete();
     await tester.pumpAndSettle();
     expect(gateway.count('declineSession'), 1);

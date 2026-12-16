@@ -260,33 +260,41 @@ void main() {
       expect(t.getCenter(calendar).dx, greaterThan(t.getCenter(together).dx));
     });
 
-    testWidgets('only the dates to be reminded of, at most three, soonest first', (t) async {
+    testWidgets('this week\'s plans and events, then birthdays further out; three rows', (t) async {
       await _pump(
         t,
         const TogetherCard(),
         together: [
           _item('ev', 'Dinner', inDays(0)),
-          _item('plan', 'Pack for Lisbon', inDays(1), kind: TogetherItemKind.planningItem),
-          _item('date', 'Lisbon', inDays(2), kind: TogetherItemKind.planningDate),
           _item('m', 'A memory', inDays(0), kind: TogetherItemKind.moment),
-          _item('r1', 'Our anniversary', inDays(3), kind: TogetherItemKind.reminder),
-          _item('r2', "Mum's birthday", inDays(10), kind: TogetherItemKind.reminder),
-          _item('r3', "Kofi's birthday", inDays(20), kind: TogetherItemKind.reminder),
-          _item('r4', 'Far off', inDays(40), kind: TogetherItemKind.reminder),
+          _item('plan', 'Pack for Lisbon', inDays(1), kind: TogetherItemKind.planningItem),
+          _item('next', 'Next week', inDays(9)),
+          _item('r2', "Mum's birthday", inDays(40), kind: TogetherItemKind.reminder),
+          _item('r3', "Kofi's birthday", inDays(60), kind: TogetherItemKind.reminder),
         ],
       );
       expect(find.byType(TogetherItemRow), findsNWidgets(3));
-      for (final shown in ['Our anniversary', "Mum's birthday", "Kofi's birthday"]) {
+      for (final shown in ['Dinner', 'Pack for Lisbon', "Mum's birthday"]) {
         expect(find.text(shown), findsOneWidget, reason: shown);
       }
-      for (final hidden in ['Dinner', 'Pack for Lisbon', 'Lisbon', 'A memory', 'Far off']) {
+      for (final hidden in ['A memory', 'Next week', "Kofi's birthday"]) {
         expect(find.text(hidden), findsNothing, reason: hidden);
       }
-      expect(find.textContaining('In 3 days'), findsOneWidget);
+      expect(find.textContaining('In 40 days'), findsOneWidget);
+      // More than three: the top right says See all, not Calendar.
+      expect(find.widgetWithText(TextButton, 'See all'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Calendar'), findsNothing);
     });
 
-    testWidgets('nothing to be reminded of: just the days together', (t) async {
+    testWidgets('three or fewer: the top right stays Calendar', (t) async {
       await _pump(t, const TogetherCard(), together: [_item('ev', 'Dinner', inDays(1))]);
+      expect(find.byType(TogetherItemRow), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Calendar'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'See all'), findsNothing);
+    });
+
+    testWidgets('nothing coming up: just the days together', (t) async {
+      await _pump(t, const TogetherCard(), together: [_item('ev', 'Dinner', inDays(8))]);
       expect(find.text('together'), findsOneWidget);
       expect(find.byType(TogetherItemRow), findsNothing);
     });

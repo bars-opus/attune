@@ -59,30 +59,9 @@ Future<HomeHarness> _pumpShell(
 }
 
 void main() {
-  testWidgets('J4 refused: the sheet shows over the new home; Pause acts', (
-    tester,
-  ) async {
-    final h = await _pumpShell(tester, homeJson(path: 'just_me'));
-    expect(find.text('More ways to use Attune'), findsOneWidget);
-    await tapInReach(tester, find.text('More ways to use Attune'));
-    await tester.pumpAndSettle();
-    h.gateway.state = homeJson(
-      path: 'relationship',
-      link: 'linked',
-      relationshipId: 'r1',
-      partnerFirstName: 'Kofi',
-    );
-    h.gateway.failNext = FakeHomeStateGateway.refusal('path:relationship_open');
-    await tester.tap(find.text('To meet someone'));
-    await tester.pumpAndSettle();
-    expect(find.text('CHAT linked'), findsOneWidget);
-    expect(find.byType(MeHomeScreen), findsNothing);
-    expect(find.text("You're in a shared space with Kofi"), findsOneWidget);
-    await tapInReach(tester, find.text('Pause our shared space'));
-    await tester.pumpAndSettle();
-    expect(find.text('Pause your shared space?'), findsOneWidget);
-  });
-
+  // J4 (More ways) now switches on Settings' How you use Attune (owner
+  // 2026-12-16), which stays put through a refusal; its refusal is tested
+  // there. "Not ready?" still switches from Me itself.
   testWidgets('"Not ready?" refused: the sheet shows; End acts', (
     tester,
   ) async {

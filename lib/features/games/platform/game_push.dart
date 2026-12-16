@@ -61,7 +61,12 @@ const Set<String> _sessionInExtra = {
 };
 
 /// The session routes that carry their session in `?session=`.
-const Set<String> _sessionInQuery = {'snakesGame', 'wordHuntGame'};
+const Set<String> _sessionInQuery = {
+  'snakesGame',
+  'wordHuntGame',
+  'chessGame',
+  'poolGame',
+};
 
 /// The name of the hub's route in the app's router.
 const String _gamesHub = 'gamesHub';

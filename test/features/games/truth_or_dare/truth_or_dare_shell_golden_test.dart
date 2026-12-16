@@ -23,7 +23,6 @@ void main() {
   for (final name in [
     'invitation_intimate',
     'invite_sent',
-    'partner_up',
     'past_games',
     'prompt_list',
     'prompt_form',

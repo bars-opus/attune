@@ -1,6 +1,6 @@
 // Spec 1 W3b (§3.10 J4, §3.12): the Me home beyond the brief's cases. J4 on
 // the Dating path, J4 waiting for a live path, the lifecycle card inside an
-// ending's window, and the More ways sheet's accessibility.
+// ending's window (More ways opens How you use Attune).
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/presentation/screens/me_home_screen.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
@@ -44,42 +44,13 @@ Future<void> _openMoreWays(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('J4 on Dating offers a partner and Just for me', (tester) async {
-    await _pump(tester, snapshotOf(homeJson(path: 'dating')));
-    await _openMoreWays(tester);
-    expect(find.text('Invite a partner'), findsOneWidget);
-    expect(find.text('Just for me'), findsOneWidget);
-    expect(find.text('To meet someone'), findsNothing);
-  });
-
-  testWidgets('J4 "Invite a partner" opens R1 as a switch', (tester) async {
-    final gateway = await _pump(tester, snapshotOf(homeJson(path: 'dating')));
-    await _openMoreWays(tester);
-    await tester.tap(find.text('Invite a partner'));
-    await tester.pumpAndSettle();
-    expect(find.text('at /invite-partner?switch=1'), findsOneWidget);
-    expect(gateway.count('set_my_path'), 0);
-  });
-
-  testWidgets('J4 refused, a shared space is open: pause or end (M-2)', (
+  testWidgets('J4 on Dating opens How you use Attune (owner 2026-12-16)', (
     tester,
   ) async {
-    final gateway = await _pump(tester, snapshotOf(homeJson(path: 'just_me')));
-    gateway.state = homeJson(
-      path: 'relationship',
-      link: 'linked',
-      relationshipId: 'r1',
-      partnerFirstName: 'Kofi',
-    );
-    gateway.failNext = FakeHomeStateGateway.refusal('path:relationship_open');
+    final gateway = await _pump(tester, snapshotOf(homeJson(path: 'dating')));
     await _openMoreWays(tester);
-    await tester.tap(find.text('To meet someone'));
-    await tester.pumpAndSettle();
-    expect(gateway.count('set_my_path'), 1);
-    expect(find.text("You're in a shared space with Kofi"), findsOneWidget);
-    expect(find.text('Pause our shared space'), findsOneWidget);
-    expect(find.text('End relationship'), findsOneWidget);
-    expect(find.byType(SnackBar), findsNothing);
+    expect(find.text('at /settings/how-you-use-attune'), findsOneWidget);
+    expect(gateway.count('set_my_path'), 0);
   });
 
   testWidgets('J4 waits for the live path (none from the cache)', (
@@ -103,9 +74,13 @@ void main() {
         ),
       ),
     );
-    expect(find.byType(RelationshipLifecycleCard), findsOneWidget);
+    // The faked card is empty (no lifecycle): zero tall and first in the
+    // list since the header moved into the app bar (owner 2026-12-15), so
+    // the default finder reads it as off screen.
+    final card = find.byType(RelationshipLifecycleCard, skipOffstage: false);
+    expect(card, findsOneWidget);
     await _pump(tester, snapshotOf(homeJson(path: 'just_me')));
-    expect(find.byType(RelationshipLifecycleCard), findsNothing);
+    expect(card, findsNothing);
   });
 
   // Ruling M-4 (09 P15): inside an ending window, More ways offers no
@@ -124,11 +99,9 @@ void main() {
       ),
     );
     await _openMoreWays(tester);
-    expect(find.text('Invite a partner'), findsOneWidget);
-    expect(find.text('To meet someone'), findsNothing);
     expect(
-      find.textContaining(RegExp('dating', caseSensitive: false)),
-      findsNothing,
+      find.text('at /settings/how-you-use-attune?dating=0'),
+      findsOneWidget,
     );
   });
 
@@ -138,15 +111,7 @@ void main() {
       snapshotOf(homeJson(path: 'just_me')),
       first: (hasNote: null, hasQuiz: false),
     );
-    expect(find.text('Start here'), findsNothing);
+    expect(find.text('Personal journal'), findsNothing);
     expect(find.text('Saved, just for you.'), findsNothing);
-  });
-
-  testWidgets('the More ways sheet meets the guidelines', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await _pump(tester, snapshotOf(homeJson(path: 'just_me')));
-    await _openMoreWays(tester);
-    await expectFlowGuidelines(tester);
-    semantics.dispose();
   });
 }
