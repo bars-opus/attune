@@ -2134,7 +2134,7 @@
   "help_signing_in_q1": "Mon code n'est pas arrivé",
   "help_signing_in_a1": "Vérifie que le pays et le numéro sont corrects, et que ton téléphone capte. Quand le compte à rebours se termine, touche « Envoyer un nouveau code ». Si WhatsApp est proposé pour ton numéro, tu peux y recevoir le code à la place.",
   "help_signing_in_q2": "Il dit que mon code est incorrect",
-  "help_signing_in_a2": "Utilise le code le plus récent : en demander un nouveau remplace le précédent. Vérifie aussi le numéro affiché au-dessus des cases ; « Mauvais numéro ? Le modifier » se trouve en dessous.",
+  "help_signing_in_a2": "Utilise le code le plus récent : en demander un nouveau remplace le précédent. Vérifie aussi le numéro affiché au-dessus des cases ; « Mauvais numéro ? Change-le » se trouve en dessous.",
   "help_signing_in_q3": "J'ai changé de numéro de téléphone",
   "help_signing_in_a3": "Tu te connectes avec le numéro associé à ton compte : contacte donc l'assistance avant de perdre l'ancien, si tu le peux. Nous devrons nous assurer que le compte est bien le tien, et une date de naissance seule ne suffit jamais.",
   "help_signing_in_q4": "Pourquoi ma session s'est-elle fermée ?",

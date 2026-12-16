@@ -7030,7 +7030,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get help_signing_in_q2 => 'Il dit que mon code est incorrect';
 
   @override
-  String get help_signing_in_a2 => 'Utilise le code le plus récent : en demander un nouveau remplace le précédent. Vérifie aussi le numéro affiché au-dessus des cases ; « Mauvais numéro ? Le modifier » se trouve en dessous.';
+  String get help_signing_in_a2 => 'Utilise le code le plus récent : en demander un nouveau remplace le précédent. Vérifie aussi le numéro affiché au-dessus des cases ; « Mauvais numéro ? Change-le » se trouve en dessous.';
 
   @override
   String get help_signing_in_q3 => 'J\'ai changé de numéro de téléphone';

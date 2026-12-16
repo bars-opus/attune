@@ -6511,13 +6511,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get toolkit_apologyLine => 'Una promessa non è una riparazione; un\'azione sì.';
 
   @override
-  String get toolkit_noForgivenessNote => 'Un chiedere scusa non deve chiedere nulla in cambio.';
+  String get toolkit_noForgivenessNote => 'Delle scuse non devono chiedere nulla in cambio.';
 
   @override
   String get toolkit_selfSoothing => '[DRAFT] Fai qualcosa che ti assorba: una passeggiata, della musica, una doccia. Cerca di non rimuginare sulla discussione.';
 
   @override
-  String get toolkit_returnPrompt => 'È ora di rifarsi vivi';
+  String get toolkit_returnPrompt => 'È ora di riprendere il contatto';
 
   @override
   String toolkit_backIn(int minutes) {
@@ -9766,7 +9766,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ai_partnerStruggling => 'Quando il tuo partner è in difficoltà';
 
   @override
-  String get ai_supporterDraft => '[DRAFT] Se pensi che quella persona possa essere in pericolo in questo momento, chiama il tuo numero di emergenza locale oppure resta con lei e chiedi aiuto.';
+  String get ai_supporterDraft => '[DRAFT] Se quella persona rischia di essere in pericolo in questo momento, chiama il tuo numero di emergenza locale oppure resta con lei e chiedi aiuto.';
 
   @override
   String get ai_writerDraft => '[DRAFT] Sembra che tu stia attraversando qualcosa di difficile. Non devi affrontarlo in solitudine.';

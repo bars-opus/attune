@@ -6451,7 +6451,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get translator_need_communal_obligation => 'Familie und Gemeinschaft zu ehren';
 
   @override
-  String get verdict_coFraming => 'Das ist ein Muster, kein Urteil über euch beide. Es in einem Streit als Beweis anzuführen, geht meist nach hinten los – wenn du darüber reden willst, frag nach, statt zu zitieren.';
+  String get verdict_coFraming => 'Das ist ein Muster, kein Urteil über jemanden von euch. Es in einem Streit als Beweis anzuführen, geht meist nach hinten los – wenn du darüber reden willst, frag nach, statt zu zitieren.';
 
   @override
   String get verdict_title => 'Eure Monatsübersicht';
@@ -6517,7 +6517,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolkit_selfSoothing => '[DRAFT] Tu etwas, das dich ganz einnimmt: ein Spaziergang, Musik, eine Dusche. Versuche, den Streit nicht im Kopf durchzuspielen.';
 
   @override
-  String get toolkit_returnPrompt => 'Zeit für ein Wiedersehen';
+  String get toolkit_returnPrompt => 'Zeit, sich wieder zu melden';
 
   @override
   String toolkit_backIn(int minutes) {
@@ -9823,7 +9823,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ai_cancel => 'Abbrechen';
 
   @override
-  String get ai_consentDisclosure => '„Attune fragen“ sendet den Text der Nachricht, die du auswählst, und deine Antwort, falls du eine sendest, an einen KI-Anbieter eines Drittanbieters, damit dieser Ideen oder eine private Deutung zu einer Nachricht erstellen kann. Dieser Text wird nie zum Training der Modelle des Anbieters verwendet und vom Anbieter nicht länger gespeichert, als nötig ist, um das Ergebnis zurückzugeben. Beide Partner in dieser Beziehung müssen zustimmen, bevor ihr „Attune fragen“ für irgendeine Nachricht nutzen könnt.';
+  String get ai_consentDisclosure => '„Attune fragen“ sendet den Text der Nachricht, die du auswählst, und deine Antwort, falls du eine sendest, an einen externen KI-Anbieter, damit dieser Ideen oder eine private Deutung zu einer Nachricht erstellen kann. Dieser Text wird nie zum Training der Modelle des Anbieters verwendet und vom Anbieter nicht länger gespeichert, als nötig ist, um das Ergebnis zurückzugeben. Beide Partner in dieser Beziehung müssen zustimmen, bevor ihr „Attune fragen“ für irgendeine Nachricht nutzen könnt.';
 
   @override
   String ai_policyVersion(String version) {

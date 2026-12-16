@@ -6534,7 +6534,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toolkit_need_affection => 'sentir cariño';
 
   @override
-  String get toolkit_need_security => 'sentirme seguro contigo';
+  String get toolkit_need_security => 'sentirme a salvo contigo';
 
   @override
   String get toolkit_need_autonomy => 'algo de espacio';
