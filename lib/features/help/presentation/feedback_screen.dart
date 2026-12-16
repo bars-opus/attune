@@ -69,7 +69,7 @@ class FeedbackScreen extends ConsumerWidget {
     final url = storeUrl();
     if (url == null) {
       context.showInfoSnackbar(
-        "Attune isn't in the store yet. Thank you for wanting to rate it.",
+        AppLocalizations.of(context)!.help_feedback_notInStore,
       );
       return;
     }
@@ -85,25 +85,25 @@ class FeedbackScreen extends ConsumerWidget {
     final rows = [
       (
         Icons.star_outline_rounded,
-        'Rate Attune',
-        'In the App Store or Google Play',
+        AppLocalizations.of(context)!.help_feedback_rate,
+        AppLocalizations.of(context)!.help_feedback_rateSub,
         () => _rate(context, ref),
       ),
       (
         Icons.checklist_rounded,
-        'Take a short survey',
-        'About two minutes, and you can skip anything',
+        AppLocalizations.of(context)!.help_feedback_survey,
+        AppLocalizations.of(context)!.help_feedback_surveySub,
         () => _open(context, const SurveyScreen()),
       ),
       (
         Icons.edit_outlined,
-        'Write to us',
-        'A suggestion, or something that went wrong',
+        AppLocalizations.of(context)!.help_feedback_write,
+        AppLocalizations.of(context)!.help_feedback_writeSub,
         () => _open(context, const WriteToUsScreen()),
       ),
     ];
     return Scaffold(
-      appBar: const CircleAppBar(title: Text('Send feedback')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.help_feedback_title)),
       body: SafeArea(
         child: AppContentWidth(
           child: ListView(
@@ -153,15 +153,14 @@ class _NotForEmergencies extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
         child: Text(
-          "Feedback isn't read straight away. If you need help now, open "
-          'support.',
+          AppLocalizations.of(context)!.help_feedback_notRead,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ),
       FlowTextLink(
-        label: 'Open support',
+        label: AppLocalizations.of(context)!.help_feedback_openSupport,
         alignment: AlignmentDirectional.centerStart,
         onPressed: () => context.push(RouteNames.safetyResources),
       ),
@@ -190,30 +189,28 @@ mixin FeedbackSending<T extends ConsumerStatefulWidget> on ConsumerState<T> {
         case FeedbackOutcome.sent:
           sent = true;
         case FeedbackOutcome.limit:
-          error = "You've sent a lot today. Please try again tomorrow.";
+          error = AppLocalizations.of(context)!.help_feedback_limit;
         case FeedbackOutcome.invalid:
-          error = "We couldn't send that. Try writing it differently.";
+          error = AppLocalizations.of(context)!.help_feedback_invalid;
         case FeedbackOutcome.failed:
-          error = "We couldn't send that. Check your connection and try again.";
+          error = AppLocalizations.of(context)!.help_feedback_failed;
       }
     });
     SemanticsService.announce(
-      sent ? _thanks : error!,
+      sent ? AppLocalizations.of(context)!.help_feedback_thanksLine : error!,
       Directionality.of(context),
     );
   }
 
-  static const _thanks = 'Thank you. A person on our team reads every one.';
-
   Widget thanks() => FlowFrame(
     centered: true,
     header: const FlowMark.icon(Icons.favorite_outline_rounded),
-    title: 'Thank you',
-    hint: 'A person on our team reads every one.',
+    title: AppLocalizations.of(context)!.help_feedback_thanks,
+    hint: AppLocalizations.of(context)!.help_feedback_thanksBody,
     body: const SizedBox.shrink(),
     actions: [
       FlowPrimaryButton(
-        label: 'Done',
+        label: AppLocalizations.of(context)!.help_done,
         onPressed: () => Navigator.of(context).pop(),
       ),
     ],
@@ -253,7 +250,7 @@ class _WriteToUsScreenState extends ConsumerState<WriteToUsScreen>
       _picking = false;
       if (bytes == null) return;
       if (bytes.length > FeedbackService.maxScreenshotBytes) {
-        error = 'That picture is too big. Try another.';
+        error = AppLocalizations.of(context)!.help_feedback_pictureTooBig;
       } else {
         _screenshot = bytes;
         error = null;
@@ -282,10 +279,8 @@ class _WriteToUsScreenState extends ConsumerState<WriteToUsScreen>
     final theme = Theme.of(context);
     final tooLong = _length > maxLength;
     return FlowFrame(
-      title: 'Write to us',
-      hint:
-          "Please leave out private messages and other people's details. We "
-          "can't reply from here; for an answer, use Help.",
+      title: AppLocalizations.of(context)!.help_feedback_write,
+      hint: AppLocalizations.of(context)!.help_feedback_writeHint,
       onBack: () => Navigator.of(context).pop(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -304,13 +299,13 @@ class _WriteToUsScreenState extends ConsumerState<WriteToUsScreen>
                   autofocus: true,
                   label:
                       _kind == FeedbackKind.suggestion
-                          ? 'What would make Attune better?'
-                          : 'What did you do, and what happened?',
+                          ? AppLocalizations.of(context)!.help_feedback_hintSuggestion
+                          : AppLocalizations.of(context)!.help_feedback_hintProblem,
                 ),
                 if (tooLong) ...[
                   const SizedBox(height: Spacing.sm),
                   FlowErrorLine(
-                    text: "That's a little long. Please shorten it.",
+                    text: AppLocalizations.of(context)!.help_tooLong,
                     style: theme.textTheme.bodyMedium,
                     liveRegion: true,
                   ),
@@ -326,12 +321,12 @@ class _WriteToUsScreenState extends ConsumerState<WriteToUsScreen>
                 ],
                 const SizedBox(height: Spacing.md),
                 AppChoiceCard(
-                  label: 'A suggestion',
+                  label: AppLocalizations.of(context)!.help_feedback_kindSuggestion,
                   selected: _kind == FeedbackKind.suggestion,
                   onTap: () => setState(() => _kind = FeedbackKind.suggestion),
                 ),
                 AppChoiceCard(
-                  label: 'Something went wrong',
+                  label: AppLocalizations.of(context)!.help_feedback_kindProblem,
                   selected: _kind == FeedbackKind.problem,
                   onTap: () => setState(() => _kind = FeedbackKind.problem),
                 ),
@@ -347,7 +342,7 @@ class _WriteToUsScreenState extends ConsumerState<WriteToUsScreen>
       ),
       actions: [
         FlowPrimaryButton(
-          label: 'Send',
+          label: AppLocalizations.of(context)!.help_send,
           busy: busy,
           onPressed:
               _length == 0 || tooLong
@@ -384,17 +379,15 @@ class _ScreenshotPicker extends StatelessWidget {
   final VoidCallback onPick;
   final VoidCallback onRemove;
 
-  static const _note =
-      'Optional. Leave out private messages; we delete it after 90 days.';
-
   @override
   Widget build(BuildContext context) {
     final shot = screenshot;
+    final note = AppLocalizations.of(context)!.help_feedback_screenshotHint;
     // The app's row (owner 2026-12-02): a picture icon, or the picture.
     if (shot == null) {
       return InfoRowWidget(
-        title: 'Add a screenshot',
-        subtitle: _note,
+        title: AppLocalizations.of(context)!.help_feedback_addScreenshot,
+        subtitle: note,
         icon: Icons.add_photo_alternate_outlined,
         showDivider: false,
         showTrailingArrow: !busy,
@@ -409,13 +402,13 @@ class _ScreenshotPicker extends StatelessWidget {
       );
     }
     return InfoRowWidget(
-      title: 'Screenshot added',
-      subtitle: _note,
+      title: AppLocalizations.of(context)!.help_feedback_screenshotAdded,
+      subtitle: note,
       leadingWidget: ClipRRect(
         borderRadius: BorderRadiusTokens.mdAll,
         child: Semantics(
           image: true,
-          label: 'Your screenshot',
+          label: AppLocalizations.of(context)!.help_feedback_yourScreenshot,
           child: Image.memory(
             shot,
             width: 48,
@@ -427,7 +420,7 @@ class _ScreenshotPicker extends StatelessWidget {
       ),
       showDivider: false,
       // The sign-up flow's quiet link: its colour reads at 4.5:1.
-      trailing: FlowTextLink(label: 'Remove', onPressed: onRemove),
+      trailing: FlowTextLink(label: AppLocalizations.of(context)!.help_feedback_remove, onPressed: onRemove),
     );
   }
 }

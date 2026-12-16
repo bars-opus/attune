@@ -15,6 +15,7 @@ import 'package:attune/features/help/data/help_topics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Opens an email to support. Says which version and kind of phone, and
 /// nothing else about the person.
@@ -22,6 +23,7 @@ Future<void> contactSupport(BuildContext context, {String? topic}) =>
     UrlLauncherUtils.launchEmail(
       context: context,
       email: AppConstants.supportEmail,
+      // i18n-ignore: the subject of an email to the support team, who read English.
       subject: topic == null ? 'Help with Attune' : 'Help with Attune: $topic',
       body:
           '\n\n\nAttune ${AppConstants.appVersion}, ${defaultTargetPlatform.name}',
@@ -55,7 +57,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
     final flags =
         ref.watch(documentationFlagsProvider).valueOrNull ?? const <String>{};
     final topics = [
-      for (final topic in helpTopics)
+      for (final topic in helpTopicsOf(AppLocalizations.of(context)!))
         if (topic.faqs(context, flags) case final faqs when faqs.isNotEmpty)
           (topic, faqs),
     ];
@@ -64,7 +66,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
         if (t.isNotEmpty) t,
     ];
     return Scaffold(
-      appBar: const CircleAppBar(title: Text('Help')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.help_title)),
       body: DismissKeyboardOnTap(
         child: SafeArea(
           child: AppContentWidth(
@@ -80,7 +82,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
                   ),
                   child: SearchFormField(
                     controller: _search,
-                    hintText: 'What do you need help with?',
+                    hintText: AppLocalizations.of(context)!.help_search,
                     onChanged: (v) => setState(() => _query = v),
                   ),
                 ),
@@ -179,12 +181,12 @@ class _Results extends StatelessWidget {
       faqs.isEmpty
           ? ListView(
             padding: const EdgeInsets.all(Spacing.md),
-            children: const [
+            children: [
               EmptyStateWidget(
                 type: EmptyStateType.custom,
                 icon: Icons.search_off_outlined,
-                title: 'No answers for that',
-                subtitle: 'Try other words, or ask us.',
+                title: AppLocalizations.of(context)!.help_noAnswers,
+                subtitle: AppLocalizations.of(context)!.help_noAnswersBody,
               ),
               ContactSupportCard(),
             ],
@@ -259,9 +261,9 @@ class ContactSupportCard extends StatelessWidget {
       vertical: Spacing.sm,
     ),
     onTap: () => contactSupport(context, topic: topic),
-    child: const InfoRowWidget(
-      title: 'Still need help?',
-      subtitle: 'Email us and a person will answer.',
+    child: InfoRowWidget(
+      title: AppLocalizations.of(context)!.help_stillNeed,
+      subtitle: AppLocalizations.of(context)!.help_emailUs,
       icon: Icons.mail_outline_rounded,
       showAvatar: false,
       showTrailingArrow: true,

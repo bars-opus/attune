@@ -7013,4 +7013,453 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptions_dismiss => 'Dismiss';
+
+  @override
+  String get help_signing_in_title => 'Signing in';
+
+  @override
+  String get help_signing_in_subtitle => 'Codes, numbers and being signed out';
+
+  @override
+  String get help_signing_in_q1 => 'My code hasn\'t arrived';
+
+  @override
+  String get help_signing_in_a1 => 'Check that the country and number are right, and that your phone has signal. When the countdown ends, tap \"Send a new code\". If WhatsApp is offered for your number, you can have the code sent there instead.';
+
+  @override
+  String get help_signing_in_q2 => 'It says my code is wrong';
+
+  @override
+  String get help_signing_in_a2 => 'Use the newest code: asking for a new one replaces the one before. Check the number above the boxes too; \"Wrong number? Change it\" is under them.';
+
+  @override
+  String get help_signing_in_q3 => 'I\'ve changed my phone number';
+
+  @override
+  String get help_signing_in_a3 => 'You sign in with the number your account has, so contact support before you lose the old one if you can. We\'ll need to be sure the account is yours, and a date of birth on its own is never enough.';
+
+  @override
+  String get help_signing_in_q4 => 'Why was I signed out?';
+
+  @override
+  String get help_signing_in_a4 => 'Your session may have ended, or the phone may have been signed out from another one (\"Where you\'re signed in\"). Sign in with the same number and your account is as you left it.';
+
+  @override
+  String get help_signing_in_q5 => 'It says my account is on hold';
+
+  @override
+  String get help_signing_in_a5 => 'Sometimes we need to check an account before it can be used. If you think it\'s a mistake, contact support. A held account can still download its data or be deleted.';
+
+  @override
+  String get help_signing_in_q6 => 'It says Attune is for adults, but I am one';
+
+  @override
+  String get help_signing_in_a6 => 'Attune is for people of 18 and over. If you entered the wrong date of birth, contact support.';
+
+  @override
+  String get help_account_title => 'Your account';
+
+  @override
+  String get help_account_subtitle => 'Your details, a break, or leaving';
+
+  @override
+  String get help_account_q1 => 'How do I change my name or photo?';
+
+  @override
+  String get help_account_a1 => 'Settings, then your profile.';
+
+  @override
+  String get help_account_q2 => 'My date of birth is wrong';
+
+  @override
+  String get help_account_a2 => 'Settings, then Date of birth. You can fix it once, in the first days after you join; after that, contact support. Other people only ever see your age.';
+
+  @override
+  String get help_account_q3 => 'Can I take a break without deleting my account?';
+
+  @override
+  String get help_account_a3 => 'Yes. You can pause a shared space, log out, or turn off chat notifications. None of these delete anything.';
+
+  @override
+  String get help_account_q4 => 'How do I delete my account?';
+
+  @override
+  String get help_account_a4 => 'Settings, at the bottom: Delete account. It\'s permanent, so download your data first if you\'d like a copy.';
+
+  @override
+  String get help_partner_title => 'Linking with your partner';
+
+  @override
+  String get help_partner_subtitle => 'Invites and codes';
+
+  @override
+  String get help_partner_q1 => 'How do I invite my partner?';
+
+  @override
+  String get help_partner_a1 => 'Open the Chat tab and share your invite link or code. When they join with it, your private space opens.';
+
+  @override
+  String get help_partner_q2 => 'My partner\'s code doesn\'t work';
+
+  @override
+  String get help_partner_a2 => 'Codes have 6 letters and numbers. Check it with the person who sent it. A code stops working once it has been used or has run out, so ask them for a new one.';
+
+  @override
+  String get help_partner_q3 => 'My partner joined but I still see the invite';
+
+  @override
+  String get help_partner_a3 => 'Close Attune fully and open it again with an internet connection. If it still shows the invite, check that they used your newest code.';
+
+  @override
+  String get help_chat_title => 'Chat and messages';
+
+  @override
+  String get help_chat_subtitle => 'Sending, reading and privacy in your chat';
+
+  @override
+  String get help_notifications_title => 'Notifications';
+
+  @override
+  String get help_notifications_subtitle => 'Getting them, and what they say';
+
+  @override
+  String get help_notifications_q1 => 'I\'m not getting notifications';
+
+  @override
+  String get help_notifications_a1 => 'Open Settings, then Notifications. Check that they are on for this phone and that chat notifications are on. A focus mode or battery saver on your phone can also hold them back.';
+
+  @override
+  String get help_notifications_q2 => 'Can a notification show what my partner wrote?';
+
+  @override
+  String get help_notifications_a2 => 'Only if you turn on \"Show message previews\" in Settings, then Notifications. Otherwise it says only that there is a new message.';
+
+  @override
+  String get help_privacy_title => 'Privacy and safety';
+
+  @override
+  String get help_privacy_subtitle => 'Who sees what, and staying safe';
+
+  @override
+  String get help_dating_title => 'Dating';
+
+  @override
+  String get help_dating_subtitle => 'Introductions, matches and your profile';
+
+  @override
+  String get help_together_title => 'Plans, journal and games';
+
+  @override
+  String get help_together_subtitle => 'The things you do together';
+
+  @override
+  String get help_yourself_title => 'Just for you';
+
+  @override
+  String get help_yourself_subtitle => 'Your journal, quizzes and Healing';
+
+  @override
+  String get help_not_working_title => 'Something isn\'t working';
+
+  @override
+  String get help_not_working_subtitle => 'Slow, stuck or not loading';
+
+  @override
+  String get help_not_working_q1 => 'A screen is stuck or will not load';
+
+  @override
+  String get help_not_working_a1 => 'Check your internet, then close Attune fully and open it again. Make sure you have the newest version.';
+
+  @override
+  String get help_not_working_q2 => 'Will I lose anything if I reinstall?';
+
+  @override
+  String get help_not_working_a2 => 'What is already sent or saved is kept with your account. Drafts and anything still waiting to send on that phone can be lost, so let them finish first.';
+
+  @override
+  String get help_not_working_q3 => 'How do I report a problem?';
+
+  @override
+  String get help_not_working_a3 => 'Settings, then Send feedback, and choose \"Write to us\". Tell us what you did and what happened.';
+
+  @override
+  String get help_survey_working_veryWell => 'Very well';
+
+  @override
+  String get help_survey_working_well => 'Well';
+
+  @override
+  String get help_survey_working_okay => 'It\'s okay';
+
+  @override
+  String get help_survey_working_notWell => 'Not very well';
+
+  @override
+  String get help_survey_working_badly => 'Badly';
+
+  @override
+  String get help_survey_withoutIt_very => 'Very disappointed';
+
+  @override
+  String get help_survey_withoutIt_somewhat => 'A little disappointed';
+
+  @override
+  String get help_survey_withoutIt_not => 'I wouldn\'t mind';
+
+  @override
+  String get help_survey_feature_chat => 'Chat';
+
+  @override
+  String get help_survey_feature_stories => 'Stories';
+
+  @override
+  String get help_survey_feature_plans => 'Calendar and reminders';
+
+  @override
+  String get help_survey_feature_couplesJournal => 'Couples journal';
+
+  @override
+  String get help_survey_feature_map => 'Map';
+
+  @override
+  String get help_survey_feature_games => 'Games';
+
+  @override
+  String get help_survey_feature_pulse => 'Pulse';
+
+  @override
+  String get help_survey_feature_aiHelp => 'Ask Attune';
+
+  @override
+  String get help_survey_feature_dating => 'Dating';
+
+  @override
+  String get help_survey_feature_quizzes => 'Quizzes';
+
+  @override
+  String get help_survey_feature_reflection => 'Reflection journal';
+
+  @override
+  String get help_survey_feature_healing => 'Healing';
+
+  @override
+  String get help_survey_feature_opinions => 'Opinions';
+
+  @override
+  String get help_survey_feature_other => 'Something else';
+
+  @override
+  String get help_survey_why_hardToFind => 'It\'s hard to find';
+
+  @override
+  String get help_survey_why_confusing => 'It\'s confusing';
+
+  @override
+  String get help_survey_why_slowOrBroken => 'It\'s slow, or doesn\'t work';
+
+  @override
+  String get help_survey_why_notNeeded => 'I don\'t need it';
+
+  @override
+  String get help_survey_why_uncomfortable => 'It makes me uncomfortable';
+
+  @override
+  String get help_survey_why_missing => 'It\'s missing something';
+
+  @override
+  String get help_feedback_notRead => 'Feedback isn\'t read straight away. If you need help now, open support.';
+
+  @override
+  String get help_feedback_thanksLine => 'Thank you. A person on our team reads every one.';
+
+  @override
+  String get help_feedback_writeHint => 'Please leave out private messages and other people\'s details. We can\'t reply from here; for an answer, use Help.';
+
+  @override
+  String get help_survey_it => 'it';
+
+  @override
+  String help_survey_q_leastWhy(String feature) {
+    return 'What puts you off $feature?';
+  }
+
+  @override
+  String help_survey_questionOf(int number, int total, String title) {
+    return 'Question $number of $total. $title';
+  }
+
+  @override
+  String help_survey_chooseUpTo(int count) {
+    return 'Choose up to $count.';
+  }
+
+  @override
+  String help_survey_outOf10(int number) {
+    return '$number out of 10';
+  }
+
+  @override
+  String get help_feedback_notInStore => 'Attune isn\'t in the store yet. Thank you for wanting to rate it.';
+
+  @override
+  String get help_feedback_rate => 'Rate Attune';
+
+  @override
+  String get help_feedback_rateSub => 'In the App Store or Google Play';
+
+  @override
+  String get help_feedback_survey => 'Take a short survey';
+
+  @override
+  String get help_feedback_surveySub => 'About two minutes, and you can skip anything';
+
+  @override
+  String get help_feedback_write => 'Write to us';
+
+  @override
+  String get help_feedback_writeSub => 'A suggestion, or something that went wrong';
+
+  @override
+  String get help_feedback_title => 'Send feedback';
+
+  @override
+  String get help_feedback_openSupport => 'Open support';
+
+  @override
+  String get help_feedback_limit => 'You\'ve sent a lot today. Please try again tomorrow.';
+
+  @override
+  String get help_feedback_invalid => 'We couldn\'t send that. Try writing it differently.';
+
+  @override
+  String get help_feedback_failed => 'We couldn\'t send that. Check your connection and try again.';
+
+  @override
+  String get help_feedback_thanks => 'Thank you';
+
+  @override
+  String get help_feedback_thanksBody => 'A person on our team reads every one.';
+
+  @override
+  String get help_done => 'Done';
+
+  @override
+  String get help_feedback_pictureTooBig => 'That picture is too big. Try another.';
+
+  @override
+  String get help_feedback_hintSuggestion => 'What would make Attune better?';
+
+  @override
+  String get help_feedback_hintProblem => 'What did you do, and what happened?';
+
+  @override
+  String get help_tooLong => 'That\'s a little long. Please shorten it.';
+
+  @override
+  String get help_feedback_kindSuggestion => 'A suggestion';
+
+  @override
+  String get help_feedback_kindProblem => 'Something went wrong';
+
+  @override
+  String get help_send => 'Send';
+
+  @override
+  String get help_feedback_screenshotHint => 'Optional. Leave out private messages; we delete it after 90 days.';
+
+  @override
+  String get help_feedback_addScreenshot => 'Add a screenshot';
+
+  @override
+  String get help_feedback_screenshotAdded => 'Screenshot added';
+
+  @override
+  String get help_feedback_yourScreenshot => 'Your screenshot';
+
+  @override
+  String get help_feedback_remove => 'Remove';
+
+  @override
+  String get help_title => 'Help';
+
+  @override
+  String get help_search => 'What do you need help with?';
+
+  @override
+  String get help_noAnswers => 'No answers for that';
+
+  @override
+  String get help_noAnswersBody => 'Try other words, or ask us.';
+
+  @override
+  String get help_stillNeed => 'Still need help?';
+
+  @override
+  String get help_emailUs => 'Email us and a person will answer.';
+
+  @override
+  String get help_survey_answerOne => 'Answer at least one question to send it.';
+
+  @override
+  String get help_survey_leaveTitle => 'Leave the survey?';
+
+  @override
+  String get help_survey_leaveBody => 'Your answers won\'t be sent.';
+
+  @override
+  String get help_survey_leave => 'Leave';
+
+  @override
+  String get help_survey_keepGoing => 'Keep going';
+
+  @override
+  String get help_survey_q_working => 'How is Attune working for you?';
+
+  @override
+  String get help_survey_q_withoutIt => 'How would you feel if you could no longer use Attune?';
+
+  @override
+  String get help_survey_q_usesMost => 'What do you use most?';
+
+  @override
+  String get help_survey_q_likesLeast => 'What do you like least?';
+
+  @override
+  String get help_survey_q_improve => 'What needs the most improvement?';
+
+  @override
+  String get help_survey_q_improveHow => 'How could we make it better?';
+
+  @override
+  String get help_survey_q_addFeature => 'Is there anything you\'d add to Attune?';
+
+  @override
+  String get help_survey_q_recommend => 'How likely are you to recommend Attune to someone you trust?';
+
+  @override
+  String get help_survey_q_anythingElse => 'Anything else you want us to know?';
+
+  @override
+  String get help_survey_chooseAny => 'Choose any that fit.';
+
+  @override
+  String get help_survey_scaleHint => '0 is not at all likely, 10 is very likely.';
+
+  @override
+  String get help_survey_leaveOutPrivate => 'Please leave out private messages and names.';
+
+  @override
+  String get help_survey_nothing => 'Nothing, I like it all';
+
+  @override
+  String get help_survey_ownWords => 'In your own words';
+
+  @override
+  String get help_survey_leaveTooltip => 'Leave the survey';
+
+  @override
+  String get help_continue => 'Continue';
+
+  @override
+  String get help_skip => 'Skip';
 }

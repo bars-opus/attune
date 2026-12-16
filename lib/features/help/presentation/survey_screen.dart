@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The features to ask about, replaceable in tests.
 final surveyFeaturesProvider = Provider.autoDispose<List<SurveyFeature>>((ref) {
@@ -117,7 +118,11 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
     final index = _path.length - 1;
     setState(() => _turning = true);
     SemanticsService.announce(
-      'Question ${_page.index + 1} of $_total. ${_title(_page)}',
+      AppLocalizations.of(context)!.help_survey_questionOf(
+        _page.index + 1,
+        _total,
+        _title(_page),
+      ),
       Directionality.of(context),
     );
     await turnQuestionPage(context, _pages, index);
@@ -142,7 +147,7 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
 
   Future<void> _finish() async {
     if (_answers.isEmpty) {
-      setState(() => error = 'Answer at least one question to send it.');
+      setState(() => error = AppLocalizations.of(context)!.help_survey_answerOne);
       SemanticsService.announce(error!, Directionality.of(context));
       return;
     }
@@ -177,10 +182,10 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
       final leave = await ConfirmationDialog.show(
         context: context,
         type: ConfirmationType.info,
-        title: 'Leave the survey?',
-        message: "Your answers won't be sent.",
-        confirmText: 'Leave',
-        cancelText: 'Keep going',
+        title: AppLocalizations.of(context)!.help_survey_leaveTitle,
+        message: AppLocalizations.of(context)!.help_survey_leaveBody,
+        confirmText: AppLocalizations.of(context)!.help_survey_leave,
+        cancelText: AppLocalizations.of(context)!.help_survey_keepGoing,
       );
       if (!leave) return;
     }
@@ -188,30 +193,35 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
   }
 
   String _title(SurveyPage page) => switch (page) {
-    SurveyPage.working => 'How is Attune working for you?',
+    SurveyPage.working => AppLocalizations.of(context)!.help_survey_q_working,
     SurveyPage.withoutIt =>
-      'How would you feel if you could no longer use Attune?',
-    SurveyPage.usesMost => 'What do you use most?',
-    SurveyPage.likesLeast => 'What do you like least?',
+      AppLocalizations.of(context)!.help_survey_q_withoutIt,
+    SurveyPage.usesMost => AppLocalizations.of(context)!.help_survey_q_usesMost,
+    SurveyPage.likesLeast => AppLocalizations.of(context)!.help_survey_q_likesLeast,
     SurveyPage.leastWhy =>
-      'What puts you off ${_answers.likesLeast == SurveyFeature.other ? 'it' : _answers.likesLeast?.label ?? 'it'}?',
-    SurveyPage.improve => 'What needs the most improvement?',
-    SurveyPage.improveHow => 'How could we make it better?',
-    SurveyPage.addFeature => "Is there anything you'd add to Attune?",
+      AppLocalizations.of(context)!.help_survey_q_leastWhy(
+        _answers.likesLeast == SurveyFeature.other
+            ? AppLocalizations.of(context)!.help_survey_it
+            : _answers.likesLeast?.label(AppLocalizations.of(context)!) ??
+                AppLocalizations.of(context)!.help_survey_it,
+      ),
+    SurveyPage.improve => AppLocalizations.of(context)!.help_survey_q_improve,
+    SurveyPage.improveHow => AppLocalizations.of(context)!.help_survey_q_improveHow,
+    SurveyPage.addFeature => AppLocalizations.of(context)!.help_survey_q_addFeature,
     SurveyPage.recommend =>
-      'How likely are you to recommend Attune to someone you trust?',
-    SurveyPage.anythingElse => 'Anything else you want us to know?',
+      AppLocalizations.of(context)!.help_survey_q_recommend,
+    SurveyPage.anythingElse => AppLocalizations.of(context)!.help_survey_q_anythingElse,
   };
 
   String? _hint(SurveyPage page) => switch (page) {
-    SurveyPage.leastWhy => 'Choose any that fit.',
-    SurveyPage.improve => 'Choose up to ${SurveyAnswers.maxImprove}.',
+    SurveyPage.leastWhy => AppLocalizations.of(context)!.help_survey_chooseAny,
+    SurveyPage.improve => AppLocalizations.of(context)!.help_survey_chooseUpTo(SurveyAnswers.maxImprove),
     SurveyPage.improveHow => [
-      for (final f in _answers.improve) f.label,
+      for (final f in _answers.improve) f.label(AppLocalizations.of(context)!),
     ].join(', '),
-    SurveyPage.recommend => '0 is not at all likely, 10 is very likely.',
+    SurveyPage.recommend => AppLocalizations.of(context)!.help_survey_scaleHint,
     SurveyPage.addFeature ||
-    SurveyPage.anythingElse => 'Please leave out private messages and names.',
+    SurveyPage.anythingElse => AppLocalizations.of(context)!.help_survey_leaveOutPrivate,
     _ => null,
   };
 
@@ -232,28 +242,28 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
       case SurveyPage.working:
         return [
           for (final v in SurveyWorking.values)
-            one(v.label, _answers.working == v, () => _answers.working = v),
+            one(v.label(AppLocalizations.of(context)!), _answers.working == v, () => _answers.working = v),
         ];
       case SurveyPage.withoutIt:
         return [
           for (final v in SurveyWithoutIt.values)
-            one(v.label, _answers.withoutIt == v, () => _answers.withoutIt = v),
+            one(v.label(AppLocalizations.of(context)!), _answers.withoutIt == v, () => _answers.withoutIt = v),
         ];
       case SurveyPage.usesMost:
         return [
           for (final f in _features)
-            one(f.label, _answers.usesMost == f, () => _answers.usesMost = f),
+            one(f.label(AppLocalizations.of(context)!), _answers.usesMost == f, () => _answers.usesMost = f),
         ];
       case SurveyPage.likesLeast:
         return [
-          one('Nothing, I like it all', _answers.likesAll, () {
+          one(AppLocalizations.of(context)!.help_survey_nothing, _answers.likesAll, () {
             _answers
               ..likesAll = true
               ..likesLeast = null
               ..leastWhy.clear();
           }),
           for (final f in _features)
-            one(f.label, _answers.likesLeast == f, () {
+            one(f.label(AppLocalizations.of(context)!), _answers.likesLeast == f, () {
               // Another feature's reasons don't carry over.
               if (_answers.likesLeast != f) _answers.leastWhy.clear();
               _answers
@@ -266,7 +276,7 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
           for (final why in SurveyWhy.values)
             AppChoiceCard(
               labelStyle: _answerStyle,
-              label: why.label,
+              label: why.label(AppLocalizations.of(context)!),
               multiple: true,
               selected: _answers.leastWhy.contains(why),
               onTap:
@@ -283,7 +293,7 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
           for (final f in _features)
             AppChoiceCard(
               labelStyle: _answerStyle,
-              label: f.label,
+              label: f.label(AppLocalizations.of(context)!),
               multiple: true,
               selected: _answers.improve.contains(f),
               enabled: !full || _answers.improve.contains(f),
@@ -320,13 +330,13 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
           FeedbackWordsField(
             controller: controller,
             focusNode: _wordsFocus[page],
-            label: 'In your own words',
+            label: AppLocalizations.of(context)!.help_survey_ownWords,
             onChanged: (v) => setState(() => set(v)),
           ),
           if (SurveyAnswers.tooLong(controller.text)) ...[
             const SizedBox(height: Spacing.sm),
             FlowErrorLine(
-              text: "That's a little long. Please shorten it.",
+              text: AppLocalizations.of(context)!.help_tooLong,
               style: Theme.of(context).textTheme.bodyMedium,
               liveRegion: true,
             ),
@@ -345,7 +355,7 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
       total: _total,
       onBack: _back,
       onClose: _leave,
-      closeTooltip: 'Leave the survey',
+      closeTooltip: AppLocalizations.of(context)!.help_survey_leaveTooltip,
       controller: _pages,
       pageCount: _path.length,
       pageBuilder:
@@ -360,10 +370,10 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen>
       // press, page after page.
       buttonLabel:
           last
-              ? 'Send'
+              ? AppLocalizations.of(context)!.help_send
               : answered
-              ? 'Continue'
-              : 'Skip',
+              ? AppLocalizations.of(context)!.help_continue
+              : AppLocalizations.of(context)!.help_skip,
       busy: busy,
       onButton: _answers.blocked(_page) ? null : _forward,
     );
@@ -392,7 +402,7 @@ class _TenScale extends StatelessWidget {
             button: true,
             inMutuallyExclusiveGroup: true,
             checked: value == i,
-            label: '$i out of 10',
+            label: AppLocalizations.of(context)!.help_survey_outOf10(i),
             onTap: () => onChanged(i),
             child: ExcludeSemantics(
               child: Material(

@@ -12876,6 +12876,888 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get subscriptions_dismiss;
+
+  /// Help centre: topic "signing_in" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in'**
+  String get help_signing_in_title;
+
+  /// Help centre: topic "signing_in" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes, numbers and being signed out'**
+  String get help_signing_in_subtitle;
+
+  /// Help centre: topic "signing_in" question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'My code hasn\'t arrived'**
+  String get help_signing_in_q1;
+
+  /// Help centre: topic "signing_in" answer 1. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the country and number are right, and that your phone has signal. When the countdown ends, tap \"Send a new code\". If WhatsApp is offered for your number, you can have the code sent there instead.'**
+  String get help_signing_in_a1;
+
+  /// Help centre: topic "signing_in" question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'It says my code is wrong'**
+  String get help_signing_in_q2;
+
+  /// Help centre: topic "signing_in" answer 2. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the newest code: asking for a new one replaces the one before. Check the number above the boxes too; \"Wrong number? Change it\" is under them.'**
+  String get help_signing_in_a2;
+
+  /// Help centre: topic "signing_in" question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve changed my phone number'**
+  String get help_signing_in_q3;
+
+  /// Help centre: topic "signing_in" answer 3. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with the number your account has, so contact support before you lose the old one if you can. We\'ll need to be sure the account is yours, and a date of birth on its own is never enough.'**
+  String get help_signing_in_a3;
+
+  /// Help centre: topic "signing_in" question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Why was I signed out?'**
+  String get help_signing_in_q4;
+
+  /// Help centre: topic "signing_in" answer 4. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session may have ended, or the phone may have been signed out from another one (\"Where you\'re signed in\"). Sign in with the same number and your account is as you left it.'**
+  String get help_signing_in_a4;
+
+  /// Help centre: topic "signing_in" question 5.
+  ///
+  /// In en, this message translates to:
+  /// **'It says my account is on hold'**
+  String get help_signing_in_q5;
+
+  /// Help centre: topic "signing_in" answer 5. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes we need to check an account before it can be used. If you think it\'s a mistake, contact support. A held account can still download its data or be deleted.'**
+  String get help_signing_in_a5;
+
+  /// Help centre: topic "signing_in" question 6.
+  ///
+  /// In en, this message translates to:
+  /// **'It says Attune is for adults, but I am one'**
+  String get help_signing_in_q6;
+
+  /// Help centre: topic "signing_in" answer 6. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune is for people of 18 and over. If you entered the wrong date of birth, contact support.'**
+  String get help_signing_in_a6;
+
+  /// Help centre: topic "account" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get help_account_title;
+
+  /// Help centre: topic "account" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details, a break, or leaving'**
+  String get help_account_subtitle;
+
+  /// Help centre: topic "account" question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my name or photo?'**
+  String get help_account_q1;
+
+  /// Help centre: topic "account" answer 1. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, then your profile.'**
+  String get help_account_a1;
+
+  /// Help centre: topic "account" question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'My date of birth is wrong'**
+  String get help_account_q2;
+
+  /// Help centre: topic "account" answer 2. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, then Date of birth. You can fix it once, in the first days after you join; after that, contact support. Other people only ever see your age.'**
+  String get help_account_a2;
+
+  /// Help centre: topic "account" question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take a break without deleting my account?'**
+  String get help_account_q3;
+
+  /// Help centre: topic "account" answer 3. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. You can pause a shared space, log out, or turn off chat notifications. None of these delete anything.'**
+  String get help_account_a3;
+
+  /// Help centre: topic "account" question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get help_account_q4;
+
+  /// Help centre: topic "account" answer 4. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, at the bottom: Delete account. It\'s permanent, so download your data first if you\'d like a copy.'**
+  String get help_account_a4;
+
+  /// Help centre: topic "partner" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking with your partner'**
+  String get help_partner_title;
+
+  /// Help centre: topic "partner" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invites and codes'**
+  String get help_partner_subtitle;
+
+  /// Help centre: topic "partner" question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I invite my partner?'**
+  String get help_partner_q1;
+
+  /// Help centre: topic "partner" answer 1. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Chat tab and share your invite link or code. When they join with it, your private space opens.'**
+  String get help_partner_a1;
+
+  /// Help centre: topic "partner" question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'My partner\'s code doesn\'t work'**
+  String get help_partner_q2;
+
+  /// Help centre: topic "partner" answer 2. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes have 6 letters and numbers. Check it with the person who sent it. A code stops working once it has been used or has run out, so ask them for a new one.'**
+  String get help_partner_a2;
+
+  /// Help centre: topic "partner" question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'My partner joined but I still see the invite'**
+  String get help_partner_q3;
+
+  /// Help centre: topic "partner" answer 3. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Attune fully and open it again with an internet connection. If it still shows the invite, check that they used your newest code.'**
+  String get help_partner_a3;
+
+  /// Help centre: topic "chat" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat and messages'**
+  String get help_chat_title;
+
+  /// Help centre: topic "chat" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending, reading and privacy in your chat'**
+  String get help_chat_subtitle;
+
+  /// Help centre: topic "notifications" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get help_notifications_title;
+
+  /// Help centre: topic "notifications" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting them, and what they say'**
+  String get help_notifications_subtitle;
+
+  /// Help centre: topic "notifications" question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not getting notifications'**
+  String get help_notifications_q1;
+
+  /// Help centre: topic "notifications" answer 1. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings, then Notifications. Check that they are on for this phone and that chat notifications are on. A focus mode or battery saver on your phone can also hold them back.'**
+  String get help_notifications_a1;
+
+  /// Help centre: topic "notifications" question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Can a notification show what my partner wrote?'**
+  String get help_notifications_q2;
+
+  /// Help centre: topic "notifications" answer 2. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you turn on \"Show message previews\" in Settings, then Notifications. Otherwise it says only that there is a new message.'**
+  String get help_notifications_a2;
+
+  /// Help centre: topic "privacy" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and safety'**
+  String get help_privacy_title;
+
+  /// Help centre: topic "privacy" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees what, and staying safe'**
+  String get help_privacy_subtitle;
+
+  /// Help centre: topic "dating" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating'**
+  String get help_dating_title;
+
+  /// Help centre: topic "dating" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Introductions, matches and your profile'**
+  String get help_dating_subtitle;
+
+  /// Help centre: topic "together" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, journal and games'**
+  String get help_together_title;
+
+  /// Help centre: topic "together" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The things you do together'**
+  String get help_together_subtitle;
+
+  /// Help centre: topic "yourself" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you'**
+  String get help_yourself_title;
+
+  /// Help centre: topic "yourself" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal, quizzes and Healing'**
+  String get help_yourself_subtitle;
+
+  /// Help centre: topic "not_working" title.
+  ///
+  /// In en, this message translates to:
+  /// **'Something isn\'t working'**
+  String get help_not_working_title;
+
+  /// Help centre: topic "not_working" subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow, stuck or not loading'**
+  String get help_not_working_subtitle;
+
+  /// Help centre: topic "not_working" question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A screen is stuck or will not load'**
+  String get help_not_working_q1;
+
+  /// Help centre: topic "not_working" answer 1. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet, then close Attune fully and open it again. Make sure you have the newest version.'**
+  String get help_not_working_a1;
+
+  /// Help centre: topic "not_working" question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Will I lose anything if I reinstall?'**
+  String get help_not_working_q2;
+
+  /// Help centre: topic "not_working" answer 2. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'What is already sent or saved is kept with your account. Drafts and anything still waiting to send on that phone can be lost, so let them finish first.'**
+  String get help_not_working_a2;
+
+  /// Help centre: topic "not_working" question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem?'**
+  String get help_not_working_q3;
+
+  /// Help centre: topic "not_working" answer 3. Matches the question above.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, then Send feedback, and choose \"Write to us\". Tell us what you did and what happened.'**
+  String get help_not_working_a3;
+
+  /// Help survey: answer choice "veryWell" (SurveyWorking). Stored with the wire value very_well; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Very well'**
+  String get help_survey_working_veryWell;
+
+  /// Help survey: answer choice "well" (SurveyWorking). Stored with the wire value well; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Well'**
+  String get help_survey_working_well;
+
+  /// Help survey: answer choice "okay" (SurveyWorking). Stored with the wire value okay; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s okay'**
+  String get help_survey_working_okay;
+
+  /// Help survey: answer choice "notWell" (SurveyWorking). Stored with the wire value not_well; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not very well'**
+  String get help_survey_working_notWell;
+
+  /// Help survey: answer choice "badly" (SurveyWorking). Stored with the wire value badly; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Badly'**
+  String get help_survey_working_badly;
+
+  /// Help survey: answer choice "very" (SurveyWithoutIt). Stored with the wire value very; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Very disappointed'**
+  String get help_survey_withoutIt_very;
+
+  /// Help survey: answer choice "somewhat" (SurveyWithoutIt). Stored with the wire value somewhat; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'A little disappointed'**
+  String get help_survey_withoutIt_somewhat;
+
+  /// Help survey: answer choice "not" (SurveyWithoutIt). Stored with the wire value not; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'I wouldn\'t mind'**
+  String get help_survey_withoutIt_not;
+
+  /// Help survey: answer choice "chat" (SurveyFeature). Stored with the wire value chat; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get help_survey_feature_chat;
+
+  /// Help survey: answer choice "stories" (SurveyFeature). Stored with the wire value stories; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get help_survey_feature_stories;
+
+  /// Help survey: answer choice "plans" (SurveyFeature). Stored with the wire value plans; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar and reminders'**
+  String get help_survey_feature_plans;
+
+  /// Help survey: answer choice "couplesJournal" (SurveyFeature). Stored with the wire value couples_journal; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples journal'**
+  String get help_survey_feature_couplesJournal;
+
+  /// Help survey: answer choice "map" (SurveyFeature). Stored with the wire value map; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get help_survey_feature_map;
+
+  /// Help survey: answer choice "games" (SurveyFeature). Stored with the wire value games; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get help_survey_feature_games;
+
+  /// Help survey: answer choice "pulse" (SurveyFeature). Stored with the wire value pulse; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse'**
+  String get help_survey_feature_pulse;
+
+  /// Help survey: answer choice "aiHelp" (SurveyFeature). Stored with the wire value ai_help; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Attune'**
+  String get help_survey_feature_aiHelp;
+
+  /// Help survey: answer choice "dating" (SurveyFeature). Stored with the wire value dating; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating'**
+  String get help_survey_feature_dating;
+
+  /// Help survey: answer choice "quizzes" (SurveyFeature). Stored with the wire value quizzes; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Quizzes'**
+  String get help_survey_feature_quizzes;
+
+  /// Help survey: answer choice "reflection" (SurveyFeature). Stored with the wire value reflection; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection journal'**
+  String get help_survey_feature_reflection;
+
+  /// Help survey: answer choice "healing" (SurveyFeature). Stored with the wire value healing; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get help_survey_feature_healing;
+
+  /// Help survey: answer choice "opinions" (SurveyFeature). Stored with the wire value opinions; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinions'**
+  String get help_survey_feature_opinions;
+
+  /// Help survey: answer choice "other" (SurveyFeature). Stored with the wire value other; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get help_survey_feature_other;
+
+  /// Help survey: answer choice "hardToFind" (SurveyWhy). Stored with the wire value hard_to_find; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s hard to find'**
+  String get help_survey_why_hardToFind;
+
+  /// Help survey: answer choice "confusing" (SurveyWhy). Stored with the wire value confusing; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s confusing'**
+  String get help_survey_why_confusing;
+
+  /// Help survey: answer choice "slowOrBroken" (SurveyWhy). Stored with the wire value slow_or_broken; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s slow, or doesn\'t work'**
+  String get help_survey_why_slowOrBroken;
+
+  /// Help survey: answer choice "notNeeded" (SurveyWhy). Stored with the wire value not_needed; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t need it'**
+  String get help_survey_why_notNeeded;
+
+  /// Help survey: answer choice "uncomfortable" (SurveyWhy). Stored with the wire value uncomfortable; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'It makes me uncomfortable'**
+  String get help_survey_why_uncomfortable;
+
+  /// Help survey: answer choice "missing" (SurveyWhy). Stored with the wire value missing_something; only this label is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s missing something'**
+  String get help_survey_why_missing;
+
+  /// Send feedback screen: note under the options; points to the support resources if the person needs help right away.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback isn\'t read straight away. If you need help now, open support.'**
+  String get help_feedback_notRead;
+
+  /// Send feedback: announced to screen readers after feedback was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. A person on our team reads every one.'**
+  String get help_feedback_thanksLine;
+
+  /// Write to us screen: hint under the title about privacy and that replies are not sent from here.
+  ///
+  /// In en, this message translates to:
+  /// **'Please leave out private messages and other people\'s details. We can\'t reply from here; for an answer, use Help.'**
+  String get help_feedback_writeHint;
+
+  /// Survey: fallback word inside the question "What puts you off {feature}?" when no feature is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'it'**
+  String get help_survey_it;
+
+  /// Survey question about the feature the person likes least. {feature} is the feature's name, or the word for "it".
+  ///
+  /// In en, this message translates to:
+  /// **'What puts you off {feature}?'**
+  String help_survey_q_leastWhy(String feature);
+
+  /// Survey: announced to screen readers when a new question page opens. {title} is the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}. {title}'**
+  String help_survey_questionOf(int number, int total, String title);
+
+  /// Survey: hint under the improvement question; {count} is the most features they can pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to {count}.'**
+  String help_survey_chooseUpTo(int count);
+
+  /// Survey: screen-reader label of each score button from 0 to 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} out of 10'**
+  String help_survey_outOf10(int number);
+
+  /// Send feedback: snackbar when there is no store page to rate on yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune isn\'t in the store yet. Thank you for wanting to rate it.'**
+  String get help_feedback_notInStore;
+
+  /// Send feedback screen: row title that opens the store page.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Attune'**
+  String get help_feedback_rate;
+
+  /// Send feedback screen: row subtitle for rating.
+  ///
+  /// In en, this message translates to:
+  /// **'In the App Store or Google Play'**
+  String get help_feedback_rateSub;
+
+  /// Send feedback screen: row title that opens the survey.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a short survey'**
+  String get help_feedback_survey;
+
+  /// Send feedback screen: row subtitle for the survey.
+  ///
+  /// In en, this message translates to:
+  /// **'About two minutes, and you can skip anything'**
+  String get help_feedback_surveySub;
+
+  /// Send feedback screen and write-to-us screen: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us'**
+  String get help_feedback_write;
+
+  /// Send feedback screen: row subtitle for Write to us.
+  ///
+  /// In en, this message translates to:
+  /// **'A suggestion, or something that went wrong'**
+  String get help_feedback_writeSub;
+
+  /// Send feedback screen: app bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get help_feedback_title;
+
+  /// Send feedback screen: link that opens the support resources.
+  ///
+  /// In en, this message translates to:
+  /// **'Open support'**
+  String get help_feedback_openSupport;
+
+  /// Feedback: error when the daily limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve sent a lot today. Please try again tomorrow.'**
+  String get help_feedback_limit;
+
+  /// Feedback: error when the server refused the text.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send that. Try writing it differently.'**
+  String get help_feedback_invalid;
+
+  /// Feedback: error when sending failed, such as no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send that. Check your connection and try again.'**
+  String get help_feedback_failed;
+
+  /// Feedback: title after feedback was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get help_feedback_thanks;
+
+  /// Feedback: text after feedback was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A person on our team reads every one.'**
+  String get help_feedback_thanksBody;
+
+  /// Feedback: button that closes the thank-you screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get help_done;
+
+  /// Write to us: error when the screenshot is too large.
+  ///
+  /// In en, this message translates to:
+  /// **'That picture is too big. Try another.'**
+  String get help_feedback_pictureTooBig;
+
+  /// Write to us: text field hint for a suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What would make Attune better?'**
+  String get help_feedback_hintSuggestion;
+
+  /// Write to us: text field hint for a problem report.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you do, and what happened?'**
+  String get help_feedback_hintProblem;
+
+  /// Write to us and survey: error when the text is over the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a little long. Please shorten it.'**
+  String get help_tooLong;
+
+  /// Write to us: choice for a suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'A suggestion'**
+  String get help_feedback_kindSuggestion;
+
+  /// Write to us: choice for a problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get help_feedback_kindProblem;
+
+  /// Write to us and survey: send button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get help_send;
+
+  /// PRIVACY: write to us: note on the optional screenshot; it is deleted after 90 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Leave out private messages; we delete it after 90 days.'**
+  String get help_feedback_screenshotHint;
+
+  /// Write to us: button that adds a screenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a screenshot'**
+  String get help_feedback_addScreenshot;
+
+  /// Write to us: shown after a screenshot was added.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot added'**
+  String get help_feedback_screenshotAdded;
+
+  /// Write to us: screen-reader label of the picked screenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screenshot'**
+  String get help_feedback_yourScreenshot;
+
+  /// Write to us: button that removes the screenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get help_feedback_remove;
+
+  /// Help centre: app bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get help_title;
+
+  /// Help centre: search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need help with?'**
+  String get help_search;
+
+  /// Help centre: empty state heading when nothing matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers for that'**
+  String get help_noAnswers;
+
+  /// Help centre: empty state text.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or ask us.'**
+  String get help_noAnswersBody;
+
+  /// Help centre: heading above the contact button.
+  ///
+  /// In en, this message translates to:
+  /// **'Still need help?'**
+  String get help_stillNeed;
+
+  /// Help centre: text above the contact button.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us and a person will answer.'**
+  String get help_emailUs;
+
+  /// Survey: error when sending with no answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer at least one question to send it.'**
+  String get help_survey_answerOne;
+
+  /// Survey: dialog title when leaving with answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the survey?'**
+  String get help_survey_leaveTitle;
+
+  /// Survey: dialog text when leaving with answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers won\'t be sent.'**
+  String get help_survey_leaveBody;
+
+  /// Survey: dialog button that leaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get help_survey_leave;
+
+  /// Survey: dialog button that stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get help_survey_keepGoing;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'How is Attune working for you?'**
+  String get help_survey_q_working;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'How would you feel if you could no longer use Attune?'**
+  String get help_survey_q_withoutIt;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you use most?'**
+  String get help_survey_q_usesMost;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you like least?'**
+  String get help_survey_q_likesLeast;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs the most improvement?'**
+  String get help_survey_q_improve;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'How could we make it better?'**
+  String get help_survey_q_improveHow;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'Is there anything you\'d add to Attune?'**
+  String get help_survey_q_addFeature;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'How likely are you to recommend Attune to someone you trust?'**
+  String get help_survey_q_recommend;
+
+  /// Survey question.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else you want us to know?'**
+  String get help_survey_q_anythingElse;
+
+  /// Survey: hint under the reasons question.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any that fit.'**
+  String get help_survey_chooseAny;
+
+  /// Survey: hint under the recommend question.
+  ///
+  /// In en, this message translates to:
+  /// **'0 is not at all likely, 10 is very likely.'**
+  String get help_survey_scaleHint;
+
+  /// PRIVACY: survey: hint under the free-text questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Please leave out private messages and names.'**
+  String get help_survey_leaveOutPrivate;
+
+  /// Survey: choice for "nothing I dislike".
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing, I like it all'**
+  String get help_survey_nothing;
+
+  /// Survey: text field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get help_survey_ownWords;
+
+  /// Survey: tooltip of the close button.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the survey'**
+  String get help_survey_leaveTooltip;
+
+  /// Survey: button to the next question.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get help_continue;
+
+  /// Survey: button that skips the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get help_skip;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

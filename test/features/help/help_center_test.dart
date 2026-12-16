@@ -10,7 +10,6 @@ import 'package:attune/core/utils/constants.dart';
 import 'package:attune/core/utils/screen_util_config.dart';
 import 'package:attune/features/help/data/help_topics.dart';
 import 'package:attune/features/help/presentation/help_center_screen.dart';
-import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +19,11 @@ import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import 'dart:io';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 class _Launcher extends UrlLauncherPlatform {
   final launched = <String>[];
@@ -144,7 +148,7 @@ void main() {
   }
 
   test('every guide a topic names exists, and ids never clash', () {
-    for (final topic in helpTopics) {
+    for (final topic in helpTopicsOf(_l10n)) {
       for (final id in topic.guides) {
         expect(
           DocumentationRegistry.getById(id),
@@ -153,7 +157,7 @@ void main() {
         );
       }
     }
-    expect({for (final t in helpTopics) t.id}, hasLength(helpTopics.length));
+    expect({for (final t in helpTopicsOf(_l10n)) t.id}, hasLength(helpTopicsOf(_l10n).length));
   });
 
   test('Help opens signed out and while the gate is owed', () {
