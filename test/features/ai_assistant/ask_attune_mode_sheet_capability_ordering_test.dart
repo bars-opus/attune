@@ -19,6 +19,7 @@
 //
 // If this test fails, do not relax it: a `read` here means the first tap of
 // an app session opens the wrong sheet.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'package:attune/features/ai_assistant/data/models/ai_session_model.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
@@ -87,7 +88,7 @@ void main() {
         aiSessionRepositoryProvider
             .overrideWithValue(AiSessionRepository(_Unused())),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Builder(builder: (ctx) => Scaffold(
           body: Center(child: TextButton(
             onPressed: () => showModalBottomSheet<void>(

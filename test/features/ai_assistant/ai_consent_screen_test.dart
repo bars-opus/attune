@@ -13,6 +13,7 @@
 // no seam in this screen's own code that could pass a caller-supplied
 // key — see this task's report for why the brief's "client-generated
 // idempotency key" framing doesn't map to a param this method accepts.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/presentation/providers/ai_assistant_providers.dart';
 import 'package:attune/features/ai_assistant/presentation/screens/ai_consent_screen.dart';
@@ -102,7 +103,7 @@ Future<ProviderContainer> _pumpScreen(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: AiConsentScreen(relationshipId: relationshipId),
             ),
       ),

@@ -22,6 +22,7 @@
 //    never be used as a side channel revealing that the deterministic
 //    safety pipeline separately fired (spec §6.2) — the other
 //    mutation-tested guarantee.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/core/services/app_privacy_cover.dart';
@@ -116,7 +117,7 @@ Future<ProviderContainer> _pumpSheet(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: AppPrivacyCover(
           child: UnderstandSheet(message: _message()),
         ),

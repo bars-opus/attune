@@ -25,6 +25,8 @@
 // before the route is" is the exact shape that crashed Task 8.
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'ai_copy.dart';
 import 'dart:io';
 
 import 'package:attune/features/ai_assistant/data/models/ai_session_model.dart';
@@ -150,7 +152,7 @@ Future<NavigatorState> _pumpHost(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         navigatorKey: navigatorKey,
         home: const Scaffold(body: Text('host')),
       ),
@@ -270,7 +272,7 @@ void main() {
         await tester.pumpWidget(
           UncontrolledProviderScope(
             container: container,
-            child: MaterialApp(
+            child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Row(
                 children: [
                   Expanded(
@@ -615,7 +617,7 @@ void main() {
               ),
             ),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: AskAttuneModeSheet(message: _partnerMessage()),
           ),
         ),

@@ -22,6 +22,8 @@ const doneAreas = <String>[
   'features/conflict_toolkit',
   'features/conflict_translator',
   'features/verdict',
+  'features/ai_assistant',
+  'features/currency',
 ];
 
 /// Literals allowed in a done area, by file (relative to the repo root).

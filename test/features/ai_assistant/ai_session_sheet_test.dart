@@ -46,6 +46,8 @@
 // dart:async's elements; the COMPILER disagrees and cannot resolve
 // `Completer` without this. Measured: removing it fails the file to load
 // with "Method not found: 'Completer'".
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'ai_copy.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -314,7 +316,7 @@ Future<void> _pumpSheet(
               Future<AiSessionCapabilities>.value(capabilities),
         ),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: AiSessionSheet(
           relationshipId: 'rel-1',
           initialKind: kind,

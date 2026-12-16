@@ -20,6 +20,7 @@ library;
 import 'package:attune/core/widgets/feedback/error_state.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../auth/providers/auth_provider.dart';
@@ -61,7 +62,7 @@ class AskAttuneModeSheet extends ConsumerWidget {
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: Text('Ask Attune', style: textTheme.titleMedium),
+        title: Text(AppLocalizations.of(context)!.ai_askAttune, style: textTheme.titleMedium),
         leading: CircleBackButton(
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -70,13 +71,13 @@ class AskAttuneModeSheet extends ConsumerWidget {
         loading:
             () => const Center(child: CircularProgressIndicator()),
         error:
-            (_, __) => const _AskAttuneErrorState(
-              message: "Couldn't load Ask Attune right now.",
+            (_, __) => _AskAttuneErrorState(
+              message: AppLocalizations.of(context)!.ai_askLoadError,
             ),
         data: (relationshipId) {
           if (relationshipId == null) {
-            return const _AskAttuneErrorState(
-              message: "Couldn't load Ask Attune right now.",
+            return _AskAttuneErrorState(
+              message: AppLocalizations.of(context)!.ai_askLoadError,
             );
           }
           return _ConsentGatedModeChoice(
@@ -153,8 +154,8 @@ class _ConsentGatedModeChoice extends ConsumerWidget {
     return consentAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error:
-          (_, __) => const _AskAttuneErrorState(
-            message: "Couldn't load Ask Attune right now.",
+          (_, __) => _AskAttuneErrorState(
+              message: AppLocalizations.of(context)!.ai_askLoadError,
           ),
       data: (consent) {
         if (!consent.callerGranted) {
@@ -198,7 +199,7 @@ class _ConsentDisclosure extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Both partners must agree before either can use Ask Attune.',
+              AppLocalizations.of(context)!.ai_bothMustAgree,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
@@ -213,7 +214,7 @@ class _ConsentDisclosure extends ConsumerWidget {
                 );
                 ref.invalidate(aiConsentStatusProvider(relationshipId));
               },
-              child: const Text('Review & continue'),
+              child: Text(AppLocalizations.of(context)!.ai_reviewContinue),
             ),
           ],
         ),
@@ -274,7 +275,7 @@ class _ModeChoiceList extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      "Waiting for your partner's consent",
+                      AppLocalizations.of(context)!.ai_waitingPartnerConsent,
                       style: textTheme.bodyMedium,
                     ),
                   ),
@@ -286,8 +287,8 @@ class _ModeChoiceList extends StatelessWidget {
           _ModeTile(
             key: const ValueKey('ask-attune-mode-assist'),
             icon: Icons.lightbulb_outline,
-            title: 'Get ideas',
-            subtitle: 'Create suggestions you can preview and choose to share.',
+            title: AppLocalizations.of(context)!.ai_getIdeas,
+            subtitle: AppLocalizations.of(context)!.ai_getIdeasSubtitle,
             enabled: !waitingForPartner,
             onTap: waitingForPartner
                 ? null
@@ -303,9 +304,8 @@ class _ModeChoiceList extends StatelessWidget {
             _ModeTile(
               key: const ValueKey('ask-attune-mode-understand'),
               icon: Icons.psychology_outlined,
-              title: 'Possible ways to read this',
-              subtitle:
-                  "Private to you. Attune cannot know what your partner meant.",
+              title: AppLocalizations.of(context)!.ai_possibleWaysToRead,
+              subtitle: AppLocalizations.of(context)!.ai_possibleWaysSubtitle,
               enabled: !waitingForPartner,
               onTap: waitingForPartner
                   ? null
@@ -361,7 +361,7 @@ class _ModeChoiceList extends StatelessWidget {
 ///     offering one.
 ///   * Nearby -> a session needs `sessionsNearby`, AND a visibility,
 ///     for the same reason: the sheet refuses with
-///     `kAiSessionUnavailableMessage` when either list is empty.
+///     `AppLocalizations.of(context)!.ai_sessionsUnavailable` when either list is empty.
 ///
 /// Otherwise the single-turn `AssistSheet` push below runs **exactly as
 /// it does today**, unchanged — which is what every environment gets
@@ -392,15 +392,15 @@ Future<void> _chooseAssistKindThenOpen(
             ListTile(
               key: const ValueKey('assist-kind-ideas'),
               leading: const Icon(Icons.lightbulb_outline),
-              title: const Text('Ideas'),
-              subtitle: const Text('Brainstorm date themes, activities, gifts.'),
+              title: Text(AppLocalizations.of(context)!.ai_ideas),
+              subtitle: Text(AppLocalizations.of(context)!.ai_ideasSubtitle),
               onTap: () => Navigator.of(sheetContext).pop(AssistKind.ideas),
             ),
             ListTile(
               key: const ValueKey('assist-kind-nearby'),
               leading: const Icon(Icons.place_outlined),
-              title: const Text('Nearby'),
-              subtitle: const Text('Find real places around a location you choose.'),
+              title: Text(AppLocalizations.of(context)!.ai_nearby),
+              subtitle: Text(AppLocalizations.of(context)!.ai_nearbySubtitle),
               onTap: () => Navigator.of(sheetContext).pop(AssistKind.nearby),
             ),
           ],
@@ -507,7 +507,7 @@ AiSessionKind? _sessionKindFor(
 ) {
   if (capabilities == null) return null;
   // A session also needs somewhere to BE: `_PreparationView` renders
-  // `kAiSessionUnavailableMessage` when no visibility is available, so
+  // `AppLocalizations.of(context)!.ai_sessionsUnavailable` when no visibility is available, so
   // a kind without one is not an offerable session. Checked for both
   // kinds rather than folded into the Ideas branch, because Nearby
   // sessions carry a visibility too.

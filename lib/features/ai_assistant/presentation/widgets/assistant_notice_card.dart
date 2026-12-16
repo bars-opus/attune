@@ -2,19 +2,8 @@ import 'package:attune/features/ai_assistant/data/repositories/assistant_error.d
 import 'package:attune/features/safety/presentation/outside_perspective_screen.dart';
 import 'package:attune/features/safety/presentation/screens/safety_resources_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-/// Research 05 Scenario 12 item 5, verbatim (plan review C3).
-const kBoundaryLine =
-    "A no is complete on its own. If you want to understand more, ask them "
-    "when you're both calm.";
-
-/// The Safety resources screen's own opening line, which already ships:
-/// what the supporter and writer cards say until their own words are
-/// signed off (final review I-6).
-const kShippedSafetyLine =
-    'If something does not feel safe, these contacts and planning resources '
-    'may be useful.';
 
 /// The fixed cards of the deterministic pre-check (Spec 8, F15 (2)): shown
 /// to the requester only, carrying nothing about what matched.
@@ -35,30 +24,29 @@ class AssistantNoticeCard extends ConsumerWidget {
     final fallback = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(kShippedSafetyLine, style: text.bodyLarge),
+        Text(AppLocalizations.of(context)!.ai_shippedSafetyLine, style: text.bodyLarge),
         const SizedBox(height: 12),
         TextButton(
           onPressed: () => _push(context, const SafetyResourcesScreen()),
-          child: const Text('See support options'),
+          child: Text(AppLocalizations.of(context)!.ai_seeSupportOptions),
         ),
       ],
     );
     return switch (notice) {
-      AssistantNotice.boundary => Text(kBoundaryLine, style: text.bodyLarge),
+      AssistantNotice.boundary => Text(AppLocalizations.of(context)!.ai_boundaryLine, style: text.bodyLarge),
       AssistantNotice.supporter when !drafts => fallback,
       AssistantNotice.supporter => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Crisis line first (research 05 Scenario 5).
           Text(
-            '[DRAFT] If they might be in danger right now, call your local '
-            'emergency number or stay with them and get help.',
+            AppLocalizations.of(context)!.ai_supporterDraft,
             style: text.bodyLarge,
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => _push(context, const OutsidePerspectiveScreen()),
-            child: const Text('When your partner is struggling'),
+            child: Text(AppLocalizations.of(context)!.ai_partnerStruggling),
           ),
         ],
       ),
@@ -67,14 +55,13 @@ class AssistantNoticeCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "[DRAFT] It sounds like you're going through something hard. "
-            "You don't have to handle it alone.",
+            AppLocalizations.of(context)!.ai_writerDraft,
             style: text.bodyLarge,
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => _push(context, const SafetyResourcesScreen()),
-            child: const Text('See support options'),
+            child: Text(AppLocalizations.of(context)!.ai_seeSupportOptions),
           ),
         ],
       ),

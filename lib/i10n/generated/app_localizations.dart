@@ -17088,6 +17088,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get stories_ok;
+
+  /// Ask Attune: name of the Ideas kind; session title, chip, and choice row.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas'**
+  String get ai_ideas;
+
+  /// Ask Attune: name of the Nearby kind; session title, chip, and choice row.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get ai_nearby;
+
+  /// Ask Attune session setup: chip that keeps the session private to the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Just me'**
+  String get ai_justMe;
+
+  /// Ask Attune session setup: chip that shares the session with the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of us'**
+  String get ai_bothOfUs;
+
+  /// Ask Attune session setup: button that opens the context review.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get ai_start;
+
+  /// Ask Attune session: button that approves the shown context and starts the session.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve and start'**
+  String get ai_approveAndStart;
+
+  /// Ask Attune session: button shown after the context changed, to review it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Review again'**
+  String get ai_reviewAgain;
+
+  /// Ask Attune session: button that refreshes while waiting for the partner to approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get ai_checkAgain;
+
+  /// Ask Attune session: button under an Attune answer that shares it to the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to chat'**
+  String get ai_shareToChat;
+
+  /// Ask Attune session: button that shares a staged Nearby result with the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with your partner'**
+  String get ai_shareWithPartner;
+
+  /// Ask Attune session: button that discards a staged Nearby result.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get ai_discard;
+
+  /// Ask Attune session: app bar button that ends the session.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get ai_endSession;
+
+  /// Ask Attune session setup: switch to include recent chat messages as context.
+  ///
+  /// In en, this message translates to:
+  /// **'Include recent messages'**
+  String get ai_includeRecent;
+
+  /// Ask Attune session: small label on a context snippet that was cut short.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortened'**
+  String get ai_shortened;
+
+  /// Ask Attune session: shown while the partner has not yet approved the shared session.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to approve.'**
+  String get ai_waitingPartnerApprove;
+
+  /// Ask Attune session: shown when the context changed after the person reviewed it.
+  ///
+  /// In en, this message translates to:
+  /// **'The context changed. Review it again before starting.'**
+  String get ai_contextChanged;
+
+  /// Ask Attune session: empty conversation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Ask for something below.'**
+  String get ai_emptyTranscript;
+
+  /// Ask Attune session: shown after the session ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This session has ended.'**
+  String get ai_sessionEnded;
+
+  /// Ask Attune session: shown when no session kind or visibility is on offer, and as the error when sessions are switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions are not available right now.'**
+  String get ai_sessionsUnavailable;
+
+  /// Ask Attune session: Attune's reply when a request is outside what it helps with.
+  ///
+  /// In en, this message translates to:
+  /// **'I can help with ideas or places nearby. Want to try one of those?'**
+  String get ai_genericRedirect;
+
+  /// Ask Attune session: link label under a redirect that opens support resources.
+  ///
+  /// In en, this message translates to:
+  /// **'Support resources'**
+  String get ai_supportResources;
+
+  /// Ask Attune session: button that dismisses the redirect notice.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ai_ok;
+
+  /// Ask Attune session setup: heading above the Ideas and Nearby chips.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind?'**
+  String get ai_whatKind;
+
+  /// Ask Attune session setup: heading above the Just me and Both of us chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see it?'**
+  String get ai_whoCanSee;
+
+  /// Ask Attune session: heading above the context the person approves before starting.
+  ///
+  /// In en, this message translates to:
+  /// **'Review what Attune will see'**
+  String get ai_reviewWhatAttuneSees;
+
+  /// Ask Attune session: label on a staged Nearby result that has not been shared yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this'**
+  String get ai_onlyYouCanSee;
+
+  /// Ask Attune session: hint in the text box where the person asks for something.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for something'**
+  String get ai_askForSomething;
+
+  /// Ask Attune: shown when a draft has expired and cannot be shared.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion expired — ask again'**
+  String get ai_draftExpired;
+
+  /// Ask Attune Nearby: privacy notice shown before the location permission is requested. Copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune will use your approximate location to suggest nearby places. This is only used for this request and is not stored.'**
+  String get ai_nearbyDisclosure;
+
+  /// Ask Attune Nearby: button that allows use of the approximate location.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get ai_allow;
+
+  /// Ask Attune Ideas: label and screen reader label above the optional instruction box.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything specific? (optional)'**
+  String get ai_anythingSpecific;
+
+  /// Ask Attune Ideas: example hint in the instruction box.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. something low-key, indoors'**
+  String get ai_ideasHint;
+
+  /// Ask Attune Ideas: button that asks Attune for ideas.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get ai_generate;
+
+  /// Ask Attune: label on a draft that has not been shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Private preview — only you can see this'**
+  String get ai_privatePreview;
+
+  /// Ask Attune: button that shares a draft in the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Share in chat'**
+  String get ai_shareInChat;
+
+  /// Ask Attune: button that copies a draft into the message box to edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit as my message'**
+  String get ai_editAsMine;
+
+  /// Ask Attune: button that closes a draft preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get ai_close;
+
+  /// Ask Attune: title of the ideas screen and of the ideas row on the mode screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ideas'**
+  String get ai_getIdeas;
+
+  /// Ask Attune understanding: uncertainty note shown with every result. Safety wording, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune cannot know what your partner meant. These are possible readings, not an answer.'**
+  String get ai_uncertaintyFraming;
+
+  /// Ask Attune understanding: shown whenever Attune declines to read a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune can\'t offer a read on this message.'**
+  String get ai_cannotReadMessage;
+
+  /// Ask Attune understanding: footer note under every result. Safety wording, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'These are guesses from the words alone. Only they know what they meant. If this is about trust, a trained outside perspective helps more than a reading.'**
+  String get ai_understandFooter;
+
+  /// Ask Attune: title of the understanding screen and of its row on the mode screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible ways to read this'**
+  String get ai_possibleWaysToRead;
+
+  /// Ask Attune understanding: shown when the result was cleared after the app was left.
+  ///
+  /// In en, this message translates to:
+  /// **'This read was cleared when you left Attune, to keep it private.'**
+  String get ai_readCleared;
+
+  /// Ask Attune understanding: button that asks for the reading again.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it again'**
+  String get ai_readItAgain;
+
+  /// Ask Attune understanding: heading above the possible readings.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible readings'**
+  String get ai_possibleReadings;
+
+  /// Ask Attune understanding: heading above the suggested replies.
+  ///
+  /// In en, this message translates to:
+  /// **'You could say'**
+  String get ai_youCouldSay;
+
+  /// Ask Attune understanding: link to the safety resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Resources'**
+  String get ai_safetyResources;
+
+  /// Ask Attune understanding: link to the outside perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A trained outside perspective'**
+  String get ai_trainedPerspective;
+
+  /// Ask Attune notice card: safety line shown before the supporter and writer texts are available. Safety wording, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'If something does not feel safe, these contacts and planning resources may be useful.'**
+  String get ai_shippedSafetyLine;
+
+  /// Ask Attune notice card: line about respecting a no. Safety wording, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'A no is complete on its own. If you want to understand more, ask them when you\'re both calm.'**
+  String get ai_boundaryLine;
+
+  /// Ask Attune notice card: button that opens the safety resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'See support options'**
+  String get ai_seeSupportOptions;
+
+  /// Ask Attune notice card: button that opens the outside perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner is struggling'**
+  String get ai_partnerStruggling;
+
+  /// Ask Attune notice card: crisis line for someone worried about their partner. Safety wording, still a draft, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] If they might be in danger right now, call your local emergency number or stay with them and get help.'**
+  String get ai_supporterDraft;
+
+  /// Ask Attune notice card: supportive line for the person writing. Safety wording, still a draft, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] It sounds like you\'re going through something hard. You don\'t have to handle it alone.'**
+  String get ai_writerDraft;
+
+  /// Ask Attune: app bar title of the mode screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Attune'**
+  String get ai_askAttune;
+
+  /// Ask Attune: error shown when the mode screen cannot load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load Ask Attune right now.'**
+  String get ai_askLoadError;
+
+  /// Ask Attune mode screen: explains why consent is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Both partners must agree before either can use Ask Attune.'**
+  String get ai_bothMustAgree;
+
+  /// Ask Attune mode screen: button that opens the consent screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & continue'**
+  String get ai_reviewContinue;
+
+  /// Ask Attune: note while the partner has not yet agreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner\'s consent'**
+  String get ai_waitingPartnerConsent;
+
+  /// Ask Attune mode screen: description of the ideas row.
+  ///
+  /// In en, this message translates to:
+  /// **'Create suggestions you can preview and choose to share.'**
+  String get ai_getIdeasSubtitle;
+
+  /// Ask Attune mode screen: description of the understanding row.
+  ///
+  /// In en, this message translates to:
+  /// **'Private to you. Attune cannot know what your partner meant.'**
+  String get ai_possibleWaysSubtitle;
+
+  /// Ask Attune kind sheet: description of the Ideas choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Brainstorm date themes, activities, gifts.'**
+  String get ai_ideasSubtitle;
+
+  /// Ask Attune kind sheet: description of the Nearby choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Find real places around a location you choose.'**
+  String get ai_nearbySubtitle;
+
+  /// AI assistance consent screen: app bar title and heading.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistance'**
+  String get ai_consentTitle;
+
+  /// AI assistance consent screen: error when the settings cannot load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load AI assistance settings right now.'**
+  String get ai_consentLoadError;
+
+  /// AI assistance consent screen: error when granting consent fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t record your consent. Please try again.'**
+  String get ai_consentRecordError;
+
+  /// AI assistance consent screen: error when withdrawing consent fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t withdraw consent. Please try again.'**
+  String get ai_consentWithdrawError;
+
+  /// AI assistance consent screen: title of the withdraw confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw AI assistance consent?'**
+  String get ai_withdrawTitle;
+
+  /// AI assistance consent screen: body of the withdraw confirmation dialog. Legal wording, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither you nor your partner will be able to use Ask Attune until consent is granted again.'**
+  String get ai_withdrawMessage;
+
+  /// AI assistance consent screen: confirm button of the withdraw dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get ai_withdraw;
+
+  /// AI assistance consent screen: cancel button of the withdraw dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get ai_cancel;
+
+  /// AI assistance consent screen: the disclosure the person agrees to. Legal and privacy wording, copy exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Attune sends the text of the message you choose, and your reply if you send one, to a third-party AI provider so it can generate ideas or a private read on a message. This text is never used to train the provider\'s models, and it is not stored by the provider beyond what is needed to return the result. Both partners in this relationship must agree before either of you can use Ask Attune on any message.'**
+  String get ai_consentDisclosure;
+
+  /// AI assistance consent screen: the version of the consent policy. {version} is the version label.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy version {version}'**
+  String ai_policyVersion(String version);
+
+  /// AI assistance consent screen: button that declines and leaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get ai_decline;
+
+  /// AI assistance consent screen: button that grants consent.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get ai_iUnderstand;
+
+  /// AI assistance consent screen: confirmation that the person has agreed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve granted consent.'**
+  String get ai_youGrantedConsent;
+
+  /// AI assistance consent screen: button that starts withdrawing consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw consent'**
+  String get ai_withdrawConsent;
+
+  /// Chat: label on a message that Attune suggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune suggestion'**
+  String get ai_attuneSuggestion;
+
+  /// Chat: credit under suggested places, which come from Mapbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Places by Mapbox'**
+  String get ai_placesByMapbox;
+
+  /// Chat: shown on a suggestion after it was added to Planning.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Planning'**
+  String get ai_addedToPlanning;
+
+  /// Chat: button that adds a suggested event to Planning.
+  ///
+  /// In en, this message translates to:
+  /// **'Add event to Planning'**
+  String get ai_addEventToPlanning;
+
+  /// Chat: button that adds a suggested task to Planning.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task to Planning'**
+  String get ai_addTaskToPlanning;
+
+  /// Ask Attune session error: asked before approving the context.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the context before asking for something.'**
+  String get ai_errApprovalRequired;
+
+  /// Ask Attune error: the same request is already being processed.
+  ///
+  /// In en, this message translates to:
+  /// **'Already working on this — hang on.'**
+  String get ai_errBusy;
+
+  /// Ask Attune session error: the same request id came with different details.
+  ///
+  /// In en, this message translates to:
+  /// **'That request was already sent with different details.'**
+  String get ai_errRequestConflict;
+
+  /// Ask Attune session error: usage limit reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit for now — try again later.'**
+  String get ai_errLimitReached;
+
+  /// Ask Attune error: rate limited. {seconds} is the wait.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =1{Try again in 1 second.} other{Try again in {seconds} seconds.}}'**
+  String ai_errTryAgainIn(int seconds);
+
+  /// Ask Attune error: rate limited with no wait time given.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again later.'**
+  String get ai_errTryAgainLater;
+
+  /// Ask Attune error: the partner has not consented yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner\'s consent.'**
+  String get ai_errConsentWaiting;
+
+  /// Ask Attune session error: the session is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is no longer available.'**
+  String get ai_errSessionGone;
+
+  /// Ask Attune session error: context too large.
+  ///
+  /// In en, this message translates to:
+  /// **'There is too much context — turn off recent messages and try again.'**
+  String get ai_errContextTooLarge;
+
+  /// Ask Attune session error: provider overloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune is busy — try again shortly.'**
+  String get ai_errOverloaded;
+
+  /// Ask Attune session error: no location was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is needed for nearby places.'**
+  String get ai_errLocationNeeded;
+
+  /// Ask Attune session error: the location reading is too old.
+  ///
+  /// In en, this message translates to:
+  /// **'That location reading is stale — try again.'**
+  String get ai_errLocationStale;
+
+  /// Ask Attune session error: the request failed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t go through — try again.'**
+  String get ai_errRequestFailed;
+
+  /// Ask Attune error: the AI provider was unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune couldn\'t reach its provider — try again.'**
+  String get ai_errProviderUnreachable;
+
+  /// Ask Attune session error: the result has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'That result is no longer available.'**
+  String get ai_errResultGone;
+
+  /// Ask Attune error: the request was rejected as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Something about this request was invalid.'**
+  String get ai_errInvalid;
+
+  /// Ask Attune error: any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong — try again.'**
+  String get ai_errGeneric;
+
+  /// Ask Attune Nearby error: no location was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is required for Nearby suggestions.'**
+  String get ai_errLocationRequired;
+
+  /// Ask Attune Nearby error: no places found.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find anything nearby — try again.'**
+  String get ai_errNothingNearby;
+
+  /// Ask Attune error: the message was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'This message is no longer available.'**
+  String get ai_errMessageGone;
+
+  /// Ask Attune error: the request is not one Attune helps with.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune can\'t help with that request.'**
+  String get ai_errCannotHelp;
+
+  /// Ask Attune error: the person is signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in and try again.'**
+  String get ai_errSignIn;
+
+  /// Ask Attune understanding error: the result expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This result is no longer available — try again.'**
+  String get ai_errResultGoneTryAgain;
+
+  /// Ask Attune Ideas: error when the instruction is too long. {max} is the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under {max} characters'**
+  String ai_instructionTooLong(int max);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

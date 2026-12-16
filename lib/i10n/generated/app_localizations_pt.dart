@@ -9608,4 +9608,334 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stories_ok => 'OK';
+
+  @override
+  String get ai_ideas => 'Ideas';
+
+  @override
+  String get ai_nearby => 'Nearby';
+
+  @override
+  String get ai_justMe => 'Just me';
+
+  @override
+  String get ai_bothOfUs => 'Both of us';
+
+  @override
+  String get ai_start => 'Start';
+
+  @override
+  String get ai_approveAndStart => 'Approve and start';
+
+  @override
+  String get ai_reviewAgain => 'Review again';
+
+  @override
+  String get ai_checkAgain => 'Check again';
+
+  @override
+  String get ai_shareToChat => 'Share to chat';
+
+  @override
+  String get ai_shareWithPartner => 'Share with your partner';
+
+  @override
+  String get ai_discard => 'Discard';
+
+  @override
+  String get ai_endSession => 'End session';
+
+  @override
+  String get ai_includeRecent => 'Include recent messages';
+
+  @override
+  String get ai_shortened => 'Shortened';
+
+  @override
+  String get ai_waitingPartnerApprove => 'Waiting for your partner to approve.';
+
+  @override
+  String get ai_contextChanged => 'The context changed. Review it again before starting.';
+
+  @override
+  String get ai_emptyTranscript => 'Nothing here yet. Ask for something below.';
+
+  @override
+  String get ai_sessionEnded => 'This session has ended.';
+
+  @override
+  String get ai_sessionsUnavailable => 'Sessions are not available right now.';
+
+  @override
+  String get ai_genericRedirect => 'I can help with ideas or places nearby. Want to try one of those?';
+
+  @override
+  String get ai_supportResources => 'Support resources';
+
+  @override
+  String get ai_ok => 'OK';
+
+  @override
+  String get ai_whatKind => 'What kind?';
+
+  @override
+  String get ai_whoCanSee => 'Who can see it?';
+
+  @override
+  String get ai_reviewWhatAttuneSees => 'Review what Attune will see';
+
+  @override
+  String get ai_onlyYouCanSee => 'Only you can see this';
+
+  @override
+  String get ai_askForSomething => 'Ask for something';
+
+  @override
+  String get ai_draftExpired => 'This suggestion expired — ask again';
+
+  @override
+  String get ai_nearbyDisclosure => 'Attune will use your approximate location to suggest nearby places. This is only used for this request and is not stored.';
+
+  @override
+  String get ai_allow => 'Allow';
+
+  @override
+  String get ai_anythingSpecific => 'Anything specific? (optional)';
+
+  @override
+  String get ai_ideasHint => 'e.g. something low-key, indoors';
+
+  @override
+  String get ai_generate => 'Generate';
+
+  @override
+  String get ai_privatePreview => 'Private preview — only you can see this';
+
+  @override
+  String get ai_shareInChat => 'Share in chat';
+
+  @override
+  String get ai_editAsMine => 'Edit as my message';
+
+  @override
+  String get ai_close => 'Close';
+
+  @override
+  String get ai_getIdeas => 'Get ideas';
+
+  @override
+  String get ai_uncertaintyFraming => 'Attune cannot know what your partner meant. These are possible readings, not an answer.';
+
+  @override
+  String get ai_cannotReadMessage => 'Attune can\'t offer a read on this message.';
+
+  @override
+  String get ai_understandFooter => 'These are guesses from the words alone. Only they know what they meant. If this is about trust, a trained outside perspective helps more than a reading.';
+
+  @override
+  String get ai_possibleWaysToRead => 'Possible ways to read this';
+
+  @override
+  String get ai_readCleared => 'This read was cleared when you left Attune, to keep it private.';
+
+  @override
+  String get ai_readItAgain => 'Read it again';
+
+  @override
+  String get ai_possibleReadings => 'Possible readings';
+
+  @override
+  String get ai_youCouldSay => 'You could say';
+
+  @override
+  String get ai_safetyResources => 'Safety Resources';
+
+  @override
+  String get ai_trainedPerspective => 'A trained outside perspective';
+
+  @override
+  String get ai_shippedSafetyLine => 'If something does not feel safe, these contacts and planning resources may be useful.';
+
+  @override
+  String get ai_boundaryLine => 'A no is complete on its own. If you want to understand more, ask them when you\'re both calm.';
+
+  @override
+  String get ai_seeSupportOptions => 'See support options';
+
+  @override
+  String get ai_partnerStruggling => 'When your partner is struggling';
+
+  @override
+  String get ai_supporterDraft => '[DRAFT] If they might be in danger right now, call your local emergency number or stay with them and get help.';
+
+  @override
+  String get ai_writerDraft => '[DRAFT] It sounds like you\'re going through something hard. You don\'t have to handle it alone.';
+
+  @override
+  String get ai_askAttune => 'Ask Attune';
+
+  @override
+  String get ai_askLoadError => 'Couldn\'t load Ask Attune right now.';
+
+  @override
+  String get ai_bothMustAgree => 'Both partners must agree before either can use Ask Attune.';
+
+  @override
+  String get ai_reviewContinue => 'Review & continue';
+
+  @override
+  String get ai_waitingPartnerConsent => 'Waiting for your partner\'s consent';
+
+  @override
+  String get ai_getIdeasSubtitle => 'Create suggestions you can preview and choose to share.';
+
+  @override
+  String get ai_possibleWaysSubtitle => 'Private to you. Attune cannot know what your partner meant.';
+
+  @override
+  String get ai_ideasSubtitle => 'Brainstorm date themes, activities, gifts.';
+
+  @override
+  String get ai_nearbySubtitle => 'Find real places around a location you choose.';
+
+  @override
+  String get ai_consentTitle => 'AI assistance';
+
+  @override
+  String get ai_consentLoadError => 'Couldn\'t load AI assistance settings right now.';
+
+  @override
+  String get ai_consentRecordError => 'Couldn\'t record your consent. Please try again.';
+
+  @override
+  String get ai_consentWithdrawError => 'Couldn\'t withdraw consent. Please try again.';
+
+  @override
+  String get ai_withdrawTitle => 'Withdraw AI assistance consent?';
+
+  @override
+  String get ai_withdrawMessage => 'Neither you nor your partner will be able to use Ask Attune until consent is granted again.';
+
+  @override
+  String get ai_withdraw => 'Withdraw';
+
+  @override
+  String get ai_cancel => 'Cancel';
+
+  @override
+  String get ai_consentDisclosure => 'Ask Attune sends the text of the message you choose, and your reply if you send one, to a third-party AI provider so it can generate ideas or a private read on a message. This text is never used to train the provider\'s models, and it is not stored by the provider beyond what is needed to return the result. Both partners in this relationship must agree before either of you can use Ask Attune on any message.';
+
+  @override
+  String ai_policyVersion(String version) {
+    return 'Policy version $version';
+  }
+
+  @override
+  String get ai_decline => 'Decline';
+
+  @override
+  String get ai_iUnderstand => 'I understand';
+
+  @override
+  String get ai_youGrantedConsent => 'You\'ve granted consent.';
+
+  @override
+  String get ai_withdrawConsent => 'Withdraw consent';
+
+  @override
+  String get ai_attuneSuggestion => 'Attune suggestion';
+
+  @override
+  String get ai_placesByMapbox => 'Places by Mapbox';
+
+  @override
+  String get ai_addedToPlanning => 'Added to Planning';
+
+  @override
+  String get ai_addEventToPlanning => 'Add event to Planning';
+
+  @override
+  String get ai_addTaskToPlanning => 'Add task to Planning';
+
+  @override
+  String get ai_errApprovalRequired => 'Approve the context before asking for something.';
+
+  @override
+  String get ai_errBusy => 'Already working on this — hang on.';
+
+  @override
+  String get ai_errRequestConflict => 'That request was already sent with different details.';
+
+  @override
+  String get ai_errLimitReached => 'You\'ve reached the limit for now — try again later.';
+
+  @override
+  String ai_errTryAgainIn(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Try again in $seconds seconds.',
+      one: 'Try again in 1 second.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ai_errTryAgainLater => 'Try again later.';
+
+  @override
+  String get ai_errConsentWaiting => 'Waiting for your partner\'s consent.';
+
+  @override
+  String get ai_errSessionGone => 'This session is no longer available.';
+
+  @override
+  String get ai_errContextTooLarge => 'There is too much context — turn off recent messages and try again.';
+
+  @override
+  String get ai_errOverloaded => 'Attune is busy — try again shortly.';
+
+  @override
+  String get ai_errLocationNeeded => 'Location is needed for nearby places.';
+
+  @override
+  String get ai_errLocationStale => 'That location reading is stale — try again.';
+
+  @override
+  String get ai_errRequestFailed => 'That didn\'t go through — try again.';
+
+  @override
+  String get ai_errProviderUnreachable => 'Attune couldn\'t reach its provider — try again.';
+
+  @override
+  String get ai_errResultGone => 'That result is no longer available.';
+
+  @override
+  String get ai_errInvalid => 'Something about this request was invalid.';
+
+  @override
+  String get ai_errGeneric => 'Something went wrong — try again.';
+
+  @override
+  String get ai_errLocationRequired => 'Location is required for Nearby suggestions.';
+
+  @override
+  String get ai_errNothingNearby => 'Couldn\'t find anything nearby — try again.';
+
+  @override
+  String get ai_errMessageGone => 'This message is no longer available.';
+
+  @override
+  String get ai_errCannotHelp => 'Attune can\'t help with that request.';
+
+  @override
+  String get ai_errSignIn => 'Please sign in and try again.';
+
+  @override
+  String get ai_errResultGoneTryAgain => 'This result is no longer available — try again.';
+
+  @override
+  String ai_instructionTooLong(int max) {
+    return 'Keep it under $max characters';
+  }
 }
