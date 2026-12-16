@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   const userId = 'user-a';
@@ -38,6 +39,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             navigatorObservers: [appRouteObserver],
             home: ChatScreen(conversation: convo),
           ),
@@ -404,7 +407,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: withScreenUtil(MaterialApp.router(routerConfig: router)),
+        child: withScreenUtil(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router)),
       ),
     );
     await tester.pump(const Duration(milliseconds: 60));

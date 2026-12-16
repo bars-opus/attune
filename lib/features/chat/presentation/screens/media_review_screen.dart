@@ -391,10 +391,10 @@ class _Thumb extends StatelessWidget {
       selected: selected,
       label:
           '${item.isDocument
-              ? 'Document'
+              ? AppLocalizations.of(context)!.chat_previewDocument
               : item.isVideo
-              ? 'Video'
-              : 'Photo'} $label',
+              ? AppLocalizations.of(context)!.chat_previewVideo
+              : AppLocalizations.of(context)!.chat_previewPhoto} $label',
       excludeSemantics: true,
       child: GestureDetector(
         onTap: onTap,

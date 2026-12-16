@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const key = 'chat-media/photo.jpg';
 
@@ -218,6 +219,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: null,
             mediaKey: key,
@@ -308,6 +311,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: null,
             mediaKey: key,
@@ -350,6 +355,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: null,
             mediaKey: key,
@@ -387,6 +394,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: null,
             mediaKey: key,
@@ -481,6 +490,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: stored,
             mediaKey: key,
@@ -629,6 +640,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Center(
             child: SizedBox.fromSize(
               size: size,
@@ -730,6 +743,8 @@ void main() {
               ),
             ],
             child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home:
                   kind == 'image'
                       ? ImageViewerScreen(images: [message], initialIndex: 0)
@@ -776,6 +791,8 @@ void main() {
             chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: MessageBubble(
                 message: Message(

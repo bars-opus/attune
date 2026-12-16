@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
 import 'live_location_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   late FakeLiveGateway gateway;
@@ -59,7 +60,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: Scaffold(body: Center(child: child))),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: Center(child: child))),
         ),
       ),
     );

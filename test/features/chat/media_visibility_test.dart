@@ -17,6 +17,7 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 
 import '../../helpers/recording_video_platform.dart';
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   const userId = 'user-a';
@@ -71,7 +72,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router),
       ),
     );
     await tester.tap(find.text('open'));
@@ -138,6 +139,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessagePlayer(
               messageId: 'm1',
@@ -186,6 +189,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessagePlayer(
               messageId: 'm1',

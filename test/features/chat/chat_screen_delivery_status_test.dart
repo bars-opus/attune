@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   Future<ProviderContainer> pumpChat(
@@ -24,7 +25,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: ChatScreen(conversation: convo)),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
         ),
       ),
     );
@@ -175,6 +176,8 @@ void main() {
     await tester.pumpWidget(
       withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageBubble(
               message: Message(

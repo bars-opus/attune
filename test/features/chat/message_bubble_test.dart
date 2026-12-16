@@ -8,6 +8,7 @@ import 'package:attune/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _mine({
   required MessageStatus status,
@@ -42,7 +43,7 @@ Message _partner({String content = 'hello'}) {
 
 Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
-    withScreenUtil(MaterialApp(home: Scaffold(body: child))),
+    withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: child))),
   );
 }
 

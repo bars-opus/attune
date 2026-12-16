@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart' show Permission;
 
 import 'support/capture_fakes.dart' as fakes;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Minimal fake CameraPlatform so CameraController.initialize(),
 /// startVideoRecording(), stopVideoRecording() and takePicture() can run
@@ -213,7 +214,7 @@ void main() {
 
   Widget buildHarness(Widget screen) {
     return ProviderScope(
-      child: MaterialApp(home: screen),
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: screen),
     );
   }
 
@@ -822,7 +823,7 @@ void main() {
       CameraPlatform.instance = platform;
       addTearDown(() => foreground(tester));
       await tester.pumpWidget(ProviderScope(
-        child: MaterialApp(home: const CaptureCameraScreen(allow: CaptureKinds.photoAndVideo)),
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: const CaptureCameraScreen(allow: CaptureKinds.photoAndVideo)),
       ));
       background(tester); // iOS shows the camera prompt: willResignActive
       foreground(tester);

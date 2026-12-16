@@ -12,6 +12,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _SupportDirectory extends PathProviderPlatform
     with MockPlatformInterfaceMixin {
@@ -72,7 +73,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: ChatScreen(conversation: convo)),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
         ),
       ),
     );

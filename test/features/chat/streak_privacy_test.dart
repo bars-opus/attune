@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
@@ -32,6 +33,7 @@ Message _streak({String content = ''}) => Message(
 void main() {
   test('the conversations preview says Streak and never the caption', () {
     final preview = conversationPreviewText(
+        AppLocalizationsEn(),
       _withLast(_streak(content: 'a private caption')),
     );
 
@@ -48,11 +50,12 @@ void main() {
   test('a streak with no caption reads the same as one with', () {
     // Identical previews either way: a differing label would leak whether
     // a caption exists, which is itself information about the message.
-    expect(conversationPreviewText(_withLast(_streak())), 'Streak');
+    expect(conversationPreviewText(AppLocalizationsEn(), _withLast(_streak())), 'Streak');
   });
 
   test('other media types still append their captions', () {
     final photo = conversationPreviewText(
+        AppLocalizationsEn(),
       _withLast(
         Message(
           id: 'm2',

@@ -5,6 +5,7 @@ import 'package:attune/features/chat/presentation/day_look/day_look.dart';
 import 'package:attune/features/chat/presentation/widgets/attune_chat_wallpaper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Widget _frame(
   DayLook? look, {
@@ -12,6 +13,8 @@ Widget _frame(
   VoidCallback? onContent,
   double contentHeight = 1200,
 }) => MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
   home: MediaQuery(
     data: MediaQueryData(size: const Size(390, 844), disableAnimations: still),
     child: Scaffold(
@@ -168,6 +171,8 @@ void main() {
     final look = dayLookFor(ChatPatternKey.valentines)!;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(extensions: const [ChatColorScheme.light]),
         home: Scaffold(
           body: AttuneChatWallpaper(
@@ -198,6 +203,8 @@ void main() {
     var plucks = 0;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: DayGarlandFrame(
             look: dayLookFor(ChatPatternKey.ramadan),
@@ -221,6 +228,8 @@ void main() {
       VoidCallback? onContent,
       bool still = false,
     }) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(
           size: const Size(390, 844),

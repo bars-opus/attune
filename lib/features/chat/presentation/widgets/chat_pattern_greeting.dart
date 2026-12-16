@@ -111,7 +111,9 @@ class _ChatPatternGreetingState extends ConsumerState<ChatPatternGreeting> {
     _decide();
     if (!_show) return const SizedBox.shrink();
 
-    final label = widget.choice.greeting!;
+    final label =
+        widget.choice.greetingText(AppLocalizations.of(context)!) ??
+        widget.choice.greeting!;
     final opensTogether =
         widget.choice.key == ChatPatternKey.anniversary ||
         widget.choice.key == ChatPatternKey.milestone;

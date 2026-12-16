@@ -1,4 +1,5 @@
 import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/features/chat/utils/chat_text.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 
 enum ConversationAvailability { active, readOnly, archived }
@@ -129,15 +130,8 @@ class Conversation {
   @override
   int get hashCode => relationshipId.hashCode;
 
-  String? get readOnlyReason {
-    if (availability == ConversationAvailability.archived) {
-      return 'This conversation has been archived and is no longer available.';
-    }
-    if (availability == ConversationAvailability.readOnly) {
-      return 'This relationship chat is read-only.';
-    }
-    return null;
-  }
+  /// Why the chat is read-only, in English; null when it isn't.
+  String? get readOnlyReason => readOnlyReasonText(chatEnglish());
 
   /// [readOnlyReason] in the person's language.
   String? readOnlyReasonText(AppLocalizations loc) {

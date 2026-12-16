@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets('a live-arriving row opens its own slot', (tester) async {
@@ -24,6 +25,8 @@ void main() {
     // structure test below.
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Column(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -82,7 +85,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: ChatScreen(conversation: convo)),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
         ),
       ),
     );

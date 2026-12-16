@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('isVideoPick', () {
@@ -37,6 +38,8 @@ void main() {
         ProviderScope(
           child: withScreenUtil(
             MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
                 builder:
                     (context) => TextButton(
@@ -94,6 +97,8 @@ void main() {
         ProviderScope(
           child: withScreenUtil(
             MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
                 builder:
                     (context) => TextButton(
@@ -151,6 +156,8 @@ void main() {
         ProviderScope(
           child: withScreenUtil(
             MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
                 builder:
                     (context) => TextButton(

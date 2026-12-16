@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// 05 M-6: every drag delta rebuilt the whole bubble subtree of every
 /// visible row. The offset now reaches the bubble as a ValueListenable and
@@ -30,6 +31,8 @@ void main() {
     await tester.pumpWidget(
       withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Column(
               children: [
@@ -89,6 +92,8 @@ void main() {
     await tester.pumpWidget(
       withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageBubble(
               message: partner('hello'),

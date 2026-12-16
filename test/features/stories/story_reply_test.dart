@@ -42,6 +42,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../chat/support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _myId = 'me-1';
 const _partnerId = 'partner-1';
@@ -164,6 +165,8 @@ Widget _reelHarness({
       chatRepositoryProvider.overrideWithValue(chatRepository),
     ],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: StoryReelScreen(
         relationshipId: _relationshipId,
         authorId: _partnerId,
@@ -203,6 +206,8 @@ Widget _bubbleHarness({
   return ProviderScope(
     overrides: [storyReadGatewayProvider.overrideWithValue(gateway)],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: MessageBubble(message: message)),
     ),
   );

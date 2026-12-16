@@ -60,6 +60,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/reel_test_kit.dart' show kitInstantImage;
 import 'support/ring_test_kit.dart' show NoopImageCache;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _myId = 'me-1';
 const _partnerId = 'partner-1';
@@ -206,6 +207,8 @@ Widget _reelHarness(_FakeCalendarGateway gateway, {DateTime? occurredOn}) {
       chatImageCacheProvider.overrideWithValue(NoopImageCache()),
     ],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.lightTheme,
       home: Builder(
         builder: (context) => ElevatedButton(
@@ -260,6 +263,8 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayRow(
@@ -307,6 +312,8 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayCountRow(
@@ -345,6 +352,8 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayCountRow(
@@ -561,6 +570,8 @@ void main() {
             chatImageCacheProvider.overrideWithValue(NoopImageCache()),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             home: StoryReelScreen(
               relationshipId: _relationshipId,
@@ -723,6 +734,8 @@ void main() {
       return UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => const ConversationsScreen(),

@@ -1,6 +1,7 @@
 import 'package:attune/features/chat/presentation/widgets/chat_list_scroll_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A DrivenScrollActivity writes absolute pixels each tick, so without help
 /// an offset correction mid-animation is undone on the next tick (a stall or
@@ -13,6 +14,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: ListView.builder(
           controller: controller,
           reverse: true,
@@ -164,6 +167,8 @@ void main() {
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ListView.builder(
             controller: controller,
             reverse: true,
@@ -205,6 +210,8 @@ void main() {
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: SingleChildScrollView(
             controller: controller,
             child: const SizedBox(height: 2000),

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:file/local.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A 1x1 transparent PNG, scaled by the test's own ImageProvider so the
 /// decoded dimensions are whatever the test wants to assert on.
@@ -48,6 +49,8 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               // No poster at all, so the decoded-image path can never win
@@ -71,6 +74,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: null,
@@ -93,6 +98,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: null,
@@ -115,6 +122,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: null,
@@ -142,6 +151,8 @@ void main() {
         'progress signal (the upload phase)', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: null,
@@ -163,7 +174,7 @@ void main() {
 
     testWidgets('busy ring carries no glyph when there is nothing to cancel',
         (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: Scaffold(
+      await tester.pumpWidget(const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(
         body: VideoMessageThumbnail(
           thumbnailUrl: null, durationMs: 5000, width: 720, height: 1280,
           showBusyOverlay: true, uploadProgress: 0.3,
@@ -177,7 +188,7 @@ void main() {
     testWidgets('busy ring shows a cancel glyph that calls onCancel',
         (tester) async {
       var cancelled = 0;
-      await tester.pumpWidget(MaterialApp(home: Scaffold(
+      await tester.pumpWidget(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(
         body: VideoMessageThumbnail(
           thumbnailUrl: null, durationMs: 5000, width: 720, height: 1280,
           showBusyOverlay: true, uploadProgress: 0.3,
@@ -195,6 +206,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: null,
@@ -214,6 +227,8 @@ void main() {
       tester,
     ) async {
       Widget build({required bool busy}) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             // Same key both times: this is the real transition, where the
@@ -255,6 +270,8 @@ void main() {
         'stable storage path, not the signed URL', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: 'https://example.com/poster.jpg?token=abc',
@@ -288,6 +305,8 @@ void main() {
       tester,
     ) async {
       Widget build(String url) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             key: const ValueKey('same-message'),
@@ -343,6 +362,8 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: null,
@@ -374,6 +395,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               // Exactly the cold-restart state: the cached row carries the
@@ -415,6 +438,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: null,
@@ -447,6 +472,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: VideoMessageThumbnail(
               thumbnailUrl: 'https://example.com/poster.jpg?token=abc',
@@ -484,6 +511,8 @@ void main() {
   testWidgets('the poster cuts in with no opacity fade', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: 'https://example.com/poster.jpg',
@@ -543,6 +572,8 @@ void main() {
 
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: null,
@@ -568,6 +599,8 @@ void main() {
     VideoMessageThumbnail.debugClearRatioCache();
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: null,
@@ -588,6 +621,8 @@ void main() {
   testWidgets('renders the duration label', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: null,
@@ -607,6 +642,8 @@ void main() {
     var taps = 0;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: VideoMessageThumbnail(
             thumbnailUrl: null,

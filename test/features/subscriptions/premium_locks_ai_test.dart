@@ -22,6 +22,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show FunctionException;
 
 import '../chat/support/chat_test_harness.dart';
 import 'support/subscription_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _paywallTitle = 'Go deeper together';
 
@@ -198,6 +199,8 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               routerConfig: GoRouter(
                 initialLocation: '/',
                 routes: [

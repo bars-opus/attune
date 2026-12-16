@@ -2,6 +2,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_moments_row.dart'
 import 'package:attune/features/chat/presentation/widgets/chat_quick_actions_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<void> _pump(
   WidgetTester t,
@@ -12,6 +13,8 @@ Future<void> _pump(
 }) async {
   await t.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: theme,
       home: Scaffold(
         body: ChatQuickActionsOverlay(
@@ -117,6 +120,8 @@ void main() {
           textScaler: TextScaler.linear(2),
         ),
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ChatQuickActionsOverlay(
               moments: [
@@ -139,6 +144,8 @@ void main() {
     (t) async {
       final heart = GlobalKey();
       Widget app({required bool closing}) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Stack(
             children: [

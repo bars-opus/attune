@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Reader implements PlaceUpdateReader {
   @override
@@ -51,6 +52,8 @@ Future<List<Message>> _pump(WidgetTester tester, Message message) async {
       ],
       child: withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageBubble(
               message: message,

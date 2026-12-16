@@ -24,6 +24,7 @@ class ChatConfig {
   final Widget Function(BuildContext context, String title)? headerBuilder;
 
   const ChatConfig({
+    // i18n-ignore: unused default; the Conversations screen reads its title from the language file.
     this.conversationsTitle = 'Chat',
     this.messagePageSize = 50,
     this.jumpPageSize = 200,

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   test('playback re-signs rather than trusting a stored URL', () {
@@ -64,6 +65,8 @@ void main() {
       ProviderScope(
         overrides: [chatRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: 'https://stale.example/expired-token',
             mediaKey: 'chat-media/fresh.jpg',
@@ -98,6 +101,8 @@ void main() {
       ProviderScope(
         overrides: [chatRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ResolvedMediaUrl(
             signedMediaUrl: 'https://already-signed.test/media.jpg',
             mediaKey: 'chat-media/fresh.jpg',

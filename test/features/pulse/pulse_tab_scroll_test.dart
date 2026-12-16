@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Verifies the NestedScrollView pattern PulseTab is built on — not
 /// PulseTab itself, which pulls in PulseScreen's and TimelineScreen's full
@@ -30,6 +31,8 @@ void main() {
     required Widget plainColumnTab,
   }) {
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: DefaultTabController(
         length: 2,
         child: Scaffold(

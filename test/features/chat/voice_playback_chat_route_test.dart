@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
 import 'support/fake_voice_engine.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Wave 2 #21: the voice controller is app-scoped, so the chat screen says
 /// when it is left. Leaving stops playback (spec: no background playback);
@@ -54,6 +55,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             navigatorKey: navigatorKey,
             navigatorObservers: [appRouteObserver],
             home: const Scaffold(body: Text('Conversations')),

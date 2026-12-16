@@ -12754,7 +12754,7 @@ abstract class AppLocalizations {
   /// Chat banner: offline with messages waiting to send.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 message queued. It will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}'**
+  /// **'{count, plural, =1{1 message queued. They will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}'**
   String chat_bannerOfflineQueued(int count);
 
   /// Conversations: shown when there is no chat to list.
@@ -14382,6 +14382,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This relationship chat is read-only.'**
   String get chat_readOnlyReason;
+
+  /// Screen-reader hint on an I noticed note that is in your appreciation jar.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the jar'**
+  String get chat_jarOpensHint;
+
+  /// Conversations screen: the page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples'**
+  String get chat_couplesTitle;
+
+  /// Chat: shown beside a streak while it is being sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chat_streakSending;
+
+  /// Chat: shown on a streak you sent once your partner has opened it. The same word they see.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get chat_streakOpened;
+
+  /// Streak review sheet: the length of the clip, in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}s'**
+  String chat_secondsShort(int count);
+
+  /// Chat: the name shown for a file that has no file name.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get chat_fileFallbackName;
+
+  /// Chat: the greeting shown once on New Year's Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy New Year'**
+  String get chat_greetingNewYear;
+
+  /// Chat: the greeting shown once on Valentine's Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Valentine\'s'**
+  String get chat_greetingValentines;
+
+  /// Chat: the greeting shown once at Christmas.
+  ///
+  /// In en, this message translates to:
+  /// **'Merry Christmas'**
+  String get chat_greetingChristmas;
+
+  /// Chat: the greeting shown once at Easter.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy Easter'**
+  String get chat_greetingEaster;
+
+  /// Chat: the greeting shown once when Ramadan starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan Mubarak'**
+  String get chat_greetingRamadan;
+
+  /// Chat: the greeting shown once at Eid al-Fitr and Eid al-Adha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Mubarak'**
+  String get chat_greetingEid;
+
+  /// Chat: the greeting shown once on the couple's anniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy anniversary 💛'**
+  String get chat_greetingAnniversary;
+
+  /// Chat: the greeting shown once when the couple has been together six months.
+  ///
+  /// In en, this message translates to:
+  /// **'6 months together 💛'**
+  String get chat_greetingSixMonths;
+
+  /// Chat: the greeting shown once on a milestone day of the couple's time together.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {days} together 💛'**
+  String chat_greetingDayCount(int days);
+
+  /// Chat: the greeting shown once on a saved birthday. The title is the birthday's saved name or the words Happy birthday.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} 🎂'**
+  String chat_greetingBirthday(String title);
+
+  /// Chat: error when a message can't send because the phone is offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You appear to be offline. Your message will send when you reconnect.'**
+  String get chat_errOffline;
+
+  /// Chat: error when the person is signed out of or removed from the conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer have access to this conversation.'**
+  String get chat_errNoAccess;
+
+  /// Chat: error when the conversation has been archived.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation has been archived.'**
+  String get chat_errArchived;
+
+  /// Chat: error when the server refuses a message as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This message could not be sent.'**
+  String get chat_errPayloadInvalid;
+
+  /// Chat: error when a voice message is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'That voice message is too long to send.'**
+  String get chat_errVoiceTooLong;
+
+  /// Chat: error when a video is too large for the server.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is too large to send — try a shorter clip.'**
+  String get chat_errVideoTooLarge;
+
+  /// Chat: error when a document is over the 25 MB limit.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is larger than 25 MB, so it can\'t be sent.'**
+  String get chat_errFileTooLarge;
+
+  /// Chat: error when a photo is too large for the server.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is too large to send.'**
+  String get chat_errPhotoTooLarge;
+
+  /// Chat: error when a voice message was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'That voice message could not be sent. Try recording it again.'**
+  String get chat_errVoiceFailed;
+
+  /// Chat: error when a video was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'That video could not be sent. Try a different one.'**
+  String get chat_errVideoFailed;
+
+  /// Chat: error when a document was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'That file could not be sent. Try a different one.'**
+  String get chat_errFileFailed;
+
+  /// Chat: error when an image was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'That image could not be sent. Try a different one.'**
+  String get chat_errImageFailed;
+
+  /// Chat: error when the person sends too fast.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re sending very quickly. Please wait a moment and try again.'**
+  String get chat_errRateLimited;
+
+  /// Chat: error when the chat service is down.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is temporarily unavailable. Please try again shortly.'**
+  String get chat_errUnavailable;
+
+  /// Chat: general error when a message failed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Message not sent. Tap to retry.'**
+  String get chat_errNotSent;
+
+  /// Chat: error when the conversation can't load because the phone is offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You appear to be offline. Your messages will refresh when you reconnect.'**
+  String get chat_errLoadOffline;
+
+  /// Chat: error when the conversation could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages couldn\'t load right now. Try again in a moment.'**
+  String get chat_errLoadFailed;
+
+  /// Chat: error when the conversation has gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is no longer available.'**
+  String get chat_errConversationGone;
+
+  /// Chat: error when the conversation is not available to the signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is no longer available for this account.'**
+  String get chat_errConversationGoneAccount;
+
+  /// Chat: error when an image to send has gone from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'That image is no longer available.'**
+  String get chat_errImageGone;
+
+  /// Chat: error when a voice message to send has gone from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'That voice message is no longer available.'**
+  String get chat_errVoiceGone;
+
+  /// Chat: error when a document to send has gone from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is no longer available.'**
+  String get chat_errFileGone;
+
+  /// Chat: error when a streak to send has gone from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'That streak is no longer available.'**
+  String get chat_errStreakGone;
+
+  /// Chat: error when a video to send has gone from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is no longer available.'**
+  String get chat_errVideoGone;
+
+  /// Chat: error when a video is longer than the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is too long to send.'**
+  String get chat_errVideoTooLongSend;
+
+  /// Chat: error when the picked image is not a supported type.
+  ///
+  /// In en, this message translates to:
+  /// **'That file type is not supported. Choose a JPG, PNG, or WebP image.'**
+  String get chat_errImageType;
+
+  /// Chat: error when the picked image is too large even after compression.
+  ///
+  /// In en, this message translates to:
+  /// **'That image is too large to send. Try a smaller one.'**
+  String get chat_errImageTooLarge;
+
+  /// Chat: error when the picked image can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'That image could not be read. Try a different one.'**
+  String get chat_errImageUnreadable;
+
+  /// Chat: error when the picked video is not a supported type.
+  ///
+  /// In en, this message translates to:
+  /// **'That file type is not supported. Choose an MP4 or MOV video.'**
+  String get chat_errVideoType;
+
+  /// Chat: error when the picked video is over 500 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is more than 500MB. Trim it shorter or compress it before sending.'**
+  String get chat_errVideoOver500;
+
+  /// Chat: error when a video can't be made small enough.
+  ///
+  /// In en, this message translates to:
+  /// **'That video couldn\'t be compressed small enough to send. Try trimming it shorter.'**
+  String get chat_errVideoCompress;
+
+  /// Chat: error when the picked video is over 3 minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is too long. Trim it to 3 minutes or less.'**
+  String get chat_errVideoOver3Min;
+
+  /// Chat: error when the picked video is too short.
+  ///
+  /// In en, this message translates to:
+  /// **'That clip is too short to send.'**
+  String get chat_errClipTooShort;
+
+  /// Chat: error when the picked video can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'That video could not be read. Try a different one.'**
+  String get chat_errVideoUnreadable;
+
+  /// Chat: error when the video's preview image could not be made.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare that video. Try again.'**
+  String get chat_errVideoPrepare;
+
+  /// Chat: error when a saved unsent photo or video can't be prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'That media could not be prepared. Try choosing it again.'**
+  String get chat_errMediaPrepare;
+
+  /// Chat: error when the chat became read-only while one message was waiting to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsent message can\'t be delivered — this chat is read-only now. You can remove it.'**
+  String get chat_errUnsentOne;
+
+  /// Chat: error when the chat became read-only while several messages were waiting to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count} unsent messages can\'t be delivered — this chat is read-only now. You can remove them.'**
+  String chat_errUnsentMany(int count);
+
+  /// Chat: snackbar when a picked document is a type the chat does not take.
+  ///
+  /// In en, this message translates to:
+  /// **'That kind of file can\'t be sent here. You can send PDF, Word, Excel, PowerPoint, text and CSV files.'**
+  String get chat_fileUnsupported;
+
+  /// Chat: snackbar when a picked document is over 25 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is larger than 25 MB, so it can\'t be sent here.'**
+  String get chat_fileTooLarge;
+
+  /// Chat: snackbar when a picked document can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'That file could not be opened. Try a different one.'**
+  String get chat_fileUnreadable;
+
+  /// Chat: note when one picked document was left out.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the documents couldn\'t be sent, so it was left out. You can send PDF, Word, Excel, PowerPoint, text and CSV files up to 25 MB.'**
+  String get chat_fileLeftOutOne;
+
+  /// Chat: note when several picked documents were left out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of the documents couldn\'t be sent, so they were left out. You can send PDF, Word, Excel, PowerPoint, text and CSV files up to 25 MB.'**
+  String chat_fileLeftOutMany(int count);
+
+  /// Chat import: error for an empty or oversize export file.
+  ///
+  /// In en, this message translates to:
+  /// **'This export is empty or exceeds the allowed file size.'**
+  String get chat_importErrEmptyOrLarge;
+
+  /// Chat import: error when the file is not a .txt or .zip export.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a WhatsApp .txt or .zip export without media.'**
+  String get chat_importErrFileType;
+
+  /// Chat import: error when the export has more than two people.
+  ///
+  /// In en, this message translates to:
+  /// **'This export contains more than two participant labels.'**
+  String get chat_importErrParticipants;
+
+  /// Chat import: error when the export has too many messages.
+  ///
+  /// In en, this message translates to:
+  /// **'This export contains more messages than can be imported safely.'**
+  String get chat_importErrTooManyMessages;
+
+  /// Chat import: error when the file isn't a two-person WhatsApp export.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read this as a two-person WhatsApp export.'**
+  String get chat_importErrNotTwoPerson;
+
+  /// Chat import: error when the zip has no or several text files.
+  ///
+  /// In en, this message translates to:
+  /// **'The WhatsApp archive must contain exactly one text export.'**
+  String get chat_importErrArchiveText;
+
+  /// Chat import: error when the text file inside the zip is too large.
+  ///
+  /// In en, this message translates to:
+  /// **'The text export is too large.'**
+  String get chat_importErrTextTooLarge;
+
+  /// Chat import: error when a date in the export can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read one of the dates in this WhatsApp export.'**
+  String get chat_importErrDate;
+
+  /// Chat name field: error when the name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for your chat.'**
+  String get chat_nameEnter;
+
+  /// Chat name field: error when the name is longer than 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 30 characters.'**
+  String get chat_nameTooLong;
+
+  /// Chat: the label above a quoted message when you are replying to your own message.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chat_you;
+
+  /// Chat: short word shown on a streak whose time has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get chat_streakExpiredShort;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

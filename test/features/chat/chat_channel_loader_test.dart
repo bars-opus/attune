@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The server has no chat for this person: not a member, or the row is gone.
 class _NoConversationRepository extends FakeChatRepository {
@@ -27,6 +28,8 @@ Future<ProviderContainer> _pumpLoader(
       container: container,
       child: withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder:
                 (context) => Scaffold(

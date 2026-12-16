@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// 05 M-4: a 220px tile decoded the full 1600px bitmap (~7 MB each).
 void main() {
@@ -46,6 +47,8 @@ void main() {
     await tester.pumpWidget(
       withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageBubble(message: image('m1', path, w: 1200, h: 1600)),
           ),
@@ -67,6 +70,8 @@ void main() {
     await tester.pumpWidget(
       withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageBubble(message: messages.first, mediaGroup: messages),
           ),
@@ -131,7 +136,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: Scaffold(body: MessageBubble(message: remote))),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: remote))),
         ),
       ),
     );
@@ -172,7 +177,7 @@ void main() {
     );
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(home: Scaffold(body: MessageBubble(message: video))),
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: video))),
       ),
     );
     await tester.pump();

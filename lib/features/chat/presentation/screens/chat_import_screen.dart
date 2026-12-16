@@ -91,7 +91,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
         _error = null;
       });
     } on ChatImportParseException catch (error) {
-      _showError(error.message);
+      _showError(error.messageText(loc));
     } catch (_) {
       _showError(loc.chat_importExportUnreadable);
     }

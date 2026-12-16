@@ -139,7 +139,7 @@ class StreakBubble extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Text(
-            'Sending…',
+            AppLocalizations.of(context)!.chat_streakSending,
             style: textTheme.bodyMedium?.copyWith(
               color: foreground,
               fontWeight: FontWeight.w500,
@@ -160,7 +160,7 @@ class StreakBubble extends StatelessWidget {
             Icon(Icons.timer_off_outlined, size: 18, color: metadata),
             const SizedBox(width: 6),
             Text(
-              'Expired',
+              AppLocalizations.of(context)!.chat_streakExpiredShort,
               style: textTheme.bodyMedium?.copyWith(color: metadata),
             ),
           ],
@@ -186,7 +186,7 @@ class StreakBubble extends StatelessWidget {
           Text(
             // The only read receipt a streak gives, and now the same
             // word the recipient sees.
-            'Opened',
+            AppLocalizations.of(context)!.chat_streakOpened,
             style: textTheme.bodyMedium?.copyWith(color: metadata),
           ),
         ],

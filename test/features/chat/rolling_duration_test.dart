@@ -2,6 +2,7 @@ import 'package:attune/core/widgets/rolling_duration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// AnimatedRollingCounter renders each digit as its own Text so it can roll
 /// them independently, so the timer is read off the tree in order rather
@@ -17,7 +18,7 @@ String _read(WidgetTester tester) {
 }
 
 Widget _wrap(Duration d) =>
-    MaterialApp(home: Scaffold(body: Center(child: RollingDuration(value: d))));
+    MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: Center(child: RollingDuration(value: d))));
 
 void main() {
   testWidgets('under a minute reads as plain seconds', (tester) async {
@@ -60,6 +61,8 @@ void main() {
       '${reduceMotion ? ' (reduce motion)' : ''}', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder:
             (context, child) => MediaQuery(
               data: MediaQuery.of(

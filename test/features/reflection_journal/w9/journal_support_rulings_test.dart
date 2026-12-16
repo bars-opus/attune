@@ -47,6 +47,7 @@ import '../../../helpers/flow_harness.dart';
 import '../support/fake_journal.dart';
 import '../support/journal_test_app.dart';
 import '../../../helpers/tap_in_reach.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _card =
     "If things feel heavy right now, you don't have to carry it alone. Support is here if you want it.";
@@ -561,6 +562,8 @@ void main() {
             designSize: const Size(390, 844),
             builder:
                 (_, __) => const MaterialApp(
+                  localizationsDelegates: AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
                   home: Scaffold(
                     body: SingleChildScrollView(child: JournalsCard()),
                   ),
@@ -582,6 +585,8 @@ void main() {
       designSize: const Size(390, 844),
       builder:
           (_, __) => MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: Consumer(
@@ -942,6 +947,8 @@ void main() {
           documentationFlagsProvider.overrideWith((ref) async => <String>{}),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Consumer(
             builder: (c, ref, _) {
               ref.watch(documentationFlagsProvider);

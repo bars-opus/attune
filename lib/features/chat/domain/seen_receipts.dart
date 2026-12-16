@@ -1,3 +1,4 @@
+import 'package:attune/features/chat/utils/chat_text.dart';
 import 'package:flutter/foundation.dart';
 
 /// What `get_seen_receipts` / `set_seen_receipts` return: my own vote and
@@ -32,21 +33,19 @@ class SeenReceipts {
   String toString() => 'SeenReceipts(mine: $mine, effective: $effective)';
 }
 
-/// Copy for "Show when we've seen things" (Spec 1a; research 06 §3 F4).
-/// Verbatim strings; the subtitle never says who turned it off.
-const seenReceiptsTitle = "Show when we've seen things";
+/// Copy for "Show when we've seen things" (Spec 1a; research 06 §3 F4), in
+/// English; the chat reads the same words from the language file in the
+/// person's language. Verbatim strings; the subtitle never says who turned
+/// it off.
+final seenReceiptsTitle = chatEnglish().chat_seenReceiptsTitle;
 
-const seenReceiptsAsk1Line =
-    'Read receipts are off to start. Turn them on together whenever you like.';
+final seenReceiptsAsk1Line = chatEnglish().chat_seenReceiptsAsk1Line;
 
-const seenReceiptsFailureCopy = "Couldn't update this setting. Try again.";
+final seenReceiptsFailureCopy = chatEnglish().chat_seenReceiptsFailure;
 
 String seenReceiptsSubtitle(SeenReceipts s) {
-  if (s.effective) {
-    return 'On for both of you. Read ticks and story seen marks show. '
-        'Either of you can turn this off.';
-  }
-  if (s.mine) return "Turns on once you've both turned it on.";
-  return 'Off. Read ticks and story seen marks stay hidden for both of you. '
-      'Turn it on together whenever you like.';
+  final t = chatEnglish();
+  if (s.effective) return t.chat_seenReceiptsOn;
+  if (s.mine) return t.chat_seenReceiptsMineOn;
+  return t.chat_seenReceiptsOff;
 }

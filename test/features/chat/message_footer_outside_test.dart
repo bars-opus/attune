@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets('the time renders below the message text, not beside it', (
@@ -28,6 +29,8 @@ void main() {
       ProviderScope(
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: MessageBubble(
                 message: message,
@@ -87,6 +90,8 @@ void main() {
         ProviderScope(
           child: withScreenUtil(
             MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               theme: ThemeData(brightness: brightness),
               home: Scaffold(
                 body: MessageBubble(
@@ -141,6 +146,8 @@ void main() {
       ProviderScope(
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: ThemeData(brightness: Brightness.dark),
             home: Scaffold(
               body: MessageBubble(

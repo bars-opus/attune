@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// PulseIdentityRow is what's left of the old ChatIdentityCard once its
 /// photo strip was deleted (see chat_settings_static_rows.dart's own
@@ -26,6 +27,8 @@ void main() {
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: ListView(children: [row])),
         ),
       ),

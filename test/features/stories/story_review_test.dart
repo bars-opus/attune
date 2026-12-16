@@ -18,6 +18,7 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 import '../../helpers/recording_video_platform.dart';
 import 'support/capture_fakes.dart';
 import 'support/outbox_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 // settleIo cycles: a Share is about 10 sequential real file operations
 // (the vault creates its folders and moves two files), so each settle
@@ -240,6 +241,8 @@ void main() {
 
     Future<void> pumpLayer({required bool posting}) => tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder:
             (context, child) => MediaQuery(
               data: MediaQuery.of(

@@ -325,12 +325,12 @@ class MessageBubble extends StatelessWidget {
   final VoidCallback? onOpenJar;
 
   /// [body] as a button that opens the jar, for a kept "I noticed" note.
-  Widget _withJarTap(Widget body) {
+  Widget _withJarTap(BuildContext context, Widget body) {
     final open = onOpenJar;
     if (!message.isAppreciation || !isInJar || open == null) return body;
     return Semantics(
       button: true,
-      hint: 'Opens the jar',
+      hint: AppLocalizations.of(context)!.chat_jarOpensHint,
       child: GestureDetector(
         key: const ValueKey('appreciation-open-jar'),
         behavior: HitTestBehavior.opaque,
@@ -506,6 +506,7 @@ class MessageBubble extends StatelessWidget {
           )
         else
           _withJarTap(
+            context,
           _BubbleBody(
             message: message,
             mediaGroup: mediaGroup,
@@ -678,12 +679,14 @@ class MessageBubble extends StatelessWidget {
                                     parentIsMine == null
                                 ? null
                                 : parentIsMine!
-                                ? 'You'
+                                ? AppLocalizations.of(context)!.chat_you
                                 // partnerName, not name: name is the
                                 // COUPLE's chat name, and labelling a quoted
                                 // message with it credits one person's words
                                 // to the pair.
-                                : (conversation?.partnerName ?? 'Partner'),
+                                : (conversation?.partnerName ??
+                                    AppLocalizations.of(context)!
+                                        .chat_partnerFallback),
                         // WhatsApp-style colored side border on the quote block. Same
                         // null-means-unknown gate as quoteAuthorLabel.
                         quoteAuthorIsMine:
@@ -789,8 +792,10 @@ class MessageBubble extends StatelessWidget {
                                                 >() ==
                                                 null
                                             ? null
-                                            : const PlusMark(
-                                              feature: 'Ask Attune',
+                                            : PlusMark(
+                                              feature:
+                                                  AppLocalizations.of(context)!
+                                                      .chat_askAttune,
                                             ),
                                     onEdit: onEdit ?? () {},
                                     onDelete: onDelete ?? () {},

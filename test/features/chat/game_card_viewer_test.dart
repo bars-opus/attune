@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _won = GameCardState(
   gameType: 'snakes_and_ladders',
@@ -43,6 +44,8 @@ void main() {
         ],
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: MessageBubble(
                 message: _gameCard(),
@@ -71,6 +74,8 @@ void main() {
         ],
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: GameMessageBubble(
                 sessionId: 's1',
@@ -103,6 +108,8 @@ void main() {
         overrides: [gameCardProvider.overrideWith((ref, id) => controller.stream)],
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: GameMessageBubble(
                 sessionId: 's1',

@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets('a photo still on its way opens on its blur, no spinner', (
@@ -42,6 +43,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ImageViewerScreen(images: [message], initialIndex: 0),
         ),
       ),

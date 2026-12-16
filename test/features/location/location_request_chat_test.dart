@@ -24,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart';
 import 'location_request_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _request({
   required bool mine,
@@ -90,7 +91,7 @@ void main() {
     Future<void> pumpBubble(WidgetTester tester, Widget bubble) async {
       await tester.pumpWidget(
         ProviderScope(
-          child: withScreenUtil(MaterialApp(home: Scaffold(body: bubble))),
+          child: withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: bubble))),
         ),
       );
       await tester.pumpAndSettle();
@@ -125,6 +126,8 @@ void main() {
           ],
           child: withScreenUtil(
             MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
                 body: MessageBubble(
                   message: Message(
@@ -212,7 +215,7 @@ void main() {
       readAt: DateTime(2026, 12, 11, 9, 2),
     );
     await tester.pumpWidget(
-      withScreenUtil(MaterialApp(home: MessageInfoScreen(message: message))),
+      withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: MessageInfoScreen(message: message))),
     );
     await tester.pumpAndSettle();
     expect(find.text('Delivered'), findsNothing);
@@ -247,7 +250,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: ChatScreen(conversation: convo)),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
         ),
       ),
     );

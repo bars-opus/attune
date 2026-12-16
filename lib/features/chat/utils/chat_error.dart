@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:attune/features/chat/utils/chat_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -357,50 +359,50 @@ class ChatError implements Exception {
     }
   }
 
-  /// Short, actionable, PII-free copy for the category. Localization of these
-  /// strings is a pre-launch gate item (Spec 11.4); the shapes are stable so a
-  /// later l10n pass maps 1:1 to keys.
-  String toUserMessage() {
+  /// Short, actionable, PII-free copy for the category, in [loc]'s language
+  /// (English when none is given).
+  String toUserMessage([AppLocalizations? loc]) {
+    final t = loc ?? chatEnglish();
     switch (category) {
       case ChatErrorCategory.offline:
-        return "You appear to be offline. Your message will send when you reconnect.";
+        return t.chat_errOffline;
       case ChatErrorCategory.unauthenticated:
-        return "You no longer have access to this conversation.";
+        return t.chat_errNoAccess;
       case ChatErrorCategory.relationshipInactive:
-        return "This relationship chat is read-only.";
+        return t.chat_readOnlyReason;
       case ChatErrorCategory.relationshipArchived:
-        return "This conversation has been archived.";
+        return t.chat_errArchived;
       case ChatErrorCategory.payloadInvalid:
-        return "This message could not be sent.";
+        return t.chat_errPayloadInvalid;
       case ChatErrorCategory.mediaRejected:
         if (_isTooLarge) {
           switch (mediaType) {
             case 'audio':
-              return "That voice message is too long to send.";
+              return t.chat_errVoiceTooLong;
             case 'video':
-              return "That video is too large to send — try a shorter clip.";
+              return t.chat_errVideoTooLarge;
             case 'file':
-              return "That file is larger than 25 MB, so it can't be sent.";
+              return t.chat_errFileTooLarge;
             default:
-              return "That photo is too large to send.";
+              return t.chat_errPhotoTooLarge;
           }
         }
         switch (mediaType) {
           case 'audio':
-            return "That voice message could not be sent. Try recording it again.";
+            return t.chat_errVoiceFailed;
           case 'video':
-            return "That video could not be sent. Try a different one.";
+            return t.chat_errVideoFailed;
           case 'file':
-            return "That file could not be sent. Try a different one.";
+            return t.chat_errFileFailed;
           default:
-            return "That image could not be sent. Try a different one.";
+            return t.chat_errImageFailed;
         }
       case ChatErrorCategory.rateLimited:
-        return "You're sending very quickly. Please wait a moment and try again.";
+        return t.chat_errRateLimited;
       case ChatErrorCategory.unavailable:
-        return "Chat is temporarily unavailable. Please try again shortly.";
+        return t.chat_errUnavailable;
       case ChatErrorCategory.unknown:
-        return "Message not sent. Tap to retry.";
+        return t.chat_errNotSent;
     }
   }
 
@@ -408,21 +410,21 @@ class ChatError implements Exception {
   /// for a send ("Message not sent", "will send when you reconnect"), and
   /// how a failure is categorized for the send queue must never put send
   /// words on a page read. Access and lifecycle copy is the same in both.
-  String toLoadMessage() {
+  String toLoadMessage([AppLocalizations? loc]) {
+    final t = loc ?? chatEnglish();
     switch (category) {
       case ChatErrorCategory.offline:
-        return "You appear to be offline. Your messages will refresh when "
-            "you reconnect.";
+        return t.chat_errLoadOffline;
       case ChatErrorCategory.unauthenticated:
       case ChatErrorCategory.relationshipInactive:
       case ChatErrorCategory.relationshipArchived:
-        return toUserMessage();
+        return toUserMessage(t);
       case ChatErrorCategory.payloadInvalid:
       case ChatErrorCategory.mediaRejected:
       case ChatErrorCategory.rateLimited:
       case ChatErrorCategory.unavailable:
       case ChatErrorCategory.unknown:
-        return "Your messages couldn't load right now. Try again in a moment.";
+        return t.chat_errLoadFailed;
     }
   }
 

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<String? Function()> _open(WidgetTester tester) async {
   String? result = 'not popped';
@@ -15,6 +16,8 @@ Future<String? Function()> _open(WidgetTester tester) async {
     ProviderScope(
       child: withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Builder(
               builder:

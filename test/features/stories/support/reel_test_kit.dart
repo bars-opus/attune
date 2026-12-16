@@ -26,6 +26,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 import '../../chat/support/chat_test_harness.dart' show FakeChatRepository;
 import 'ring_test_kit.dart' show NoopImageCache;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const kitMe = 'me-1';
 const kitPartner = 'partner-1';
@@ -444,6 +445,8 @@ Future<ReelRig> pumpReel(
         ...extraOverrides,
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         navigatorKey: navigatorKey,
         theme: theme ?? AppTheme.lightTheme,
         home: _KitPage(below.first),

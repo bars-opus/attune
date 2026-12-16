@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_voice_engine.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The real session port is a platform channel, absent on the test host
 /// (chat review #40: every pause/complete/stop returns the session).
@@ -25,7 +26,7 @@ Widget _wrap(Widget child, {List<Override> overrides = const []}) {
       _fakeSession(),
       ...overrides,
     ],
-    child: MaterialApp(home: Scaffold(body: child)),
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: child)),
   );
 }
 
@@ -118,6 +119,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: VoiceMessagePlayer(
                 messageId: 'm1',
@@ -155,6 +158,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Column(
                 children: [
@@ -263,7 +268,7 @@ void main() {
     );
     Widget host(Widget child) => UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(home: Scaffold(body: child)),
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: child)),
     );
 
     await tester.pumpWidget(host(player()));
@@ -577,6 +582,8 @@ void main() {
         ProviderScope(
           overrides: quietEngine(FakeVoiceEngine()),
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: MediaQuery(
               data: MediaQueryData(disableAnimations: reduce),
               child: Scaffold(

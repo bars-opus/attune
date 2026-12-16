@@ -1,6 +1,7 @@
 import 'package:attune/features/chat/presentation/widgets/rune_length_limiting_formatter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 void main() {
   TextEditingValue apply(
@@ -192,7 +193,7 @@ void main() {
   });
 
   test('copy is built from the limit', () {
-    expect(overLimitPasteNotice(), contains('10,000-character'));
-    expect(tooLongMessageNotice(), contains('10,000 characters'));
+    expect(overLimitPasteNotice(AppLocalizationsEn()), contains('10,000-character'));
+    expect(tooLongMessageNotice(AppLocalizationsEn()), contains('10,000 characters'));
   });
 }

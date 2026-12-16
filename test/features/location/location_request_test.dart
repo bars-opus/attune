@@ -22,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
 import 'live_location_fakes.dart';
 import 'location_request_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _note =
     'Share your location only because you want to. No one, including your '
@@ -77,7 +78,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: withScreenUtil(MaterialApp.router(routerConfig: router)),
+        child: withScreenUtil(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router)),
       ),
     );
     await tester.pumpAndSettle();

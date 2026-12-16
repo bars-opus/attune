@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Memory implements HomeCardOrderRepository {
   _Memory([this.saved, this.failLoad = false]);
@@ -49,6 +50,8 @@ Future<_Memory> _pump(WidgetTester t, _Memory repo) async {
         hapticsProvider.overrideWithValue(_haptics),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ListView(
             children: [

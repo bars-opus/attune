@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// #30: "Go to message" (reply quote, pinned banner, viewer, Starred via
 /// initialJumpToMessageId) must converge on its target and flash it even
@@ -64,6 +65,8 @@ void main() {
           container: container,
           // A router like the app's, so a stray header tap has one.
           child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             builder: motion,
             routerConfig: GoRouter(
               initialLocation: '/',

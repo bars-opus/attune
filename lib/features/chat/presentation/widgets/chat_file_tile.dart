@@ -41,7 +41,9 @@ class _ChatFileTileState extends ConsumerState<ChatFileTile> {
   bool _opening = false;
   double? _downloadProgress;
 
-  String get _name => widget.message.fileName ?? 'File';
+  String get _name =>
+      widget.message.fileName ??
+      AppLocalizations.of(context)!.chat_fileFallbackName;
 
   @override
   Widget build(BuildContext context) {

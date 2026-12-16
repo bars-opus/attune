@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/feedback/error_state.dart';
 import 'package:attune/core/widgets/feedback/empty_state.dart';
@@ -250,22 +251,8 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
   }
 
   String _formatDate(DateTime value) {
-    final month = _monthNames[value.month - 1];
-    return '$month ${value.day}';
+    return DateFormat.MMMd(
+      AppLocalizations.of(context)!.localeName,
+    ).format(value);
   }
 }
-
-const _monthNames = <String>[
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];

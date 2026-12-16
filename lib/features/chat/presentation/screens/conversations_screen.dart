@@ -74,7 +74,7 @@ class ConversationsScreen extends ConsumerWidget {
         title: Row(
           children: [
             Text(
-              'Couples',
+              AppLocalizations.of(context)!.chat_couplesTitle,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
                 color: colorScheme.onSurface.withValues(alpha: 0.8),

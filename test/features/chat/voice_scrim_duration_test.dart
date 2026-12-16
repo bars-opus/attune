@@ -1,8 +1,11 @@
 import 'package:attune/features/chat/presentation/widgets/voice_recording_scrim.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Widget _wrap(Duration elapsed) => MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(
     body: VoiceRecordingScrim(
       animation: const AlwaysStoppedAnimation(1.0),

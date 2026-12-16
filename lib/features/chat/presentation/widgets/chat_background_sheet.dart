@@ -283,11 +283,11 @@ class _ChatBackgroundPreviewScreenState
       extendBodyBehindAppBar: true,
       // White over the photo, which sits under a dark layer (owner
       // 2026-12-10).
-      appBar: const CircleAppBar(
+      appBar: CircleAppBar(
         title: Text(
-          'Preview',
-          key: ValueKey('chat_background_preview_title'),
-          style: TextStyle(color: Colors.white),
+          AppLocalizations.of(context)!.chat_preview,
+          key: const ValueKey('chat_background_preview_title'),
+          style: const TextStyle(color: Colors.white),
         ),
         centerTitle: true,
         systemOverlayStyle: SystemUiOverlayStyle.light,
@@ -480,15 +480,18 @@ class _ChatSeasonPreviewScreenState
       color: onPhoto ? Colors.white70 : theme.colorScheme.onSurfaceVariant,
     );
     // What the partner might write ("Ama's birthday" is the day's chip).
+    final greeting =
+        widget.season?.greetingText(AppLocalizations.of(context)!) ??
+        widget.greeting;
     final plainGreeting =
         widget.pattern == ChatPatternKey.birthday
             ? AppLocalizations.of(context)!.chat_happyBirthday
-            : widget.greeting.replaceAll('💛', '').trim();
+            : greeting.replaceAll('💛', '').trim();
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: CircleAppBar(
         title: Text(
-          'Preview',
+          AppLocalizations.of(context)!.chat_preview,
           key: const ValueKey('chat_season_preview_title'),
           // White over the photo's dark layer, as in the photo preview.
           style: onPhoto ? const TextStyle(color: Colors.white) : null,
@@ -530,7 +533,7 @@ class _ChatSeasonPreviewScreenState
                   // The chat's header, the partner wearing the day's hat.
                   const _SampleHeader(),
                   const Gap(Spacing.sm),
-                  Center(child: ChatDateChip(label: widget.greeting)),
+                  Center(child: ChatDateChip(label: greeting)),
                   const Spacer(),
                   _SampleBubble(
                     text: AppLocalizations.of(context)!.chat_sampleGreeting(plainGreeting),

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _message({
   bool isMine = true,
@@ -33,7 +34,7 @@ Message _message({
 );
 
 Widget _wrap(Message message) => withScreenUtil(
-  MaterialApp(home: MessageInfoScreen(message: message)),
+  MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: MessageInfoScreen(message: message)),
 );
 
 void main() {
@@ -141,6 +142,8 @@ void main() {
     await tester.pumpWidget(
       withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder:
                 (context) => ElevatedButton(

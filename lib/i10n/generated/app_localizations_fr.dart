@@ -6915,7 +6915,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages queued. They will send when you reconnect.',
-      one: '1 message queued. It will send when you reconnect.',
+      one: '1 message queued. They will send when you reconnect.',
     );
     return '$_temp0';
   }
@@ -7858,4 +7858,230 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chat_readOnlyReason => 'This relationship chat is read-only.';
+
+  @override
+  String get chat_jarOpensHint => 'Opens the jar';
+
+  @override
+  String get chat_couplesTitle => 'Couples';
+
+  @override
+  String get chat_streakSending => 'Sending…';
+
+  @override
+  String get chat_streakOpened => 'Opened';
+
+  @override
+  String chat_secondsShort(int count) {
+    return '${count}s';
+  }
+
+  @override
+  String get chat_fileFallbackName => 'File';
+
+  @override
+  String get chat_greetingNewYear => 'Happy New Year';
+
+  @override
+  String get chat_greetingValentines => 'Happy Valentine\'s';
+
+  @override
+  String get chat_greetingChristmas => 'Merry Christmas';
+
+  @override
+  String get chat_greetingEaster => 'Happy Easter';
+
+  @override
+  String get chat_greetingRamadan => 'Ramadan Mubarak';
+
+  @override
+  String get chat_greetingEid => 'Eid Mubarak';
+
+  @override
+  String get chat_greetingAnniversary => 'Happy anniversary 💛';
+
+  @override
+  String get chat_greetingSixMonths => '6 months together 💛';
+
+  @override
+  String chat_greetingDayCount(int days) {
+    final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String daysString = daysNumberFormat.format(days);
+
+    return 'Day $daysString together 💛';
+  }
+
+  @override
+  String chat_greetingBirthday(String title) {
+    return '$title 🎂';
+  }
+
+  @override
+  String get chat_errOffline => 'You appear to be offline. Your message will send when you reconnect.';
+
+  @override
+  String get chat_errNoAccess => 'You no longer have access to this conversation.';
+
+  @override
+  String get chat_errArchived => 'This conversation has been archived.';
+
+  @override
+  String get chat_errPayloadInvalid => 'This message could not be sent.';
+
+  @override
+  String get chat_errVoiceTooLong => 'That voice message is too long to send.';
+
+  @override
+  String get chat_errVideoTooLarge => 'That video is too large to send — try a shorter clip.';
+
+  @override
+  String get chat_errFileTooLarge => 'That file is larger than 25 MB, so it can\'t be sent.';
+
+  @override
+  String get chat_errPhotoTooLarge => 'That photo is too large to send.';
+
+  @override
+  String get chat_errVoiceFailed => 'That voice message could not be sent. Try recording it again.';
+
+  @override
+  String get chat_errVideoFailed => 'That video could not be sent. Try a different one.';
+
+  @override
+  String get chat_errFileFailed => 'That file could not be sent. Try a different one.';
+
+  @override
+  String get chat_errImageFailed => 'That image could not be sent. Try a different one.';
+
+  @override
+  String get chat_errRateLimited => 'You\'re sending very quickly. Please wait a moment and try again.';
+
+  @override
+  String get chat_errUnavailable => 'Chat is temporarily unavailable. Please try again shortly.';
+
+  @override
+  String get chat_errNotSent => 'Message not sent. Tap to retry.';
+
+  @override
+  String get chat_errLoadOffline => 'You appear to be offline. Your messages will refresh when you reconnect.';
+
+  @override
+  String get chat_errLoadFailed => 'Your messages couldn\'t load right now. Try again in a moment.';
+
+  @override
+  String get chat_errConversationGone => 'This conversation is no longer available.';
+
+  @override
+  String get chat_errConversationGoneAccount => 'This conversation is no longer available for this account.';
+
+  @override
+  String get chat_errImageGone => 'That image is no longer available.';
+
+  @override
+  String get chat_errVoiceGone => 'That voice message is no longer available.';
+
+  @override
+  String get chat_errFileGone => 'That file is no longer available.';
+
+  @override
+  String get chat_errStreakGone => 'That streak is no longer available.';
+
+  @override
+  String get chat_errVideoGone => 'That video is no longer available.';
+
+  @override
+  String get chat_errVideoTooLongSend => 'That video is too long to send.';
+
+  @override
+  String get chat_errImageType => 'That file type is not supported. Choose a JPG, PNG, or WebP image.';
+
+  @override
+  String get chat_errImageTooLarge => 'That image is too large to send. Try a smaller one.';
+
+  @override
+  String get chat_errImageUnreadable => 'That image could not be read. Try a different one.';
+
+  @override
+  String get chat_errVideoType => 'That file type is not supported. Choose an MP4 or MOV video.';
+
+  @override
+  String get chat_errVideoOver500 => 'That video is more than 500MB. Trim it shorter or compress it before sending.';
+
+  @override
+  String get chat_errVideoCompress => 'That video couldn\'t be compressed small enough to send. Try trimming it shorter.';
+
+  @override
+  String get chat_errVideoOver3Min => 'That video is too long. Trim it to 3 minutes or less.';
+
+  @override
+  String get chat_errClipTooShort => 'That clip is too short to send.';
+
+  @override
+  String get chat_errVideoUnreadable => 'That video could not be read. Try a different one.';
+
+  @override
+  String get chat_errVideoPrepare => 'Could not prepare that video. Try again.';
+
+  @override
+  String get chat_errMediaPrepare => 'That media could not be prepared. Try choosing it again.';
+
+  @override
+  String get chat_errUnsentOne => 'Your unsent message can\'t be delivered — this chat is read-only now. You can remove it.';
+
+  @override
+  String chat_errUnsentMany(int count) {
+    return 'Your $count unsent messages can\'t be delivered — this chat is read-only now. You can remove them.';
+  }
+
+  @override
+  String get chat_fileUnsupported => 'That kind of file can\'t be sent here. You can send PDF, Word, Excel, PowerPoint, text and CSV files.';
+
+  @override
+  String get chat_fileTooLarge => 'That file is larger than 25 MB, so it can\'t be sent here.';
+
+  @override
+  String get chat_fileUnreadable => 'That file could not be opened. Try a different one.';
+
+  @override
+  String get chat_fileLeftOutOne => 'One of the documents couldn\'t be sent, so it was left out. You can send PDF, Word, Excel, PowerPoint, text and CSV files up to 25 MB.';
+
+  @override
+  String chat_fileLeftOutMany(int count) {
+    return '$count of the documents couldn\'t be sent, so they were left out. You can send PDF, Word, Excel, PowerPoint, text and CSV files up to 25 MB.';
+  }
+
+  @override
+  String get chat_importErrEmptyOrLarge => 'This export is empty or exceeds the allowed file size.';
+
+  @override
+  String get chat_importErrFileType => 'Choose a WhatsApp .txt or .zip export without media.';
+
+  @override
+  String get chat_importErrParticipants => 'This export contains more than two participant labels.';
+
+  @override
+  String get chat_importErrTooManyMessages => 'This export contains more messages than can be imported safely.';
+
+  @override
+  String get chat_importErrNotTwoPerson => 'We couldn\'t read this as a two-person WhatsApp export.';
+
+  @override
+  String get chat_importErrArchiveText => 'The WhatsApp archive must contain exactly one text export.';
+
+  @override
+  String get chat_importErrTextTooLarge => 'The text export is too large.';
+
+  @override
+  String get chat_importErrDate => 'We couldn\'t read one of the dates in this WhatsApp export.';
+
+  @override
+  String get chat_nameEnter => 'Enter a name for your chat.';
+
+  @override
+  String get chat_nameTooLong => 'Keep it under 30 characters.';
+
+  @override
+  String get chat_you => 'You';
+
+  @override
+  String get chat_streakExpiredShort => 'Expired';
 }

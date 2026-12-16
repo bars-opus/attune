@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// #33: the list reserved a fixed 120/64px above the composer, so anything
 /// stacked on top of the composer (typing indicator, reply strip, staged
@@ -36,6 +37,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             // reduceMotionOf reads MediaQuery; the platform accessibility
             // flag would also zero every AnimationController.
             builder:

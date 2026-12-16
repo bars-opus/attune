@@ -1683,7 +1683,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(error.message)));
+      ).showSnackBar(SnackBar(
+          content: Text(
+            error.messageText(AppLocalizations.of(context)!),
+          ),
+        ));
       return;
     }
     if (pick == null) return;
@@ -1695,7 +1699,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       }
       return;
     }
-    final note = pick.note;
+    final note = pick.noteText(AppLocalizations.of(context)!);
     if (note != null) {
       ScaffoldMessenger.of(
         context,

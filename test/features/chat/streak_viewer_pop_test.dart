@@ -3,6 +3,7 @@ import 'package:attune/features/chat/presentation/screens/streak_viewer_screen.d
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// No clips, so the viewer reaches its "unavailable" state without a real
 /// video controller — the exit paths are what this exercises, not playback.
@@ -34,6 +35,8 @@ void main() {
       ProviderScope(
         overrides: [streakRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder:
                 (context) => Scaffold(
@@ -89,6 +92,8 @@ void main() {
       ProviderScope(
         overrides: [streakRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder:
                 (context) => Scaffold(
@@ -139,6 +144,8 @@ void main() {
       ProviderScope(
         overrides: [streakRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder:
                 (context) => Scaffold(

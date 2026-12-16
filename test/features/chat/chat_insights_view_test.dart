@@ -3,6 +3,7 @@ import 'package:attune/features/chat/presentation/screens/chat_insights_screen.d
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Repo implements ChatContextRepository {
   final viewed = <List<String>>[];
@@ -29,6 +30,8 @@ Widget _app(_Repo repo, {required bool active}) => ProviderScope(
     chatInsightsProvider('rel-1').overrideWith((ref) async => [_unread]),
   ],
   child: MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: ChatInsightsView(relationshipId: 'rel-1', active: active),
     ),

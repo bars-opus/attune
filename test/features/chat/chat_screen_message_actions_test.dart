@@ -22,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Task 8 wiring: ChatScreen must pass real message-action handlers down to
 /// MessageBubble and render the pinned-messages banner from ChatState.
@@ -55,6 +56,8 @@ void main() {
           // calls pushNamed, so a bare MaterialApp throws "No GoRouter
           // found in context" when a gesture reaches it.
           child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             routerConfig: GoRouter(
               initialLocation: '/',
               routes: [

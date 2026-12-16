@@ -246,6 +246,7 @@ class _EmojiGlyphState extends State<_EmojiGlyph>
     _controller = AnimationController(vsync: this);
     if (!_licenseRegistered) {
       _licenseRegistered = true;
+      // i18n-ignore: licence text, shown in the open-source licences page, stays English.
       LicenseRegistry.addLicense(() async* {
         yield const LicenseEntryWithLineBreaks(
           ['Noto Animated Emoji'],

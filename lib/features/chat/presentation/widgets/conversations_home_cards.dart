@@ -239,7 +239,8 @@ class TogetherCard extends ConsumerWidget {
     );
     final me = ref.watch(togetherMeProvider);
     final partnerName =
-        ref.watch(quiz.partnerNameProvider).valueOrNull ?? 'Partner';
+        ref.watch(quiz.partnerNameProvider).valueOrNull ??
+        AppLocalizations.of(context)!.chat_partnerFallback;
     final coupleName =
         ref.watch(coupleNameProvider(relationshipId)).valueOrNull;
     // The couple's own "Together since", from About us (shared by both).

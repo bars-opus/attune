@@ -3,11 +3,40 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:attune/features/chat/domain/entities/chat_import.dart';
+import 'package:attune/features/chat/utils/chat_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:crypto/crypto.dart';
 
+/// Why an export could not be read.
+enum ChatImportParseReason {
+  emptyOrLarge,
+  fileType,
+  participants,
+  tooManyMessages,
+  notTwoPerson,
+  archiveText,
+  textTooLarge,
+  date,
+}
+
 class ChatImportParseException implements Exception {
-  final String message;
-  const ChatImportParseException(this.message);
+  final ChatImportParseReason reason;
+  const ChatImportParseException(this.reason);
+
+  /// What the person is told, in English.
+  String get message => messageText(chatEnglish());
+
+  /// The same sentence in [loc]'s language.
+  String messageText(AppLocalizations loc) => switch (reason) {
+    ChatImportParseReason.emptyOrLarge => loc.chat_importErrEmptyOrLarge,
+    ChatImportParseReason.fileType => loc.chat_importErrFileType,
+    ChatImportParseReason.participants => loc.chat_importErrParticipants,
+    ChatImportParseReason.tooManyMessages => loc.chat_importErrTooManyMessages,
+    ChatImportParseReason.notTwoPerson => loc.chat_importErrNotTwoPerson,
+    ChatImportParseReason.archiveText => loc.chat_importErrArchiveText,
+    ChatImportParseReason.textTooLarge => loc.chat_importErrTextTooLarge,
+    ChatImportParseReason.date => loc.chat_importErrDate,
+  };
 
   @override
   String toString() => message;
@@ -34,7 +63,7 @@ class WhatsAppChatParser {
   ParsedChatImport parse({required Uint8List bytes, required String fileName}) {
     if (bytes.isEmpty || bytes.length > maxFileBytes) {
       throw const ChatImportParseException(
-        'This export is empty or exceeds the allowed file size.',
+        ChatImportParseReason.emptyOrLarge,
       );
     }
     final lowerName = fileName.toLowerCase();
@@ -43,7 +72,7 @@ class WhatsAppChatParser {
       _ when lowerName.endsWith('.zip') => _textFromZip(bytes),
       _ =>
         throw const ChatImportParseException(
-          'Choose a WhatsApp .txt or .zip export without media.',
+          ChatImportParseReason.fileType,
         ),
     };
     final fingerprint = sha256.convert(textBytes).toString();
@@ -78,7 +107,7 @@ class WhatsAppChatParser {
       labels.add(sender);
       if (labels.length > 2) {
         throw const ChatImportParseException(
-          'This export contains more than two participant labels.',
+          ChatImportParseReason.participants,
         );
       }
       current = ParsedChatImportMessage(
@@ -90,14 +119,14 @@ class WhatsAppChatParser {
       parsed.add(current);
       if (parsed.length > maxMessages) {
         throw const ChatImportParseException(
-          'This export contains more messages than can be imported safely.',
+          ChatImportParseReason.tooManyMessages,
         );
       }
     }
 
     if (parsed.isEmpty || labels.length != 2) {
       throw const ChatImportParseException(
-        "We couldn't read this as a two-person WhatsApp export.",
+        ChatImportParseReason.notTwoPerson,
       );
     }
     parsed.sort((a, b) {
@@ -119,12 +148,12 @@ class WhatsAppChatParser {
     );
     if (textFiles.length != 1) {
       throw const ChatImportParseException(
-        'The WhatsApp archive must contain exactly one text export.',
+        ChatImportParseReason.archiveText,
       );
     }
     final file = textFiles.single;
     if (file.size > maxFileBytes || file.content is! List<int>) {
-      throw const ChatImportParseException('The text export is too large.');
+      throw const ChatImportParseException(ChatImportParseReason.textTooLarge);
     }
     return Uint8List.fromList(file.content as List<int>);
   }
@@ -151,7 +180,7 @@ class WhatsAppChatParser {
       return value;
     } catch (_) {
       throw const ChatImportParseException(
-        "We couldn't read one of the dates in this WhatsApp export.",
+        ChatImportParseReason.date,
       );
     }
   }
