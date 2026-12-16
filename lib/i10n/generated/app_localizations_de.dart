@@ -6591,7 +6591,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get relationships_endTitle => 'Euren gemeinsamen Raum beenden?';
 
   @override
-  String get relationships_endMessage => 'Ihr könnt beide 30 Tage lang euren Chat lesen, dann wird er geschlossen. Storys werden für euch beide jetzt geschlossen. Deine kannst du in diesen 30 Tagen unter „Meine Daten herunterladen“ herunterladen und dort jederzeit löschen. Wenn du deine Seite versiegelst, endet das sofort: Lade vorher herunter, wenn du eine Kopie möchtest. Geschlossene Chats werden nach 12 Monaten gelöscht. Dein Partner bekommt keine Benachrichtigung; er sieht es, wenn er Attune das nächste Mal öffnet.';
+  String get relationships_endMessage => 'Ihr könnt beide 30 Tage lang euren Chat lesen, dann wird er geschlossen. Storys werden für euch beide jetzt geschlossen. Deine kannst du in diesen 30 Tagen unter „Meine Daten herunterladen“ herunterladen und dort jederzeit löschen. Wenn du deine Seite versiegelst, endet das sofort: Lade vorher herunter, wenn du eine Kopie möchtest. Geschlossene Chats werden nach 12 Monaten gelöscht. Dein Partner bekommt keine Benachrichtigung, sieht es aber beim nächsten Öffnen von Attune.';
 
   @override
   String get relationships_endConfirm => 'Beenden';
@@ -6755,7 +6755,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String coupleProfile_stripAnniversary(String ordinal, int count) {
-    return 'Dein $count. Jahrestag';
+    return 'Euer $count. Jahrestag';
   }
 
   @override

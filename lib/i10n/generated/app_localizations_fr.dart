@@ -6591,7 +6591,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get relationships_endTitle => 'Mettre fin à votre espace partagé ?';
 
   @override
-  String get relationships_endMessage => 'Vous pourrez tous les deux lire votre discussion pendant 30 jours, puis elle se ferme. Les stories se ferment dès maintenant pour vous deux. Tu peux télécharger les tiennes depuis « Télécharger mes données » pendant ces 30 jours, et les y supprimer à tout moment. Si tu scelles ta partie, cela prend fin immédiatement : télécharge d\'abord si tu veux une copie. Les discussions fermées sont supprimées au bout de 12 mois. Ton partenaire ne recevra pas de notification ; il le verra la prochaine fois qu\'il ouvrira Attune.';
+  String get relationships_endMessage => 'Vous pourrez tous les deux lire votre discussion pendant 30 jours, puis elle se ferme. Les stories se ferment dès maintenant pour vous deux. Tu peux télécharger les tiennes depuis « Télécharger mes données » pendant ces 30 jours, et les y supprimer à tout moment. Si tu scelles ta partie, cela prend fin immédiatement : télécharge d\'abord si tu veux une copie. Les discussions fermées sont supprimées au bout de 12 mois. Ton partenaire ne recevra pas de notification, mais le verra à sa prochaine ouverture d\'Attune.';
 
   @override
   String get relationships_endConfirm => 'Terminer';
@@ -6758,8 +6758,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ton ${count}e anniversaire',
-      one: 'Ton 1er anniversaire',
+      other: 'Votre ${count}e anniversaire',
+      one: 'Votre 1er anniversaire',
     );
     return '$_temp0';
   }

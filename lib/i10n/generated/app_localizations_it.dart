@@ -6755,7 +6755,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String coupleProfile_stripAnniversary(String ordinal, int count) {
-    return 'Il tuo $countº anniversario';
+    return 'Il vostro $countº anniversario';
   }
 
   @override

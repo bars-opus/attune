@@ -6591,7 +6591,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get relationships_endTitle => 'Encerrar o espaço compartilhado de vocês?';
 
   @override
-  String get relationships_endMessage => 'Vocês dois poderão ler a conversa de vocês por 30 dias, depois ela se fecha. Os stories se fecham agora para vocês dois. Você pode baixar os seus em «Baixar meus dados» nesses 30 dias, e excluí-los lá a qualquer momento. Se você selar o seu lado, isso termina na hora: baixe antes se quiser uma cópia. Conversas fechadas são excluídas depois de 12 meses. Seu parceiro não receberá uma notificação; ele verá na próxima vez que abrir o Attune.';
+  String get relationships_endMessage => 'Vocês dois poderão ler a conversa de vocês por 30 dias, depois ela se fecha. Os stories se fecham agora para vocês dois. Você pode baixar os seus em «Baixar meus dados» nesses 30 dias, e excluí-los lá a qualquer momento. Se você selar o seu lado, isso termina na hora: baixe antes se quiser uma cópia. Conversas fechadas são excluídas depois de 12 meses. Seu parceiro não receberá uma notificação, mas verá isso na próxima vez que abrir o Attune.';
 
   @override
   String get relationships_endConfirm => 'Encerrar';
@@ -6755,7 +6755,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String coupleProfile_stripAnniversary(String ordinal, int count) {
-    return 'Seu $countº aniversário';
+    return 'O $countº aniversário de vocês';
   }
 
   @override

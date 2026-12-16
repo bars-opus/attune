@@ -2047,7 +2047,7 @@
   "coupleProfile_stripToday": "Oggi",
   "coupleProfile_stripDay": "Giorno {count}",
   "coupleProfile_stripFirstDay": "Il giorno in cui vi siete messi insieme",
-  "coupleProfile_stripAnniversary": "Il tuo {count}º anniversario",
+  "coupleProfile_stripAnniversary": "Il vostro {count}º anniversario",
   "coupleProfile_stripTomorrow": "Domani",
   "coupleProfile_stripInDays": "Tra {count} giorni",
   "coupleProfile_stripSemantics": "{together}, {untilAnniversary}",

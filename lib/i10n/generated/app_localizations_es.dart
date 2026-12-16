@@ -6386,7 +6386,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quietStates_comingSoon => 'Próximamente';
 
   @override
-  String get quietStates_intro => 'Durante un tiempo, Attune deja de celebrar: sin destellos, sin avisos de metas, un resumen diario más sencillo y sin «Un día como hoy». Termina solo a los 14 días. Solo tú puedes verlo.';
+  String get quietStates_intro => 'Durante un tiempo, Attune deja de celebrar: sin destellos, sin avisos de metas, un resumen diario más sencillo y sin «Un día como hoy». Termina por sí solo a los 14 días. Solo tú puedes verlo.';
 
   @override
   String get quietStates_hardTime => 'Estoy pasando un momento difícil';
@@ -6523,7 +6523,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get account_signOutOthersTitle => '¿Cerrar la sesión en todos los demás dispositivos?';
 
   @override
-  String get account_signOutOthersMessage => 'Se cerrará la sesión en todos los demás teléfonos con tu cuenta. Puede tardar hasta una hora en que otro teléfono lo note.';
+  String get account_signOutOthersMessage => 'Se cerrará la sesión en todos los demás teléfonos con tu cuenta. Otro teléfono puede tardar hasta una hora en notarlo.';
 
   @override
   String get account_signOutOthersConfirm => 'Cerrar otras sesiones';
@@ -6755,7 +6755,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String coupleProfile_stripAnniversary(String ordinal, int count) {
-    return 'Tu $count.º aniversario';
+    return 'Su $count.º aniversario';
   }
 
   @override
