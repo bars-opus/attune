@@ -60,8 +60,8 @@ class _FollowingFeedScreenState extends ConsumerState<FollowingFeedScreen>
     return Center(
       child: EmptyStateWidget(
         icon: Icons.person_add_outlined,
-        title: 'No Opinions',
-        subtitle: 'Login to show opinions of poeple you follow',
+        title: AppLocalizations.of(context)!.opinions_followingLoggedOutTitle,
+        subtitle: AppLocalizations.of(context)!.opinions_followingLoggedOutSub,
       ),
     );
   }
@@ -84,8 +84,8 @@ class _FollowingFeedScreenState extends ConsumerState<FollowingFeedScreen>
             child: Center(
               child: EmptyStateWidget(
                 icon: Icons.person_add_outlined,
-                title: 'You are not following anyone yet',
-                subtitle: 'Head to Discover to find voices you connect with',
+                title: AppLocalizations.of(context)!.opinions_followingEmpty,
+                subtitle: AppLocalizations.of(context)!.opinions_followingEmptySub,
               ),
             ),
           ),

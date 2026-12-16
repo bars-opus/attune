@@ -15510,6 +15510,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stories'**
   String get timeline_storiesWord;
+
+  /// Heading of the opinion overflow menu section.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinion'**
+  String get opinions_opinionWord;
+
+  /// Menu action: report an opinion or comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get opinions_report;
+
+  /// Opinion menu action: hide it from my feeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this opinion'**
+  String get opinions_hide;
+
+  /// Opinion menu help text under Hide this opinion.
+  ///
+  /// In en, this message translates to:
+  /// **'You will not see this in your feeds'**
+  String get opinions_hideSub;
+
+  /// Opinion menu action: mute the author.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute this person'**
+  String get opinions_mute;
+
+  /// Opinion menu help text under Mute this person.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop seeing their opinions'**
+  String get opinions_muteSub;
+
+  /// Menu action: edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get opinions_edit;
+
+  /// Opinion menu help text under Edit: edits are allowed for 15 minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Within 15 minutes of posting'**
+  String get opinions_editSub;
+
+  /// Opinion menu action: copy the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get opinions_copyText;
+
+  /// Snackbar after copying the opinion text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get opinions_copied;
+
+  /// Menu action: delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get opinions_delete;
+
+  /// MODERATION: heading of the report reasons sheet for an opinion.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this opinion'**
+  String get opinions_reportThisOpinion;
+
+  /// MODERATION: snackbar after an opinion or comment is reported. Copied exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. We will review this within 24 hours.'**
+  String get opinions_reportThanks24;
+
+  /// Shown when an opinion cannot be loaded or no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This opinion is unavailable.'**
+  String get opinions_unavailable;
+
+  /// Profile tab: the person's opinions.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinions'**
+  String get opinions_tabOpinions;
+
+  /// Profile tab: reposted opinions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reposts'**
+  String get opinions_tabReposts;
+
+  /// Profile tab: saved opinions.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get opinions_tabBookmarks;
+
+  /// Snackbar when a signed-out person tries an action.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to perform this action'**
+  String get opinions_signInNeeded;
+
+  /// Snackbar after following an author.
+  ///
+  /// In en, this message translates to:
+  /// **'Following.'**
+  String get opinions_following;
+
+  /// Snackbar when unfollowing an author failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not unfollow.'**
+  String get opinions_unfollowFailed;
+
+  /// Snackbar when following an author failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not follow.'**
+  String get opinions_followFailed;
+
+  /// Button: stop following.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollow'**
+  String get opinions_unfollow;
+
+  /// Button: follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get opinions_follow;
+
+  /// Profile empty title on the person's own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t posted any opinions yet'**
+  String get opinions_profileEmptyMine;
+
+  /// Empty list title.
+  ///
+  /// In en, this message translates to:
+  /// **'No opinions yet'**
+  String get opinions_noOpinionsYet;
+
+  /// Empty reposts title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing reposted yet'**
+  String get opinions_nothingReposted;
+
+  /// Empty reposts help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the repeat icon on any opinion to share it and keep it here.'**
+  String get opinions_nothingRepostedSub;
+
+  /// Empty bookmarks title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get opinions_nothingSaved;
+
+  /// Empty bookmarks help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on any opinion to keep it here for later.'**
+  String get opinions_nothingSavedSub;
+
+  /// Error when editing a comment after the 15-minute window.
+  ///
+  /// In en, this message translates to:
+  /// **'That comment can no longer be edited — the 15-minute window has closed.'**
+  String get opinions_commentEditClosed;
+
+  /// Error when a comment is empty or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'A comment must be between 1 and 5000 characters.'**
+  String get opinions_commentLength;
+
+  /// Error when saving an edit failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that edit.'**
+  String get opinions_editSaveFailed;
+
+  /// Dialog title when deleting a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get opinions_deleteCommentTitle;
+
+  /// Dialog body when deleting a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get opinions_cannotUndo;
+
+  /// Error when posting a comment failed. {e} is the technical error.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to post comment: {e}'**
+  String opinions_postCommentFailed(String e);
+
+  /// Empty comments title.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet'**
+  String get opinions_noComments;
+
+  /// Empty comments help text.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you think? Feel free to drop your opinion'**
+  String get opinions_noCommentsSub;
+
+  /// Label above the comment being replied to.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to'**
+  String get opinions_replyingTo;
+
+  /// Comment field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a comment...'**
+  String get opinions_addComment;
+
+  /// Button to expand a long comment.
+  ///
+  /// In en, this message translates to:
+  /// **'See more'**
+  String get opinions_seeMore;
+
+  /// Button: cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get opinions_cancel;
+
+  /// Button while a comment edit is saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get opinions_saving;
+
+  /// Button: save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get opinions_save;
+
+  /// Button: reply to a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get opinions_reply;
+
+  /// Snackbar when a comment like could not be updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your like.'**
+  String get opinions_likeFailed;
+
+  /// MODERATION: heading of the report reasons sheet for a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this comment'**
+  String get opinions_reportThisComment;
+
+  /// Tag filter chip: all tags.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get opinions_all;
+
+  /// Empty feed help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share your thoughts'**
+  String get opinions_discoverEmptySub;
+
+  /// Empty feed button.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your first opinion'**
+  String get opinions_writeFirst;
+
+  /// Edit screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit opinion'**
+  String get opinions_editOpinion;
+
+  /// Edit field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you mean…'**
+  String get opinions_editHint;
+
+  /// Edit screen note about the 15-minute edit window.
+  ///
+  /// In en, this message translates to:
+  /// **'Edits are allowed within 15 minutes of posting. Edited posts show an \"edited\" label.'**
+  String get opinions_editRule;
+
+  /// Error when editing a post after the 15-minute window.
+  ///
+  /// In en, this message translates to:
+  /// **'That post can no longer be edited — the 15-minute window has closed.'**
+  String get opinions_postEditClosed;
+
+  /// Error when an opinion is empty or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opinion must be between 1 and 5000 characters.'**
+  String get opinions_opinionLength;
+
+  /// Characters left in an opinion. {remaining} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} characters remaining'**
+  String opinions_charsLeft(int remaining);
+
+  /// Following feed title when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'No Opinions'**
+  String get opinions_followingLoggedOutTitle;
+
+  /// Following feed help text when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to show opinions of people you follow'**
+  String get opinions_followingLoggedOutSub;
+
+  /// Following feed empty title.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not following anyone yet'**
+  String get opinions_followingEmpty;
+
+  /// Following feed empty help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Head to Discover to find voices you connect with'**
+  String get opinions_followingEmptySub;
+
+  /// Screen title: muted authors.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get opinions_mutedTitle;
+
+  /// Empty muted list title.
+  ///
+  /// In en, this message translates to:
+  /// **'No one muted'**
+  String get opinions_noOneMuted;
+
+  /// Empty muted list help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute someone from the menu on their opinion to stop seeing their posts in your feeds.'**
+  String get opinions_noOneMutedSub;
+
+  /// Muted author row subtitle. {when} is a short time such as 3d ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted {mutedAt}'**
+  String opinions_mutedWhen(String mutedAt);
+
+  /// Button: unmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get opinions_unmute;
+
+  /// Snackbar after unmuting.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmuted. Their posts can appear again.'**
+  String get opinions_unmuted;
+
+  /// Snackbar when unmuting failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not unmute that person.'**
+  String get opinions_unmuteFailed;
+
+  /// Snackbar when the person has not signed in with a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with phone number from Chat to post an opinion.'**
+  String get opinions_needPhonePost;
+
+  /// Snackbar when the person has not signed in with a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with phone number from Chat to quote opinions.'**
+  String get opinions_needPhoneQuote;
+
+  /// Error when posting failed. {e} is the technical error.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to post: {e}'**
+  String opinions_postFailed(String e);
+
+  /// Button: post.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get opinions_post;
+
+  /// Compose field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on your mind?'**
+  String get opinions_composeHint;
+
+  /// PRIVACY: card title on the compose screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Share honestly'**
+  String get opinions_shareHonestly;
+
+  /// PRIVACY: card text saying opinions are public. Copied exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinions are a public feed of honest thoughts about relationships and dating. Add tags so people going through the same thing can find it.'**
+  String get opinions_shareHonestlySub;
+
+  /// PRIVACY: card title on the compose screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous by design'**
+  String get opinions_anonymous;
+
+  /// PRIVACY: card text on anonymity. Copied exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Others see only your handle and your relationship status at the time you post — never your name or photo. Keep details that could identify you or your partner out of it.'**
+  String get opinions_anonymousSub;
+
+  /// Engagement tab: quotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes'**
+  String get opinions_quotes;
+
+  /// Engagement screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement'**
+  String get opinions_engagement;
+
+  /// Empty quotes title.
+  ///
+  /// In en, this message translates to:
+  /// **'No quotes yet'**
+  String get opinions_noQuotes;
+
+  /// Empty quotes help text.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone quotes this opinion to add their own thought, it shows up here.'**
+  String get opinions_noQuotesSub;
+
+  /// Empty reposts title.
+  ///
+  /// In en, this message translates to:
+  /// **'No reposts yet'**
+  String get opinions_noReposts;
+
+  /// Empty reposts help text.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone reposts this opinion, they show up here.'**
+  String get opinions_noRepostsSub;
+
+  /// Tooltip of the add button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an opinion'**
+  String get opinions_addTooltip;
+
+  /// Tooltip and title for tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get opinions_tags;
+
+  /// Feed tab: authors I follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get opinions_tabFollowing;
+
+  /// Feed tab: discover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get opinions_tabDiscover;
+
+  /// Quote screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote opinion'**
+  String get opinions_quoteTitle;
+
+  /// Quote field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your take…'**
+  String get opinions_quoteHint;
+
+  /// Snackbar after following a tag. {tag} is the tag name.
+  ///
+  /// In en, this message translates to:
+  /// **'Following #{tag}.'**
+  String opinions_followingTag(String tag);
+
+  /// Snackbar when unfollowing a tag failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not unfollow that tag.'**
+  String get opinions_unfollowTagFailed;
+
+  /// Snackbar when following a tag failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not follow that tag.'**
+  String get opinions_followTagFailed;
+
+  /// Empty tag feed title. {tag} is the tag name.
+  ///
+  /// In en, this message translates to:
+  /// **'No opinions tagged #{tag}'**
+  String opinions_noTagged(String tag);
+
+  /// Empty tag feed help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag an opinion with this when you post to start it off.'**
+  String get opinions_noTaggedSub;
+
+  /// Tag search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find opinions using a tag'**
+  String get opinions_findByTag;
+
+  /// Tag search empty title.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching tag'**
+  String get opinions_noMatchingTag;
+
+  /// Tag search empty help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags are a fixed list, so only these topics exist.'**
+  String get opinions_noMatchingTagSub;
+
+  /// Snackbar after hiding an opinion.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. You will not see this again.'**
+  String get opinions_hidden;
+
+  /// Snackbar when hiding failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not hide that.'**
+  String get opinions_hideFailed;
+
+  /// Snackbar after muting an author.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see posts from this person anymore.'**
+  String get opinions_muted;
+
+  /// Snackbar when muting failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mute that person.'**
+  String get opinions_muteFailed;
+
+  /// Snackbar when removing a bookmark failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not unsave that.'**
+  String get opinions_unsaveFailed;
+
+  /// Snackbar when bookmarking failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that.'**
+  String get opinions_saveFailed;
+
+  /// Snackbar when reposting your own opinion.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot repost your own opinion.'**
+  String get opinions_repostOwn;
+
+  /// Snackbar when undoing a repost failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not undo that repost.'**
+  String get opinions_unrepostFailed;
+
+  /// Snackbar when reposting failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not repost that.'**
+  String get opinions_repostFailed;
+
+  /// Snackbar when reacting to your own opinion.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot react to your own opinion.'**
+  String get opinions_reactOwn;
+
+  /// Name shown for a quoted author with no status.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get opinions_someone;
+
+  /// Shown inside a quote when the original is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This opinion is no longer available'**
+  String get opinions_quotedGone;
+
+  /// Word that follows the follower number in a rolling counter. Starts with a space; keep it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ follower} other{ followers}}'**
+  String opinions_followersSuffix(int count);
+
+  /// Word that follows the comment number in a rolling counter. Starts with a space; keep it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ Comment} other{ Comments}}'**
+  String opinions_commentsSuffix(int count);
+
+  /// Short time ago: weeks. {n} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}w ago'**
+  String opinions_agoWeeks(int n);
+
+  /// Short time ago: days. {n} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d ago'**
+  String opinions_agoDays(int n);
+
+  /// Short time ago: hours. {n} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h ago'**
+  String opinions_agoHours(int n);
+
+  /// Short time ago: minutes. {n} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m ago'**
+  String opinions_agoMinutes(int n);
+
+  /// Short time ago: under a minute.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get opinions_justNow;
+
+  /// MODERATION: report reason shown in the list. The English words are what is sent to the moderators.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifies a real person'**
+  String get opinions_reasonRealPerson;
+
+  /// MODERATION: report reason shown in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Harmful or dangerous content'**
+  String get opinions_reasonHarmful;
+
+  /// MODERATION: report reason shown in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Explicit sexual content'**
+  String get opinions_reasonExplicit;
+
+  /// MODERATION: report reason shown in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Hate speech or discrimination'**
+  String get opinions_reasonHate;
+
+  /// MODERATION: report reason shown in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get opinions_reasonSpam;
+
+  /// MODERATION: report reason shown in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get opinions_reasonOther;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -109,17 +109,17 @@ class _AnonymousProfileScreenState extends ConsumerState<AnonymousProfileScreen>
                         ),
                         SimpleTabs(
                           tabs: [
-                            const AppTabItem(
-                              label: 'Opinions',
+                            AppTabItem(
+                              label: AppLocalizations.of(context)!.opinions_tabOpinions,
                               icon: Icons.rate_review_outlined,
                             ),
-                            const AppTabItem(
-                              label: 'Reposts',
+                            AppTabItem(
+                              label: AppLocalizations.of(context)!.opinions_tabReposts,
                               icon: FontAwesomeIcons.repeat,
                             ),
                             if (isOwnProfile)
-                              const AppTabItem(
-                                label: 'Bookmarks',
+                              AppTabItem(
+                                label: AppLocalizations.of(context)!.opinions_tabBookmarks,
                                 icon: Icons.bookmark_border,
                               ),
                           ],
@@ -171,7 +171,7 @@ class _AnonymousProfileScreenState extends ConsumerState<AnonymousProfileScreen>
     AuthorProfileSummary profile,
   ) async {
     if (ref.read(currentUserIdProvider) == null) {
-      context.showErrorSnackbar('Sign in to perform this action');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.opinions_signInNeeded);
       return;
     }
     try {
@@ -180,13 +180,13 @@ class _AnonymousProfileScreenState extends ConsumerState<AnonymousProfileScreen>
       } else {
         await ref.read(followUserProvider(widget.authorHandle).future);
         if (!context.mounted) return;
-        context.showSuccessSnackbar('Following.');
+        context.showSuccessSnackbar(AppLocalizations.of(context)!.opinions_following);
       }
       ref.invalidate(authorProfileProvider(widget.authorHandle));
     } catch (_) {
       if (!context.mounted) return;
       context.showInfoSnackbar(
-        profile.isFollowing ? 'Could not unfollow.' : 'Could not follow.',
+        profile.isFollowing ? AppLocalizations.of(context)!.opinions_unfollowFailed : AppLocalizations.of(context)!.opinions_followFailed,
       );
     }
   }
@@ -224,7 +224,7 @@ class _AnonymousProfileScreenState extends ConsumerState<AnonymousProfileScreen>
                 AnimatedRollingCounter(
                   count: count,
                   compact: true,
-                  suffix: ' follower${count != 1 ? 's' : ''}',
+                  suffix: AppLocalizations.of(context)!.opinions_followersSuffix(count),
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
@@ -242,7 +242,7 @@ class _AnonymousProfileScreenState extends ConsumerState<AnonymousProfileScreen>
                     padding: const EdgeInsets.symmetric(vertical: Spacing.md),
                     child: AppButton(
                       elevation: 0,
-                      label: profile.isFollowing ? 'Unfollow' : 'Follow',
+                      label: profile.isFollowing ? AppLocalizations.of(context)!.opinions_unfollow : AppLocalizations.of(context)!.opinions_follow,
                       onPressed: () => _toggleFollow(context, profile),
                       size: ButtonSize.small,
                       customColor:
@@ -351,8 +351,8 @@ class _OpinionsTabBody extends ConsumerWidget {
             emptyIcon: Icons.forum_outlined,
             emptyTitle:
                 isOwnProfile
-                    ? 'You haven\'t posted any opinions yet'
-                    : 'No opinions yet',
+                    ? AppLocalizations.of(context)!.opinions_profileEmptyMine
+                    : AppLocalizations.of(context)!.opinions_noOpinionsYet,
             emptySubtitle: '',
           ),
     );
@@ -382,7 +382,7 @@ class _AuthorRepostsTabBody extends ConsumerWidget {
             context: context,
             opinions: opinions,
             emptyIcon: FontAwesomeIcons.repeat,
-            emptyTitle: 'Nothing reposted yet',
+            emptyTitle: AppLocalizations.of(context)!.opinions_nothingReposted,
             emptySubtitle: '',
           ),
     );
@@ -432,15 +432,14 @@ class _OwnRepostsTabBodyState extends ConsumerState<_OwnRepostsTabBody> {
           SliverOverlapInjector(
             handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
           ),
-          const SliverFillRemaining(
+          SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
               child: EmptyStateWidget(
                 icon: FontAwesomeIcons.repeat,
-                title: 'Nothing reposted yet',
+                title: AppLocalizations.of(context)!.opinions_nothingReposted,
                 subtitle:
-                    'Tap the repeat icon on any opinion to share it and keep '
-                    'it here.',
+                    AppLocalizations.of(context)!.opinions_nothingRepostedSub,
               ),
             ),
           ),
@@ -517,14 +516,14 @@ class _OwnBookmarksTabBodyState extends ConsumerState<_OwnBookmarksTabBody> {
           SliverOverlapInjector(
             handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
           ),
-          const SliverFillRemaining(
+          SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
               child: EmptyStateWidget(
                 icon: Icons.bookmark_border,
-                title: 'Nothing saved yet',
+                title: AppLocalizations.of(context)!.opinions_nothingSaved,
                 subtitle:
-                    'Tap the bookmark on any opinion to keep it here for later.',
+                    AppLocalizations.of(context)!.opinions_nothingSavedSub,
               ),
             ),
           ),

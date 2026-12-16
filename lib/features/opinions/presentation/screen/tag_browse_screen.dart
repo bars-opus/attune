@@ -40,7 +40,7 @@ class _TagBrowseScreenState extends ConsumerState<TagBrowseScreen> {
   /// would either throw uncaught or surface a raw permission error.
   Future<void> _toggleTagFollow(bool isFollowing) async {
     if (ref.read(currentUserIdProvider) == null) {
-      context.showErrorSnackbar('Sign in to perform this action');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.opinions_signInNeeded);
       return;
     }
     try {
@@ -49,14 +49,14 @@ class _TagBrowseScreenState extends ConsumerState<TagBrowseScreen> {
       } else {
         await ref.read(followTagProvider(widget.tagSlug).future);
         if (!context.mounted) return;
-        context.showSuccessSnackbar('Following #${widget.tagSlug}.');
+        context.showSuccessSnackbar(AppLocalizations.of(context)!.opinions_followingTag(widget.tagSlug));
       }
     } catch (_) {
       if (!context.mounted) return;
       context.showInfoSnackbar(
         isFollowing
-            ? 'Could not unfollow that tag.'
-            : 'Could not follow that tag.',
+            ? AppLocalizations.of(context)!.opinions_unfollowTagFailed
+            : AppLocalizations.of(context)!.opinions_followTagFailed,
       );
     }
   }
@@ -122,7 +122,7 @@ class _TagBrowseScreenState extends ConsumerState<TagBrowseScreen> {
                           padding: const EdgeInsets.all(Spacing.sm),
                           child: AppButton(
                             elevation: 0,
-                            label: isFollowing ? 'Unfollow' : 'Follow',
+                            label: isFollowing ? AppLocalizations.of(context)!.opinions_unfollow : AppLocalizations.of(context)!.opinions_follow,
                             onPressed: () => _toggleTagFollow(isFollowing),
                             size: ButtonSize.small,
                             // AppButton defaults to width: double.infinity —
@@ -189,8 +189,8 @@ class _TagBrowseScreenState extends ConsumerState<TagBrowseScreen> {
       return _emptyState(
         context: context,
         icon: Icons.rate_review_outlined,
-        title: 'No opinions tagged #${widget.tagSlug}',
-        subtitle: 'Tag an opinion with this when you post to start it off.',
+        title: AppLocalizations.of(context)!.opinions_noTagged(widget.tagSlug),
+        subtitle: AppLocalizations.of(context)!.opinions_noTaggedSub,
       );
     }
 

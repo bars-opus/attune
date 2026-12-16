@@ -8496,4 +8496,400 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get timeline_storiesWord => 'Stories';
+
+  @override
+  String get opinions_opinionWord => 'Opinion';
+
+  @override
+  String get opinions_report => 'Report';
+
+  @override
+  String get opinions_hide => 'Hide this opinion';
+
+  @override
+  String get opinions_hideSub => 'You will not see this in your feeds';
+
+  @override
+  String get opinions_mute => 'Mute this person';
+
+  @override
+  String get opinions_muteSub => 'Stop seeing their opinions';
+
+  @override
+  String get opinions_edit => 'Edit';
+
+  @override
+  String get opinions_editSub => 'Within 15 minutes of posting';
+
+  @override
+  String get opinions_copyText => 'Copy text';
+
+  @override
+  String get opinions_copied => 'Copied to clipboard';
+
+  @override
+  String get opinions_delete => 'Delete';
+
+  @override
+  String get opinions_reportThisOpinion => 'Report this opinion';
+
+  @override
+  String get opinions_reportThanks24 => 'Thank you. We will review this within 24 hours.';
+
+  @override
+  String get opinions_unavailable => 'This opinion is unavailable.';
+
+  @override
+  String get opinions_tabOpinions => 'Opinions';
+
+  @override
+  String get opinions_tabReposts => 'Reposts';
+
+  @override
+  String get opinions_tabBookmarks => 'Bookmarks';
+
+  @override
+  String get opinions_signInNeeded => 'Sign in to perform this action';
+
+  @override
+  String get opinions_following => 'Following.';
+
+  @override
+  String get opinions_unfollowFailed => 'Could not unfollow.';
+
+  @override
+  String get opinions_followFailed => 'Could not follow.';
+
+  @override
+  String get opinions_unfollow => 'Unfollow';
+
+  @override
+  String get opinions_follow => 'Follow';
+
+  @override
+  String get opinions_profileEmptyMine => 'You haven\'t posted any opinions yet';
+
+  @override
+  String get opinions_noOpinionsYet => 'No opinions yet';
+
+  @override
+  String get opinions_nothingReposted => 'Nothing reposted yet';
+
+  @override
+  String get opinions_nothingRepostedSub => 'Tap the repeat icon on any opinion to share it and keep it here.';
+
+  @override
+  String get opinions_nothingSaved => 'Nothing saved yet';
+
+  @override
+  String get opinions_nothingSavedSub => 'Tap the bookmark on any opinion to keep it here for later.';
+
+  @override
+  String get opinions_commentEditClosed => 'That comment can no longer be edited — the 15-minute window has closed.';
+
+  @override
+  String get opinions_commentLength => 'A comment must be between 1 and 5000 characters.';
+
+  @override
+  String get opinions_editSaveFailed => 'Could not save that edit.';
+
+  @override
+  String get opinions_deleteCommentTitle => 'Delete this comment?';
+
+  @override
+  String get opinions_cannotUndo => 'This cannot be undone.';
+
+  @override
+  String opinions_postCommentFailed(String e) {
+    return 'Failed to post comment: $e';
+  }
+
+  @override
+  String get opinions_noComments => 'No comments yet';
+
+  @override
+  String get opinions_noCommentsSub => 'What do you think? Feel free to drop your opinion';
+
+  @override
+  String get opinions_replyingTo => 'Replying to';
+
+  @override
+  String get opinions_addComment => 'Add a comment...';
+
+  @override
+  String get opinions_seeMore => 'See more';
+
+  @override
+  String get opinions_cancel => 'Cancel';
+
+  @override
+  String get opinions_saving => 'Saving…';
+
+  @override
+  String get opinions_save => 'Save';
+
+  @override
+  String get opinions_reply => 'Reply';
+
+  @override
+  String get opinions_likeFailed => 'Could not update your like.';
+
+  @override
+  String get opinions_reportThisComment => 'Report this comment';
+
+  @override
+  String get opinions_all => 'All';
+
+  @override
+  String get opinions_discoverEmptySub => 'Be the first to share your thoughts';
+
+  @override
+  String get opinions_writeFirst => 'Write your first opinion';
+
+  @override
+  String get opinions_editOpinion => 'Edit opinion';
+
+  @override
+  String get opinions_editHint => 'Say what you mean…';
+
+  @override
+  String get opinions_editRule => 'Edits are allowed within 15 minutes of posting. Edited posts show an \"edited\" label.';
+
+  @override
+  String get opinions_postEditClosed => 'That post can no longer be edited — the 15-minute window has closed.';
+
+  @override
+  String get opinions_opinionLength => 'Your opinion must be between 1 and 5000 characters.';
+
+  @override
+  String opinions_charsLeft(int remaining) {
+    return '$remaining characters remaining';
+  }
+
+  @override
+  String get opinions_followingLoggedOutTitle => 'No Opinions';
+
+  @override
+  String get opinions_followingLoggedOutSub => 'Log in to show opinions of people you follow';
+
+  @override
+  String get opinions_followingEmpty => 'You are not following anyone yet';
+
+  @override
+  String get opinions_followingEmptySub => 'Head to Discover to find voices you connect with';
+
+  @override
+  String get opinions_mutedTitle => 'Muted';
+
+  @override
+  String get opinions_noOneMuted => 'No one muted';
+
+  @override
+  String get opinions_noOneMutedSub => 'Mute someone from the menu on their opinion to stop seeing their posts in your feeds.';
+
+  @override
+  String opinions_mutedWhen(String mutedAt) {
+    return 'Muted $mutedAt';
+  }
+
+  @override
+  String get opinions_unmute => 'Unmute';
+
+  @override
+  String get opinions_unmuted => 'Unmuted. Their posts can appear again.';
+
+  @override
+  String get opinions_unmuteFailed => 'Could not unmute that person.';
+
+  @override
+  String get opinions_needPhonePost => 'Continue with phone number from Chat to post an opinion.';
+
+  @override
+  String get opinions_needPhoneQuote => 'Continue with phone number from Chat to quote opinions.';
+
+  @override
+  String opinions_postFailed(String e) {
+    return 'Failed to post: $e';
+  }
+
+  @override
+  String get opinions_post => 'Post';
+
+  @override
+  String get opinions_composeHint => 'What\'s on your mind?';
+
+  @override
+  String get opinions_shareHonestly => 'Share honestly';
+
+  @override
+  String get opinions_shareHonestlySub => 'Opinions are a public feed of honest thoughts about relationships and dating. Add tags so people going through the same thing can find it.';
+
+  @override
+  String get opinions_anonymous => 'Anonymous by design';
+
+  @override
+  String get opinions_anonymousSub => 'Others see only your handle and your relationship status at the time you post — never your name or photo. Keep details that could identify you or your partner out of it.';
+
+  @override
+  String get opinions_quotes => 'Quotes';
+
+  @override
+  String get opinions_engagement => 'Engagement';
+
+  @override
+  String get opinions_noQuotes => 'No quotes yet';
+
+  @override
+  String get opinions_noQuotesSub => 'When someone quotes this opinion to add their own thought, it shows up here.';
+
+  @override
+  String get opinions_noReposts => 'No reposts yet';
+
+  @override
+  String get opinions_noRepostsSub => 'When someone reposts this opinion, they show up here.';
+
+  @override
+  String get opinions_addTooltip => 'Add an opinion';
+
+  @override
+  String get opinions_tags => 'Tags';
+
+  @override
+  String get opinions_tabFollowing => 'Following';
+
+  @override
+  String get opinions_tabDiscover => 'Discover';
+
+  @override
+  String get opinions_quoteTitle => 'Quote opinion';
+
+  @override
+  String get opinions_quoteHint => 'Add your take…';
+
+  @override
+  String opinions_followingTag(String tag) {
+    return 'Following #$tag.';
+  }
+
+  @override
+  String get opinions_unfollowTagFailed => 'Could not unfollow that tag.';
+
+  @override
+  String get opinions_followTagFailed => 'Could not follow that tag.';
+
+  @override
+  String opinions_noTagged(String tag) {
+    return 'No opinions tagged #$tag';
+  }
+
+  @override
+  String get opinions_noTaggedSub => 'Tag an opinion with this when you post to start it off.';
+
+  @override
+  String get opinions_findByTag => 'Find opinions using a tag';
+
+  @override
+  String get opinions_noMatchingTag => 'No matching tag';
+
+  @override
+  String get opinions_noMatchingTagSub => 'Tags are a fixed list, so only these topics exist.';
+
+  @override
+  String get opinions_hidden => 'Hidden. You will not see this again.';
+
+  @override
+  String get opinions_hideFailed => 'Could not hide that.';
+
+  @override
+  String get opinions_muted => 'You won\'t see posts from this person anymore.';
+
+  @override
+  String get opinions_muteFailed => 'Could not mute that person.';
+
+  @override
+  String get opinions_unsaveFailed => 'Could not unsave that.';
+
+  @override
+  String get opinions_saveFailed => 'Could not save that.';
+
+  @override
+  String get opinions_repostOwn => 'You cannot repost your own opinion.';
+
+  @override
+  String get opinions_unrepostFailed => 'Could not undo that repost.';
+
+  @override
+  String get opinions_repostFailed => 'Could not repost that.';
+
+  @override
+  String get opinions_reactOwn => 'You cannot react to your own opinion.';
+
+  @override
+  String get opinions_someone => 'Someone';
+
+  @override
+  String get opinions_quotedGone => 'This opinion is no longer available';
+
+  @override
+  String opinions_followersSuffix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' followers',
+      one: ' follower',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opinions_commentsSuffix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' Comments',
+      one: ' Comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opinions_agoWeeks(int n) {
+    return '${n}w ago';
+  }
+
+  @override
+  String opinions_agoDays(int n) {
+    return '${n}d ago';
+  }
+
+  @override
+  String opinions_agoHours(int n) {
+    return '${n}h ago';
+  }
+
+  @override
+  String opinions_agoMinutes(int n) {
+    return '${n}m ago';
+  }
+
+  @override
+  String get opinions_justNow => 'just now';
+
+  @override
+  String get opinions_reasonRealPerson => 'Identifies a real person';
+
+  @override
+  String get opinions_reasonHarmful => 'Harmful or dangerous content';
+
+  @override
+  String get opinions_reasonExplicit => 'Explicit sexual content';
+
+  @override
+  String get opinions_reasonHate => 'Hate speech or discrimination';
+
+  @override
+  String get opinions_reasonSpam => 'Spam';
+
+  @override
+  String get opinions_reasonOther => 'Other';
 }

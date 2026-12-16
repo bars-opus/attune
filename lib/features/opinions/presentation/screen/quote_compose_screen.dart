@@ -54,7 +54,7 @@ class _QuoteComposeScreenState extends ConsumerState<QuoteComposeScreen> {
 
   String _getRemainingCharacters() {
     final remaining = maxContentLength - _controller.text.length;
-    return '$remaining characters remaining';
+    return AppLocalizations.of(context)!.opinions_charsLeft(remaining);
   }
 
   bool _isPostEnabled() {
@@ -67,7 +67,7 @@ class _QuoteComposeScreenState extends ConsumerState<QuoteComposeScreen> {
     // "Participation gate").
     if (ref.read(currentUserIdProvider) == null) {
       context.showInfoSnackbar(
-        'Continue with phone number from Chat to quote opinions.',
+        AppLocalizations.of(context)!.opinions_needPhoneQuote,
       );
       return;
     }
@@ -99,7 +99,7 @@ class _QuoteComposeScreenState extends ConsumerState<QuoteComposeScreen> {
       } else if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to post: $e')));
+        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.opinions_postFailed(e.toString()))));
       }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -121,7 +121,7 @@ class _QuoteComposeScreenState extends ConsumerState<QuoteComposeScreen> {
           backgroundColor: Colors.transparent,
           automaticallyImplyLeading: true,
           title: Text(
-            'Quote opinion',
+            AppLocalizations.of(context)!.opinions_quoteTitle,
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -132,7 +132,7 @@ class _QuoteComposeScreenState extends ConsumerState<QuoteComposeScreen> {
               Padding(
                 padding: EdgeInsets.only(right: Spacing.md.w),
                 child: AppButton(
-                  label: 'Post',
+                  label: AppLocalizations.of(context)!.opinions_post,
                   onPressed: _isPostEnabled() ? _postQuote : null,
                   size: ButtonSize.medium,
                   width: 90.w,
@@ -159,7 +159,7 @@ class _QuoteComposeScreenState extends ConsumerState<QuoteComposeScreen> {
               AppTextFormField(
                 controller: _controller,
                 focusNode: _focusNode,
-                hintText: 'Add your take…',
+                hintText: AppLocalizations.of(context)!.opinions_quoteHint,
                 maxLines: 6,
                 minLines: 3,
                 maxLength: maxContentLength,

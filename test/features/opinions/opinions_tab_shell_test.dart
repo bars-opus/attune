@@ -147,7 +147,7 @@ void main() {
   ) async {
     await _pumpTab(tester, userId: 'u1');
 
-    await tester.tap(find.byTooltip('add opinions'));
+    await tester.tap(find.byTooltip('Add an opinion'));
     await tester.pumpAndSettle();
 
     expect(find.byType(OpinionComposeScreen), findsOneWidget);

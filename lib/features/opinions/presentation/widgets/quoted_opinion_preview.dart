@@ -82,7 +82,7 @@ class QuotedOpinionPreview extends ConsumerWidget {
                   Gap(Spacing.xs.w),
                   Flexible(
                     child: Text(
-                      statusDisplay.isEmpty ? 'Someone' : statusDisplay,
+                      statusDisplay.isEmpty ? AppLocalizations.of(context)!.opinions_someone : statusDisplay,
                       style: textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -161,7 +161,7 @@ class _QuotedPreviewUnavailable extends StatelessWidget {
         Gap(Spacing.xs.w),
         Flexible(
           child: Text(
-            'This opinion is no longer available',
+            AppLocalizations.of(context)!.opinions_quotedGone,
             style: textTheme.bodySmall?.copyWith(
               fontStyle: FontStyle.italic,
               color: colorScheme.onSurface.withValues(alpha: 0.5),

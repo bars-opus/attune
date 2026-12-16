@@ -73,7 +73,7 @@ class _OpinionEngagementScreenState
 
     final tabs = [
       AppTabItem(
-        label: 'Quotes',
+        label: AppLocalizations.of(context)!.opinions_quotes,
         icon: Icons.format_quote_outlined,
         content: NotificationListener<ScrollNotification>(
           onNotification: _handleQuoteScroll,
@@ -94,7 +94,7 @@ class _OpinionEngagementScreenState
         ),
       ),
       AppTabItem(
-        label: 'Reposts',
+        label: AppLocalizations.of(context)!.opinions_tabReposts,
         icon: Icons.repeat,
         content: NotificationListener<ScrollNotification>(
           onNotification: _handleRepostScroll,
@@ -122,7 +122,7 @@ class _OpinionEngagementScreenState
         automaticallyImplyLeading: true,
         backgroundColor: Colors.transparent,
         title: Text(
-          'Engagement',
+          AppLocalizations.of(context)!.opinions_engagement,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -142,10 +142,9 @@ class _OpinionEngagementScreenState
     if (quotes.isEmpty) {
       return _emptyState(
         icon: Icons.format_quote_outlined,
-        title: 'No quotes yet',
+        title: AppLocalizations.of(context)!.opinions_noQuotes,
         subtitle:
-            'When someone quotes this opinion to add their own thought, it '
-            'shows up here.',
+            AppLocalizations.of(context)!.opinions_noQuotesSub,
       );
     }
 
@@ -193,8 +192,8 @@ class _OpinionEngagementScreenState
     if (reposts.isEmpty) {
       return _emptyState(
         icon: Icons.repeat,
-        title: 'No reposts yet',
-        subtitle: 'When someone reposts this opinion, they show up here.',
+        title: AppLocalizations.of(context)!.opinions_noReposts,
+        subtitle: AppLocalizations.of(context)!.opinions_noRepostsSub,
       );
     }
 

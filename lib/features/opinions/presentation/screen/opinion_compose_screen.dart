@@ -76,7 +76,7 @@ class _OpinionComposeScreenState extends ConsumerState<OpinionComposeScreen> {
     if (!_isPostEnabled()) return;
     if (ref.read(currentUserIdProvider) == null) {
       context.showInfoSnackbar(
-        'Continue with phone number from Chat to post an opinion.',
+        AppLocalizations.of(context)!.opinions_needPhonePost,
       );
       return;
     }
@@ -115,7 +115,7 @@ class _OpinionComposeScreenState extends ConsumerState<OpinionComposeScreen> {
       } else if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to post: $e')));
+        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.opinions_postFailed(e.toString()))));
       }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -167,7 +167,7 @@ class _OpinionComposeScreenState extends ConsumerState<OpinionComposeScreen> {
                     child: AppButton(
                       elevation: 0,
                       animateButton: false,
-                      label: 'Post',
+                      label: AppLocalizations.of(context)!.opinions_post,
                       isLoading: _isSubmitting,
                       onPressed: _isPostEnabled() ? _postOpinion : null,
                       textColor: colorScheme.surface,
@@ -187,7 +187,7 @@ class _OpinionComposeScreenState extends ConsumerState<OpinionComposeScreen> {
             AppTextFormField(
               controller: _controller,
               focusNode: _focusNode,
-              hintText: "What's on your mind?",
+              hintText: AppLocalizations.of(context)!.opinions_composeHint,
               maxLines: 12,
               minLines: 5,
               maxLength: maxContentLength,
@@ -230,9 +230,9 @@ class _OpinionComposeScreenState extends ConsumerState<OpinionComposeScreen> {
             Gap(Spacing.md.h),
 
             SemanticContainerWidget(
-              title: 'Share honestly',
+              title: AppLocalizations.of(context)!.opinions_shareHonestly,
               content:
-                  'Opinions are a public feed of honest thoughts about relationships and dating. Add tags so people going through the same thing can find it.',
+                  AppLocalizations.of(context)!.opinions_shareHonestlySub,
               icon: Icons.chat_bubble_outline,
               backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
               borderColor: colorScheme.primary,
@@ -241,9 +241,9 @@ class _OpinionComposeScreenState extends ConsumerState<OpinionComposeScreen> {
             ),
             Gap(Spacing.md.h),
             SemanticContainerWidget(
-              title: 'Anonymous by design',
+              title: AppLocalizations.of(context)!.opinions_anonymous,
               content:
-                  'Others see only your handle and your relationship status at the time you post — never your name or photo. Keep details that could identify you or your partner out of it.',
+                  AppLocalizations.of(context)!.opinions_anonymousSub,
               icon: Icons.privacy_tip_outlined,
               backgroundColor: colorScheme.warning.withValues(alpha: 0.1),
               borderColor: colorScheme.warning,

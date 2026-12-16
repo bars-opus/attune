@@ -44,7 +44,7 @@ class _TagSearchScreenState extends ConsumerState<TagSearchScreen> {
           automaticallyImplyLeading: false,
           centerTitle: false,
           backgroundColor: Colors.transparent,
-          title: BottomSheetHeader(title: 'Tags'),
+          title: BottomSheetHeader(title: AppLocalizations.of(context)!.opinions_tags),
         ),
         body: Column(
           children: [
@@ -54,7 +54,7 @@ class _TagSearchScreenState extends ConsumerState<TagSearchScreen> {
               // focusNode: _searchFocusNode,
               autofocus: false,
 
-              hintText: 'Find opinions using a tag',
+              hintText: AppLocalizations.of(context)!.opinions_findByTag,
               showClearButton: true,
               onChanged: (value) => setState(() => _query = value),
             ),
@@ -74,12 +74,12 @@ class _TagSearchScreenState extends ConsumerState<TagSearchScreen> {
                           ];
 
                   if (filtered.isEmpty) {
-                    return const Center(
+                    return Center(
                       child: EmptyStateWidget(
                         icon: Icons.sell_outlined,
-                        title: 'No matching tag',
+                        title: AppLocalizations.of(context)!.opinions_noMatchingTag,
                         subtitle:
-                            'Tags are a fixed list, so only these topics exist.',
+                            AppLocalizations.of(context)!.opinions_noMatchingTagSub,
                       ),
                     );
                   }
