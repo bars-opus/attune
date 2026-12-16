@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Subscriptions phase 3, Task 7: the manual's Plans topic shows only while
 // subscriptions_enabled is on; Pulse and the Reflection Journal each say
 // what Plus adds there, under the same flag.
@@ -19,8 +20,7 @@ Future<BuildContext> _context(WidgetTester tester, Set<String> flags) async {
       overrides: [
         documentationFlagsProvider.overrideWith((ref) async => flags),
       ],
-      child: MaterialApp(
-        home: Consumer(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Consumer(
           builder: (c, ref, _) {
             ref.watch(documentationFlagsProvider);
             context = c;

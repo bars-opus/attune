@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Pool plan Task 30: the Pool topic is listed with the games, says how to
 // aim, pull and spin, gives every foul in the game's own sentences
 // (PoolStrings), says a pause ends the game, and its numbers are the ones
@@ -15,8 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 Future<BuildContext> _context(WidgetTester tester) async {
   late BuildContext context;
   await tester.pumpWidget(
-    MaterialApp(
-      home: Builder(
+    MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,       home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();

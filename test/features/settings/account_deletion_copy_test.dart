@@ -1,3 +1,4 @@
+import '../../helpers/manual_text.dart';
 // Spec 3b (R3b-7; 05 D.3 #1): the delete-account confirm and the manual say
 // what deletion actually does to a shared space.
 import 'dart:io';
@@ -17,7 +18,7 @@ void main() {
   });
 
   test('the manual explains deletion and the 12-month rule', () {
-    final src = File('lib/app/documentations/user_manual/data/about_attune_docs.dart').readAsStringSync();
+    final src = manualSource('lib/app/documentations/user_manual/data/about_attune_docs.dart');
     expect(src, contains("id: 'faq_about_delete_account'"));
     expect(src, contains('What happens to my data if I delete my account?'));
     expect(src, contains('12 months after it closes'));

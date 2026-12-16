@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W2 (§2.1, §4.10, R7): Healing never decides when someone can
 // date. A finished journey shows no Dating outcome, the repository and the
 // model know no Dating status, and the manual says the same.
@@ -91,7 +92,7 @@ void main() {
   testWidgets('the manual never says Healing gates Dating', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Builder(
           builder: (c) {
             context = c;
@@ -126,7 +127,7 @@ void main() {
   testWidgets('Healing\'s own topic and FAQ say it never decides', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Builder(
           builder: (c) {
             context = c;
@@ -148,7 +149,7 @@ void main() {
   testWidgets('Dating\'s own topic says Healing never decides', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Builder(
           builder: (c) {
             context = c;

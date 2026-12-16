@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W7 final client fix (final-client-review.md): the app's items.
 // I-1 a P0 card report always takes the card away, whatever "Also block"
 // did, and its not-blocked line promises no retry; I-2 Pause Dating on the
@@ -618,12 +619,12 @@ void main() {
   ) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     final report =
         DatingModeDocs()

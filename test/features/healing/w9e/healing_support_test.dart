@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 1 W9e (spec 8 W9e, 6.6, 2.2, 2.3; owner approval O2): when Healing's
 // crisis check answers support_offered, the stage shows W9c's card instead
 // of any AI text and saves nothing; "See support" opens Support; "Not now"
@@ -368,7 +369,7 @@ void main() {
         overrides: [
           documentationFlagsProvider.overrideWith((ref) async => <String>{}),
         ],
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Consumer(
             builder: (c, ref, _) {
               ref.watch(documentationFlagsProvider);

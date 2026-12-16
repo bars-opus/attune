@@ -1314,7 +1314,7 @@ void main() {
     testWidgets('H: the manual says what W4b built', (t) async {
       late BuildContext context;
       await t.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Builder(
             builder: (c) {
               context = c;

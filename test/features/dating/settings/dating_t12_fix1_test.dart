@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W3c Task 12, fix round 1: I-1 "Pause instead" only where a pause
 // can happen, and the paused line only for a paused answer; I-2 a
 // restricted, held or age-review home (or an unknown one) never reads "set
@@ -231,12 +232,12 @@ void main() {
   ) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     final docs = DatingModeDocs();
     String content(String id) =>

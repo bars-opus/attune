@@ -1518,7 +1518,7 @@ void main() {
     testWidgets('G (carry 4): the manual says what W4a built', (t) async {
       late BuildContext context;
       await t.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Builder(
             builder: (c) {
               context = c;
@@ -2510,7 +2510,7 @@ void main() {
         'video or a person', (t) async {
       late BuildContext context;
       await t.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Builder(
             builder: (c) {
               context = c;

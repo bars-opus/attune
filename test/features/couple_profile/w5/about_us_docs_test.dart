@@ -1,8 +1,9 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 1 W5 (§5.2 user manual): the About us topic is listed only while
 // flow_signin_v2, flow_paths_v2, flow_couples_v2 and couple_profile are on.
 import 'package:attune/app/documentations/user_manual/data/about_us_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -31,12 +32,12 @@ void main() {
   ) async {
     late BuildContext context;
     await tester.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     final docs = AboutUsDocs();
     final strings = <String>[

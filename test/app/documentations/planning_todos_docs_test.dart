@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Planning to-dos plan 2026-12-03, Task 12: the manual explains To-dos and
 // reminders, after "Building a plan", and the Planning topic never says
 // "you both" / "both of you".
@@ -9,8 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 Future<BuildContext> _context(WidgetTester tester) async {
   late BuildContext context;
   await tester.pumpWidget(
-    MaterialApp(
-      home: Builder(
+    MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,       home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();

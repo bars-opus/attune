@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // The manual's "Your stories" item says, in plain words, what sealing your
 // side means for downloading them (stories final review M6): a sealed
 // chapter drops out of Download my data at once
@@ -14,8 +15,7 @@ void main() {
   ) async {
     late BuildContext context;
     await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Builder(
           builder: (c) {
             context = c;
             return const SizedBox();

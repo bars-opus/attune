@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // The guides list's sections (2026-11-26): a closed section shows only its
 // heading (nothing for a screen reader either), opens and closes on a tap,
 // and a search opens every section with a match.
@@ -18,8 +19,7 @@ Future<void> _pump(WidgetTester tester) async {
       overrides: [documentationFlagsProvider.overrideWith((ref) async => const <String>{})],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(
-          theme: AppTheme.lightTheme,
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,           theme: AppTheme.lightTheme,
           home: const Scaffold(body: DocumentationList()),
         ),
       ),

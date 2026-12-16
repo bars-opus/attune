@@ -1,3 +1,4 @@
+import '../../helpers/manual_text.dart';
 // Spec 3c (R3c-5): Download my data is always in Settings -> Account, on the
 // ended card, and named before anyone seals their side.
 import 'dart:io';
@@ -40,9 +41,7 @@ void main() {
   });
 
   test('the manual says what a download holds and what it never does', () {
-    final src = _read(
-      'lib/app/documentations/user_manual/data/about_attune_docs.dart',
-    );
+    final src = manualSource('lib/app/documentations/user_manual/data/about_attune_docs.dart');
     expect(src, contains("id: 'faq_about_download_data'"));
     expect(src, contains('Can I download my data?'));
     // Insights and readouts are included; the copy must not say otherwise

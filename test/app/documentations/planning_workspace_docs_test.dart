@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Planning workspace Round 1, Task 13: the manual describes item details,
 // Ask, hearts, reminders and the activity switch only while
 // planning_workspace_r1 (and, for the switch, planning_activity_push) is on.
@@ -15,8 +16,7 @@ Future<List<String>> _contentIds(WidgetTester tester, Set<String> flags) async {
       overrides: [
         documentationFlagsProvider.overrideWith((ref) async => flags),
       ],
-      child: MaterialApp(
-        home: Consumer(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Consumer(
           builder: (c, ref, _) {
             ref.watch(documentationFlagsProvider);
             context = c;

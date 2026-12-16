@@ -1,15 +1,21 @@
 // Date nights v2: the manual's Date ideas topic covers links, Plan this
 // date's question, Last time, Memories, the Idea link and the in-app nudge.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('Date ideas explains the v2 changes', () {
-    final src = File('lib/app/documentations/user_manual/data/planning_docs.dart').readAsStringSync();
+    final arb = jsonDecode(File('lib/i10n/app_en.arb').readAsStringSync())
+        as Map<String, dynamic>;
+    final src = [
+      for (final e in arb.entries)
+        if (e.key.startsWith('manual_planning') && e.value is String) e.value,
+    ].join('\n');
     for (final s in [
       '**A link on an idea:**',
-      "When\\'s the date?",
+      "When's the date?",
       '**Last time:**',
       'What we loved and Memories',
       'an Idea link',

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W5 final fix wave (final-client-review.md), "Never introduce me":
 // Remove's confirm names the row it removes, with a no-name form (M-3, T9
 // N-1); a number of a possible length for its country is taken even when
@@ -183,12 +184,12 @@ void main() {
       'person\'s introduction is taken away', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     String content(String id) =>
         DatingModeDocs()

@@ -4,6 +4,7 @@
 // wording (Spec 8): the first pause message, the reply, the repair
 // phrases, the needs; never a [DRAFT] text.
 import 'package:attune/app/documentations/user_manual/data/hard_moment_docs.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/conflict_toolkit/data/toolkit_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,11 +14,15 @@ void main() {
 
   Future<void> grab(WidgetTester tester) async {
     await tester.pumpWidget(
-      Builder(
-        builder: (c) {
-          ctx = c;
-          return const SizedBox();
-        },
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (c) {
+            ctx = c;
+            return const SizedBox();
+          },
+        ),
       ),
     );
   }

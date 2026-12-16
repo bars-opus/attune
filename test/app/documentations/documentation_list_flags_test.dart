@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // The manual's topic list shows a topic for a switched-off feature only
 // once its flags are on.
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
@@ -22,8 +23,7 @@ Future<void> _pump(WidgetTester tester, Set<String> flags) async {
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
-              theme: AppTheme.lightTheme,
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,               theme: AppTheme.lightTheme,
               // Every section open, so each topic can be looked for.
               home: Scaffold(
                 body: DocumentationList(initiallyOpen: DocumentationGroup.values.toSet()),

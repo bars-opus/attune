@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Owner 2026-12-16: the personal (Reflection) journal and the couples
 // journal each open on their own intro first, as Healing does: what the
 // journal is, then its guide and its FAQs, then the journal (and its own
@@ -13,7 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Widget _app(Widget child) => MaterialApp(
+Widget _app(Widget child) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
   home: ScreenUtilInit(
     designSize: const Size(390, 844),
     builder: (_, __) => child,
@@ -70,10 +71,23 @@ void main() {
     });
   }
 
-  test('the couples journal has its important FAQs', () {
+  testWidgets('the couples journal has its important FAQs', (tester) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
     final questions =
         CouplesJournalDocs()
-            .getFAQs(_FakeContext())
+            .getFAQs(context)
             .map((f) => f.question)
             .toList();
     expect(questions, contains('Can either of us change or delete things?'));

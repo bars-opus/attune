@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W8b (§3.2 D13, §3.12, §6.7, §7.4 icon widget test, §7.7; A-11;
 // R-80): the plain app icon for everyone. The channel maps the phone's
 // answer and never throws; the page shows the icon on the home screen,
@@ -347,12 +348,12 @@ void main() {
       'trip note only on its own page, never on Me', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     String content(String id) =>
         DatingModeDocs()

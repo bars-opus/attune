@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Streaks have their own manual page, listed only while streak capture is
 // on, and it says what a person needs to trust them: view once, the
 // replay setting, the 30-minute window, and a failed send.
@@ -25,8 +26,7 @@ void main() {
   ) async {
     late BuildContext context;
     await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Builder(
           builder: (c) {
             context = c;
             return const SizedBox();

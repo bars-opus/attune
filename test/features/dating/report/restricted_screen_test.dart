@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W7a Task 4 (§3.1, §3.7, §3.15 Restricted, hold, appeal; §6.3;
 // R-43, R-56; D8): the restricted screen at /dating/restricted: the
 // category first in the person's own words, each type's copy, Appeal once
@@ -332,12 +333,12 @@ void main() {
       'and restrictions', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     String content(String id) =>
         DatingModeDocs()
