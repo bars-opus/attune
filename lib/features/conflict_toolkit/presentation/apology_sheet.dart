@@ -40,6 +40,7 @@ class _ApologySheetState extends State<ApologySheet> {
   }
 
   String? get _text => assembleApology(
+    AppLocalizations.of(context)!,
     did: _did.text,
     cost: _cost.text,
     repair: _repair.text,
@@ -87,29 +88,32 @@ class _ApologySheetState extends State<ApologySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ToolkitSheetTitle(title: 'Help me apologise'),
-            _field(_did, 'apology-did', 'What I did', "I'm sorry I "),
-            _field(_cost, 'apology-cost', 'What it cost you', 'I know that '),
+            ToolkitSheetTitle(title: AppLocalizations.of(context)!.toolkit_hm_apologise),
+            _field(_did, 'apology-did', AppLocalizations.of(context)!.toolkit_apology_whatDid, AppLocalizations.of(context)!.toolkit_apology_didPrefix),
+            _field(_cost, 'apology-cost', AppLocalizations.of(context)!.toolkit_apology_whatCost, AppLocalizations.of(context)!.toolkit_apology_costPrefix),
             _field(
               _repair,
               'apology-repair',
-              "What I'll do to repair it",
-              "To make it right, I'll ",
+              AppLocalizations.of(context)!.toolkit_apology_whatRepair,
+              AppLocalizations.of(context)!.toolkit_apology_repairPrefix,
             ),
             _field(
               _different,
               'apology-different',
-              "One thing I'll do differently",
-              "Next time, I'll ",
+              AppLocalizations.of(context)!.toolkit_apology_whatDifferent,
+              AppLocalizations.of(context)!.toolkit_apology_differentPrefix,
             ),
             Gap(Spacing.sm.h),
             Text(
-              kApologyLine,
+              apologyLine(AppLocalizations.of(context)!),
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             if (_asksForgiveness) ...[
               Gap(Spacing.xs.h),
-              Text(kNoForgivenessNote, style: text.bodySmall),
+              Text(
+                noForgivenessNote(AppLocalizations.of(context)!),
+                style: text.bodySmall,
+              ),
             ],
             if (preview != null) ...[
               Gap(Spacing.md.h),
@@ -121,7 +125,7 @@ class _ApologySheetState extends State<ApologySheet> {
                   preview == null
                       ? null
                       : () => Navigator.pop(context, preview),
-              child: const Text('Add to message'),
+              child: Text(AppLocalizations.of(context)!.toolkit_addToMessage),
             ),
           ],
         ),

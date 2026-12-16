@@ -15,35 +15,38 @@ Future<HardMomentAction?> showHardMomentSheet(BuildContext context) =>
 class HardMomentSheet extends StatelessWidget {
   const HardMomentSheet({super.key});
 
-  static const _rows = [
+  static List<(HardMomentAction, String, String, IconData)> _rows(
+    AppLocalizations l,
+  ) => [
     (
       HardMomentAction.pause,
-      'Take a pause',
-      'Step back, with a time to return',
+      l.toolkit_hm_pause,
+      l.toolkit_hm_pauseSub,
       Icons.self_improvement_outlined,
     ),
     (
       HardMomentAction.repair,
-      'Repair',
-      'A short line to soften things',
+      l.toolkit_hm_repair,
+      l.toolkit_hm_repairSub,
       Icons.healing_outlined,
     ),
     (
       HardMomentAction.apology,
-      'Help me apologise',
-      'In your own words',
+      l.toolkit_hm_apologise,
+      l.toolkit_hm_apologiseSub,
       Icons.edit_note_outlined,
     ),
     (
       HardMomentAction.start,
-      'Start a conversation',
-      'What happened, how it felt, what you need',
+      l.toolkit_hm_start,
+      l.toolkit_hm_startSub,
       Icons.forum_outlined,
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final rows = _rows(AppLocalizations.of(context)!);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.all(Spacing.lg.w),
@@ -52,10 +55,8 @@ class HardMomentSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ToolkitSheetTitle(
-              title: 'In a hard moment',
-              subtitle:
-                  'Each one only fills your message text field. Nothing '
-                  'sends by itself.',
+              title: AppLocalizations.of(context)!.toolkit_hm_title,
+              subtitle: AppLocalizations.of(context)!.toolkit_hm_subtitle,
               // What a hard moment is, with real situations and the
               // phrases in use (owner 2026-12-16).
               onReadMore:
@@ -81,14 +82,14 @@ class HardMomentSheet extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final (i, (action, title, subtitle, icon))
-                      in _rows.indexed)
+                      in rows.indexed)
                     InfoRowWidget(
                       title: title,
                       subtitle: subtitle,
                       icon: icon,
                       showAvatar: false,
                       onTap: () => Navigator.pop(context, action),
-                      showDivider: i < _rows.length - 1,
+                      showDivider: i < rows.length - 1,
                       titleMaxLines: 2,
                       subTitleMaxLines: 3,
                     ),

@@ -32,6 +32,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../helpers/tap_in_reach.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 class _FakePauseService extends PauseService {
   final replies = <String>[];
@@ -141,7 +146,7 @@ void main() {
 
   group('fixed words', () {
     test('the six repair phrases, verbatim (Part C)', () {
-      expect(kRepairPhrases, const [
+      expect(repairPhrases(_l10n), const [
         'Can we start over?',
         'I see my part in this.',
         'That came out wrong.',
@@ -176,7 +181,7 @@ void main() {
     });
 
     test('the apology line, verbatim', () {
-      expect(kApologyLine, "A promise isn't a repair; an action is.");
+      expect(apologyLine(_l10n), "A promise isn't a repair; an action is.");
     });
 
     test('the toolkit shows only when both flags are on (I5)', () {
@@ -191,6 +196,7 @@ void main() {
       'an apology in the person\'s own words, never asking for anything',
       () {
         final text = assembleApology(
+_l10n,
           did: 'snapped at you about the dishes.',
           cost: 'left you doing it all',
           repair: 'do them tonight',
@@ -202,8 +208,8 @@ void main() {
           "doing it all. To make it right, I'll do them tonight. Next time, "
           "I'll take a breath before I answer.",
         );
-        expect(assembleApology(did: '  '), isNull);
-        expect(assembleApology(did: 'was late'), "I'm sorry I was late.");
+        expect(assembleApology(_l10n, did: '  '), isNull);
+        expect(assembleApology(_l10n, did: 'was late'), "I'm sorry I was late.");
         expect(text!.toLowerCase().contains('forgive'), isFalse);
       },
     );
@@ -211,6 +217,7 @@ void main() {
     test('a conversation start with the seventh need', () {
       expect(
         assembleConversationStart(
+_l10n,
           observation: 'plans change at the last minute',
           feeling: 'unsettled',
           need: 'communal_obligation',
@@ -219,8 +226,8 @@ void main() {
         'When plans change at the last minute, I feel unsettled. I need to '
         'honour my family and community. Would you tell me a day ahead?',
       );
-      expect(kConversationNeeds.length, 7);
-      expect(assembleConversationStart(observation: 'x', feeling: ''), isNull);
+      expect(conversationNeeds(_l10n).length, 7);
+      expect(assembleConversationStart(_l10n, observation: 'x', feeling: ''), isNull);
     });
   });
 
@@ -338,7 +345,7 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
-                (_, __) => MaterialApp(
+                (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                   builder:
                       (context, child) => MediaQuery(
                         data: MediaQuery.of(
@@ -353,7 +360,7 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      for (final phrase in kRepairPhrases) {
+      for (final phrase in repairPhrases(_l10n)) {
         final paragraph = tester.renderObject<RenderParagraph>(
           find.text(phrase),
         );
@@ -380,7 +387,7 @@ void main() {
         await tester.pumpWidget(_app(_Opener(showApologySheet, result)));
         await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
-        expect(find.text(kApologyLine), findsOneWidget);
+        expect(find.text(apologyLine(_l10n)), findsOneWidget);
         await tester.enterText(
           find.byKey(const Key('apology-did')),
           'forgot your exam',
@@ -403,7 +410,7 @@ void main() {
         'lied, please forgive me',
       );
       await tester.pump();
-      expect(find.text(kNoForgivenessNote), findsOneWidget);
+      expect(find.text(noForgivenessNote(_l10n)), findsOneWidget);
     });
 
     testWidgets('the conversation start offers the seven needs', (
@@ -416,7 +423,7 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      for (final label in kConversationNeeds.values) {
+      for (final label in conversationNeeds(_l10n).values) {
         expect(find.text(label), findsOneWidget);
       }
       await tester.enterText(
@@ -424,7 +431,7 @@ void main() {
         'we rush mornings',
       );
       await tester.enterText(find.byKey(const Key('start-feeling')), 'tense');
-      await tester.tap(find.text(kConversationNeeds['rest']!));
+      await tester.tap(find.text(conversationNeeds(_l10n)['rest']!));
       await tester.pump();
       await tester.tap(find.text('Add to message'));
       await tester.pumpAndSettle();
@@ -559,7 +566,7 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
-                (_, __) => MaterialApp(
+                (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                   home: Scaffold(
                     body: PauseTimerCard(
                       relationshipId: 'r1',
@@ -571,15 +578,15 @@ void main() {
         ),
       );
       expect(find.text('Back in about 30 min'), findsOneWidget);
-      expect(find.text(kSelfSoothingCopy), findsOneWidget);
+      expect(find.text(selfSoothingCopy(_l10n)), findsOneWidget);
       now = now.add(const Duration(minutes: 31));
       await tester.pump(const Duration(seconds: 31));
-      expect(find.text(kReturnPrompt), findsOneWidget);
+      expect(find.text(returnPrompt(_l10n)), findsOneWidget);
       await tester.tap(find.text('Start a conversation'));
       await tester.pump();
       expect(started, isTrue);
       expect(container.read(pauseTimerProvider('r1')), isNull);
-      expect(find.text(kReturnPrompt), findsNothing);
+      expect(find.text(returnPrompt(_l10n)), findsNothing);
     });
   });
 

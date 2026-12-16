@@ -32,7 +32,7 @@ class _PauseReplyChipState extends ConsumerState<PauseReplyChip> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't send it. Try again.")),
+          SnackBar(content: Text(AppLocalizations.of(context)!.toolkit_sendFailed)),
         );
       }
     } finally {

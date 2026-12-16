@@ -41,7 +41,7 @@ class _PauseSheetState extends State<PauseSheet> {
       if (mounted) {
         setState(() => _sending = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't send it. Try again.")),
+          SnackBar(content: Text(AppLocalizations.of(context)!.toolkit_sendFailed)),
         );
       }
     }
@@ -57,8 +57,8 @@ class _PauseSheetState extends State<PauseSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ToolkitSheetTitle(
-              title: 'Take a pause',
-              subtitle: 'Only you see the timer.',
+              title: AppLocalizations.of(context)!.toolkit_pauseTitle,
+              subtitle: AppLocalizations.of(context)!.toolkit_pauseSubtitle,
               // What a pause is for and how it works (owner 2026-12-16).
               onReadMore:
                   () => BottomSheetUtils.showDocumentationBottomSheet<void>(
@@ -75,7 +75,7 @@ class _PauseSheetState extends State<PauseSheet> {
             Gap(Spacing.md.h),
             FilledButton(
               onPressed: _sending ? null : _send,
-              child: const Text('Send'),
+              child: Text(AppLocalizations.of(context)!.toolkit_send),
             ),
           ],
         ),

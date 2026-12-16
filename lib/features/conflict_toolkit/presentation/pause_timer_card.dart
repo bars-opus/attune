@@ -73,13 +73,15 @@ class _PauseTimerCardState extends ConsumerState<PauseTimerCard> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              running ? 'Back in about $minutes min' : kReturnPrompt,
+              running
+                  ? AppLocalizations.of(context)!.toolkit_backIn(minutes)
+                  : returnPrompt(AppLocalizations.of(context)!),
               style: text.titleSmall,
             ),
             Gap(Spacing.xs.h),
             if (running)
               Text(
-                kSelfSoothingCopy,
+                selfSoothingCopy(AppLocalizations.of(context)!),
                 style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
             Gap(Spacing.xs.h),
@@ -92,11 +94,11 @@ class _PauseTimerCardState extends ConsumerState<PauseTimerCard> {
                       _timer.clear();
                       widget.onStartConversation();
                     },
-                    child: const Text('Start a conversation'),
+                    child: Text(AppLocalizations.of(context)!.toolkit_hm_start),
                   ),
                 TextButton(
                   onPressed: _timer.clear,
-                  child: Text(running ? 'End now' : 'Not now'),
+                  child: Text(running ? AppLocalizations.of(context)!.toolkit_endNow : AppLocalizations.of(context)!.toolkit_notNow),
                 ),
               ],
             ),

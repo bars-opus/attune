@@ -2,6 +2,7 @@ import 'package:attune/core/widgets/line_with_read_more.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/features/safety/presentation/outside_perspective_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Every toolkit tool's overflow carries the outside-perspective card
 /// (research 06 B10; plan review I17).
@@ -14,7 +15,7 @@ class ToolkitOverflowButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GlassMenuButton<int>(
-    tooltip: 'More',
+    tooltip: AppLocalizations.of(context)!.toolkit_more,
     circleIcon: circle ? Icons.more_vert : null,
     icon: circle ? null : Icon(Icons.more_vert, color: IconTheme.of(context).color),
     onSelected:
@@ -24,8 +25,8 @@ class ToolkitOverflowButton extends StatelessWidget {
           ),
         ),
     itemBuilder:
-        (_) => const [
-          GlassMenuItem(value: 0, label: 'A trained outside perspective'),
+        (_) => [
+          GlassMenuItem(value: 0, label: AppLocalizations.of(context)!.toolkit_outsidePerspective),
         ],
   );
 }

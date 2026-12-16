@@ -6488,4 +6488,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verdict_unavailableBody => 'Try again later.';
+
+  @override
+  String get toolkit_repair1 => 'Can we start over?';
+
+  @override
+  String get toolkit_repair2 => 'I see my part in this.';
+
+  @override
+  String get toolkit_repair3 => 'That came out wrong.';
+
+  @override
+  String get toolkit_repair4 => 'I\'m on your side, even now.';
+
+  @override
+  String get toolkit_repair5 => 'Can we slow down?';
+
+  @override
+  String get toolkit_repair6 => 'I need a minute, then I\'m back.';
+
+  @override
+  String get toolkit_apologyLine => 'A promise isn\'t a repair; an action is.';
+
+  @override
+  String get toolkit_noForgivenessNote => 'An apology doesn\'t need to ask for anything back.';
+
+  @override
+  String get toolkit_selfSoothing => '[DRAFT] Do something absorbing: a walk, music, a shower. Try not to rehearse the argument.';
+
+  @override
+  String get toolkit_returnPrompt => 'Time to check back in';
+
+  @override
+  String toolkit_backIn(int minutes) {
+    return 'Back in about $minutes min';
+  }
+
+  @override
+  String get toolkit_need_respect => 'to feel respected';
+
+  @override
+  String get toolkit_need_fairness => 'things to feel fair';
+
+  @override
+  String get toolkit_need_affection => 'to feel cared for';
+
+  @override
+  String get toolkit_need_security => 'to feel safe with you';
+
+  @override
+  String get toolkit_need_autonomy => 'some space';
+
+  @override
+  String get toolkit_need_rest => 'some rest';
+
+  @override
+  String get toolkit_need_communal_obligation => 'to honour my family and community';
+
+  @override
+  String toolkit_apology_did(String did) {
+    return 'I\'m sorry I $did.';
+  }
+
+  @override
+  String toolkit_apology_cost(String cost) {
+    return 'I know that $cost.';
+  }
+
+  @override
+  String toolkit_apology_repair(String repair) {
+    return 'To make it right, I\'ll $repair.';
+  }
+
+  @override
+  String toolkit_apology_different(String different) {
+    return 'Next time, I\'ll $different.';
+  }
+
+  @override
+  String toolkit_start_feeling(String observation, String feeling) {
+    return 'When $observation, I feel $feeling.';
+  }
+
+  @override
+  String toolkit_start_need(String need) {
+    return 'I need $need.';
+  }
+
+  @override
+  String toolkit_start_request(String request) {
+    return 'Would you $request?';
+  }
+
+  @override
+  String get toolkit_hm_title => 'In a hard moment';
+
+  @override
+  String get toolkit_hm_subtitle => 'Each one only fills your message text field. Nothing sends by itself.';
+
+  @override
+  String get toolkit_hm_pause => 'Take a pause';
+
+  @override
+  String get toolkit_hm_pauseSub => 'Step back, with a time to return';
+
+  @override
+  String get toolkit_hm_repair => 'Repair';
+
+  @override
+  String get toolkit_hm_repairSub => 'A short line to soften things';
+
+  @override
+  String get toolkit_hm_apologise => 'Help me apologise';
+
+  @override
+  String get toolkit_hm_apologiseSub => 'In your own words';
+
+  @override
+  String get toolkit_hm_start => 'Start a conversation';
+
+  @override
+  String get toolkit_hm_startSub => 'What happened, how it felt, what you need';
+
+  @override
+  String get toolkit_sendFailed => 'Couldn\'t send it. Try again.';
+
+  @override
+  String get toolkit_pauseTitle => 'Take a pause';
+
+  @override
+  String get toolkit_pauseSubtitle => 'Only you see the timer.';
+
+  @override
+  String get toolkit_send => 'Send';
+
+  @override
+  String get toolkit_endNow => 'End now';
+
+  @override
+  String get toolkit_notNow => 'Not now';
+
+  @override
+  String get toolkit_start_subtitle => 'What happened, not who they are.';
+
+  @override
+  String get toolkit_start_whatHappened => 'What happened';
+
+  @override
+  String get toolkit_start_howFelt => 'How it felt';
+
+  @override
+  String get toolkit_start_whatNeed => 'What I need';
+
+  @override
+  String get toolkit_start_whatAsking => 'What I am asking';
+
+  @override
+  String get toolkit_addToMessage => 'Add to message';
+
+  @override
+  String get toolkit_apology_whatDid => 'What I did';
+
+  @override
+  String get toolkit_apology_whatCost => 'What it cost you';
+
+  @override
+  String get toolkit_apology_whatRepair => 'What I\'ll do to repair it';
+
+  @override
+  String get toolkit_apology_whatDifferent => 'One thing I\'ll do differently';
+
+  @override
+  String get toolkit_more => 'More';
+
+  @override
+  String get toolkit_outsidePerspective => 'A trained outside perspective';
+
+  @override
+  String get toolkit_start_whenPrefix => 'When ';
+
+  @override
+  String get toolkit_start_feelPrefix => 'I feel ';
+
+  @override
+  String get toolkit_start_wouldYouPrefix => 'Would you ';
+
+  @override
+  String get toolkit_apology_didPrefix => 'I\'m sorry I ';
+
+  @override
+  String get toolkit_apology_costPrefix => 'I know that ';
+
+  @override
+  String get toolkit_apology_repairPrefix => 'To make it right, I\'ll ';
+
+  @override
+  String get toolkit_apology_differentPrefix => 'Next time, I\'ll ';
 }

@@ -11958,6 +11958,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again later.'**
   String get verdict_unavailableBody;
+
+  /// SAFETY (Spec 8 Part C, verbatim): repair phrase on the Repair sheet; tapping it fills the person's message field. Does not send.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we start over?'**
+  String get toolkit_repair1;
+
+  /// SAFETY (Spec 8 Part C, verbatim): repair phrase on the Repair sheet; fills the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'I see my part in this.'**
+  String get toolkit_repair2;
+
+  /// SAFETY (Spec 8 Part C, verbatim): repair phrase on the Repair sheet; fills the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'That came out wrong.'**
+  String get toolkit_repair3;
+
+  /// SAFETY (Spec 8 Part C, verbatim): repair phrase on the Repair sheet; fills the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m on your side, even now.'**
+  String get toolkit_repair4;
+
+  /// SAFETY (Spec 8 Part C, verbatim): repair phrase on the Repair sheet; fills the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we slow down?'**
+  String get toolkit_repair5;
+
+  /// SAFETY (Spec 8 Part C, verbatim): repair phrase on the Repair sheet; fills the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'I need a minute, then I\'m back.'**
+  String get toolkit_repair6;
+
+  /// SAFETY (Spec 8 Part C, verbatim): note under the apology fields in the Help me apologise sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A promise isn\'t a repair; an action is.'**
+  String get toolkit_apologyLine;
+
+  /// SAFETY (Spec 8 Part C: an apology never asks for forgiveness): shown in the Help me apologise sheet when the person's words ask for forgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'An apology doesn\'t need to ask for anything back.'**
+  String get toolkit_noForgivenessNote;
+
+  /// SAFETY ([DRAFT] awaiting clinician wording; keep the marker): the sender's own card while a pause timer runs.
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] Do something absorbing: a walk, music, a shower. Try not to rehearse the argument.'**
+  String get toolkit_selfSoothing;
+
+  /// SAFETY (generic on purpose: says nothing to anyone glancing at the screen): the sender's pause card when the pause time is up.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to check back in'**
+  String get toolkit_returnPrompt;
+
+  /// Pause card: heading while the pause timer runs. {minutes} is the whole minutes left, rounded up. Only the sender sees it.
+  ///
+  /// In en, this message translates to:
+  /// **'Back in about {minutes} min'**
+  String toolkit_backIn(int minutes);
+
+  /// Start a conversation sheet: need chip, read after "I need".
+  ///
+  /// In en, this message translates to:
+  /// **'to feel respected'**
+  String get toolkit_need_respect;
+
+  /// Start a conversation sheet: need chip, read after "I need".
+  ///
+  /// In en, this message translates to:
+  /// **'things to feel fair'**
+  String get toolkit_need_fairness;
+
+  /// Start a conversation sheet: need chip, read after "I need".
+  ///
+  /// In en, this message translates to:
+  /// **'to feel cared for'**
+  String get toolkit_need_affection;
+
+  /// Start a conversation sheet: need chip, read after "I need".
+  ///
+  /// In en, this message translates to:
+  /// **'to feel safe with you'**
+  String get toolkit_need_security;
+
+  /// Start a conversation sheet: need chip, read after "I need".
+  ///
+  /// In en, this message translates to:
+  /// **'some space'**
+  String get toolkit_need_autonomy;
+
+  /// Start a conversation sheet: need chip, read after "I need".
+  ///
+  /// In en, this message translates to:
+  /// **'some rest'**
+  String get toolkit_need_rest;
+
+  /// Start a conversation sheet: need chip, read after "I need". The definition awaits clinician sign-off.
+  ///
+  /// In en, this message translates to:
+  /// **'to honour my family and community'**
+  String get toolkit_need_communal_obligation;
+
+  /// Apology assembled into the message field. {did} is what the person did, in their words.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m sorry I {did}.'**
+  String toolkit_apology_did(String did);
+
+  /// Apology assembled into the message field. {cost} is what it cost the partner, in the person's words.
+  ///
+  /// In en, this message translates to:
+  /// **'I know that {cost}.'**
+  String toolkit_apology_cost(String cost);
+
+  /// Apology assembled into the message field. {repair} is what the person will do, in their words.
+  ///
+  /// In en, this message translates to:
+  /// **'To make it right, I\'ll {repair}.'**
+  String toolkit_apology_repair(String repair);
+
+  /// Apology assembled into the message field. {different} is what the person will do differently, in their words.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time, I\'ll {different}.'**
+  String toolkit_apology_different(String different);
+
+  /// Conversation starter assembled into the message field. {observation} is what happened, {feeling} how it felt, both in the person's words.
+  ///
+  /// In en, this message translates to:
+  /// **'When {observation}, I feel {feeling}.'**
+  String toolkit_start_feeling(String observation, String feeling);
+
+  /// Conversation starter assembled into the message field. {need} is one of the toolkit_need_* phrases.
+  ///
+  /// In en, this message translates to:
+  /// **'I need {need}.'**
+  String toolkit_start_need(String need);
+
+  /// Conversation starter assembled into the message field. {request} is what the person asks, in their words.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you {request}?'**
+  String toolkit_start_request(String request);
+
+  /// Hard moment sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'In a hard moment'**
+  String get toolkit_hm_title;
+
+  /// SAFETY: hard moment sheet subtitle; says none of the tools sends a message by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one only fills your message text field. Nothing sends by itself.'**
+  String get toolkit_hm_subtitle;
+
+  /// Hard moment sheet: row title that opens the pause sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a pause'**
+  String get toolkit_hm_pause;
+
+  /// Hard moment sheet: row subtitle for Take a pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Step back, with a time to return'**
+  String get toolkit_hm_pauseSub;
+
+  /// Hard moment sheet: row title that opens the repair phrases.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get toolkit_hm_repair;
+
+  /// Hard moment sheet: row subtitle for Repair.
+  ///
+  /// In en, this message translates to:
+  /// **'A short line to soften things'**
+  String get toolkit_hm_repairSub;
+
+  /// Hard moment sheet: row title that opens the apology sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me apologise'**
+  String get toolkit_hm_apologise;
+
+  /// Hard moment sheet: row subtitle for Help me apologise.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get toolkit_hm_apologiseSub;
+
+  /// Hard moment sheet: row title that opens the conversation starter.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation'**
+  String get toolkit_hm_start;
+
+  /// Hard moment sheet: row subtitle for Start a conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened, how it felt, what you need'**
+  String get toolkit_hm_startSub;
+
+  /// Toolkit: snackbar when the pause message or the partner's reply could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send it. Try again.'**
+  String get toolkit_sendFailed;
+
+  /// Pause sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a pause'**
+  String get toolkit_pauseTitle;
+
+  /// Pause sheet: subtitle. Only the sender sees the pause timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see the timer.'**
+  String get toolkit_pauseSubtitle;
+
+  /// Pause sheet: sends the chosen pause message.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get toolkit_send;
+
+  /// Pause card: button that ends a running pause.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get toolkit_endNow;
+
+  /// Pause card: button that dismisses the card after the pause time is up.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get toolkit_notNow;
+
+  /// Conversation starter sheet: subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened, not who they are.'**
+  String get toolkit_start_subtitle;
+
+  /// Conversation starter sheet: label of the first field.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get toolkit_start_whatHappened;
+
+  /// Conversation starter sheet: label of the second field.
+  ///
+  /// In en, this message translates to:
+  /// **'How it felt'**
+  String get toolkit_start_howFelt;
+
+  /// Conversation starter sheet: heading above the need chips.
+  ///
+  /// In en, this message translates to:
+  /// **'What I need'**
+  String get toolkit_start_whatNeed;
+
+  /// Conversation starter sheet: label of the request field.
+  ///
+  /// In en, this message translates to:
+  /// **'What I am asking'**
+  String get toolkit_start_whatAsking;
+
+  /// Toolkit sheets: button that puts the assembled text into the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to message'**
+  String get toolkit_addToMessage;
+
+  /// Apology sheet: label of the first field.
+  ///
+  /// In en, this message translates to:
+  /// **'What I did'**
+  String get toolkit_apology_whatDid;
+
+  /// Apology sheet: label of the second field.
+  ///
+  /// In en, this message translates to:
+  /// **'What it cost you'**
+  String get toolkit_apology_whatCost;
+
+  /// Apology sheet: label of the third field.
+  ///
+  /// In en, this message translates to:
+  /// **'What I\'ll do to repair it'**
+  String get toolkit_apology_whatRepair;
+
+  /// Apology sheet: label of the fourth field.
+  ///
+  /// In en, this message translates to:
+  /// **'One thing I\'ll do differently'**
+  String get toolkit_apology_whatDifferent;
+
+  /// Toolkit sheets: tooltip of the more button.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get toolkit_more;
+
+  /// Toolkit sheets: menu item that opens the outside-perspective card.
+  ///
+  /// In en, this message translates to:
+  /// **'A trained outside perspective'**
+  String get toolkit_outsidePerspective;
+
+  /// Conversation starter sheet: prefix shown inside the first field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'When '**
+  String get toolkit_start_whenPrefix;
+
+  /// Conversation starter sheet: prefix shown inside the second field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel '**
+  String get toolkit_start_feelPrefix;
+
+  /// Conversation starter sheet: prefix shown inside the request field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you '**
+  String get toolkit_start_wouldYouPrefix;
+
+  /// Apology sheet: prefix shown inside the first field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m sorry I '**
+  String get toolkit_apology_didPrefix;
+
+  /// Apology sheet: prefix shown inside the second field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'I know that '**
+  String get toolkit_apology_costPrefix;
+
+  /// Apology sheet: prefix shown inside the third field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'To make it right, I\'ll '**
+  String get toolkit_apology_repairPrefix;
+
+  /// Apology sheet: prefix shown inside the fourth field; the trailing space is part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time, I\'ll '**
+  String get toolkit_apology_differentPrefix;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
