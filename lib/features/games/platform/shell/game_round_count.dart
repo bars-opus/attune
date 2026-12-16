@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -63,7 +64,7 @@ class _GameRoundCountState extends State<GameRoundCount> {
         MediaQuery.disableAnimationsOf(context) ? widget.round : _shown;
     return Semantics(
       container: true,
-      label: GameStrings.roundOf(widget.round, widget.total),
+      label: GameText.roundOf(AppLocalizations.of(context)!, widget.round, widget.total),
       child: ExcludeSemantics(
         // "/10" as the counter's own suffix: it sits in the same fixed
         // slot as the rolling digit, so both stand on one line. As bare

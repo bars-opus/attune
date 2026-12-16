@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _me = 'user-me';
 const _sessionId = 'session-1';
@@ -87,7 +88,9 @@ void main() {
           activeRelationshipIdProvider.overrideWith((ref) async => 'rel-1'),
           sessionGameRepositoryProvider.overrideWithValue(repository),
         ],
-        child: const MaterialApp(
+        child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: SessionGameFlowScaffold(gameType: 'mirror'),
         ),
       ),

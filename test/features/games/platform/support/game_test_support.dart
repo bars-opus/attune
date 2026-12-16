@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The screens a golden is taken on.
 ///
@@ -139,6 +140,8 @@ Widget gameHost(
       ...overrides,
     ],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: theme ?? ThemeData(fontFamily: 'Roboto'),
       builder:

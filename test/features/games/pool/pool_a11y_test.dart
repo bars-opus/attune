@@ -15,6 +15,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Spec §10: the table as one spoken node, a whole shot by taps alone, the
 /// result of every shot said once, foul lines as live regions, called
@@ -105,7 +106,7 @@ void main() {
     final session = PoolSession.fromJson(
       referee.game.stateJson(pair: referee.relationships[poolRelationship]!),
     );
-    expect(node.label, PoolStrings.tableSaid(session, poolMe, name: 'Ama'));
+    expect(node.label, PoolStrings.tableSaid(en, session, poolMe, name: 'Ama'));
     expect(node.label, contains('solids'));
     expect(node.label, contains('1 and 3'));
     // One node: nothing inside the table is a node of its own.
@@ -123,13 +124,13 @@ void main() {
     final referee = await openToShoot(tester, poolGroupsGame());
     expect(find.byType(PoolStepControls), findsOneWidget);
     expect(find.byType(PoolCueStrip), findsNothing);
-    await tapLabel(tester, PoolStrings.aimAt);
-    await tapLabel(tester, PoolStrings.aimAtBall(3));
-    await tapLabel(tester, PoolStrings.aimAtPocket(4));
-    expect(line(tester), isNot(PoolStrings.inTheWay(1)));
-    await tapLabel(tester, PoolStrings.stepPower(PoolStrings.powerNames[2]));
-    await tapLabel(tester, PoolStrings.powerNames[2]);
-    await tapLabel(tester, PoolStrings.shoot);
+    await tapLabel(tester, PoolStrings.aimAt(en));
+    await tapLabel(tester, PoolStrings.aimAtBall(en, 3));
+    await tapLabel(tester, PoolStrings.aimAtPocket(en, 4));
+    expect(line(tester), isNot(PoolStrings.inTheWay(en, 1)));
+    await tapLabel(tester, PoolStrings.stepPower(en, 2));
+    await tapLabel(tester, PoolStrings.powerNames(en)[2]);
+    await tapLabel(tester, PoolStrings.shoot(en));
     expect(referee.count('sendShot'), 1);
     final sent = referee.sent.single.input;
     expect(sent.power, 475);
@@ -155,10 +156,10 @@ void main() {
         shotNo: 3,
       ),
     );
-    await tapLabel(tester, PoolStrings.aimAt);
-    await tapLabel(tester, PoolStrings.aimAtBall(10));
-    await tapLabel(tester, PoolStrings.aimAtPocket(5));
-    expect(line(tester), PoolStrings.inTheWay(9));
+    await tapLabel(tester, PoolStrings.aimAt(en));
+    await tapLabel(tester, PoolStrings.aimAtBall(en, 10));
+    await tapLabel(tester, PoolStrings.aimAtPocket(en, 5));
+    expect(line(tester), PoolStrings.inTheWay(en, 9));
     expect(referee.count('sendShot'), 0);
     semantics.dispose();
   });
@@ -183,7 +184,7 @@ void main() {
     // My shot, by taps: its sentence is said once when it has stopped.
     said.clear();
     referee.verdicts.add(const PoolVerdict(firstContact: 1));
-    await tapLabel(tester, PoolStrings.shoot);
+    await tapLabel(tester, PoolStrings.shoot(en));
     await tester.pumpAndSettle();
     expect(referee.count('sendShot'), 1);
     final mine = tester.widget<Text>(find.byKey(PoolPlayScreen.saidKey)).data!;
@@ -212,11 +213,11 @@ void main() {
       poolOnEightGame(),
       stored: const {...stepOn, PoolPlayScreen.eightExplainedKey: true},
     );
-    expect(line(tester), PoolStrings.callThePocket);
-    await tapLabel(tester, PoolStrings.stepCall);
-    await tapLabel(tester, PoolStrings.callPocketLabel(4));
-    expect(line(tester), PoolStrings.calledPocket(4));
-    expect(line(tester), contains(PoolStrings.pocketName(4)));
+    expect(line(tester), PoolStrings.callThePocket(en));
+    await tapLabel(tester, PoolStrings.stepCall(en));
+    await tapLabel(tester, PoolStrings.callPocketLabel(en, 4));
+    expect(line(tester), PoolStrings.calledPocket(en, 4));
+    expect(line(tester), contains(PoolStrings.pocketName(en, 4)));
     semantics.dispose();
   });
 
@@ -244,13 +245,13 @@ void main() {
       'does not allow says why', (tester) async {
     final semantics = tester.ensureSemantics();
     await open(tester, PoolFakeGame(sessionId: 's1'));
-    await tapLabel(tester, PoolStrings.stepPlace);
-    await tapLabel(tester, PoolStrings.placeFootSpot);
-    expect(line(tester), isNot(PoolStrings.placeForBreak));
+    await tapLabel(tester, PoolStrings.stepPlace(en));
+    await tapLabel(tester, PoolStrings.placeFootSpot(en));
+    expect(line(tester), isNot(PoolStrings.placeForBreak(en)));
     expect(line(tester), isNotNull);
-    await tapLabel(tester, PoolStrings.stepPlace);
-    await tapLabel(tester, PoolStrings.placeHeadSpot);
-    expect(line(tester), PoolStrings.placeForBreak);
+    await tapLabel(tester, PoolStrings.stepPlace(en));
+    await tapLabel(tester, PoolStrings.placeHeadSpot(en));
+    expect(line(tester), PoolStrings.placeForBreak(en));
     semantics.dispose();
   });
 
@@ -291,13 +292,13 @@ void main() {
   testWidgets('nothing is told by colour alone: the groups are words, the '
       'called pocket is said', (tester) async {
     await pumpPoolScreen(tester, screens['play_my_shot']!);
-    expect(find.text(PoolStrings.groupTitle(PoolGroup.solids)), findsOneWidget);
+    expect(find.text(PoolStrings.groupTitle(en, PoolGroup.solids)), findsOneWidget);
     expect(
-      find.text(PoolStrings.groupTitle(PoolGroup.stripes)),
+      find.text(PoolStrings.groupTitle(en, PoolGroup.stripes)),
       findsOneWidget,
     );
     await pumpPoolScreen(tester, screens['play_on_eight_called']!);
-    expect(line(tester), PoolStrings.calledPocket(4));
+    expect(line(tester), PoolStrings.calledPocket(en, 4));
   });
 
   group('the platform\'s guidelines, on every screen', () {
@@ -315,7 +316,7 @@ void main() {
 
   test('the five powers are the plan\'s', () {
     expect(PoolStepControls.powers, [150, 300, 475, 700, 1000]);
-    expect(PoolStrings.powerNames, hasLength(5));
+    expect(PoolStrings.powerNames(en), hasLength(5));
   });
 
   testWidgets('every step control is a button at least 48 high', (

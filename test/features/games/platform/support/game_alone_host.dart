@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What the stand-in at [gamesHomeLocation] shows.
 const String aloneHome = 'HOME';
@@ -81,6 +82,8 @@ Future<GoRouter> pumpGameAlone(
         ...overrides,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,

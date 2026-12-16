@@ -26,6 +26,7 @@ import '../platform/support/quietly.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/snakes_fakes.dart';
 import 'support/snakes_landing_support.dart';
+import '../support/en.dart';
 
 const snakesController = SnakesController();
 
@@ -239,12 +240,12 @@ void main() {
 
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(screen(tester).entries, isEmpty);
-    expect(find.text(SnakesStrings.seeLastGame), findsNothing);
-    expect(find.text(SnakesStrings.pastGames), findsNothing);
+    expect(find.text(SnakesStrings.seeLastGame(en)), findsNothing);
+    expect(find.text(SnakesStrings.pastGames(en)), findsNothing);
     // The control: the page is Snakes and Ladders', read once.
-    expect(find.text(SnakesStrings.tagline), findsOneWidget);
+    expect(find.text(SnakesStrings.tagline(en)), findsOneWidget);
     expect(standingReads(), 1);
   });
 
@@ -269,7 +270,7 @@ void main() {
     await pumpPage(tester, partnerName: null);
 
     expect(find.text('YOUR PARTNER STARTED A GAME'), findsOneWidget);
-    expect(screen(tester).state.caption, 'Your partner started a game');
+    expect(screen(tester).state.captionFor(en), 'Your partner started a game');
     expect(find.textContaining('Partner'), findsNothing);
     expect(find.textContaining('Ama'), findsNothing);
     expect(gateway.nameReads, [snakesPartner]);
@@ -347,16 +348,16 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Play again'),
       findsOneWidget,
     );
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(rowTitles(tester), [
-      SnakesStrings.seeLastGame,
-      SnakesStrings.pastGames,
+      SnakesStrings.seeLastGame(en),
+      SnakesStrings.pastGames(en),
     ]);
     // No numbers in front of them (decision 30).
-    expect(find.text('1. ${SnakesStrings.seeLastGame}'), findsNothing);
-    expect(find.text(SnakesStrings.seeLastGame), findsOneWidget);
+    expect(find.text('1. ${SnakesStrings.seeLastGame(en)}'), findsNothing);
+    expect(find.text(SnakesStrings.seeLastGame(en)), findsOneWidget);
 
-    await tester.tap(find.text(SnakesStrings.seeLastGame));
+    await tester.tap(find.text(SnakesStrings.seeLastGame(en)));
     await tester.pumpAndSettle();
     expect(find.text(snakesOpened('s1')), findsOneWidget);
     expect(gateway.count('createSession'), 0);
@@ -377,11 +378,11 @@ void main() {
     );
     expect(rowTitles(tester), [
       GameStrings.openGame,
-      SnakesStrings.seeLastGame,
-      SnakesStrings.pastGames,
+      SnakesStrings.seeLastGame(en),
+      SnakesStrings.pastGames(en),
     ]);
 
-    await tester.tap(find.text(SnakesStrings.seeLastGame));
+    await tester.tap(find.text(SnakesStrings.seeLastGame(en)));
     await tester.pumpAndSettle();
     expect(find.text(snakesOpened('s1')), findsOneWidget);
     await back(tester);
@@ -444,7 +445,7 @@ void main() {
     final said = await quietly(() => tapPrimary(tester));
 
     expect(said, isNotEmpty);
-    expect(find.text(SnakesStrings.tooManyGames), findsOneWidget);
+    expect(find.text(SnakesStrings.tooManyGames(en)), findsOneWidget);
     expect(find.textContaining('server sentence'), findsNothing);
     expect(find.textContaining('opened:'), findsNothing);
     expect(gateway.game, isNull);
@@ -938,8 +939,8 @@ void main() {
     expect(seen.status, GameLandingStatus.finished);
     final rows = snakesController.entries(probeContext, probeRef, seen);
     expect(rows.map((row) => row.title), [
-      SnakesStrings.seeLastGame,
-      SnakesStrings.pastGames,
+      SnakesStrings.seeLastGame(en),
+      SnakesStrings.pastGames(en),
     ]);
 
     // Ama signs in; where she stands is read, and held.
@@ -995,8 +996,8 @@ void main() {
       expect(snakesGame.title, 'Snakes and Ladders');
       expect(snakesGame.collectionLabel, 'Arcade');
       expect(snakesGame.tagline, 'No questions, just a die');
-      expect(snakesGame.howToPlay, SnakesStrings.howToPlay);
-      expect(snakesGame.howToPlay, hasLength(6));
+      expect(snakesGame.howToPlayIn(en), SnakesStrings.howToPlay(en));
+      expect(snakesGame.howToPlayIn(en), hasLength(6));
       expect(snakesGame.numberedRows, isFalse);
       expect(snakesGame.controller, isA<SnakesController>());
       expect(snakesGame.availability, GameAvailability.launch);

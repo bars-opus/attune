@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
+import '../support/en.dart';
 
 /// The board in white tiles: its looks, how a drag becomes cells, what it
 /// costs to draw, and the screen-reader path.
@@ -351,7 +352,7 @@ SemanticsFinder get _cellNodes =>
     find.semantics.byPredicate((n) => _cellLabel.hasMatch(n.label));
 
 SemanticsFinder _cellNode(WordHuntCell cell) {
-  final label = WordHuntStrings.cellLabel(
+  final label = WordHuntStrings.cellLabel(en, 
     _grid[cell.row][cell.col],
     cell.row + 1,
     cell.col + 1,
@@ -653,7 +654,7 @@ void main() {
       _faceOf(tester, const WordHuntCell(5, 6)),
       isSameColorAs(GameTheme.tile),
     );
-    expect(said, [WordHuntStrings.missAnnounced]);
+    expect(said, [WordHuntStrings.missAnnounced(en)]);
 
     await tester.pump(const Duration(milliseconds: 699));
     expect(_faceOf(tester, miss.first), isSameColorAs(GameTheme.mutedOnGround));
@@ -1039,10 +1040,10 @@ void main() {
     expect(nodes, hasLength(100));
     for (final node in nodes) {
       expect(node.hasFlag(SemanticsFlag.isButton), isTrue, reason: node.label);
-      expect(node.hint, WordHuntStrings.firstLetterHint, reason: node.label);
+      expect(node.hint, WordHuntStrings.firstLetterHint(en), reason: node.label);
       expect(node.hasFlag(SemanticsFlag.isSelected), isFalse);
     }
-    expect(find.semantics.byLabel(WordHuntStrings.gridLabel), findsOne);
+    expect(find.semantics.byLabel(WordHuntStrings.gridLabel(en)), findsOne);
     // No widget per cell: the board draws them, under its one container.
     expect(
       find.descendant(
@@ -1058,7 +1059,7 @@ void main() {
     expect(first.hasFlag(SemanticsFlag.isSelected), isTrue);
     expect(
       _cellNode(_heart.last).evaluate().single.hint,
-      WordHuntStrings.lastLetterHint,
+      WordHuntStrings.lastLetterHint(en),
     );
     expect(_faceOf(tester, _heart.first), isSameColorAs(_yellow));
     expect(host.guesses, isEmpty);
@@ -1068,7 +1069,7 @@ void main() {
     expect(host.guesses, [_heart]);
     expect(
       _cellNode(_heart.first).evaluate().single.hint,
-      WordHuntStrings.firstLetterHint,
+      WordHuntStrings.firstLetterHint(en),
     );
     semantics.dispose();
   });
@@ -1100,11 +1101,11 @@ void main() {
       );
       expect(
         _cellNode(last).evaluate().single.hint,
-        WordHuntStrings.lastLetterHint,
+        WordHuntStrings.lastLetterHint(en),
       );
       expect(_faceOf(tester, first), isSameColorAs(_yellow));
       expect(_faceOf(tester, last), isSameColorAs(GameTheme.tile));
-      expect(said, [WordHuntStrings.lastLetterHint]);
+      expect(said, [WordHuntStrings.lastLetterHint(en)]);
 
       // The control: a last letter on the line, within the word's length,
       // hands its cells over.
@@ -1136,7 +1137,7 @@ void main() {
     await tester.pump();
     final node = _cellNode(cell).evaluate().single;
     expect(node.hasFlag(SemanticsFlag.isSelected), isFalse);
-    expect(node.hint, WordHuntStrings.firstLetterHint);
+    expect(node.hint, WordHuntStrings.firstLetterHint(en));
     expect(_faceOf(tester, cell), isSameColorAs(GameTheme.tile));
     expect(host.guesses, isEmpty);
     semantics.dispose();
@@ -1152,7 +1153,7 @@ void main() {
       wordText: 'HEART',
     );
 
-    final label = WordHuntStrings.placementLabel('HEART', _heart);
+    final label = WordHuntStrings.placementLabel(en, 'HEART', _heart);
     expect(
       label,
       'The word was HEART, from row 1, column 2 to row 1, column 6.',
@@ -1163,7 +1164,7 @@ void main() {
     // Without the word, it is the grid.
     host.board.value = _copy(host.board.value, word: null);
     await tester.pump();
-    expect(find.semantics.byLabel(WordHuntStrings.gridLabel), findsOne);
+    expect(find.semantics.byLabel(WordHuntStrings.gridLabel(en)), findsOne);
     expect(_cellNodes, findsNothing);
 
     // The control: taking touch, it is a hundred cells.
@@ -1205,7 +1206,7 @@ void main() {
     await tester.pump();
 
     expect(tester.getSize(find.byType(WordHuntSample)), const Size(168, 168));
-    expect(find.semantics.byLabel(WordHuntStrings.sampleLabel), findsOne);
+    expect(find.semantics.byLabel(WordHuntStrings.sampleLabel(en)), findsOne);
     expect(_cellNodes, findsNothing);
     expect(
       find.descendant(

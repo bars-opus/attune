@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -125,6 +127,7 @@ class GameDefinition {
     required this.heroBuilder,
     this.artworkBuilder,
     this.howToPlay = const [],
+    this.howToPlayOf,
     this.settingsBuilder,
     this.controller,
     this.availability = GameAvailability.launch,
@@ -155,6 +158,9 @@ class GameDefinition {
   /// The rules, a sentence each, for the "?" button.
   final List<String> howToPlay;
 
+  /// The rules in the reader's language. Null: [howToPlay] as it is.
+  final List<String> Function(AppLocalizations l)? howToPlayOf;
+
   /// The game's own settings tab. Null hides the tab.
   final GameSettingsBuilder? settingsBuilder;
 
@@ -168,4 +174,17 @@ class GameDefinition {
   /// False for a game whose row titles carry their own numbers
   /// ("Chapter 2: Deeper"), which a second number would only muddle.
   final bool numberedRows;
+}
+
+/// A definition's words in the reader's language. The fields on the
+/// definition itself are the English a no-context caller falls back on.
+extension GameDefinitionWords on GameDefinition {
+  String titleIn(AppLocalizations l) =>
+      GameText.knownGameName(l, gameType) ?? title;
+  String taglineIn(AppLocalizations l) =>
+      GameText.gameTagline(l, gameType, tagline);
+  String collectionIn(AppLocalizations l) =>
+      GameText.collectionName(l, collectionLabel);
+  List<String> howToPlayIn(AppLocalizations l) =>
+      howToPlayOf?.call(l) ?? howToPlay;
 }

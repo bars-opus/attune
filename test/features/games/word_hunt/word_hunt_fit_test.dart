@@ -24,6 +24,7 @@ import '../platform/support/ink_where_it_sits.dart';
 import '../platform/support/shell_screen.dart';
 import 'support/shell_screens.dart';
 import 'support/word_hunt_fakes.dart';
+import '../support/en.dart';
 
 /// Every Word Hunt screen a player can reach, through the real router: the
 /// list of them, derived; the fit of what no other test fits; readability
@@ -93,15 +94,15 @@ void main() {
 
     /// What each step's screen says, word for word.
     final stepSays = <WordHuntStepKind, String>{
-      WordHuntStepKind.notFound: WordHuntStrings.notFoundTitle,
-      WordHuntStepKind.invitationSent: WordHuntStrings.sentTitle('Ama'),
-      WordHuntStepKind.invitation: WordHuntStrings.invitationTitle('Ama'),
-      WordHuntStepKind.endedUnplayed: WordHuntStrings.endedTitle,
-      WordHuntStepKind.start: WordHuntStrings.startTitle(wordHuntWord.length),
-      WordHuntStepKind.notSetUp: WordHuntStrings.notSetUpTitle,
-      WordHuntStepKind.hunt: WordHuntStrings.stopLooking,
-      WordHuntStepKind.waiting: WordHuntStrings.waitLine('Ama'),
-      WordHuntStepKind.result: WordHuntStrings.headlineTogether('Ama'),
+      WordHuntStepKind.notFound: WordHuntStrings.notFoundTitle(en),
+      WordHuntStepKind.invitationSent: WordHuntStrings.sentTitle(en, 'Ama'),
+      WordHuntStepKind.invitation: WordHuntStrings.invitationTitle(en, 'Ama'),
+      WordHuntStepKind.endedUnplayed: WordHuntStrings.endedTitle(en),
+      WordHuntStepKind.start: WordHuntStrings.startTitle(en, wordHuntWord.length),
+      WordHuntStepKind.notSetUp: WordHuntStrings.notSetUpTitle(en),
+      WordHuntStepKind.hunt: WordHuntStrings.stopLooking(en),
+      WordHuntStepKind.waiting: WordHuntStrings.waitLine(en, 'Ama'),
+      WordHuntStepKind.result: WordHuntStrings.headlineTogether(en, 'Ama'),
     };
 
     test('every step of a hunt names a screen in it', () {
@@ -128,8 +129,7 @@ void main() {
         expect(on.kind, kind);
         expect(on.reading, isNotNull);
         final drawn =
-            wordHuntStepScreen(
-              kind,
+            wordHuntStepScreen(l: en, kind,
               on.reading!,
               onBack: () {},
               onStopLooking: () {},
@@ -150,10 +150,10 @@ void main() {
   });
 
   group('what no other test fits fits a small phone, its buttons in reach', () {
-    final join = primary(WordHuntStrings.join);
-    final notNow = secondary(WordHuntStrings.notNow);
-    final cancel = secondary(WordHuntStrings.cancelInvitation);
-    final start = primary(WordHuntStrings.start);
+    final join = primary(WordHuntStrings.join(en));
+    final notNow = secondary(WordHuntStrings.notNow(en));
+    final cancel = secondary(WordHuntStrings.cancelInvitation(en));
+    final start = primary(WordHuntStrings.start(en));
 
     /// Each screen; what is pinned under it (the failure line, then its
     /// buttons), in order; and the first thing of its own above them.
@@ -164,7 +164,7 @@ void main() {
                 wordHuntInvitationScreens(
                   partnerName: longName,
                 )['invitation_join_failed']!,
-            pinned: [find.text(WordHuntStrings.joinFailed), join, notNow],
+            pinned: [find.text(WordHuntStrings.joinFailed(en)), join, notNow],
             lead: find.byKey(const ValueKey('game-invite-status')),
           ),
           'invitation_not_now_failed': (
@@ -185,8 +185,8 @@ void main() {
           ),
           'start_failed': (
             screen: wordHuntStartFailed(partnerName: longName),
-            pinned: [find.text(WordHuntStrings.startFailed), start],
-            lead: find.text(WordHuntStrings.startTitle(wordHuntWord.length)),
+            pinned: [find.text(WordHuntStrings.startFailed(en)), start],
+            lead: find.text(WordHuntStrings.startTitle(en, wordHuntWord.length)),
           ),
         };
 
@@ -296,7 +296,7 @@ void main() {
             expect(tester.takeException(), isNull);
             final label = GameStrings.waitingFor(longName);
             final caption = find.text(
-              WordHuntStrings.captionNotFound.toUpperCase(),
+              WordHuntStrings.captionNotFound(en).toUpperCase(),
             );
             final screen = Offset.zero & surface;
             // The page is one list, nothing pinned: each is scrolled to.
@@ -350,7 +350,7 @@ void main() {
             final title = tester.getRect(
               find.descendant(
                 of: find.byType(BottomSheet),
-                matching: find.text(WordHuntStrings.pastGames),
+                matching: find.text(WordHuntStrings.pastGames(en)),
               ),
             );
             expect(sheet.contains(title.topLeft), isTrue);
@@ -455,7 +455,7 @@ void main() {
         if (name == 'hunt') {
           expect(
             ink.map((piece) => piece.text),
-            contains(WordHuntStrings.time),
+            contains(WordHuntStrings.time(en)),
           );
         }
         // The control: the top of the body is on the green, where the
@@ -469,10 +469,10 @@ void main() {
         // What is open over the screen, in the game's dark theme.
         if (name == 'hunt_stop_dialog') {
           expectDialogReadable(tester, [
-            WordHuntStrings.stopTitle,
-            WordHuntStrings.stopBody('Ama'),
-            WordHuntStrings.keepLooking,
-            WordHuntStrings.stopLooking,
+            WordHuntStrings.stopTitle(en),
+            WordHuntStrings.stopBody(en, 'Ama'),
+            WordHuntStrings.keepLooking(en),
+            WordHuntStrings.stopLooking(en),
           ]);
         }
         if (name.startsWith('past_games')) {
@@ -556,7 +556,7 @@ void main() {
     }
   });
   group('End hunt on Start fits and reads', () {
-    final start = primary(WordHuntStrings.start);
+    final start = primary(WordHuntStrings.start(en));
     Finder inDialog(String text) =>
         find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
 
@@ -577,14 +577,14 @@ void main() {
             size: surface,
             theme: theme,
           );
-          final line = find.text(WordHuntStrings.endRefused);
+          final line = find.text(WordHuntStrings.endRefused(en));
           expect(line, findsOneWidget);
           expect(find.text(GameStrings.notThrough), findsNothing);
           expectFits(
             tester,
             surface: surface,
             pinned: [line, start],
-            lead: find.text(WordHuntStrings.startTitle(wordHuntWord.length)),
+            lead: find.text(WordHuntStrings.startTitle(en, wordHuntWord.length)),
           );
           // The line whole on screen, above Start, never below the fold.
           final rect = tester.getRect(line);
@@ -606,22 +606,22 @@ void main() {
             size: surface,
             theme: theme,
           );
-          final message = WordHuntStrings.endHuntBody(longName);
+          final message = WordHuntStrings.endHuntBody(en, longName);
           expect(find.text(message), findsOneWidget);
           expectDialogReadable(tester, [
-            WordHuntStrings.endHuntTitle,
+            WordHuntStrings.endHuntTitle(en),
             message,
-            WordHuntStrings.keepHunt,
-            WordHuntStrings.endHunt,
+            WordHuntStrings.keepHunt(en),
+            WordHuntStrings.endHunt(en),
           ]);
           final dialog = tester.getRect(find.byType(Dialog));
           expect((Offset.zero & surface).contains(dialog.topLeft), isTrue);
           expect(dialog.bottom, lessThanOrEqualTo(surface.height));
           for (final words in [
-            WordHuntStrings.endHuntTitle,
+            WordHuntStrings.endHuntTitle(en),
             message,
-            WordHuntStrings.keepHunt,
-            WordHuntStrings.endHunt,
+            WordHuntStrings.keepHunt(en),
+            WordHuntStrings.endHunt(en),
           ]) {
             final rect = tester.getRect(inDialog(words));
             expect(dialog.contains(rect.topLeft), isTrue, reason: words);
@@ -673,7 +673,7 @@ void _expectSheetReadable(WidgetTester tester) {
   expect(sheet, findsOneWidget);
   final title = find.descendant(
     of: sheet,
-    matching: find.text(WordHuntStrings.pastGames),
+    matching: find.text(WordHuntStrings.pastGames(en)),
   );
   expect(Theme.of(tester.element(title)).brightness, Brightness.dark);
   final surface =
@@ -685,7 +685,7 @@ void _expectSheetReadable(WidgetTester tester) {
           .color!;
   expect(surface, GameTheme.ground);
   final ink = inkOnGround(tester, of: sheet);
-  expect(ink.map((piece) => piece.text), contains(WordHuntStrings.pastGames));
+  expect(ink.map((piece) => piece.text), contains(WordHuntStrings.pastGames(en)));
   expect([
     for (final piece in ink)
       if (piece.contrast < 4.5) piece.text,

@@ -19,6 +19,7 @@ import '../platform/support/ink_on_ground.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/chess_fakes.dart';
 import 'support/chess_landing_support.dart';
+import '../support/en.dart';
 
 /// The row's date line for a game completed at [utc]: the local date and
 /// time, as the sheet shows them -- the time's space non-breaking, so
@@ -135,7 +136,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    expect(find.text(ChessStrings.pastGames), findsOneWidget);
+    expect(find.text(ChessStrings.pastGames(en)), findsOneWidget);
     final lines = [
       for (final date in [newest, middle, oldest]) _dateLine(date),
     ];
@@ -195,7 +196,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(ChessStrings.pastGames));
+    await tester.tap(find.text(ChessStrings.pastGames(en)));
     await tester.pumpAndSettle();
     expect(sheet(), findsOneWidget);
     // The finished game the server holds, before the older ones.
@@ -275,13 +276,13 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    expect(find.text(ChessStrings.pastGamesEmpty), findsOneWidget);
+    expect(find.text(ChessStrings.pastGamesEmpty(en)), findsOneWidget);
     expect(
       find.descendant(of: sheet(), matching: find.byType(InkWell)),
       findsNothing,
     );
     // The control: the sheet is open and read.
-    expect(find.text(ChessStrings.pastGames), findsOneWidget);
+    expect(find.text(ChessStrings.pastGames(en)), findsOneWidget);
     expect(gateway.pastReads, hasLength(1));
   });
 
@@ -290,7 +291,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    expect(find.text(ChessStrings.pastGamesFailed), findsOneWidget);
+    expect(find.text(ChessStrings.pastGamesFailed(en)), findsOneWidget);
     expect(find.textContaining('offline'), findsNothing);
     expect(find.text(_dateLine(newest)), findsNothing);
     expect(gateway.pastReads, hasLength(1));
@@ -300,7 +301,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(gateway.pastReads, hasLength(2));
-    expect(find.text(ChessStrings.pastGamesFailed), findsNothing);
+    expect(find.text(ChessStrings.pastGamesFailed(en)), findsNothing);
     expect(find.text(_dateLine(newest)), findsOneWidget);
   });
 
@@ -317,7 +318,7 @@ void main() {
       reason: 'the control: the app is light where the sheet was opened',
     );
     expect(
-      Theme.of(tester.element(find.text(ChessStrings.pastGames))).brightness,
+      Theme.of(tester.element(find.text(ChessStrings.pastGames(en)))).brightness,
       Brightness.dark,
     );
     final surface =
@@ -334,7 +335,7 @@ void main() {
     final ink = inkOnGround(tester, of: sheet());
     expect(
       ink.map((piece) => piece.text),
-      containsAll([ChessStrings.pastGames, _dateLine(newest)]),
+      containsAll([ChessStrings.pastGames(en), _dateLine(newest)]),
     );
     expect(
       ink.where((piece) => piece.contrast < 4.5).map((piece) => piece.text),
@@ -348,7 +349,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    final label = ChessStrings.pastGameLabel(
+    final label = ChessStrings.pastGameLabel(en, 
       _dateLine(middle),
       'You won by checkmate',
     );
@@ -418,23 +419,23 @@ void main() {
 
     test('pastGameLine, every sentence', () {
       expect(
-        ChessStrings.pastGameLine(youWon: true, resigned: false, name: 'Ama'),
+        ChessStrings.pastGameLine(en, youWon: true, resigned: false, name: 'Ama'),
         'You won by checkmate',
       );
       expect(
-        ChessStrings.pastGameLine(youWon: false, resigned: false, name: 'Ama'),
+        ChessStrings.pastGameLine(en, youWon: false, resigned: false, name: 'Ama'),
         'Ama won by checkmate',
       );
       expect(
-        ChessStrings.pastGameLine(youWon: false, resigned: true, name: 'Ama'),
+        ChessStrings.pastGameLine(en, youWon: false, resigned: true, name: 'Ama'),
         'You resigned',
       );
       expect(
-        ChessStrings.pastGameLine(youWon: true, resigned: true, name: 'Ama'),
+        ChessStrings.pastGameLine(en, youWon: true, resigned: true, name: 'Ama'),
         'Ama resigned',
       );
       expect(
-        ChessStrings.pastGameLine(youWon: null, resigned: false, name: 'Ama'),
+        ChessStrings.pastGameLine(en, youWon: null, resigned: false, name: 'Ama'),
         'A draw',
       );
       // Each draw says how it ended (final review M8).
@@ -455,7 +456,7 @@ void main() {
         ),
       ]) {
         expect(
-          ChessStrings.pastGameLine(
+          ChessStrings.pastGameLine(en, 
             youWon: null,
             resigned: false,
             name: 'Ama',

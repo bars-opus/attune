@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
 import 'support/ink_where_it_sits.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Leave game: the scope a game's screens read it from, and the question,
 /// asked once, over the game, in the game's dark theme.
@@ -257,6 +258,8 @@ void main() {
       useSurface(tester, phone);
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(fontFamily: 'Roboto'),
           // Counts the questions shown: one asked over another would close
           // the first and leave one on screen.
@@ -422,6 +425,8 @@ void main() {
       useSurface(tester, phone);
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(fontFamily: 'Roboto'),
           home: Builder(
             builder:
@@ -512,6 +517,8 @@ void main() {
       useSurface(tester, phone);
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(fontFamily: 'Roboto'),
           home: Builder(
             builder:
@@ -649,6 +656,8 @@ void main() {
       useSurface(tester, phone);
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(fontFamily: 'Roboto'),
           home:
               opener

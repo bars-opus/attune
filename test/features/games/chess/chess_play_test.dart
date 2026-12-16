@@ -18,6 +18,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Passes every call through to the fake, holding getState while [state]
 /// is set.
@@ -191,7 +192,7 @@ void main() {
     tester,
   ) async {
     await pumpGame(tester);
-    expect(status(tester), ChessStrings.yourMove);
+    expect(status(tester), ChessStrings.yourMove(en));
     await tapLabel(tester, 'White knight on g1');
     expect(square('White knight on g1, selected'), findsOneWidget);
     expect(boardOf(tester).targets, {sq('f3'), sq('h3')});
@@ -214,7 +215,7 @@ void main() {
     await tapLabel(tester, 'Move knight to f3');
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('game-sent-tick')), findsOneWidget);
-    expect(find.text(ChessStrings.moveSent), findsOneWidget);
+    expect(find.text(ChessStrings.moveSent(en)), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('game-sent-tick')), findsNothing);
   });
@@ -298,7 +299,7 @@ void main() {
       await tapLabel(tester, 'White pawn on a7');
       await tapLabel(tester, 'Move pawn to a8');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.promotionTitle), findsOneWidget);
+      expect(find.text(ChessStrings.promotionTitle(en)), findsOneWidget);
       expect(sends(), isEmpty);
 
       // Four real buttons, the first with focus (Review Focus 7).
@@ -308,7 +309,7 @@ void main() {
         ChessKind.bishop,
         ChessKind.knight,
       ]) {
-        final label = ChessStrings.promoteTo(kind);
+        final label = ChessStrings.promoteTo(en, kind);
         expect(
           tester.getSemantics(find.bySemanticsLabel(label)),
           containsSemantics(
@@ -325,15 +326,15 @@ void main() {
       }
       expect(
         Focus.of(
-          tester.element(find.text(ChessStrings.promoteTo(ChessKind.queen))),
+          tester.element(find.text(ChessStrings.promoteTo(en, ChessKind.queen))),
         ).hasPrimaryFocus,
         isTrue,
       );
-      expect(ChessStrings.promoteTo(ChessKind.queen), 'Promote to a\u00A0queen');
+      expect(ChessStrings.promoteTo(en, ChessKind.queen), 'Promote to a\u00A0queen');
 
       await tester.tap(find.text('Promote to a\u00A0rook'));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.promotionTitle), findsNothing);
+      expect(find.text(ChessStrings.promotionTitle(en)), findsNothing);
       expect(sends(), [(ply: 0, uci: 'a7a8r')]);
       expect(square('White rook on a8'), findsOneWidget);
     });
@@ -347,7 +348,7 @@ void main() {
       await tapLabel(tester, 'White pawn on a7');
       await tapLabel(tester, 'Move pawn to a8');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.promotionTitle), findsOneWidget);
+      expect(find.text(ChessStrings.promotionTitle(en)), findsOneWidget);
       live.fire();
       await tester.pumpAndSettle();
       expect(gateway.count('getState'), 2);
@@ -381,10 +382,10 @@ void main() {
       await tapLabel(tester, 'White pawn on a7');
       await tapLabel(tester, 'Move pawn to a8');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.promotionTitle), findsOneWidget);
+      expect(find.text(ChessStrings.promotionTitle(en)), findsOneWidget);
       await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.promotionTitle), findsNothing);
+      expect(find.text(ChessStrings.promotionTitle(en)), findsNothing);
       expect(sends(), isEmpty);
       expect(square('White pawn on a7, selected'), findsOneWidget);
       expect(boardOf(tester).onSquare, isNotNull);
@@ -471,7 +472,7 @@ void main() {
     );
     expect(
       find.bySemanticsLabel(
-        ChessStrings.playerRow(
+        ChessStrings.playerRow(en, 
           name: 'Ama',
           mine: false,
           side: black,
@@ -481,7 +482,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      ChessStrings.playerRow(
+      ChessStrings.playerRow(en, 
         mine: true,
         side: white,
         taken: const [ChessKind.pawn, ChessKind.knight],
@@ -499,7 +500,7 @@ void main() {
       await tapLabel(tester, 'White knight on g1');
       await tapLabel(tester, 'Move knight to f3');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.moveNotSent), findsOneWidget);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsOneWidget);
       expect(square('White knight on g1'), findsOneWidget);
       expect(square('f3, empty'), findsOneWidget);
       expect(boardOf(tester).onSquare, isNotNull);
@@ -508,7 +509,7 @@ void main() {
       // move was made, so the position changed and the line is gone.
       live.fire();
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.moveNotSent), findsNothing);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
       expect(square('White knight on f3'), findsOneWidget);
     });
 
@@ -521,7 +522,7 @@ void main() {
       await tapLabel(tester, 'Move knight to f3');
       await tester.pumpAndSettle();
       expect(via.internal, 0);
-      expect(find.text(ChessStrings.moveNotSent), findsOneWidget);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsOneWidget);
       expect(square('White knight on g1'), findsOneWidget);
       expect(boardOf(tester).onSquare, isNotNull);
 
@@ -529,7 +530,7 @@ void main() {
       await tapLabel(tester, 'White knight on g1');
       await tapLabel(tester, 'Move knight to f3');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.moveNotSent), findsNothing);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
       expect(square('White knight on f3'), findsOneWidget);
     });
 
@@ -540,7 +541,7 @@ void main() {
       await tapLabel(tester, 'White knight on g1');
       await tapLabel(tester, 'Move knight to f3');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.moveNotSent), findsNothing);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
       expect(square('White knight on f3'), findsOneWidget);
       expect(status(tester), "It is Ama's move.");
     });
@@ -553,8 +554,8 @@ void main() {
       await tapLabel(tester, 'White knight on g1');
       await tapLabel(tester, 'Move knight to f3');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.moveNotAccepted), findsOneWidget);
-      expect(find.text(ChessStrings.moveNotSent), findsNothing);
+      expect(find.text(ChessStrings.moveNotAccepted(en)), findsOneWidget);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
       expect(square('White knight on g1'), findsOneWidget);
       expect(gateway.count('getState'), 1);
 
@@ -562,7 +563,7 @@ void main() {
       await tapLabel(tester, 'White knight on g1');
       await tapLabel(tester, 'Move knight to f3');
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.moveNotAccepted), findsNothing);
+      expect(find.text(ChessStrings.moveNotAccepted(en)), findsNothing);
       expect(square('White knight on f3'), findsOneWidget);
     });
 
@@ -576,12 +577,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(sends(), [(ply: 0, uci: 'g1f3')]);
-      expect(find.text(ChessStrings.moveNotSent), findsNothing);
-      expect(find.text(ChessStrings.moveNotAccepted), findsNothing);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
+      expect(find.text(ChessStrings.moveNotAccepted(en)), findsNothing);
       expect(square('White pawn on d4'), findsOneWidget);
       expect(square('Black pawn on d5'), findsOneWidget);
       expect(square('White knight on g1'), findsOneWidget);
-      expect(status(tester), ChessStrings.yourMove);
+      expect(status(tester), ChessStrings.yourMove(en));
       expect(boardOf(tester).onSquare, isNotNull);
     });
 
@@ -605,7 +606,7 @@ void main() {
       expect(sends(), hasLength(2));
       expect(find.text(chessHostLoading), findsNothing);
       expect(boardOf(tester).onSquare, isNull);
-      expect(find.text(ChessStrings.moveNotSent), findsNothing);
+      expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
       // The move stays shown where it went meanwhile.
       expect(square('White knight on f3'), findsOneWidget);
 
@@ -704,7 +705,7 @@ void main() {
     );
     expect(
       find.bySemanticsLabel(
-        ChessStrings.playerRow(
+        ChessStrings.playerRow(en, 
           name: null,
           mine: false,
           side: ChessSide.black,
@@ -714,7 +715,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      ChessStrings.playerRow(
+      ChessStrings.playerRow(en, 
         name: null,
         mine: false,
         side: ChessSide.black,
@@ -744,7 +745,7 @@ void main() {
     expect(find.byType(ChessPlayScreen), findsOneWidget);
     expect(square('Black pawn on e5'), findsOneWidget);
     expect(square('e7, empty'), findsOneWidget);
-    expect(status(tester), ChessStrings.yourMove);
+    expect(status(tester), ChessStrings.yourMove(en));
   });
 
   testWidgets('every square is a button with a name while the board takes '

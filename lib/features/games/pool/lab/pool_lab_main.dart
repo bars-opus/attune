@@ -18,7 +18,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       child: MaterialApp(
-        title: 'Pool lab',
+        title: 'Pool lab', // i18n-ignore
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           brightness: Brightness.dark,

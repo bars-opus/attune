@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
 import '../../helpers/tap_in_reach.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// #32b: WhatsApp's "↓ N" pill once the reader has left the newest
 /// messages, and the one-shot "N unread messages" divider on open.
@@ -164,6 +165,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             builder:
                 (context, child) => MediaQuery(
                   data: MediaQuery.of(
@@ -804,6 +807,8 @@ void main() {
     var taps = 0;
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Center(
             child: ScrollToLatestPill(
@@ -861,7 +866,9 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: withScreenUtil(
-            const MaterialApp(home: ChatChannelLoader(relationshipId: 'rel-1')),
+            MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: ChatChannelLoader(relationshipId: 'rel-1')),
           ),
         ),
       );

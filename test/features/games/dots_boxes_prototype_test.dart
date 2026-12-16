@@ -2,6 +2,7 @@ import 'package:attune/features/games/dots_and_boxes/models/dots_boxes_rules.dar
 import 'package:attune/features/games/dots_and_boxes/prototype/dots_boxes_prototype_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Rendered AND looked at. Every visual bug in the other Arcade games --
 /// dome-shaped arches, an off-centre triangle, a brown smear where amber
@@ -44,7 +45,9 @@ void main() {
   testWidgets('an empty board', (tester) async {
     await phone(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: DotsBoxesPrototypeScreen()),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: DotsBoxesPrototypeScreen()),
     );
     await tester.pumpAndSettle();
     await expectLater(
@@ -63,7 +66,9 @@ void main() {
     // the screen commits what it was told to.
     await phone(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: DotsBoxesPrototypeScreen()),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: DotsBoxesPrototypeScreen()),
     );
     await tester.pumpAndSettle();
 
@@ -86,7 +91,9 @@ void main() {
     // The rule that makes an unrecoverable move safe (§7.1).
     await phone(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: DotsBoxesPrototypeScreen()),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: DotsBoxesPrototypeScreen()),
     );
     await tester.pumpAndSettle();
     expect(find.text('Tap a gap to choose a line.'), findsOneWidget);

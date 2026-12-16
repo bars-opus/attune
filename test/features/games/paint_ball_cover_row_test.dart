@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   Widget host({
@@ -25,6 +26,8 @@ void main() {
     // has always wrapped this way.
     designSize: const Size(375, 812),
     builder: (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: SizedBox(
         // Scaled, like the cover width the row computes. A raw 390 here
@@ -303,6 +306,8 @@ void main() {
             ScreenUtilInit(
               designSize: Size(width, 900),
               builder: (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
                 body: SizedBox(
                   width: width,

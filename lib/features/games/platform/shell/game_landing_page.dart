@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_account.dart';
@@ -123,7 +124,7 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
       // invitation cancelled.
       if (live.status == GameLandingStatus.waiting && waitingOn != null)
         GameEntry(
-          title: GameStrings.openGame,
+          title: GameText.openGame(AppLocalizations.of(context)!),
           onTap:
               (_) => _runOnce(
                 () => controller.openSession(
@@ -178,7 +179,9 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
   }
 
   VoidCallback? _howToPlay(GameDefinition definition) {
-    if (definition.howToPlay.isEmpty) return null;
+    if (definition.howToPlay.isEmpty && definition.howToPlayOf == null) {
+      return null;
+    }
     return () => showGameHowToPlay(context, definition: definition);
   }
 }
@@ -190,17 +193,17 @@ class _UnknownGame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GameScaffold(
+    return GameScaffold(
       // The grey every not-yet-playable game wears: no game's colour.
-      theme: GameTheme(primary: GameColors.comingSoon),
-      title: GameStrings.games,
+      theme: const GameTheme(primary: GameColors.comingSoon),
+      title: GameText.games(AppLocalizations.of(context)!),
       body: Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Text(
-            GameStrings.notAvailable,
+            GameText.notAvailable(AppLocalizations.of(context)!),
             textAlign: TextAlign.center,
-            style: TextStyle(color: GameTheme.onGround, fontSize: 17),
+            style: const TextStyle(color: GameTheme.onGround, fontSize: 17),
           ),
         ),
       ),

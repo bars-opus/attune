@@ -3,6 +3,7 @@ import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Choosing in This or That (owner 2026-12-13): two playing cards, THIS
 /// and THAT, leaning with their feet toward each other, and OR in the gap
@@ -17,6 +18,8 @@ void main() {
     String optionB = 'Late night',
     bool reduceMotion = false,
   }) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     home: MediaQuery(
       data: MediaQueryData(
         textScaler: TextScaler.linear(textScale),

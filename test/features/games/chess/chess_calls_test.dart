@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chess_fakes.dart';
+import '../support/en.dart';
 
 /// Lets every pending microtask and timer-free future run.
 Future<void> settle() async {
@@ -700,14 +701,14 @@ void main() {
       final c = container();
       await expectLater(createChessGame(c), throwsA(isA<ChessTooManyGames>()));
       expect(
-        chessStartFailureText(const ChessTooManyGames()),
-        ChessStrings.tooManyGames,
+        chessStartFailureText(en, const ChessTooManyGames()),
+        ChessStrings.tooManyGames(en),
       );
       expect(
-        chessStartFailureText(const ChessNeedsRelationship()),
+        chessStartFailureText(en, const ChessNeedsRelationship()),
         GameStrings.needsRelationship,
       );
-      expect(chessStartFailureText(Exception('x')), GameStrings.couldNotStart);
+      expect(chessStartFailureText(en, Exception('x')), GameStrings.couldNotStart);
     });
 
     test('with no relationship nothing is created', () async {

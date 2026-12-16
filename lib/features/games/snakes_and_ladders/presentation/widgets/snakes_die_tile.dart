@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/feel/game_motion.dart';
@@ -159,6 +160,8 @@ class SnakesDieTile extends StatefulWidget {
 
 class _SnakesDieTileState extends State<SnakesDieTile>
     with SingleTickerProviderStateMixin {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Only the die's painter listens: a frame of a pull or a throw rebuilds
   /// nothing.
   late final ValueNotifier<SnakesDiePose> _pose = ValueNotifier<SnakesDiePose>(
@@ -533,9 +536,9 @@ class _SnakesDieTileState extends State<SnakesDieTile>
       button: roll != null,
       liveRegion: look == SnakesDieLook.rolling,
       label: switch (look) {
-        SnakesDieLook.ready => SnakesStrings.rollTheDie,
-        SnakesDieLook.rolling => SnakesStrings.rolling,
-        SnakesDieLook.resting => SnakesStrings.dieShows(widget.face),
+        SnakesDieLook.ready => SnakesStrings.rollTheDie(l),
+        SnakesDieLook.rolling => SnakesStrings.rolling(l),
+        SnakesDieLook.resting => SnakesStrings.dieShows(l, widget.face),
       },
       onTap: roll == null ? null : () => roll(SnakesDieTile.unpulled),
       child: SizedBox.square(

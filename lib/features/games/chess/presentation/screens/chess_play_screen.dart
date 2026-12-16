@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -195,6 +196,8 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         TickerProviderStateMixin,
         GameWriteGates<ChessPlayScreen>,
         GameCoachReplay<ChessPlayScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// The piece picked up, and the position it was picked up on: a change
   /// of position drops it.
   int? _selected;
@@ -289,7 +292,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
   bool _sayReplayed = false;
 
   /// [replay] in one sentence, in the partner's name as it is now.
-  String _sentenceOf(_Replay replay) => ChessStrings.moveSentence(
+  String _sentenceOf(_Replay replay) => ChessStrings.moveSentence(l, 
     replay.before,
     replay.move,
     mine: false,
@@ -601,7 +604,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
       case ChessTouchSelect(:final square, :final moves):
         ref.read(gameFeedbackProvider).fire(GameEvent.tap);
         if (moves.isEmpty) {
-          teach = ChessStrings.nowhereToGo(
+          teach = ChessStrings.nowhereToGo(l, 
             position.at(square)!.kind,
             inCheck: _checkedKing(position) != null,
           );
@@ -617,10 +620,10 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
       // The piece stays picked up, and shakes.
       case ChessTouchRefuse(:final reason, :final piece):
         ref.read(gameFeedbackProvider).fire(GameEvent.wrong);
-        teach = ChessStrings.refusal(reason, piece);
+        teach = ChessStrings.refusal(l, reason, piece);
         _shakePiece();
       case ChessTouchPartnersPiece():
-        teach = ChessStrings.partnersPiece(name);
+        teach = ChessStrings.partnersPiece(l, name);
       case ChessTouchPartnersMove():
         // The status already says whose move it is: it shakes.
         ref.read(gameFeedbackProvider).fire(GameEvent.wrong);
@@ -727,7 +730,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
           context,
           over: over,
           accent: chessTheme.primary,
-          label: ChessStrings.moveSent,
+          label: ChessStrings.moveSent(l),
         );
       }
     } else if (_pending != null) {
@@ -757,10 +760,10 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
       final offer = await askToLeaveGame(
         context,
         theme: chessTheme,
-        title: ChessStrings.offerDrawTitle(name),
-        message: ChessStrings.offerDrawBody,
-        stayLabel: ChessStrings.declineDraw,
-        leaveLabel: ChessStrings.offerDraw,
+        title: ChessStrings.offerDrawTitle(l, name),
+        message: ChessStrings.offerDrawBody(l),
+        stayLabel: ChessStrings.declineDraw(l),
+        leaveLabel: ChessStrings.offerDraw(l),
       );
       if (!offer || !mounted) throw const GameWriteDeclined();
       final now = await chessOfferDraw(
@@ -974,6 +977,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final reading = widget.reading;
     final session = reading.session!;
     final name = widget.partnerName;
@@ -1039,7 +1043,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
             return Transform.translate(offset: Offset(dx, 0), child: child);
           },
           child: Text(
-            ChessStrings.status(
+            ChessStrings.status(l, 
               mine: shown.turn == viewer,
               inCheck: _checkedKing(shown) != null,
               name: name,
@@ -1067,7 +1071,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         (_gate.error! as ChessApiError).code == 'DRAW_OFFER_TOO_SOON';
     final Widget line;
     if (widget.leaveFailed && _leaveFailedOn == session.fen) {
-      line = const GameFailureLine(text: ChessStrings.leaveFailed);
+      line = GameFailureLine(text: ChessStrings.leaveFailed(l));
     } else if (widget.leaving) {
       line = const GameWriteStatus(working: true, failed: false);
     } else if (teachHere) {
@@ -1082,17 +1086,17 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
       line = GameFailureLine(
         text: switch (_failedWrite) {
           _Write.move when code == 'ILLEGAL_MOVE' =>
-            ChessStrings.moveNotAccepted,
-          _Write.move || null => ChessStrings.moveNotSent,
-          _ when tooSoon => ChessStrings.drawTooSoon,
-          _ => ChessStrings.drawNotSent,
+            ChessStrings.moveNotAccepted(l),
+          _Write.move || null => ChessStrings.moveNotSent(l),
+          _ when tooSoon => ChessStrings.drawTooSoon(l),
+          _ => ChessStrings.drawNotSent(l),
         },
       );
     } else if (_offerStaleOn == session.fen && !_gate.quiet) {
-      line = const GameFailureLine(text: ChessStrings.drawOfferStale);
+      line = GameFailureLine(text: ChessStrings.drawOfferStale(l));
     } else if (_notSentOn == session.fen && !_gate.quiet) {
       // A move that came back unsure and was not made (review M2).
-      line = const GameFailureLine(text: ChessStrings.moveNotSent);
+      line = GameFailureLine(text: ChessStrings.moveNotSent(l));
     } else if (_said != null &&
         _sentenceOn == session.fen &&
         replay == null &&
@@ -1145,7 +1149,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         key: key,
         container: true,
         excludeSemantics: true,
-        label: ChessStrings.playerRow(
+        label: ChessStrings.playerRow(l, 
           mine: mine,
           side: side,
           taken: taken,
@@ -1157,14 +1161,14 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              mine ? ChessStrings.you : ChessStrings.partnerRowName(name),
+              mine ? ChessStrings.you(l) : ChessStrings.partnerRowName(l, name),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: align,
               style: _nameStyle,
             ),
             Text(
-              ChessStrings.sideName(side),
+              ChessStrings.sideName(l, side),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: align,
@@ -1294,7 +1298,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
                   const SizedBox(width: 10),
                   Flexible(
                     child: Text(
-                      ChessStrings.drawOfferFrom(name),
+                      ChessStrings.drawOfferFrom(l, name),
                       textAlign: TextAlign.center,
                       style: _statusStyle,
                     ),
@@ -1304,13 +1308,13 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
             ),
             const SizedBox(height: 12),
             GamePrimaryButton(
-              label: ChessStrings.acceptDraw,
+              label: ChessStrings.acceptDraw(l),
               busy: busy == _Write.accept,
               onTap: takesTouch ? () => _answerDraw(true) : null,
             ),
             const SizedBox(height: 10),
             GameSecondaryButton(
-              label: ChessStrings.declineDraw,
+              label: ChessStrings.declineDraw(l),
               onTap: takesTouch ? () => _answerDraw(false) : null,
             ),
           ],
@@ -1323,7 +1327,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         container: true,
         liveRegion: true,
         child: Text(
-          ChessStrings.drawOffered(name),
+          ChessStrings.drawOffered(l, name),
           textAlign: TextAlign.center,
           style: _sideStyle,
         ),
@@ -1333,7 +1337,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         container: true,
         liveRegion: true,
         child: Text(
-          ChessStrings.drawDeclined(name),
+          ChessStrings.drawDeclined(l, name),
           textAlign: TextAlign.center,
           style: _sideStyle,
         ),
@@ -1344,7 +1348,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         (session.drawOfferPly == null ||
             session.ply >= session.drawOfferPly! + 2)) {
       drawControl = GameSecondaryButton(
-        label: ChessStrings.offerDraw,
+        label: ChessStrings.offerDraw(l),
         onTap: takesTouch ? _offerDraw : null,
       );
     }
@@ -1355,15 +1359,15 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
         active
             ? [
               GameCoachStep(
-                text: ChessStrings.coachSide(viewer, name),
+                text: ChessStrings.coachSide(l, viewer, name),
                 target: _boardKey,
               ),
-              GameCoachStep(text: ChessStrings.coachTouch, target: _boardKey),
+              GameCoachStep(text: ChessStrings.coachTouch(l), target: _boardKey),
               GameCoachStep(
-                text: ChessStrings.coachWhy,
+                text: ChessStrings.coachWhy(l),
                 target: _statusSlotKey,
               ),
-              GameCoachStep(text: ChessStrings.coachHelp, target: _piecesKey),
+              GameCoachStep(text: ChessStrings.coachHelp(l), target: _piecesKey),
             ]
             : const <GameCoachStep>[];
 
@@ -1373,12 +1377,12 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
     // Its name on a long press, as How to play's words name it (the label
     // is already in its semantics).
     final pieces = Tooltip(
-      message: ChessStrings.piecesTitle,
+      message: ChessStrings.piecesTitle(l),
       excludeFromSemantics: true,
       child: GameRoundButton(
         key: _piecesKey,
         icon: Icons.school_outlined,
-        semanticLabel: ChessStrings.piecesTitle,
+        semanticLabel: ChessStrings.piecesTitle(l),
         onTap: () => showChessPieces(context),
       ),
     );
@@ -1427,7 +1431,7 @@ class _ChessPlayScreenState extends ConsumerState<ChessPlayScreen>
               ],
               const SizedBox(height: 10),
               GameSecondaryButton(
-                label: ChessStrings.seeMoves,
+                label: ChessStrings.seeMoves(l),
                 onTap:
                     () => showChessMoves(
                       context,

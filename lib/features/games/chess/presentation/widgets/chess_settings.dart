@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
 import 'package:attune/features/games/chess/presentation/state/chess_prefs.dart';
@@ -12,11 +13,12 @@ class ChessSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Consumer(
       builder:
           (context, ref, _) => GameSwitchCard(
-            title: ChessStrings.showMoves,
-            hint: ChessStrings.showMovesBody,
+            title: ChessStrings.showMoves(l),
+            hint: ChessStrings.showMovesBody(l),
             value: ref.watch(chessShowMovesProvider),
             accent: chessTheme.primary,
             onChanged: ref.read(chessShowMovesProvider.notifier).set,

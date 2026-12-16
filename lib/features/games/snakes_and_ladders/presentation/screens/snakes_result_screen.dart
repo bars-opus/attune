@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -64,6 +65,8 @@ class SnakesResultScreen extends ConsumerStatefulWidget {
 
 class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
     with GameWriteGates<SnakesResultScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Play again. The screen leaves once it worked: it never opens again.
   late final GameWriteGate _again = writeGate(rereading: () => true);
 
@@ -85,7 +88,7 @@ class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
       if (!mounted) return;
       unawaited(
         SemanticsService.announce(
-          snakesHeadline(widget.reading, partnerName: widget.partnerName),
+          snakesHeadline(l, widget.reading, partnerName: widget.partnerName),
           Directionality.of(context),
         ),
       );
@@ -139,11 +142,11 @@ class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
     _announceOnce();
     final reading = widget.reading;
     final failure =
-        _again.failed ? snakesStartFailureText(_again.error!) : null;
+        _again.failed ? snakesStartFailureText(l, _again.error!) : null;
     return GameCompleteScreen(
       theme: snakesTheme,
-      headline: snakesHeadline(reading, partnerName: widget.partnerName),
-      word: SnakesStrings.resultWord,
+      headline: snakesHeadline(l, reading, partnerName: widget.partnerName),
+      word: SnakesStrings.resultWord(l),
       names: const [],
       onPlayAgain: _playAgain,
       onBackToGames: () => backToGames(context),
@@ -180,6 +183,7 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final session = reading.session!;
     final last = snakesNewestRoll(session);
     final at = snakesPositions(session, reading.viewerId);
@@ -196,7 +200,7 @@ class _Summary extends StatelessWidget {
         // nothing about it rather than something wrong.
         if (last != null) ...[
           Text(
-            snakesTurnSentence(reading, last, partnerName: partnerName),
+            snakesTurnSentence(l, reading, last, partnerName: partnerName),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: GameTheme.onGround,
@@ -207,7 +211,7 @@ class _Summary extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            SnakesStrings.rollsLine(last.roundNumber),
+            SnakesStrings.rollsLine(l, last.roundNumber),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: GameTheme.onGround,
@@ -231,7 +235,7 @@ class _Summary extends StatelessWidget {
                     board: session.board,
                     mine: at.mine,
                     theirs: at.theirs,
-                    label: SnakesStrings.boardLabel(
+                    label: SnakesStrings.boardLabel(l, 
                       at.mine,
                       at.theirs,
                       partnerName,

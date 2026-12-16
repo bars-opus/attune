@@ -27,6 +27,7 @@ import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/snakes_fakes.dart';
 import 'support/snakes_host.dart';
+import '../support/en.dart';
 
 /// Every event the screen fires, by name, in order.
 class _RecordingFeedback extends GameFeedback {
@@ -268,7 +269,7 @@ void main() {
       );
       final shell = complete(tester);
       expect(shell.headline, 'You reached 100');
-      expect(shell.word, SnakesStrings.resultWord);
+      expect(shell.word, SnakesStrings.resultWord(en));
       expect(shell.names, isEmpty, reason: 'nobody named above the summary');
       expect(find.text('You reached 100'), findsOneWidget);
       expect(
@@ -597,7 +598,7 @@ void main() {
       expect(gateway.log.last.sessionId, 's2');
       // The new game's invitation, sent by me, in the result's place.
       expect(find.byType(SnakesResultScreen), findsNothing);
-      expect(find.text(SnakesStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.sentTitle(en, 'Ama')), findsOneWidget);
       expect(routeOf(tester, SnakesInvitationScreen), (
         relationshipId: snakesRelationship,
         session: 's2',
@@ -704,7 +705,7 @@ void main() {
         await tester.tap(playAgainButton());
         await tester.pumpAndSettle();
         expect(creates(), 2);
-        expect(find.text(SnakesStrings.sentTitle(at.name)), findsOneWidget);
+        expect(find.text(SnakesStrings.sentTitle(en, at.name)), findsOneWidget);
       });
     }
 
@@ -718,7 +719,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(creates(), 1);
       expect(
-        find.widgetWithText(GameFailureLine, SnakesStrings.tooManyGames),
+        find.widgetWithText(GameFailureLine, SnakesStrings.tooManyGames(en)),
         findsOneWidget,
       );
       expect(find.text(GameStrings.couldNotStart), findsNothing);
@@ -754,7 +755,7 @@ void main() {
       expect(tester.widget<GameCompleteScreen>(leaving).busy, isTrue);
       await tester.pumpAndSettle();
       expect(creates(), 1);
-      expect(find.text(SnakesStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.sentTitle(en, 'Ama')), findsOneWidget);
     });
 
     testWidgets('two taps on Play again create one game', (tester) async {
@@ -764,7 +765,7 @@ void main() {
       screen.onPlayAgain!();
       await tester.pumpAndSettle();
       expect(creates(), 1);
-      expect(find.text(SnakesStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.sentTitle(en, 'Ama')), findsOneWidget);
       // One route in the result's place: back is the page under it.
       GoRouter.of(tester.element(find.byType(SnakesInvitationScreen))).pop();
       await tester.pumpAndSettle();
@@ -798,7 +799,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(creates(), 1, reason: 'a second create after the redraw');
       expect(shell.busy, isTrue);
-      expect(find.text(SnakesStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.sentTitle(en, 'Ama')), findsOneWidget);
     });
 
     testWidgets('removed while Play again runs: nothing throws and nothing '
@@ -834,8 +835,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(creates(), 1);
       expect(find.byType(SnakesResultScreen), findsNothing);
-      expect(find.text(SnakesStrings.invitationTitle('Ama')), findsOneWidget);
-      expect(find.text(SnakesStrings.join), findsOneWidget);
+      expect(find.text(SnakesStrings.invitationTitle(en, 'Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.join(en)), findsOneWidget);
       expect(routeOf(tester, SnakesInvitationScreen).session, 's5');
     });
   });

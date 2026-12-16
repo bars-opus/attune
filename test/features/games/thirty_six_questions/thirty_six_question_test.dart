@@ -39,6 +39,7 @@ import '../platform/support/route_recorder.dart';
 import 'support/shell_screens.dart';
 import 'support/thirty_six_account.dart';
 import 'support/thirty_six_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// 36 Questions' question: what it says, Submit answer and Skip question
 /// through the write gate, what is known about the partner, the partner
@@ -1371,6 +1372,8 @@ void main() {
       Widget host(Widget child) => UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(fontFamily: 'Roboto'),
           builder:
               (context, app) => MediaQuery(

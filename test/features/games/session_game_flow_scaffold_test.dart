@@ -4,6 +4,7 @@ import 'package:attune/features/relationships/data/relationship_lifecycle_servic
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets('shows the generic message, not a spinner, when there is no '
@@ -20,7 +21,9 @@ void main() {
           currentUserProvider.overrideWithValue(null),
           activeRelationshipIdProvider.overrideWith((ref) async => null),
         ],
-        child: const MaterialApp(
+        child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: SessionGameFlowScaffold(gameType: 'mirror'),
         ),
       ),

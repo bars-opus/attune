@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
 import 'package:attune/features/games/pool/domain/pool_aim.dart';
@@ -49,6 +50,8 @@ class PoolSpinPad extends StatefulWidget {
 }
 
 class _PoolSpinPadState extends State<PoolSpinPad> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   late int _a = widget.a, _b = widget.b;
 
   void _set(int a, int b) {

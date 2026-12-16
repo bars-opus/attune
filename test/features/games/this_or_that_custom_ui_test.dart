@@ -8,6 +8,7 @@ import 'package:attune/features/games/this_or_that/presentation/screens/this_or_
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void _usePhoneViewport(WidgetTester tester) {
   tester.view.physicalSize = const Size(390, 844);
@@ -31,6 +32,8 @@ Widget _screen({
       custom.partnerNameProvider.overrideWith((_) async => 'Ama'),
     ],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.lightTheme,
       home: const ThisOrThatCustomListScreen(),
     ),
@@ -89,6 +92,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
           home: const ThisOrThatCustomCreateScreen(),
         ),

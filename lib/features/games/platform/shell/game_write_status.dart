@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -28,7 +29,7 @@ class GameFailureLine extends StatelessWidget {
 }
 
 /// Above a screen's buttons: the failure in plain words, or a still ring
-/// announced once as GameStrings.working, or nothing.
+/// announced once as the shared Working words, or nothing.
 ///
 /// The ring is for a quieter button's write: the primary shows its own.
 class GameWriteStatus extends StatelessWidget {
@@ -36,21 +37,24 @@ class GameWriteStatus extends StatelessWidget {
     super.key,
     required this.working,
     required this.failed,
-    this.failureText = GameStrings.notThrough,
+    this.failureText,
   });
 
   final bool working;
   final bool failed;
 
-  /// What [failed] says.
-  final String failureText;
+  /// What [failed] says. Null: the shared "did not go through" words.
+  final String? failureText;
 
   @override
   Widget build(BuildContext context) {
     if (failed) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: GameFailureLine(text: failureText),
+        child: GameFailureLine(
+          text:
+              failureText ?? GameText.notThrough(AppLocalizations.of(context)!),
+        ),
       );
     }
     if (!working) return const SizedBox.shrink();
@@ -61,7 +65,7 @@ class GameWriteStatus extends StatelessWidget {
       child: Semantics(
         container: true,
         liveRegion: true,
-        label: GameStrings.working,
+        label: GameText.working(AppLocalizations.of(context)!),
         child: ExcludeSemantics(
           child: Center(
             child: SizedBox.square(

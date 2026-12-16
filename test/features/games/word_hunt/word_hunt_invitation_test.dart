@@ -23,6 +23,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_host.dart';
+import '../support/en.dart';
 
 /// Word Hunt's invitation, both faces: what they say, Join the hunt, Not
 /// now and Cancel invitation each through a write gate (the four write
@@ -35,10 +36,10 @@ void main() {
   const mine = WordHuntFacts(status: 'invited', viewerSent: true);
   const ended = WordHuntFacts(status: 'abandoned');
 
-  final theirTitle = WordHuntStrings.invitationTitle('Ama');
-  final myTitle = WordHuntStrings.sentTitle('Ama');
-  final startTitle = WordHuntStrings.startTitle(wordHuntWord.length);
-  const joinFailed = WordHuntStrings.joinFailed;
+  final theirTitle = WordHuntStrings.invitationTitle(en, 'Ama');
+  final myTitle = WordHuntStrings.sentTitle(en, 'Ama');
+  final startTitle = WordHuntStrings.startTitle(en, wordHuntWord.length);
+  final joinFailed = WordHuntStrings.joinFailed(en);
   const notThrough = GameStrings.notThrough;
   const endedStep = 'step:endedUnplayed';
 
@@ -95,7 +96,7 @@ void main() {
   }
 
   Finder joinButton() =>
-      find.widgetWithText(GamePrimaryButton, WordHuntStrings.join);
+      find.widgetWithText(GamePrimaryButton, WordHuntStrings.join(en));
   GamePrimaryButton join(WidgetTester tester) =>
       tester.widget<GamePrimaryButton>(joinButton());
   GameSecondaryButton secondary(WidgetTester tester, String label) =>
@@ -126,13 +127,13 @@ void main() {
 
       expect(find.text(theirTitle), findsOneWidget);
       expect(theirTitle, 'Ama started a hunt');
-      expect(find.text(WordHuntStrings.invitationBody), findsOneWidget);
+      expect(find.text(WordHuntStrings.invitationBody(en)), findsOneWidget);
       expect(joinButton(), findsOneWidget);
       expect(
-        find.widgetWithText(GameSecondaryButton, WordHuntStrings.notNow),
+        find.widgetWithText(GameSecondaryButton, WordHuntStrings.notNow(en)),
         findsOneWidget,
       );
-      expect(find.text(WordHuntStrings.cancelInvitation), findsNothing);
+      expect(find.text(WordHuntStrings.cancelInvitation(en)), findsNothing);
       // Opened, it reads once and writes nothing.
       expect(gateway.calls, ['getState']);
     });
@@ -144,23 +145,23 @@ void main() {
 
         expect(find.text(myTitle), findsOneWidget);
         expect(myTitle, 'Waiting for Ama to join');
-        expect(find.text(WordHuntStrings.sentBody('Ama')), findsOneWidget);
+        expect(find.text(WordHuntStrings.sentBody(en, 'Ama')), findsOneWidget);
         expect(find.byType(GameWaitingMark), findsOneWidget);
         expect(
           find.widgetWithText(
             GameSecondaryButton,
-            WordHuntStrings.cancelInvitation,
+            WordHuntStrings.cancelInvitation(en),
           ),
           findsOneWidget,
         );
         expect(joinButton(), findsNothing);
-        expect(find.text(WordHuntStrings.notNow), findsNothing);
+        expect(find.text(WordHuntStrings.notNow(en)), findsNothing);
         expect(gateway.calls, ['getState']);
 
         // The control: on theirs, Join is there.
         await repump(tester);
         expect(joinButton(), findsOneWidget);
-        expect(find.text(WordHuntStrings.cancelInvitation), findsNothing);
+        expect(find.text(WordHuntStrings.cancelInvitation(en)), findsNothing);
       },
     );
 
@@ -227,9 +228,9 @@ void main() {
       // In, and the hunt being read again: still the invitation, quiet.
       expect(find.text(theirTitle), findsOneWidget);
       expect(join(tester).busy, isTrue);
-      expect(secondary(tester, WordHuntStrings.notNow).onTap, isNull);
+      expect(secondary(tester, WordHuntStrings.notNow(en)).onTap, isNull);
 
-      await tester.tap(find.text(WordHuntStrings.notNow));
+      await tester.tap(find.text(WordHuntStrings.notNow(en)));
       await tester.pump();
       expect(gateway.count('declineSession'), 0);
 
@@ -358,8 +359,8 @@ void main() {
   // Not now (their invitation) and Cancel invitation (mine): one decline,
   // under the same rules, by name.
   for (final (label, hunt) in [
-    (WordHuntStrings.notNow, theirs),
-    (WordHuntStrings.cancelInvitation, mine),
+    (WordHuntStrings.notNow(en), theirs),
+    (WordHuntStrings.cancelInvitation(en), mine),
   ]) {
     final title = hunt.viewerSent ? myTitle : theirTitle;
     group(label, () {
@@ -518,7 +519,7 @@ void main() {
       // The partner joined; no event reached this phone.
       gateway.hunt = mine.copyWith(status: 'active');
 
-      await tester.tap(find.text(WordHuntStrings.cancelInvitation));
+      await tester.tap(find.text(WordHuntStrings.cancelInvitation(en)));
       await tester.pumpAndSettle();
       expect(gateway.count('declineSession'), 1);
       // GAME_IN_PROGRESS: read again, and Start is what is true.
@@ -540,8 +541,8 @@ void main() {
       gateway.holdNext('acceptSession', accepting);
       await tester.tap(joinButton());
       await tester.pump();
-      expect(secondary(tester, WordHuntStrings.notNow).onTap, isNull);
-      await tester.tap(find.text(WordHuntStrings.notNow));
+      expect(secondary(tester, WordHuntStrings.notNow(en)).onTap, isNull);
+      await tester.tap(find.text(WordHuntStrings.notNow(en)));
       await tester.pump();
       expect(gateway.count('declineSession'), 0);
       accepting.complete();
@@ -553,7 +554,7 @@ void main() {
       final accepted = gateway.count('acceptSession');
       final declining = Completer<void>();
       gateway.holdNext('declineSession', declining);
-      await tester.tap(find.text(WordHuntStrings.notNow));
+      await tester.tap(find.text(WordHuntStrings.notNow(en)));
       await tester.pump();
       expect(join(tester).onTap, isNull);
       await tester.tap(joinButton());
@@ -576,7 +577,7 @@ void main() {
           joinFirst ? accepting : declining,
         );
         final joinTap = join(tester).onTap!;
-        final notNowTap = secondary(tester, WordHuntStrings.notNow).onTap!;
+        final notNowTap = secondary(tester, WordHuntStrings.notNow(en)).onTap!;
         if (joinFirst) {
           joinTap();
           notNowTap();
@@ -646,7 +647,7 @@ void main() {
       expect(tester.takeException(), isNull);
       // The rules sheet, over the settings sheet.
       expect(
-        find.text('1. ${WordHuntStrings.howToPlay.first}'),
+        find.text('1. ${WordHuntStrings.howToPlay(en).first}'),
         findsOneWidget,
       );
     });
@@ -706,13 +707,13 @@ void main() {
       'invitation':
           () => [
             joinButton(),
-            find.widgetWithText(GameSecondaryButton, WordHuntStrings.notNow),
+            find.widgetWithText(GameSecondaryButton, WordHuntStrings.notNow(en)),
           ],
       'invitation_sent':
           () => [
             find.widgetWithText(
               GameSecondaryButton,
-              WordHuntStrings.cancelInvitation,
+              WordHuntStrings.cancelInvitation(en),
             ),
           ],
     };
@@ -790,8 +791,8 @@ void main() {
 
   group('ended only while it is an invitation', () {
     for (final (label, hunt) in [
-      (WordHuntStrings.notNow, theirs),
-      (WordHuntStrings.cancelInvitation, mine),
+      (WordHuntStrings.notNow(en), theirs),
+      (WordHuntStrings.cancelInvitation(en), mine),
     ]) {
       testWidgets('$label is sent for an invitation', (tester) async {
         await pump(tester, hunt: hunt, fromAPage: true);
@@ -819,7 +820,7 @@ void main() {
         }
       };
 
-      await tester.tap(find.text(WordHuntStrings.cancelInvitation));
+      await tester.tap(find.text(WordHuntStrings.cancelInvitation(en)));
       await tester.pumpAndSettle();
       // The move landed inside the call.
       expect(joined, 1);
@@ -841,7 +842,7 @@ void main() {
     testWidgets('...the control: a Cancel that fails says so', (tester) async {
       await pump(tester, hunt: mine, fromAPage: true);
       gateway.failNext('declineSession', Exception('offline'));
-      await tester.tap(find.text(WordHuntStrings.cancelInvitation));
+      await tester.tap(find.text(WordHuntStrings.cancelInvitation(en)));
       await tester.pumpAndSettle();
       expect(find.text(notThrough), findsOneWidget);
       expect(find.text(myTitle), findsOneWidget);

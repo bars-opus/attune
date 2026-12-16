@@ -2,6 +2,7 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/field/fiel
 import 'package:attune/features/games/paint_ball/presentation/widgets/field/paint_ball_field_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('the far row’s words', () {
@@ -76,7 +77,9 @@ void main() {
 
   testWidgets('the ground paints itself and carries its key', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: FieldGround(child: Text('on the field'))),
       ),
     );
@@ -100,14 +103,18 @@ void main() {
     // Asserting the geometry rather than the key is the lesson: a keyed
     // widget existing says nothing about whether it drew.
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: FieldGround(child: SizedBox()))),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: FieldGround(child: SizedBox()))),
     );
     await tester.pump();
 
     final collapsed = tester.getSize(find.byKey(PaintBallFieldKeys.divider));
 
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: FieldGround(child: Text('x')))),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: FieldGround(child: Text('x')))),
     );
     await tester.pump();
 
@@ -129,7 +136,9 @@ void main() {
     // The centre line is what makes the field two halves facing each
     // other rather than one strip of six covers.
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: FieldGround(child: SizedBox())),
       ),
     );

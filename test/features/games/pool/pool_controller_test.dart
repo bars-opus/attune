@@ -28,6 +28,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/quietly.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/pool_fakes.dart';
+import '../support/en.dart';
 
 /// What the stand-in for the session route shows.
 String poolOpened(String sessionId) =>
@@ -165,9 +166,9 @@ void main() {
 
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(screen(tester).entries, isEmpty);
-    expect(find.text(PoolStrings.tagline), findsOneWidget);
+    expect(find.text(PoolStrings.tagline(en)), findsOneWidget);
     expect(standingReads(), 1);
   });
 
@@ -178,7 +179,7 @@ void main() {
     await pumpPage(tester);
 
     expect(find.widgetWithText(GamePrimaryButton, 'Join'), findsOneWidget);
-    expect(screen(tester).state.caption, PoolStrings.captionInvited('Ama'));
+    expect(screen(tester).state.captionFor(en), PoolStrings.captionInvited(en, 'Ama'));
     expect(screen(tester).entries, isEmpty);
   });
 
@@ -192,7 +193,7 @@ void main() {
       findsOneWidget,
     );
     expect(primary(tester).onTap, isNull);
-    expect(screen(tester).state.caption, PoolStrings.captionInvitationSent);
+    expect(screen(tester).state.captionFor(en), PoolStrings.captionInvitationSent(en));
     expect(rowTitles(tester), [GameStrings.openGame]);
 
     await tester.tap(find.text(GameStrings.openGame));
@@ -207,7 +208,7 @@ void main() {
     await pumpPage(tester);
 
     expect(find.widgetWithText(GamePrimaryButton, 'Your turn'), findsOneWidget);
-    expect(screen(tester).state.caption, PoolStrings.yourShot);
+    expect(screen(tester).state.captionFor(en), PoolStrings.yourShot(en));
 
     await tapPrimary(tester);
     expect(find.text(poolOpened('s1')), findsOneWidget);
@@ -224,7 +225,7 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Waiting for Ama'),
       findsOneWidget,
     );
-    expect(screen(tester).state.caption, PoolStrings.theirShot('Ama'));
+    expect(screen(tester).state.captionFor(en), PoolStrings.theirShot(en, 'Ama'));
     expect(rowTitles(tester), [GameStrings.openGame]);
   });
 
@@ -237,10 +238,10 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Play again'),
       findsOneWidget,
     );
-    expect(rowTitles(tester), [PoolStrings.seeLastGame, PoolStrings.pastGames]);
-    expect(find.text('1. ${PoolStrings.seeLastGame}'), findsNothing);
+    expect(rowTitles(tester), [PoolStrings.seeLastGame(en), PoolStrings.pastGames(en)]);
+    expect(find.text('1. ${PoolStrings.seeLastGame(en)}'), findsNothing);
 
-    await tester.tap(find.text(PoolStrings.seeLastGame));
+    await tester.tap(find.text(PoolStrings.seeLastGame(en)));
     await tester.pumpAndSettle();
     expect(find.text(poolOpened('s1')), findsOneWidget);
     expect(referee.count('createSession'), 0);
@@ -278,7 +279,7 @@ void main() {
 
     await quietly(() => tapPrimary(tester));
 
-    expect(find.text(PoolStrings.tooManyGames), findsOneWidget);
+    expect(find.text(PoolStrings.tooManyGames(en)), findsOneWidget);
     expect(find.textContaining('opened:'), findsNothing);
   });
 
@@ -336,7 +337,7 @@ void main() {
     await back(tester);
 
     expect(standingReads(), 2);
-    expect(screen(tester).state.caption, PoolStrings.theirShot('Ama'));
+    expect(screen(tester).state.captionFor(en), PoolStrings.theirShot(en, 'Ama'));
   });
 
   testWidgets('a session event and a live event read again', (tester) async {
@@ -377,10 +378,10 @@ void main() {
       'colour, the seventh launch game', () {
     expect(poolGame.gameType, 'pool');
     expect(poolGame.title, 'Pool');
-    expect(poolGame.collectionLabel, PoolStrings.collection);
-    expect(PoolStrings.collection, 'Arcade');
-    expect(poolGame.tagline, PoolStrings.tagline);
-    expect(poolGame.howToPlay, PoolStrings.howToPlay);
+    expect(poolGame.collectionLabel, PoolStrings.collection(en));
+    expect(PoolStrings.collection(en), 'Arcade');
+    expect(poolGame.tagline, PoolStrings.tagline(en));
+    expect(poolGame.howToPlayIn(en), PoolStrings.howToPlay(en));
     expect(poolGame.numberedRows, isFalse);
     expect(poolGame.controller, isA<PoolController>());
     expect(poolGame.availability, GameAvailability.launch);

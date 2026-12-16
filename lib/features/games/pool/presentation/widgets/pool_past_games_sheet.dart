@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -50,6 +51,8 @@ class PoolPastGamesSheet extends ConsumerStatefulWidget {
 }
 
 class _PoolPastGamesSheetState extends ConsumerState<PoolPastGamesSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// A row has been tapped: the sheet is closing, and a second tap in the
   /// same frame must neither open a second game nor close the page under it.
   bool _opening = false;
@@ -87,10 +90,10 @@ class _PoolPastGamesSheetState extends ConsumerState<PoolPastGamesSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Line(PoolStrings.pastGamesFailed),
+          _Line(PoolStrings.pastGamesFailed(l)),
           const SizedBox(height: 16),
           GameSecondaryButton(
-            label: GameStrings.tryAgain,
+            label: GameText.tryAgain(l),
             onTap: () => ref.invalidate(poolPastGamesProvider),
           ),
         ],
@@ -99,7 +102,7 @@ class _PoolPastGamesSheetState extends ConsumerState<PoolPastGamesSheet> {
       final games = past.valueOrNull ?? const <PoolPastGame>[];
       body =
           games.isEmpty
-              ? const _Line(PoolStrings.pastGamesEmpty)
+              ? _Line(PoolStrings.pastGamesEmpty(l))
               : Flexible(
                 child: ListView(
                   shrinkWrap: true,
@@ -108,7 +111,7 @@ class _PoolPastGamesSheetState extends ConsumerState<PoolPastGamesSheet> {
                     for (final game in games)
                       _PastGameRow(
                         game: game,
-                        line: _lineOf(game, account, partnerName),
+                        line: _lineOf(l, game, account, partnerName),
                         onTap: () => _open(game.sessionId),
                       ),
                   ],
@@ -131,8 +134,8 @@ class _PoolPastGamesSheetState extends ConsumerState<PoolPastGamesSheet> {
               children: [
                 Semantics(
                   header: true,
-                  child: const Text(
-                    PoolStrings.pastGames,
+                  child: Text(
+                    PoolStrings.pastGames(l),
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                   ),
                 ),
@@ -148,9 +151,14 @@ class _PoolPastGamesSheetState extends ConsumerState<PoolPastGamesSheet> {
 }
 
 /// How [game] ended, for [viewer]: a game with no winner is a draw.
-String _lineOf(PoolPastGame game, String? viewer, String? partnerName) {
+String _lineOf(
+  AppLocalizations l,
+  PoolPastGame game,
+  String? viewer,
+  String? partnerName,
+) {
   final winner = game.winnerId;
-  return PoolStrings.pastGameLine(
+  return PoolStrings.pastGameLine(l, 
     youWon: winner == null ? null : winner == viewer,
     name: partnerName,
     reason: game.reason,
@@ -189,12 +197,13 @@ class _PastGameRow extends StatelessWidget {
 
   final PoolPastGame game;
 
-  /// How it ended ([PoolStrings.pastGameLine]).
+  /// How it ended ([PoolStrings.pastGameLine(l)]).
   final String line;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final local = game.completedAt.toLocal();
     // The time's space non-breaking: "02:30 PM" never splits on a narrow
     // phone. The label reads the same.
@@ -214,7 +223,7 @@ class _PastGameRow extends StatelessWidget {
           container: true,
           button: true,
           excludeSemantics: true,
-          label: PoolStrings.pastGameLabel(date, line),
+          label: PoolStrings.pastGameLabel(l, date, line),
           onTap: onTap,
           child: InkWell(
             onTap: onTap,

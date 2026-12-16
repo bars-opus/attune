@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/game_test_support.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Rendered and LOOKED AT, not merely diffed.
 ///
@@ -40,6 +41,8 @@ void main() {
       designSize: const Size(375, 812),
       builder:
           (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             theme: ThemeData(fontFamily: 'Roboto'),
             home: Scaffold(
               backgroundColor: thisOrThatTheme.deep,

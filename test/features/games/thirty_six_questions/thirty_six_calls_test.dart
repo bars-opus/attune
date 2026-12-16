@@ -17,6 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'support/quietly.dart';
 import 'support/thirty_six_account.dart';
 import 'support/thirty_six_fakes.dart';
+import '../support/en.dart';
 
 void main() {
   late MockThirtySixQuestionRepository repository;
@@ -97,7 +98,7 @@ void main() {
       expect(next.open, isNull);
       expect(next.lastJourney, isNull);
       expect(calls.reads, isEmpty);
-      expect(thirtySixLandingState(next).caption, 'Chapter 2 is next');
+      expect(thirtySixLandingState(next).captionFor(en), 'Chapter 2 is next');
 
       // A chapter in play: its session, read whole.
       when(() => repository.getJourneyChapters('j1')).thenAnswer(

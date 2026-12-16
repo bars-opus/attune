@@ -7,6 +7,7 @@ import 'package:attune/features/games/pool/domain/pool_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/whose_move_rows.dart';
+import 'support/en.dart';
 
 GameCardState _state({
   String status = 'active',
@@ -39,8 +40,7 @@ void main() {
       // sender is waiting; the recipient is being asked to play. Getting
       // this backwards would tell the wrong person to take a turn.
       expect(
-        gameCardLabel(
-          state: _state(status: 'invited'),
+        gameCardLabel(l: en, state: _state(status: 'invited'),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
@@ -48,8 +48,7 @@ void main() {
         'Waiting for Ama',
       );
       expect(
-        gameCardLabel(
-          state: _state(status: 'invited'),
+        gameCardLabel(l: en, state: _state(status: 'invited'),
           viewerId: them,
           viewerIsSender: false,
         ),
@@ -63,16 +62,14 @@ void main() {
       // the game. A sender who moved first would otherwise permanently
       // read "Your move".
       expect(
-        gameCardLabel(
-          state: _state(turn: me),
+        gameCardLabel(l: en, state: _state(turn: me),
           viewerId: me,
           viewerIsSender: true,
         ),
         'Your move',
       );
       expect(
-        gameCardLabel(
-          state: _state(turn: them),
+        gameCardLabel(l: en, state: _state(turn: them),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
@@ -86,16 +83,14 @@ void main() {
       // A label with a hole in it ("Waiting for ") is worse than a
       // formal one, so the default has to read as a sentence.
       expect(
-        gameCardLabel(
-          state: _state(status: 'invited'),
+        gameCardLabel(l: en, state: _state(status: 'invited'),
           viewerId: me,
           viewerIsSender: true,
         ),
         'Waiting for your partner',
       );
       expect(
-        gameCardLabel(
-          state: _state(turn: them),
+        gameCardLabel(l: en, state: _state(turn: them),
           viewerId: me,
           viewerIsSender: true,
         ),
@@ -105,16 +100,14 @@ void main() {
 
     test('a win reads as a win only for the winner', () {
       expect(
-        gameCardLabel(
-          state: _state(status: 'completed', winner: me),
+        gameCardLabel(l: en, state: _state(status: 'completed', winner: me),
           viewerId: me,
           viewerIsSender: false,
         ),
         'You won!',
       );
       expect(
-        gameCardLabel(
-          state: _state(status: 'completed', winner: them),
+        gameCardLabel(l: en, state: _state(status: 'completed', winner: them),
           viewerId: me,
           viewerIsSender: false,
         ),
@@ -126,8 +119,7 @@ void main() {
       // 36 Questions and the session games simply end -- nobody wins. A
       // null winner must not read as a loss to both partners.
       expect(
-        gameCardLabel(
-          state: _state(status: 'completed'),
+        gameCardLabel(l: en, state: _state(status: 'completed'),
           viewerId: me,
           viewerIsSender: true,
         ),
@@ -139,8 +131,7 @@ void main() {
       // Games where both partners answer each round carry no
       // current_turn_user_id. "Their move" would be wrong for both.
       expect(
-        gameCardLabel(
-          state: _state(round: 3, total: 9),
+        gameCardLabel(l: en, state: _state(round: 3, total: 9),
           viewerId: me,
           viewerIsSender: false,
         ),
@@ -150,7 +141,7 @@ void main() {
 
     test('a turnless game with no round data still says something', () {
       expect(
-        gameCardLabel(state: _state(), viewerId: me, viewerIsSender: false),
+        gameCardLabel(l: en, state: _state(), viewerId: me, viewerIsSender: false),
         // "Tap to play", not "In progress": current_round defaults to 0
         // and the session games never update it, so this branch is what a
         // card falls back to -- and it should invite the next move rather
@@ -161,8 +152,7 @@ void main() {
 
     test('an abandoned game reads as ended', () {
       expect(
-        gameCardLabel(
-          state: _state(status: 'abandoned'),
+        gameCardLabel(l: en, state: _state(status: 'abandoned'),
           viewerId: me,
           viewerIsSender: true,
         ),
@@ -182,8 +172,7 @@ void main() {
     );
 
     test('a finished chess card: You won!, You lost, or Draw', () {
-      String label(String? winner) => gameCardLabel(
-        state: GameCardState(
+      String label(String? winner) => gameCardLabel(l: en, state: GameCardState(
           gameType: 'chess',
           status: 'completed',
           currentTurnUserId: null,
@@ -198,11 +187,10 @@ void main() {
       expect(label(me), 'You won!');
       expect(label(them), 'You lost');
       expect(label(null), 'Draw');
-      expect(label(null), ChessStrings.cardDraw);
+      expect(label(null), ChessStrings.cardDraw(en));
       // Pool's draw (the shot limit) reads the same way, in its own words.
       expect(
-        gameCardLabel(
-          state: const GameCardState(
+        gameCardLabel(l: en, state: const GameCardState(
             gameType: 'pool',
             status: 'completed',
             currentTurnUserId: null,
@@ -214,12 +202,11 @@ void main() {
           viewerIsSender: true,
           partnerName: 'Ama',
         ),
-        PoolStrings.cardDraw,
+        PoolStrings.cardDraw(en),
       );
       // The control: another game with no winner is still Finished.
       expect(
-        gameCardLabel(
-          state: const GameCardState(
+        gameCardLabel(l: en, state: const GameCardState(
             gameType: 'word_hunt',
             status: 'completed',
             currentTurnUserId: null,
@@ -238,21 +225,18 @@ void main() {
     test(
       'a finished Snakes and Ladders card says who reached 100, and never won or lost',
       () {
-        final mine = gameCardLabel(
-          state: finished('snakes_and_ladders', me),
+        final mine = gameCardLabel(l: en, state: finished('snakes_and_ladders', me),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
         );
-        final named = gameCardLabel(
-          state: finished('snakes_and_ladders', them),
+        final named = gameCardLabel(l: en, state: finished('snakes_and_ladders', them),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
         );
         // The bubble's fallback when the name has not loaded.
-        final unnamed = gameCardLabel(
-          state: finished('snakes_and_ladders', them),
+        final unnamed = gameCardLabel(l: en, state: finished('snakes_and_ladders', them),
           viewerId: me,
           viewerIsSender: false,
         );
@@ -261,9 +245,9 @@ void main() {
         expect(named, 'Ama reached\u00A0100');
         expect(unnamed, 'Your partner reached\u00A0100');
         // Word for word what the result's headline says.
-        expect(mine, SnakesStrings.headlineMine);
-        expect(named, SnakesStrings.headlineTheirs('Ama'));
-        expect(unnamed, SnakesStrings.headlineTheirs(null));
+        expect(mine, SnakesStrings.headlineMine(en));
+        expect(named, SnakesStrings.headlineTheirs(en, 'Ama'));
+        expect(unnamed, SnakesStrings.headlineTheirs(en, null));
         for (final label in [mine, named, unnamed]) {
           expect(label.toLowerCase(), isNot(contains('won')));
           expect(label.toLowerCase(), isNot(contains('lost')));
@@ -274,8 +258,7 @@ void main() {
 
     test('another game with a winner still reads as it did', () {
       expect(
-        gameCardLabel(
-          state: finished('paint_ball', me),
+        gameCardLabel(l: en, state: finished('paint_ball', me),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
@@ -283,8 +266,7 @@ void main() {
         'You won!',
       );
       expect(
-        gameCardLabel(
-          state: finished('paint_ball', them),
+        gameCardLabel(l: en, state: finished('paint_ball', them),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
@@ -302,8 +284,7 @@ void main() {
     // reason a player had to sit on a blocking spinner instead.
     test('answered by the viewer reads as waiting', () {
       expect(
-        gameCardLabel(
-          state: _state(viewerAnswered: true, partnerAnswered: false),
+        gameCardLabel(l: en, state: _state(viewerAnswered: true, partnerAnswered: false),
           viewerId: me,
           viewerIsSender: true,
           partnerName: 'Ama',
@@ -314,8 +295,7 @@ void main() {
 
     test('answered by the partner reads as your turn', () {
       expect(
-        gameCardLabel(
-          state: _state(viewerAnswered: false, partnerAnswered: true),
+        gameCardLabel(l: en, state: _state(viewerAnswered: false, partnerAnswered: true),
           viewerId: me,
           viewerIsSender: true,
         ),
@@ -330,17 +310,16 @@ void main() {
       final theirs = _state(viewerAnswered: false, partnerAnswered: true);
 
       expect(
-        gameCardLabel(state: mine, viewerId: me, viewerIsSender: true),
+        gameCardLabel(l: en, state: mine, viewerId: me, viewerIsSender: true),
         isNot(
-          gameCardLabel(state: theirs, viewerId: them, viewerIsSender: false),
+          gameCardLabel(l: en, state: theirs, viewerId: them, viewerIsSender: false),
         ),
       );
     });
 
     test('neither answered falls back to the round count', () {
       expect(
-        gameCardLabel(
-          state: _state(
+        gameCardLabel(l: en, state: _state(
             viewerAnswered: false,
             partnerAnswered: false,
             round: 2,
@@ -357,8 +336,7 @@ void main() {
       // The RPC can fail, and a card must not claim it is someone's turn
       // on no evidence.
       expect(
-        gameCardLabel(
-          state: _state(round: 3, total: 6),
+        gameCardLabel(l: en, state: _state(round: 3, total: 6),
           viewerId: me,
           viewerIsSender: true,
         ),
@@ -389,8 +367,7 @@ void main() {
       // A hunt is one round: still hunting, or no row.
       for (final flags in const [(false, false), (null, null)]) {
         expect(
-          gameCardLabel(
-            state: cardOf(
+          gameCardLabel(l: en, state: cardOf(
               gameType: 'word_hunt',
               round: 1,
               total: 1,
@@ -407,8 +384,7 @@ void main() {
       }
       // Finished, the partner still hunting.
       expect(
-        gameCardLabel(
-          state: cardOf(
+        gameCardLabel(l: en, state: cardOf(
             gameType: 'word_hunt',
             round: 1,
             total: 1,
@@ -432,8 +408,7 @@ void main() {
       expect(active.where((r) => r.viewer == true && r.partner == false), isNotEmpty);
       expect(active.where((r) => r.viewer == false && r.partner == true), isNotEmpty);
       for (final row in active) {
-        final label = gameCardLabel(
-          state: cardOf(
+        final label = gameCardLabel(l: en, state: cardOf(
             gameType: row.gameType,
             round: 2,
             total: 10,
@@ -460,8 +435,7 @@ void main() {
       const flags = [null, false, true];
       for (final viewer in flags) {
         for (final partner in flags) {
-          final label = gameCardLabel(
-            state: cardOf(
+          final label = gameCardLabel(l: en, state: cardOf(
               gameType: 'this_or_that',
               round: 2,
               total: 10,
@@ -487,8 +461,7 @@ void main() {
 
     test("another game's card with several rounds keeps its round label", () {
       expect(
-        gameCardLabel(
-          state: cardOf(
+        gameCardLabel(l: en, state: cardOf(
             gameType: 'this_or_that',
             round: 2,
             total: 10,
@@ -502,8 +475,7 @@ void main() {
       );
       // Two rounds is several.
       expect(
-        gameCardLabel(
-          state: cardOf(gameType: 'this_or_that', round: 1, total: 2),
+        gameCardLabel(l: en, state: cardOf(gameType: 'this_or_that', round: 1, total: 2),
           viewerId: me,
           viewerIsSender: true,
         ),
@@ -532,8 +504,7 @@ void main() {
       revealUnseen: revealUnseen,
     );
 
-    String label(GameCardState state) => gameCardLabel(
-      state: state,
+    String label(GameCardState state) => gameCardLabel(l: en, state: state,
       viewerId: me,
       viewerIsSender: true,
       partnerName: 'Ama',
@@ -585,8 +556,7 @@ void main() {
           unseenReveals: unseen,
         );
 
-    String label(GameCardState state) => gameCardLabel(
-      state: state,
+    String label(GameCardState state) => gameCardLabel(l: en, state: state,
       viewerId: me,
       viewerIsSender: true,
       partnerName: 'Ama',

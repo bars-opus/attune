@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -507,9 +508,9 @@ Future<({String relationshipId, String sessionId})> createWordHunt(
   return (relationshipId: couple.relationshipId, sessionId: sessionId);
 }
 
-/// tooManyGames, GameStrings.needsRelationship, or GameStrings.couldNotStart.
-String wordHuntStartFailureText(Object error) {
-  if (error is WordHuntTooManyGames) return WordHuntStrings.tooManyGames;
-  if (error is WordHuntNeedsRelationship) return GameStrings.needsRelationship;
-  return GameStrings.couldNotStart;
+/// tooManyGames, GameText.needsRelationship(l), or GameText.couldNotStart(l).
+String wordHuntStartFailureText(AppLocalizations l, Object error) {
+  if (error is WordHuntTooManyGames) return WordHuntStrings.tooManyGames(l);
+  if (error is WordHuntNeedsRelationship) return GameText.needsRelationship(l);
+  return GameText.couldNotStart(l);
 }

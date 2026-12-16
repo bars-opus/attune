@@ -11,11 +11,15 @@ import 'package:attune/features/games/pool/domain/pool_aim.dart';
 import 'package:attune/features/games/pool/domain/pool_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../features/games/support/en.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<BuildContext> _context(WidgetTester tester) async {
   late BuildContext context;
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Builder(
         builder: (c) {
           context = c;
@@ -60,8 +64,8 @@ void main() {
     expect(documentationGroupOf['pool'], DocumentationGroup.together);
     expect(DocumentationRegistry.getRelatedModuleIds('games').last, 'pool');
     final m = _pool;
-    expect(m.getTitle(context), PoolStrings.title);
-    expect(m.getSubtitle(context), PoolStrings.tagline);
+    expect(m.getTitle(context), PoolStrings.title(en));
+    expect(m.getSubtitle(context), PoolStrings.tagline(en));
     expect(m.icon, Icons.circle_outlined);
     // The next order after Chess's 20 (and 21) that no topic uses.
     expect(m.order, 22);
@@ -103,13 +107,13 @@ void main() {
     final context = await _context(tester);
     final all = _texts(context).join('\n');
     // The five sentences of How to play, word for word.
-    for (final line in PoolStrings.howToPlay) {
+    for (final line in PoolStrings.howToPlay(en)) {
       expect(all, contains(line));
     }
     // The two switches, by the names the settings show.
-    expect(all, contains(PoolStrings.aimLine));
-    expect(all, contains(PoolStrings.stepControls));
-    expect(all, contains(PoolStrings.aimAt));
+    expect(all, contains(PoolStrings.aimLine(en)));
+    expect(all, contains(PoolStrings.stepControls(en)));
+    expect(all, contains(PoolStrings.aimAt(en)));
   });
 
   testWidgets('every foul in the sentence the game says it with', (
@@ -120,10 +124,10 @@ void main() {
     for (final code in PoolStrings.foulCodes) {
       if (code == 'wrong_ball_first') {
         for (final r in PoolRefusal.values) {
-          expect(all, contains(PoolStrings.refusal(r)), reason: r.name);
+          expect(all, contains(PoolStrings.refusal(en, r)), reason: r.name);
         }
       } else {
-        final said = PoolStrings.foulSaid(code, mine: true);
+        final said = PoolStrings.foulSaid(en, code, mine: true);
         expect(said, isNot('That shot was a foul.'), reason: code);
         expect(all, contains(said), reason: code);
       }

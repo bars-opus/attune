@@ -4,6 +4,7 @@ import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_cha
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/thirty_six_fakes.dart';
+import '../support/en.dart';
 
 const _none = ThirtySixVisit();
 
@@ -527,7 +528,7 @@ void main() {
     }) {
       expect(state.status, status);
       expect(state.sessionId, sessionId);
-      expect(state.caption, caption);
+      expect(state.captionFor(en), caption);
     }
 
     // No journey in progress; the last one completed: finished.
@@ -590,7 +591,7 @@ void main() {
       );
       expect(state.status, GameLandingStatus.fresh, reason: ended);
       expect(state.sessionId, isNull, reason: ended);
-      expect(state.caption, 'Chapter 2 is next', reason: ended);
+      expect(state.captionFor(en), 'Chapter 2 is next', reason: ended);
     }
 
     // A chapter in play whose read failed: your turn, its session.
@@ -753,7 +754,7 @@ void main() {
       );
       expect(state.status, GameLandingStatus.yourTurn, reason: status);
       expect(state.sessionId, 's2', reason: status);
-      expect(state.caption, isNull, reason: status);
+      expect(state.captionFor(en), isNull, reason: status);
     }
   });
 
@@ -767,7 +768,7 @@ void main() {
       partnerName: 'Ama',
     );
     expect(state.status, GameLandingStatus.yourTurn);
-    expect(state.caption, 'Chapter 1 · Question 1 of 12');
+    expect(state.captionFor(en), 'Chapter 1 · Question 1 of 12');
 
     // Control: the same chapter sent by the partner is the invitation.
     final invited = thirtySixLandingState(
@@ -806,7 +807,7 @@ void main() {
       expect(state.status, GameLandingStatus.waiting, reason: '$unknown');
       expect(state.partnerName, isNull, reason: '$unknown');
       // The button falls back to "your partner", never "Partner".
-      expect(landingAction(state).label, 'Waiting for your partner');
+      expect(landingAction(state, en).label, 'Waiting for your partner');
     }
   });
 }

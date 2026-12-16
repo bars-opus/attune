@@ -24,6 +24,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/chess_router_host.dart';
+import '../support/en.dart';
 
 /// Every event the game fires, by name, in order.
 class _RecordingFeedback extends GameFeedback {
@@ -238,8 +239,7 @@ void main() {
     for (final kind in ChessStepKind.values) {
       final reading = readings[kind]!;
       expect(chessStepFor(reading), kind, reason: kind.name);
-      final screen = chessStepScreen(
-        kind,
+      final screen = chessStepScreen(l: en, kind,
         reading,
         partnerName: 'Ama',
         onBack: () {},
@@ -255,8 +255,7 @@ void main() {
     // Review Focus 12: a witness is always handed on. A fresh one never
     // celebrates.
     final result =
-        chessStepScreen(
-              ChessStepKind.result,
+        chessStepScreen(l: en, ChessStepKind.result,
               readings[ChessStepKind.result]!,
               onBack: () {},
               partnerNameSettled: true,
@@ -266,8 +265,7 @@ void main() {
     expect(result.witness!.takeCelebration(), isFalse);
     final given = GameEndWitness();
     expect(
-      (chessStepScreen(
-                ChessStepKind.result,
+      (chessStepScreen(l: en, ChessStepKind.result,
                 readings[ChessStepKind.result]!,
                 onBack: () {},
                 partnerNameSettled: true,
@@ -280,22 +278,20 @@ void main() {
 
     // The ended screens say what they are.
     final ended =
-        chessStepScreen(
-              ChessStepKind.ended,
+        chessStepScreen(l: en, ChessStepKind.ended,
               readings[ChessStepKind.ended]!,
               partnerName: 'Ama',
               onBack: () {},
               partnerNameSettled: true,
             )
             as ChessStatusScreen;
-    expect(ended.title, ChessStrings.endedTitle);
+    expect(ended.title, ChessStrings.endedTitle(en));
     expect(ended.message, 'This game ended after 1 move, with no\u00A0winner.');
     expect(ended.actionLabel, GameStrings.backToGames);
 
     // A game that lapsed says why it ended (final review M7).
     final lapsed =
-        chessStepScreen(
-              ChessStepKind.ended,
+        chessStepScreen(l: en, ChessStepKind.ended,
               ChessReading(
                 session: chessSession(
                   twoPlies.copyWith(
@@ -319,8 +315,7 @@ void main() {
 
     // The board, drawn for the result under an open board.
     expect(
-      chessStepScreen(
-        ChessStepKind.play,
+      chessStepScreen(l: en, ChessStepKind.play,
         readings[ChessStepKind.result]!,
         onBack: () {},
         partnerNameSettled: true,
@@ -335,8 +330,7 @@ void main() {
     );
     for (final kind in ChessStepKind.values) {
       expect(
-        chessStepScreen(
-          kind,
+        chessStepScreen(l: en, kind,
           stranger,
           onBack: () {},
           partnerNameSettled: true,
@@ -344,7 +338,7 @@ void main() {
         isA<ChessStatusScreen>().having(
           (screen) => screen.title,
           'title',
-          ChessStrings.notFoundTitle,
+          ChessStrings.notFoundTitle(en),
         ),
       );
     }
@@ -357,7 +351,7 @@ void main() {
     ) async {
       // I invite; Ama accepts, so Ama is White.
       await pump(tester, game: myInvitation);
-      expect(find.text(ChessStrings.inviteSentHeading('Ama')), findsOneWidget);
+      expect(find.text(ChessStrings.inviteSentHeading(en, 'Ama')), findsOneWidget);
       expect(find.text('Ama plays White and moves first'), findsOneWidget);
       expect(reads(), 1);
 
@@ -382,7 +376,7 @@ void main() {
       // White's move, by a live event.
       await partnerMoves(tester, 'f2f3');
       expect(square('White pawn on f3'), findsOneWidget);
-      expect(status(tester), ChessStrings.yourMove);
+      expect(status(tester), ChessStrings.yourMove(en));
 
       await move(tester, 'e7', 'e5');
       await tester.pumpAndSettle();
@@ -390,7 +384,7 @@ void main() {
       expect(status(tester), "It is Ama's move.");
 
       await partnerMoves(tester, 'g2g4');
-      expect(status(tester), ChessStrings.yourMove);
+      expect(status(tester), ChessStrings.yourMove(en));
 
       final shown = tester.state(find.byType(ChessPlayScreen));
       await move(tester, 'd8', 'h4');
@@ -411,14 +405,14 @@ void main() {
     ) async {
       // Ama invites; I join, so I am White and move first.
       await pump(tester, game: theirInvitation);
-      expect(find.text(ChessStrings.inviteHeading('Ama')), findsOneWidget);
+      expect(find.text(ChessStrings.inviteHeading(en, 'Ama')), findsOneWidget);
       expect(find.text('You play White and move first'), findsOneWidget);
 
-      await tester.tap(primary(ChessStrings.join));
+      await tester.tap(primary(ChessStrings.join(en)));
       await tester.pumpAndSettle();
       expect(gateway.count('acceptSession'), 1);
       expect(find.byType(ChessPlayScreen), findsOneWidget);
-      expect(status(tester), ChessStrings.yourMove);
+      expect(status(tester), ChessStrings.yourMove(en));
       final shown = tester.state(find.byType(ChessPlayScreen));
 
       await move(tester, 'f2', 'f3');
@@ -460,7 +454,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(reads(), 2);
     expect(square('Black pawn on e5'), findsOneWidget);
-    expect(status(tester), ChessStrings.yourMove);
+    expect(status(tester), ChessStrings.yourMove(en));
   });
 
   testWidgets('the partner joining while my invitation is open shows the '
@@ -471,8 +465,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ChessPlayScreen), findsOneWidget);
     // Ama accepted, so Ama is White and moves first.
-    expect(status(tester), ChessStrings.theirMove('Ama'));
-    expect(find.text(ChessStrings.inviteSentHeading('Ama')), findsNothing);
+    expect(status(tester), ChessStrings.theirMove(en, 'Ama'));
+    expect(find.text(ChessStrings.inviteSentHeading(en, 'Ama')), findsNothing);
   });
 
   testWidgets('the partner saying Not now shows it ended', (tester) async {
@@ -480,19 +474,19 @@ void main() {
     gateway.game = now().copyWith(status: 'abandoned');
     await fire(tester);
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.endedUnplayedTitle), findsOneWidget);
-    expect(find.text(ChessStrings.cancelInvitation), findsNothing);
+    expect(find.text(ChessStrings.endedUnplayedTitle(en)), findsOneWidget);
+    expect(find.text(ChessStrings.cancelInvitation(en)), findsNothing);
     expect(find.byType(ChessPlayScreen), findsNothing);
   });
 
   testWidgets('the inviter cancelling shows it ended', (tester) async {
     await pump(tester, game: theirInvitation);
-    expect(primary(ChessStrings.join), findsOneWidget);
+    expect(primary(ChessStrings.join(en)), findsOneWidget);
     gateway.game = now().copyWith(status: 'abandoned');
     await fire(tester);
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.endedUnplayedTitle), findsOneWidget);
-    expect(primary(ChessStrings.join), findsNothing);
+    expect(find.text(ChessStrings.endedUnplayedTitle(en)), findsOneWidget);
+    expect(primary(ChessStrings.join(en)), findsNothing);
   });
 
   testWidgets('the partner moving while my board is open moves their piece '
@@ -503,7 +497,7 @@ void main() {
     await partnerMoves(tester, 'e7e5');
     expect(square('Black pawn on e5'), findsOneWidget);
     expect(square('e7, empty'), findsOneWidget);
-    expect(status(tester), ChessStrings.yourMove);
+    expect(status(tester), ChessStrings.yourMove(en));
     expect(tester.state(find.byType(ChessPlayScreen)), same(shown));
   });
 
@@ -539,7 +533,7 @@ void main() {
     expect(now().ply, 1);
     expect(square('White knight on f3'), findsOneWidget);
     expect(status(tester), "It is Ama's move.");
-    expect(find.text(ChessStrings.moveNotSent), findsNothing);
+    expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
     expect(tester.state(find.byType(ChessPlayScreen)), same(shown));
   });
 
@@ -553,9 +547,9 @@ void main() {
         gateway.log.clear();
         await pump(tester, game: game);
         expect(find.byType(GameLeaveScope), findsOneWidget);
-        await ask(tester, ChessStrings.endGame, ChessStrings.endGameBody);
-        expect(inDialog(ChessStrings.keepPlaying), findsOneWidget);
-        await tester.tap(answer(ChessStrings.endGame));
+        await ask(tester, ChessStrings.endGame(en), ChessStrings.endGameBody(en));
+        expect(inDialog(ChessStrings.keepPlaying(en)), findsOneWidget);
+        await tester.tap(answer(ChessStrings.endGame(en)));
         await tester.pumpAndSettle();
         expect(gateway.count('endSession'), 1);
         expect(gateway.count('resign'), 0);
@@ -577,8 +571,8 @@ void main() {
     ) async {
       await pump(tester, game: twoPlies);
       await openSupport(tester);
-      expect(find.text(ChessStrings.resign), findsOneWidget);
-      expect(find.text(ChessStrings.endGame), findsNothing);
+      expect(find.text(ChessStrings.resign(en)), findsOneWidget);
+      expect(find.text(ChessStrings.endGame(en)), findsNothing);
     });
 
     testWidgets('Resign asks, then the partner has won', (tester) async {
@@ -586,27 +580,27 @@ void main() {
       // Keep playing changes nothing.
       await ask(
         tester,
-        ChessStrings.resign,
-        ChessStrings.resignBody('Ama'),
+        ChessStrings.resign(en),
+        ChessStrings.resignBody(en, 'Ama'),
       );
       expect(
-        ChessStrings.resignBody('Ama'),
+        ChessStrings.resignBody(en, 'Ama'),
         'If you resign, Ama wins the game.',
       );
       // The title is the question; the button keeps the row's word.
-      expect(find.text(ChessStrings.resignTitle), findsOneWidget);
-      expect(ChessStrings.resignTitle, 'Resign this game?');
-      await tester.tap(answer(ChessStrings.keepPlaying));
+      expect(find.text(ChessStrings.resignTitle(en)), findsOneWidget);
+      expect(ChessStrings.resignTitle(en), 'Resign this game?');
+      await tester.tap(answer(ChessStrings.keepPlaying(en)));
       await tester.pumpAndSettle();
       expect(gateway.count('resign'), 0);
       expect(find.byType(ChessPlayScreen), findsOneWidget);
 
       await ask(
         tester,
-        ChessStrings.resign,
-        ChessStrings.resignBody('Ama'),
+        ChessStrings.resign(en),
+        ChessStrings.resignBody(en, 'Ama'),
       );
-      await tester.tap(answer(ChessStrings.resign));
+      await tester.tap(answer(ChessStrings.resign(en)));
       await tester.pumpAndSettle();
       expect(gateway.count('resign'), 1);
       expect(gateway.count('endSession'), 0);
@@ -615,7 +609,7 @@ void main() {
       expect(now().winner, chessPartner);
       // The result is drawn here.
       expect(find.byType(ChessResultScreen), findsOneWidget);
-      expect(find.text(ChessStrings.leaveFailed), findsNothing);
+      expect(find.text(ChessStrings.leaveFailed(en)), findsNothing);
     });
 
     testWidgets('Resign crossing the partner\'s mating move: the result is the '
@@ -626,39 +620,39 @@ void main() {
       );
       await ask(
         tester,
-        ChessStrings.resign,
-        ChessStrings.resignBody('Ama'),
+        ChessStrings.resign(en),
+        ChessStrings.resignBody(en, 'Ama'),
       );
       via.onCall = (name) {
         if (name == 'resign') gateway.partnerMoves('d8h4');
       };
-      await tester.tap(answer(ChessStrings.resign));
+      await tester.tap(answer(ChessStrings.resign(en)));
       await tester.pumpAndSettle();
       expect(gateway.count('resign'), 1);
       expect(now().reason, 'checkmate');
       expect(now().winner, chessPartner);
       expect(find.byType(ChessResultScreen), findsOneWidget);
-      expect(find.text(ChessStrings.leaveFailed), findsNothing);
+      expect(find.text(ChessStrings.leaveFailed(en)), findsNothing);
       expect(find.text(GameStrings.somethingWentWrong), findsNothing);
     });
 
     testWidgets('End game crossing the partner\'s second move: shown as it '
         'is, nothing failed, and the row is Resign now', (tester) async {
       await pump(tester, game: theirMove);
-      await ask(tester, ChessStrings.endGame, ChessStrings.endGameBody);
+      await ask(tester, ChessStrings.endGame(en), ChessStrings.endGameBody(en));
       via.onCall = (name) {
         if (name == 'endSession') gateway.partnerMoves('e7e5');
       };
-      await tester.tap(answer(ChessStrings.endGame));
+      await tester.tap(answer(ChessStrings.endGame(en)));
       await tester.pumpAndSettle();
       via.onCall = null;
       expect(gateway.count('endSession'), 1);
       expect(now().status, 'active');
       expect(find.byType(ChessPlayScreen), findsOneWidget);
       expect(square('Black pawn on e5'), findsOneWidget);
-      expect(find.text(ChessStrings.leaveFailed), findsNothing);
+      expect(find.text(ChessStrings.leaveFailed(en)), findsNothing);
       await openSupport(tester);
-      expect(find.text(ChessStrings.resign), findsOneWidget);
+      expect(find.text(ChessStrings.resign(en)), findsOneWidget);
     });
 
     testWidgets('a leave that fails says so on the board and can be asked '
@@ -666,24 +660,24 @@ void main() {
       await pump(tester, game: twoPlies);
       await ask(
         tester,
-        ChessStrings.resign,
-        ChessStrings.resignBody('Ama'),
+        ChessStrings.resign(en),
+        ChessStrings.resignBody(en, 'Ama'),
       );
       gateway.failNext(Exception('offline'));
       final before = reads();
-      await tester.tap(answer(ChessStrings.resign));
+      await tester.tap(answer(ChessStrings.resign(en)));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.leaveFailed), findsOneWidget);
+      expect(find.text(ChessStrings.leaveFailed(en)), findsOneWidget);
       expect(find.textContaining('offline'), findsNothing);
       expect(reads(), before, reason: 'lesson 1: nothing read again');
       expect(now().status, 'active');
 
       await ask(
         tester,
-        ChessStrings.resign,
-        ChessStrings.resignBody('Ama'),
+        ChessStrings.resign(en),
+        ChessStrings.resignBody(en, 'Ama'),
       );
-      await tester.tap(answer(ChessStrings.resign));
+      await tester.tap(answer(ChessStrings.resign(en)));
       await tester.pumpAndSettle();
       expect(now().winner, chessPartner);
       expect(find.byType(ChessResultScreen), findsOneWidget);
@@ -709,7 +703,7 @@ void main() {
     expect(now().reason, 'resignation');
     expect(now().winner, chessMe);
     expect(find.byType(ChessResultScreen), findsOneWidget);
-    expect(find.text(ChessStrings.moveNotSent), findsNothing);
+    expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
     expect(find.text(GameStrings.somethingWentWrong), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -724,7 +718,7 @@ void main() {
     expect(now().status, 'abandoned');
     await fire(tester);
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.endedTitle), findsOneWidget);
+    expect(find.text(ChessStrings.endedTitle(en)), findsOneWidget);
     // It says why: nobody moved for 14 days (final review M7).
     expect(
       find.text(
@@ -748,8 +742,8 @@ void main() {
     await move(tester, 'g1', 'f3');
     await tester.pumpAndSettle();
     expect(now().status, 'abandoned');
-    expect(find.text(ChessStrings.endedTitle), findsOneWidget);
-    expect(find.text(ChessStrings.moveNotSent), findsNothing);
+    expect(find.text(ChessStrings.endedTitle(en)), findsOneWidget);
+    expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
     expect(find.byType(GameLeaveScope), findsNothing);
     expect(primary(GameStrings.backToGames), findsOneWidget);
     expect(sends(), hasLength(1));
@@ -764,7 +758,7 @@ void main() {
     await move(tester, 'g1', 'f3');
     await tester.pumpAndSettle();
     expect(now().status, 'active');
-    expect(find.text(ChessStrings.endedTitle), findsOneWidget);
+    expect(find.text(ChessStrings.endedTitle(en)), findsOneWidget);
     expect(find.byType(ChessPlayScreen), findsNothing);
     expect(find.byType(GameLeaveScope), findsNothing);
     expect(primary(GameStrings.backToGames), findsOneWidget);
@@ -784,7 +778,7 @@ void main() {
     expect(sends(), hasLength(2));
     expect(now().status, 'active');
     expect(find.byType(ChessPlayScreen), findsOneWidget);
-    expect(find.text(ChessStrings.endedTitle), findsNothing);
+    expect(find.text(ChessStrings.endedTitle(en)), findsNothing);
     expect(find.byType(GameLeaveScope), findsOneWidget);
   });
 
@@ -796,7 +790,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(GameStrings.somethingWentWrong), findsNothing);
     expect(tester.element(find.byType(ChessPlayScreen)), same(shown));
-    expect(status(tester), ChessStrings.yourMove);
+    expect(status(tester), ChessStrings.yourMove(en));
   });
 
   testWidgets('a move that landed whose re-read fails is the error, and Try '
@@ -864,7 +858,7 @@ void main() {
           .after(['e2e4', 'e7e5', 'g1f3', 'b8c6'])
           .copyWith(status: 'abandoned', currentTurn: null),
     );
-    expect(find.text(ChessStrings.endedTitle), findsOneWidget);
+    expect(find.text(ChessStrings.endedTitle(en)), findsOneWidget);
     expect(
       find.text('This game ended after 2 moves, with no\u00A0winner.'),
       findsOneWidget,
@@ -912,8 +906,8 @@ void main() {
     expect(gateway.log.single.caller, chessPartner);
     // Their face of the invitation: Join, and they are told they play White
     // (whoever accepts moves first).
-    expect(primary(ChessStrings.join), findsOneWidget);
-    expect(find.text(ChessStrings.cancelInvitation), findsNothing);
+    expect(primary(ChessStrings.join(en)), findsOneWidget);
+    expect(find.text(ChessStrings.cancelInvitation(en)), findsNothing);
     expect(find.text('You play White and move first'), findsOneWidget);
   });
 
@@ -939,7 +933,7 @@ void main() {
     expect(gateway.count('createSession'), 1);
     final first = now().sessionId;
     expect(find.byType(ChessGameScreen), findsOneWidget);
-    expect(find.text(ChessStrings.inviteSentHeading('Ama')), findsOneWidget);
+    expect(find.text(ChessStrings.inviteSentHeading(en, 'Ama')), findsOneWidget);
     // Ama accepts, so Ama is White and moves first.
     expect(find.text('Ama plays White and moves first'), findsOneWidget);
 
@@ -956,20 +950,20 @@ void main() {
     gateway.partnerOffersDraw();
     await fire(tester);
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.drawOfferFrom('Ama')), findsOneWidget);
-    await tester.tap(secondary(ChessStrings.declineDraw));
+    expect(find.text(ChessStrings.drawOfferFrom(en, 'Ama')), findsOneWidget);
+    await tester.tap(secondary(ChessStrings.declineDraw(en)));
     await tester.pumpAndSettle();
     expect(gateway.count('answerDraw'), 1);
     expect(now().drawOfferedBy, isNull);
-    expect(find.text(ChessStrings.drawOfferFrom('Ama')), findsNothing);
+    expect(find.text(ChessStrings.drawOfferFrom(en, 'Ama')), findsNothing);
 
     await move(tester, 'b8', 'c6');
     await tester.pumpAndSettle();
     await partnerMoves(tester, 'f1c4');
 
     // A resignation, and the result.
-    await ask(tester, ChessStrings.resign, ChessStrings.resignBody('Ama'));
-    await tester.tap(answer(ChessStrings.resign));
+    await ask(tester, ChessStrings.resign(en), ChessStrings.resignBody(en, 'Ama'));
+    await tester.tap(answer(ChessStrings.resign(en)));
     await tester.pumpAndSettle();
     expect(now().winner, chessPartner);
     expect(find.byType(ChessResultScreen), findsOneWidget);
@@ -981,18 +975,18 @@ void main() {
     expect(gateway.count('createSession'), 2);
     expect(now().sessionId, isNot(first));
     expect(now().whiteId, chessPartner);
-    expect(find.text(ChessStrings.inviteSentHeading('Ama')), findsOneWidget);
+    expect(find.text(ChessStrings.inviteSentHeading(en, 'Ama')), findsOneWidget);
     expect(find.text('Ama plays White and moves first'), findsOneWidget);
 
     // Back to the landing page: Past games lists the resigned game.
     Navigator.of(tester.element(find.byType(ChessGameScreen))).pop();
     await tester.pumpAndSettle();
     expect(find.byType(ChessGameScreen), findsNothing);
-    await tester.tap(find.text(ChessStrings.pastGames));
+    await tester.tap(find.text(ChessStrings.pastGames(en)));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOneWidget);
     expect(
-      find.text(ChessStrings.pastGameLine(youWon: false, resigned: true)),
+      find.text(ChessStrings.pastGameLine(en, youWon: false, resigned: true)),
       findsOneWidget,
     );
   });

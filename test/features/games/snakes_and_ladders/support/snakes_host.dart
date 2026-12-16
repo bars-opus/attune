@@ -15,6 +15,7 @@ import '../../platform/support/controlled_live.dart';
 import '../../platform/support/game_alone_host.dart';
 import '../../platform/support/game_test_support.dart';
 import 'snakes_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What the host draws while the game is being read.
 const String snakesHostLoading = 'loading';
@@ -141,6 +142,8 @@ Future<void> pumpSnakesStep(
         events.override,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: theme ?? ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,

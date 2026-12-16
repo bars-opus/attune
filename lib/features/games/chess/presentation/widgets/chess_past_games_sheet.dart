@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/chess/domain/chess_state.dart';
@@ -52,6 +53,8 @@ class ChessPastGamesSheet extends ConsumerStatefulWidget {
 }
 
 class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// A row has been tapped: the sheet is closing, and a second tap in the
   /// same frame must neither open a second game nor close the page under it.
   bool _opening = false;
@@ -65,6 +68,7 @@ class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final past = ref.watch(chessPastGamesProvider);
     // Who each row is read for, and the partner it names: the couple the
     // read above asks for. A name still on its way is "your partner".
@@ -89,10 +93,10 @@ class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Line(ChessStrings.pastGamesFailed),
+          _Line(ChessStrings.pastGamesFailed(l)),
           const SizedBox(height: 16),
           GameSecondaryButton(
-            label: GameStrings.tryAgain,
+            label: GameText.tryAgain(l),
             onTap: () => ref.invalidate(chessPastGamesProvider),
           ),
         ],
@@ -101,7 +105,7 @@ class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
       final games = past.valueOrNull ?? const <ChessPastGame>[];
       body =
           games.isEmpty
-              ? const _Line(ChessStrings.pastGamesEmpty)
+              ? _Line(ChessStrings.pastGamesEmpty(l))
               : Flexible(
                 child: ListView(
                   shrinkWrap: true,
@@ -110,7 +114,7 @@ class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
                     for (final game in games)
                       _PastGameRow(
                         game: game,
-                        line: _lineOf(game, account, partnerName),
+                        line: _lineOf(l, game, account, partnerName),
                         onTap: () => _open(game.sessionId),
                       ),
                   ],
@@ -133,8 +137,8 @@ class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
               children: [
                 Semantics(
                   header: true,
-                  child: const Text(
-                    ChessStrings.pastGames,
+                  child: Text(
+                    ChessStrings.pastGames(l),
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                   ),
                 ),
@@ -150,9 +154,14 @@ class _ChessPastGamesSheetState extends ConsumerState<ChessPastGamesSheet> {
 }
 
 /// How [game] ended, for [viewer]: a game with no winner is a draw.
-String _lineOf(ChessPastGame game, String? viewer, String? partnerName) {
+String _lineOf(
+  AppLocalizations l,
+  ChessPastGame game,
+  String? viewer,
+  String? partnerName,
+) {
   final winner = game.winnerId;
-  return ChessStrings.pastGameLine(
+  return ChessStrings.pastGameLine(l, 
     youWon: winner == null ? null : winner == viewer,
     resigned: game.reason == ChessEndReason.resignation,
     name: partnerName,
@@ -192,12 +201,13 @@ class _PastGameRow extends StatelessWidget {
 
   final ChessPastGame game;
 
-  /// How it ended ([ChessStrings.pastGameLine]).
+  /// How it ended ([ChessStrings.pastGameLine(l)]).
   final String line;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final local = game.completedAt.toLocal();
     // The time's space non-breaking: "02:30 PM" never splits on a narrow
     // phone. The label reads the same.
@@ -217,7 +227,7 @@ class _PastGameRow extends StatelessWidget {
           container: true,
           button: true,
           excludeSemantics: true,
-          label: ChessStrings.pastGameLabel(date, line),
+          label: ChessStrings.pastGameLabel(l, date, line),
           onTap: onTap,
           child: InkWell(
             onTap: onTap,

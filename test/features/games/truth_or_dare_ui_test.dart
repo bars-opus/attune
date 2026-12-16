@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/game_test_support.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('tone', () {
@@ -21,6 +22,8 @@ void main() {
       for (final tone in tones) {
         await tester.pumpWidget(
           MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
               builder: (context) {
                 seen.add(TruthOrDarePalette.of(context, tone: tone).toneAccent);
@@ -47,6 +50,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: TruthOrDareScaffold(
             tone: 'spicy',
             child: Builder(
@@ -62,6 +67,8 @@ void main() {
       late Color spicy;
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder: (context) {
               spicy = TruthOrDarePalette.of(context, tone: 'spicy').toneAccent;
@@ -139,6 +146,8 @@ void main() {
         const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
           child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: Center(child: TruthOrDareWaitingMark())),
           ),
         ),
@@ -215,7 +224,9 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: TruthOrDarePromptCard(
               kind: 'truth',
@@ -248,6 +259,8 @@ void main() {
         const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
           child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: TruthOrDarePromptCard(
                 kind: 'dare',

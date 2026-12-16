@@ -6551,4 +6551,2281 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get games_platform_partnerLabelStart => 'Your partner';
+
+  @override
+  String get games_platform_name_thisOrThat => 'This or That';
+
+  @override
+  String get games_platform_name_truthOrDare => 'Truth or Dare';
+
+  @override
+  String get games_platform_name_thirtySix => '36 Questions';
+
+  @override
+  String get games_platform_name_mirror => 'Mirror';
+
+  @override
+  String get games_platform_name_slidingScale => 'Sliding Scale';
+
+  @override
+  String get games_platform_name_scenario => 'Scenario';
+
+  @override
+  String get games_platform_name_loveMap => 'Love Map';
+
+  @override
+  String get games_platform_name_paintBall => 'Paint Ball';
+
+  @override
+  String get games_platform_name_snakes => 'Snakes and Ladders';
+
+  @override
+  String get games_platform_name_chess => 'Chess';
+
+  @override
+  String get games_platform_name_pool => 'Pool';
+
+  @override
+  String get games_platform_name_wordHunt => 'Word Hunt';
+
+  @override
+  String get games_platform_name_neverHaveIEver => 'Never Have I Ever';
+
+  @override
+  String get games_platform_tagline_thisOrThat => 'Quick choices, shared reveals';
+
+  @override
+  String get games_platform_tagline_truthOrDare => 'Playful prompts for two';
+
+  @override
+  String get games_platform_tagline_thirtySix => 'A slow, guided way to feel closer';
+
+  @override
+  String get games_platform_tagline_wordHunt => 'One hidden word. Find it your own way.';
+
+  @override
+  String get games_platform_tagline_snakes => 'No questions, just a die';
+
+  @override
+  String get games_platform_tagline_chess => 'The old game of kings, a move whenever you have a minute';
+
+  @override
+  String get games_platform_tagline_pool => '8-ball, one shot at a time';
+
+  @override
+  String get games_platform_tagline_mirror => 'How well do you read each other right now?';
+
+  @override
+  String get games_platform_tagline_slidingScale => 'Where you each land on what matters';
+
+  @override
+  String get games_platform_tagline_scenario => 'What you would each do, and why';
+
+  @override
+  String get games_platform_tagline_loveMap => 'Their inner world, a few prompts at a time';
+
+  @override
+  String get games_platform_tagline_paintBall => 'Turn-based color battle';
+
+  @override
+  String get games_platform_tagline_neverHaveIEver => 'Light confessions and laughs';
+
+  @override
+  String get games_platform_collection_arcade => 'Arcade';
+
+  @override
+  String get games_platform_collection_quickPlay => 'Quick play';
+
+  @override
+  String get games_platform_collection_funAndPlayful => 'Fun and playful';
+
+  @override
+  String get games_platform_collection_goDeeper => 'Go deeper';
+
+  @override
+  String games_platform_plusFeature(String label) {
+    return '$label, Plus feature';
+  }
+
+  @override
+  String games_platform_titleAndTagline(String title, String tagline) {
+    return '$title, $tagline';
+  }
+
+  @override
+  String games_platform_titleAndStatus(String title, String status) {
+    return '$title, $status';
+  }
+
+  @override
+  String games_platform_listAnd(String start, String last) {
+    return '$start and $last';
+  }
+
+  @override
+  String get games_platform_listComma => ', ';
+
+  @override
+  String get games_platform_cardLetsPlay => 'Let\'s play!';
+
+  @override
+  String get games_platform_cardRevealReady => 'Reveal ready';
+
+  @override
+  String get games_platform_cardFinished => 'Finished';
+
+  @override
+  String get games_platform_cardYouWon => 'You won!';
+
+  @override
+  String get games_platform_cardYouLost => 'You lost';
+
+  @override
+  String get games_platform_cardEnded => 'Ended';
+
+  @override
+  String games_platform_cardYourTurnCount(int answered, int total) {
+    return 'Your turn · $answered of $total';
+  }
+
+  @override
+  String get games_platform_cardTapToPlay => 'Tap to play';
+
+  @override
+  String get games_platform_cardYourMove => 'Your move';
+
+  @override
+  String games_platform_cardTheirMove(String name) {
+    return '$name\'s move';
+  }
+
+  @override
+  String get games_platform_cardInProgress => 'In progress';
+
+  @override
+  String games_platform_cardAnswersToRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n answers to read',
+      one: '1 answer to read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_platform_cardGone => 'No longer available';
+
+  @override
+  String get games_platform_cardUnavailable => 'Not available';
+
+  @override
+  String get games_platform_cardGame => 'Game';
+
+  @override
+  String get games_platform_cardCouldNotLoad => 'Couldn\'t load right now';
+
+  @override
+  String games_platform_cardSemantics(String title, String label) {
+    return '$title. $label';
+  }
+
+  @override
+  String get games_platform_backToChat => 'Back to chat';
+
+  @override
+  String get games_platform_inviteSubtitle => 'Invite them to play';
+
+  @override
+  String get games_platform_removeInvite => 'Remove game invitation';
+
+  @override
+  String get games_platform_inviteCouldNotSend => 'Could not send. Check your connection.';
+
+  @override
+  String get games_platform_invitePlus => 'Starting a new 36 Questions journey is part of Plus. See Settings > Plan.';
+
+  @override
+  String get games_chess_side_white => 'White';
+
+  @override
+  String get games_chess_side_black => 'Black';
+
+  @override
+  String get games_chess_kind_pawn => 'pawn';
+
+  @override
+  String get games_chess_kind_knight => 'knight';
+
+  @override
+  String get games_chess_kind_bishop => 'bishop';
+
+  @override
+  String get games_chess_kind_rook => 'rook';
+
+  @override
+  String get games_chess_kind_queen => 'queen';
+
+  @override
+  String get games_chess_kind_king => 'king';
+
+  @override
+  String get games_chess_pieceTitle_pawn => 'Pawn';
+
+  @override
+  String get games_chess_pieceTitle_knight => 'Knight';
+
+  @override
+  String get games_chess_pieceTitle_bishop => 'Bishop';
+
+  @override
+  String get games_chess_pieceTitle_rook => 'Rook';
+
+  @override
+  String get games_chess_pieceTitle_queen => 'Queen';
+
+  @override
+  String get games_chess_pieceTitle_king => 'King';
+
+  @override
+  String games_chess_squareMoveTo(String piece, String square) {
+    return 'Move $piece to $square';
+  }
+
+  @override
+  String games_chess_squareMoveToCapture(String piece, String square, String taken) {
+    return 'Move $piece to $square and capture the $taken';
+  }
+
+  @override
+  String games_chess_squareEmpty(String square) {
+    return '$square, empty';
+  }
+
+  @override
+  String games_chess_squareOccupied(String side, String piece, String square, String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'selected': ', selected',
+        'inCheck': ', in check',
+        'both': ', selected, in check',
+        'other': '',
+      },
+    );
+    return '$side $piece on $square$_temp0';
+  }
+
+  @override
+  String get games_chess_yourMove => 'It is your move.';
+
+  @override
+  String games_chess_theirMove(String name) {
+    return 'It is $name\'s move.';
+  }
+
+  @override
+  String games_chess_youPlay(String side) {
+    return 'You play $side.';
+  }
+
+  @override
+  String games_chess_captionInvited(String name) {
+    return '$name started a game';
+  }
+
+  @override
+  String get games_chess_captionInvitationSent => 'Invitation sent';
+
+  @override
+  String get games_chess_seeLastGame => 'See the last game';
+
+  @override
+  String get games_chess_pastGames => 'Past games';
+
+  @override
+  String get games_chess_tooManyGames => 'That is enough new games for now. Try again in a little while.';
+
+  @override
+  String get games_chess_notFoundTitle => 'This game of chess could not be found.';
+
+  @override
+  String get games_chess_endedUnplayedTitle => 'This game of chess ended before it was played.';
+
+  @override
+  String get games_chess_endedUnplayedBody => 'Start a new one from Chess whenever you like.';
+
+  @override
+  String get games_chess_endedTitle => 'This game of chess ended before it was finished.';
+
+  @override
+  String games_chess_endedBody(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves moves',
+      one: '1 move',
+    );
+    return 'This game ended after $_temp0, with no winner.';
+  }
+
+  @override
+  String games_chess_endedBodyLapsed(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves moves',
+      one: '1 move',
+    );
+    return 'Nobody moved for 14 days, so this game ended after $_temp0, with no winner.';
+  }
+
+  @override
+  String get games_chess_howToPlay1 => 'You and your partner take turns to move one piece. White moves first.';
+
+  @override
+  String get games_chess_howToPlay2 => 'Touch one of your pieces to see every square it can go to.';
+
+  @override
+  String get games_chess_howToPlay3 => 'You win by checkmate: your partner\'s king is attacked and cannot get away.';
+
+  @override
+  String get games_chess_howToPlay4 => 'There is no clock. Move whenever you have a minute, and your partner is told it is their move.';
+
+  @override
+  String get games_chess_howToPlay5 => 'Tap the round button with the cap beside your name to see how each piece moves.';
+
+  @override
+  String get games_chess_cardDraw => 'Draw';
+
+  @override
+  String get games_chess_pastGamesEmpty => 'No finished games yet.';
+
+  @override
+  String get games_chess_pastGamesFailed => 'Past games could not be loaded.';
+
+  @override
+  String get games_chess_pastDrawStalemate => 'A draw by stalemate';
+
+  @override
+  String get games_chess_pastDrawAgreed => 'A draw you agreed';
+
+  @override
+  String get games_chess_pastDrawRepetition => 'A draw when a position came up three times';
+
+  @override
+  String get games_chess_pastDraw75 => 'A draw after 75 moves each with no capture or pawn move';
+
+  @override
+  String get games_chess_pastDrawInsufficient => 'A draw with too few pieces left to win';
+
+  @override
+  String get games_chess_pastDraw => 'A draw';
+
+  @override
+  String games_chess_pastResignedThem(String name) {
+    return '$name resigned';
+  }
+
+  @override
+  String get games_chess_pastResignedYou => 'You resigned';
+
+  @override
+  String get games_chess_pastWonMate => 'You won by checkmate';
+
+  @override
+  String games_chess_pastLostMate(String name) {
+    return '$name won by checkmate';
+  }
+
+  @override
+  String games_chess_pastGameLabel(String date, String line) {
+    return 'Game of $date. $line';
+  }
+
+  @override
+  String get games_chess_youInCheck => 'You are in check.';
+
+  @override
+  String games_chess_theyInCheck(String name) {
+    return '$name is in check.';
+  }
+
+  @override
+  String get games_chess_you => 'You';
+
+  @override
+  String games_chess_takenItem(String piece) {
+    return 'a $piece';
+  }
+
+  @override
+  String get games_chess_takenNothing => 'nothing yet';
+
+  @override
+  String games_chess_playerRowMine(String side, String taken) {
+    return 'You play $side and have taken $taken.';
+  }
+
+  @override
+  String games_chess_playerRowTheirs(String name, String side, String taken) {
+    return '$name plays $side and has taken $taken.';
+  }
+
+  @override
+  String get games_chess_moveSent => 'Sent';
+
+  @override
+  String get games_chess_moveNotSent => 'Your move did not send. Check your connection and try again.';
+
+  @override
+  String get games_chess_moveNotAccepted => 'That move was not accepted, so nothing has changed.';
+
+  @override
+  String get games_chess_promotionTitle => 'Your pawn has reached the last row. Choose the piece it becomes.';
+
+  @override
+  String games_chess_promoteTo(String piece) {
+    return 'Promote to a $piece';
+  }
+
+  @override
+  String get games_chess_offerDraw => 'Offer a draw';
+
+  @override
+  String games_chess_offerDrawTitle(String name) {
+    return 'Offer $name a draw?';
+  }
+
+  @override
+  String get games_chess_offerDrawBody => 'If they accept, the game ends with no winner.';
+
+  @override
+  String games_chess_drawOffered(String name) {
+    return 'You offered a draw. $name can accept it or keep playing.';
+  }
+
+  @override
+  String games_chess_drawDeclined(String name) {
+    return '$name kept playing, so the game goes on.';
+  }
+
+  @override
+  String games_chess_drawOfferFrom(String name) {
+    return '$name offers a draw.';
+  }
+
+  @override
+  String get games_chess_acceptDraw => 'Accept the draw';
+
+  @override
+  String get games_chess_declineDraw => 'Keep playing';
+
+  @override
+  String get games_chess_drawTooSoon => 'You can offer a draw again after you have each made another move.';
+
+  @override
+  String get games_chess_drawNotSent => 'That did not send. Check your connection and try again.';
+
+  @override
+  String get games_chess_drawOfferStale => 'The board changed, so your draw offer was not sent.';
+
+  @override
+  String get games_chess_resultWordCheckmate => 'CHECKMATE';
+
+  @override
+  String get games_chess_resultWordResigned => 'RESIGNED';
+
+  @override
+  String get games_chess_resultWordStalemate => 'STALEMATE';
+
+  @override
+  String get games_chess_resultWordDraw => 'DRAW';
+
+  @override
+  String get games_chess_resultWordOver => 'OVER';
+
+  @override
+  String get games_chess_resultCheckmate => 'Checkmate.';
+
+  @override
+  String get games_chess_resultCheckmateWon => 'Checkmate. You won.';
+
+  @override
+  String games_chess_resultCheckmateLost(String name) {
+    return 'Checkmate. $name won.';
+  }
+
+  @override
+  String games_chess_resultResignedWon(String name) {
+    return '$name resigned, so you won.';
+  }
+
+  @override
+  String games_chess_resultResignedLost(String name) {
+    return 'You resigned, so $name won.';
+  }
+
+  @override
+  String get games_chess_resultStalemateMine => 'It is a draw by stalemate: you have no move you are allowed to make, and you are not in check.';
+
+  @override
+  String games_chess_resultStalemateTheirs(String name) {
+    return 'It is a draw by stalemate: $name has no move they are allowed to make, and is not in check.';
+  }
+
+  @override
+  String get games_chess_resultAgreed => 'You agreed a draw.';
+
+  @override
+  String get games_chess_resultRepetition => 'It is a draw, because the same position came up three times.';
+
+  @override
+  String get games_chess_result75 => 'It is a draw, because 75 moves each went by with no capture and no pawn move.';
+
+  @override
+  String get games_chess_resultInsufficient => 'It is a draw, because neither of you has enough pieces left to give checkmate.';
+
+  @override
+  String get games_chess_resultOver => 'This game of chess is over.';
+
+  @override
+  String games_chess_movesPlayed(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves moves',
+      one: '1 move',
+    );
+    return 'The game took $_temp0.';
+  }
+
+  @override
+  String get games_chess_endGame => 'End game';
+
+  @override
+  String get games_chess_endGameTitle => 'End this game?';
+
+  @override
+  String get games_chess_endGameBody => 'You have not both made a move yet, so this game will end with no result.';
+
+  @override
+  String get games_chess_resign => 'Resign';
+
+  @override
+  String get games_chess_resignTitle => 'Resign this game?';
+
+  @override
+  String games_chess_resignBody(String name) {
+    return 'If you resign, $name wins the game.';
+  }
+
+  @override
+  String get games_chess_keepPlaying => 'Keep playing';
+
+  @override
+  String get games_chess_leaveFailed => 'That did not send. Check your connection and try again.';
+
+  @override
+  String get games_chess_inviteYouAreWhite => 'You play White and move first';
+
+  @override
+  String games_chess_inviteYouAreBlack(String name) {
+    return '$name plays White and moves first';
+  }
+
+  @override
+  String get games_chess_inviteNoClock => 'No clock';
+
+  @override
+  String get games_chess_inviteShowsMoves => 'Shows where each piece can go';
+
+  @override
+  String games_chess_inviteSentHeading(String name) {
+    return 'Waiting for $name to join';
+  }
+
+  @override
+  String games_chess_inviteHeading(String name) {
+    return '$name wants to play chess with you';
+  }
+
+  @override
+  String get games_chess_inviteNote => 'New to chess? Touch any piece and the board shows where it can go.';
+
+  @override
+  String get games_chess_inviteWaitingForYou => 'Waiting for you';
+
+  @override
+  String get games_chess_notNow => 'Not now';
+
+  @override
+  String get games_chess_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_chess_joinFailed => 'You could not join. Try again.';
+
+  @override
+  String get games_chess_shapePawn => 'A pawn moves one square straight ahead, or two on its first move, and it captures one square diagonally.';
+
+  @override
+  String get games_chess_shapeKnight => 'A knight moves in an L: two squares one way, then one square to the side.';
+
+  @override
+  String get games_chess_shapeBishop => 'A bishop moves diagonally, as far as the way is clear.';
+
+  @override
+  String get games_chess_shapeRook => 'A rook moves in a straight line, along a row or a column, as far as the way is clear.';
+
+  @override
+  String get games_chess_shapeQueen => 'A queen moves in a straight line or diagonally, as far as the way is clear.';
+
+  @override
+  String get games_chess_shapeKing => 'A king moves one square in any direction.';
+
+  @override
+  String get games_chess_refusalBlocked => 'Another piece is in the way, and only a knight can jump over pieces.';
+
+  @override
+  String get games_chess_refusalPawnStraightCapture => 'A pawn cannot move straight onto another piece. It captures one square diagonally.';
+
+  @override
+  String get games_chess_refusalPawnDiagonalNeedsCapture => 'A pawn moves diagonally only when it captures a piece there.';
+
+  @override
+  String get games_chess_refusalPawnDoubleStep => 'A pawn can move two squares only on its first move.';
+
+  @override
+  String get games_chess_refusalLeavesKingInCheck => 'That would leave your king in check.';
+
+  @override
+  String get games_chess_refusalKingIntoCheck => 'Your king cannot move onto a square that is attacked.';
+
+  @override
+  String get games_chess_refusalMustAnswerCheck => 'You are in check, so your move has to get your king out of it.';
+
+  @override
+  String get games_chess_refusalCastleNoRight => 'You cannot castle on that side any more, because your king has moved, or that rook has moved or been taken.';
+
+  @override
+  String get games_chess_refusalCastleOutOfCheck => 'You cannot castle while your king is in check.';
+
+  @override
+  String get games_chess_refusalCastleBlocked => 'You can castle only when the squares between your king and your rook are empty.';
+
+  @override
+  String get games_chess_refusalCastleThroughCheck => 'Your king cannot castle through or onto a square that is attacked.';
+
+  @override
+  String games_chess_nowhereInCheck(String piece) {
+    return 'This $piece cannot get your king out of check.';
+  }
+
+  @override
+  String games_chess_nowhereToGo(String piece) {
+    return 'This $piece has nowhere to go right now.';
+  }
+
+  @override
+  String games_chess_partnersPiece(String name) {
+    return 'That piece is $name\'s.';
+  }
+
+  @override
+  String get games_chess_showMoves => 'Show where pieces can go';
+
+  @override
+  String get games_chess_showMovesBody => 'When you touch one of your pieces, the board marks every square it can move to.';
+
+  @override
+  String get games_chess_piecesTitle => 'How the pieces move';
+
+  @override
+  String get games_chess_entryCheckTitle => 'Check';
+
+  @override
+  String get games_chess_entryCheckBody => 'Your king is attacked. Your next move has to end the attack.';
+
+  @override
+  String get games_chess_entryCheckmateTitle => 'Checkmate';
+
+  @override
+  String get games_chess_entryCheckmateBody => 'The king is attacked and no move can save it. The game is over.';
+
+  @override
+  String get games_chess_entryCastlingTitle => 'Castling';
+
+  @override
+  String get games_chess_entryCastlingBody => 'Once in a game your king can move two squares towards a rook, and the rook jumps over it. Neither may have moved, the squares between must be empty, and the king may not be in check or cross an attacked square.';
+
+  @override
+  String get games_chess_entryPassingTitle => 'Taking in passing';
+
+  @override
+  String get games_chess_entryPassingBody => 'When a pawn moves two squares and lands beside your pawn, you may take it on your very next move as if it had moved one. The board rings the empty square your pawn moves to, and the pawn beside it is taken.';
+
+  @override
+  String get games_chess_entryPromotionTitle => 'Promotion';
+
+  @override
+  String get games_chess_entryPromotionBody => 'A pawn that reaches the last row becomes a queen, a rook, a bishop or a knight. You choose.';
+
+  @override
+  String get games_chess_entryDrawsTitle => 'Draws';
+
+  @override
+  String get games_chess_entryDrawsBody => 'The game is a draw when the player to move has no move and is not in check, when the same position comes up three times, when 75 moves each pass with no capture and no pawn move, when neither side can give checkmate, or when you both agree.';
+
+  @override
+  String get games_chess_coachSideWhite => 'This is the board from your side. You play White, so you move first.';
+
+  @override
+  String games_chess_coachSideBlack(String name) {
+    return 'This is the board from your side. You play Black, so $name moves first.';
+  }
+
+  @override
+  String get games_chess_coachTouch => 'Touch one of your pieces to see where it can go. A dot is a free square, and a ring is a piece you can take.';
+
+  @override
+  String get games_chess_coachWhy => 'Touch a marked square to move there. If a move is not allowed, the game tells you why.';
+
+  @override
+  String get games_chess_coachHelp => 'This button shows how each piece moves, whenever you want it.';
+
+  @override
+  String get games_chess_castledKingMine => 'You castled on the king\'s side.';
+
+  @override
+  String get games_chess_castledQueenMine => 'You castled on the queen\'s side.';
+
+  @override
+  String games_chess_castledKingTheirs(String name) {
+    return '$name castled on the king\'s side.';
+  }
+
+  @override
+  String games_chess_castledQueenTheirs(String name) {
+    return '$name castled on the queen\'s side.';
+  }
+
+  @override
+  String games_chess_promoCaptureMine(String name, String captured, String square, String promotion) {
+    return 'Your pawn took $name\'s $captured on $square and became a $promotion.';
+  }
+
+  @override
+  String games_chess_promoCaptureTheirs(String name, String captured, String square, String promotion) {
+    return '$name\'s pawn took your $captured on $square and became a $promotion.';
+  }
+
+  @override
+  String games_chess_promoMine(String promotion) {
+    return 'Your pawn reached the last row and became a $promotion.';
+  }
+
+  @override
+  String games_chess_promoTheirs(String name, String promotion) {
+    return '$name\'s pawn reached the last row and became a $promotion.';
+  }
+
+  @override
+  String games_chess_passingMine(String name) {
+    return 'Your pawn took $name\'s pawn in passing.';
+  }
+
+  @override
+  String games_chess_passingTheirs(String name) {
+    return '$name\'s pawn took your pawn in passing.';
+  }
+
+  @override
+  String games_chess_tookMine(String piece, String name, String captured, String square) {
+    return 'Your $piece took $name\'s $captured on $square.';
+  }
+
+  @override
+  String games_chess_tookTheirs(String name, String piece, String captured, String square) {
+    return '$name\'s $piece took your $captured on $square.';
+  }
+
+  @override
+  String games_chess_movedMine(String piece, String square) {
+    return 'You moved a $piece to $square.';
+  }
+
+  @override
+  String games_chess_movedTheirs(String name, String piece, String square) {
+    return '$name moved a $piece to $square.';
+  }
+
+  @override
+  String get games_chess_wordsCastleKing => 'castles on the king\'s side';
+
+  @override
+  String get games_chess_wordsCastleQueen => 'castles on the queen\'s side';
+
+  @override
+  String get games_chess_wordsPassing => 'pawn takes pawn in passing';
+
+  @override
+  String games_chess_wordsMove(String piece, String square) {
+    return '$piece to $square';
+  }
+
+  @override
+  String games_chess_wordsMovePromo(String piece, String square, String promotion) {
+    return '$piece to $square and becomes a $promotion';
+  }
+
+  @override
+  String games_chess_wordsTakes(String piece, String captured, String square) {
+    return '$piece takes $captured on $square';
+  }
+
+  @override
+  String games_chess_wordsTakesPromo(String piece, String captured, String square, String promotion) {
+    return '$piece takes $captured on $square and becomes a $promotion';
+  }
+
+  @override
+  String games_chess_wordsCheck(String words) {
+    return '$words, check';
+  }
+
+  @override
+  String get games_chess_seeMoves => 'See the moves';
+
+  @override
+  String get games_chess_movesKey => 'Each move names the piece and the square it went to. K is the king, Q the queen, R a rook, B a bishop and N a knight, and a pawn has no letter. An x means it took a piece, + means check, # means checkmate, =Q means a pawn became a queen, and O-O means castling.';
+
+  @override
+  String get games_chess_movesTitle => 'The moves so far';
+
+  @override
+  String get games_chess_noMovesYet => 'Nobody has moved yet.';
+
+  @override
+  String get games_chess_whiteIsMine => 'You play White.';
+
+  @override
+  String games_chess_whiteIsTheirs(String name) {
+    return '$name plays White.';
+  }
+
+  @override
+  String games_chess_moveRowWhite(int number, String white) {
+    return 'Move $number. White: $white.';
+  }
+
+  @override
+  String games_chess_moveRowBoth(int number, String white, String black) {
+    return 'Move $number. White: $white. Black: $black.';
+  }
+
+  @override
+  String get games_chess_newestMove => 'This is the newest move.';
+
+  @override
+  String get games_pool_ballCue => 'the cue ball';
+
+  @override
+  String games_pool_ballNumbered(int id) {
+    return 'the $id ball';
+  }
+
+  @override
+  String get games_pool_pocket_bottomLeft => 'the bottom left pocket';
+
+  @override
+  String get games_pool_pocket_bottomRight => 'the bottom right pocket';
+
+  @override
+  String get games_pool_pocket_middleLeft => 'the middle left pocket';
+
+  @override
+  String get games_pool_pocket_middleRight => 'the middle right pocket';
+
+  @override
+  String get games_pool_pocket_topLeft => 'the top left pocket';
+
+  @override
+  String get games_pool_pocket_topRight => 'the top right pocket';
+
+  @override
+  String get games_pool_pocket_other => 'a pocket';
+
+  @override
+  String get games_pool_group_solids => 'solids';
+
+  @override
+  String get games_pool_group_stripes => 'stripes';
+
+  @override
+  String get games_pool_groupTitle_solids => 'Solids';
+
+  @override
+  String get games_pool_groupTitle_stripes => 'Stripes';
+
+  @override
+  String get games_pool_you => 'You';
+
+  @override
+  String get games_pool_yourShot => 'It\'s your shot.';
+
+  @override
+  String games_pool_theirShot(String name) {
+    return 'It\'s $name\'s shot.';
+  }
+
+  @override
+  String get games_pool_placeCueBall => 'You have the cue ball in hand, so place it anywhere on the table.';
+
+  @override
+  String get games_pool_placeForBreak => 'Place the cue ball behind the line, then take the break.';
+
+  @override
+  String get games_pool_placementOff => 'The cue ball has to go on the table, inside the cushions.';
+
+  @override
+  String get games_pool_placementPocket => 'The cue ball cannot go down in a pocket.';
+
+  @override
+  String get games_pool_placementBall => 'The cue ball cannot go down on top of another ball.';
+
+  @override
+  String get games_pool_placementHead => 'On the break, the cue ball has to go behind the line.';
+
+  @override
+  String get games_pool_placementOther => 'The cue ball cannot go down there.';
+
+  @override
+  String get games_pool_callThePocket => 'You are on the 8 ball, so tap the pocket you will put it in before you shoot.';
+
+  @override
+  String games_pool_calledPocket(String pocket) {
+    return 'You called $pocket for the 8 ball.';
+  }
+
+  @override
+  String get games_pool_refusalEightOnOpenTable => 'While the table is open, the cue ball may not touch the 8 ball first.';
+
+  @override
+  String get games_pool_refusalNotMyGroup => 'The cue ball has to touch one of your own balls first.';
+
+  @override
+  String get games_pool_refusalNotTheEight => 'You are on the 8 ball, so the cue ball has to touch it first.';
+
+  @override
+  String get games_pool_inTheWayCue => 'The cue ball is in the way.';
+
+  @override
+  String games_pool_inTheWayNumbered(int id) {
+    return 'The $id ball is in the way.';
+  }
+
+  @override
+  String get games_pool_cutTooThin => 'That cut is too thin to make from where the cue ball is.';
+
+  @override
+  String games_pool_shotBreakNone(String who) {
+    return '$who broke, and no ball went into a pocket.';
+  }
+
+  @override
+  String games_pool_shotMissed(String who) {
+    return '$who missed.';
+  }
+
+  @override
+  String games_pool_shotBrokePocketed(String who, String balls) {
+    return '$who broke and pocketed $balls.';
+  }
+
+  @override
+  String games_pool_shotPocketed(String who, String balls) {
+    return '$who pocketed $balls.';
+  }
+
+  @override
+  String games_pool_shotOtherOneMine(String balls, String name) {
+    return '$balls is $name\'s.';
+  }
+
+  @override
+  String games_pool_shotOtherManyMine(String balls, String name) {
+    return '$balls are $name\'s.';
+  }
+
+  @override
+  String games_pool_shotOtherOneYours(String balls) {
+    return '$balls is yours.';
+  }
+
+  @override
+  String games_pool_shotOtherManyYours(String balls) {
+    return '$balls are yours.';
+  }
+
+  @override
+  String get games_pool_foulNoContact => 'The cue ball did not touch any ball.';
+
+  @override
+  String games_pool_foulWrongEightTheirs(String name) {
+    return '$name is on the 8 ball, so the cue ball has to touch it first.';
+  }
+
+  @override
+  String games_pool_foulWrongGroupTheirs(String name) {
+    return 'The cue ball has to touch one of $name\'s own balls first.';
+  }
+
+  @override
+  String get games_pool_foulNoRail => 'After the cue ball touched a ball, no ball went into a pocket or reached a cushion.';
+
+  @override
+  String get games_pool_foulScratch => 'The cue ball went into a pocket.';
+
+  @override
+  String get games_pool_foulSoftBreak => 'On the break, a ball has to go into a pocket or four balls have to reach a cushion.';
+
+  @override
+  String get games_pool_foulOther => 'That shot was a foul.';
+
+  @override
+  String get games_pool_eightSpotted => 'The 8 ball went in on the break, so it is back on its spot.';
+
+  @override
+  String games_pool_assignedMine(String mine, String name, String theirs) {
+    return 'You are $mine, and $name is $theirs.';
+  }
+
+  @override
+  String games_pool_assignedTheirs(String name, String theirs, String mine) {
+    return '$name is $theirs, and you are $mine.';
+  }
+
+  @override
+  String games_pool_ballInHandTheirs(String name) {
+    return '$name has the cue ball in hand, so they can place it anywhere.';
+  }
+
+  @override
+  String get games_pool_ballInHandYours => 'You have the cue ball in hand, so you can place it anywhere.';
+
+  @override
+  String get games_pool_goAgainMine => 'You go again.';
+
+  @override
+  String games_pool_goAgainTheirs(String name) {
+    return '$name goes again.';
+  }
+
+  @override
+  String get games_pool_onEightMine => 'You are on the 8 ball now.';
+
+  @override
+  String games_pool_onEightTheirs(String name) {
+    return '$name is on the 8 ball now.';
+  }
+
+  @override
+  String get games_pool_replaySingleMine => 'This is your shot.';
+
+  @override
+  String games_pool_replaySingleTheirs(String name) {
+    return 'This is $name\'s shot.';
+  }
+
+  @override
+  String games_pool_replayNumberMine(int index, int total) {
+    return 'This is your shot number $index of $total.';
+  }
+
+  @override
+  String games_pool_replayNumberTheirs(String name, int index, int total) {
+    return 'This is $name\'s shot number $index of $total.';
+  }
+
+  @override
+  String get games_pool_skipLabel => 'Skip to the table as it is now';
+
+  @override
+  String get games_pool_why => 'Why?';
+
+  @override
+  String get games_pool_whyLabel => 'Why was that a foul?';
+
+  @override
+  String get games_pool_tableNotStarted => 'The game has not started yet.';
+
+  @override
+  String get games_pool_tableOver => 'The game is over.';
+
+  @override
+  String get games_pool_tableYourShotInHand => 'It\'s your shot, and you have the cue ball in hand.';
+
+  @override
+  String games_pool_tableBreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count balls are',
+      one: '1 ball is',
+    );
+    return 'The balls are racked for the break, and $_temp0 on the table.';
+  }
+
+  @override
+  String games_pool_tableOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count balls are',
+      one: '1 ball is',
+    );
+    return 'The table is open, so nobody has solids or stripes yet. $_temp0 on the table besides the cue ball.';
+  }
+
+  @override
+  String get games_pool_tableNoneLeft => 'None of your balls are left, so you are on the 8 ball.';
+
+  @override
+  String games_pool_tableMyLeft(int count, String balls) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count of your balls are left',
+      one: '1 of your balls is left',
+    );
+    return '$_temp0: $balls.';
+  }
+
+  @override
+  String games_pool_tableTheirNone(String name) {
+    return '$name has none left, so they are on the 8 ball.';
+  }
+
+  @override
+  String games_pool_tableTheirLeft(String name, int count) {
+    return '$name has $count left.';
+  }
+
+  @override
+  String get games_pool_resultEightBallWon => 'You pocketed the 8 ball in the pocket you called.';
+
+  @override
+  String games_pool_resultEightBallLost(String them, String name) {
+    return '$them pocketed the 8 ball in the pocket they called, so $name wins.';
+  }
+
+  @override
+  String games_pool_resultEightEarlyWon(String them) {
+    return '$them pocketed the 8 ball before clearing their own balls, so you win.';
+  }
+
+  @override
+  String games_pool_resultEightEarlyLost(String name) {
+    return 'You pocketed the 8 ball before clearing your own balls, so $name wins.';
+  }
+
+  @override
+  String games_pool_resultWrongPocketWon(String them) {
+    return '$them pocketed the 8 ball in a pocket they had not called, so you win.';
+  }
+
+  @override
+  String games_pool_resultWrongPocketLost(String name) {
+    return 'You pocketed the 8 ball in a pocket you had not called, so $name wins.';
+  }
+
+  @override
+  String games_pool_resultEightFoulWon(String them) {
+    return '$them pocketed the 8 ball on a foul, so you win.';
+  }
+
+  @override
+  String games_pool_resultEightFoulLost(String name) {
+    return 'You pocketed the 8 ball on a foul, so $name wins.';
+  }
+
+  @override
+  String games_pool_resultResignedWon(String them) {
+    return '$them resigned, so you win.';
+  }
+
+  @override
+  String games_pool_resultResignedLost(String name) {
+    return 'You resigned, so $name wins.';
+  }
+
+  @override
+  String get games_pool_resultShotLimit => 'After 200 shots with no winner, the game is a draw.';
+
+  @override
+  String get games_pool_resultWonOther => 'You won this game of pool.';
+
+  @override
+  String games_pool_resultLostOther(String them) {
+    return '$them won this game of pool.';
+  }
+
+  @override
+  String get games_pool_resultWordEightBall => 'EIGHT BALL';
+
+  @override
+  String get games_pool_resultWordTooEarly => 'TOO EARLY';
+
+  @override
+  String get games_pool_resultWordWrongPocket => 'WRONG POCKET';
+
+  @override
+  String get games_pool_resultWordFoul => 'FOUL';
+
+  @override
+  String get games_pool_resultWordResigned => 'RESIGNED';
+
+  @override
+  String get games_pool_resultWordDraw => 'DRAW';
+
+  @override
+  String get games_pool_resultWordOver => 'OVER';
+
+  @override
+  String games_pool_shotsPlayed(int shots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shots,
+      locale: localeName,
+      other: '$shots shots',
+      one: '1 shot',
+    );
+    return 'The game took $_temp0.';
+  }
+
+  @override
+  String get games_pool_notFoundTitle => 'This game of pool could not be found.';
+
+  @override
+  String get games_pool_endedUnplayedTitle => 'This game of pool ended before anyone shot.';
+
+  @override
+  String get games_pool_endedUnplayedBody => 'Start a new one from Pool whenever you like.';
+
+  @override
+  String get games_pool_endedTitle => 'This game of pool ended before it was finished.';
+
+  @override
+  String games_pool_endedBody(int shots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shots,
+      locale: localeName,
+      other: '$shots shots',
+      one: '1 shot',
+    );
+    return 'This game ended after $_temp0, with no winner.';
+  }
+
+  @override
+  String games_pool_endedBodyLapsed(int shots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shots,
+      locale: localeName,
+      other: '$shots shots',
+      one: '1 shot',
+    );
+    return 'Nobody shot for 14 days, so this game ended after $_temp0, with no winner.';
+  }
+
+  @override
+  String games_pool_captionInvited(String name) {
+    return '$name started a game';
+  }
+
+  @override
+  String get games_pool_captionInvitationSent => 'Invitation sent';
+
+  @override
+  String get games_pool_seeLastGame => 'See the last game';
+
+  @override
+  String get games_pool_pastGames => 'Past games';
+
+  @override
+  String get games_pool_tooManyGames => 'That is enough new games for now. Try again in a little while.';
+
+  @override
+  String get games_pool_cardDraw => 'Draw';
+
+  @override
+  String get games_pool_pastGamesEmpty => 'No finished games yet.';
+
+  @override
+  String get games_pool_pastGamesFailed => 'Past games could not be loaded.';
+
+  @override
+  String get games_pool_pastDraw => 'A draw after 200 shots';
+
+  @override
+  String get games_pool_pastEightBallWon => 'You pocketed the 8 ball and won';
+
+  @override
+  String games_pool_pastEightBallLost(String them) {
+    return '$them pocketed the 8 ball and won';
+  }
+
+  @override
+  String games_pool_pastEightEarlyWon(String them) {
+    return '$them pocketed the 8 ball too early, so you won';
+  }
+
+  @override
+  String games_pool_pastEightEarlyLost(String name) {
+    return 'You pocketed the 8 ball too early, so $name won';
+  }
+
+  @override
+  String games_pool_pastWrongPocketWon(String them) {
+    return '$them pocketed the 8 ball in the wrong pocket, so you won';
+  }
+
+  @override
+  String games_pool_pastWrongPocketLost(String name) {
+    return 'You pocketed the 8 ball in the wrong pocket, so $name won';
+  }
+
+  @override
+  String games_pool_pastEightFoulWon(String them) {
+    return '$them pocketed the 8 ball on a foul, so you won';
+  }
+
+  @override
+  String games_pool_pastEightFoulLost(String name) {
+    return 'You pocketed the 8 ball on a foul, so $name won';
+  }
+
+  @override
+  String games_pool_pastResignedThem(String them) {
+    return '$them resigned';
+  }
+
+  @override
+  String get games_pool_pastResignedYou => 'You resigned';
+
+  @override
+  String get games_pool_pastWonYou => 'You won';
+
+  @override
+  String games_pool_pastWonThem(String them) {
+    return '$them won';
+  }
+
+  @override
+  String games_pool_pastGameLabel(String date, String line) {
+    return 'Game of $date. $line.';
+  }
+
+  @override
+  String get games_pool_shotNotSent => 'Your shot did not send. Check your connection, then send it again.';
+
+  @override
+  String get games_pool_sendAgain => 'Send again';
+
+  @override
+  String get games_pool_shotNotChecked => 'That shot didn\'t count, because the game could not check it, so you can take it again.';
+
+  @override
+  String games_pool_inviteHeading(String name) {
+    return '$name wants to play pool with you';
+  }
+
+  @override
+  String games_pool_inviteSentHeading(String name) {
+    return 'Waiting for $name to join';
+  }
+
+  @override
+  String get games_pool_inviteYouBreak => 'You take the first shot, the break.';
+
+  @override
+  String games_pool_inviteTheyBreak(String name) {
+    return '$name takes the first shot, the break.';
+  }
+
+  @override
+  String get games_pool_inviteNoClock => 'There is no clock, so shoot whenever you have a minute.';
+
+  @override
+  String get games_pool_inviteNote => 'New to pool? The aim line shows where the balls will go before you shoot.';
+
+  @override
+  String get games_pool_inviteWaitingForYou => 'Waiting for you';
+
+  @override
+  String get games_pool_notNow => 'Not now';
+
+  @override
+  String get games_pool_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_pool_joinFailed => 'You could not join. Try again.';
+
+  @override
+  String get games_pool_endGame => 'End game';
+
+  @override
+  String get games_pool_endGameTitle => 'End this game?';
+
+  @override
+  String get games_pool_endGameBody => 'Fewer than two shots have been taken, so this game will end with no result.';
+
+  @override
+  String get games_pool_resign => 'Resign';
+
+  @override
+  String get games_pool_resignTitle => 'Resign this game?';
+
+  @override
+  String games_pool_resignBody(String name) {
+    return 'If you resign, $name wins the game.';
+  }
+
+  @override
+  String get games_pool_keepPlaying => 'Keep playing';
+
+  @override
+  String get games_pool_leaveFailed => 'That did not send. Check your connection and try again.';
+
+  @override
+  String get games_pool_rulesTitle => 'The rules of pool';
+
+  @override
+  String get games_pool_howToPlay1 => 'Drag anywhere on the table to aim, and use the ruler under the table to turn the aim a little at a time.';
+
+  @override
+  String get games_pool_howToPlay2 => 'Pull the cue to the right to choose how hard to hit, and let go to shoot. Slide it back to the start to cancel.';
+
+  @override
+  String get games_pool_howToPlay3 => 'Tap the cue ball button to choose where the cue strikes the cue ball, which gives it spin.';
+
+  @override
+  String get games_pool_howToPlay4 => 'You and your partner take turns. Pocket all of your balls, solids or stripes, then call a pocket and put the 8 ball in it to win.';
+
+  @override
+  String get games_pool_howToPlay5 => 'There is no clock. Shoot whenever you have a minute, and your partner is told when it is their shot.';
+
+  @override
+  String get games_pool_ruleBreakTitle => 'The break';
+
+  @override
+  String get games_pool_ruleBreakBody => 'The game starts with the break. Place the cue ball anywhere behind the line and shoot into the rack. A ball has to go into a pocket, or four balls have to reach a cushion, or the break is a foul. If the 8 ball goes in on the break, it is put back on its spot.';
+
+  @override
+  String get games_pool_ruleOpenTitle => 'The open table';
+
+  @override
+  String get games_pool_ruleOpenBody => 'After the break the table is open, so nobody has solids or stripes yet. You may aim at any ball except the 8 ball.';
+
+  @override
+  String get games_pool_ruleGroupsTitle => 'Solids and stripes';
+
+  @override
+  String get games_pool_ruleGroupsBody => 'The first ball pocketed on a shot with no foul decides the groups. If it is a solid, numbered 1 to 7, whoever shot it has the solids, and the other player has the stripes, numbered 9 to 15.';
+
+  @override
+  String get games_pool_ruleLegalTitle => 'A good shot';
+
+  @override
+  String get games_pool_ruleLegalBody => 'The cue ball has to touch one of your own balls first. Then a ball has to go into a pocket, or a ball has to reach a cushion. If one of your own balls goes in, you shoot again.';
+
+  @override
+  String get games_pool_ruleFoulsTitle => 'Fouls';
+
+  @override
+  String get games_pool_ruleFoulsBody => 'It is a foul when the cue ball touches no ball, when it touches the wrong ball first, when it goes into a pocket, or when no ball goes into a pocket or reaches a cushion after the first touch.';
+
+  @override
+  String get games_pool_ruleInHandTitle => 'Ball in hand';
+
+  @override
+  String get games_pool_ruleInHandBody => 'After every foul, the other player has the cue ball in hand and can place it anywhere on the table, except on another ball or in a pocket.';
+
+  @override
+  String get games_pool_ruleEightTitle => 'The 8 ball and its pocket';
+
+  @override
+  String get games_pool_ruleEightBody => 'When all your balls are gone, you are on the 8 ball. Tap the pocket you will put it in, then shoot. The cue ball has to touch the 8 ball first.';
+
+  @override
+  String get games_pool_ruleEndTitle => 'How a game ends';
+
+  @override
+  String get games_pool_ruleEndBody => 'You win by pocketing the 8 ball in the pocket you called. You lose if you pocket it before your own balls are gone, in a pocket you did not call, or on a foul. If nobody has won after 200 shots, the game is a draw, and after the first two shots either of you can resign.';
+
+  @override
+  String get games_pool_coachTableMine => 'This is the table, and it is your shot.';
+
+  @override
+  String games_pool_coachTableTheirs(String name) {
+    return 'This is the table, and it is $name\'s shot.';
+  }
+
+  @override
+  String get games_pool_coachAim => 'Drag anywhere on the table to aim. The ring shows where the cue ball will be when it touches the first ball.';
+
+  @override
+  String get games_pool_coachPull => 'Pull the cue to the right to choose how hard to hit, then let go to shoot.';
+
+  @override
+  String get games_pool_coachSpin => 'This button puts spin on the cue ball, so it can stop, follow or come back after it hits.';
+
+  @override
+  String get games_pool_coachBalls => 'These are your balls. Pocket all of them, then put the 8 ball in the pocket you call.';
+
+  @override
+  String get games_pool_firstOnEight => 'All your balls are gone, so you are on the 8 ball. Tap a pocket to call it, and the 8 ball has to go in there for you to win.';
+
+  @override
+  String get games_pool_aimLine => 'Show the aim line';
+
+  @override
+  String get games_pool_aimLineBody => 'The table draws where the cue ball and the first ball it touches will go.';
+
+  @override
+  String get games_pool_stepControls => 'Step controls';
+
+  @override
+  String get games_pool_stepControlsBody => 'Buttons take the place of dragging, so you can aim, choose how hard to hit and shoot with taps alone.';
+
+  @override
+  String get games_pool_cueLabel => 'This is the cue. Drag it to the right to pull it back, and let go to shoot.';
+
+  @override
+  String get games_pool_rulerLabel => 'This is the fine aim. Drag it to turn the aim a little at a time.';
+
+  @override
+  String get games_pool_spinButton => 'Spin';
+
+  @override
+  String get games_pool_spinTitle => 'Choose where the cue strikes the cue ball.';
+
+  @override
+  String get games_pool_spinCentre => 'Centre';
+
+  @override
+  String get games_pool_spinOnCueBall => 'Spin on the cue ball';
+
+  @override
+  String get games_pool_spinPad => 'The cue ball. Drag the dot to where the cue will strike it.';
+
+  @override
+  String get games_pool_cueBallInHand => 'The cue ball in hand. Drag it to place it.';
+
+  @override
+  String get games_pool_spinSaidMiddle => 'The cue will strike the middle of the cue ball.';
+
+  @override
+  String get games_pool_spinSaidHigh => 'The cue will strike the cue ball high.';
+
+  @override
+  String get games_pool_spinSaidLow => 'The cue will strike the cue ball low.';
+
+  @override
+  String get games_pool_spinSaidRight => 'The cue will strike the cue ball to the right.';
+
+  @override
+  String get games_pool_spinSaidLeft => 'The cue will strike the cue ball to the left.';
+
+  @override
+  String get games_pool_spinSaidHighRight => 'The cue will strike the cue ball high and to the right.';
+
+  @override
+  String get games_pool_spinSaidHighLeft => 'The cue will strike the cue ball high and to the left.';
+
+  @override
+  String get games_pool_spinSaidLowRight => 'The cue will strike the cue ball low and to the right.';
+
+  @override
+  String get games_pool_spinSaidLowLeft => 'The cue will strike the cue ball low and to the left.';
+
+  @override
+  String get games_pool_aimAt => 'Aim at…';
+
+  @override
+  String get games_pool_aimAtTitle => 'Choose a ball to aim at.';
+
+  @override
+  String games_pool_aimAtBall(String ball) {
+    return 'Aim at $ball';
+  }
+
+  @override
+  String games_pool_aimAtPocketTitle(String ball) {
+    return 'Choose the pocket for $ball.';
+  }
+
+  @override
+  String games_pool_aimAtPocket(String pocket) {
+    return 'Send it to $pocket';
+  }
+
+  @override
+  String get games_pool_nudgeLeftDegree => 'Turn the aim 1 degree to the left';
+
+  @override
+  String get games_pool_nudgeRightDegree => 'Turn the aim 1 degree to the right';
+
+  @override
+  String get games_pool_nudgeLeftTenth => 'Turn the aim 0.1 of a degree to the left';
+
+  @override
+  String get games_pool_nudgeRightTenth => 'Turn the aim 0.1 of a degree to the right';
+
+  @override
+  String get games_pool_power_softTouch => 'Soft touch';
+
+  @override
+  String get games_pool_power_gentle => 'Gentle';
+
+  @override
+  String get games_pool_power_medium => 'Medium';
+
+  @override
+  String get games_pool_power_firm => 'Firm';
+
+  @override
+  String get games_pool_power_break => 'Break';
+
+  @override
+  String get games_pool_stepPowerSoftTouch => 'Choose how hard to hit. It is soft touch now.';
+
+  @override
+  String get games_pool_stepPowerGentle => 'Choose how hard to hit. It is gentle now.';
+
+  @override
+  String get games_pool_stepPowerMedium => 'Choose how hard to hit. It is medium now.';
+
+  @override
+  String get games_pool_stepPowerFirm => 'Choose how hard to hit. It is firm now.';
+
+  @override
+  String get games_pool_stepPowerBreak => 'Choose how hard to hit. It is break now.';
+
+  @override
+  String get games_pool_spinPos_highLeft => 'High and to the left';
+
+  @override
+  String get games_pool_spinPos_high => 'High';
+
+  @override
+  String get games_pool_spinPos_highRight => 'High and to the right';
+
+  @override
+  String get games_pool_spinPos_left => 'To the left';
+
+  @override
+  String get games_pool_spinPos_centre => 'Centre';
+
+  @override
+  String get games_pool_spinPos_right => 'To the right';
+
+  @override
+  String get games_pool_spinPos_lowLeft => 'Low and to the left';
+
+  @override
+  String get games_pool_spinPos_low => 'Low';
+
+  @override
+  String get games_pool_spinPos_lowRight => 'Low and to the right';
+
+  @override
+  String get games_pool_shoot => 'Shoot';
+
+  @override
+  String games_pool_callPocketLabel(String pocket) {
+    return 'Call $pocket';
+  }
+
+  @override
+  String get games_pool_placeHeadSpot => 'Put the cue ball on the head spot';
+
+  @override
+  String get games_pool_placeCentre => 'Put the cue ball in the centre';
+
+  @override
+  String get games_pool_placeFootSpot => 'Put the cue ball on the foot spot';
+
+  @override
+  String get games_pool_moveCueLeft => 'Move the cue ball left';
+
+  @override
+  String get games_pool_moveCueRight => 'Move the cue ball right';
+
+  @override
+  String get games_pool_moveCueUp => 'Move the cue ball up';
+
+  @override
+  String get games_pool_moveCueDown => 'Move the cue ball down';
+
+  @override
+  String get games_pool_stepCall => 'Call the pocket for the 8 ball';
+
+  @override
+  String get games_pool_stepPlace => 'Place the cue ball';
+
+  @override
+  String get games_pool_stepPowerTitle => 'Choose how hard to hit.';
+
+  @override
+  String get games_pool_stepCallTitle => 'Choose the pocket for the 8 ball.';
+
+  @override
+  String get games_pool_stepPlaceTitle => 'Choose where to put the cue ball.';
+
+  @override
+  String get games_pool_stepCallShort => 'Call';
+
+  @override
+  String get games_pool_stepPlaceShort => 'Place';
+
+  @override
+  String get games_snakes_howToPlay1 => 'Take turns rolling one die. Your token moves that many squares.';
+
+  @override
+  String get games_snakes_howToPlay2 => 'Land at the foot of a ladder and you climb to its top.';
+
+  @override
+  String get games_snakes_howToPlay3 => 'Land on a snake\'s head and you slide down to its tail.';
+
+  @override
+  String get games_snakes_howToPlay4 => 'You need the exact number to land on 100. Roll more and your token turns back from 100.';
+
+  @override
+  String get games_snakes_howToPlay5 => 'The game ends when one of you reaches 100.';
+
+  @override
+  String get games_snakes_howToPlay6 => 'There is no clock. Roll whenever you like.';
+
+  @override
+  String get games_snakes_coach1 => 'Pull the die down and let go to roll. The further you pull, the more it tumbles.';
+
+  @override
+  String get games_snakes_coach2 => 'A ladder carries you up. A snake carries you down.';
+
+  @override
+  String get games_snakes_coach3 => 'Land exactly on 100 to finish.';
+
+  @override
+  String get games_snakes_sampleLabel => 'A small board with a ladder, a snake and two tokens.';
+
+  @override
+  String games_snakes_captionInvited(String name) {
+    return '$name started a game';
+  }
+
+  @override
+  String get games_snakes_captionInvitationSent => 'Invitation sent';
+
+  @override
+  String get games_snakes_captionNoRolls => 'No rolls yet';
+
+  @override
+  String games_snakes_captionPositions(int mine, String name, int theirs) {
+    return 'You $mine · $name $theirs';
+  }
+
+  @override
+  String get games_snakes_seeLastGame => 'See the last game';
+
+  @override
+  String get games_snakes_pastGames => 'Past games';
+
+  @override
+  String get games_snakes_tooManyGames => 'That is enough new games for now. Try again in a little while.';
+
+  @override
+  String get games_snakes_pastGamesEmpty => 'No finished games yet.';
+
+  @override
+  String get games_snakes_pastGamesFailed => 'Past games could not be loaded.';
+
+  @override
+  String games_snakes_pastGameLabel(String date) {
+    return 'Game of $date';
+  }
+
+  @override
+  String games_snakes_invitationTitle(String name) {
+    return '$name started a game';
+  }
+
+  @override
+  String get games_snakes_invitationBody => 'Take turns rolling one die up a board of ladders and snakes. You have the opening roll. There is no clock.';
+
+  @override
+  String get games_snakes_join => 'Join the game';
+
+  @override
+  String get games_snakes_notNow => 'Not now';
+
+  @override
+  String get games_snakes_joinFailed => 'You could not join. Try again.';
+
+  @override
+  String games_snakes_sentTitle(String name) {
+    return 'Waiting for $name to join';
+  }
+
+  @override
+  String games_snakes_sentBody(String name) {
+    return 'The invitation is in your chat. $name has the opening roll after joining.';
+  }
+
+  @override
+  String get games_snakes_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_snakes_squareStart => 'start';
+
+  @override
+  String games_snakes_readoutYou(String square) {
+    return 'You: $square';
+  }
+
+  @override
+  String games_snakes_readoutPartner(String name, String square) {
+    return '$name: $square';
+  }
+
+  @override
+  String games_snakes_readoutSquareAfterName(String square) {
+    return ': $square';
+  }
+
+  @override
+  String get games_snakes_noRollsYet => 'Nobody has rolled yet.';
+
+  @override
+  String get games_snakes_yourRoll => 'Your roll';
+
+  @override
+  String games_snakes_yourRollExact(int n) {
+    return 'Your roll. Exactly $n reaches 100.';
+  }
+
+  @override
+  String games_snakes_partnersRoll(String name) {
+    return '$name\'s roll';
+  }
+
+  @override
+  String get games_snakes_rollFailed => 'The roll did not go through. Pull the die again.';
+
+  @override
+  String get games_snakes_notSetUp => 'This game could not be set up. End it, then start a new one.';
+
+  @override
+  String get games_snakes_endThisGame => 'End this game';
+
+  @override
+  String get games_snakes_leaveTitle => 'End this game?';
+
+  @override
+  String games_snakes_leaveBody(String name) {
+    return 'It ends for you and $name. Nobody reaches 100.';
+  }
+
+  @override
+  String get games_snakes_keepPlaying => 'Keep playing';
+
+  @override
+  String get games_snakes_endGame => 'End game';
+
+  @override
+  String get games_snakes_you => 'You';
+
+  @override
+  String games_snakes_movedReached(String who, int n) {
+    return '$who rolled $n and reached 100.';
+  }
+
+  @override
+  String games_snakes_movedBouncedSlid(String who, int n, int m) {
+    return '$who rolled $n, turned back from 100 and slid down to $m.';
+  }
+
+  @override
+  String games_snakes_movedBouncedClimbed(String who, int n, int m) {
+    return '$who rolled $n, turned back from 100 and climbed to $m.';
+  }
+
+  @override
+  String games_snakes_movedBounced(String who, int n, int m) {
+    return '$who rolled $n, turned back from 100 and stopped on $m.';
+  }
+
+  @override
+  String games_snakes_movedClimbed(String who, int n, int m) {
+    return '$who rolled $n and climbed to $m.';
+  }
+
+  @override
+  String games_snakes_movedSlid(String who, int n, int m) {
+    return '$who rolled $n and slid down to $m.';
+  }
+
+  @override
+  String games_snakes_movedTo(String who, int n, int m) {
+    return '$who rolled $n and moved to $m.';
+  }
+
+  @override
+  String get games_snakes_headlineMine => 'You reached 100';
+
+  @override
+  String games_snakes_headlineTheirs(String name) {
+    return '$name reached 100';
+  }
+
+  @override
+  String get games_snakes_headlineOver => 'The game is over';
+
+  @override
+  String get games_snakes_resultWord => 'HOME';
+
+  @override
+  String games_snakes_rollsLine(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The game took $n rolls.',
+      one: 'The game took 1 roll.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_snakes_endedTitle => 'This game ended before anyone reached 100.';
+
+  @override
+  String get games_snakes_endedYouStart => 'You were at the start.';
+
+  @override
+  String games_snakes_endedYouOn(int square) {
+    return 'You were on $square.';
+  }
+
+  @override
+  String games_snakes_endedPartnerStart(String name) {
+    return '$name was at the start.';
+  }
+
+  @override
+  String games_snakes_endedPartnerOn(String name, int square) {
+    return '$name was on $square.';
+  }
+
+  @override
+  String get games_snakes_endedUnplayedTitle => 'This game ended before it was played.';
+
+  @override
+  String get games_snakes_endedUnplayedBody => 'Start a new one from Snakes and Ladders whenever you like.';
+
+  @override
+  String get games_snakes_notFoundTitle => 'This game could not be found.';
+
+  @override
+  String get games_snakes_boardLabelYouStart => 'You are at the start.';
+
+  @override
+  String games_snakes_boardLabelYouOn(int square) {
+    return 'You are on square $square.';
+  }
+
+  @override
+  String games_snakes_boardLabelPartnerStart(String name) {
+    return '$name is at the start.';
+  }
+
+  @override
+  String games_snakes_boardLabelPartnerOn(String name, int square) {
+    return '$name is on square $square.';
+  }
+
+  @override
+  String games_snakes_boardLabel(String own, String other) {
+    return 'Board of 100 squares. $own $other';
+  }
+
+  @override
+  String get games_snakes_rollTheDie => 'Roll the die';
+
+  @override
+  String get games_snakes_rolling => 'Rolling';
+
+  @override
+  String games_snakes_dieShows(int n) {
+    return 'The die shows $n';
+  }
+
+  @override
+  String get games_snakes_tokenYou => 'Your token';
+
+  @override
+  String games_snakes_tokenPartner(String name) {
+    return '$name\'s token';
+  }
+
+  @override
+  String get games_snakes_inviteWaitingForYou => 'Waiting for you';
+
+  @override
+  String get games_wordHunt_howToPlay1 => 'One word is hidden in a grid of letters.';
+
+  @override
+  String get games_wordHunt_howToPlay2 => 'Drag across its letters to mark it. It can run in any direction, backwards and diagonally too.';
+
+  @override
+  String get games_wordHunt_howToPlay3 => 'Your clock starts when you tap Start, and you have 10 minutes.';
+
+  @override
+  String get games_wordHunt_howToPlay4 => 'You each hunt on your own, whenever you like.';
+
+  @override
+  String get games_wordHunt_howToPlay5 => 'When each of you has finished, the result opens: the two times and where the word was.';
+
+  @override
+  String get games_wordHunt_howToPlay6 => 'Nobody wins. A wrong guess costs nothing.';
+
+  @override
+  String get games_wordHunt_coach1 => 'One word is hidden in a grid of letters.';
+
+  @override
+  String get games_wordHunt_coach2 => 'Drag across its letters. Any direction counts, backwards and diagonally too.';
+
+  @override
+  String get games_wordHunt_coach3 => 'Your clock starts when you tap Start.';
+
+  @override
+  String games_wordHunt_captionInvited(String name) {
+    return '$name started a hunt';
+  }
+
+  @override
+  String get games_wordHunt_captionInvitationSent => 'Invitation sent';
+
+  @override
+  String get games_wordHunt_captionStart => 'Start when you are ready';
+
+  @override
+  String get games_wordHunt_captionHunting => 'Your clock is running';
+
+  @override
+  String get games_wordHunt_captionFound => 'You found it';
+
+  @override
+  String get games_wordHunt_captionNotFound => 'You did not find it this time';
+
+  @override
+  String get games_wordHunt_seeLastHunt => 'See the last hunt';
+
+  @override
+  String get games_wordHunt_pastGames => 'Past games';
+
+  @override
+  String get games_wordHunt_tooManyGames => 'That is enough new games for now. Try again in a little while.';
+
+  @override
+  String get games_wordHunt_pastGamesEmpty => 'No finished hunts yet.';
+
+  @override
+  String get games_wordHunt_pastGamesFailed => 'Past games could not be loaded.';
+
+  @override
+  String games_wordHunt_pastHuntLabel(String date) {
+    return 'Hunt of $date';
+  }
+
+  @override
+  String games_wordHunt_invitationTitle(String name) {
+    return '$name started a hunt';
+  }
+
+  @override
+  String get games_wordHunt_invitationBody => 'One word is hidden in a grid of letters. You each look for it on your own. Your clock starts when you tap Start, not now.';
+
+  @override
+  String get games_wordHunt_join => 'Join the hunt';
+
+  @override
+  String get games_wordHunt_notNow => 'Not now';
+
+  @override
+  String get games_wordHunt_joinFailed => 'You could not join. Try again.';
+
+  @override
+  String games_wordHunt_sentTitle(String name) {
+    return 'Waiting for $name to join';
+  }
+
+  @override
+  String games_wordHunt_sentBody(String name) {
+    return 'The invitation is in your chat. Nothing starts until $name joins. Your clock starts only when you tap Start.';
+  }
+
+  @override
+  String get games_wordHunt_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String games_wordHunt_startTitle(int n) {
+    return 'A $n-letter word is hidden in the grid.';
+  }
+
+  @override
+  String get games_wordHunt_startBody => 'It can run in any direction, backwards and diagonally too. Drag across its letters when you see it.';
+
+  @override
+  String get games_wordHunt_startClock => 'Your clock starts when you tap Start. You have 10 minutes.';
+
+  @override
+  String get games_wordHunt_start => 'Start';
+
+  @override
+  String get games_wordHunt_startFailed => 'The hunt could not start. Try again.';
+
+  @override
+  String get games_wordHunt_endThisHunt => 'End this hunt';
+
+  @override
+  String get games_wordHunt_endHuntTitle => 'End this hunt?';
+
+  @override
+  String games_wordHunt_endHuntBody(String name) {
+    return 'This ends the hunt for you and $name. A hunt can be ended only while neither of you has started looking.';
+  }
+
+  @override
+  String get games_wordHunt_keepHunt => 'Keep it';
+
+  @override
+  String get games_wordHunt_endHunt => 'End hunt';
+
+  @override
+  String get games_wordHunt_endRefused => 'This hunt could not be ended. It may already have begun.';
+
+  @override
+  String get games_wordHunt_find => 'Find';
+
+  @override
+  String get games_wordHunt_time => 'Time';
+
+  @override
+  String get games_wordHunt_timeLeft => 'Time left';
+
+  @override
+  String get games_wordHunt_timeUp => 'Time is up.';
+
+  @override
+  String get games_wordHunt_guessFailed => 'That guess did not go through. Try again.';
+
+  @override
+  String get games_wordHunt_stopLooking => 'Stop looking';
+
+  @override
+  String get games_wordHunt_stopTitle => 'Stop looking?';
+
+  @override
+  String games_wordHunt_stopBody(String name) {
+    return 'Your hunt ends here. You will see where the word was when $name has finished too. Nothing is scored either way.';
+  }
+
+  @override
+  String get games_wordHunt_keepLooking => 'Keep looking';
+
+  @override
+  String get games_wordHunt_waitFound => 'You found it';
+
+  @override
+  String get games_wordHunt_waitNotFound => 'You did not find it this time';
+
+  @override
+  String games_wordHunt_waitLine(String name) {
+    return 'The result opens when $name has finished.';
+  }
+
+  @override
+  String get games_wordHunt_whereItWas => 'Where it was';
+
+  @override
+  String get games_wordHunt_withinASecond => 'Within a second of each other.';
+
+  @override
+  String get games_wordHunt_you => 'You';
+
+  @override
+  String get games_wordHunt_didNotFindIt => 'Did not find it';
+
+  @override
+  String get games_wordHunt_didNotPlay => 'Did not play';
+
+  @override
+  String get games_wordHunt_notFoundTitle => 'This hunt could not be found.';
+
+  @override
+  String get games_wordHunt_endedTitle => 'This hunt ended before it was played.';
+
+  @override
+  String get games_wordHunt_endedBody => 'Start a new one from Word Hunt whenever you like.';
+
+  @override
+  String get games_wordHunt_notSetUpTitle => 'This hunt could not be set up.';
+
+  @override
+  String get games_wordHunt_notSetUpBody => 'It clears by itself within a day. Then you can start a new one.';
+
+  @override
+  String games_wordHunt_headlineTogether(String name) {
+    return 'You and $name found it';
+  }
+
+  @override
+  String get games_wordHunt_headlineYou => 'You found it';
+
+  @override
+  String games_wordHunt_headlinePartner(String name) {
+    return '$name found it';
+  }
+
+  @override
+  String get games_wordHunt_headlineNobody => 'Nobody found it this time';
+
+  @override
+  String get games_wordHunt_gridLabel => 'Letter grid, 10 by 10';
+
+  @override
+  String games_wordHunt_cellLabel(String letter, int row, int column) {
+    return '$letter, row $row, column $column';
+  }
+
+  @override
+  String get games_wordHunt_firstLetterHint => 'Double tap the first letter of the word';
+
+  @override
+  String get games_wordHunt_lastLetterHint => 'Double tap the last letter of the word';
+
+  @override
+  String get games_wordHunt_missAnnounced => 'Not there.';
+
+  @override
+  String get games_wordHunt_foundAnnounced => 'You found it.';
+
+  @override
+  String get games_wordHunt_sampleLabel => 'A sample grid with the word LOVE marked.';
+
+  @override
+  String games_wordHunt_placementLabel(String word, int fromRow, int fromColumn, int toRow, int toColumn) {
+    return 'The word was $word, from row $fromRow, column $fromColumn to row $toRow, column $toColumn.';
+  }
+
+  @override
+  String get games_wordHunt_inviteWaitingForYou => 'Waiting for you';
 }

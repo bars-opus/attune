@@ -25,6 +25,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Every event the screen fires, by name, in order.
 class _RecordingFeedback extends GameFeedback {
@@ -151,7 +152,7 @@ void main() {
         test('${row.reason.name}, won ${row.won}, to move ${row.toMove}, '
             '${name ?? 'no name'}: $want', () {
           expect(
-            ChessStrings.resultHeadline(
+            ChessStrings.resultHeadline(en, 
               reason: row.reason,
               viewerWon: row.won,
               viewerToMove: row.toMove,
@@ -167,7 +168,7 @@ void main() {
   test('the tile word for each of the seven reasons', () {
     final words = {
       for (final reason in ChessEndReason.values)
-        reason: ChessStrings.resultWord(reason),
+        reason: ChessStrings.resultWord(en, reason),
     };
     expect(words, {
       ChessEndReason.checkmate: 'CHECKMATE',
@@ -439,7 +440,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(creates(), 2);
       expect(
-        find.widgetWithText(GameFailureLine, ChessStrings.tooManyGames),
+        find.widgetWithText(GameFailureLine, ChessStrings.tooManyGames(en)),
         findsOneWidget,
       );
       // Tried again: it works.
@@ -548,7 +549,7 @@ void main() {
   });
 
   test('one move reads as one move, not "1 moves"', () {
-    expect(ChessStrings.movesPlayed(1), 'The game took 1 move.');
-    expect(ChessStrings.movesPlayed(2), 'The game took 2 moves.');
+    expect(ChessStrings.movesPlayed(en, 1), 'The game took 1 move.');
+    expect(ChessStrings.movesPlayed(en, 2), 'The game took 2 moves.');
   });
 }

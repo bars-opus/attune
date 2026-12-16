@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
@@ -51,6 +52,8 @@ enum _Write { join, decline }
 class _WordHuntInvitationScreenState
     extends ConsumerState<WordHuntInvitationScreen>
     with GameWriteGates<WordHuntInvitationScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   String get _sessionId => widget.reading.session!.sessionId;
 
   bool _rereading() => wordHuntRereading(
@@ -169,8 +172,8 @@ class _WordHuntInvitationScreenState
 
   String get _failureText =>
       _last == _Write.join
-          ? WordHuntStrings.joinFailed
-          : GameStrings.notThrough;
+          ? WordHuntStrings.joinFailed(l)
+          : GameText.notThrough(l);
 
   bool get _declining => _decline.busy != null || _decline.written;
 
@@ -178,9 +181,9 @@ class _WordHuntInvitationScreenState
     final quiet = _quiet;
     return GameInviteScreen(
       definition: wordHuntGame,
-      status: 'Waiting for you',
-      heading: WordHuntStrings.invitationTitle(widget.partnerName),
-      message: WordHuntStrings.invitationBody,
+      status: WordHuntStrings.inviteWaitingForYou(l),
+      heading: WordHuntStrings.invitationTitle(l, widget.partnerName),
+      message: WordHuntStrings.invitationBody(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -192,14 +195,14 @@ class _WordHuntInvitationScreenState
             failureText: _failureText,
           ),
           GamePrimaryButton(
-            label: WordHuntStrings.join,
+            label: WordHuntStrings.join(l),
             // In, and the hunt being read again: it is on its way.
             busy: _join.busy != null || _join.written,
             onTap: quiet ? null : _joinHunt,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: WordHuntStrings.notNow,
+            label: WordHuntStrings.notNow(l),
             onTap: quiet ? null : _declineHunt,
           ),
         ],
@@ -211,9 +214,9 @@ class _WordHuntInvitationScreenState
     final quiet = _quiet;
     return GameInviteScreen(
       definition: wordHuntGame,
-      status: 'Invitation sent',
-      heading: WordHuntStrings.sentTitle(widget.partnerName),
-      message: WordHuntStrings.sentBody(widget.partnerName),
+      status: WordHuntStrings.captionInvitationSent(l),
+      heading: WordHuntStrings.sentTitle(l, widget.partnerName),
+      message: WordHuntStrings.sentBody(l, widget.partnerName),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -225,7 +228,7 @@ class _WordHuntInvitationScreenState
             failureText: _failureText,
           ),
           GameSecondaryButton(
-            label: WordHuntStrings.cancelInvitation,
+            label: WordHuntStrings.cancelInvitation(l),
             onTap: quiet ? null : _declineHunt,
           ),
         ],

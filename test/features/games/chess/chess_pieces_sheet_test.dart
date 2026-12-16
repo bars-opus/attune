@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
+import '../support/en.dart';
 
 /// How the pieces move: six pieces, each named with its sentence and a
 /// small board that is only a picture; the six entries after them; and the
@@ -46,15 +47,15 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    expect(find.text(ChessStrings.piecesTitle), findsOneWidget);
+    expect(find.text(ChessStrings.piecesTitle(en)), findsOneWidget);
     for (final kind in ChessKind.values) {
       await tester.scrollUntilVisible(
-        find.text(ChessStrings.shape(kind)),
+        find.text(ChessStrings.shape(en, kind)),
         100,
         scrollable: find.byType(Scrollable).last,
       );
-      expect(inSheet(find.text(ChessStrings.pieceTitle(kind))), findsOneWidget);
-      expect(inSheet(find.text(ChessStrings.shape(kind))), findsOneWidget);
+      expect(inSheet(find.text(ChessStrings.pieceTitle(en, kind))), findsOneWidget);
+      expect(inSheet(find.text(ChessStrings.shape(en, kind))), findsOneWidget);
       expect(
         inSheet(
           find.byWidgetPredicate(
@@ -75,7 +76,7 @@ void main() {
       );
     }
     expect(
-      [for (final kind in ChessKind.values) ChessStrings.pieceTitle(kind)],
+      [for (final kind in ChessKind.values) ChessStrings.pieceTitle(en, kind)],
       ['Pawn', 'Knight', 'Bishop', 'Rook', 'Queen', 'King'],
     );
   });
@@ -84,7 +85,7 @@ void main() {
       'taking in passing, promotion and draws', (tester) async {
     await open(tester);
     expect(
-      [for (final entry in ChessStrings.piecesEntries) entry.title],
+      [for (final entry in ChessStrings.piecesEntries(en)) entry.title],
       [
         'Check',
         'Checkmate',
@@ -94,7 +95,7 @@ void main() {
         'Draws',
       ],
     );
-    for (final entry in ChessStrings.piecesEntries) {
+    for (final entry in ChessStrings.piecesEntries(en)) {
       await tester.scrollUntilVisible(
         find.text(entry.body),
         100,
@@ -194,7 +195,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final scrollable = find.byType(Scrollable).last;
       await tester.scrollUntilVisible(
-        find.text(ChessStrings.piecesEntries.last.body),
+        find.text(ChessStrings.piecesEntries(en).last.body),
         200,
         scrollable: scrollable,
       );

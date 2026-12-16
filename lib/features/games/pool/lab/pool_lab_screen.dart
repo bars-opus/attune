@@ -550,7 +550,7 @@ class PoolLabScreenState extends State<PoolLabScreen> {
                         () => Clipboard.setData(
                           ClipboardData(text: poolPhysicsLiteral(physics)),
                         ),
-                    child: const Text('Copy values'),
+                    child: const Text('Copy values'), // i18n-ignore
                   ),
                   TextButton(
                     style: TextButton.styleFrom(
@@ -560,7 +560,7 @@ class PoolLabScreenState extends State<PoolLabScreen> {
                       setState(() => physics = PoolPhysics.v1);
                       redraw(() {});
                     },
-                    child: const Text('Back to v1'),
+                    child: const Text('Back to v1'), // i18n-ignore
                   ),
                 ],
               ),
@@ -580,13 +580,13 @@ class PoolLabScreenState extends State<PoolLabScreen> {
         backgroundColor: GameTheme.ground,
         appBar: AppBar(
           backgroundColor: GameTheme.ground,
-          title: const Text('Pool lab'),
+          title: const Text('Pool lab'), // i18n-ignore
           actions: [
             Builder(
               builder:
                   (context) => IconButton(
                     key: PoolLabScreen.tuneKey,
-                    tooltip: 'Constants',
+                    tooltip: 'Constants', // i18n-ignore
                     icon: const Icon(Icons.tune),
                     onPressed: () => Scaffold.of(context).openEndDrawer(),
                   ),

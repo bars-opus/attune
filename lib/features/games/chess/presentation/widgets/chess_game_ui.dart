@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/features/games/chess/chess_game.dart';
@@ -19,7 +20,7 @@ class ChessScaffold extends StatelessWidget {
   const ChessScaffold({
     super.key,
     required this.child,
-    this.title = ChessStrings.title,
+    this.title,
     this.subtitle,
     this.onBack,
     this.bottom,
@@ -30,8 +31,8 @@ class ChessScaffold extends StatelessWidget {
 
   final Widget child;
 
-  /// The header's bold line.
-  final String title;
+  /// The header's bold line. Null: the game's name.
+  final String? title;
 
   /// The header's small line, over [title].
   final String? subtitle;
@@ -55,7 +56,7 @@ class ChessScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return GameScaffold(
       theme: chessTheme,
-      title: title,
+      title: title ?? ChessStrings.title(AppLocalizations.of(context)!),
       subtitle: subtitle,
       onBack: onBack,
       actions: actions,

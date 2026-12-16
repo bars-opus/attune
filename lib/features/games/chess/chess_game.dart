@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/chess/domain/chess_state.dart';
@@ -30,14 +32,14 @@ final GameDefinition chessGame = GameDefinition(
   gameType: 'chess',
   title: gameTypeDisplayName('chess'),
   collectionLabel: 'Arcade',
-  tagline: ChessStrings.tagline,
+  tagline: AppLocalizationsEn().games_platform_tagline_chess,
   theme: chessTheme,
   icon: gameGlyphFor('chess'),
   // The landing page's hero slot is 220 high.
   heroBuilder: (context, theme) => const ChessSample(side: 168),
   // The hub card, the landing page and the chat's tiles: the drawn scene.
   artworkBuilder: chessArtwork,
-  howToPlay: ChessStrings.howToPlay,
+  howToPlayOf: ChessStrings.howToPlay,
   // Chess's own tab: Show where pieces can go (Decision 13).
   settingsBuilder: (context) => const ChessSettings(),
   controller: const ChessController(),
@@ -204,13 +206,13 @@ class ChessController extends GameController {
       // Whatever the button says: starting the next game does
       // not take the last result away.
       GameEntry(
-        title: ChessStrings.seeLastGame,
+        title: ChessStrings.seeLastGame(AppLocalizations.of(context)!),
         onTap: guarded(
           () => openSession(context, ref, sessionId: lastFinished),
         ),
       ),
       GameEntry(
-        title: ChessStrings.pastGames,
+        title: ChessStrings.pastGames(AppLocalizations.of(context)!),
         // Not awaited: the sheet stays open while a game is picked, and the
         // page hears it has closed through onResume.
         onTap: guarded(
@@ -237,6 +239,7 @@ class ChessController extends GameController {
     // Taken before the first await: by the time the couple is read, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final account = container.read(chessSignedInNowProvider)();
     final String? relationshipId;
@@ -246,13 +249,13 @@ class ChessController extends GameController {
     } catch (error) {
       debugPrint('Chess: the couple did not read: ${error.runtimeType}');
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.couldNotStart)),
+        SnackBar(content: Text(GameText.couldNotStart(l))),
       );
       return;
     }
     if (relationshipId == null) {
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.needsRelationship)),
+        SnackBar(content: Text(GameText.needsRelationship(l))),
       );
       return;
     }
@@ -299,6 +302,7 @@ class ChessController extends GameController {
     // Taken before the first await: by the time the server answers, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final ({String relationshipId, String sessionId}) created;
     try {
@@ -306,7 +310,7 @@ class ChessController extends GameController {
     } catch (error) {
       debugPrint('Chess: the start failed: ${error.runtimeType}');
       messenger?.showSnackBar(
-        SnackBar(content: Text(chessStartFailureText(error))),
+        SnackBar(content: Text(chessStartFailureText(l, error))),
       );
       return;
     }

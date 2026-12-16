@@ -19,6 +19,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../platform/support/quietly.dart';
 import 'support/snakes_fakes.dart';
+import '../support/en.dart';
 
 /// Lets every pending microtask and timer-free future run.
 Future<void> settle() async {
@@ -1495,7 +1496,7 @@ void main() {
         expect(mine.open?.viewerId, snakesMe);
         final landing = snakesLandingState(mine, partnerName: 'Ama');
         expect(landing.status, GameLandingStatus.waiting);
-        expect(landing.caption, 'Invitation sent');
+        expect(landing.captionFor(en), 'Invitation sent');
       },
     );
 
@@ -1812,25 +1813,25 @@ void main() {
       }
       expect(failure, isA<SnakesTooManyGames>());
       expect(
-        snakesStartFailureText(failure!),
+        snakesStartFailureText(en, failure!),
         'That is enough new games for now. Try again in a little\u00A0while.',
       );
-      expect(snakesStartFailureText(failure), SnakesStrings.tooManyGames);
+      expect(snakesStartFailureText(en, failure), SnakesStrings.tooManyGames(en));
       // Every other failure is the shell's sentence; never the server's.
       expect(
-        snakesStartFailureText(snakesRefusal('INVALID_INPUT')),
+        snakesStartFailureText(en, snakesRefusal('INVALID_INPUT')),
         GameStrings.couldNotStart,
       );
       expect(
-        snakesStartFailureText(Exception('offline')),
+        snakesStartFailureText(en, Exception('offline')),
         GameStrings.couldNotStart,
       );
       expect(
-        snakesStartFailureText(const SnakesNeedsRelationship()),
+        snakesStartFailureText(en, const SnakesNeedsRelationship()),
         GameStrings.needsRelationship,
       );
       expect(
-        snakesStartFailureText(StateError('nobody')),
+        snakesStartFailureText(en, StateError('nobody')),
         GameStrings.couldNotStart,
       );
     });

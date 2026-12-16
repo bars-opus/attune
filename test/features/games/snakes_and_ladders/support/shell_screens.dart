@@ -19,6 +19,7 @@ import '../../platform/support/game_test_support.dart';
 import '../../platform/support/shell_screen.dart';
 import 'snakes_fakes.dart';
 import 'snakes_landing_support.dart';
+import '../../support/en.dart';
 
 /// What a screen's [GameShellScreen.then] is handed: the tester, the fake
 /// server and the live stream the screen was pumped over (made when it was
@@ -213,9 +214,9 @@ Future<void> snakesAskToLeave(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.bySemanticsLabel(GameStrings.support));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(SnakesStrings.endThisGame));
+  await tester.tap(find.text(SnakesStrings.endThisGame(en)));
   await tester.pumpAndSettle();
-  expect(find.text(SnakesStrings.leaveTitle), findsOneWidget);
+  expect(find.text(SnakesStrings.leaveTitle(en)), findsOneWidget);
 }
 
 /// The board in play: my roll, nobody has rolled. Both tokens at the start.
@@ -314,7 +315,7 @@ GameShellScreen snakesInvitationFailed(
   partnerName: partnerName,
   arrange:
       (gateway) => gateway.failNext(
-        write == SnakesStrings.join ? 'acceptSession' : 'declineSession',
+        write == SnakesStrings.join(en) ? 'acceptSession' : 'declineSession',
         Exception('offline'),
       ),
   then: (tester, gateway, live) async {
@@ -356,11 +357,11 @@ GameShellScreen snakesRollFailed({
   arrange:
       (gateway) => gateway.failNext('rollDie', snakesRefusal('SERVER_ERROR')),
   then: (tester, gateway, live) async {
-    expect(find.text(SnakesStrings.rollFailed), findsNothing);
+    expect(find.text(SnakesStrings.rollFailed(en)), findsNothing);
     await snakesTapDie(tester);
     await tester.pumpAndSettle();
     expect(gateway.count('rollDie'), 1);
-    expect(find.text(SnakesStrings.rollFailed), findsOneWidget);
+    expect(find.text(SnakesStrings.rollFailed(en)), findsOneWidget);
   },
 );
 
@@ -372,7 +373,7 @@ GameShellScreen snakesPlayTutorial({String? partnerName = 'Ama'}) =>
       partnerName: partnerName,
       coached: true,
       then: (tester, gateway, live) async {
-        expect(find.text(SnakesStrings.coach.first), findsOneWidget);
+        expect(find.text(SnakesStrings.coach(en).first), findsOneWidget);
       },
     );
 
@@ -463,30 +464,30 @@ Map<String, GameShellScreen> snakesInvitationScreens({
   ),
   'invitation_join_failed': snakesInvitationFailed(
     snakesTheirInvitation,
-    write: SnakesStrings.join,
-    failure: SnakesStrings.joinFailed,
+    write: SnakesStrings.join(en),
+    failure: SnakesStrings.joinFailed(en),
     partnerName: partnerName,
   ),
   'invitation_not_now_failed': snakesInvitationFailed(
     snakesTheirInvitation,
-    write: SnakesStrings.notNow,
+    write: SnakesStrings.notNow(en),
     failure: GameStrings.notThrough,
     partnerName: partnerName,
   ),
   'invitation_cancel_failed': snakesInvitationFailed(
     snakesMyInvitation,
-    write: SnakesStrings.cancelInvitation,
+    write: SnakesStrings.cancelInvitation(en),
     failure: GameStrings.notThrough,
     partnerName: partnerName,
   ),
   'invitation_working': snakesInvitationWorking(
     snakesTheirInvitation,
-    write: SnakesStrings.notNow,
+    write: SnakesStrings.notNow(en),
     partnerName: partnerName,
   ),
   'invitation_sent_working': snakesInvitationWorking(
     snakesMyInvitation,
-    write: SnakesStrings.cancelInvitation,
+    write: SnakesStrings.cancelInvitation(en),
     partnerName: partnerName,
   ),
 };
@@ -557,7 +558,7 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
         if (snakesStill(tester)) {
           expect(
             find.text(
-              SnakesStrings.movedTo(SnakesStrings.who(partnerName), 5, 5),
+              SnakesStrings.movedTo(en, SnakesStrings.who(en, partnerName), 5, 5),
             ),
             findsOneWidget,
           );
@@ -589,8 +590,8 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
       then: (tester, gateway, live) async {
         await snakesTapDie(tester);
         await tester.pumpAndSettle();
-        expect(find.text(SnakesStrings.notSetUp), findsOneWidget);
-        expect(_secondary(SnakesStrings.endThisGame), findsOneWidget);
+        expect(find.text(SnakesStrings.notSetUp(en)), findsOneWidget);
+        expect(_secondary(SnakesStrings.endThisGame(en)), findsOneWidget);
       },
     ),
     'play_leaving': play(
@@ -598,7 +599,7 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
       then: (tester, gateway, live) async {
         gateway.holdNext('declineSession', Completer<void>());
         await snakesAskToLeave(tester);
-        await tester.tap(_inDialog(SnakesStrings.endGame));
+        await tester.tap(_inDialog(SnakesStrings.endGame(en)));
         await tester.pumpAndSettle();
         expect(gateway.count('declineSession'), 1);
         expect(find.bySemanticsLabel(GameStrings.working), findsOneWidget);
@@ -609,7 +610,7 @@ Map<String, GameShellScreen> snakesBoardScreens({String? partnerName = 'Ama'}) {
       then: (tester, gateway, live) async {
         gateway.failNext('declineSession', Exception('offline'));
         await snakesAskToLeave(tester);
-        await tester.tap(_inDialog(SnakesStrings.endGame));
+        await tester.tap(_inDialog(SnakesStrings.endGame(en)));
         await tester.pumpAndSettle();
         expect(gateway.count('declineSession'), 1);
         expect(find.text(GameStrings.notThrough), findsOneWidget);
@@ -633,7 +634,7 @@ Map<String, GameShellScreen> snakesResultScreens({
     snakesNobodyWon,
     partnerName: partnerName,
     then: (tester, gateway, live) async {
-      expect(find.text(SnakesStrings.headlineOver), findsOneWidget);
+      expect(find.text(SnakesStrings.headlineOver(en)), findsOneWidget);
     },
   ),
   'result_play_again_failed': snakesPlayAgainFailed(partnerName: partnerName),
@@ -696,7 +697,7 @@ Map<String, GameShellScreen> snakesLandingScreens({
     arrange: (gateway) => gateway.game = snakesMyInvitation,
     then: (tester, gateway, live) async {
       expect(
-        find.text(SnakesStrings.captionInvitationSent.toUpperCase()),
+        find.text(SnakesStrings.captionInvitationSent(en).toUpperCase()),
         findsOneWidget,
       );
     },
@@ -708,7 +709,7 @@ Map<String, GameShellScreen> snakesLandingScreens({
       expect(_primary('Your turn'), findsOneWidget);
       expect(
         find.text(
-          SnakesStrings.captionPositions(3, 5, partnerName).toUpperCase(),
+          SnakesStrings.captionPositions(en, 3, 5, partnerName).toUpperCase(),
         ),
         findsOneWidget,
       );
@@ -720,7 +721,7 @@ Map<String, GameShellScreen> snakesLandingScreens({
     then: (tester, gateway, live) async {
       expect(
         find.text(
-          SnakesStrings.captionPositions(3, 0, partnerName).toUpperCase(),
+          SnakesStrings.captionPositions(en, 3, 0, partnerName).toUpperCase(),
         ),
         findsOneWidget,
       );
@@ -731,8 +732,8 @@ Map<String, GameShellScreen> snakesLandingScreens({
     arrange: (gateway) => gateway.game = snakesLastFinished,
     then: (tester, gateway, live) async {
       expect(_primary(GameStrings.playAgain), findsOneWidget);
-      await snakesLandingShows(tester, find.text(SnakesStrings.seeLastGame));
-      await snakesLandingShows(tester, find.text(SnakesStrings.pastGames));
+      await snakesLandingShows(tester, find.text(SnakesStrings.seeLastGame(en)));
+      await snakesLandingShows(tester, find.text(SnakesStrings.pastGames(en)));
       await snakesLandingToTop(tester);
     },
   ),
@@ -766,19 +767,19 @@ GameShellScreen snakesPastGamesScreen({
       }
     },
     then: (tester, gateway, live) async {
-      await snakesLandingShows(tester, find.text(SnakesStrings.pastGames));
+      await snakesLandingShows(tester, find.text(SnakesStrings.pastGames(en)));
       if (empty) {
         gateway.games.clear();
         gateway.pastGames.clear();
       }
       gateway.pastReadsFail = fails;
-      await tester.tap(find.text(SnakesStrings.pastGames));
+      await tester.tap(find.text(SnakesStrings.pastGames(en)));
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsOneWidget);
       if (fails) {
-        expect(find.text(SnakesStrings.pastGamesFailed), findsOneWidget);
+        expect(find.text(SnakesStrings.pastGamesFailed(en)), findsOneWidget);
       } else if (empty) {
-        expect(find.text(SnakesStrings.pastGamesEmpty), findsOneWidget);
+        expect(find.text(SnakesStrings.pastGamesEmpty(en)), findsOneWidget);
       }
     },
   );

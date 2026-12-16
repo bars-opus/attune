@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
@@ -52,6 +53,8 @@ enum _Write { join, decline }
 
 class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
     with GameWriteGates<SnakesInvitationScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   String get _sessionId => widget.reading.session!.sessionId;
 
   bool _rereading() => snakesRereading(
@@ -168,7 +171,7 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
           : _last == _Write.decline && _decline.failed;
 
   String get _failureText =>
-      _last == _Write.join ? SnakesStrings.joinFailed : GameStrings.notThrough;
+      _last == _Write.join ? SnakesStrings.joinFailed(l) : GameText.notThrough(l);
 
   bool get _declining => _decline.busy != null || _decline.written;
 
@@ -176,9 +179,9 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
     final quiet = _quiet;
     return GameInviteScreen(
       definition: snakesGame,
-      status: 'Waiting for you',
-      heading: SnakesStrings.invitationTitle(widget.partnerName),
-      message: SnakesStrings.invitationBody,
+      status: SnakesStrings.inviteWaitingForYou(l),
+      heading: SnakesStrings.invitationTitle(l, widget.partnerName),
+      message: SnakesStrings.invitationBody(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -190,14 +193,14 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
             failureText: _failureText,
           ),
           GamePrimaryButton(
-            label: SnakesStrings.join,
+            label: SnakesStrings.join(l),
             // In, and the game being read again: it is on its way.
             busy: _join.busy != null || _join.written,
             onTap: quiet ? null : _joinGame,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: SnakesStrings.notNow,
+            label: SnakesStrings.notNow(l),
             onTap: quiet ? null : _declineGame,
           ),
         ],
@@ -209,9 +212,9 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
     final quiet = _quiet;
     return GameInviteScreen(
       definition: snakesGame,
-      status: 'Invitation sent',
-      heading: SnakesStrings.sentTitle(widget.partnerName),
-      message: SnakesStrings.sentBody(widget.partnerName),
+      status: SnakesStrings.captionInvitationSent(l),
+      heading: SnakesStrings.sentTitle(l, widget.partnerName),
+      message: SnakesStrings.sentBody(l, widget.partnerName),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -223,7 +226,7 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
             failureText: _failureText,
           ),
           GameSecondaryButton(
-            label: SnakesStrings.cancelInvitation,
+            label: SnakesStrings.cancelInvitation(l),
             onTap: quiet ? null : _declineGame,
           ),
         ],

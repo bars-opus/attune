@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _CountingPlayer implements GameMusicPlayer {
   int plays = 0;
@@ -70,7 +71,9 @@ void main() {
   testWidgets('a screen built with no provider scope is a screen with no '
       'music', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: GameScaffold(theme: theme, title: 'Alone', body: SizedBox()),
       ),
     );

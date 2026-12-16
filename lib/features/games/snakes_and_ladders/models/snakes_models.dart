@@ -268,7 +268,7 @@ class SnakesApiError implements Exception {
     code: '${json['code'] ?? 'UNKNOWN'}',
     // The server writes these for players; the client never composes its
     // own from an exception, which is how internals leak into a UI.
-    message: '${json['message'] ?? 'Something went wrong. Please try again.'}',
+    message: '${json['message'] ?? 'Something went wrong. Please try again.'}', // i18n-ignore: server text, never shown
   );
 
   @override

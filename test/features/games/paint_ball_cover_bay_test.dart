@@ -5,6 +5,7 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/field/cove
 import 'package:attune/features/games/paint_ball/presentation/widgets/field/paint_ball_field_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Records drawn paths so bay geometry can be asserted without a golden.
 class _RecordingCanvas implements Canvas {
@@ -183,7 +184,9 @@ void main() {
 
   testWidgets('a bay carries its position-and-side key', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: CoverBay(
             position: 1,
@@ -216,6 +219,8 @@ void main() {
     var painted = false;
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: CoverBay(
             position: 0,

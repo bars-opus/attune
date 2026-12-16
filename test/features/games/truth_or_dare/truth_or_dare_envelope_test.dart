@@ -7,8 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Widget _frame(Widget child) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
   debugShowCheckedModeBanner: false,
   home: Scaffold(
     backgroundColor: const Color(0xFF14161C),

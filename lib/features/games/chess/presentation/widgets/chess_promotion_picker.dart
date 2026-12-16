@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
 import 'package:attune/features/games/chess/engine/chess_types.dart';
@@ -24,6 +25,7 @@ Future<ChessKind?> showChessPromotionPicker(
   required ChessSide side,
 }) async {
   if (!context.mounted) return null;
+  final l = AppLocalizations.of(context)!;
   var answered = false;
   void answer(BuildContext dialogContext, ChessKind kind) {
     if (answered) return;
@@ -47,8 +49,8 @@ Future<ChessKind?> showChessPromotionPicker(
             ),
             // The route's name for a screen reader, which moves into the
             // picker as it opens (the board under it is out of reach).
-            semanticLabel: ChessStrings.promotionTitle,
-            title: Text(ChessStrings.promotionTitle),
+            semanticLabel: ChessStrings.promotionTitle(l),
+            title: Text(ChessStrings.promotionTitle(l)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,6 +85,7 @@ class _Choice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     // One node for a screen reader: the button, its focus with it (the
     // first one focused as the picker opens).
     return MergeSemantics(
@@ -98,7 +101,7 @@ class _Choice extends StatelessWidget {
           return KeyEventResult.ignored;
         },
         child: GameSecondaryButton(
-          label: ChessStrings.promoteTo(piece.kind),
+          label: ChessStrings.promoteTo(l, piece.kind),
           leading: ChessPieceMark(piece: piece, size: 32),
           onTap: onTap,
         ),

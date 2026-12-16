@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations_en.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_definition.dart';
@@ -31,13 +33,13 @@ final GameDefinition snakesGame = GameDefinition(
   gameType: 'snakes_and_ladders',
   title: gameTypeDisplayName('snakes_and_ladders'),
   collectionLabel: 'Arcade',
-  tagline: SnakesStrings.tagline,
+  tagline: AppLocalizationsEn().games_platform_tagline_snakes,
   theme: snakesTheme,
   icon: gameGlyphFor('snakes_and_ladders'),
   // The landing page's hero slot is 220 high.
   heroBuilder: (context, theme) => const SnakesSample(side: 168),
   artworkBuilder: snakesAndLaddersArtwork,
-  howToPlay: SnakesStrings.howToPlay,
+  howToPlayOf: SnakesStrings.howToPlay,
   controller: const SnakesController(),
   // At most two rows, each named for what it opens (decision 30).
   numberedRows: false,
@@ -197,17 +199,18 @@ class SnakesController extends GameController {
       };
     }
 
+    final l = AppLocalizations.of(context)!;
     return [
       // Whatever the button says (decision 30): starting the next game does
       // not take the last result away.
       GameEntry(
-        title: SnakesStrings.seeLastGame,
+        title: SnakesStrings.seeLastGame(l),
         onTap: guarded(
           () => openSession(context, ref, sessionId: lastFinished),
         ),
       ),
       GameEntry(
-        title: SnakesStrings.pastGames,
+        title: SnakesStrings.pastGames(l),
         // Not awaited: the sheet stays open while a game is picked, and the
         // page hears it has closed through onResume.
         onTap: guarded(
@@ -234,6 +237,7 @@ class SnakesController extends GameController {
     // Taken before the first await: by the time the couple is read, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final account = container.read(snakesSignedInNowProvider)();
     final String? relationshipId;
@@ -243,13 +247,13 @@ class SnakesController extends GameController {
     } catch (error) {
       debugPrint('Snakes and Ladders: the couple did not read: $error');
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.couldNotStart)),
+        SnackBar(content: Text(GameText.couldNotStart(l))),
       );
       return;
     }
     if (relationshipId == null) {
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.needsRelationship)),
+        SnackBar(content: Text(GameText.needsRelationship(l))),
       );
       return;
     }
@@ -296,6 +300,7 @@ class SnakesController extends GameController {
     // Taken before the first await: by the time the server answers, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final ({String relationshipId, String sessionId}) created;
     try {
@@ -303,7 +308,7 @@ class SnakesController extends GameController {
     } catch (error) {
       debugPrint('Snakes and Ladders: the start failed: $error');
       messenger?.showSnackBar(
-        SnackBar(content: Text(snakesStartFailureText(error))),
+        SnackBar(content: Text(snakesStartFailureText(l, error))),
       );
       return;
     }

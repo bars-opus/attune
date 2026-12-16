@@ -19,6 +19,7 @@ import '../platform/support/ink_on_ground.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_landing_support.dart';
+import '../support/en.dart';
 
 /// The row's date line for a hunt completed at [utc]: the local date and
 /// time, as the sheet shows them -- the time's space non-breaking, so
@@ -124,7 +125,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    expect(find.text(WordHuntStrings.pastGames), findsOneWidget);
+    expect(find.text(WordHuntStrings.pastGames(en)), findsOneWidget);
     final lines = [
       for (final date in [newest, middle, oldest]) _dateLine(date),
     ];
@@ -178,7 +179,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(WordHuntStrings.pastGames));
+    await tester.tap(find.text(WordHuntStrings.pastGames(en)));
     await tester.pumpAndSettle();
     expect(sheet(), findsOneWidget);
     // The finished hunt the server holds, before the older ones.
@@ -260,13 +261,13 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    expect(find.text(WordHuntStrings.pastGamesEmpty), findsOneWidget);
+    expect(find.text(WordHuntStrings.pastGamesEmpty(en)), findsOneWidget);
     expect(
       find.descendant(of: sheet(), matching: find.byType(InkWell)),
       findsNothing,
     );
     // The control: the sheet is open and read.
-    expect(find.text(WordHuntStrings.pastGames), findsOneWidget);
+    expect(find.text(WordHuntStrings.pastGames(en)), findsOneWidget);
     expect(gateway.pastReads, hasLength(1));
   });
 
@@ -275,7 +276,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    expect(find.text(WordHuntStrings.pastGamesFailed), findsOneWidget);
+    expect(find.text(WordHuntStrings.pastGamesFailed(en)), findsOneWidget);
     expect(find.textContaining('offline'), findsNothing);
     expect(find.text(_dateLine(newest)), findsNothing);
     expect(gateway.pastReads, hasLength(1));
@@ -285,7 +286,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(gateway.pastReads, hasLength(2));
-    expect(find.text(WordHuntStrings.pastGamesFailed), findsNothing);
+    expect(find.text(WordHuntStrings.pastGamesFailed(en)), findsNothing);
     expect(find.text(_dateLine(newest)), findsOneWidget);
   });
 
@@ -302,7 +303,7 @@ void main() {
       reason: 'the control: the app is light where the sheet was opened',
     );
     expect(
-      Theme.of(tester.element(find.text(WordHuntStrings.pastGames))).brightness,
+      Theme.of(tester.element(find.text(WordHuntStrings.pastGames(en)))).brightness,
       Brightness.dark,
     );
     final surface =
@@ -319,7 +320,7 @@ void main() {
     final ink = inkOnGround(tester, of: sheet());
     expect(
       ink.map((piece) => piece.text),
-      containsAll([WordHuntStrings.pastGames, _dateLine(newest)]),
+      containsAll([WordHuntStrings.pastGames(en), _dateLine(newest)]),
     );
     expect(
       ink.where((piece) => piece.contrast < 4.5).map((piece) => piece.text),
@@ -333,7 +334,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
 
-    final label = WordHuntStrings.pastHuntLabel(_dateLine(middle));
+    final label = WordHuntStrings.pastHuntLabel(en, _dateLine(middle));
     final node = tester.getSemantics(find.bySemanticsLabel(label));
     expect(
       node,

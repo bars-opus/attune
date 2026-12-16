@@ -33,6 +33,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_host.dart';
+import '../support/en.dart';
 
 /// Word Hunt after the hunt: the wait (mine is over, my partner's is not)
 /// and the result (both are over), with Play again.
@@ -201,7 +202,7 @@ void main() {
   /// The two panels' lines, in order: who, then how it went, each.
   List<String> panelLines(WidgetTester tester) {
     final summary = textsOf(tester, WordHuntResultScreen);
-    final you = summary.indexOf(WordHuntStrings.you);
+    final you = summary.indexOf(WordHuntStrings.you(en));
     expect(you, isNot(-1));
     return summary.sublist(you, you + 4);
   }
@@ -221,19 +222,19 @@ void main() {
       await pump(tester);
       expect(find.byType(WordHuntWaitScreen), findsOneWidget);
       expect(find.byType(GameWaitingMark), findsOneWidget);
-      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsOneWidget);
       // The control: my time is found, and it is the only time drawn.
       expect(find.text('24.3s'), findsOneWidget);
       final texts = textsOf(tester, WordHuntWaitScreen);
       expect(texts, isNotEmpty);
       expect(texts.where(timePattern.hasMatch).toList(), ['24.3s']);
       // Nothing of theirs: no outcome, no board, no panel.
-      expect(find.text(WordHuntStrings.didNotFindIt), findsNothing);
-      expect(find.text(WordHuntStrings.didNotPlay), findsNothing);
+      expect(find.text(WordHuntStrings.didNotFindIt(en)), findsNothing);
+      expect(find.text(WordHuntStrings.didNotPlay(en)), findsNothing);
       expect(find.text(GameStrings.partnerLabel('Ama')), findsNothing);
       expect(find.text('Ama'), findsNothing);
       expect(boardFinder(), findsNothing);
-      expect(find.text(WordHuntStrings.whereItWas), findsNothing);
+      expect(find.text(WordHuntStrings.whereItWas(en)), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -241,8 +242,8 @@ void main() {
       tester,
     ) async {
       await pump(tester, hunt: waitingStopped);
-      expect(find.text(WordHuntStrings.waitNotFound), findsOneWidget);
-      expect(find.text(WordHuntStrings.waitFound), findsNothing);
+      expect(find.text(WordHuntStrings.waitNotFound(en)), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsNothing);
       final texts = textsOf(tester, WordHuntWaitScreen);
       expect(texts, isNotEmpty);
       for (final banned in ['gave up', 'give up', 'quit']) {
@@ -261,7 +262,7 @@ void main() {
     ) async {
       await pump(tester, hunt: waitingStopped);
       final stopped = textsOf(tester, WordHuntWaitScreen);
-      expect(stopped, contains(WordHuntStrings.waitNotFound));
+      expect(stopped, contains(WordHuntStrings.waitNotFound(en)));
 
       await tester.pumpWidget(const SizedBox());
       live = ControlledLive();
@@ -271,7 +272,7 @@ void main() {
       );
       expect(find.byType(WordHuntWaitScreen), findsOneWidget);
       expect(textsOf(tester, WordHuntWaitScreen), stopped);
-      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
     });
 
     testWidgets('Back to games over a page leaves the wait, and the asking '
@@ -296,7 +297,7 @@ void main() {
       tester,
     ) async {
       await pump(tester);
-      expect(find.text(WordHuntStrings.waitLine('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitLine(en, 'Ama')), findsOneWidget);
       expect(
         find.text('The result opens when Ama has finished.'),
         findsOneWidget,
@@ -343,7 +344,7 @@ void main() {
       await tester.pump();
       final title =
           tester
-              .getSemantics(find.text(WordHuntStrings.waitFound))
+              .getSemantics(find.text(WordHuntStrings.waitFound(en)))
               .getSemanticsData();
       // It is the screen's heading, read when reached.
       expect(title.hasFlag(SemanticsFlag.isHeader), isTrue);
@@ -363,20 +364,20 @@ void main() {
         final said = listenToAnnouncements(tester);
         await pump(tester, hunt: waitingStopped.copyWith(mine: mine));
         await tester.pump();
-        expect(find.text(WordHuntStrings.waitNotFound), findsOneWidget);
-        expect(said, [WordHuntStrings.waitNotFound]);
+        expect(find.text(WordHuntStrings.waitNotFound(en)), findsOneWidget);
+        expect(said, [WordHuntStrings.waitNotFound(en)]);
         // Once: not again on a later build, a read or a frame.
         live.fire();
         await turn(tester);
         await tester.pump(const Duration(seconds: 1));
         expect(reads(), 2);
-        expect(said, [WordHuntStrings.waitNotFound]);
+        expect(said, [WordHuntStrings.waitNotFound(en)]);
       });
     }
 
     testWidgets('the wait does not close itself', (tester) async {
       await pump(tester, fromAPage: true);
-      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsOneWidget);
       // The control: the page under it is there to go back to.
       expect(
         find.text(wordHuntHostOpener, skipOffstage: false),
@@ -384,7 +385,7 @@ void main() {
       );
       await tester.pump(const Duration(seconds: 10));
       await tester.pumpAndSettle();
-      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsOneWidget);
       expect(find.text(wordHuntHostOpener), findsNothing);
       expect(routeOf(tester, WordHuntWaitScreen).session, 's1');
     });
@@ -419,7 +420,7 @@ void main() {
       await tester.pump(WordHuntTiming.waitPoll);
       await turn(tester);
       expect(reads(), 5);
-      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsOneWidget);
       expect(find.text(wordHuntHostError), findsNothing);
       expect(find.text(wordHuntHostTryAgain), findsNothing);
 
@@ -427,7 +428,7 @@ void main() {
       await tester.pump(WordHuntTiming.waitPoll);
       await turn(tester);
       expect(reads(), 6);
-      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -465,14 +466,14 @@ void main() {
       expect(reads(), 2);
       expect(find.byType(WordHuntWaitScreen), findsNothing);
       expect(find.byType(WordHuntResultScreen), findsOneWidget);
-      expect(find.text(WordHuntStrings.headlineYou), findsOneWidget);
-      expect(find.text(WordHuntStrings.didNotFindIt), findsOneWidget);
+      expect(find.text(WordHuntStrings.headlineYou(en)), findsOneWidget);
+      expect(find.text(WordHuntStrings.didNotFindIt(en)), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('the wait is readable in a light app', (tester) async {
       await pump(tester, theme: AppTheme.lightTheme);
-      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitFound(en)), findsOneWidget);
       final ink = inkWhereItSits(tester, theme: wordHuntTheme);
       expect(ink, isNotEmpty);
       expect(inkBelowItsBar(ink), isEmpty);
@@ -485,7 +486,7 @@ void main() {
       await pump(tester, hunt: over());
       expect(find.byType(WordHuntResultScreen), findsOneWidget);
       expect(
-        find.text(WordHuntStrings.headlineTogether('Ama')),
+        find.text(WordHuntStrings.headlineTogether(en, 'Ama')),
         findsOneWidget,
       );
       expect(
@@ -495,7 +496,7 @@ void main() {
       // No names line: the headline and the panels name the players.
       expect(complete(tester).names, isEmpty);
       expect(panelLines(tester), ['You', '12.0s', 'Ama', '40.0s']);
-      final you = tester.getRect(find.text(WordHuntStrings.you));
+      final you = tester.getRect(find.text(WordHuntStrings.you(en)));
       final ama = tester.getRect(find.text('Ama'));
       final mine = tester.getRect(find.text('12.0s'));
       final theirs = tester.getRect(find.text('40.0s'));
@@ -519,22 +520,22 @@ void main() {
     >{
       'each found it': (
         hunt: over(),
-        headline: WordHuntStrings.headlineTogether,
+        headline: (n) => WordHuntStrings.headlineTogether(en, n),
       ),
       'I found it': (
         hunt: over(partner: WordHuntStatus.gaveUp),
-        headline: (_) => WordHuntStrings.headlineYou,
+        headline: (_) => WordHuntStrings.headlineYou(en),
       ),
       'my partner found it': (
         hunt: over(mine: WordHuntStatus.timedOut),
-        headline: WordHuntStrings.headlinePartner,
+        headline: (n) => WordHuntStrings.headlinePartner(en, n),
       ),
       'nobody found it': (
         hunt: over(
           mine: WordHuntStatus.gaveUp,
           partner: WordHuntStatus.timedOut,
         ),
-        headline: (_) => WordHuntStrings.headlineNobody,
+        headline: (_) => WordHuntStrings.headlineNobody(en),
       ),
     };
     testWidgets('each headline, with a named and an unknown partner', (
@@ -594,9 +595,9 @@ void main() {
         final texts = textsOf(tester, WordHuntResultScreen);
         expect(texts, isNotEmpty);
         expect(texts.where(banned.hasMatch).toList(), isEmpty);
-        expect(find.text(WordHuntStrings.withinASecond), findsNothing);
+        expect(find.text(WordHuntStrings.withinASecond(en)), findsNothing);
         // The board's spoken line does not rank either.
-        final label = WordHuntStrings.placementLabel(
+        final label = WordHuntStrings.placementLabel(en, 
           wordHuntWord,
           wordHuntPlacement,
         );
@@ -604,7 +605,7 @@ void main() {
         expect(banned.hasMatch(label), isFalse);
         // The two panels: the same size and the same look, whichever is
         // quicker.
-        final mine = panelOf(WordHuntStrings.you);
+        final mine = panelOf(WordHuntStrings.you(en));
         final theirs = panelOf('Ama');
         expect(mine, findsOneWidget);
         expect(theirs, findsOneWidget);
@@ -628,7 +629,7 @@ void main() {
     testWidgets('times within a second are called level; a wider gap gets no '
         'such line', (tester) async {
       await pump(tester, hunt: over(myMs: 12000, partnerMs: 12900));
-      expect(find.text(WordHuntStrings.withinASecond), findsOneWidget);
+      expect(find.text(WordHuntStrings.withinASecond(en)), findsOneWidget);
 
       for (final times in const [(12000, 13000), (13000, 12000)]) {
         await tester.pumpWidget(const SizedBox());
@@ -637,15 +638,15 @@ void main() {
         // The control: the same screen, both times on it.
         expect(find.text(wordHuntTimeLabel(times.$1)), findsOneWidget);
         expect(find.text(wordHuntTimeLabel(times.$2)), findsOneWidget);
-        expect(find.text(WordHuntStrings.withinASecond), findsNothing);
+        expect(find.text(WordHuntStrings.withinASecond(en)), findsNothing);
       }
 
       // Never for one find alone.
       await tester.pumpWidget(const SizedBox());
       live = ControlledLive();
       await pump(tester, hunt: over(partner: WordHuntStatus.gaveUp));
-      expect(find.text(WordHuntStrings.headlineYou), findsOneWidget);
-      expect(find.text(WordHuntStrings.withinASecond), findsNothing);
+      expect(find.text(WordHuntStrings.headlineYou(en)), findsOneWidget);
+      expect(find.text(WordHuntStrings.withinASecond(en)), findsNothing);
     });
 
     testWidgets('a surrender and a timeout look the same', (tester) async {
@@ -657,7 +658,7 @@ void main() {
         await tester.pumpWidget(const SizedBox());
         live = ControlledLive();
         await pump(tester, hunt: over(partner: partner));
-        expect(find.text(WordHuntStrings.didNotFindIt), findsOneWidget);
+        expect(find.text(WordHuntStrings.didNotFindIt(en)), findsOneWidget);
         drawn.add(textsOf(tester, WordHuntResultScreen));
       }
       expect(drawn, hasLength(2));
@@ -670,10 +671,10 @@ void main() {
       (tester) async {
         await pump(tester, hunt: partnerAbsent);
         expect(find.byType(WordHuntResultScreen), findsOneWidget);
-        expect(find.text(WordHuntStrings.headlineYou), findsOneWidget);
+        expect(find.text(WordHuntStrings.headlineYou(en)), findsOneWidget);
         expect(panelLines(tester), ['You', '20.0s', 'Ama', 'Did not play']);
         // The control above: Did not play is drawn; Did not find it is not.
-        expect(find.text(WordHuntStrings.didNotFindIt), findsNothing);
+        expect(find.text(WordHuntStrings.didNotFindIt(en)), findsNothing);
         // I played: the board shows where it was.
         expect(boardFinder(), findsOneWidget);
       },
@@ -683,7 +684,7 @@ void main() {
         'board that takes no touch', (tester) async {
       // I found it in 12 s; my partner stopped looking.
       final facts = over(partner: WordHuntStatus.gaveUp);
-      final placementLabel = WordHuntStrings.placementLabel(
+      final placementLabel = WordHuntStrings.placementLabel(en, 
         wordHuntWord,
         wordHuntPlacement,
       );
@@ -708,7 +709,7 @@ void main() {
           partnerName: phone.partnerName,
         );
         expect(find.text(phone.headline), findsOneWidget);
-        expect(find.text(WordHuntStrings.whereItWas), findsOneWidget);
+        expect(find.text(WordHuntStrings.whereItWas(en)), findsOneWidget);
         expect(boardFinder(), findsOneWidget);
         final board = tester.widget<WordHuntTileBoard>(boardFinder());
         expect(board.onGuess, isNull);
@@ -724,7 +725,7 @@ void main() {
       // From my partner's phone: I am the one who found it.
       expect(panelLines(tester), [
         'You',
-        WordHuntStrings.didNotFindIt,
+        WordHuntStrings.didNotFindIt(en),
         'Sam',
         '12.0s',
       ]);
@@ -738,11 +739,11 @@ void main() {
         tester.widget<GameLetterTiles>(find.byType(GameLetterTiles)).word,
         WordHuntStrings.fallbackWord,
       );
-      expect(find.text(WordHuntStrings.headlinePartner('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.headlinePartner(en, 'Ama')), findsOneWidget);
       expect(panelLines(tester), ['You', 'Did not play', 'Ama', '30.0s']);
       // No grid was sent: no board, and no Where it was over nothing.
       expect(boardFinder(), findsNothing);
-      expect(find.text(WordHuntStrings.whereItWas), findsNothing);
+      expect(find.text(WordHuntStrings.whereItWas(en)), findsNothing);
       // The control: Play again is still offered.
       expect(playAgainButton(), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -759,7 +760,7 @@ void main() {
           fromAPage: true,
         );
         expect(
-          find.text(WordHuntStrings.headlineTogether('Ama')),
+          find.text(WordHuntStrings.headlineTogether(en, 'Ama')),
           findsOneWidget,
         );
         expect(panelLines(tester), ['You', '9.0s', 'Ama', '3m 20s']);
@@ -790,19 +791,19 @@ void main() {
         ),
       );
       expect(find.byType(WordHuntResultScreen), findsOneWidget);
-      expect(find.text(WordHuntStrings.headlineNobody), findsOneWidget);
+      expect(find.text(WordHuntStrings.headlineNobody(en)), findsOneWidget);
       expect(
         tester.widget<GameLetterTiles>(find.byType(GameLetterTiles)).word,
         WordHuntStrings.fallbackWord,
       );
       expect(panelLines(tester), [
         'You',
-        WordHuntStrings.didNotFindIt,
+        WordHuntStrings.didNotFindIt(en),
         'Ama',
-        WordHuntStrings.didNotFindIt,
+        WordHuntStrings.didNotFindIt(en),
       ]);
       expect(boardFinder(), findsNothing);
-      expect(find.text(WordHuntStrings.whereItWas), findsNothing);
+      expect(find.text(WordHuntStrings.whereItWas(en)), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -891,7 +892,7 @@ void main() {
           // in a lower row is left below the fold (the control: it is).
           expect(position.pixels, 0);
           final headline = find.text(
-            wordHuntHeadline(reading.session!, partnerName: 'Ama'),
+            wordHuntHeadline(en, reading.session!, partnerName: 'Ama'),
           );
           expect(headline, findsOneWidget);
           expect(inView(tester.getRect(headline)), isTrue);
@@ -981,8 +982,8 @@ void main() {
         expect(
           panelLines(tester),
           whose == 'my own'
-              ? ['You', WordHuntStrings.didNotFindIt, 'Ama', '9.0s']
-              : ['You', '9.0s', 'Ama', WordHuntStrings.didNotFindIt],
+              ? ['You', WordHuntStrings.didNotFindIt(en), 'Ama', '9.0s']
+              : ['You', '9.0s', 'Ama', WordHuntStrings.didNotFindIt(en)],
         );
       });
     }
@@ -996,7 +997,7 @@ void main() {
         partnerName: long,
         size: const Size(320, 568),
       );
-      final you = tester.getRect(find.text(WordHuntStrings.you));
+      final you = tester.getRect(find.text(WordHuntStrings.you(en)));
       final name = tester.getRect(find.text(long));
       // The control: the name does wrap in its panel.
       expect(name.height, greaterThan(you.height * 1.5));
@@ -1004,7 +1005,7 @@ void main() {
       final theirs = tester.getRect(find.text('40.0s'));
       expect(mine.bottom, closeTo(theirs.bottom, 0.5));
       expect(
-        tester.getRect(panelOf(WordHuntStrings.you)).bottom - mine.bottom,
+        tester.getRect(panelOf(WordHuntStrings.you(en))).bottom - mine.bottom,
         closeTo(tester.getRect(panelOf(long)).bottom - theirs.bottom, 0.5),
       );
     });
@@ -1055,7 +1056,7 @@ void main() {
       expect(gateway.log.last.sessionId, 's2');
       // The new hunt's invitation, sent by me, in the result's place.
       expect(find.byType(WordHuntResultScreen), findsNothing);
-      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.sentTitle(en, 'Ama')), findsOneWidget);
       expect(routeOf(tester, WordHuntInvitationScreen), (
         relationshipId: wordHuntRelationship,
         session: 's2',
@@ -1077,8 +1078,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(creates(), 1);
       expect(find.byType(WordHuntResultScreen), findsNothing);
-      expect(find.text(WordHuntStrings.invitationTitle('Ama')), findsOneWidget);
-      expect(find.text(WordHuntStrings.join), findsOneWidget);
+      expect(find.text(WordHuntStrings.invitationTitle(en, 'Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.join(en)), findsOneWidget);
       expect(routeOf(tester, WordHuntInvitationScreen).session, 's2');
     });
 
@@ -1110,7 +1111,7 @@ void main() {
       await tester.tap(playAgainButton());
       await tester.pumpAndSettle();
       expect(creates(), 2);
-      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.sentTitle(en, 'Ama')), findsOneWidget);
     });
 
     testWidgets('Play again at the hourly limit says so in the game\'s words', (
@@ -1121,7 +1122,7 @@ void main() {
       await tester.tap(playAgainButton());
       await tester.pumpAndSettle();
       expect(
-        find.widgetWithText(GameFailureLine, WordHuntStrings.tooManyGames),
+        find.widgetWithText(GameFailureLine, WordHuntStrings.tooManyGames(en)),
         findsOneWidget,
       );
       expect(find.text(GameStrings.couldNotStart), findsNothing);
@@ -1154,7 +1155,7 @@ void main() {
       expect(tester.widget<GameCompleteScreen>(leaving).busy, isTrue);
       await tester.pumpAndSettle();
       expect(creates(), 1);
-      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.sentTitle(en, 'Ama')), findsOneWidget);
     });
 
     testWidgets('worked, the result stays quiet until it has gone', (
@@ -1182,7 +1183,7 @@ void main() {
       expect(find.text(wordHuntHostLoading), findsOneWidget);
       opening.complete();
       await tester.pumpAndSettle();
-      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.sentTitle(en, 'Ama')), findsOneWidget);
       expect(creates(), 1);
     });
 
@@ -1228,7 +1229,7 @@ void main() {
       expect(leaving, findsOneWidget);
       expect(tester.widget<GameCompleteScreen>(leaving).busy, isTrue);
       await tester.pumpAndSettle();
-      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.sentTitle(en, 'Ama')), findsOneWidget);
       expect(creates(), 1);
     });
 
@@ -1275,7 +1276,7 @@ void main() {
 
     final refusals = {
       GameStrings.couldNotStart: 'INTERNAL',
-      WordHuntStrings.tooManyGames: 'RATE_LIMITED',
+      WordHuntStrings.tooManyGames(en): 'RATE_LIMITED',
     };
     for (final refusal in refusals.entries) {
       for (final from in ['the top', 'the end']) {
@@ -1303,7 +1304,7 @@ void main() {
           await tester.tap(playAgainButton());
           await tester.pumpAndSettle();
           expect(creates(), 2);
-          final title = find.text(WordHuntStrings.sentTitle('Ama'));
+          final title = find.text(WordHuntStrings.sentTitle(en, 'Ama'));
           expect(title, findsOneWidget);
           final rect = tester.getRect(title);
           expect(rect.top, greaterThanOrEqualTo(0));
@@ -1358,7 +1359,7 @@ void main() {
       screen.onPlayAgain!();
       await tester.pumpAndSettle();
       expect(creates(), 1);
-      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(find.text(WordHuntStrings.sentTitle(en, 'Ama')), findsOneWidget);
       // One route in the result's place: back is the page under it.
       GoRouter.of(tester.element(find.byType(WordHuntInvitationScreen))).pop();
       await tester.pumpAndSettle();
@@ -1394,9 +1395,9 @@ void main() {
             final screen = Offset.zero & size;
             final back = tester.getRect(backButton());
             for (final finder in [
-              find.text(WordHuntStrings.waitFound),
+              find.text(WordHuntStrings.waitFound(en)),
               find.text('24.3s'),
-              find.text(WordHuntStrings.waitLine(long)),
+              find.text(WordHuntStrings.waitLine(en, long)),
             ]) {
               final rect = tester.getRect(finder);
               expect(
@@ -1420,7 +1421,7 @@ void main() {
               textScale: scale,
               theme: themed.value,
             );
-            final headline = WordHuntStrings.headlineTogether(long);
+            final headline = WordHuntStrings.headlineTogether(en, long);
             expect(find.text(headline), findsOneWidget);
             expect(find.text(long), findsOneWidget);
             expectFits(
@@ -1477,7 +1478,7 @@ void main() {
         tester,
         surface: size,
         pinned: [playAgainButton(), backButton()],
-        lead: find.text(WordHuntStrings.headlineTogether('Ama')),
+        lead: find.text(WordHuntStrings.headlineTogether(en, 'Ama')),
       );
       final scrollable = find.descendant(
         of: find.byType(GameCompleteScreen),
@@ -1513,23 +1514,23 @@ void main() {
     test('the last words of seven sentences stay together on a line', () {
       const nbsp = ' ';
       final sentences = <String, (String, String)>{
-        'waitFound': (WordHuntStrings.waitFound, 'You found it'),
+        'waitFound': (WordHuntStrings.waitFound(en), 'You found it'),
         'waitNotFound': (
-          WordHuntStrings.waitNotFound,
+          WordHuntStrings.waitNotFound(en),
           'You did not find it this time',
         ),
-        'didNotFindIt': (WordHuntStrings.didNotFindIt, 'Did not find it'),
+        'didNotFindIt': (WordHuntStrings.didNotFindIt(en), 'Did not find it'),
         'headlineTogether': (
-          WordHuntStrings.headlineTogether('Ama'),
+          WordHuntStrings.headlineTogether(en, 'Ama'),
           'You and Ama found it',
         ),
-        'headlineYou': (WordHuntStrings.headlineYou, 'You found it'),
+        'headlineYou': (WordHuntStrings.headlineYou(en), 'You found it'),
         'headlinePartner': (
-          WordHuntStrings.headlinePartner('Ama'),
+          WordHuntStrings.headlinePartner(en, 'Ama'),
           'Ama found it',
         ),
         'headlineNobody': (
-          WordHuntStrings.headlineNobody,
+          WordHuntStrings.headlineNobody(en),
           'Nobody found it this time',
         ),
       };

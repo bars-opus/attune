@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/game_test_support.dart';
 import 'platform/support/shell_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// 36 Questions screens stay mounted behind the privacy cover and during
 /// the Safety lock's return check (stories Wave 3). Before, leaving the
@@ -49,7 +50,9 @@ void main() {
         container: container,
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, _) => MaterialApp(home: screen),
+          builder: (_, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: screen),
         ),
       ),
     );

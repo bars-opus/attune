@@ -15,6 +15,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/quietly.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/pool_fakes.dart';
+import '../support/en.dart';
 
 String _dateLine(DateTime utc) {
   final local = utc.toLocal();
@@ -120,14 +121,14 @@ void main() {
     await pumpOpener(tester);
     await open(tester);
 
-    expect(find.text(PoolStrings.pastGames), findsOneWidget);
+    expect(find.text(PoolStrings.pastGames(en)), findsOneWidget);
     final dates = [_dateLine(newest), _dateLine(middle), _dateLine(oldest)];
     final ys = [for (final d in dates) tester.getTopLeft(find.text(d)).dy];
     expect(ys[0], lessThan(ys[1]));
     expect(ys[1], lessThan(ys[2]));
     expect(
       find.text(
-        PoolStrings.pastGameLine(
+        PoolStrings.pastGameLine(en, 
           youWon: true,
           reason: 'eight_ball',
           name: 'Ama',
@@ -137,7 +138,7 @@ void main() {
     );
     expect(
       find.text(
-        PoolStrings.pastGameLine(
+        PoolStrings.pastGameLine(en, 
           youWon: false,
           reason: 'resignation',
           name: 'Ama',
@@ -147,7 +148,7 @@ void main() {
     );
     expect(
       find.text(
-        PoolStrings.pastGameLine(
+        PoolStrings.pastGameLine(en, 
           youWon: null,
           reason: 'shot_limit',
           name: 'Ama',
@@ -169,7 +170,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(opened, ['p2']);
-    expect(find.text(PoolStrings.pastGames), findsNothing);
+    expect(find.text(PoolStrings.pastGames(en)), findsNothing);
     expect(find.text(_Opener.label), findsOneWidget);
   });
 
@@ -200,14 +201,14 @@ void main() {
     past = [];
     await pumpOpener(tester);
     await open(tester);
-    expect(find.text(PoolStrings.pastGamesEmpty), findsOneWidget);
+    expect(find.text(PoolStrings.pastGamesEmpty(en)), findsOneWidget);
   });
 
   testWidgets('a read that fails says so, and Try again reads', (tester) async {
     failRead = Exception('offline');
     await pumpOpener(tester);
     await quietly(() => open(tester));
-    expect(find.text(PoolStrings.pastGamesFailed), findsOneWidget);
+    expect(find.text(PoolStrings.pastGamesFailed(en)), findsOneWidget);
     expect(find.textContaining('offline'), findsNothing);
 
     failRead = null;
@@ -221,13 +222,13 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpOpener(tester);
     await open(tester);
-    final line = PoolStrings.pastGameLine(
+    final line = PoolStrings.pastGameLine(en, 
       youWon: true,
       reason: 'eight_ball',
       name: 'Ama',
     );
     expect(
-      find.bySemanticsLabel(PoolStrings.pastGameLabel(_dateLine(newest), line)),
+      find.bySemanticsLabel(PoolStrings.pastGameLabel(en, _dateLine(newest), line)),
       findsOneWidget,
     );
     expect(
@@ -265,7 +266,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       ProviderScope.containerOf(
-        tester.element(find.text(PoolStrings.pastGames)),
+        tester.element(find.text(PoolStrings.pastGames(en))),
       ),
       isNotNull,
     );

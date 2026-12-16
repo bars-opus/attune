@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -324,7 +325,7 @@ class PoolExpired extends PoolSendOutcome {
 /// The referee refused the recording or the input (BAD_RECORDING,
 /// INVALID_INPUT): nothing was written, nothing is kept and nothing is read
 /// again. The table goes back to before the shot and the player takes it
-/// again at the same number (PoolStrings.shotNotChecked). A screen inside a
+/// again at the same number (PoolStrings.shotNotChecked(l)). A screen inside a
 /// write gate throws this outcome so the gate opens.
 class PoolRefused extends PoolSendOutcome implements Exception {
   const PoolRefused(this.code);
@@ -662,9 +663,10 @@ Future<({String relationshipId, String sessionId})> createPoolGame(
   return (relationshipId: couple.relationshipId, sessionId: sessionId);
 }
 
-/// tooManyGames, GameStrings.needsRelationship, or GameStrings.couldNotStart.
-String poolStartFailureText(Object error) {
-  if (error is PoolTooManyGames) return PoolStrings.tooManyGames;
-  if (error is PoolNeedsRelationship) return GameStrings.needsRelationship;
-  return GameStrings.couldNotStart;
+/// What a failed start says: too many games, no relationship, or the
+/// shared could-not-start words.
+String poolStartFailureText(AppLocalizations l, Object error) {
+  if (error is PoolTooManyGames) return PoolStrings.tooManyGames(l);
+  if (error is PoolNeedsRelationship) return GameText.needsRelationship(l);
+  return GameText.couldNotStart(l);
 }

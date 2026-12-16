@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -66,10 +67,14 @@ class ChessResultScreen extends ConsumerStatefulWidget {
 }
 
 /// The headline of [reading], for its viewer.
-String chessResultHeadline(ChessReading reading, {String? partnerName}) {
+String chessResultHeadline(
+  AppLocalizations l,
+  ChessReading reading, {
+  String? partnerName,
+}) {
   final session = reading.session!;
   final reason = session.reason;
-  if (reason == null) return ChessStrings.resultOver;
+  if (reason == null) return ChessStrings.resultOver(l);
   final viewer = reading.viewerId;
   final winner = session.winnerId;
   final bool? viewerWon;
@@ -87,9 +92,9 @@ String chessResultHeadline(ChessReading reading, {String? partnerName}) {
   try {
     turn = chessPositionOf(session).turn;
   } on Object {
-    return ChessStrings.resultOver;
+    return ChessStrings.resultOver(l);
   }
-  return ChessStrings.resultHeadline(
+  return ChessStrings.resultHeadline(l, 
     reason: reason,
     viewerWon: viewerWon,
     viewerToMove: turn == chessSideOf(session, viewer),
@@ -99,6 +104,8 @@ String chessResultHeadline(ChessReading reading, {String? partnerName}) {
 
 class _ChessResultScreenState extends ConsumerState<ChessResultScreen>
     with GameWriteGates<ChessResultScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Play again. The screen leaves once it worked: it never opens again.
   late final GameWriteGate _again = writeGate(rereading: () => true);
 
@@ -114,7 +121,11 @@ class _ChessResultScreenState extends ConsumerState<ChessResultScreen>
       if (!mounted) return;
       unawaited(
         SemanticsService.announce(
-          chessResultHeadline(widget.reading, partnerName: widget.partnerName),
+          chessResultHeadline(
+            l,
+            widget.reading,
+            partnerName: widget.partnerName,
+          ),
           Directionality.of(context),
         ),
       );
@@ -158,22 +169,23 @@ class _ChessResultScreenState extends ConsumerState<ChessResultScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     _announceOnce();
     final reading = widget.reading;
     final session = reading.session!;
     final reason = session.reason;
-    final failure = _again.failed ? chessStartFailureText(_again.error!) : null;
+    final failure = _again.failed ? chessStartFailureText(l, _again.error!) : null;
     return GameCompleteScreen(
       theme: chessTheme,
       // Drawn with its last two words together: never one word alone on
       // the headline's last line (Task 21).
       headline: ChessStrings.lastWordsTogether(
-        chessResultHeadline(reading, partnerName: widget.partnerName),
+        chessResultHeadline(l, reading, partnerName: widget.partnerName),
       ),
       word:
           reason == null
-              ? ChessStrings.resultOverWord
-              : ChessStrings.resultWord(reason),
+              ? ChessStrings.resultOverWord(l)
+              : ChessStrings.resultWord(l, reason),
       names: const [],
       onPlayAgain: _playAgain,
       onBackToGames: () => backToGames(context),
@@ -230,6 +242,7 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final session = reading.session!;
     final failure = this.failure;
     ChessPosition? position;
@@ -248,7 +261,7 @@ class _Summary extends StatelessWidget {
           const SizedBox(height: 16),
         ],
         Text(
-          ChessStrings.movesPlayed((session.ply + 1) ~/ 2),
+          ChessStrings.movesPlayed(l, (session.ply + 1) ~/ 2),
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: GameTheme.onGround,
@@ -259,7 +272,7 @@ class _Summary extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         GameSecondaryButton(
-          label: ChessStrings.seeMoves,
+          label: ChessStrings.seeMoves(l),
           onTap:
               () => showChessMoves(
                 context,

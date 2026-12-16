@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:isolate';
 
@@ -144,7 +145,7 @@ class PoolPlayScreen extends ConsumerStatefulWidget {
   static const Key sendAgainKey = ValueKey('pool-send-again');
 
   /// Kept per phone once the first time on the 8 has been explained
-  /// ([PoolStrings.firstOnEight]): later the line is the short one.
+  /// ([PoolStrings.firstOnEight(l)]): later the line is the short one.
   static const String eightExplainedKey = 'games.pool.eight_explained';
 
   @override
@@ -159,6 +160,8 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
         TickerProviderStateMixin,
         GameWriteGates<PoolPlayScreen>,
         GameCoachReplay<PoolPlayScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   final PoolTableController _table = PoolTableController();
 
   /// What the first game's coach points at.
@@ -436,6 +439,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
   }
 
   PoolShotLines _linesOf(PoolShotRecord shot) => poolShotLines(
+    l,
     _session,
     shot,
     viewerId: _viewer,
@@ -728,7 +732,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
       context,
       a: _aim.spinA,
       b: _aim.spinB,
-      words: PoolStrings.controls,
+      words: PoolStrings.controls(l),
     );
     if (!mounted) return;
     setState(() => _aim = _aim.withSpin(a / 1000, b / 1000));
@@ -797,9 +801,9 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
 
   /// The line under the table: what went wrong, or what this shot needs.
   String? _line(PoolPendingShot? kept, String? problem) {
-    if (widget.leaveFailed) return PoolStrings.leaveFailed;
-    if (kept != null) return PoolStrings.shotNotSent;
-    if (_notCheckedAt == _session.shotNo) return PoolStrings.shotNotChecked;
+    if (widget.leaveFailed) return PoolStrings.leaveFailed(l);
+    if (kept != null) return PoolStrings.shotNotSent(l);
+    if (_notCheckedAt == _session.shotNo) return PoolStrings.shotNotChecked(l);
     if (_gate.failed && _gate.error is! PoolRefused) {
       return PoolStrings.somethingWentWrong;
     }
@@ -807,7 +811,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
     final stepSaid = _stepSaid;
     if (stepSaid != null) return stepSaid;
     final placing = _placeProblem;
-    if (placing != null) return PoolStrings.placementSaid(placing);
+    if (placing != null) return PoolStrings.placementSaid(l, placing);
     if (_onEight && _aim.call == null) {
       // The first time on the 8, on this phone: what calling a pocket is.
       final explained =
@@ -815,14 +819,14 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
               .read(sharedPreferencesProvider)
               .getBool(PoolPlayScreen.eightExplainedKey) ??
           false;
-      return explained ? PoolStrings.callThePocket : PoolStrings.firstOnEight;
+      return explained ? PoolStrings.callThePocket(l) : PoolStrings.firstOnEight(l);
     }
-    if (problem != null) return PoolStrings.refusalNamed(problem);
+    if (problem != null) return PoolStrings.refusalNamed(l, problem);
     if (_inHand && _saidShot?.verdict.isFoul != true) {
-      return _isBreak ? PoolStrings.placeForBreak : PoolStrings.placeCueBall;
+      return _isBreak ? PoolStrings.placeForBreak(l) : PoolStrings.placeCueBall(l);
     }
     final call = _aim.call;
-    if (_onEight && call != null) return PoolStrings.calledPocket(call);
+    if (_onEight && call != null) return PoolStrings.calledPocket(l, call);
     return null;
   }
 
@@ -831,12 +835,12 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
     final session = _session;
     if (!session.isActive) return null;
     if (!session.isMyTurn(_viewer)) {
-      return PoolStrings.theirShot(widget.partnerName);
+      return PoolStrings.theirShot(l, widget.partnerName);
     }
     if (_replayRunning) return null;
     if (!_lining) return null;
-    if (_inHand && _aim.place == null) return PoolStrings.placeCueBall;
-    if (_onEight && _aim.call == null) return PoolStrings.callThePocket;
+    if (_inHand && _aim.place == null) return PoolStrings.placeCueBall(l);
+    if (_onEight && _aim.call == null) return PoolStrings.callThePocket(l);
     return null;
   }
 
@@ -879,7 +883,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
                   if (b.id != poolCue) b,
               ],
               headOnly: _isBreak,
-              words: PoolStrings.controls,
+              words: PoolStrings.controls(l),
               onMoved: (at) {
                 setState(() => _aim = _aim.withPlace(at));
                 _syncTable();
@@ -926,7 +930,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
             ),
           if (code != null)
             Semantics(
-              label: PoolStrings.whyLabel,
+              label: PoolStrings.whyLabel(l),
               button: true,
               excludeSemantics: true,
               child: TextButton(
@@ -935,7 +939,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
                   foregroundColor: GameTheme.onGround,
                   minimumSize: const Size(48, 48),
                 ),
-                child: const Text(PoolStrings.why),
+                child: Text(PoolStrings.why(l)),
               ),
             ),
         ],
@@ -995,8 +999,8 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
         () =>
             _stepSaid =
                 blocker != null
-                    ? PoolStrings.inTheWay(blocker)
-                    : PoolStrings.cutTooThin,
+                    ? PoolStrings.inTheWay(l, blocker)
+                    : PoolStrings.cutTooThin(l),
       );
       return false;
     }
@@ -1055,16 +1059,16 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
     if (!session.isActive || _aim.drawn) return const [];
     return [
       GameCoachStep(
-        text: PoolStrings.coachTable(
+        text: PoolStrings.coachTable(l, 
           mine: session.isMyTurn(_viewer),
           name: widget.partnerName,
         ),
         target: _tableTarget,
       ),
-      GameCoachStep(text: PoolStrings.coachAim, target: _tableTarget),
-      GameCoachStep(text: PoolStrings.coachPull, target: _bandTarget),
-      GameCoachStep(text: PoolStrings.coachSpin, target: _spinTarget),
-      GameCoachStep(text: PoolStrings.coachBalls, target: _statusTarget),
+      GameCoachStep(text: PoolStrings.coachAim(l), target: _tableTarget),
+      GameCoachStep(text: PoolStrings.coachPull(l), target: _bandTarget),
+      GameCoachStep(text: PoolStrings.coachSpin(l), target: _spinTarget),
+      GameCoachStep(text: PoolStrings.coachBalls(l), target: _statusTarget),
     ];
   }
 
@@ -1084,14 +1088,14 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
     final counted = replaying ?? (_queue.isEmpty ? null : _queue.first);
     final sentence =
         counted != null
-            ? PoolStrings.replayCount(
+            ? PoolStrings.replayCount(l, 
               mine: counted.userId == _viewer,
               name: widget.partnerName,
               index: replaying != null ? _index : _index + 1,
               total: _total,
             )
             : session.isActive
-            ? PoolStrings.status(mine: mine, name: widget.partnerName)
+            ? PoolStrings.status(l, mine: mine, name: widget.partnerName)
             : '';
     final saidShot = _saidShot;
     return PoolScaffold(
@@ -1136,7 +1140,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
                           key: PoolPlayScreen.tableKey,
                           container: true,
                           excludeSemantics: true,
-                          label: PoolStrings.tableSaid(
+                          label: PoolStrings.tableSaid(l, 
                             session,
                             _viewer,
                             name: widget.partnerName,
@@ -1161,12 +1165,12 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
                       Align(
                         alignment: Alignment.centerRight,
                         child: Semantics(
-                          label: PoolStrings.skipLabel,
+                          label: PoolStrings.skipLabel(l),
                           button: true,
                           excludeSemantics: true,
                           child: GameSecondaryButton(
                             key: PoolPlayScreen.skipKey,
-                            label: PoolStrings.skip,
+                            label: PoolStrings.skip(l),
                             onTap: _skip,
                           ),
                         ),
@@ -1184,7 +1188,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
                       const SizedBox(height: 8),
                       GameSecondaryButton(
                         key: PoolPlayScreen.sendAgainKey,
-                        label: PoolStrings.sendAgain,
+                        label: PoolStrings.sendAgain(l),
                         onTap:
                             _gate.quiet || widget.leaving ? null : _sendAgain,
                       ),
@@ -1217,7 +1221,7 @@ class _PoolPlayScreenState extends ConsumerState<PoolPlayScreen>
                       )
                       : PoolCueStrip(
                         spinTarget: _spinTarget,
-                        words: PoolStrings.controls,
+                        words: PoolStrings.controls(l),
                         spinA: _aim.spinA,
                         spinB: _aim.spinB,
                         enabled: awake,

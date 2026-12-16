@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -112,7 +113,7 @@ class GameCoachBubble extends StatelessWidget {
               if (onSkip != null)
                 Semantics(
                   button: true,
-                  label: GameStrings.skip,
+                  label: GameText.skip(AppLocalizations.of(context)!),
                   container: true,
                   excludeSemantics: true,
                   onTap: onSkip,
@@ -124,15 +125,15 @@ class GameCoachBubble extends StatelessWidget {
                         minHeight: 44,
                         minWidth: 44,
                       ),
-                      child: const Padding(
-                        padding: EdgeInsets.only(right: 8),
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 8),
                         child: Align(
                           alignment: Alignment.centerLeft,
                           widthFactor: 1,
                           heightFactor: 1,
                           child: Text(
-                            GameStrings.skip,
-                            style: TextStyle(
+                            GameText.skip(AppLocalizations.of(context)!),
+                            style: const TextStyle(
                               color: GameTheme.mutedOnGround,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
@@ -475,7 +476,7 @@ class _GameCoachState extends ConsumerState<GameCoach> {
               delegate: _BubblePlacement(rect),
               child: GameCoachBubble(
                 text: widget.steps[index].text,
-                actionLabel: isLast ? GameStrings.gotIt : GameStrings.next,
+                actionLabel: isLast ? GameText.gotIt(AppLocalizations.of(context)!) : GameText.next(AppLocalizations.of(context)!),
                 onAction: _advance,
                 onSkip: isLast ? null : _finish,
               ),

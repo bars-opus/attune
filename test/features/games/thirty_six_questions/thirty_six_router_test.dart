@@ -35,6 +35,7 @@ import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
 import 'support/thirty_six_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// 36 Questions' frame and its session router: what the router draws
 /// itself, its reads, its repair of a chapter with no rounds, Leave game,
@@ -998,7 +999,9 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        ProviderScope(child: MaterialApp.router(routerConfig: router)),
+        ProviderScope(child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,routerConfig: router)),
       );
       await tester.pumpAndSettle();
       expect(thirtySixLegacyRouteNames, hasLength(6));

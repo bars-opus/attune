@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/chess/chess_game.dart';
@@ -73,6 +74,7 @@ bool _endsWithNoResult(ChessSession session) => session.ply < 2;
 Widget chessStepScreen(
   ChessStepKind drawn,
   ChessReading reading, {
+  required AppLocalizations l,
   String? partnerName,
   required bool partnerNameSettled,
   required VoidCallback onBack,
@@ -93,13 +95,13 @@ Widget chessStepScreen(
     icon: icon,
     title: title,
     message: message,
-    actionLabel: GameStrings.backToGames,
+    actionLabel: GameText.backToGames(l),
     onAction: onBack,
   );
   Widget notFound() => status(
     ChessStepKind.notFound,
     Icons.search_off_rounded,
-    ChessStrings.notFoundTitle,
+    ChessStrings.notFoundTitle(l),
   );
 
   if (session == null || !chessIsMember(session, reading.viewerId)) {
@@ -118,15 +120,15 @@ Widget chessStepScreen(
       return status(
         kind,
         Icons.hourglass_disabled_outlined,
-        ChessStrings.endedUnplayedTitle,
-        ChessStrings.endedUnplayedBody,
+        ChessStrings.endedUnplayedTitle(l),
+        ChessStrings.endedUnplayedBody(l),
       );
     case ChessStepKind.ended:
       return status(
         kind,
         Icons.hourglass_disabled_outlined,
-        ChessStrings.endedTitle,
-        ChessStrings.endedBody(
+        ChessStrings.endedTitle(l),
+        ChessStrings.endedBody(l, 
           (session.ply + 1) ~/ 2,
           partnerName,
           // Lapsed: the server wrote inactivity, or a game still active
@@ -318,6 +320,7 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
   void _leaveGame() => unawaited(_leaveNow());
 
   Future<void> _leaveNow() async {
+    final l = AppLocalizations.of(context)!;
     final sessionId = _sessionId;
     if (!mounted || sessionId == null) return;
     final container = ProviderScope.containerOf(context, listen: false);
@@ -351,7 +354,7 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
     // Decided from the game as it stood when asked; the server checks it
     // again (RESIGN_INSTEAD, STATE_CHANGED: news).
     final noResult = _endsWithNoResult(session);
-    final label = noResult ? ChessStrings.endGame : ChessStrings.resign;
+    final label = noResult ? ChessStrings.endGame(l) : ChessStrings.resign(l);
     final gate = _leave;
     if (_leaveFailed) setState(() => _leaveFailed = false);
     var stale = false;
@@ -363,12 +366,12 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
         theme: chessTheme,
         // The question is the title, a full sentence of its own; the
         // message says what it means (the button keeps the row's word).
-        title: noResult ? ChessStrings.endGameTitle : ChessStrings.resignTitle,
+        title: noResult ? ChessStrings.endGameTitle(l) : ChessStrings.resignTitle(l),
         message:
             noResult
-                ? ChessStrings.endGameBody
-                : ChessStrings.resignBody(partnerName),
-        stayLabel: ChessStrings.keepPlaying,
+                ? ChessStrings.endGameBody(l)
+                : ChessStrings.resignBody(l, partnerName),
+        stayLabel: ChessStrings.keepPlaying(l),
         leaveLabel: label,
         end: () async {
           // Answered after the game moved on under the question: what is
@@ -432,10 +435,11 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final account = ref.watch(chessSignedInNowProvider)();
     final sessionId = _sessionId;
     if (sessionId == null) {
-      if (account == null) return _signIn();
+      if (account == null) return _signIn(l);
       if (!_resolving && !_resolveFailed) {
         _resolving = true;
         _resolveAfterFrame();
@@ -443,8 +447,8 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
       if (_resolveFailed) {
         return ChessStatusScreen(
           icon: Icons.cloud_off_rounded,
-          title: GameStrings.somethingWentWrong,
-          actionLabel: GameStrings.tryAgain,
+          title: GameText.somethingWentWrong(l),
+          actionLabel: GameText.tryAgain(l),
           onAction: () {
             if (!_resolving) unawaited(_resolve());
           },
@@ -464,12 +468,12 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
       retryAlso: [chessCoupleProvider, chessPartnerNameProvider],
       signedIn: account != null,
       loading: (_) => const ChessLoadingScreen(),
-      signIn: (_) => _signIn(),
+      signIn: (_) => _signIn(l),
       error:
           (_, retry, busy) => ChessStatusScreen(
             icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
+            title: GameText.somethingWentWrong(l),
+            actionLabel: GameText.tryAgain(l),
             onAction: retry,
             busy: busy,
           ),
@@ -481,9 +485,9 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
     );
   }
 
-  Widget _signIn() => const ChessStatusScreen(
+  Widget _signIn(AppLocalizations l) => ChessStatusScreen(
     icon: Icons.lock_outline_rounded,
-    title: GameStrings.signInToContinue,
+    title: GameText.signInToContinue(l),
   );
 
   /// A reading made for another account than [account]: drawn as loading,
@@ -514,6 +518,7 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
     String sessionId,
     String? account,
   ) {
+    final l = AppLocalizations.of(context)!;
     if (reading.viewerId != account ||
         ref.read(chessSignedInNowProvider)() != account) {
       return _notThisAccount(sessionId, account);
@@ -555,6 +560,7 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
     final screen = chessStepScreen(
       drawn,
       reading,
+      l: l,
       partnerName: partnerName,
       partnerNameSettled: nameSettled,
       onBack: _toGames,
@@ -571,8 +577,8 @@ class _ChessGameScreenState extends ConsumerState<ChessGameScreen>
       onLeave: _leaveGame,
       label:
           _endsWithNoResult(session!)
-              ? ChessStrings.endGame
-              : ChessStrings.resign,
+              ? ChessStrings.endGame(l)
+              : ChessStrings.resign(l),
       child: board,
     );
   }

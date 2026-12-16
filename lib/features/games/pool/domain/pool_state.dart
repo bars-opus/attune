@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/pool/domain/pool_aim.dart';
 import 'package:attune/features/games/pool/domain/pool_strings.dart';
@@ -234,6 +235,7 @@ class PoolShotLines {
 
 /// The lines for [shot] of [session], for [viewerId].
 PoolShotLines poolShotLines(
+  AppLocalizations l,
   PoolSession session,
   PoolShotRecord shot, {
   required String viewerId,
@@ -258,7 +260,7 @@ PoolShotLines poolShotLines(
       !_anyOf(shot.ballsAfter, nextGroup) &&
       (v.assigned != null || _anyOf(shot.ballsBefore, nextGroup));
   return PoolShotLines(
-    said: PoolStrings.shotSaid(
+    said: PoolStrings.shotSaid(l, 
       v,
       mine: mine,
       name: partnerName,
@@ -268,7 +270,7 @@ PoolShotLines poolShotLines(
     foul:
         code == null
             ? null
-            : PoolStrings.foulSaid(
+            : PoolStrings.foulSaid(l, 
               code,
               mine: mine,
               name: partnerName,
@@ -278,7 +280,7 @@ PoolShotLines poolShotLines(
                       : null,
             ),
     foulCode: code,
-    consequence: PoolStrings.consequence(
+    consequence: PoolStrings.consequence(l, 
       v,
       mine: mine,
       name: partnerName,
@@ -315,18 +317,21 @@ GameLandingState poolLandingState(
   final open = standing.open;
   final session = open?.session;
   if (open != null && session != null) {
-    GameLandingState opened(GameLandingStatus status, String caption) =>
+    GameLandingState opened(
+      GameLandingStatus status,
+      String Function(AppLocalizations l) caption,
+    ) =>
         GameLandingState(
           status: status,
           sessionId: session.sessionId,
           partnerName: partnerName,
-          caption: caption,
+          captionOf: caption,
         );
     switch (poolStepFor(open)) {
       case PoolStepKind.invitation:
         return opened(
           GameLandingStatus.invited,
-          PoolStrings.captionInvited(partnerName),
+          (l) => PoolStrings.captionInvited(l, partnerName),
         );
       case PoolStepKind.invitationSent:
         return opened(
@@ -338,7 +343,7 @@ GameLandingState poolLandingState(
             ? opened(GameLandingStatus.yourTurn, PoolStrings.yourShot)
             : opened(
               GameLandingStatus.waiting,
-              PoolStrings.theirShot(partnerName),
+              (l) => PoolStrings.theirShot(l, partnerName),
             );
       // An open game that reads over (or is not this account's) is none.
       case PoolStepKind.notFound:

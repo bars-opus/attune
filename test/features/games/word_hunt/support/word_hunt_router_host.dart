@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../platform/support/game_alone_host.dart';
 import '../../platform/support/game_test_support.dart';
 import 'word_hunt_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The page under the hunt: its one button opens the hunt again.
 const String wordHuntRouterOpener = 'open the hunt';
@@ -117,6 +118,8 @@ Future<void> pumpWordHuntRouter(
         ...overrides,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: theme ?? ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,
@@ -184,6 +187,8 @@ Future<ValueNotifier<WordHuntHandOver>> pumpWordHuntRouterHandedOver(
         ...overrides,
       ],
       child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         builder:

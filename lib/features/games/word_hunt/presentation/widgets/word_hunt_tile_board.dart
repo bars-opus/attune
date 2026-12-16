@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -216,7 +217,7 @@ class WordHuntTileBoard extends ConsumerStatefulWidget {
   /// The word's cells.
   final List<WordHuntCell>? word;
 
-  /// For [WordHuntStrings.placementLabel], with [word].
+  /// For [WordHuntStrings.placementLabel(l)], with [word].
   final String? wordText;
 
   /// Raise to play the burst over [word].
@@ -233,6 +234,8 @@ class WordHuntTileBoard extends ConsumerStatefulWidget {
 
 class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
     with TickerProviderStateMixin {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   WordHuntSelection? _selection;
   (int, int)? _lockedDirection;
   int _lastLength = 0;
@@ -410,7 +413,7 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
     _missTimer = Timer(WordHuntTiming.missShown, _endMiss);
     unawaited(
       SemanticsService.announce(
-        WordHuntStrings.missAnnounced,
+        WordHuntStrings.missAnnounced(l),
         Directionality.of(context),
       ),
     );
@@ -549,7 +552,7 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
       // first letter stays marked, and what to do is said again.
       unawaited(
         SemanticsService.announce(
-          WordHuntStrings.lastLetterHint,
+          WordHuntStrings.lastLetterHint(l),
           Directionality.of(context),
         ),
       );
@@ -587,6 +590,7 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
           findWave: _findWave,
           anchor: _tapAnchor,
           onTapCell: takesTouch ? _tapCell : null,
+          l: AppLocalizations.of(context)!,
         );
 
         final burstAt =
@@ -613,8 +617,8 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
                       word != null &&
                       word.isNotEmpty &&
                       widget.wordText != null
-                  ? WordHuntStrings.placementLabel(widget.wordText!, word)
-                  : WordHuntStrings.gridLabel,
+                  ? WordHuntStrings.placementLabel(l, widget.wordText!, word)
+                  : WordHuntStrings.gridLabel(l),
           child: Stack(
             clipBehavior: Clip.none,
             children: [
@@ -696,8 +700,10 @@ class _TilesPainter extends CustomPainter {
     required this.findWave,
     required this.anchor,
     required this.onTapCell,
+    required this.l,
   }) : super(repaint: Listenable.merge([missFade, missShake, findWave]));
 
+  final AppLocalizations l;
   final List<String> grid;
   final WordHuntTileMetrics metrics;
   final Map<String, TextPainter> letters;
@@ -814,6 +820,7 @@ class _TilesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TilesPainter old) =>
+      old.l != l ||
       !listEquals(old.grid, grid) ||
       old.metrics.pitch != metrics.pitch ||
       !identical(old.letters, letters) ||
@@ -837,7 +844,7 @@ class _TilesPainter extends CustomPainter {
               metrics.pitch,
             ),
             properties: SemanticsProperties(
-              label: WordHuntStrings.cellLabel(
+              label: WordHuntStrings.cellLabel(l, 
                 grid[row][col],
                 row + 1,
                 col + 1,
@@ -846,8 +853,8 @@ class _TilesPainter extends CustomPainter {
               selected: anchor == WordHuntCell(row, col),
               hint:
                   anchor == null
-                      ? WordHuntStrings.firstLetterHint
-                      : WordHuntStrings.lastLetterHint,
+                      ? WordHuntStrings.firstLetterHint(l)
+                      : WordHuntStrings.lastLetterHint(l),
               textDirection: TextDirection.ltr,
               onTap: () => onTap(WordHuntCell(row, col)),
             ),

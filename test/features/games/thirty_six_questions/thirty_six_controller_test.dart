@@ -33,6 +33,7 @@ import 'support/thirty_six_completion_support.dart';
 import 'support/thirty_six_fakes.dart';
 import 'support/shell_screens.dart';
 import 'support/thirty_six_landing_support.dart';
+import '../support/en.dart';
 
 const thirtySixController = ThirtySixController();
 
@@ -371,7 +372,7 @@ void main() {
     await pumpProbe(tester);
 
     expect(seen.status, GameLandingStatus.fresh);
-    expect(seen.caption, isNull);
+    expect(seen.captionFor(en), isNull);
     // No journey, none before it: no Your journey row.
     expect(titles(), [..._chapterTitles, 'From the community']);
     final entries = rows();
@@ -454,7 +455,7 @@ void main() {
 
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.sessionId, 's1');
-    expect(seen.caption, 'Chapter 2 · Question 1 of 12');
+    expect(seen.captionFor(en), 'Chapter 2 · Question 1 of 12');
 
     await thirtySixController.onPrimary(probeContext, probeRef, seen);
     await tester.pumpAndSettle();
@@ -506,7 +507,7 @@ void main() {
     acceptAnswers();
     await pumpProbe(tester);
     expect(seen.status, GameLandingStatus.invited);
-    expect(seen.caption, 'Chapter 2 · 12 questions');
+    expect(seen.captionFor(en), 'Chapter 2 · 12 questions');
 
     await thirtySixController.onPrimary(probeContext, probeRef, seen);
     await tester.pumpAndSettle();
@@ -883,7 +884,7 @@ void main() {
 
     expect(seen.status, GameLandingStatus.fresh);
     // The journey would name Chapter 2, the one just finished.
-    expect(seen.caption, isNull);
+    expect(seen.captionFor(en), isNull);
     final entries = rows();
     expect(entries[0].subtitle, 'Completed');
     expect(entries[1].subtitle, 'Completed');
@@ -941,7 +942,7 @@ void main() {
     expect(standingReads, 2, reason: 'the re-read is out');
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.sessionId, 's1');
-    expect(seen.caption, 'Chapter 2 · Question 5 of 12');
+    expect(seen.captionFor(en), 'Chapter 2 · Question 5 of 12');
     expect(row('Chapter 2: Deeper').subtitle, 'In progress');
     // A row drawn from the last read, tapped while this one is out, opens
     // nothing: the read is asked about at the tap.

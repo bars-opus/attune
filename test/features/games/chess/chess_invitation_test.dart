@@ -19,6 +19,7 @@ import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/chess_router_host.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Chess's invitation, both faces, as snakes_invitation_test.dart: what
 /// they say (who plays White, no clock, the board's help), Join through
@@ -34,9 +35,9 @@ void main() {
   /// My invitation: Ama accepts, so Ama is White.
   const mine = ChessFacts.invited(from: chessMe);
 
-  final theirTitle = ChessStrings.inviteHeading('Ama');
-  final myTitle = ChessStrings.inviteSentHeading('Ama');
-  const joinFailed = ChessStrings.joinFailed;
+  final theirTitle = ChessStrings.inviteHeading(en, 'Ama');
+  final myTitle = ChessStrings.inviteSentHeading(en, 'Ama');
+  final joinFailed = ChessStrings.joinFailed(en);
   const notThrough = GameStrings.notThrough;
   const playStep = 'step:play';
   const endedStep = 'step:endedUnplayed';
@@ -101,7 +102,7 @@ void main() {
   }
 
   Finder joinButton() =>
-      find.widgetWithText(GamePrimaryButton, ChessStrings.join);
+      find.widgetWithText(GamePrimaryButton, ChessStrings.join(en));
   GamePrimaryButton join(WidgetTester tester) =>
       tester.widget<GamePrimaryButton>(joinButton());
   GameSecondaryButton secondary(WidgetTester tester, String label) =>
@@ -143,10 +144,10 @@ void main() {
       );
       expect(joinButton(), findsOneWidget);
       expect(
-        find.widgetWithText(GameSecondaryButton, ChessStrings.notNow),
+        find.widgetWithText(GameSecondaryButton, ChessStrings.notNow(en)),
         findsOneWidget,
       );
-      expect(find.text(ChessStrings.cancelInvitation), findsNothing);
+      expect(find.text(ChessStrings.cancelInvitation(en)), findsNothing);
       // Opened, it reads once and writes nothing.
       expect(gateway.calls, ['getState']);
     });
@@ -161,11 +162,11 @@ void main() {
       expect(find.text('No clock'), findsOneWidget);
       expect(find.byType(GameWaitingMark), findsOneWidget);
       expect(
-        find.widgetWithText(GameSecondaryButton, ChessStrings.cancelInvitation),
+        find.widgetWithText(GameSecondaryButton, ChessStrings.cancelInvitation(en)),
         findsOneWidget,
       );
       expect(joinButton(), findsNothing);
-      expect(find.text(ChessStrings.notNow), findsNothing);
+      expect(find.text(ChessStrings.notNow(en)), findsNothing);
       expect(gateway.calls, ['getState']);
     });
 
@@ -255,7 +256,7 @@ void main() {
       expect(find.text(theirTitle), findsOneWidget);
       expect(join(tester).busy, isTrue);
       expect(join(tester).onTap, isNull);
-      expect(secondary(tester, ChessStrings.notNow).onTap, isNull);
+      expect(secondary(tester, ChessStrings.notNow(en)).onTap, isNull);
 
       reread.complete();
       await tester.pumpAndSettle();
@@ -321,8 +322,8 @@ void main() {
   });
 
   for (final (label, game) in [
-    (ChessStrings.notNow, theirs),
-    (ChessStrings.cancelInvitation, mine),
+    (ChessStrings.notNow(en), theirs),
+    (ChessStrings.cancelInvitation(en), mine),
   ]) {
     final sent = game.initiatorId == chessMe;
     final title = sent ? myTitle : theirTitle;
@@ -395,7 +396,7 @@ void main() {
       gateway.game = gateway.game!.copyWith(startedAt: Duration.zero);
       expect(find.text(myTitle), findsOneWidget);
 
-      await tester.tap(find.text(ChessStrings.cancelInvitation));
+      await tester.tap(find.text(ChessStrings.cancelInvitation(en)));
       await tester.pumpAndSettle();
       expect(gateway.count('endSession'), 1);
       expect(gateway.game!.status, 'active');
@@ -409,7 +410,7 @@ void main() {
       // The server takes an end of an ended game as done (idempotent).
       await pump(tester);
       gateway.game = theirs.copyWith(status: 'abandoned');
-      await tester.tap(find.text(ChessStrings.notNow));
+      await tester.tap(find.text(ChessStrings.notNow(en)));
       await tester.pumpAndSettle();
       expect(find.text(endedStep), findsOneWidget);
       expect(find.text(notThrough), findsNothing);
@@ -422,7 +423,7 @@ void main() {
       final accepting = Completer<void>();
       gateway.hold(accepting);
       final joinTap = join(tester).onTap!;
-      final notNowTap = secondary(tester, ChessStrings.notNow).onTap!;
+      final notNowTap = secondary(tester, ChessStrings.notNow(en)).onTap!;
       joinTap();
       notNowTap();
       await tester.pump();

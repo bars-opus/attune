@@ -11,6 +11,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Every pawn one square, then one more: 32 half-moves, no repetition.
 const List<String> _sixteenMoves = [
@@ -78,7 +79,7 @@ void main() {
       tester,
       session: game(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'g8f6']),
     );
-    expect(find.text(ChessStrings.movesTitle), findsOneWidget);
+    expect(find.text(ChessStrings.movesTitle(en)), findsOneWidget);
     expect(inRow(1, '1.'), findsOneWidget);
     expect(inRow(1, 'e4'), findsOneWidget);
     expect(inRow(1, 'e5'), findsOneWidget);
@@ -102,7 +103,7 @@ void main() {
     );
     expect(
       find.bySemanticsLabel(
-        'Move 2. White: knight to f3. ${ChessStrings.newestMove}',
+        'Move 2. White: knight to f3. ${ChessStrings.newestMove(en)}',
       ),
       findsOneWidget,
     );
@@ -123,16 +124,16 @@ void main() {
   testWidgets('a key under the header says what the letters mean, for a '
       'beginner (final review M6); not with no moves', (tester) async {
     await openSheet(tester, session: game(['e2e4', 'e7e5', 'g1f3']));
-    expect(find.text(ChessStrings.movesKey), findsOneWidget);
+    expect(find.text(ChessStrings.movesKey(en)), findsOneWidget);
     expect(
-      ChessStrings.movesKey,
+      ChessStrings.movesKey(en),
       'Each move names the piece and the square it went to. K is the king, '
       'Q the queen, R a rook, B a bishop and N a knight, and a pawn has no '
       'letter. An x means it took a piece, + means check, # means '
       'checkmate, =Q means a pawn became a queen, and O-O means castling.',
     );
     await openSheet(tester, session: game([]));
-    expect(find.text(ChessStrings.movesKey), findsNothing);
+    expect(find.text(ChessStrings.movesKey(en)), findsNothing);
   });
 
   testWidgets('the header names who is White', (tester) async {
@@ -181,7 +182,7 @@ void main() {
     expect(
       find.bySemanticsLabel(
         "Move 5. White: castles on the king's side. Black: knight takes pawn "
-        'on d5. ${ChessStrings.newestMove}',
+        'on d5. ${ChessStrings.newestMove(en)}',
       ),
       findsOneWidget,
     );
@@ -190,7 +191,7 @@ void main() {
 
   testWidgets('empty says so', (tester) async {
     await openSheet(tester, session: chessSession());
-    expect(find.text(ChessStrings.noMovesYet), findsOneWidget);
+    expect(find.text(ChessStrings.noMovesYet(en)), findsOneWidget);
     expect(find.byKey(ChessMovesSheet.rowKey(1)), findsNothing);
   });
 
@@ -247,11 +248,11 @@ void main() {
         step:
             (reading) => ChessPlayScreen(reading: reading, partnerName: 'Ama'),
       );
-      expect(find.text(ChessStrings.offerDraw), findsOneWidget);
-      await tester.ensureVisible(find.text(ChessStrings.seeMoves));
-      await tester.tap(find.text(ChessStrings.seeMoves));
+      expect(find.text(ChessStrings.offerDraw(en)), findsOneWidget);
+      await tester.ensureVisible(find.text(ChessStrings.seeMoves(en)));
+      await tester.tap(find.text(ChessStrings.seeMoves(en)));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.movesTitle), findsOneWidget);
+      expect(find.text(ChessStrings.movesTitle(en)), findsOneWidget);
       expect(inRow(1, 'e5'), findsOneWidget);
     });
 
@@ -270,10 +271,10 @@ void main() {
               witness: GameEndWitness()..note(finished: true),
             ),
       );
-      await tester.ensureVisible(find.text(ChessStrings.seeMoves));
-      await tester.tap(find.text(ChessStrings.seeMoves));
+      await tester.ensureVisible(find.text(ChessStrings.seeMoves(en)));
+      await tester.tap(find.text(ChessStrings.seeMoves(en)));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.movesTitle), findsOneWidget);
+      expect(find.text(ChessStrings.movesTitle(en)), findsOneWidget);
       expect(inRow(2, 'Qh4#'), findsOneWidget);
     });
   });

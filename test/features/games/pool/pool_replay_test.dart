@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../platform/support/controlled_live.dart';
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 const PoolBallAt _cue = PoolBallAt(poolCue, 0, -12000);
 
@@ -71,8 +72,7 @@ PoolSession _sessionOf(FakePoolReferee referee) => PoolSession.fromJson(
 
 PoolShotLines _linesOf(FakePoolReferee referee, int shotNo) {
   final session = _sessionOf(referee);
-  return poolShotLines(
-    session,
+  return poolShotLines(en, session,
     session.shots.firstWhere((s) => s.shotNo == shotNo),
     viewerId: poolMe,
     partnerName: 'Ama',
@@ -168,7 +168,7 @@ void main() {
       },
     );
     String count(int i) =>
-        'status: ${PoolStrings.replayCount(mine: false, name: 'Ama', index: i, total: 3)}';
+        'status: ${PoolStrings.replayCount(en, mine: false, name: 'Ama', index: i, total: 3)}';
     String said(int no) => 'said: ${_linesOf(referee, no).said}';
     final order = [
       count(1),
@@ -177,7 +177,7 @@ void main() {
       said(6),
       count(3),
       said(7),
-      'status: ${PoolStrings.yourShot}',
+      'status: ${PoolStrings.yourShot(en)}',
     ];
     for (final step in order) {
       expect(seen, contains(step));
@@ -185,8 +185,8 @@ void main() {
     final at = [for (final step in order) seen.indexOf(step)];
     expect(at, orderedEquals([...at]..sort()), reason: seen.join('\n'));
     expect(
-      PoolStrings.replayCount(mine: false, name: 'Ama', index: 2, total: 3),
-      "This is Ama's second shot of three.",
+      PoolStrings.replayCount(en, mine: false, name: 'Ama', index: 2, total: 3),
+      "This is Ama's shot number 2 of 3.",
     );
     expect(asleepWhilePlaying, isTrue, reason: 'the band sleeps');
     expect(_awake(tester), isTrue);
@@ -199,10 +199,10 @@ void main() {
     final referee = _threeShots();
     await _open(tester, referee, settle: false);
     await tester.pump(const Duration(milliseconds: 16));
-    expect(find.text(PoolStrings.skip), findsOneWidget);
-    await tester.tap(find.text(PoolStrings.skip));
+    expect(find.text(PoolStrings.skip(en)), findsOneWidget);
+    await tester.tap(find.text(PoolStrings.skip(en)));
     await tester.pumpAndSettle();
-    expect(find.text(PoolStrings.skip), findsNothing);
+    expect(find.text(PoolStrings.skip(en)), findsNothing);
     expect(_table(tester).playing, isFalse);
     expect(_shown(tester), _of(referee.game.balls));
     expect(_text(PoolPlayScreen.saidKey), _linesOf(referee, 7).said);
@@ -226,7 +226,7 @@ void main() {
     );
     final watched = await _watch(tester, frames: 60);
     expect(watched.where((s) => s.startsWith('said:')), isEmpty);
-    expect(find.text(PoolStrings.skip), findsNothing);
+    expect(find.text(PoolStrings.skip(en)), findsNothing);
     expect(_shown(tester), _of(referee.game.balls));
     expect(_awake(tester), isTrue);
   });
@@ -243,7 +243,7 @@ void main() {
     final seen = await _watch(tester);
     final firstSaid = seen.indexOf('said: ${_linesOf(referee, 5).said}');
     final second = seen.indexOf(
-      'status: ${PoolStrings.replayCount(mine: false, name: 'Ama', index: 2, total: 2)}',
+      'status: ${PoolStrings.replayCount(en, mine: false, name: 'Ama', index: 2, total: 2)}',
     );
     expect(firstSaid, isNonNegative, reason: seen.join('\n'));
     expect(second, greaterThan(firstSaid), reason: seen.join('\n'));
@@ -282,7 +282,7 @@ void main() {
     expect(lines.foul, isNotNull);
     expect(find.textContaining(lines.foul!), findsOneWidget);
     expect(find.textContaining(lines.consequence), findsOneWidget);
-    await tester.tap(find.text(PoolStrings.why));
+    await tester.tap(find.text(PoolStrings.why(en)));
     await tester.pumpAndSettle();
     expect(whys, ['scratch']);
   });
@@ -304,7 +304,7 @@ void main() {
     expect(
       seen,
       contains(
-        'status: ${PoolStrings.replayCount(mine: true, index: 1, total: 1)}',
+        'status: ${PoolStrings.replayCount(en, mine: true, index: 1, total: 1)}',
       ),
     );
     final said = _linesOf(referee, 5).said;

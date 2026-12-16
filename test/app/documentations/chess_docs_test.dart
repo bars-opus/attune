@@ -9,11 +9,15 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../features/games/support/en.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<BuildContext> _context(WidgetTester tester) async {
   late BuildContext context;
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Builder(
         builder: (c) {
           context = c;
@@ -128,12 +132,12 @@ void main() {
     expect(halfmoves, isNotNull);
     final moves = int.parse(halfmoves!.group(1)!) ~/ 2;
     expect(all, contains('$moves moves each'));
-    expect(ChessStrings.piecesEntries.last.body, contains('$moves moves each'));
+    expect(ChessStrings.piecesEntries(en).last.body, contains('$moves moves each'));
 
     // The same position three times.
     final seen = RegExp(r'IF v_seen >= (\d+) THEN').firstMatch(referee);
     expect(seen?.group(1), '3');
     expect(all, contains('three times'));
-    expect(ChessStrings.piecesEntries.last.body, contains('three times'));
+    expect(ChessStrings.piecesEntries(en).last.body, contains('three times'));
   });
 }

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -70,6 +71,7 @@ bool snakesOffersLeave(SnakesStepKind step) => step == SnakesStepKind.play;
 Widget snakesStepScreen(
   SnakesStepKind drawn,
   SnakesReading reading, {
+  required AppLocalizations l,
   String? partnerName,
   required bool partnerNameSettled,
   required VoidCallback onBack,
@@ -90,13 +92,13 @@ Widget snakesStepScreen(
     icon: icon,
     title: title,
     message: message,
-    actionLabel: GameStrings.backToGames,
+    actionLabel: GameText.backToGames(l),
     onAction: onBack,
   );
   Widget notFound() => status(
     SnakesStepKind.notFound,
     Icons.search_off_rounded,
-    SnakesStrings.notFoundTitle,
+    SnakesStrings.notFoundTitle(l),
   );
 
   if (session == null || !snakesIsMember(session, reading.viewerId)) {
@@ -115,16 +117,16 @@ Widget snakesStepScreen(
       return status(
         kind,
         Icons.hourglass_disabled_outlined,
-        SnakesStrings.endedUnplayedTitle,
-        SnakesStrings.endedUnplayedBody,
+        SnakesStrings.endedUnplayedTitle(l),
+        SnakesStrings.endedUnplayedBody(l),
       );
     case SnakesStepKind.ended:
       final at = snakesPositions(session, reading.viewerId);
       return status(
         kind,
         Icons.hourglass_disabled_outlined,
-        SnakesStrings.endedTitle,
-        SnakesStrings.endedBody(at.mine, at.theirs, partnerName),
+        SnakesStrings.endedTitle(l),
+        SnakesStrings.endedBody(l, at.mine, at.theirs, partnerName),
       );
     case SnakesStepKind.invitation:
     case SnakesStepKind.invitationSent:
@@ -159,6 +161,8 @@ Widget snakesStepScreen(
 
 class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
     with WidgetsBindingObserver {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// With no session given: the open game found, once it is.
   String? _found;
 
@@ -359,10 +363,10 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       result = await gate.run(
         context,
         theme: snakesTheme,
-        title: SnakesStrings.leaveTitle,
-        message: SnakesStrings.leaveBody(partnerName),
-        stayLabel: SnakesStrings.keepPlaying,
-        leaveLabel: SnakesStrings.endGame,
+        title: SnakesStrings.leaveTitle(l),
+        message: SnakesStrings.leaveBody(l, partnerName),
+        stayLabel: SnakesStrings.keepPlaying(l),
+        leaveLabel: SnakesStrings.endGame(l),
         end: () async {
           // Answered after the game moved on under the question (a live
           // event landed): what is shown is already true.
@@ -445,8 +449,8 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       if (_resolveFailed) {
         return SnakesStatusScreen(
           icon: Icons.cloud_off_rounded,
-          title: GameStrings.somethingWentWrong,
-          actionLabel: GameStrings.tryAgain,
+          title: GameText.somethingWentWrong(l),
+          actionLabel: GameText.tryAgain(l),
           onAction: () {
             // Two taps ask once.
             if (!_resolving) unawaited(_resolve());
@@ -476,8 +480,8 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       error:
           (_, retry, busy) => SnakesStatusScreen(
             icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
+            title: GameText.somethingWentWrong(l),
+            actionLabel: GameText.tryAgain(l),
             onAction: retry,
             busy: busy,
           ),
@@ -489,9 +493,9 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
     );
   }
 
-  Widget _signIn() => const SnakesStatusScreen(
+  Widget _signIn() => SnakesStatusScreen(
     icon: Icons.lock_outline_rounded,
-    title: GameStrings.signInToContinue,
+    title: GameText.signInToContinue(l),
   );
 
   /// A reading made for another account than [account], or [account] no
@@ -564,6 +568,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       endingShown: _endingShown,
     );
     final screen = snakesStepScreen(
+      l: l,
       drawn,
       reading,
       partnerName: partnerName,
@@ -581,7 +586,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
     if (!snakesOffersLeave(step)) return board;
     return GameLeaveScope(
       onLeave: _leaveGame,
-      label: SnakesStrings.endThisGame,
+      label: SnakesStrings.endThisGame(l),
       child: board,
     );
   }

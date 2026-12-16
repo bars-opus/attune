@@ -7,6 +7,7 @@ import 'package:attune/features/games/pool/models/pool_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/pool_fakes.dart';
+import '../support/en.dart';
 
 PoolShotRecord _shot(
   int no, {
@@ -213,8 +214,7 @@ void main() {
 
   test('a shot\'s sentence: what it did, its foul, what follows', () {
     final s = _session(phase: 'groups', solids: poolMe);
-    final lines = poolShotLines(
-      s,
+    final lines = poolShotLines(en, s,
       _shot(
         5,
         before: const [PoolBallAt(0, 0, 0), PoolBallAt(9, 0, 0)],
@@ -233,8 +233,7 @@ void main() {
       lines.consequence,
       'You have the cue ball in hand, so you can place it anywhere.',
     );
-    final clean = poolShotLines(
-      s,
+    final clean = poolShotLines(en, s,
       _shot(1, user: poolMe),
       viewerId: poolMe,
       partnerName: 'Ama',
@@ -268,20 +267,20 @@ void main() {
         open: _session(status: 'invited', turn: null, initiator: poolMe),
       );
       expect(sent.status, GameLandingStatus.waiting);
-      expect(sent.caption, PoolStrings.captionInvitationSent);
+      expect(sent.captionFor(en), PoolStrings.captionInvitationSent(en));
       final invited = landing(open: _session(status: 'invited', turn: null));
       expect(invited.status, GameLandingStatus.invited);
-      expect(invited.caption, PoolStrings.captionInvited('Ama'));
+      expect(invited.captionFor(en), PoolStrings.captionInvited(en, 'Ama'));
       expect(invited.sessionId, 's1');
     });
 
     test('my shot, their shot', () {
       final mine = landing(open: _session());
       expect(mine.status, GameLandingStatus.yourTurn);
-      expect(mine.caption, PoolStrings.yourShot);
+      expect(mine.captionFor(en), PoolStrings.yourShot(en));
       final theirs = landing(open: _session(turn: poolPartner));
       expect(theirs.status, GameLandingStatus.waiting);
-      expect(theirs.caption, PoolStrings.theirShot('Ama'));
+      expect(theirs.captionFor(en), PoolStrings.theirShot(en, 'Ama'));
     });
 
     test('over: the last finished game', () {

@@ -5,6 +5,7 @@ import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/word_hunt_fakes.dart';
+import '../support/en.dart';
 
 /// A reading of [session], landed just now.
 WordHuntReading reading(WordHuntSession? session) =>
@@ -270,7 +271,7 @@ void main() {
       final state = wordHuntLandingState(standing, partnerName: 'Ama');
       expect(state.status, status, reason: name);
       expect(state.sessionId, id, reason: name);
-      expect(state.caption, caption, reason: name);
+      expect(state.captionFor(en), caption, reason: name);
       expect(state.partnerName, 'Ama', reason: name);
     }
   });
@@ -311,37 +312,37 @@ void main() {
   });
 
   test('the captions and sentences name the partner, or say your partner', () {
-    expect(WordHuntStrings.captionInvited(null), 'Your partner started a hunt');
-    expect(WordHuntStrings.captionInvited('Ama'), 'Ama started a hunt');
+    expect(WordHuntStrings.captionInvited(en, null), 'Your partner started a hunt');
+    expect(WordHuntStrings.captionInvited(en, 'Ama'), 'Ama started a hunt');
     // The repositories' placeholder is no name.
     expect(
-      WordHuntStrings.captionInvited('Partner'),
+      WordHuntStrings.captionInvited(en, 'Partner'),
       'Your partner started a hunt',
     );
     expect(
-      WordHuntStrings.sentBody(null),
+      WordHuntStrings.sentBody(en, null),
       contains('until your partner joins'),
     );
     expect(
-      WordHuntStrings.waitLine('Ama'),
+      WordHuntStrings.waitLine(en, 'Ama'),
       'The result opens when Ama has finished.',
     );
     expect(
-      WordHuntStrings.stopBody(null),
+      WordHuntStrings.stopBody(en, null),
       'Your hunt ends here. You will see where the word was when your '
       'partner has finished too. Nothing is scored either way.',
     );
-    expect(WordHuntStrings.sentTitle(null), 'Waiting for your partner to join');
+    expect(WordHuntStrings.sentTitle(en, null), 'Waiting for your partner to join');
 
     final named = <String Function(String?)>[
-      WordHuntStrings.captionInvited,
-      WordHuntStrings.invitationTitle,
-      WordHuntStrings.sentTitle,
-      WordHuntStrings.sentBody,
-      WordHuntStrings.stopBody,
-      WordHuntStrings.waitLine,
-      WordHuntStrings.headlineTogether,
-      WordHuntStrings.headlinePartner,
+      (n) => WordHuntStrings.captionInvited(en, n),
+      (n) => WordHuntStrings.invitationTitle(en, n),
+      (n) => WordHuntStrings.sentTitle(en, n),
+      (n) => WordHuntStrings.sentBody(en, n),
+      (n) => WordHuntStrings.stopBody(en, n),
+      (n) => WordHuntStrings.waitLine(en, n),
+      (n) => WordHuntStrings.headlineTogether(en, n),
+      (n) => WordHuntStrings.headlinePartner(en, n),
     ];
     expect(named, hasLength(8));
     for (final sentence in named) {
@@ -354,13 +355,13 @@ void main() {
       expect(sentence('Bartholomew-James'), contains('Bartholomew-James'));
     }
     // At a sentence's start it is capitalised.
-    expect(WordHuntStrings.invitationTitle(null), startsWith('Your partner'));
-    expect(WordHuntStrings.headlinePartner(null), 'Your partner found\u00A0it');
+    expect(WordHuntStrings.invitationTitle(en, null), startsWith('Your partner'));
+    expect(WordHuntStrings.headlinePartner(en, null), 'Your partner found\u00A0it');
   });
 
   test('the ended title keeps its last word with the one before it', () {
     expect(
-      WordHuntStrings.endedTitle,
+      WordHuntStrings.endedTitle(en),
       'This hunt ended before it was\u00A0played.',
     );
   });
@@ -396,8 +397,8 @@ void main() {
       ),
     ];
     for (final (session, named, unknown) in rows) {
-      expect(wordHuntHeadline(session, partnerName: 'Ama'), named);
-      expect(wordHuntHeadline(session), unknown);
+      expect(wordHuntHeadline(en, session, partnerName: 'Ama'), named);
+      expect(wordHuntHeadline(en, session), unknown);
     }
 
     const outcomes = <WordHuntStatus?>[null, found, gaveUp, timedOut];
@@ -416,29 +417,27 @@ void main() {
             partnerMs: theirs == found ? theirMs : null,
           );
           for (final name in <String?>[null, 'Ama']) {
-            sentences.add(wordHuntHeadline(session, partnerName: name));
+            sentences.add(wordHuntHeadline(en, session, partnerName: name));
           }
           sentences
             ..add(
-              wordHuntOutcomeLabel(
-                wordHuntMyOutcome(session),
+              wordHuntOutcomeLabel(en, wordHuntMyOutcome(session),
                 session.myElapsedMs,
               ),
             )
             ..add(
-              wordHuntOutcomeLabel(
-                wordHuntPartnerOutcome(session),
+              wordHuntOutcomeLabel(en, wordHuntPartnerOutcome(session),
                 session.partnerElapsedMs,
               ),
             );
           if (wordHuntWithinASecond(session)) {
-            sentences.add(WordHuntStrings.withinASecond);
+            sentences.add(WordHuntStrings.withinASecond(en));
           }
         }
       }
     }
     expect(sentences, hasLength(greaterThan(100)));
-    expect(sentences, contains(WordHuntStrings.withinASecond));
+    expect(sentences, contains(WordHuntStrings.withinASecond(en)));
     final ranking = RegExp(
       r'\b(beat|won|lost|quicker|faster|slower|first|both)\b',
       caseSensitive: false,
@@ -450,24 +449,23 @@ void main() {
 
   test('a surrender and a timeout read the same', () {
     expect(
-      wordHuntOutcomeLabel(gaveUp, null),
-      wordHuntOutcomeLabel(timedOut, null),
+      wordHuntOutcomeLabel(en, gaveUp, null),
+      wordHuntOutcomeLabel(en, timedOut, null),
     );
-    expect(wordHuntOutcomeLabel(gaveUp, null), WordHuntStrings.didNotFindIt);
+    expect(wordHuntOutcomeLabel(en, gaveUp, null), WordHuntStrings.didNotFindIt(en));
     expect(
-      wordHuntOutcomeLabel(WordHuntStatus.didNotPlay, null),
+      wordHuntOutcomeLabel(en, WordHuntStatus.didNotPlay, null),
       'Did not play',
     );
-    expect(wordHuntOutcomeLabel(found, 24349), '24.3s');
+    expect(wordHuntOutcomeLabel(en, found, 24349), '24.3s');
     // A partner still hunting is never labelled: before both are over
     // their outcome is withheld.
     expect(
-      () => wordHuntOutcomeLabel(WordHuntStatus.inProgress, null),
+      () => wordHuntOutcomeLabel(en, WordHuntStatus.inProgress, null),
       throwsAssertionError,
     );
     for (final theirs in [found, gaveUp, timedOut]) {
-      String headline(WordHuntStatus mine) => wordHuntHeadline(
-        wordHuntSession(
+      String headline(WordHuntStatus mine) => wordHuntHeadline(en, wordHuntSession(
           status: 'completed',
           started: true,
           mine: mine,
@@ -478,8 +476,7 @@ void main() {
       );
       expect(headline(gaveUp), headline(timedOut), reason: '$theirs');
     }
-    String theirHeadline(WordHuntStatus theirs) => wordHuntHeadline(
-      wordHuntSession(
+    String theirHeadline(WordHuntStatus theirs) => wordHuntHeadline(en, wordHuntSession(
         status: 'completed',
         started: true,
         mine: found,
@@ -600,11 +597,11 @@ void main() {
     for (final session in cases) {
       expect(wordHuntElapsed(session, Duration.zero), isNull);
       expect(wordHuntRemaining(session, Duration.zero), isNull);
-      expect(wordHuntClockFace(session, Duration.zero), isNull);
+      expect(wordHuntClockFace(en, session, Duration.zero), isNull);
     }
     // Control: a running attempt has one.
     expect(
-      wordHuntClockFace(wordHuntSession(started: true), Duration.zero),
+      wordHuntClockFace(en, wordHuntSession(started: true), Duration.zero),
       isNotNull,
     );
   });
@@ -668,8 +665,7 @@ void main() {
     ({String caption, String label, bool over})? face(
       int secondsSinceStart, [
       Duration sinceArrival = Duration.zero,
-    ]) => wordHuntClockFace(
-      wordHuntSession(started: true, secondsSinceStart: secondsSinceStart),
+    ]) => wordHuntClockFace(en, wordHuntSession(started: true, secondsSinceStart: secondsSinceStart),
       sinceArrival,
     );
     // Remaining 61 s: the time so far.
@@ -751,17 +747,17 @@ void main() {
 
   test('where the word was, said for a screen reader', () {
     expect(
-      WordHuntStrings.placementLabel('HEART', wordHuntPlacement),
+      WordHuntStrings.placementLabel(en, 'HEART', wordHuntPlacement),
       'The word was HEART, from row 3, column 2 to row 3, column 6.',
     );
     expect(
-      WordHuntStrings.placementLabel(
+      WordHuntStrings.placementLabel(en, 
         'HEART',
         wordHuntPlacement.reversed.toList(),
       ),
       'The word was HEART, from row 3, column 6 to row 3, column 2.',
     );
-    expect(WordHuntStrings.cellLabel('H', 3, 2), 'H, row 3, column 2');
+    expect(WordHuntStrings.cellLabel(en, 'H', 3, 2), 'H, row 3, column 2');
     // The placement as the finished payload carries it.
     final finished = wordHuntSession(
       status: 'abandoned',

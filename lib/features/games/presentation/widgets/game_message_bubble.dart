@@ -11,7 +11,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:attune/features/games/platform/game_destinations.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/shell/game_artwork_tile.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
@@ -24,6 +26,7 @@ import 'package:attune/features/games/pool/domain/pool_strings.dart';
 /// move" to the other, and getting that backwards is the one bug that
 /// would make the whole feature actively misleading.
 String gameCardLabel({
+  required AppLocalizations l,
   required GameCardState state,
   required String viewerId,
   required bool viewerIsSender,
@@ -33,46 +36,57 @@ String gameCardLabel({
   /// and "Their move" is how you would describe a stranger.
   ///
   /// Falls back to a neutral word rather than rendering empty: a label
-  /// with a hole in it is worse than a formal one.
-  String partnerName = 'your partner',
+  /// with a hole in it is worse than a formal one. Null, or the words
+  /// "your partner" a caller passes for an unknown name, read as the
+  /// reader's own words for it.
+  String? partnerName,
 }) {
+  final partner =
+      partnerName == null || partnerName == 'your partner'
+          ? l.games_platform_partnerLabel
+          : partnerName;
   // 36 Questions, answer ahead: answers waiting to be read come first, in
   // a chapter in play (played through while still invited, too).
   final toRead = state.unseenReveals ?? 0;
   if (state.gameType == '36_questions' &&
       toRead > 0 &&
       (state.status == 'active' || state.status == 'invited')) {
-    return toRead == 1 ? '1 answer to read' : '$toRead answers to read';
+    return l.games_platform_cardAnswersToRead(toRead);
   }
   switch (state.status) {
     case 'invited':
       // The sender is waiting; the recipient is being asked.
-      return viewerIsSender ? 'Waiting for $partnerName' : "Let's play!";
+      return viewerIsSender
+          ? GameText.waitingFor(l, partner)
+          : l.games_platform_cardLetsPlay;
     case 'completed':
       // This or That: both have locked in and the reveal waits for this
       // viewer, who has not watched it yet.
       if (state.gameType == 'this_or_that' && state.revealUnseen == true) {
-        return 'Reveal ready';
+        return l.games_platform_cardRevealReady;
       }
       final winner = state.winnerUserId;
       // Not every game names a winner -- 36 Questions and the session
       // games simply finish -- so a null winner is "done", not a loss.
       if (winner == null) {
         // A chess game with no winner is a draw, not merely over.
-        if (state.gameType == 'chess') return ChessStrings.cardDraw;
-        if (state.gameType == 'pool') return PoolStrings.cardDraw;
-        return 'Finished';
+        if (state.gameType == 'chess') return ChessStrings.cardDraw(l);
+        if (state.gameType == 'pool') return PoolStrings.cardDraw(l);
+        return l.games_platform_cardFinished;
       }
       if (state.gameType == 'snakes_and_ladders') {
         return winner == viewerId
-            ? SnakesStrings.headlineMine
+            ? SnakesStrings.headlineMine(l)
             : SnakesStrings.headlineTheirs(
+              l,
               partnerName == 'your partner' ? null : partnerName,
             );
       }
-      return winner == viewerId ? 'You won!' : 'You lost';
+      return winner == viewerId
+          ? l.games_platform_cardYouWon
+          : l.games_platform_cardYouLost;
     case 'abandoned':
-      return 'Ended';
+      return l.games_platform_cardEnded;
     case 'active':
       // This or That, all at once: each partner answers all of the cards,
       // then locks in. Until then it is the viewer's turn; after, it waits
@@ -84,8 +98,11 @@ String gameCardLabel({
           total != null) {
         return lockedIn
             // No count of the partner's answers (owner 2026-12-14).
-            ? 'Waiting for $partnerName'
-            : 'Your turn · ${state.answeredCount ?? 0} of $total';
+            ? GameText.waitingFor(l, partner)
+            : l.games_platform_cardYourTurnCount(
+              state.answeredCount ?? 0,
+              total,
+            );
       }
       final turn = state.currentTurnUserId;
       if (turn == null) {
@@ -97,10 +114,10 @@ String gameCardLabel({
         final partnerAnswered = state.partnerAnswered;
         if (viewerAnswered != null && partnerAnswered != null) {
           if (viewerAnswered && !partnerAnswered) {
-            return 'Waiting for $partnerName';
+            return GameText.waitingFor(l, partner);
           }
           if (!viewerAnswered && partnerAnswered) {
-            return 'Your turn';
+            return GameText.yourTurn(l);
           }
         }
 
@@ -110,13 +127,15 @@ String gameCardLabel({
         // be on. Displayed as 1-based, and only when it is a real round.
         final round = state.currentRound;
         if (round != null && total != null && total > 1 && round > 0) {
-          return 'Round $round of $total';
+          return GameText.roundOf(l, round, total);
         }
-        return 'Tap to play';
+        return l.games_platform_cardTapToPlay;
       }
-      return turn == viewerId ? 'Your move' : "$partnerName's move";
+      return turn == viewerId
+          ? l.games_platform_cardYourMove
+          : l.games_platform_cardTheirMove(partner);
     default:
-      return 'In progress';
+      return l.games_platform_cardInProgress;
   }
 }
 
@@ -167,11 +186,12 @@ bool gameCardOpensResult({
 /// What a card says when its session is gone (hard-deleted, or no longer
 /// readable once the chat's read window closed): calm, and never the
 /// loading ellipsis forever.
-const String gameCardGoneLabel = 'No longer available';
+String gameCardGoneLabel(AppLocalizations l) => l.games_platform_cardGone;
 
 /// What a card of a game this app has nowhere to take says in place of its
 /// status (games review M-4): quietly, with no arrow.
-const String gameCardUnknownLabel = 'Not available';
+String gameCardUnknownLabel(AppLocalizations l) =>
+    l.games_platform_cardUnavailable;
 
 /// A game invite rendered inside the conversation.
 ///
@@ -228,6 +248,7 @@ class GameMessageBubble extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final chatColors = Theme.of(context).chatColors;
     final session = ref.watch(gameCardProvider(sessionId));
 
@@ -263,8 +284,8 @@ class GameMessageBubble extends ConsumerWidget {
     final gameType = state?.gameType ?? '';
     final title =
         gameType.isEmpty
-            ? (fallbackLabel ?? 'Game')
-            : gameTypeDisplayName(gameType);
+            ? (fallbackLabel ?? l.games_platform_cardGame)
+            : GameText.gameName(l, gameType);
 
     final label =
         session.hasError && state == null
@@ -272,15 +293,16 @@ class GameMessageBubble extends ConsumerWidget {
             // a record of a game, not a mystery. (Opening it needs the game
             // type, which only the session carries - a follow-up.) An error
             // that still carries the previous value keeps showing it.
-            ? "Couldn't load right now"
+            ? l.games_platform_cardCouldNotLoad
             : state == null
             // Loaded as no row: the session is gone. Still loading: the
             // ellipsis (games review M-4).
-            ? (session.hasValue ? gameCardGoneLabel : '…')
+            ? (session.hasValue ? gameCardGoneLabel(l) : '…')
             : (state.status == 'invited' || state.status == 'active') &&
                 chatGameDestinationForType(gameType) == null
-            ? gameCardUnknownLabel
+            ? gameCardUnknownLabel(l)
             : gameCardLabel(
+              l: l,
               state: state,
               viewerId: viewerId,
               viewerIsSender: viewerIsSender,
@@ -319,7 +341,7 @@ class GameMessageBubble extends ConsumerWidget {
 
     return Semantics(
       button: isOpenable,
-      label: '$title. $label',
+      label: l.games_platform_cardSemantics(title, label),
       child: InkWell(
         onTap: isOpenable ? () => open(context) : null,
         borderRadius: BorderRadius.circular(BorderRadiusTokens.lg.r),

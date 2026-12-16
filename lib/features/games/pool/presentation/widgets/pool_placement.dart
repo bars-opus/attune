@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:typed_data';
 
 import 'package:attune/features/games/pool/engine/pool_types.dart';
@@ -54,6 +55,8 @@ class PoolPlacement extends StatefulWidget {
 }
 
 class PoolPlacementState extends State<PoolPlacement> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Where the ball is drawn while dragged, in u, and whether it may drop
   /// there.
   (int, int)? dragging;

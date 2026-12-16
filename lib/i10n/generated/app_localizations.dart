@@ -12048,6 +12048,3750 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your partner'**
   String get games_platform_partnerLabelStart;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That'**
+  String get games_platform_name_thisOrThat;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth or Dare'**
+  String get games_platform_name_truthOrDare;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'36 Questions'**
+  String get games_platform_name_thirtySix;
+
+  /// Game name (coming soon) shown in the games hub and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror'**
+  String get games_platform_name_mirror;
+
+  /// Game name (coming soon) shown in the games hub and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Sliding Scale'**
+  String get games_platform_name_slidingScale;
+
+  /// Game name (coming soon) shown in the games hub and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenario'**
+  String get games_platform_name_scenario;
+
+  /// Game name (coming soon) shown in the games hub and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Love Map'**
+  String get games_platform_name_loveMap;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball'**
+  String get games_platform_name_paintBall;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Snakes and Ladders'**
+  String get games_platform_name_snakes;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess'**
+  String get games_platform_name_chess;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool'**
+  String get games_platform_name_pool;
+
+  /// Game name shown in the games hub, landing pages and chat cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Hunt'**
+  String get games_platform_name_wordHunt;
+
+  /// Game name (coming soon, not openable) for the Never Have I Ever game.
+  ///
+  /// In en, this message translates to:
+  /// **'Never Have I Ever'**
+  String get games_platform_name_neverHaveIEver;
+
+  /// One-line description under the This or That game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick choices, shared reveals'**
+  String get games_platform_tagline_thisOrThat;
+
+  /// One-line description under the Truth or Dare game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful prompts for two'**
+  String get games_platform_tagline_truthOrDare;
+
+  /// One-line description under the 36 Questions game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'A slow, guided way to feel closer'**
+  String get games_platform_tagline_thirtySix;
+
+  /// One-line description under the Word Hunt game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'One hidden word. Find it your own way.'**
+  String get games_platform_tagline_wordHunt;
+
+  /// One-line description under the Snakes and Ladders game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions, just a die'**
+  String get games_platform_tagline_snakes;
+
+  /// One-line description under the Chess game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'The old game of kings, a move whenever you have a minute'**
+  String get games_platform_tagline_chess;
+
+  /// One-line description under the Pool game name on its hub card and landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'8-ball, one shot at a time'**
+  String get games_platform_tagline_pool;
+
+  /// One-line description under the Mirror game name (coming soon).
+  ///
+  /// In en, this message translates to:
+  /// **'How well do you read each other right now?'**
+  String get games_platform_tagline_mirror;
+
+  /// One-line description under the Sliding Scale game name (coming soon).
+  ///
+  /// In en, this message translates to:
+  /// **'Where you each land on what matters'**
+  String get games_platform_tagline_slidingScale;
+
+  /// One-line description under the Scenario game name (coming soon).
+  ///
+  /// In en, this message translates to:
+  /// **'What you would each do, and why'**
+  String get games_platform_tagline_scenario;
+
+  /// One-line description under the Love Map game name (coming soon).
+  ///
+  /// In en, this message translates to:
+  /// **'Their inner world, a few prompts at a time'**
+  String get games_platform_tagline_loveMap;
+
+  /// One-line description under the Paint Ball game name (coming soon).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn-based color battle'**
+  String get games_platform_tagline_paintBall;
+
+  /// One-line description under the Never Have I Ever game name (coming soon).
+  ///
+  /// In en, this message translates to:
+  /// **'Light confessions and laughs'**
+  String get games_platform_tagline_neverHaveIEver;
+
+  /// Shelf name on the games hub that groups Chess, Pool, Snakes and Ladders and Word Hunt; also the small chip on their landing pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcade'**
+  String get games_platform_collection_arcade;
+
+  /// Shelf name on the games hub for quick games such as This or That.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick play'**
+  String get games_platform_collection_quickPlay;
+
+  /// Shelf name on the games hub for playful games such as Truth or Dare.
+  ///
+  /// In en, this message translates to:
+  /// **'Fun and playful'**
+  String get games_platform_collection_funAndPlayful;
+
+  /// Shelf name on the games hub for deeper games such as 36 Questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Go deeper'**
+  String get games_platform_collection_goDeeper;
+
+  /// Screen reader label of a game card that needs a paid plan; {label} is the card's own label (game name, or name and tagline).
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, Plus feature'**
+  String games_platform_plusFeature(String label);
+
+  /// Screen reader label of a large game card: the game name, then its tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {tagline}'**
+  String games_platform_titleAndTagline(String title, String tagline);
+
+  /// Screen reader label of a game row on the hub: the game name, then where the game stands (for example Your turn).
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {status}'**
+  String games_platform_titleAndStatus(String title, String status);
+
+  /// Joins a list of items into a spoken phrase; {start} is the earlier items already joined with commas, {last} is the final item.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} and {last}'**
+  String games_platform_listAnd(String start, String last);
+
+  /// The separator placed between items of a spoken list, with a trailing space.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get games_platform_listComma;
+
+  /// Chat game card line for the player who was invited to a game.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s play!'**
+  String get games_platform_cardLetsPlay;
+
+  /// Chat game card line for This or That when both players have answered and the reveal is waiting to be watched.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal ready'**
+  String get games_platform_cardRevealReady;
+
+  /// Chat game card line for a finished game with no winner.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get games_platform_cardFinished;
+
+  /// Chat game card line for the viewer who won the game.
+  ///
+  /// In en, this message translates to:
+  /// **'You won!'**
+  String get games_platform_cardYouWon;
+
+  /// Chat game card line for the viewer who lost the game.
+  ///
+  /// In en, this message translates to:
+  /// **'You lost'**
+  String get games_platform_cardYouLost;
+
+  /// Chat game card line for a game that was ended before it finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get games_platform_cardEnded;
+
+  /// Chat game card line for This or That: it is the viewer's turn; {answered} cards answered out of {total}.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn · {answered} of {total}'**
+  String games_platform_cardYourTurnCount(int answered, int total);
+
+  /// Chat game card line when a game is open and no one in particular has to move.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to play'**
+  String get games_platform_cardTapToPlay;
+
+  /// Chat game card line when it is the viewer's move.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move'**
+  String get games_platform_cardYourMove;
+
+  /// Chat game card line when it is the partner's move; {name} is the partner's name or the words your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s move'**
+  String games_platform_cardTheirMove(String name);
+
+  /// Chat game card line for a game in a state the app does not name.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get games_platform_cardInProgress;
+
+  /// Chat game card line for 36 Questions: how many of the partner's answers are waiting to be read.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 answer to read} other{{n} answers to read}}'**
+  String games_platform_cardAnswersToRead(int n);
+
+  /// Chat game card line when its game no longer exists or can no longer be read.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer available'**
+  String get games_platform_cardGone;
+
+  /// Chat game card line for a game this version of the app cannot open.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get games_platform_cardUnavailable;
+
+  /// Chat game card title when the game type is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get games_platform_cardGame;
+
+  /// Chat game card line when the game could not be loaded, for example offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load right now'**
+  String get games_platform_cardCouldNotLoad;
+
+  /// Screen reader label of a chat game card: the game name, then the card line.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. {label}'**
+  String games_platform_cardSemantics(String title, String label);
+
+  /// Screen reader label of the round hand-off screen: tapping anywhere returns to the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to chat'**
+  String get games_platform_backToChat;
+
+  /// Line under the game name on the staged game in the chat composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite them to play'**
+  String get games_platform_inviteSubtitle;
+
+  /// Screen reader label of the button that takes the staged game off the chat composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove game invitation'**
+  String get games_platform_removeInvite;
+
+  /// Shown under the chat composer when a game invitation could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send. Check your connection.'**
+  String get games_platform_inviteCouldNotSend;
+
+  /// Shown under the chat composer when starting a new 36 Questions journey needs a paid plan (Plus).
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a new 36 Questions journey is part of Plus. See Settings > Plan.'**
+  String get games_platform_invitePlus;
+
+  /// Chess: the name of the white side, used in sentences such as You play White.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get games_chess_side_white;
+
+  /// Chess: the name of the black side, used in sentences such as You play Black.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get games_chess_side_black;
+
+  /// Chess: the piece called a pawn, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'pawn'**
+  String get games_chess_kind_pawn;
+
+  /// Chess: the piece called a knight, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'knight'**
+  String get games_chess_kind_knight;
+
+  /// Chess: the piece called a bishop, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'bishop'**
+  String get games_chess_kind_bishop;
+
+  /// Chess: the piece called a rook, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'rook'**
+  String get games_chess_kind_rook;
+
+  /// Chess: the piece called a queen, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'queen'**
+  String get games_chess_kind_queen;
+
+  /// Chess: the piece called a king, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'king'**
+  String get games_chess_kind_king;
+
+  /// Chess: the pawn's heading on the How the pieces move sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pawn'**
+  String get games_chess_pieceTitle_pawn;
+
+  /// Chess: the knight's heading on the How the pieces move sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight'**
+  String get games_chess_pieceTitle_knight;
+
+  /// Chess: the bishop's heading on the How the pieces move sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bishop'**
+  String get games_chess_pieceTitle_bishop;
+
+  /// Chess: the rook's heading on the How the pieces move sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rook'**
+  String get games_chess_pieceTitle_rook;
+
+  /// Chess: the queen's heading on the How the pieces move sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Queen'**
+  String get games_chess_pieceTitle_queen;
+
+  /// Chess: the king's heading on the How the pieces move sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'King'**
+  String get games_chess_pieceTitle_king;
+
+  /// Chess: screen reader label of an empty square the picked-up piece can move to; {piece} is the piece's name, {square} such as e4.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {piece} to {square}'**
+  String games_chess_squareMoveTo(String piece, String square);
+
+  /// Chess: screen reader label of a square where the picked-up piece can take another piece; {taken} is the name of the piece taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {piece} to {square} and capture the {taken}'**
+  String games_chess_squareMoveToCapture(String piece, String square, String taken);
+
+  /// Chess: screen reader label of an empty square, such as e4, empty.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, empty'**
+  String games_chess_squareEmpty(String square);
+
+  /// Chess: screen reader label of a square holding a piece; {state} is selected, inCheck, both or none.
+  ///
+  /// In en, this message translates to:
+  /// **'{side} {piece} on {square}{state, select, selected{, selected} inCheck{, in check} both{, selected, in check} other{}}'**
+  String games_chess_squareOccupied(String side, String piece, String square, String state);
+
+  /// Chess: status line when it is the viewer's move.
+  ///
+  /// In en, this message translates to:
+  /// **'It is your move.'**
+  String get games_chess_yourMove;
+
+  /// Chess: status line when it is the partner's move; {name} is the partner's name or the words your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'It is {name}\'s move.'**
+  String games_chess_theirMove(String name);
+
+  /// Chess: tells the viewer which side they play; {side} is White or Black.
+  ///
+  /// In en, this message translates to:
+  /// **'You play {side}.'**
+  String games_chess_youPlay(String side);
+
+  /// Chess: caption under the Join button on the landing page; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a game'**
+  String games_chess_captionInvited(String name);
+
+  /// Chess: caption under the button on the landing page after the viewer sent an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get games_chess_captionInvitationSent;
+
+  /// Chess: row on the landing page that opens the last finished game.
+  ///
+  /// In en, this message translates to:
+  /// **'See the last game'**
+  String get games_chess_seeLastGame;
+
+  /// Chess: row on the landing page that opens the list of past games, and that list's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get games_chess_pastGames;
+
+  /// Chess: shown when too many games were started in a short time.
+  ///
+  /// In en, this message translates to:
+  /// **'That is enough new games for now. Try again in a little while.'**
+  String get games_chess_tooManyGames;
+
+  /// Chess: shown when the opened game does not exist or cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of chess could not be found.'**
+  String get games_chess_notFoundTitle;
+
+  /// Chess: title of a game that ended before anyone moved.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of chess ended before it was played.'**
+  String get games_chess_endedUnplayedTitle;
+
+  /// Chess: line under the title of a game that ended before anyone moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new one from Chess whenever you like.'**
+  String get games_chess_endedUnplayedBody;
+
+  /// Chess: title of a game that was ended after some moves, with no result.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of chess ended before it was finished.'**
+  String get games_chess_endedTitle;
+
+  /// Chess: line under the title of a game that was ended after some moves.
+  ///
+  /// In en, this message translates to:
+  /// **'This game ended after {moves, plural, =1{1 move} other{{moves} moves}}, with no winner.'**
+  String games_chess_endedBody(int moves);
+
+  /// Chess: line under the title of a game that lapsed because nobody moved for 14 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody moved for 14 days, so this game ended after {moves, plural, =1{1 move} other{{moves} moves}}, with no winner.'**
+  String games_chess_endedBodyLapsed(int moves);
+
+  /// Chess: first rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner take turns to move one piece. White moves first.'**
+  String get games_chess_howToPlay1;
+
+  /// Chess: second rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch one of your pieces to see every square it can go to.'**
+  String get games_chess_howToPlay2;
+
+  /// Chess: third rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'You win by checkmate: your partner\'s king is attacked and cannot get away.'**
+  String get games_chess_howToPlay3;
+
+  /// Chess: fourth rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. Move whenever you have a minute, and your partner is told it is their move.'**
+  String get games_chess_howToPlay4;
+
+  /// Chess: fifth rule in How to play; the button shows a graduation cap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the round button with the cap beside your name to see how each piece moves.'**
+  String get games_chess_howToPlay5;
+
+  /// Chess: chat card line for a game that ended in a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get games_chess_cardDraw;
+
+  /// Chess: shown in Past games when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished games yet.'**
+  String get games_chess_pastGamesEmpty;
+
+  /// Chess: shown in Past games when the list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games could not be loaded.'**
+  String get games_chess_pastGamesFailed;
+
+  /// Chess: Past games row for a game drawn by stalemate.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw by stalemate'**
+  String get games_chess_pastDrawStalemate;
+
+  /// Chess: Past games row for a game drawn by agreement.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw you agreed'**
+  String get games_chess_pastDrawAgreed;
+
+  /// Chess: Past games row for a draw by repeating a position three times.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw when a position came up three times'**
+  String get games_chess_pastDrawRepetition;
+
+  /// Chess: Past games row for a draw by the 75-move rule.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw after 75 moves each with no capture or pawn move'**
+  String get games_chess_pastDraw75;
+
+  /// Chess: Past games row for a draw because neither side can give checkmate.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw with too few pieces left to win'**
+  String get games_chess_pastDrawInsufficient;
+
+  /// Chess: Past games row for a draw whose reason is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw'**
+  String get games_chess_pastDraw;
+
+  /// Chess: Past games row when the partner resigned; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} resigned'**
+  String games_chess_pastResignedThem(String name);
+
+  /// Chess: Past games row when the viewer resigned.
+  ///
+  /// In en, this message translates to:
+  /// **'You resigned'**
+  String get games_chess_pastResignedYou;
+
+  /// Chess: Past games row when the viewer won by checkmate.
+  ///
+  /// In en, this message translates to:
+  /// **'You won by checkmate'**
+  String get games_chess_pastWonMate;
+
+  /// Chess: Past games row when the partner won by checkmate; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} won by checkmate'**
+  String games_chess_pastLostMate(String name);
+
+  /// Chess: screen reader label of a Past games row; {date} is the shown date and {line} how the game ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Game of {date}. {line}'**
+  String games_chess_pastGameLabel(String date, String line);
+
+  /// Chess: status sentence when the viewer's king is attacked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in check.'**
+  String get games_chess_youInCheck;
+
+  /// Chess: status sentence when the partner's king is attacked; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in check.'**
+  String games_chess_theyInCheck(String name);
+
+  /// Chess: the bold name of the viewer's own player row.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_chess_you;
+
+  /// Chess: one captured piece in a spoken list, such as a pawn and a knight.
+  ///
+  /// In en, this message translates to:
+  /// **'a {piece}'**
+  String games_chess_takenItem(String piece);
+
+  /// Chess: said in place of the list of captured pieces when a player has taken none.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing yet'**
+  String get games_chess_takenNothing;
+
+  /// Chess: screen reader label of the viewer's player row; {taken} is a list of pieces or nothing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'You play {side} and have taken {taken}.'**
+  String games_chess_playerRowMine(String side, String taken);
+
+  /// Chess: screen reader label of the partner's player row.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} plays {side} and has taken {taken}.'**
+  String games_chess_playerRowTheirs(String name, String side, String taken);
+
+  /// Chess: shown under the tick once a move has gone through.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get games_chess_moveSent;
+
+  /// Chess: shown when a move could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move did not send. Check your connection and try again.'**
+  String get games_chess_moveNotSent;
+
+  /// Chess: shown when the server refused a move.
+  ///
+  /// In en, this message translates to:
+  /// **'That move was not accepted, so nothing has changed.'**
+  String get games_chess_moveNotAccepted;
+
+  /// Chess: title of the promotion picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pawn has reached the last row. Choose the piece it becomes.'**
+  String get games_chess_promotionTitle;
+
+  /// Chess: label of a promotion choice; {piece} is queen, rook, bishop or knight.
+  ///
+  /// In en, this message translates to:
+  /// **'Promote to a {piece}'**
+  String games_chess_promoteTo(String piece);
+
+  /// Chess: button that offers the partner a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a draw'**
+  String get games_chess_offerDraw;
+
+  /// Chess: question before a draw offer is sent; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer {name} a draw?'**
+  String games_chess_offerDrawTitle(String name);
+
+  /// Chess: what offering a draw means.
+  ///
+  /// In en, this message translates to:
+  /// **'If they accept, the game ends with no winner.'**
+  String get games_chess_offerDrawBody;
+
+  /// Chess: line shown while the viewer's draw offer is open; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'You offered a draw. {name} can accept it or keep playing.'**
+  String games_chess_drawOffered(String name);
+
+  /// Chess: line shown after the partner kept playing instead of accepting a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} kept playing, so the game goes on.'**
+  String games_chess_drawDeclined(String name);
+
+  /// Chess: line shown while the partner's draw offer is open.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} offers a draw.'**
+  String games_chess_drawOfferFrom(String name);
+
+  /// Chess: button that accepts the partner's draw offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the draw'**
+  String get games_chess_acceptDraw;
+
+  /// Chess: button that declines the partner's draw offer by playing on.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get games_chess_declineDraw;
+
+  /// Chess: shown when a draw offer is made too soon after another.
+  ///
+  /// In en, this message translates to:
+  /// **'You can offer a draw again after you have each made another move.'**
+  String get games_chess_drawTooSoon;
+
+  /// Chess: shown when a draw offer or answer could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not send. Check your connection and try again.'**
+  String get games_chess_drawNotSent;
+
+  /// Chess: shown when the partner moved before the draw offer arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'The board changed, so your draw offer was not sent.'**
+  String get games_chess_drawOfferStale;
+
+  /// Chess: word spelled in tiles on the result screen after a checkmate.
+  ///
+  /// In en, this message translates to:
+  /// **'CHECKMATE'**
+  String get games_chess_resultWordCheckmate;
+
+  /// Chess: word spelled in tiles on the result screen after a resignation.
+  ///
+  /// In en, this message translates to:
+  /// **'RESIGNED'**
+  String get games_chess_resultWordResigned;
+
+  /// Chess: word spelled in tiles on the result screen after a stalemate.
+  ///
+  /// In en, this message translates to:
+  /// **'STALEMATE'**
+  String get games_chess_resultWordStalemate;
+
+  /// Chess: word spelled in tiles on the result screen after a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'DRAW'**
+  String get games_chess_resultWordDraw;
+
+  /// Chess: word spelled in tiles on the result screen for a game whose ending is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'OVER'**
+  String get games_chess_resultWordOver;
+
+  /// Chess: result headline for a checkmate with no winner named.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate.'**
+  String get games_chess_resultCheckmate;
+
+  /// Chess: result headline when the viewer won by checkmate.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate. You won.'**
+  String get games_chess_resultCheckmateWon;
+
+  /// Chess: result headline when the partner won by checkmate.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate. {name} won.'**
+  String games_chess_resultCheckmateLost(String name);
+
+  /// Chess: result headline when the partner resigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} resigned, so you won.'**
+  String games_chess_resultResignedWon(String name);
+
+  /// Chess: result headline when the viewer resigned; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'You resigned, so {name} won.'**
+  String games_chess_resultResignedLost(String name);
+
+  /// Chess: result headline for a stalemate when it is the viewer's turn.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a draw by stalemate: you have no move you are allowed to make, and you are not in check.'**
+  String get games_chess_resultStalemateMine;
+
+  /// Chess: result headline for a stalemate when it is the partner's turn.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a draw by stalemate: {name} has no move they are allowed to make, and is not in check.'**
+  String games_chess_resultStalemateTheirs(String name);
+
+  /// Chess: result headline for a draw by agreement.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed a draw.'**
+  String get games_chess_resultAgreed;
+
+  /// Chess: result headline for a draw by repetition.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a draw, because the same position came up three times.'**
+  String get games_chess_resultRepetition;
+
+  /// Chess: result headline for a draw by the 75-move rule.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a draw, because 75 moves each went by with no capture and no pawn move.'**
+  String get games_chess_result75;
+
+  /// Chess: result headline for a draw because neither side can give checkmate.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a draw, because neither of you has enough pieces left to give checkmate.'**
+  String get games_chess_resultInsufficient;
+
+  /// Chess: result headline for a finished game whose ending this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of chess is over.'**
+  String get games_chess_resultOver;
+
+  /// Chess: line under the final position on the result screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The game took {moves, plural, =1{1 move} other{{moves} moves}}.'**
+  String games_chess_movesPlayed(int moves);
+
+  /// Chess: button that ends a game before both players moved.
+  ///
+  /// In en, this message translates to:
+  /// **'End game'**
+  String get games_chess_endGame;
+
+  /// Chess: title of the question before ending a game.
+  ///
+  /// In en, this message translates to:
+  /// **'End this game?'**
+  String get games_chess_endGameTitle;
+
+  /// Chess: what ending a game before two moves means.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not both made a move yet, so this game will end with no result.'**
+  String get games_chess_endGameBody;
+
+  /// Chess: button that resigns the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign'**
+  String get games_chess_resign;
+
+  /// Chess: title of the question before resigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign this game?'**
+  String get games_chess_resignTitle;
+
+  /// Chess: what resigning means; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'If you resign, {name} wins the game.'**
+  String games_chess_resignBody(String name);
+
+  /// Chess: button that cancels leaving the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get games_chess_keepPlaying;
+
+  /// Chess: shown when ending or resigning could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not send. Check your connection and try again.'**
+  String get games_chess_leaveFailed;
+
+  /// Chess: invitation line when the viewer plays White.
+  ///
+  /// In en, this message translates to:
+  /// **'You play White and move first'**
+  String get games_chess_inviteYouAreWhite;
+
+  /// Chess: invitation line when the partner plays White; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} plays White and moves first'**
+  String games_chess_inviteYouAreBlack(String name);
+
+  /// Chess: invitation line saying the game has no clock.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock'**
+  String get games_chess_inviteNoClock;
+
+  /// Chess: invitation line saying the board shows where each piece can go.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows where each piece can go'**
+  String get games_chess_inviteShowsMoves;
+
+  /// Chess: heading after the viewer sent an invitation; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to join'**
+  String games_chess_inviteSentHeading(String name);
+
+  /// Chess: heading of an invitation received; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to play chess with you'**
+  String games_chess_inviteHeading(String name);
+
+  /// Chess: tip on the invitation screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New to chess? Touch any piece and the board shows where it can go.'**
+  String get games_chess_inviteNote;
+
+  /// Chess: status pill on the invitation screen of the player who was invited.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_chess_inviteWaitingForYou;
+
+  /// Chess: button that turns down an invitation for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get games_chess_notNow;
+
+  /// Chess: button that cancels the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_chess_cancelInvitation;
+
+  /// Chess: shown when joining a game failed.
+  ///
+  /// In en, this message translates to:
+  /// **'You could not join. Try again.'**
+  String get games_chess_joinFailed;
+
+  /// Chess: how a pawn moves.
+  ///
+  /// In en, this message translates to:
+  /// **'A pawn moves one square straight ahead, or two on its first move, and it captures one square diagonally.'**
+  String get games_chess_shapePawn;
+
+  /// Chess: how a knight moves.
+  ///
+  /// In en, this message translates to:
+  /// **'A knight moves in an L: two squares one way, then one square to the side.'**
+  String get games_chess_shapeKnight;
+
+  /// Chess: how a bishop moves.
+  ///
+  /// In en, this message translates to:
+  /// **'A bishop moves diagonally, as far as the way is clear.'**
+  String get games_chess_shapeBishop;
+
+  /// Chess: how a rook moves.
+  ///
+  /// In en, this message translates to:
+  /// **'A rook moves in a straight line, along a row or a column, as far as the way is clear.'**
+  String get games_chess_shapeRook;
+
+  /// Chess: how a queen moves.
+  ///
+  /// In en, this message translates to:
+  /// **'A queen moves in a straight line or diagonally, as far as the way is clear.'**
+  String get games_chess_shapeQueen;
+
+  /// Chess: how a king moves.
+  ///
+  /// In en, this message translates to:
+  /// **'A king moves one square in any direction.'**
+  String get games_chess_shapeKing;
+
+  /// Chess: why a touched move is not allowed: another piece is in the way.
+  ///
+  /// In en, this message translates to:
+  /// **'Another piece is in the way, and only a knight can jump over pieces.'**
+  String get games_chess_refusalBlocked;
+
+  /// Chess: why a pawn cannot move straight onto a piece.
+  ///
+  /// In en, this message translates to:
+  /// **'A pawn cannot move straight onto another piece. It captures one square diagonally.'**
+  String get games_chess_refusalPawnStraightCapture;
+
+  /// Chess: why a pawn cannot move diagonally to an empty square.
+  ///
+  /// In en, this message translates to:
+  /// **'A pawn moves diagonally only when it captures a piece there.'**
+  String get games_chess_refusalPawnDiagonalNeedsCapture;
+
+  /// Chess: why a pawn cannot move two squares.
+  ///
+  /// In en, this message translates to:
+  /// **'A pawn can move two squares only on its first move.'**
+  String get games_chess_refusalPawnDoubleStep;
+
+  /// Chess: why a move that exposes the king is not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'That would leave your king in check.'**
+  String get games_chess_refusalLeavesKingInCheck;
+
+  /// Chess: why the king cannot move to an attacked square.
+  ///
+  /// In en, this message translates to:
+  /// **'Your king cannot move onto a square that is attacked.'**
+  String get games_chess_refusalKingIntoCheck;
+
+  /// Chess: why a move is refused while the king is in check.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in check, so your move has to get your king out of it.'**
+  String get games_chess_refusalMustAnswerCheck;
+
+  /// Chess: why castling on that side is no longer possible.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot castle on that side any more, because your king has moved, or that rook has moved or been taken.'**
+  String get games_chess_refusalCastleNoRight;
+
+  /// Chess: why castling is refused while in check.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot castle while your king is in check.'**
+  String get games_chess_refusalCastleOutOfCheck;
+
+  /// Chess: why castling is refused when pieces are between king and rook.
+  ///
+  /// In en, this message translates to:
+  /// **'You can castle only when the squares between your king and your rook are empty.'**
+  String get games_chess_refusalCastleBlocked;
+
+  /// Chess: why castling is refused through an attacked square.
+  ///
+  /// In en, this message translates to:
+  /// **'Your king cannot castle through or onto a square that is attacked.'**
+  String get games_chess_refusalCastleThroughCheck;
+
+  /// Chess: shown when a touched piece has no move while the king is in check.
+  ///
+  /// In en, this message translates to:
+  /// **'This {piece} cannot get your king out of check.'**
+  String games_chess_nowhereInCheck(String piece);
+
+  /// Chess: shown when a touched piece has no move.
+  ///
+  /// In en, this message translates to:
+  /// **'This {piece} has nowhere to go right now.'**
+  String games_chess_nowhereToGo(String piece);
+
+  /// Chess: shown when the viewer touches one of the partner's pieces; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'That piece is {name}\'s.'**
+  String games_chess_partnersPiece(String name);
+
+  /// Chess: setting that marks the squares a touched piece can move to.
+  ///
+  /// In en, this message translates to:
+  /// **'Show where pieces can go'**
+  String get games_chess_showMoves;
+
+  /// Chess: explains the Show where pieces can go setting.
+  ///
+  /// In en, this message translates to:
+  /// **'When you touch one of your pieces, the board marks every square it can move to.'**
+  String get games_chess_showMovesBody;
+
+  /// Chess: title of the sheet that explains each piece.
+  ///
+  /// In en, this message translates to:
+  /// **'How the pieces move'**
+  String get games_chess_piecesTitle;
+
+  /// Chess: heading on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get games_chess_entryCheckTitle;
+
+  /// Chess: explains check on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your king is attacked. Your next move has to end the attack.'**
+  String get games_chess_entryCheckBody;
+
+  /// Chess: heading on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate'**
+  String get games_chess_entryCheckmateTitle;
+
+  /// Chess: explains checkmate on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The king is attacked and no move can save it. The game is over.'**
+  String get games_chess_entryCheckmateBody;
+
+  /// Chess: heading on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Castling'**
+  String get games_chess_entryCastlingTitle;
+
+  /// Chess: explains castling on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Once in a game your king can move two squares towards a rook, and the rook jumps over it. Neither may have moved, the squares between must be empty, and the king may not be in check or cross an attacked square.'**
+  String get games_chess_entryCastlingBody;
+
+  /// Chess: heading on the pieces sheet for the en passant capture.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking in passing'**
+  String get games_chess_entryPassingTitle;
+
+  /// Chess: explains the en passant capture on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'When a pawn moves two squares and lands beside your pawn, you may take it on your very next move as if it had moved one. The board rings the empty square your pawn moves to, and the pawn beside it is taken.'**
+  String get games_chess_entryPassingBody;
+
+  /// Chess: heading on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion'**
+  String get games_chess_entryPromotionTitle;
+
+  /// Chess: explains promotion on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A pawn that reaches the last row becomes a queen, a rook, a bishop or a knight. You choose.'**
+  String get games_chess_entryPromotionBody;
+
+  /// Chess: heading on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draws'**
+  String get games_chess_entryDrawsTitle;
+
+  /// Chess: explains the ways a game is drawn on the pieces sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The game is a draw when the player to move has no move and is not in check, when the same position comes up three times, when 75 moves each pass with no capture and no pawn move, when neither side can give checkmate, or when you both agree.'**
+  String get games_chess_entryDrawsBody;
+
+  /// Chess: first tutorial step when the viewer plays White.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the board from your side. You play White, so you move first.'**
+  String get games_chess_coachSideWhite;
+
+  /// Chess: first tutorial step when the viewer plays Black; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the board from your side. You play Black, so {name} moves first.'**
+  String games_chess_coachSideBlack(String name);
+
+  /// Chess: second tutorial step.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch one of your pieces to see where it can go. A dot is a free square, and a ring is a piece you can take.'**
+  String get games_chess_coachTouch;
+
+  /// Chess: third tutorial step.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch a marked square to move there. If a move is not allowed, the game tells you why.'**
+  String get games_chess_coachWhy;
+
+  /// Chess: fourth tutorial step, pointing at the help button.
+  ///
+  /// In en, this message translates to:
+  /// **'This button shows how each piece moves, whenever you want it.'**
+  String get games_chess_coachHelp;
+
+  /// Chess: sentence describing the viewer's castling move on the king's side.
+  ///
+  /// In en, this message translates to:
+  /// **'You castled on the king\'s side.'**
+  String get games_chess_castledKingMine;
+
+  /// Chess: sentence describing the viewer's castling move on the queen's side.
+  ///
+  /// In en, this message translates to:
+  /// **'You castled on the queen\'s side.'**
+  String get games_chess_castledQueenMine;
+
+  /// Chess: sentence describing the partner's castling move on the king's side; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} castled on the king\'s side.'**
+  String games_chess_castledKingTheirs(String name);
+
+  /// Chess: sentence describing the partner's castling move on the queen's side.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} castled on the queen\'s side.'**
+  String games_chess_castledQueenTheirs(String name);
+
+  /// Chess: sentence for the viewer's pawn taking a piece and becoming another piece; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pawn took {name}\'s {captured} on {square} and became a {promotion}.'**
+  String games_chess_promoCaptureMine(String name, String captured, String square, String promotion);
+
+  /// Chess: sentence for the partner's pawn taking a piece and becoming another piece; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s pawn took your {captured} on {square} and became a {promotion}.'**
+  String games_chess_promoCaptureTheirs(String name, String captured, String square, String promotion);
+
+  /// Chess: sentence for the viewer's pawn being promoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pawn reached the last row and became a {promotion}.'**
+  String games_chess_promoMine(String promotion);
+
+  /// Chess: sentence for the partner's pawn being promoted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s pawn reached the last row and became a {promotion}.'**
+  String games_chess_promoTheirs(String name, String promotion);
+
+  /// Chess: sentence for the viewer's pawn taking in passing; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pawn took {name}\'s pawn in passing.'**
+  String games_chess_passingMine(String name);
+
+  /// Chess: sentence for the partner's pawn taking in passing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s pawn took your pawn in passing.'**
+  String games_chess_passingTheirs(String name);
+
+  /// Chess: sentence for the viewer's piece taking a piece; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {piece} took {name}\'s {captured} on {square}.'**
+  String games_chess_tookMine(String piece, String name, String captured, String square);
+
+  /// Chess: sentence for the partner's piece taking a piece; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {piece} took your {captured} on {square}.'**
+  String games_chess_tookTheirs(String name, String piece, String captured, String square);
+
+  /// Chess: sentence for the viewer's plain move.
+  ///
+  /// In en, this message translates to:
+  /// **'You moved a {piece} to {square}.'**
+  String games_chess_movedMine(String piece, String square);
+
+  /// Chess: sentence for the partner's plain move.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved a {piece} to {square}.'**
+  String games_chess_movedTheirs(String name, String piece, String square);
+
+  /// Chess: a move in a few words for the move list's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'castles on the king\'s side'**
+  String get games_chess_wordsCastleKing;
+
+  /// Chess: a move in a few words for the move list's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'castles on the queen\'s side'**
+  String get games_chess_wordsCastleQueen;
+
+  /// Chess: a move in a few words for the move list's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'pawn takes pawn in passing'**
+  String get games_chess_wordsPassing;
+
+  /// Chess: a move in a few words, such as knight to f3.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} to {square}'**
+  String games_chess_wordsMove(String piece, String square);
+
+  /// Chess: a promotion move in a few words.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} to {square} and becomes a {promotion}'**
+  String games_chess_wordsMovePromo(String piece, String square, String promotion);
+
+  /// Chess: a capture in a few words, such as pawn takes pawn on d5.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} takes {captured} on {square}'**
+  String games_chess_wordsTakes(String piece, String captured, String square);
+
+  /// Chess: a capture with promotion in a few words.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} takes {captured} on {square} and becomes a {promotion}'**
+  String games_chess_wordsTakesPromo(String piece, String captured, String square, String promotion);
+
+  /// Chess: adds that a move gives check to its few words.
+  ///
+  /// In en, this message translates to:
+  /// **'{words}, check'**
+  String games_chess_wordsCheck(String words);
+
+  /// Chess: button that opens the move list.
+  ///
+  /// In en, this message translates to:
+  /// **'See the moves'**
+  String get games_chess_seeMoves;
+
+  /// Chess: legend under the move list's header explaining the move letters. The letters are chess notation and may need the language's own piece letters.
+  ///
+  /// In en, this message translates to:
+  /// **'Each move names the piece and the square it went to. K is the king, Q the queen, R a rook, B a bishop and N a knight, and a pawn has no letter. An x means it took a piece, + means check, # means checkmate, =Q means a pawn became a queen, and O-O means castling.'**
+  String get games_chess_movesKey;
+
+  /// Chess: title of the move list.
+  ///
+  /// In en, this message translates to:
+  /// **'The moves so far'**
+  String get games_chess_movesTitle;
+
+  /// Chess: shown in the move list before the first move.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has moved yet.'**
+  String get games_chess_noMovesYet;
+
+  /// Chess: move list header when the viewer plays White.
+  ///
+  /// In en, this message translates to:
+  /// **'You play White.'**
+  String get games_chess_whiteIsMine;
+
+  /// Chess: move list header when the partner plays White.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} plays White.'**
+  String games_chess_whiteIsTheirs(String name);
+
+  /// Chess: screen reader label of a move list row where only White has moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {number}. White: {white}.'**
+  String games_chess_moveRowWhite(int number, String white);
+
+  /// Chess: screen reader label of a move list row where both have moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {number}. White: {white}. Black: {black}.'**
+  String games_chess_moveRowBoth(int number, String white, String black);
+
+  /// Chess: said after the move list row that holds the newest move.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the newest move.'**
+  String get games_chess_newestMove;
+
+  /// Pool: the white ball that is struck, written in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the cue ball'**
+  String get games_pool_ballCue;
+
+  /// Pool: a numbered ball, written in lower case inside a sentence; {id} is its number 1 to 15.
+  ///
+  /// In en, this message translates to:
+  /// **'the {id} ball'**
+  String games_pool_ballNumbered(int id);
+
+  /// Pool: the bottom left pocket of the table, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the bottom left pocket'**
+  String get games_pool_pocket_bottomLeft;
+
+  /// Pool: the bottom right pocket of the table, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the bottom right pocket'**
+  String get games_pool_pocket_bottomRight;
+
+  /// Pool: the middle left pocket of the table, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the middle left pocket'**
+  String get games_pool_pocket_middleLeft;
+
+  /// Pool: the middle right pocket of the table, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the middle right pocket'**
+  String get games_pool_pocket_middleRight;
+
+  /// Pool: the top left pocket of the table, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the top left pocket'**
+  String get games_pool_pocket_topLeft;
+
+  /// Pool: the top right pocket of the table, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the top right pocket'**
+  String get games_pool_pocket_topRight;
+
+  /// Pool: a pocket that is not one of the six named, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'a pocket'**
+  String get games_pool_pocket_other;
+
+  /// Pool: the balls numbered 1 to 7, in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'solids'**
+  String get games_pool_group_solids;
+
+  /// Pool: the balls numbered 9 to 15, in lower case inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'stripes'**
+  String get games_pool_group_stripes;
+
+  /// Pool: the solids mark on the status row.
+  ///
+  /// In en, this message translates to:
+  /// **'Solids'**
+  String get games_pool_groupTitle_solids;
+
+  /// Pool: the stripes mark on the status row.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripes'**
+  String get games_pool_groupTitle_stripes;
+
+  /// Pool: the word You as the start of a sentence about the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_pool_you;
+
+  /// Pool: status line when it is the viewer's shot.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s your shot.'**
+  String get games_pool_yourShot;
+
+  /// Pool: status line when it is the partner's shot; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s {name}\'s shot.'**
+  String games_pool_theirShot(String name);
+
+  /// Pool: instruction when the viewer has the cue ball in hand after a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the cue ball in hand, so place it anywhere on the table.'**
+  String get games_pool_placeCueBall;
+
+  /// Pool: instruction before the first shot of the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the cue ball behind the line, then take the break.'**
+  String get games_pool_placeForBreak;
+
+  /// Pool: why the cue ball cannot be put down where it is held: off the table.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball has to go on the table, inside the cushions.'**
+  String get games_pool_placementOff;
+
+  /// Pool: why the cue ball cannot be put down where it is held: in a pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball cannot go down in a pocket.'**
+  String get games_pool_placementPocket;
+
+  /// Pool: why the cue ball cannot be put down where it is held: on another ball.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball cannot go down on top of another ball.'**
+  String get games_pool_placementBall;
+
+  /// Pool: why the cue ball cannot be put down where it is held: not behind the break line.
+  ///
+  /// In en, this message translates to:
+  /// **'On the break, the cue ball has to go behind the line.'**
+  String get games_pool_placementHead;
+
+  /// Pool: why the cue ball cannot be put down where it is held: any other reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball cannot go down there.'**
+  String get games_pool_placementOther;
+
+  /// Pool: instruction when the viewer must call a pocket for the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the 8 ball, so tap the pocket you will put it in before you shoot.'**
+  String get games_pool_callThePocket;
+
+  /// Pool: confirms the pocket the viewer called; {pocket} is a pocket name such as the top left pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'You called {pocket} for the 8 ball.'**
+  String games_pool_calledPocket(String pocket);
+
+  /// Pool: rule shown when the first ball the cue ball would touch is the 8 ball on an open table.
+  ///
+  /// In en, this message translates to:
+  /// **'While the table is open, the cue ball may not touch the 8 ball first.'**
+  String get games_pool_refusalEightOnOpenTable;
+
+  /// Pool: rule shown when the first ball the cue ball would touch is not one of the viewer's balls.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball has to touch one of your own balls first.'**
+  String get games_pool_refusalNotMyGroup;
+
+  /// Pool: rule shown when the viewer is on the 8 ball and aims at another ball.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the 8 ball, so the cue ball has to touch it first.'**
+  String get games_pool_refusalNotTheEight;
+
+  /// Pool: shown when the cue ball lies between the cue ball and the ball chosen to aim at.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball is in the way.'**
+  String get games_pool_inTheWayCue;
+
+  /// Pool: shown when another ball lies between the cue ball and the ball chosen; {id} is that ball's number.
+  ///
+  /// In en, this message translates to:
+  /// **'The {id} ball is in the way.'**
+  String games_pool_inTheWayNumbered(int id);
+
+  /// Pool: shown when the chosen ball cannot be hit that thinly from the cue ball's place.
+  ///
+  /// In en, this message translates to:
+  /// **'That cut is too thin to make from where the cue ball is.'**
+  String get games_pool_cutTooThin;
+
+  /// Pool: what the break did when no ball was pocketed; {who} is You or the partner's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} broke, and no ball went into a pocket.'**
+  String games_pool_shotBreakNone(String who);
+
+  /// Pool: what a shot did when no ball was pocketed; {who} is You or the partner's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} missed.'**
+  String games_pool_shotMissed(String who);
+
+  /// Pool: what the break did when balls were pocketed; {balls} is a spoken list such as the 3 ball and the 9 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} broke and pocketed {balls}.'**
+  String games_pool_shotBrokePocketed(String who, String balls);
+
+  /// Pool: what a shot did when balls were pocketed; {balls} is a spoken list.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} pocketed {balls}.'**
+  String games_pool_shotPocketed(String who, String balls);
+
+  /// Pool: after a shot, a pocketed ball turns out to belong to the partner; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{balls} is {name}\'s.'**
+  String games_pool_shotOtherOneMine(String balls, String name);
+
+  /// Pool: after a shot, several pocketed balls turn out to belong to the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{balls} are {name}\'s.'**
+  String games_pool_shotOtherManyMine(String balls, String name);
+
+  /// Pool: after the partner's shot, a pocketed ball turns out to belong to the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'{balls} is yours.'**
+  String games_pool_shotOtherOneYours(String balls);
+
+  /// Pool: after the partner's shot, several pocketed balls turn out to belong to the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'{balls} are yours.'**
+  String games_pool_shotOtherManyYours(String balls);
+
+  /// Pool: foul explanation: the cue ball touched nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball did not touch any ball.'**
+  String get games_pool_foulNoContact;
+
+  /// Pool: foul explanation for the partner's shot when they were on the 8 ball; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the 8 ball, so the cue ball has to touch it first.'**
+  String games_pool_foulWrongEightTheirs(String name);
+
+  /// Pool: foul explanation for the partner's shot when the cue ball touched a wrong ball first; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball has to touch one of {name}\'s own balls first.'**
+  String games_pool_foulWrongGroupTheirs(String name);
+
+  /// Pool: foul explanation: nothing reached a pocket or cushion after the first touch.
+  ///
+  /// In en, this message translates to:
+  /// **'After the cue ball touched a ball, no ball went into a pocket or reached a cushion.'**
+  String get games_pool_foulNoRail;
+
+  /// Pool: foul explanation: the cue ball was pocketed.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball went into a pocket.'**
+  String get games_pool_foulScratch;
+
+  /// Pool: foul explanation: the break was too soft.
+  ///
+  /// In en, this message translates to:
+  /// **'On the break, a ball has to go into a pocket or four balls have to reach a cushion.'**
+  String get games_pool_foulSoftBreak;
+
+  /// Pool: foul explanation when the kind of foul is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'That shot was a foul.'**
+  String get games_pool_foulOther;
+
+  /// Pool: after the break, the 8 ball was pocketed and is put back.
+  ///
+  /// In en, this message translates to:
+  /// **'The 8 ball went in on the break, so it is back on its spot.'**
+  String get games_pool_eightSpotted;
+
+  /// Pool: groups were decided; {mine} and {theirs} are solids or stripes, {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'You are {mine}, and {name} is {theirs}.'**
+  String games_pool_assignedMine(String mine, String name, String theirs);
+
+  /// Pool: groups were decided after the partner's shot; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is {theirs}, and you are {mine}.'**
+  String games_pool_assignedTheirs(String name, String theirs, String mine);
+
+  /// Pool: after the viewer's foul, the partner has the cue ball in hand; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has the cue ball in hand, so they can place it anywhere.'**
+  String games_pool_ballInHandTheirs(String name);
+
+  /// Pool: after the partner's foul, the viewer has the cue ball in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the cue ball in hand, so you can place it anywhere.'**
+  String get games_pool_ballInHandYours;
+
+  /// Pool: the viewer shoots again.
+  ///
+  /// In en, this message translates to:
+  /// **'You go again.'**
+  String get games_pool_goAgainMine;
+
+  /// Pool: the partner shoots again; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} goes again.'**
+  String games_pool_goAgainTheirs(String name);
+
+  /// Pool: the viewer's balls are all gone, so the viewer is on the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the 8 ball now.'**
+  String get games_pool_onEightMine;
+
+  /// Pool: the partner's balls are all gone, so the partner is on the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the 8 ball now.'**
+  String games_pool_onEightTheirs(String name);
+
+  /// Pool: over a replay of the viewer's only shot.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your shot.'**
+  String get games_pool_replaySingleMine;
+
+  /// Pool: over a replay of the partner's only shot; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'This is {name}\'s shot.'**
+  String games_pool_replaySingleTheirs(String name);
+
+  /// Pool: over a replay of one of the viewer's several shots.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your shot number {index} of {total}.'**
+  String games_pool_replayNumberMine(int index, int total);
+
+  /// Pool: over a replay of one of the partner's several shots.
+  ///
+  /// In en, this message translates to:
+  /// **'This is {name}\'s shot number {index} of {total}.'**
+  String games_pool_replayNumberTheirs(String name, int index, int total);
+
+  /// Pool: screen reader label of the Skip button over a replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the table as it is now'**
+  String get games_pool_skipLabel;
+
+  /// Pool: button that explains why a shot was a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get games_pool_why;
+
+  /// Pool: screen reader label of the Why? button.
+  ///
+  /// In en, this message translates to:
+  /// **'Why was that a foul?'**
+  String get games_pool_whyLabel;
+
+  /// Pool: screen reader description of the table before the game starts.
+  ///
+  /// In en, this message translates to:
+  /// **'The game has not started yet.'**
+  String get games_pool_tableNotStarted;
+
+  /// Pool: screen reader description of the table after the game.
+  ///
+  /// In en, this message translates to:
+  /// **'The game is over.'**
+  String get games_pool_tableOver;
+
+  /// Pool: screen reader description of the table when the viewer shoots with the cue ball in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s your shot, and you have the cue ball in hand.'**
+  String get games_pool_tableYourShotInHand;
+
+  /// Pool: screen reader description of the table before the break.
+  ///
+  /// In en, this message translates to:
+  /// **'The balls are racked for the break, and {count, plural, =1{1 ball is} other{{count} balls are}} on the table.'**
+  String games_pool_tableBreak(int count);
+
+  /// Pool: screen reader description of an open table.
+  ///
+  /// In en, this message translates to:
+  /// **'The table is open, so nobody has solids or stripes yet. {count, plural, =1{1 ball is} other{{count} balls are}} on the table besides the cue ball.'**
+  String games_pool_tableOpen(int count);
+
+  /// Pool: screen reader description when the viewer has no balls left.
+  ///
+  /// In en, this message translates to:
+  /// **'None of your balls are left, so you are on the 8 ball.'**
+  String get games_pool_tableNoneLeft;
+
+  /// Pool: screen reader description of the viewer's remaining balls; {balls} lists their numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 of your balls is left} other{{count} of your balls are left}}: {balls}.'**
+  String games_pool_tableMyLeft(int count, String balls);
+
+  /// Pool: screen reader description when the partner has no balls left; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has none left, so they are on the 8 ball.'**
+  String games_pool_tableTheirNone(String name);
+
+  /// Pool: screen reader description of how many balls the partner has left.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has {count} left.'**
+  String games_pool_tableTheirLeft(String name, int count);
+
+  /// Pool: how the game was won by the viewer: the 8 ball in the called pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball in the pocket you called.'**
+  String get games_pool_resultEightBallWon;
+
+  /// Pool: how the game was lost: the partner pocketed the 8 ball in the called pocket; {them} starts the sentence, {name} is in the middle.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball in the pocket they called, so {name} wins.'**
+  String games_pool_resultEightBallLost(String them, String name);
+
+  /// Pool: the viewer won because the partner pocketed the 8 ball too early.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball before clearing their own balls, so you win.'**
+  String games_pool_resultEightEarlyWon(String them);
+
+  /// Pool: the viewer lost by pocketing the 8 ball too early.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball before clearing your own balls, so {name} wins.'**
+  String games_pool_resultEightEarlyLost(String name);
+
+  /// Pool: the viewer won because the partner pocketed the 8 ball in the wrong pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball in a pocket they had not called, so you win.'**
+  String games_pool_resultWrongPocketWon(String them);
+
+  /// Pool: the viewer lost by pocketing the 8 ball in the wrong pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball in a pocket you had not called, so {name} wins.'**
+  String games_pool_resultWrongPocketLost(String name);
+
+  /// Pool: the viewer won because the partner pocketed the 8 ball on a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball on a foul, so you win.'**
+  String games_pool_resultEightFoulWon(String them);
+
+  /// Pool: the viewer lost by pocketing the 8 ball on a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball on a foul, so {name} wins.'**
+  String games_pool_resultEightFoulLost(String name);
+
+  /// Pool: the viewer won because the partner resigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} resigned, so you win.'**
+  String games_pool_resultResignedWon(String them);
+
+  /// Pool: the viewer lost by resigning.
+  ///
+  /// In en, this message translates to:
+  /// **'You resigned, so {name} wins.'**
+  String games_pool_resultResignedLost(String name);
+
+  /// Pool: the game was drawn after 200 shots.
+  ///
+  /// In en, this message translates to:
+  /// **'After 200 shots with no winner, the game is a draw.'**
+  String get games_pool_resultShotLimit;
+
+  /// Pool: the viewer won, reason not known.
+  ///
+  /// In en, this message translates to:
+  /// **'You won this game of pool.'**
+  String get games_pool_resultWonOther;
+
+  /// Pool: the partner won, reason not known.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} won this game of pool.'**
+  String games_pool_resultLostOther(String them);
+
+  /// Pool: word spelled in tiles on the result after the 8 ball was pocketed correctly.
+  ///
+  /// In en, this message translates to:
+  /// **'EIGHT BALL'**
+  String get games_pool_resultWordEightBall;
+
+  /// Pool: word spelled in tiles on the result after the 8 ball was pocketed too early.
+  ///
+  /// In en, this message translates to:
+  /// **'TOO EARLY'**
+  String get games_pool_resultWordTooEarly;
+
+  /// Pool: word spelled in tiles on the result after the 8 ball went in the wrong pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'WRONG POCKET'**
+  String get games_pool_resultWordWrongPocket;
+
+  /// Pool: word spelled in tiles on the result after the 8 ball was pocketed on a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'FOUL'**
+  String get games_pool_resultWordFoul;
+
+  /// Pool: word spelled in tiles on the result after a resignation.
+  ///
+  /// In en, this message translates to:
+  /// **'RESIGNED'**
+  String get games_pool_resultWordResigned;
+
+  /// Pool: word spelled in tiles on the result after a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'DRAW'**
+  String get games_pool_resultWordDraw;
+
+  /// Pool: word spelled in tiles on the result for a game whose ending is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'OVER'**
+  String get games_pool_resultWordOver;
+
+  /// Pool: line under the final table on the result screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The game took {shots, plural, =1{1 shot} other{{shots} shots}}.'**
+  String games_pool_shotsPlayed(int shots);
+
+  /// Pool: shown when the opened game does not exist or cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of pool could not be found.'**
+  String get games_pool_notFoundTitle;
+
+  /// Pool: title of a game that ended before any shot.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of pool ended before anyone shot.'**
+  String get games_pool_endedUnplayedTitle;
+
+  /// Pool: line under the title of a game that ended before any shot.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new one from Pool whenever you like.'**
+  String get games_pool_endedUnplayedBody;
+
+  /// Pool: title of a game that was ended after some shots, with no result.
+  ///
+  /// In en, this message translates to:
+  /// **'This game of pool ended before it was finished.'**
+  String get games_pool_endedTitle;
+
+  /// Pool: line under the title of a game that was ended after some shots.
+  ///
+  /// In en, this message translates to:
+  /// **'This game ended after {shots, plural, =1{1 shot} other{{shots} shots}}, with no winner.'**
+  String games_pool_endedBody(int shots);
+
+  /// Pool: line under the title of a game that lapsed because nobody shot for 14 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody shot for 14 days, so this game ended after {shots, plural, =1{1 shot} other{{shots} shots}}, with no winner.'**
+  String games_pool_endedBodyLapsed(int shots);
+
+  /// Pool: caption under the Join button on the landing page; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a game'**
+  String games_pool_captionInvited(String name);
+
+  /// Pool: caption under the button on the landing page after the viewer sent an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get games_pool_captionInvitationSent;
+
+  /// Pool: row on the landing page that opens the last finished game.
+  ///
+  /// In en, this message translates to:
+  /// **'See the last game'**
+  String get games_pool_seeLastGame;
+
+  /// Pool: row on the landing page that opens the list of past games, and that list's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get games_pool_pastGames;
+
+  /// Pool: shown when too many games were started in a short time.
+  ///
+  /// In en, this message translates to:
+  /// **'That is enough new games for now. Try again in a little while.'**
+  String get games_pool_tooManyGames;
+
+  /// Pool: chat card line for a game that ended in a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get games_pool_cardDraw;
+
+  /// Pool: shown in Past games when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished games yet.'**
+  String get games_pool_pastGamesEmpty;
+
+  /// Pool: shown in Past games when the list could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games could not be loaded.'**
+  String get games_pool_pastGamesFailed;
+
+  /// Pool: Past games row for a drawn game.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw after 200 shots'**
+  String get games_pool_pastDraw;
+
+  /// Pool: Past games row when the viewer won with the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball and won'**
+  String get games_pool_pastEightBallWon;
+
+  /// Pool: Past games row when the partner won with the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball and won'**
+  String games_pool_pastEightBallLost(String them);
+
+  /// Pool: Past games row when the partner pocketed the 8 ball too early.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball too early, so you won'**
+  String games_pool_pastEightEarlyWon(String them);
+
+  /// Pool: Past games row when the viewer pocketed the 8 ball too early.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball too early, so {name} won'**
+  String games_pool_pastEightEarlyLost(String name);
+
+  /// Pool: Past games row when the partner used the wrong pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball in the wrong pocket, so you won'**
+  String games_pool_pastWrongPocketWon(String them);
+
+  /// Pool: Past games row when the viewer used the wrong pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball in the wrong pocket, so {name} won'**
+  String games_pool_pastWrongPocketLost(String name);
+
+  /// Pool: Past games row when the partner pocketed the 8 ball on a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} pocketed the 8 ball on a foul, so you won'**
+  String games_pool_pastEightFoulWon(String them);
+
+  /// Pool: Past games row when the viewer pocketed the 8 ball on a foul.
+  ///
+  /// In en, this message translates to:
+  /// **'You pocketed the 8 ball on a foul, so {name} won'**
+  String games_pool_pastEightFoulLost(String name);
+
+  /// Pool: Past games row when the partner resigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} resigned'**
+  String games_pool_pastResignedThem(String them);
+
+  /// Pool: Past games row when the viewer resigned.
+  ///
+  /// In en, this message translates to:
+  /// **'You resigned'**
+  String get games_pool_pastResignedYou;
+
+  /// Pool: Past games row when the viewer won, reason not known.
+  ///
+  /// In en, this message translates to:
+  /// **'You won'**
+  String get games_pool_pastWonYou;
+
+  /// Pool: Past games row when the partner won, reason not known.
+  ///
+  /// In en, this message translates to:
+  /// **'{them} won'**
+  String games_pool_pastWonThem(String them);
+
+  /// Pool: screen reader label of a Past games row; {date} is the shown date and {line} how the game ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Game of {date}. {line}.'**
+  String games_pool_pastGameLabel(String date, String line);
+
+  /// Pool: shown when a shot could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shot did not send. Check your connection, then send it again.'**
+  String get games_pool_shotNotSent;
+
+  /// Pool: button that sends the same shot again.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get games_pool_sendAgain;
+
+  /// Pool: shown when the server could not check a shot, so it does not count.
+  ///
+  /// In en, this message translates to:
+  /// **'That shot didn\'t count, because the game could not check it, so you can take it again.'**
+  String get games_pool_shotNotChecked;
+
+  /// Pool: heading of an invitation received; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to play pool with you'**
+  String games_pool_inviteHeading(String name);
+
+  /// Pool: heading after the viewer sent an invitation; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to join'**
+  String games_pool_inviteSentHeading(String name);
+
+  /// Pool: invitation line when the viewer breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'You take the first shot, the break.'**
+  String get games_pool_inviteYouBreak;
+
+  /// Pool: invitation line when the partner breaks; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} takes the first shot, the break.'**
+  String games_pool_inviteTheyBreak(String name);
+
+  /// Pool: invitation line saying the game has no clock.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock, so shoot whenever you have a minute.'**
+  String get games_pool_inviteNoClock;
+
+  /// Pool: tip on the invitation screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New to pool? The aim line shows where the balls will go before you shoot.'**
+  String get games_pool_inviteNote;
+
+  /// Pool: status pill on the invitation screen of the player who was invited.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_pool_inviteWaitingForYou;
+
+  /// Pool: button that turns down an invitation for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get games_pool_notNow;
+
+  /// Pool: button that cancels the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_pool_cancelInvitation;
+
+  /// Pool: shown when joining a game failed.
+  ///
+  /// In en, this message translates to:
+  /// **'You could not join. Try again.'**
+  String get games_pool_joinFailed;
+
+  /// Pool: button that ends a game before two shots.
+  ///
+  /// In en, this message translates to:
+  /// **'End game'**
+  String get games_pool_endGame;
+
+  /// Pool: title of the question before ending a game.
+  ///
+  /// In en, this message translates to:
+  /// **'End this game?'**
+  String get games_pool_endGameTitle;
+
+  /// Pool: what ending a game before two shots means.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer than two shots have been taken, so this game will end with no result.'**
+  String get games_pool_endGameBody;
+
+  /// Pool: button that resigns the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign'**
+  String get games_pool_resign;
+
+  /// Pool: title of the question before resigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign this game?'**
+  String get games_pool_resignTitle;
+
+  /// Pool: what resigning means; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'If you resign, {name} wins the game.'**
+  String games_pool_resignBody(String name);
+
+  /// Pool: button that cancels leaving the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get games_pool_keepPlaying;
+
+  /// Pool: shown when ending or resigning could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not send. Check your connection and try again.'**
+  String get games_pool_leaveFailed;
+
+  /// Pool: title of the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules of pool'**
+  String get games_pool_rulesTitle;
+
+  /// Pool: first rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag anywhere on the table to aim, and use the ruler under the table to turn the aim a little at a time.'**
+  String get games_pool_howToPlay1;
+
+  /// Pool: second rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the cue to the right to choose how hard to hit, and let go to shoot. Slide it back to the start to cancel.'**
+  String get games_pool_howToPlay2;
+
+  /// Pool: third rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the cue ball button to choose where the cue strikes the cue ball, which gives it spin.'**
+  String get games_pool_howToPlay3;
+
+  /// Pool: fourth rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner take turns. Pocket all of your balls, solids or stripes, then call a pocket and put the 8 ball in it to win.'**
+  String get games_pool_howToPlay4;
+
+  /// Pool: fifth rule in How to play.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. Shoot whenever you have a minute, and your partner is told when it is their shot.'**
+  String get games_pool_howToPlay5;
+
+  /// Pool: heading of the break rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The break'**
+  String get games_pool_ruleBreakTitle;
+
+  /// Pool: the break rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The game starts with the break. Place the cue ball anywhere behind the line and shoot into the rack. A ball has to go into a pocket, or four balls have to reach a cushion, or the break is a foul. If the 8 ball goes in on the break, it is put back on its spot.'**
+  String get games_pool_ruleBreakBody;
+
+  /// Pool: heading of the open table rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The open table'**
+  String get games_pool_ruleOpenTitle;
+
+  /// Pool: the open table rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'After the break the table is open, so nobody has solids or stripes yet. You may aim at any ball except the 8 ball.'**
+  String get games_pool_ruleOpenBody;
+
+  /// Pool: heading of the groups rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Solids and stripes'**
+  String get games_pool_ruleGroupsTitle;
+
+  /// Pool: the groups rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The first ball pocketed on a shot with no foul decides the groups. If it is a solid, numbered 1 to 7, whoever shot it has the solids, and the other player has the stripes, numbered 9 to 15.'**
+  String get games_pool_ruleGroupsBody;
+
+  /// Pool: heading of the good shot rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A good shot'**
+  String get games_pool_ruleLegalTitle;
+
+  /// Pool: the good shot rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball has to touch one of your own balls first. Then a ball has to go into a pocket, or a ball has to reach a cushion. If one of your own balls goes in, you shoot again.'**
+  String get games_pool_ruleLegalBody;
+
+  /// Pool: heading of the fouls rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fouls'**
+  String get games_pool_ruleFoulsTitle;
+
+  /// Pool: the fouls rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a foul when the cue ball touches no ball, when it touches the wrong ball first, when it goes into a pocket, or when no ball goes into a pocket or reaches a cushion after the first touch.'**
+  String get games_pool_ruleFoulsBody;
+
+  /// Pool: heading of the ball in hand rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in hand'**
+  String get games_pool_ruleInHandTitle;
+
+  /// Pool: the ball in hand rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'After every foul, the other player has the cue ball in hand and can place it anywhere on the table, except on another ball or in a pocket.'**
+  String get games_pool_ruleInHandBody;
+
+  /// Pool: heading of the 8 ball rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The 8 ball and its pocket'**
+  String get games_pool_ruleEightTitle;
+
+  /// Pool: the 8 ball rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'When all your balls are gone, you are on the 8 ball. Tap the pocket you will put it in, then shoot. The cue ball has to touch the 8 ball first.'**
+  String get games_pool_ruleEightBody;
+
+  /// Pool: heading of the game end rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'How a game ends'**
+  String get games_pool_ruleEndTitle;
+
+  /// Pool: the game end rule on the rules sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'You win by pocketing the 8 ball in the pocket you called. You lose if you pocket it before your own balls are gone, in a pocket you did not call, or on a foul. If nobody has won after 200 shots, the game is a draw, and after the first two shots either of you can resign.'**
+  String get games_pool_ruleEndBody;
+
+  /// Pool: first tutorial step when it is the viewer's shot.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the table, and it is your shot.'**
+  String get games_pool_coachTableMine;
+
+  /// Pool: first tutorial step when it is the partner's shot; {name} is the partner's name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the table, and it is {name}\'s shot.'**
+  String games_pool_coachTableTheirs(String name);
+
+  /// Pool: tutorial step about aiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag anywhere on the table to aim. The ring shows where the cue ball will be when it touches the first ball.'**
+  String get games_pool_coachAim;
+
+  /// Pool: tutorial step about the cue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the cue to the right to choose how hard to hit, then let go to shoot.'**
+  String get games_pool_coachPull;
+
+  /// Pool: tutorial step about the spin button.
+  ///
+  /// In en, this message translates to:
+  /// **'This button puts spin on the cue ball, so it can stop, follow or come back after it hits.'**
+  String get games_pool_coachSpin;
+
+  /// Pool: tutorial step about the viewer's balls.
+  ///
+  /// In en, this message translates to:
+  /// **'These are your balls. Pocket all of them, then put the 8 ball in the pocket you call.'**
+  String get games_pool_coachBalls;
+
+  /// Pool: shown the first time the viewer is on the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'All your balls are gone, so you are on the 8 ball. Tap a pocket to call it, and the 8 ball has to go in there for you to win.'**
+  String get games_pool_firstOnEight;
+
+  /// Pool: setting that draws where the balls will go.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the aim line'**
+  String get games_pool_aimLine;
+
+  /// Pool: explains the Show the aim line setting.
+  ///
+  /// In en, this message translates to:
+  /// **'The table draws where the cue ball and the first ball it touches will go.'**
+  String get games_pool_aimLineBody;
+
+  /// Pool: setting that replaces dragging with buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Step controls'**
+  String get games_pool_stepControls;
+
+  /// Pool: explains the Step controls setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons take the place of dragging, so you can aim, choose how hard to hit and shoot with taps alone.'**
+  String get games_pool_stepControlsBody;
+
+  /// Pool: screen reader label of the cue strip.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the cue. Drag it to the right to pull it back, and let go to shoot.'**
+  String get games_pool_cueLabel;
+
+  /// Pool: screen reader label of the fine aim ruler.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the fine aim. Drag it to turn the aim a little at a time.'**
+  String get games_pool_rulerLabel;
+
+  /// Pool: label of the button that opens the spin picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get games_pool_spinButton;
+
+  /// Pool: title of the spin picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the cue strikes the cue ball.'**
+  String get games_pool_spinTitle;
+
+  /// Pool: the middle position in the spin picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get games_pool_spinCentre;
+
+  /// Pool: screen reader name of the spin control.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin on the cue ball'**
+  String get games_pool_spinOnCueBall;
+
+  /// Pool: screen reader label of the spin pad.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball. Drag the dot to where the cue will strike it.'**
+  String get games_pool_spinPad;
+
+  /// Pool: screen reader label of the cue ball while the viewer places it.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball in hand. Drag it to place it.'**
+  String get games_pool_cueBallInHand;
+
+  /// Pool: screen reader label of the spin button when the cue strikes the middle.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the middle of the cue ball.'**
+  String get games_pool_spinSaidMiddle;
+
+  /// Pool: screen reader label of the spin button for high spin.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball high.'**
+  String get games_pool_spinSaidHigh;
+
+  /// Pool: screen reader label of the spin button for low spin.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball low.'**
+  String get games_pool_spinSaidLow;
+
+  /// Pool: screen reader label of the spin button for spin to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball to the right.'**
+  String get games_pool_spinSaidRight;
+
+  /// Pool: screen reader label of the spin button for spin to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball to the left.'**
+  String get games_pool_spinSaidLeft;
+
+  /// Pool: screen reader label of the spin button for high spin to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball high and to the right.'**
+  String get games_pool_spinSaidHighRight;
+
+  /// Pool: screen reader label of the spin button for high spin to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball high and to the left.'**
+  String get games_pool_spinSaidHighLeft;
+
+  /// Pool: screen reader label of the spin button for low spin to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball low and to the right.'**
+  String get games_pool_spinSaidLowRight;
+
+  /// Pool: screen reader label of the spin button for low spin to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue will strike the cue ball low and to the left.'**
+  String get games_pool_spinSaidLowLeft;
+
+  /// Pool: button that lets the viewer choose a ball to aim at.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim at…'**
+  String get games_pool_aimAt;
+
+  /// Pool: title of the aim at picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a ball to aim at.'**
+  String get games_pool_aimAtTitle;
+
+  /// Pool: choice in the aim at picker; {ball} is a ball name such as the 8 ball.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim at {ball}'**
+  String games_pool_aimAtBall(String ball);
+
+  /// Pool: title of the pocket picker after a ball is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the pocket for {ball}.'**
+  String games_pool_aimAtPocketTitle(String ball);
+
+  /// Pool: choice in the pocket picker; {pocket} is a pocket name.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to {pocket}'**
+  String games_pool_aimAtPocket(String pocket);
+
+  /// Pool: step control label that turns the aim by one degree to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the aim 1 degree to the left'**
+  String get games_pool_nudgeLeftDegree;
+
+  /// Pool: step control label that turns the aim by one degree to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the aim 1 degree to the right'**
+  String get games_pool_nudgeRightDegree;
+
+  /// Pool: step control label that turns the aim by a tenth of a degree to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the aim 0.1 of a degree to the left'**
+  String get games_pool_nudgeLeftTenth;
+
+  /// Pool: step control label that turns the aim by a tenth of a degree to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the aim 0.1 of a degree to the right'**
+  String get games_pool_nudgeRightTenth;
+
+  /// Pool: name of the softest cue power.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft touch'**
+  String get games_pool_power_softTouch;
+
+  /// Pool: name of the second cue power.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get games_pool_power_gentle;
+
+  /// Pool: name of the middle cue power.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get games_pool_power_medium;
+
+  /// Pool: name of the fourth cue power.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm'**
+  String get games_pool_power_firm;
+
+  /// Pool: name of the hardest cue power.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get games_pool_power_break;
+
+  /// Pool: step control label for the power when it is soft touch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how hard to hit. It is soft touch now.'**
+  String get games_pool_stepPowerSoftTouch;
+
+  /// Pool: step control label for the power when it is gentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how hard to hit. It is gentle now.'**
+  String get games_pool_stepPowerGentle;
+
+  /// Pool: step control label for the power when it is medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how hard to hit. It is medium now.'**
+  String get games_pool_stepPowerMedium;
+
+  /// Pool: step control label for the power when it is firm.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how hard to hit. It is firm now.'**
+  String get games_pool_stepPowerFirm;
+
+  /// Pool: step control label for the power when it is break.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how hard to hit. It is break now.'**
+  String get games_pool_stepPowerBreak;
+
+  /// Pool: spin picker position, top left.
+  ///
+  /// In en, this message translates to:
+  /// **'High and to the left'**
+  String get games_pool_spinPos_highLeft;
+
+  /// Pool: spin picker position, top middle.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get games_pool_spinPos_high;
+
+  /// Pool: spin picker position, top right.
+  ///
+  /// In en, this message translates to:
+  /// **'High and to the right'**
+  String get games_pool_spinPos_highRight;
+
+  /// Pool: spin picker position, middle left.
+  ///
+  /// In en, this message translates to:
+  /// **'To the left'**
+  String get games_pool_spinPos_left;
+
+  /// Pool: spin picker position, middle.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get games_pool_spinPos_centre;
+
+  /// Pool: spin picker position, middle right.
+  ///
+  /// In en, this message translates to:
+  /// **'To the right'**
+  String get games_pool_spinPos_right;
+
+  /// Pool: spin picker position, bottom left.
+  ///
+  /// In en, this message translates to:
+  /// **'Low and to the left'**
+  String get games_pool_spinPos_lowLeft;
+
+  /// Pool: spin picker position, bottom middle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get games_pool_spinPos_low;
+
+  /// Pool: spin picker position, bottom right.
+  ///
+  /// In en, this message translates to:
+  /// **'Low and to the right'**
+  String get games_pool_spinPos_lowRight;
+
+  /// Pool: button that takes the shot.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoot'**
+  String get games_pool_shoot;
+
+  /// Pool: screen reader label of a pocket the viewer can call; {pocket} is a pocket name.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {pocket}'**
+  String games_pool_callPocketLabel(String pocket);
+
+  /// Pool: step control that puts the cue ball on the head spot.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the cue ball on the head spot'**
+  String get games_pool_placeHeadSpot;
+
+  /// Pool: step control that puts the cue ball in the centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the cue ball in the centre'**
+  String get games_pool_placeCentre;
+
+  /// Pool: step control that puts the cue ball on the foot spot.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the cue ball on the foot spot'**
+  String get games_pool_placeFootSpot;
+
+  /// Pool: step control that moves the cue ball left.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the cue ball left'**
+  String get games_pool_moveCueLeft;
+
+  /// Pool: step control that moves the cue ball right.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the cue ball right'**
+  String get games_pool_moveCueRight;
+
+  /// Pool: step control that moves the cue ball up.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the cue ball up'**
+  String get games_pool_moveCueUp;
+
+  /// Pool: step control that moves the cue ball down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the cue ball down'**
+  String get games_pool_moveCueDown;
+
+  /// Pool: step control group name for calling the 8 ball's pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the pocket for the 8 ball'**
+  String get games_pool_stepCall;
+
+  /// Pool: step control group name for placing the cue ball.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the cue ball'**
+  String get games_pool_stepPlace;
+
+  /// Pool: step control title for the power.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how hard to hit.'**
+  String get games_pool_stepPowerTitle;
+
+  /// Pool: step control title for calling the pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the pocket for the 8 ball.'**
+  String get games_pool_stepCallTitle;
+
+  /// Pool: step control title for placing the cue ball.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to put the cue ball.'**
+  String get games_pool_stepPlaceTitle;
+
+  /// Pool: short step control button for calling the pocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get games_pool_stepCallShort;
+
+  /// Pool: short step control button for placing the cue ball.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get games_pool_stepPlaceShort;
+
+  /// Snakes and Ladders: first line of how to play. |
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns rolling one die. Your token moves that many squares.'**
+  String get games_snakes_howToPlay1;
+
+  /// Snakes and Ladders: how to play, ladders. |
+  ///
+  /// In en, this message translates to:
+  /// **'Land at the foot of a ladder and you climb to its top.'**
+  String get games_snakes_howToPlay2;
+
+  /// Snakes and Ladders: how to play, snakes. |
+  ///
+  /// In en, this message translates to:
+  /// **'Land on a snake\'s head and you slide down to its tail.'**
+  String get games_snakes_howToPlay3;
+
+  /// Snakes and Ladders: how to play, the last square. |
+  ///
+  /// In en, this message translates to:
+  /// **'You need the exact number to land on 100. Roll more and your token turns back from 100.'**
+  String get games_snakes_howToPlay4;
+
+  /// Snakes and Ladders: how to play, how it ends. |
+  ///
+  /// In en, this message translates to:
+  /// **'The game ends when one of you reaches 100.'**
+  String get games_snakes_howToPlay5;
+
+  /// Snakes and Ladders: how to play, no time limit. |
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. Roll whenever you like.'**
+  String get games_snakes_howToPlay6;
+
+  /// Snakes and Ladders: first coach mark, on the die. |
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the die down and let go to roll. The further you pull, the more it tumbles.'**
+  String get games_snakes_coach1;
+
+  /// Snakes and Ladders: second coach mark, on the board. |
+  ///
+  /// In en, this message translates to:
+  /// **'A ladder carries you up. A snake carries you down.'**
+  String get games_snakes_coach2;
+
+  /// Snakes and Ladders: third coach mark, on the last square. |
+  ///
+  /// In en, this message translates to:
+  /// **'Land exactly on 100 to finish.'**
+  String get games_snakes_coach3;
+
+  /// Snakes and Ladders: screen reader label of the sample picture on the landing page. |
+  ///
+  /// In en, this message translates to:
+  /// **'A small board with a ladder, a snake and two tokens.'**
+  String get games_snakes_sampleLabel;
+
+  /// Snakes and Ladders: landing caption when the partner invited you; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a game'**
+  String games_snakes_captionInvited(String name);
+
+  /// Snakes and Ladders: landing caption after you invited your partner. |
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get games_snakes_captionInvitationSent;
+
+  /// Snakes and Ladders: landing caption of a game nobody has rolled in. |
+  ///
+  /// In en, this message translates to:
+  /// **'No rolls yet'**
+  String get games_snakes_captionNoRolls;
+
+  /// Snakes and Ladders: landing caption with both squares; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'You {mine} · {name} {theirs}'**
+  String games_snakes_captionPositions(int mine, String name, int theirs);
+
+  /// Snakes and Ladders: button to open the last finished game. |
+  ///
+  /// In en, this message translates to:
+  /// **'See the last game'**
+  String get games_snakes_seeLastGame;
+
+  /// Snakes and Ladders: title of the finished games list. |
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get games_snakes_pastGames;
+
+  /// Snakes and Ladders: shown when too many games were started in a short time. |
+  ///
+  /// In en, this message translates to:
+  /// **'That is enough new games for now. Try again in a little while.'**
+  String get games_snakes_tooManyGames;
+
+  /// Snakes and Ladders: finished games list when it is empty. |
+  ///
+  /// In en, this message translates to:
+  /// **'No finished games yet.'**
+  String get games_snakes_pastGamesEmpty;
+
+  /// Snakes and Ladders: finished games list when loading failed. |
+  ///
+  /// In en, this message translates to:
+  /// **'Past games could not be loaded.'**
+  String get games_snakes_pastGamesFailed;
+
+  /// Snakes and Ladders: screen reader label of a finished game row; {date} is the date and time the row shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Game of {date}'**
+  String games_snakes_pastGameLabel(String date);
+
+  /// Snakes and Ladders: invitation title; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a game'**
+  String games_snakes_invitationTitle(String name);
+
+  /// Snakes and Ladders: invitation text for the invited partner. |
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns rolling one die up a board of ladders and snakes. You have the opening roll. There is no clock.'**
+  String get games_snakes_invitationBody;
+
+  /// Snakes and Ladders: button to accept the invitation. |
+  ///
+  /// In en, this message translates to:
+  /// **'Join the game'**
+  String get games_snakes_join;
+
+  /// Snakes and Ladders: button to leave the invitation for later. |
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get games_snakes_notNow;
+
+  /// Snakes and Ladders: shown when accepting the invitation failed. |
+  ///
+  /// In en, this message translates to:
+  /// **'You could not join. Try again.'**
+  String get games_snakes_joinFailed;
+
+  /// Snakes and Ladders: title after you invited; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to join'**
+  String games_snakes_sentTitle(String name);
+
+  /// Snakes and Ladders: text after you invited; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is in your chat. {name} has the opening roll after joining.'**
+  String games_snakes_sentBody(String name);
+
+  /// Snakes and Ladders: button to withdraw the invitation. |
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_snakes_cancelInvitation;
+
+  /// Snakes and Ladders: the word for square 0 in the square readouts, in lower case. |
+  ///
+  /// In en, this message translates to:
+  /// **'start'**
+  String get games_snakes_squareStart;
+
+  /// Snakes and Ladders: your square above the board; {square} is a number or the word for the start.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {square}'**
+  String games_snakes_readoutYou(String square);
+
+  /// Snakes and Ladders: partner's square above the board; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {square}'**
+  String games_snakes_readoutPartner(String name, String square);
+
+  /// Snakes and Ladders: the square part of the partner readout, shown after the name, which is shown separately.
+  ///
+  /// In en, this message translates to:
+  /// **': {square}'**
+  String games_snakes_readoutSquareAfterName(String square);
+
+  /// Snakes and Ladders: line above the die before anyone has rolled. |
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has rolled yet.'**
+  String get games_snakes_noRollsYet;
+
+  /// Snakes and Ladders: line above the die on your turn. |
+  ///
+  /// In en, this message translates to:
+  /// **'Your roll'**
+  String get games_snakes_yourRoll;
+
+  /// Snakes and Ladders: line on your turn when one exact number reaches 100.
+  ///
+  /// In en, this message translates to:
+  /// **'Your roll. Exactly {n} reaches 100.'**
+  String games_snakes_yourRollExact(int n);
+
+  /// Snakes and Ladders: line above the die on the partner's turn; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s roll'**
+  String games_snakes_partnersRoll(String name);
+
+  /// Snakes and Ladders: shown when a roll failed to save. |
+  ///
+  /// In en, this message translates to:
+  /// **'The roll did not go through. Pull the die again.'**
+  String get games_snakes_rollFailed;
+
+  /// Snakes and Ladders: shown when the game has no board. |
+  ///
+  /// In en, this message translates to:
+  /// **'This game could not be set up. End it, then start a new one.'**
+  String get games_snakes_notSetUp;
+
+  /// Snakes and Ladders: menu item and button to end the game. |
+  ///
+  /// In en, this message translates to:
+  /// **'End this game'**
+  String get games_snakes_endThisGame;
+
+  /// Snakes and Ladders: title of the end game question. |
+  ///
+  /// In en, this message translates to:
+  /// **'End this game?'**
+  String get games_snakes_leaveTitle;
+
+  /// Snakes and Ladders: text of the end game question; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'It ends for you and {name}. Nobody reaches 100.'**
+  String games_snakes_leaveBody(String name);
+
+  /// Snakes and Ladders: button to stay in the game. |
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get games_snakes_keepPlaying;
+
+  /// Snakes and Ladders: button to confirm ending the game. |
+  ///
+  /// In en, this message translates to:
+  /// **'End game'**
+  String get games_snakes_endGame;
+
+  /// Snakes and Ladders: the word for you at the start of a move sentence. |
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_snakes_you;
+
+  /// Snakes and Ladders: a move that reached 100; {who} is 'You' or the partner's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n} and reached 100.'**
+  String games_snakes_movedReached(String who, int n);
+
+  /// Snakes and Ladders: a move that overshot 100 and then landed on a snake; {m} is the square.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n}, turned back from 100 and slid down to {m}.'**
+  String games_snakes_movedBouncedSlid(String who, int n, int m);
+
+  /// Snakes and Ladders: a move that overshot 100 and then landed on a ladder; {m} is the square.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n}, turned back from 100 and climbed to {m}.'**
+  String games_snakes_movedBouncedClimbed(String who, int n, int m);
+
+  /// Snakes and Ladders: a move that overshot 100 and stopped on a plain square; {m} is the square.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n}, turned back from 100 and stopped on {m}.'**
+  String games_snakes_movedBounced(String who, int n, int m);
+
+  /// Snakes and Ladders: a move that landed on a ladder; {m} is the square.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n} and climbed to {m}.'**
+  String games_snakes_movedClimbed(String who, int n, int m);
+
+  /// Snakes and Ladders: a move that landed on a snake; {m} is the square.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n} and slid down to {m}.'**
+  String games_snakes_movedSlid(String who, int n, int m);
+
+  /// Snakes and Ladders: a move that landed on a plain square; {m} is the square.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} rolled {n} and moved to {m}.'**
+  String games_snakes_movedTo(String who, int n, int m);
+
+  /// Snakes and Ladders: result headline when you reached 100. |
+  ///
+  /// In en, this message translates to:
+  /// **'You reached 100'**
+  String get games_snakes_headlineMine;
+
+  /// Snakes and Ladders: result headline when the partner reached 100; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reached 100'**
+  String games_snakes_headlineTheirs(String name);
+
+  /// Snakes and Ladders: result headline when neither partner is named as reaching 100. |
+  ///
+  /// In en, this message translates to:
+  /// **'The game is over'**
+  String get games_snakes_headlineOver;
+
+  /// Snakes and Ladders: the big word on the result screen, in capitals. |
+  ///
+  /// In en, this message translates to:
+  /// **'HOME'**
+  String get games_snakes_resultWord;
+
+  /// Snakes and Ladders: result line with how many rolls the game took.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{The game took 1 roll.} other{The game took {n} rolls.}}'**
+  String games_snakes_rollsLine(int n);
+
+  /// Snakes and Ladders: title of a game that was ended early. |
+  ///
+  /// In en, this message translates to:
+  /// **'This game ended before anyone reached 100.'**
+  String get games_snakes_endedTitle;
+
+  /// Snakes and Ladders: ended game, your square when you never moved. |
+  ///
+  /// In en, this message translates to:
+  /// **'You were at the start.'**
+  String get games_snakes_endedYouStart;
+
+  /// Snakes and Ladders: ended game, your square; {square} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'You were on {square}.'**
+  String games_snakes_endedYouOn(int square);
+
+  /// Snakes and Ladders: ended game, partner never moved; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was at the start.'**
+  String games_snakes_endedPartnerStart(String name);
+
+  /// Snakes and Ladders: ended game, partner's square; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was on {square}.'**
+  String games_snakes_endedPartnerOn(String name, int square);
+
+  /// Snakes and Ladders: title of a game that was ended before any roll. |
+  ///
+  /// In en, this message translates to:
+  /// **'This game ended before it was played.'**
+  String get games_snakes_endedUnplayedTitle;
+
+  /// Snakes and Ladders: text of a game that was ended before any roll. |
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new one from Snakes and Ladders whenever you like.'**
+  String get games_snakes_endedUnplayedBody;
+
+  /// Snakes and Ladders: title when the game is gone. |
+  ///
+  /// In en, this message translates to:
+  /// **'This game could not be found.'**
+  String get games_snakes_notFoundTitle;
+
+  /// Snakes and Ladders: screen reader, your square when you never moved. |
+  ///
+  /// In en, this message translates to:
+  /// **'You are at the start.'**
+  String get games_snakes_boardLabelYouStart;
+
+  /// Snakes and Ladders: screen reader, your square.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on square {square}.'**
+  String games_snakes_boardLabelYouOn(int square);
+
+  /// Snakes and Ladders: screen reader, partner never moved; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at the start.'**
+  String games_snakes_boardLabelPartnerStart(String name);
+
+  /// Snakes and Ladders: screen reader, partner's square; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on square {square}.'**
+  String games_snakes_boardLabelPartnerOn(String name, int square);
+
+  /// Snakes and Ladders: screen reader description of the board; {own} and {other} are the two sentences about each token.
+  ///
+  /// In en, this message translates to:
+  /// **'Board of 100 squares. {own} {other}'**
+  String games_snakes_boardLabel(String own, String other);
+
+  /// Snakes and Ladders: screen reader label of the die you can pull. |
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the die'**
+  String get games_snakes_rollTheDie;
+
+  /// Snakes and Ladders: screen reader label of the die while it rolls. |
+  ///
+  /// In en, this message translates to:
+  /// **'Rolling'**
+  String get games_snakes_rolling;
+
+  /// Snakes and Ladders: screen reader label of the die after a roll.
+  ///
+  /// In en, this message translates to:
+  /// **'The die shows {n}'**
+  String games_snakes_dieShows(int n);
+
+  /// Snakes and Ladders: screen reader label of your token. |
+  ///
+  /// In en, this message translates to:
+  /// **'Your token'**
+  String get games_snakes_tokenYou;
+
+  /// Snakes and Ladders: screen reader label of the partner's token; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s token'**
+  String games_snakes_tokenPartner(String name);
+
+  /// Snakes and Ladders: status pill on the invitation screen of the player who was invited. |
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_snakes_inviteWaitingForYou;
+
+  /// Word Hunt: first line of how to play. |
+  ///
+  /// In en, this message translates to:
+  /// **'One word is hidden in a grid of letters.'**
+  String get games_wordHunt_howToPlay1;
+
+  /// Word Hunt: how to play, marking the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across its letters to mark it. It can run in any direction, backwards and diagonally too.'**
+  String get games_wordHunt_howToPlay2;
+
+  /// Word Hunt: how to play, the clock. 'Start' is the button label. |
+  ///
+  /// In en, this message translates to:
+  /// **'Your clock starts when you tap Start, and you have 10 minutes.'**
+  String get games_wordHunt_howToPlay3;
+
+  /// Word Hunt: how to play, playing separately. |
+  ///
+  /// In en, this message translates to:
+  /// **'You each hunt on your own, whenever you like.'**
+  String get games_wordHunt_howToPlay4;
+
+  /// Word Hunt: how to play, the result. |
+  ///
+  /// In en, this message translates to:
+  /// **'When each of you has finished, the result opens: the two times and where the word was.'**
+  String get games_wordHunt_howToPlay5;
+
+  /// Word Hunt: how to play, no winner and no penalty. |
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody wins. A wrong guess costs nothing.'**
+  String get games_wordHunt_howToPlay6;
+
+  /// Word Hunt: first coach mark, on the grid. |
+  ///
+  /// In en, this message translates to:
+  /// **'One word is hidden in a grid of letters.'**
+  String get games_wordHunt_coach1;
+
+  /// Word Hunt: second coach mark, on the grid. |
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across its letters. Any direction counts, backwards and diagonally too.'**
+  String get games_wordHunt_coach2;
+
+  /// Word Hunt: third coach mark; 'Start' is the button label. |
+  ///
+  /// In en, this message translates to:
+  /// **'Your clock starts when you tap Start.'**
+  String get games_wordHunt_coach3;
+
+  /// Word Hunt: landing caption when the partner invited you; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a hunt'**
+  String games_wordHunt_captionInvited(String name);
+
+  /// Word Hunt: landing caption after you invited your partner. |
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get games_wordHunt_captionInvitationSent;
+
+  /// Word Hunt: landing caption before your clock starts. |
+  ///
+  /// In en, this message translates to:
+  /// **'Start when you are ready'**
+  String get games_wordHunt_captionStart;
+
+  /// Word Hunt: landing caption while you hunt. |
+  ///
+  /// In en, this message translates to:
+  /// **'Your clock is running'**
+  String get games_wordHunt_captionHunting;
+
+  /// Word Hunt: landing caption after you found the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'You found it'**
+  String get games_wordHunt_captionFound;
+
+  /// Word Hunt: landing caption after you stopped or ran out of time. |
+  ///
+  /// In en, this message translates to:
+  /// **'You did not find it this time'**
+  String get games_wordHunt_captionNotFound;
+
+  /// Word Hunt: button to open the last finished hunt. |
+  ///
+  /// In en, this message translates to:
+  /// **'See the last hunt'**
+  String get games_wordHunt_seeLastHunt;
+
+  /// Word Hunt: title of the finished hunts list. |
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get games_wordHunt_pastGames;
+
+  /// Word Hunt: shown when too many hunts were started in a short time. |
+  ///
+  /// In en, this message translates to:
+  /// **'That is enough new games for now. Try again in a little while.'**
+  String get games_wordHunt_tooManyGames;
+
+  /// Word Hunt: finished hunts list when it is empty. |
+  ///
+  /// In en, this message translates to:
+  /// **'No finished hunts yet.'**
+  String get games_wordHunt_pastGamesEmpty;
+
+  /// Word Hunt: finished hunts list when loading failed. |
+  ///
+  /// In en, this message translates to:
+  /// **'Past games could not be loaded.'**
+  String get games_wordHunt_pastGamesFailed;
+
+  /// Word Hunt: screen reader label of a finished hunt row; {date} is the date the row shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunt of {date}'**
+  String games_wordHunt_pastHuntLabel(String date);
+
+  /// Word Hunt: invitation title; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a hunt'**
+  String games_wordHunt_invitationTitle(String name);
+
+  /// Word Hunt: invitation text for the invited partner. |
+  ///
+  /// In en, this message translates to:
+  /// **'One word is hidden in a grid of letters. You each look for it on your own. Your clock starts when you tap Start, not now.'**
+  String get games_wordHunt_invitationBody;
+
+  /// Word Hunt: button to accept the invitation. |
+  ///
+  /// In en, this message translates to:
+  /// **'Join the hunt'**
+  String get games_wordHunt_join;
+
+  /// Word Hunt: button to leave the invitation for later. |
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get games_wordHunt_notNow;
+
+  /// Word Hunt: shown when accepting the invitation failed. |
+  ///
+  /// In en, this message translates to:
+  /// **'You could not join. Try again.'**
+  String get games_wordHunt_joinFailed;
+
+  /// Word Hunt: title after you invited; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to join'**
+  String games_wordHunt_sentTitle(String name);
+
+  /// Word Hunt: text after you invited; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is in your chat. Nothing starts until {name} joins. Your clock starts only when you tap Start.'**
+  String games_wordHunt_sentBody(String name);
+
+  /// Word Hunt: button to withdraw the invitation. |
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_wordHunt_cancelInvitation;
+
+  /// Word Hunt: title of the screen before you start; {n} is how many letters the word has.
+  ///
+  /// In en, this message translates to:
+  /// **'A {n}-letter word is hidden in the grid.'**
+  String games_wordHunt_startTitle(int n);
+
+  /// Word Hunt: text of the screen before you start. |
+  ///
+  /// In en, this message translates to:
+  /// **'It can run in any direction, backwards and diagonally too. Drag across its letters when you see it.'**
+  String get games_wordHunt_startBody;
+
+  /// Word Hunt: clock text of the screen before you start. |
+  ///
+  /// In en, this message translates to:
+  /// **'Your clock starts when you tap Start. You have 10 minutes.'**
+  String get games_wordHunt_startClock;
+
+  /// Word Hunt: button that starts your clock. |
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get games_wordHunt_start;
+
+  /// Word Hunt: shown when starting the hunt failed. |
+  ///
+  /// In en, this message translates to:
+  /// **'The hunt could not start. Try again.'**
+  String get games_wordHunt_startFailed;
+
+  /// Word Hunt: menu item and button to end the hunt before anyone starts. |
+  ///
+  /// In en, this message translates to:
+  /// **'End this hunt'**
+  String get games_wordHunt_endThisHunt;
+
+  /// Word Hunt: title of the end hunt question. |
+  ///
+  /// In en, this message translates to:
+  /// **'End this hunt?'**
+  String get games_wordHunt_endHuntTitle;
+
+  /// Word Hunt: text of the end hunt question; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'This ends the hunt for you and {name}. A hunt can be ended only while neither of you has started looking.'**
+  String games_wordHunt_endHuntBody(String name);
+
+  /// Word Hunt: button to keep the hunt. |
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get games_wordHunt_keepHunt;
+
+  /// Word Hunt: button to confirm ending the hunt. |
+  ///
+  /// In en, this message translates to:
+  /// **'End hunt'**
+  String get games_wordHunt_endHunt;
+
+  /// Word Hunt: shown when the server refused to end the hunt. |
+  ///
+  /// In en, this message translates to:
+  /// **'This hunt could not be ended. It may already have begun.'**
+  String get games_wordHunt_endRefused;
+
+  /// Word Hunt: small line in the header over the hidden word. |
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get games_wordHunt_find;
+
+  /// Word Hunt: clock label while time counts up. |
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get games_wordHunt_time;
+
+  /// Word Hunt: clock label while time counts down. |
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get games_wordHunt_timeLeft;
+
+  /// Word Hunt: shown when the clock ran out. |
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up.'**
+  String get games_wordHunt_timeUp;
+
+  /// Word Hunt: shown when a guess failed to save. |
+  ///
+  /// In en, this message translates to:
+  /// **'That guess did not go through. Try again.'**
+  String get games_wordHunt_guessFailed;
+
+  /// Word Hunt: button to give up looking. |
+  ///
+  /// In en, this message translates to:
+  /// **'Stop looking'**
+  String get games_wordHunt_stopLooking;
+
+  /// Word Hunt: title of the stop looking question. |
+  ///
+  /// In en, this message translates to:
+  /// **'Stop looking?'**
+  String get games_wordHunt_stopTitle;
+
+  /// Word Hunt: text of the stop looking question; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hunt ends here. You will see where the word was when {name} has finished too. Nothing is scored either way.'**
+  String games_wordHunt_stopBody(String name);
+
+  /// Word Hunt: button to carry on looking. |
+  ///
+  /// In en, this message translates to:
+  /// **'Keep looking'**
+  String get games_wordHunt_keepLooking;
+
+  /// Word Hunt: title on the waiting screen after you found the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'You found it'**
+  String get games_wordHunt_waitFound;
+
+  /// Word Hunt: title on the waiting screen after you did not find the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'You did not find it this time'**
+  String get games_wordHunt_waitNotFound;
+
+  /// Word Hunt: line on the waiting screen; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'The result opens when {name} has finished.'**
+  String games_wordHunt_waitLine(String name);
+
+  /// Word Hunt: label over the grid that shows where the word was. |
+  ///
+  /// In en, this message translates to:
+  /// **'Where it was'**
+  String get games_wordHunt_whereItWas;
+
+  /// Word Hunt: result line when both times are within a second. |
+  ///
+  /// In en, this message translates to:
+  /// **'Within a second of each other.'**
+  String get games_wordHunt_withinASecond;
+
+  /// Word Hunt: the word for you in the result. |
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_wordHunt_you;
+
+  /// Word Hunt: a result row when someone did not find the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'Did not find it'**
+  String get games_wordHunt_didNotFindIt;
+
+  /// Word Hunt: a result row when someone never played. |
+  ///
+  /// In en, this message translates to:
+  /// **'Did not play'**
+  String get games_wordHunt_didNotPlay;
+
+  /// Word Hunt: title when the hunt is gone. |
+  ///
+  /// In en, this message translates to:
+  /// **'This hunt could not be found.'**
+  String get games_wordHunt_notFoundTitle;
+
+  /// Word Hunt: title of a hunt that was ended before anyone played. |
+  ///
+  /// In en, this message translates to:
+  /// **'This hunt ended before it was played.'**
+  String get games_wordHunt_endedTitle;
+
+  /// Word Hunt: text of a hunt that was ended before anyone played. |
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new one from Word Hunt whenever you like.'**
+  String get games_wordHunt_endedBody;
+
+  /// Word Hunt: title when the hunt has no puzzle. |
+  ///
+  /// In en, this message translates to:
+  /// **'This hunt could not be set up.'**
+  String get games_wordHunt_notSetUpTitle;
+
+  /// Word Hunt: text when the hunt has no puzzle. |
+  ///
+  /// In en, this message translates to:
+  /// **'It clears by itself within a day. Then you can start a new one.'**
+  String get games_wordHunt_notSetUpBody;
+
+  /// Word Hunt: result headline when both found the word; {name} is the partner's name or 'your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} found it'**
+  String games_wordHunt_headlineTogether(String name);
+
+  /// Word Hunt: result headline when only you found the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'You found it'**
+  String get games_wordHunt_headlineYou;
+
+  /// Word Hunt: result headline when only the partner found the word; {name} is the partner's name or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found it'**
+  String games_wordHunt_headlinePartner(String name);
+
+  /// Word Hunt: result headline when nobody found the word. |
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found it this time'**
+  String get games_wordHunt_headlineNobody;
+
+  /// Word Hunt: screen reader label of the letter grid. |
+  ///
+  /// In en, this message translates to:
+  /// **'Letter grid, 10 by 10'**
+  String get games_wordHunt_gridLabel;
+
+  /// Word Hunt: screen reader label of one grid cell; row and column are counted from 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{letter}, row {row}, column {column}'**
+  String games_wordHunt_cellLabel(String letter, int row, int column);
+
+  /// Word Hunt: screen reader hint on the first cell of a word. |
+  ///
+  /// In en, this message translates to:
+  /// **'Double tap the first letter of the word'**
+  String get games_wordHunt_firstLetterHint;
+
+  /// Word Hunt: screen reader hint on the last cell of a word. |
+  ///
+  /// In en, this message translates to:
+  /// **'Double tap the last letter of the word'**
+  String get games_wordHunt_lastLetterHint;
+
+  /// Word Hunt: screen reader announcement of a wrong guess. |
+  ///
+  /// In en, this message translates to:
+  /// **'Not there.'**
+  String get games_wordHunt_missAnnounced;
+
+  /// Word Hunt: screen reader announcement when the word is found. |
+  ///
+  /// In en, this message translates to:
+  /// **'You found it.'**
+  String get games_wordHunt_foundAnnounced;
+
+  /// Word Hunt: screen reader label of the sample picture on the landing page. |
+  ///
+  /// In en, this message translates to:
+  /// **'A sample grid with the word LOVE marked.'**
+  String get games_wordHunt_sampleLabel;
+
+  /// Word Hunt: screen reader description of where the word was, counted from 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The word was {word}, from row {fromRow}, column {fromColumn} to row {toRow}, column {toColumn}.'**
+  String games_wordHunt_placementLabel(String word, int fromRow, int fromColumn, int toRow, int toColumn);
+
+  /// Word Hunt: status pill on the invitation screen of the player who was invited. |
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_wordHunt_inviteWaitingForYou;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

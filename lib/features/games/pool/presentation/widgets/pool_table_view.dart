@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -200,6 +201,8 @@ class PoolTableView extends StatefulWidget {
 
 class PoolTableViewState extends State<PoolTableView>
     with TickerProviderStateMixin {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   late final Ticker _ticker;
   AnimationController? _entranceRun;
   AnimationController? _pulse;

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/feel/game_board_frame.dart';
@@ -416,6 +417,8 @@ class SnakesTileBoard extends StatefulWidget {
 }
 
 class _SnakesTileBoardState extends State<SnakesTileBoard> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// One laid-out numeral per numbered square, for one pitch and font. A new
   /// map whenever one is laid out or dropped, so the painter sees the change.
   Map<int, TextPainter> _numerals = {};
@@ -856,7 +859,7 @@ class _MarkPainter extends CustomPainter {
 /// with one ladder (3 to 14), one snake (22 to 9), the viewer's disc on 7
 /// and the partner's diamond on 17; no numerals. Drawn by the board's own
 /// tile, ladder, snake and token painting. Takes no touch; one node,
-/// SnakesStrings.sampleLabel.
+/// SnakesStrings.sampleLabel(l).
 class SnakesSample extends StatelessWidget {
   const SnakesSample({super.key, this.side = 168});
 
@@ -868,7 +871,7 @@ class SnakesSample extends StatelessWidget {
       container: true,
       image: true,
       excludeSemantics: true,
-      label: SnakesStrings.sampleLabel,
+      label: SnakesStrings.sampleLabel(AppLocalizations.of(context)!),
       child: SizedBox.square(
         dimension: side,
         child: const RepaintBoundary(

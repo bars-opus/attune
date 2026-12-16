@@ -7,6 +7,7 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/paint_ball
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The real app wraps everything in ScreenUtilInit at 375x812, so the
 /// field must be measured inside one. Without it `.w` is the identity
@@ -15,7 +16,9 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _host(Widget child, {Size design = const Size(375, 812)}) =>
     ScreenUtilInit(
       designSize: design,
-      builder: (context, _) => MaterialApp(home: Scaffold(body: child)),
+      builder: (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: child)),
     );
 
 void main() {
@@ -210,6 +213,8 @@ void main() {
         designSize: const Size(375, 812),
         builder:
             (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
               home: MediaQuery(
                 data: const MediaQueryData(disableAnimations: true),
                 child: const Scaffold(

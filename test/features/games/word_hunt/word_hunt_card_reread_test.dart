@@ -17,6 +17,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_router_host.dart';
+import '../support/en.dart';
 
 /// A Word Hunt finisher's In play row (and the chat card, the same
 /// gameCardProvider) reads "Waiting for Ama" as soon as their attempt ends.
@@ -120,13 +121,13 @@ void main() {
     await pumpHub(tester);
 
     await tester.tap(
-      find.widgetWithText(GameSecondaryButton, WordHuntStrings.stopLooking),
+      find.widgetWithText(GameSecondaryButton, WordHuntStrings.stopLooking(en)),
     );
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
         of: find.byType(AlertDialog),
-        matching: find.text(WordHuntStrings.stopLooking),
+        matching: find.text(WordHuntStrings.stopLooking(en)),
       ),
     );
     await tester.pumpAndSettle();
@@ -156,7 +157,7 @@ void main() {
     tester,
   ) async {
     await pumpHub(tester);
-    expect(find.text(WordHuntStrings.timeUp), findsNothing);
+    expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
 
     // The server's clock is past the deadline; the phone's is not.
     gateway.hunt = gateway.hunt!.copyWith(secondsSinceStart: 601);

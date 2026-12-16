@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -66,6 +67,8 @@ enum _Outcome { find, over, news, miss }
 
 class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
     with GameWriteGates<WordHuntHuntScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Read once, while mounted: a guess's reply is handed to the read
   /// through it even after this screen has gone.
   late final ProviderContainer _container;
@@ -145,8 +148,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
   bool _readsOver() {
     final session = widget.reading.session;
     if (session == null) return false;
-    return wordHuntClockFace(session, widget.reading.sinceArrival())?.over ??
-        false;
+    return wordHuntClockOver(session, widget.reading.sinceArrival());
   }
 
   bool get _takesTouch => !_over && !_finding && !widget.stopping;
@@ -263,7 +265,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
           feedback.fire(GameEvent.found);
           unawaited(
             SemanticsService.announce(
-              WordHuntStrings.foundAnnounced,
+              WordHuntStrings.foundAnnounced(l),
               direction,
             ),
           );
@@ -359,12 +361,12 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
   String? get _line {
     // A stop the player has just asked for that failed outranks the clock,
     // which already reads 0:00.
-    if (widget.stopFailed) return GameStrings.notThrough;
+    if (widget.stopFailed) return GameText.notThrough(l);
     // Nothing under a find's celebration, Time is up included: the find
     // landed after zero, and the hunt moves on with it.
     if (_finding) return null;
-    if (_over) return WordHuntStrings.timeUp;
-    if (_guess.failed) return WordHuntStrings.guessFailed;
+    if (_over) return WordHuntStrings.timeUp(l);
+    if (_guess.failed) return WordHuntStrings.guessFailed(l);
     return null;
   }
 
@@ -374,6 +376,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
   /// The height of the tallest line that can show under the board, laid
   /// out as GameFailureLine lays it out, [width] wide.
   static double _lineRoom(BuildContext context, double width) {
+    final l = AppLocalizations.of(context)!;
     final style = DefaultTextStyle.of(context).style.merge(
       Theme.of(context).textTheme.bodyLarge?.copyWith(
         color: GameTheme.onGround,
@@ -382,10 +385,10 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
       ),
     );
     var room = 0.0;
-    for (final text in const [
-      WordHuntStrings.timeUp,
-      GameStrings.notThrough,
-      WordHuntStrings.guessFailed,
+    for (final text in [
+      WordHuntStrings.timeUp(l),
+      GameText.notThrough(l),
+      WordHuntStrings.guessFailed(l),
     ]) {
       final painter = TextPainter(
         text: TextSpan(text: text, style: style),
@@ -434,7 +437,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
         widget.onStopLooking();
       },
       child: WordHuntScaffold(
-        subtitle: WordHuntStrings.find,
+        subtitle: WordHuntStrings.find(l),
         title: word,
         // The board must not sit in a scroll view: it would win every drag.
         scrolls: false,
@@ -448,7 +451,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
           child: SizedBox(
             width: double.infinity,
             child: GameSecondaryButton(
-              label: WordHuntStrings.stopLooking,
+              label: WordHuntStrings.stopLooking(l),
               onTap: _stopTakesTouch ? widget.onStopLooking : null,
             ),
           ),

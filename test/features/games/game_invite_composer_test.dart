@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _FakeInviteGateway implements GameInviteGateway {
   final List<String> keys = [];
@@ -154,9 +155,11 @@ void main() {
         ..stage('mirror');
       await notifier2.send();
 
-      final message = container2.read(gameComposerProvider('r1')).errorMessage;
-      expect(message, 'Could not send. Check your connection.');
-      expect(message, isNot(contains('postgres')));
+      final shown = container2.read(gameComposerProvider('r1'));
+      // The composer says "Could not send. Check your connection." for it,
+      // from the language files; the raw exception is never kept.
+      expect(shown.problem, GameComposerProblem.couldNotSend);
+      expect(shown.errorMessage, isNull);
       expect(notifier, isNotNull);
     });
 
@@ -230,6 +233,8 @@ void main() {
         designSize: const Size(390, 844),
         builder:
             (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
               theme: AppTheme.lightTheme,
               home: Scaffold(
                 body: GameComposerBar(

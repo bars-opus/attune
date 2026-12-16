@@ -6,6 +6,7 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/paint_ball
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Records drawn paths so the figure's geometry can be asserted without a
 /// golden. Same idiom as the cover-bay test.
@@ -136,6 +137,8 @@ void main() {
       // has always wrapped this way; these component tests should too.
       designSize: const Size(375, 812),
       builder: (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reduceMotion),
         child: Scaffold(

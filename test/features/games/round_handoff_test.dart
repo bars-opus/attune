@@ -1,6 +1,7 @@
 import 'package:attune/features/games/presentation/widgets/round_handoff.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('RoundHandoff', () {
@@ -9,6 +10,8 @@ void main() {
       bool reduceMotion = false,
       Duration duration = kRoundHandoffDuration,
     }) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reduceMotion),
         child: Scaffold(
@@ -88,7 +91,9 @@ void main() {
 
       // Replace the subtree: the handoff is disposed mid-wait.
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: Text('gone'))),
+        MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: Text('gone'))),
       );
 
       expect(left, 0, reason: 'a disposed handoff still fired');

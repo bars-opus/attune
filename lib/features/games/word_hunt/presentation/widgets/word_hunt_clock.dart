@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -36,10 +37,16 @@ class _WordHuntClockState extends State<WordHuntClock> {
   /// The face read over at the last tick (or when the reading came in).
   bool _over = false;
 
-  ({String caption, String label, bool over})? _face() {
+  ({String caption, String label, bool over})? _face(AppLocalizations l) {
     final session = widget.reading.session;
     if (session == null) return null;
-    return wordHuntClockFace(session, widget.reading.sinceArrival());
+    return wordHuntClockFace(l, session, widget.reading.sinceArrival());
+  }
+
+  bool _readsOver() {
+    final session = widget.reading.session;
+    if (session == null) return false;
+    return wordHuntClockOver(session, widget.reading.sinceArrival());
   }
 
   @override
@@ -61,7 +68,7 @@ class _WordHuntClockState extends State<WordHuntClock> {
   }
 
   void _seed() {
-    _over = _face()?.over ?? false;
+    _over = _readsOver();
     if (_over) {
       final seeded = widget.reading;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -100,7 +107,7 @@ class _WordHuntClockState extends State<WordHuntClock> {
 
   void _onTick() {
     if (!mounted) return;
-    final over = _face()?.over ?? false;
+    final over = _readsOver();
     setState(() {});
     if (over && !_over) {
       _over = true;
@@ -112,7 +119,7 @@ class _WordHuntClockState extends State<WordHuntClock> {
 
   @override
   Widget build(BuildContext context) {
-    final face = _face();
+    final face = _face(AppLocalizations.of(context)!);
     if (face == null) return const SizedBox.shrink();
     return Column(
       mainAxisSize: MainAxisSize.min,

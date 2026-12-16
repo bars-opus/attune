@@ -3,6 +3,7 @@ import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The SVG tests that used to live here are gone with the SVGs: two
 /// games had drawn logos and six did not, which read as unfinished. Every
@@ -82,7 +83,9 @@ void main() {
 
   testWidgets('the tile renders at the size it is given', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Center(child: GameIcon(gameType: 'word_hunt', size: 64)),
         ),
@@ -97,6 +100,8 @@ void main() {
     for (final gameType in shippedGames) {
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Center(child: GameIcon(gameType: gameType, size: 56)),
           ),

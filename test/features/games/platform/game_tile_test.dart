@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   // A tap that lands on nothing fails, rather than only printing a warning.
@@ -19,6 +20,8 @@ void main() {
   const piece = SizedBox.square(key: content, dimension: 60);
 
   Widget host(Widget tile, {bool reduceMotion = false}) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     home: MediaQuery(
       data: MediaQueryData(disableAnimations: reduceMotion),
       child: Scaffold(body: Center(child: tile)),

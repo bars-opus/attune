@@ -26,6 +26,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_host.dart';
+import '../support/en.dart';
 
 /// Word Hunt's hunt: the word, the clock (from the server's start, ticking
 /// on its own), the board staying live through every guess (one in flight,
@@ -123,7 +124,7 @@ void main() {
   void guess(WidgetTester tester, List<WordHuntCell> cells) =>
       board(tester).onGuess!(List<WordHuntCell>.unmodifiable(cells));
   Finder stopButton() =>
-      find.widgetWithText(GameSecondaryButton, WordHuntStrings.stopLooking);
+      find.widgetWithText(GameSecondaryButton, WordHuntStrings.stopLooking(en));
   GameSecondaryButton stop(WidgetTester tester) =>
       tester.widget<GameSecondaryButton>(stopButton());
   int reads() => gateway.count('getState');
@@ -223,9 +224,9 @@ void main() {
         'looking', (tester) async {
       await pump(tester);
 
-      expect(find.text(WordHuntStrings.find), findsOneWidget);
+      expect(find.text(WordHuntStrings.find(en)), findsOneWidget);
       expect(find.text(wordHuntWord), findsOneWidget);
-      expect(find.text(WordHuntStrings.time), findsOneWidget);
+      expect(find.text(WordHuntStrings.time(en)), findsOneWidget);
       expect(find.text('0:30'), findsOneWidget);
       expect(boardFinder(), findsOneWidget);
       expect(board(tester).grid, wordHuntGrid);
@@ -235,8 +236,8 @@ void main() {
       expect(stop(tester).onTap, isNotNull);
       // Nothing under the board yet. The control: a failed guess's line
       // shows there (the failure test).
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
-      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
       expect(gateway.calls, ['getState']);
       expect(tester.takeException(), isNull);
     });
@@ -246,7 +247,7 @@ void main() {
       final handle = tester.ensureSemantics();
       // Under reduced motion (the host's default): the clock still ticks.
       await pump(tester);
-      expect(find.text(WordHuntStrings.time), findsOneWidget);
+      expect(find.text(WordHuntStrings.time(en)), findsOneWidget);
       expect(find.text('0:30'), findsOneWidget);
       final before = board(tester);
 
@@ -271,12 +272,12 @@ void main() {
       tester,
     ) async {
       await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 538));
-      expect(find.text(WordHuntStrings.time), findsOneWidget);
+      expect(find.text(WordHuntStrings.time(en)), findsOneWidget);
       expect(find.text('8:58'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text(WordHuntStrings.timeLeft), findsOneWidget);
-      expect(find.text(WordHuntStrings.time), findsNothing);
+      expect(find.text(WordHuntStrings.timeLeft(en)), findsOneWidget);
+      expect(find.text(WordHuntStrings.time(en)), findsNothing);
       expect(find.text('1:00'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 1));
@@ -290,7 +291,7 @@ void main() {
     testWidgets('at zero: Time is up, the board takes no drag, and the hunt '
         'is read again', (tester) async {
       await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 597));
-      expect(find.text(WordHuntStrings.timeLeft), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeLeft(en)), findsOneWidget);
       // The control: before zero a drag is handed over (a short one, a
       // miss on the phone).
       await drag(tester, line(0, 0, 0, 1, 2));
@@ -307,7 +308,7 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
 
       expect(find.text('0:00'), findsOneWidget);
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       expect(reads(), before + 1);
       expect(board(tester).onGuess, isNull);
       // Stop looking takes no tap here, and is not drawn as if it did; its
@@ -332,7 +333,7 @@ void main() {
       gateway.failNext('getState', Exception('offline'));
       await tester.pump(const Duration(seconds: 2));
       await tester.pump();
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       expect(reads(), before + 1);
 
       // Failed, and asked again five seconds later; the screen stays.
@@ -342,7 +343,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pump();
       expect(reads(), before + 2);
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
 
       // A read that hangs: no second ask while it is in flight.
       final hanging = Completer<void>();
@@ -359,7 +360,7 @@ void main() {
       hanging.complete();
       await turn(tester);
       expect(reads(), before + 4);
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       gateway.hunt = hunting.copyWith(secondsSinceStart: 600);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
@@ -377,13 +378,13 @@ void main() {
       gateway.holdNext('getState', reread);
       final before = reads();
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       expect(board(tester).onGuess, isNull);
 
       reread.complete();
       await turn(tester);
       expect(reads(), before + 1);
-      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
       expect(find.text('0:10'), findsOneWidget);
       expect(board(tester).onGuess, isNotNull);
       expect(stop(tester).onTap, isNotNull);
@@ -410,7 +411,7 @@ void main() {
 
       gateway.holdNext('getState', Completer<void>());
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       expect(board(tester).sent!.any(missB.contains), isFalse);
       expect(board(tester).sent, missA);
 
@@ -430,13 +431,13 @@ void main() {
       await tester.pump();
       gateway.holdNext('getState', Completer<void>());
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
 
       replying.complete();
       await turn(tester);
       expect(board(tester).misses, 0);
       expect(board(tester).sent, isNull);
-      expect(said, isNot(contains(WordHuntStrings.missAnnounced)));
+      expect(said, isNot(contains(WordHuntStrings.missAnnounced(en))));
       // The control: before zero a miss is marked (the miss test).
     });
 
@@ -454,14 +455,14 @@ void main() {
       gateway.holdNext('getState', Completer<void>());
       await tester.pump(const Duration(seconds: 2));
       // The control: at zero, before the reply, Time is up shows.
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
 
       replying.complete();
       await turn(tester);
       await tester.pump(const Duration(milliseconds: 100));
       expect(board(tester).word, wordHuntPlacement);
       expect(find.text(waitingStep), findsNothing);
-      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
 
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
@@ -484,7 +485,7 @@ void main() {
       gateway.holdNext('getState', reread);
       setRouter(shown: true);
       await tester.pump();
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       expect(find.text('0:00'), findsOneWidget);
       expect(board(tester).onGuess, isNull);
       await tester.pump();
@@ -492,7 +493,7 @@ void main() {
 
       reread.complete();
       await turn(tester);
-      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
       expect(find.text('0:01'), findsOneWidget);
       expect(board(tester).onGuess, isNotNull);
     });
@@ -526,7 +527,7 @@ void main() {
         step: step,
       );
       expect(find.text('0:00'), findsOneWidget);
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       expect(board(tester).onGuess, isNull);
       expect(reads(), 2);
     });
@@ -542,7 +543,7 @@ void main() {
       guess(tester, missA);
       await tester.pump();
       expect(submits(), 1);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       await tester.pumpAndSettle();
       expect(find.text(waitingStep), findsOneWidget);
       // The reply was the read: no second read for it.
@@ -575,7 +576,7 @@ void main() {
       expect(board(tester).misses, 1);
       expect(board(tester).missed, short);
       expect(board(tester).sent, isNull);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       // The control: one of the word's length is sent.
       await drag(tester, missA);
       expect(submits(), 1);
@@ -599,7 +600,7 @@ void main() {
       expect(board(tester).missed, missA);
       expect(board(tester).sent, isNull);
       expect(board(tester).onGuess, isNotNull);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       expect(find.text(GameStrings.notThrough), findsNothing);
       expect(sound.played, isNot(contains(AppSound.gameWordFound)));
       // A miss is heard as one (owner 2026-12-14).
@@ -729,7 +730,7 @@ void main() {
       guess(tester, missA);
       await tester.pumpAndSettle();
       expect(find.text('step:notFound'), findsOneWidget);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       expect(marks(tester), 1);
     });
 
@@ -745,7 +746,7 @@ void main() {
       expect(reads(), before + 1);
       expect(find.text(wordHuntHostError), findsOneWidget);
       expect(find.text(wordHuntHostTryAgain), findsOneWidget);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
     });
 
     testWidgets('a news refusal whose re-read is still the hunt leaves no '
@@ -758,7 +759,7 @@ void main() {
       expect(boardFinder(), findsOneWidget);
       expect(board(tester).sent, isNull);
       expect(board(tester).misses, 0);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       await tester.pump(const Duration(milliseconds: 400));
       guess(tester, missB);
       await tester.pump(const Duration(milliseconds: 350));
@@ -775,7 +776,7 @@ void main() {
       expect(submits(), 1);
       expect(board(tester).misses, 0);
       expect(board(tester).sent, wordHuntPlacement);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
 
       await tester.pump(const Duration(milliseconds: 350));
       expect(submits(), 2);
@@ -793,7 +794,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pump();
       expect(submits(), 3);
-      expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
       expect(board(tester).misses, 0);
       expect(board(tester).sent, isNull);
       expect(board(tester).word, isNull);
@@ -809,7 +810,7 @@ void main() {
       guess(tester, missA);
       await tester.pump();
 
-      expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
       expect(find.textContaining('server sentence'), findsNothing);
       expect(reads(), before);
       expect(marks(tester), 0);
@@ -823,7 +824,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       await drag(tester, missB);
       expect(submitted(), [missA, missB]);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       replying.complete();
       await turn(tester);
       expect(board(tester).misses, 1);
@@ -844,7 +845,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       expect(submitted(), [missA, missB]);
       await tester.pump();
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       expect(board(tester).misses, 1);
     });
 
@@ -860,7 +861,7 @@ void main() {
       expect(gateway.calls, ['getState', 'submit', 'getState']);
       expect(sound.played, contains(AppSound.gameWordFound));
       expect(find.text(waitingStep), findsOneWidget);
-      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsNothing);
       expect(marks(tester), 1);
     });
 
@@ -874,7 +875,7 @@ void main() {
       await tester.pump();
 
       expect(gateway.calls, ['getState', 'submit', 'getState']);
-      expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
       expect(board(tester).misses, 0);
       expect(board(tester).sent, isNull);
       expect(marks(tester), 0);
@@ -899,7 +900,7 @@ void main() {
       expect(board(tester).onGuess, isNull);
       expect(stop(tester).onTap, isNull);
       expect(sound.played, contains(AppSound.gameWordFound));
-      expect(said, contains(WordHuntStrings.foundAnnounced));
+      expect(said, contains(WordHuntStrings.foundAnnounced(en)));
 
       await tester.pump(const Duration(milliseconds: 450));
       await drag(tester, missA);
@@ -998,14 +999,14 @@ void main() {
       gateway.failNext('submit', wordHuntRefusal('INTERNAL'));
       guess(tester, missA);
       await tester.pump();
-      expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
       gateway.hunt = hunting.copyWith(secondsSinceStart: 100);
       var before = reads();
       live.fire();
       await turn(tester);
       expect(reads(), before + 1);
       expect(find.text('1:40'), findsOneWidget);
-      expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
 
       // The selection under the finger.
       await tester.pump(const Duration(milliseconds: 400));
@@ -1186,15 +1187,15 @@ void main() {
       gateway.holdNext('getState', Completer<void>());
       await tester.pump(const Duration(seconds: 2));
       // The control: at zero, Time is up.
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       setRouter(stopping: true);
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
       setRouter(stopping: false);
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
     });
 
     testWidgets('Stop looking calls the router, once per tap', (tester) async {
@@ -1230,7 +1231,7 @@ void main() {
       gateway.holdNext('getState', Completer<void>());
       gateway.hunt = hunting.copyWith(secondsSinceStart: 600);
       await tester.pump(const Duration(minutes: 10));
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       // While a stop is under way nothing takes a touch, back included.
       setRouter(stopping: true);
       await tester.pump();
@@ -1299,7 +1300,7 @@ void main() {
       gateway.failNext('getState', Exception('offline'));
       await tester.pump(const Duration(seconds: 2));
       await tester.pump();
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       final asked = reads();
       setRouter(shown: false);
       await tester.pump();
@@ -1315,7 +1316,7 @@ void main() {
       gateway.failNext('submit', wordHuntRefusal('INTERNAL'));
       guess(tester, missA);
       await tester.pump();
-      expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
       final ink = inkWhereItSits(tester, theme: wordHuntTheme);
       expect(ink, isNotEmpty);
       expect(inkBelowItsBar(ink), isEmpty);
@@ -1341,7 +1342,7 @@ void main() {
             gateway.failNext('submit', wordHuntRefusal('INTERNAL'));
             guess(tester, missA);
             await tester.pump();
-            final failure = find.text(WordHuntStrings.guessFailed);
+            final failure = find.text(WordHuntStrings.guessFailed(en));
             expect(failure, findsOneWidget);
 
             expectFits(
@@ -1430,7 +1431,7 @@ void main() {
       await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 599));
       gateway.holdNext('getState', Completer<void>());
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
       await expectLater(
         find.byType(WordHuntHuntScreen),
         matchesGoldenFile('goldens/hunt_time_up.phone.png'),

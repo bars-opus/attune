@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -88,7 +89,8 @@ class GameLandingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final action = landingAction(state);
+    final l = AppLocalizations.of(context)!;
+    final action = landingAction(state, l);
     final showRemind =
         state.status == GameLandingStatus.waiting &&
         state.canRemind &&
@@ -134,7 +136,7 @@ class GameLandingScreen extends StatelessWidget {
                               Semantics(
                                 header: true,
                                 child: Text(
-                                  definition.title,
+                                  definition.titleIn(l),
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     fontSize: 34,
@@ -145,7 +147,7 @@ class GameLandingScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                definition.tagline,
+                                definition.taglineIn(l),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   color: GameTheme.mutedOnGround,
@@ -164,7 +166,7 @@ class GameLandingScreen extends StatelessWidget {
                                             : const SizedBox.shrink(),
                                   ),
                                   const SizedBox(width: 12),
-                                  _CategoryChip(definition.collectionLabel),
+                                  _CategoryChip(definition.collectionIn(l)),
                                 ],
                               ),
                               const SizedBox(height: 28),
@@ -174,10 +176,10 @@ class GameLandingScreen extends StatelessWidget {
                                 onTap: action.enabled ? onPrimary : null,
                                 busy: busy,
                               ),
-                              if (state.caption != null) ...[
+                              if (state.captionFor(l) != null) ...[
                                 const SizedBox(height: 16),
                                 Text(
-                                  state.caption!.toUpperCase(),
+                                  state.captionFor(l)!.toUpperCase(),
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     color: GameTheme.mutedOnGround,
@@ -190,7 +192,7 @@ class GameLandingScreen extends StatelessWidget {
                               if (showRemind) ...[
                                 const SizedBox(height: 12),
                                 GameSecondaryButton(
-                                  label: GameStrings.remind,
+                                  label: GameText.remind(AppLocalizations.of(context)!),
                                   onTap: busy ? null : onRemind,
                                 ),
                               ],
@@ -232,13 +234,13 @@ class GameLandingScreen extends StatelessWidget {
                     children: [
                       GameRoundButton(
                         icon: circleBackIcon(context),
-                        semanticLabel: GameStrings.back,
+                        semanticLabel: GameText.back(AppLocalizations.of(context)!),
                         onTap: onBack ?? () => leaveGameScreen(context),
                       ),
                       if (onHowToPlay != null)
                         GameRoundButton(
                           icon: Icons.question_mark_rounded,
-                          semanticLabel: GameStrings.howToPlay,
+                          semanticLabel: GameText.howToPlay(AppLocalizations.of(context)!),
                           onTap: onHowToPlay,
                         ),
                     ],
@@ -407,13 +409,13 @@ class _StatsRow extends StatelessWidget {
           icon: Icons.sports_esports_rounded,
           text:
               stats.played == 0
-                  ? GameStrings.notPlayedYet
-                  : GameStrings.playedTimes(stats.played),
+                  ? GameText.notPlayedYet(AppLocalizations.of(context)!)
+                  : GameText.playedTimes(AppLocalizations.of(context)!, stats.played),
         ),
         if (stats.played > 0 && last != null)
           _Stat(
             icon: Icons.calendar_today_rounded,
-            text: GameStrings.lastPlayedOn(MyDateFormat.toDayMonth(last)),
+            text: GameText.lastPlayedOn(AppLocalizations.of(context)!, MyDateFormat.toDayMonth(last)),
           ),
       ],
     );
@@ -470,10 +472,10 @@ class _MoreGames extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(24, 32, 24, 12),
           child: Semantics(
             header: true,
-            child: const Text(
-              GameStrings.moreGames,
+            child: Text(
+              GameText.moreGames(AppLocalizations.of(context)!),
               // As the hub's category headings.
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
           ),
         ),
@@ -553,7 +555,7 @@ class _EntryRow extends StatelessWidget {
                         Text(
                           number == null
                               ? entry.title
-                              : GameStrings.entryNumber(number!, entry.title),
+                              : GameText.entryNumber(AppLocalizations.of(context)!, number!, entry.title),
                           style: TextStyle(
                             // A live row keeps the ground's own ink.
                             color: inert ? GameTheme.mutedOnGround : null,

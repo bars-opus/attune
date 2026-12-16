@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
+import '../support/en.dart';
 
 /// The die: what it draws in each look, what a finger and a screen reader
 /// can do with it, and that it can be read without colour. Since owner
@@ -199,12 +200,12 @@ void main() {
     expect(
       node,
       matchesSemantics(
-        label: SnakesStrings.rollTheDie,
+        label: SnakesStrings.rollTheDie(en),
         isButton: true,
         hasTapAction: true,
       ),
     );
-    expect(find.bySemanticsLabel(SnakesStrings.rollTheDie), findsOneWidget);
+    expect(find.bySemanticsLabel(SnakesStrings.rollTheDie(en)), findsOneWidget);
 
     // A screen reader cannot pull: its activation rolls, at a half pull.
     _activate(tester, node);
@@ -588,7 +589,7 @@ void main() {
       expect(
         _node(tester),
         matchesSemantics(
-          label: SnakesStrings.rolling,
+          label: SnakesStrings.rolling(en),
           isLiveRegion: true,
           isButton: false,
           hasTapAction: false,
@@ -635,7 +636,7 @@ void main() {
     expect(
       _node(tester),
       matchesSemantics(
-        label: SnakesStrings.rolling,
+        label: SnakesStrings.rolling(en),
         isLiveRegion: true,
         isButton: false,
       ),
@@ -673,7 +674,7 @@ void main() {
     expect(
       _node(tester),
       matchesSemantics(
-        label: SnakesStrings.dieShows(5),
+        label: SnakesStrings.dieShows(en, 5),
         isButton: false,
         hasTapAction: false,
       ),

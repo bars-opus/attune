@@ -39,6 +39,7 @@ import '../word_hunt/support/word_hunt_fakes.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_where_it_sits.dart';
 import 'support/shell_screen.dart';
+import '../support/en.dart';
 
 /// Every screen phase 5 changed, after the header, the tutorial's hand and
 /// the Leave row changed: the five games' own lists of every screen a
@@ -403,10 +404,10 @@ void main() {
 
             if (name == 'start_end_question') {
               expectDialogReadable(tester, [
-                WordHuntStrings.endHuntTitle,
-                WordHuntStrings.endHuntBody('Ama'),
-                WordHuntStrings.keepHunt,
-                WordHuntStrings.endHunt,
+                WordHuntStrings.endHuntTitle(en),
+                WordHuntStrings.endHuntBody(en, 'Ama'),
+                WordHuntStrings.keepHunt(en),
+                WordHuntStrings.endHunt(en),
               ]);
               meet('end this hunt question', game);
             }
@@ -669,12 +670,12 @@ GameShellScreen _wordHuntEnding(String? partnerName) {
     arrange: (gateway) => gateway.holdNext('declineSession', ending),
     then: (tester, gateway) async {
       await _openSupport(tester);
-      await tester.tap(_inSheet(WordHuntStrings.endThisHunt));
+      await tester.tap(_inSheet(WordHuntStrings.endThisHunt(en)));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
           of: find.byType(AlertDialog),
-          matching: find.text(WordHuntStrings.endHunt),
+          matching: find.text(WordHuntStrings.endHunt(en)),
         ),
       );
       await tester.pump();
@@ -727,7 +728,7 @@ Map<String, _Screen> _platformScreens(String? partnerName) {
           partnerName: partnerName,
           loadingHold: hold,
         )['play_my_roll']!,
-        SnakesStrings.endThisGame,
+        SnakesStrings.endThisGame(en),
       ),
       theme: snakesTheme,
     ),
@@ -737,7 +738,7 @@ Map<String, _Screen> _platformScreens(String? partnerName) {
           partnerName: partnerName,
           loadingHold: hold,
         )['start']!,
-        WordHuntStrings.endThisHunt,
+        WordHuntStrings.endThisHunt(en),
       ),
       theme: wordHuntTheme,
     ),
@@ -747,7 +748,7 @@ Map<String, _Screen> _platformScreens(String? partnerName) {
           partnerName: partnerName,
           loadingHold: hold,
         )['hunt']!,
-        WordHuntStrings.stopLooking,
+        WordHuntStrings.stopLooking(en),
       ),
       theme: wordHuntTheme,
     ),

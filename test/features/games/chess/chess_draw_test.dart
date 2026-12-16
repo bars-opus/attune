@@ -14,6 +14,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Passes every call through to the fake, holding getState while [state]
 /// is set (as chess_play_test's).
@@ -114,21 +115,21 @@ void main() {
 
   Finder offerButton() => find.byWidgetPredicate(
     (widget) =>
-        widget is GameSecondaryButton && widget.label == ChessStrings.offerDraw,
+        widget is GameSecondaryButton && widget.label == ChessStrings.offerDraw(en),
   );
   Finder acceptButton() => find.byWidgetPredicate(
     (widget) =>
-        widget is GamePrimaryButton && widget.label == ChessStrings.acceptDraw,
+        widget is GamePrimaryButton && widget.label == ChessStrings.acceptDraw(en),
   );
   Finder keepButton() => find.byWidgetPredicate(
     (widget) =>
         widget is GameSecondaryButton &&
-        widget.label == ChessStrings.declineDraw,
+        widget.label == ChessStrings.declineDraw(en),
   );
-  Finder askOffer() => find.widgetWithText(TextButton, ChessStrings.offerDraw);
-  Finder askKeep() => find.widgetWithText(TextButton, ChessStrings.declineDraw);
-  final theirOffer = find.text(ChessStrings.drawOfferFrom('Ama'));
-  final myOffer = find.text(ChessStrings.drawOffered('Ama'));
+  Finder askOffer() => find.widgetWithText(TextButton, ChessStrings.offerDraw(en));
+  Finder askKeep() => find.widgetWithText(TextButton, ChessStrings.declineDraw(en));
+  final theirOffer = find.text(ChessStrings.drawOfferFrom(en, 'Ama'));
+  final myOffer = find.text(ChessStrings.drawOffered(en, 'Ama'));
 
   List<int> offers() => [
     for (final call in gateway.log)
@@ -180,7 +181,7 @@ void main() {
     expect(offerButton(), findsOneWidget);
     await tester.tap(offerButton());
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.offerDrawBody), findsOneWidget);
+    expect(find.text(ChessStrings.offerDrawBody(en)), findsOneWidget);
     expect(askKeep(), findsOneWidget);
     expect(gateway.count('offerDraw'), 0);
 
@@ -198,7 +199,7 @@ void main() {
     await tester.tap(askKeep());
     await tester.pumpAndSettle();
     expect(gateway.count('offerDraw'), 0);
-    expect(find.text(ChessStrings.offerDrawBody), findsNothing);
+    expect(find.text(ChessStrings.offerDrawBody(en)), findsNothing);
     expect(tester.widget<GameSecondaryButton>(offerButton()).onTap, isNotNull);
     expect(boardOf(tester).onSquare, isNotNull);
   });
@@ -337,10 +338,10 @@ void main() {
 
     expect(offers(), [1]);
     expect(gateway.game!.drawOfferedBy, isNull);
-    expect(find.text(ChessStrings.drawNotSent), findsNothing);
-    expect(find.text(ChessStrings.drawTooSoon), findsNothing);
+    expect(find.text(ChessStrings.drawNotSent(en)), findsNothing);
+    expect(find.text(ChessStrings.drawTooSoon(en)), findsNothing);
     // Review Phase 3 M4: the player is told the offer did not go.
-    expect(find.text(ChessStrings.drawOfferStale), findsOneWidget);
+    expect(find.text(ChessStrings.drawOfferStale(en)), findsOneWidget);
     expect(find.bySemanticsLabel('Black pawn on e5'), findsOneWidget);
     expect(myOffer, findsNothing);
     expect(offerButton(), findsOneWidget);
@@ -351,7 +352,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('Move knight to f3'));
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.drawOfferStale), findsNothing);
+    expect(find.text(ChessStrings.drawOfferStale(en)), findsNothing);
   });
 
   testWidgets('the partner accepting while my board is open ends the game', (
@@ -378,7 +379,7 @@ void main() {
     expect(offerButton(), findsNothing);
     expect(endings, 0);
     // The offerer is told what became of the offer (review M1).
-    expect(find.text(ChessStrings.drawDeclined('Ama')), findsOneWidget);
+    expect(find.text(ChessStrings.drawDeclined(en, 'Ama')), findsOneWidget);
   });
 
   testWidgets("the partner's move closes my open offer", (tester) async {
@@ -389,12 +390,12 @@ void main() {
     live.fire();
     await tester.pumpAndSettle();
     expect(myOffer, findsNothing);
-    expect(find.text(ChessStrings.drawDeclined('Ama')), findsOneWidget);
+    expect(find.text(ChessStrings.drawDeclined(en, 'Ama')), findsOneWidget);
     // Offered on ply 1; ply 2 now: one more half-move first.
     expect(offerButton(), findsNothing);
     await moveKnight(tester);
     // Said only while the position it was true of stands.
-    expect(find.text(ChessStrings.drawDeclined('Ama')), findsNothing);
+    expect(find.text(ChessStrings.drawDeclined(en, 'Ama')), findsNothing);
     expect(offerButton(), findsOneWidget);
   });
 
@@ -407,7 +408,7 @@ void main() {
     // Ama accepts; this phone has not heard.
     gateway.partnerAnswersDraw(accept: true);
     await moveKnight(tester);
-    expect(find.text(ChessStrings.moveNotSent), findsNothing);
+    expect(find.text(ChessStrings.moveNotSent(en)), findsNothing);
     expect(endings, 1);
     expect(held(tester).isDraw, isTrue);
     expect(gateway.game!.moves, isEmpty);
@@ -420,7 +421,7 @@ void main() {
       await pumpGame(tester);
       gateway.failNext(TimeoutException('offline'));
       await offer(tester);
-      expect(find.text(ChessStrings.drawNotSent), findsOneWidget);
+      expect(find.text(ChessStrings.drawNotSent(en)), findsOneWidget);
       expect(gateway.game!.drawOfferedBy, isNull);
       expect(myOffer, findsNothing);
       expect(
@@ -431,7 +432,7 @@ void main() {
 
       // Tried again, it goes, and the line goes with it.
       await offer(tester);
-      expect(find.text(ChessStrings.drawNotSent), findsNothing);
+      expect(find.text(ChessStrings.drawNotSent(en)), findsNothing);
       expect(myOffer, findsOneWidget);
     });
 
@@ -443,7 +444,7 @@ void main() {
       gateway.failNext(TimeoutException('offline'));
       await tester.tap(acceptButton());
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.drawNotSent), findsOneWidget);
+      expect(find.text(ChessStrings.drawNotSent(en)), findsOneWidget);
       expect(gateway.game!.status, 'active');
       expect(theirOffer, findsOneWidget);
       expect(tester.widget<GamePrimaryButton>(acceptButton()).onTap, isNotNull);
@@ -457,8 +458,8 @@ void main() {
       // The server holds an earlier offer this phone has not heard of.
       gateway.game = gateway.game!.copyWith(drawOfferPly: 0);
       await offer(tester);
-      expect(find.text(ChessStrings.drawTooSoon), findsOneWidget);
-      expect(find.text(ChessStrings.drawNotSent), findsNothing);
+      expect(find.text(ChessStrings.drawTooSoon(en)), findsOneWidget);
+      expect(find.text(ChessStrings.drawNotSent(en)), findsNothing);
       expect(offerButton(), findsNothing);
       expect(boardOf(tester).onSquare, isNotNull);
     });
@@ -502,7 +503,7 @@ void main() {
     expect(tester.widget<GameSecondaryButton>(offerButton()).onTap, isNull);
     await tester.tap(offerButton(), warnIfMissed: false);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(ChessStrings.offerDrawBody), findsNothing);
+    expect(find.text(ChessStrings.offerDrawBody(en)), findsNothing);
     expect(gateway.count('offerDraw'), 1);
 
     hold.complete();

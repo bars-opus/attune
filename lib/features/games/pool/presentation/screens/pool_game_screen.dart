@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -68,6 +69,7 @@ bool _endsWithNoResult(PoolSession session) => session.shotNo < 2;
 Widget poolStepScreen(
   PoolStepKind drawn,
   PoolReading reading, {
+  required AppLocalizations l,
   String? partnerName,
   required bool partnerNameSettled,
   required VoidCallback onBack,
@@ -88,13 +90,13 @@ Widget poolStepScreen(
     icon: icon,
     title: title,
     message: message,
-    actionLabel: GameStrings.backToGames,
+    actionLabel: GameText.backToGames(l),
     onAction: onBack,
   );
   Widget notFound() => status(
     PoolStepKind.notFound,
     Icons.search_off_rounded,
-    PoolStrings.notFoundTitle,
+    PoolStrings.notFoundTitle(l),
   );
 
   if (session == null || !poolIsMember(session, reading.viewerId)) {
@@ -113,8 +115,8 @@ Widget poolStepScreen(
       return status(
         kind,
         Icons.hourglass_disabled_outlined,
-        PoolStrings.endedUnplayedTitle,
-        PoolStrings.endedUnplayedBody,
+        PoolStrings.endedUnplayedTitle(l),
+        PoolStrings.endedUnplayedBody(l),
       );
     case PoolStepKind.invitation:
     case PoolStepKind.invitationSent:
@@ -152,6 +154,8 @@ Widget poolStepScreen(
 
 class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
     with WidgetsBindingObserver {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   String? _found;
   bool _resolving = false;
   bool _resolveFailed = false;
@@ -306,7 +310,7 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
     // Decided from the game as it stood when asked; the server checks it
     // again (RESIGN_INSTEAD, STATE_CHANGED: news).
     final noResult = _endsWithNoResult(session);
-    final label = noResult ? PoolStrings.endGame : PoolStrings.resign;
+    final label = noResult ? PoolStrings.endGame(l) : PoolStrings.resign(l);
     final gate = _leave;
     if (_leaveFailed) setState(() => _leaveFailed = false);
     var stale = false;
@@ -316,12 +320,12 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
       result = await gate.run(
         context,
         theme: PoolLook.theme,
-        title: noResult ? PoolStrings.endGameTitle : PoolStrings.resignTitle,
+        title: noResult ? PoolStrings.endGameTitle(l) : PoolStrings.resignTitle(l),
         message:
             noResult
-                ? PoolStrings.endGameBody
-                : PoolStrings.resignBody(partnerName),
-        stayLabel: PoolStrings.keepPlaying,
+                ? PoolStrings.endGameBody(l)
+                : PoolStrings.resignBody(l, partnerName),
+        stayLabel: PoolStrings.keepPlaying(l),
         leaveLabel: label,
         end: () async {
           if (!inPlay(held()) || !identical(gate, _leave)) {
@@ -386,8 +390,8 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
       if (_resolveFailed) {
         return PoolStatusScreen(
           icon: Icons.cloud_off_rounded,
-          title: GameStrings.somethingWentWrong,
-          actionLabel: GameStrings.tryAgain,
+          title: GameText.somethingWentWrong(l),
+          actionLabel: GameText.tryAgain(l),
           onAction: () {
             if (!_resolving) unawaited(_resolve());
           },
@@ -410,8 +414,8 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
       error:
           (_, retry, busy) => PoolStatusScreen(
             icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
+            title: GameText.somethingWentWrong(l),
+            actionLabel: GameText.tryAgain(l),
             onAction: retry,
             busy: busy,
           ),
@@ -423,9 +427,9 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
     );
   }
 
-  Widget _signIn() => const PoolStatusScreen(
+  Widget _signIn() => PoolStatusScreen(
     icon: Icons.lock_outline_rounded,
-    title: GameStrings.signInToContinue,
+    title: GameText.signInToContinue(l),
   );
 
   /// A reading made for another account: drawn as loading, and after this
@@ -494,6 +498,7 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
     final screen = poolStepScreen(
       drawn,
       reading,
+      l: l,
       partnerName: partnerName,
       partnerNameSettled: nameSettled,
       onBack: _toGames,
@@ -510,8 +515,8 @@ class _PoolGameScreenState extends ConsumerState<PoolGameScreen>
       onLeave: _leaveGame,
       label:
           _endsWithNoResult(session!)
-              ? PoolStrings.endGame
-              : PoolStrings.resign,
+              ? PoolStrings.endGame(l)
+              : PoolStrings.resign(l),
       child: table,
     );
   }

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -60,6 +61,8 @@ class WordHuntResultScreen extends ConsumerStatefulWidget {
 
 class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
     with GameWriteGates<WordHuntResultScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Play again. The screen leaves once it worked: it never opens again.
   late final GameWriteGate _again = writeGate(rereading: () => true);
 
@@ -141,10 +144,10 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
   Widget build(BuildContext context) {
     final session = widget.reading.session!;
     final failure =
-        _again.failed ? wordHuntStartFailureText(_again.error!) : null;
+        _again.failed ? wordHuntStartFailureText(l, _again.error!) : null;
     return GameCompleteScreen(
       theme: wordHuntTheme,
-      headline: wordHuntHeadline(session, partnerName: widget.partnerName),
+      headline: wordHuntHeadline(l, session, partnerName: widget.partnerName),
       word: session.word ?? WordHuntStrings.fallbackWord,
       names: const [],
       onPlayAgain: _playAgain,
@@ -190,8 +193,13 @@ class _Summary extends StatelessWidget {
   /// An attempt still in progress on a hunt that is over is one the server
   /// should never send (only a generic abandon could leave it): it ended
   /// with the hunt, so it reads as a timeout, never as an assertion.
-  static String _label(WordHuntStatus outcome, int? elapsedMs) =>
+  static String _label(
+    AppLocalizations l,
+    WordHuntStatus outcome,
+    int? elapsedMs,
+  ) =>
       wordHuntOutcomeLabel(
+        l,
         outcome == WordHuntStatus.inProgress
             ? WordHuntStatus.timedOut
             : outcome,
@@ -200,6 +208,7 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final grid = session.grid;
     final placement = session.placement;
     final word = session.word;
@@ -214,8 +223,9 @@ class _Summary extends StatelessWidget {
             children: [
               Expanded(
                 child: _Panel(
-                  who: WordHuntStrings.you,
+                  who: WordHuntStrings.you(l),
                   outcome: _label(
+                    l,
                     wordHuntMyOutcome(session),
                     session.myElapsedMs,
                   ),
@@ -224,11 +234,12 @@ class _Summary extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: _Panel(
-                  who: GameStrings.partnerLabel(
+                  who: GameText.partnerLabel(l, 
                     partnerName,
                     sentenceStart: true,
                   ),
                   outcome: _label(
+                    l,
                     wordHuntPartnerOutcome(session),
                     session.partnerElapsedMs,
                   ),
@@ -239,10 +250,10 @@ class _Summary extends StatelessWidget {
         ),
         if (wordHuntWithinASecond(session)) ...[
           const SizedBox(height: 16),
-          const Text(
-            WordHuntStrings.withinASecond,
+          Text(
+            WordHuntStrings.withinASecond(l),
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               color: GameTheme.onGround,
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -252,10 +263,10 @@ class _Summary extends StatelessWidget {
         ],
         if (grid != null && placement != null && placement.isNotEmpty) ...[
           const SizedBox(height: 24),
-          const Text(
-            WordHuntStrings.whereItWas,
+          Text(
+            WordHuntStrings.whereItWas(l),
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               color: GameTheme.onGround,
               fontSize: 16,
               fontWeight: FontWeight.w800,

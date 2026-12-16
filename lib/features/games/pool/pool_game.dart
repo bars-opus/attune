@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_definition.dart';
@@ -27,15 +29,15 @@ import 'package:go_router/go_router.dart';
 final GameDefinition poolGame = GameDefinition(
   gameType: 'pool',
   title: gameTypeDisplayName('pool'),
-  collectionLabel: PoolStrings.collection,
-  tagline: PoolStrings.tagline,
+  collectionLabel: 'Arcade',
+  tagline: AppLocalizationsEn().games_platform_tagline_pool,
   theme: PoolLook.theme,
   icon: gameGlyphFor('pool'),
   // The landing page's hero slot is 220 high.
   heroBuilder: (context, theme) => const PoolSample(side: 196),
   // The hub card, the landing page and the chat's tiles.
   artworkBuilder: poolArtwork,
-  howToPlay: PoolStrings.howToPlay,
+  howToPlayOf: PoolStrings.howToPlay,
   // Pool's own tab: empty until the play screen brings the aim line.
   settingsBuilder: (context) => const PoolSettings(),
   controller: const PoolController(),
@@ -172,6 +174,7 @@ class PoolController extends GameController {
     WidgetRef ref,
     GameLandingState state,
   ) {
+    final l = AppLocalizations.of(context)!;
     if (state.status == GameLandingStatus.loading) return const [];
     final account = ref.read(poolSignedInNowProvider)();
     final read = poolStandingProvider(account);
@@ -201,13 +204,13 @@ class PoolController extends GameController {
       // Whatever the button says: starting the next game does
       // not take the last result away.
       GameEntry(
-        title: PoolStrings.seeLastGame,
+        title: PoolStrings.seeLastGame(l),
         onTap: guarded(
           () => openSession(context, ref, sessionId: lastFinished),
         ),
       ),
       GameEntry(
-        title: PoolStrings.pastGames,
+        title: PoolStrings.pastGames(l),
         // Not awaited: the sheet stays open while a game is picked, and the
         // page hears it has closed through onResume.
         onTap: guarded(
@@ -234,6 +237,7 @@ class PoolController extends GameController {
     // Taken before the first await: by the time the couple is read, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final account = container.read(poolSignedInNowProvider)();
     final String? relationshipId;
@@ -243,13 +247,13 @@ class PoolController extends GameController {
     } catch (error) {
       debugPrint('Pool: the couple did not read: ${error.runtimeType}');
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.couldNotStart)),
+        SnackBar(content: Text(GameText.couldNotStart(l))),
       );
       return;
     }
     if (relationshipId == null) {
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.needsRelationship)),
+        SnackBar(content: Text(GameText.needsRelationship(l))),
       );
       return;
     }
@@ -296,6 +300,7 @@ class PoolController extends GameController {
     // Taken before the first await: by the time the server answers, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final ({String relationshipId, String sessionId}) created;
     try {
@@ -303,7 +308,7 @@ class PoolController extends GameController {
     } catch (error) {
       debugPrint('Pool: the start failed: ${error.runtimeType}');
       messenger?.showSnackBar(
-        SnackBar(content: Text(poolStartFailureText(error))),
+        SnackBar(content: Text(poolStartFailureText(l, error))),
       );
       return;
     }

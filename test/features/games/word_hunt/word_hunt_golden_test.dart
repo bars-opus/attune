@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/shell_screen.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// The Word Hunt pictures no other test takes, through the real router:
 /// the hunt mid-drag, under the app's light theme, at 430 wide and on a
@@ -188,7 +189,7 @@ void main() {
         gameHost(
           GameScaffold(
             theme: const GameTheme(primary: GameColors.wordHunt),
-            subtitle: WordHuntStrings.find,
+            subtitle: WordHuntStrings.find(en),
             title: 'TIGER',
             body: Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),

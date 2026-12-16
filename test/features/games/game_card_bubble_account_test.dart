@@ -11,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/auth_switch.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _invitation = GameCardState(
   gameType: 'truth_or_dare',
@@ -47,6 +48,8 @@ void main() {
           designSize: const Size(390, 844),
           builder:
               (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
                 theme: AppTheme.lightTheme,
                 home: Scaffold(
                   body: ValueListenableBuilder<bool>(

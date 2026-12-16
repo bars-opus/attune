@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -45,10 +46,10 @@ class GameHowToPlaySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rules = definition.howToPlay;
+    final rules = definition.howToPlayIn(AppLocalizations.of(context)!);
 
     return GameInfoSheet(
-      title: GameStrings.howToPlay,
+      title: GameText.howToPlay(AppLocalizations.of(context)!),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -103,7 +104,7 @@ class GameInfoSheet extends StatelessWidget {
                 Flexible(child: SingleChildScrollView(child: child)),
                 const SizedBox(height: 8),
                 GamePrimaryButton(
-                  label: GameStrings.gotIt,
+                  label: GameText.gotIt(AppLocalizations.of(context)!),
                   onTap: () => Navigator.of(context).maybePop(),
                 ),
               ],

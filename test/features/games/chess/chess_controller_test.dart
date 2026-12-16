@@ -26,6 +26,7 @@ import '../platform/support/quietly.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/chess_fakes.dart';
 import 'support/chess_landing_support.dart';
+import '../support/en.dart';
 
 const chessController = ChessController();
 
@@ -193,11 +194,11 @@ void main() {
 
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(screen(tester).entries, isEmpty);
-    expect(find.text(ChessStrings.seeLastGame), findsNothing);
-    expect(find.text(ChessStrings.pastGames), findsNothing);
-    expect(find.text(ChessStrings.tagline), findsOneWidget);
+    expect(find.text(ChessStrings.seeLastGame(en)), findsNothing);
+    expect(find.text(ChessStrings.pastGames(en)), findsNothing);
+    expect(find.text(ChessStrings.tagline(en)), findsOneWidget);
     expect(standingReads(), 1);
   });
 
@@ -209,7 +210,7 @@ void main() {
 
     expect(find.widgetWithText(GamePrimaryButton, 'Join'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
-    expect(screen(tester).state.caption, 'Ama started a game');
+    expect(screen(tester).state.captionFor(en), 'Ama started a game');
     expect(screen(tester).entries, isEmpty);
   });
 
@@ -219,7 +220,7 @@ void main() {
     gateway.game = _theirInvitation;
     await pumpPage(tester, partnerName: null);
 
-    expect(screen(tester).state.caption, 'Your partner started a game');
+    expect(screen(tester).state.captionFor(en), 'Your partner started a game');
     expect(find.textContaining('Ama'), findsNothing);
   });
 
@@ -233,7 +234,7 @@ void main() {
       findsOneWidget,
     );
     expect(primary(tester).onTap, isNull);
-    expect(screen(tester).state.caption, ChessStrings.captionInvitationSent);
+    expect(screen(tester).state.captionFor(en), ChessStrings.captionInvitationSent(en));
     expect(rowTitles(tester), [GameStrings.openGame]);
 
     await tester.tap(find.text(GameStrings.openGame));
@@ -248,7 +249,7 @@ void main() {
     await pumpPage(tester);
 
     expect(find.widgetWithText(GamePrimaryButton, 'Your turn'), findsOneWidget);
-    expect(screen(tester).state.caption, ChessStrings.yourMove);
+    expect(screen(tester).state.captionFor(en), ChessStrings.yourMove(en));
     expect(screen(tester).entries, isEmpty);
 
     await tapPrimary(tester);
@@ -267,7 +268,7 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Waiting for Ama'),
       findsOneWidget,
     );
-    expect(screen(tester).state.caption, ChessStrings.theirMove('Ama'));
+    expect(screen(tester).state.captionFor(en), ChessStrings.theirMove(en, 'Ama'));
     expect(rowTitles(tester), [GameStrings.openGame]);
 
     await tester.tap(find.text(GameStrings.openGame));
@@ -285,14 +286,14 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Play again'),
       findsOneWidget,
     );
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(rowTitles(tester), [
-      ChessStrings.seeLastGame,
-      ChessStrings.pastGames,
+      ChessStrings.seeLastGame(en),
+      ChessStrings.pastGames(en),
     ]);
-    expect(find.text('1. ${ChessStrings.seeLastGame}'), findsNothing);
+    expect(find.text('1. ${ChessStrings.seeLastGame(en)}'), findsNothing);
 
-    await tester.tap(find.text(ChessStrings.seeLastGame));
+    await tester.tap(find.text(ChessStrings.seeLastGame(en)));
     await tester.pumpAndSettle();
     expect(find.text(chessOpened('s1')), findsOneWidget);
     expect(gateway.count('createSession'), 0);
@@ -308,11 +309,11 @@ void main() {
 
     expect(rowTitles(tester), [
       GameStrings.openGame,
-      ChessStrings.seeLastGame,
-      ChessStrings.pastGames,
+      ChessStrings.seeLastGame(en),
+      ChessStrings.pastGames(en),
     ]);
 
-    await tester.tap(find.text(ChessStrings.seeLastGame));
+    await tester.tap(find.text(ChessStrings.seeLastGame(en)));
     await tester.pumpAndSettle();
     expect(find.text(chessOpened('s1')), findsOneWidget);
     await back(tester);
@@ -358,7 +359,7 @@ void main() {
     final said = await quietly(() => tapPrimary(tester));
 
     expect(said, isNotEmpty);
-    expect(find.text(ChessStrings.tooManyGames), findsOneWidget);
+    expect(find.text(ChessStrings.tooManyGames(en)), findsOneWidget);
     expect(find.textContaining('opened:'), findsNothing);
     expect(gateway.game, isNull);
     expect(standingReads(), 1);
@@ -589,7 +590,7 @@ void main() {
     await back(tester);
 
     expect(standingReads(), 2);
-    expect(screen(tester).state.caption, ChessStrings.theirMove('Ama'));
+    expect(screen(tester).state.captionFor(en), ChessStrings.theirMove(en, 'Ama'));
   });
 
   testWidgets('a session event reads where the couple stands again', (
@@ -659,9 +660,9 @@ void main() {
     expect(chessGame.gameType, 'chess');
     expect(chessGame.title, 'Chess');
     expect(chessGame.collectionLabel, 'Arcade');
-    expect(chessGame.tagline, ChessStrings.tagline);
-    expect(chessGame.howToPlay, ChessStrings.howToPlay);
-    expect(ChessStrings.howToPlay, [
+    expect(chessGame.tagline, ChessStrings.tagline(en));
+    expect(chessGame.howToPlayIn(en), ChessStrings.howToPlay(en));
+    expect(ChessStrings.howToPlay(en), [
       'You and your partner take turns to move one piece. White moves '
           'first.',
       'Touch one of your pieces to see every square it can go to.',

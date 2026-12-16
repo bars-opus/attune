@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_colors.dart';
@@ -141,7 +142,9 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
   ) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final titles = [for (final d in games) d.title];
+        final titles = [
+          for (final d in games) d.titleIn(AppLocalizations.of(context)!),
+        ];
         if (GameHubCarousel.fits(context, constraints.maxWidth, titles)) {
           return GameHubCarousel(
             games: games,
@@ -239,8 +242,8 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                                 : circleBackIcon(context),
                         semanticLabel:
                             widget.inSheet
-                                ? GameStrings.close
-                                : GameStrings.back,
+                                ? GameText.close(AppLocalizations.of(context)!)
+                                : GameText.back(AppLocalizations.of(context)!),
                         onTap:
                             widget.inSheet
                                 ? () => Navigator.of(context).maybePop()
@@ -304,9 +307,9 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                           children: [
                             Semantics(
                               header: true,
-                              child: const Text(
-                                GameStrings.games,
-                                style: TextStyle(
+                              child: Text(
+                                GameText.games(AppLocalizations.of(context)!),
+                                style: const TextStyle(
                                   fontSize: 36,
                                   fontWeight: FontWeight.w700,
                                   height: 1.05,
@@ -318,7 +321,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                             const SizedBox(height: 4),
                             Text(
                               name != null && name.isNotEmpty
-                                  ? GameStrings.playWith(name)
+                                  ? GameText.playWith(AppLocalizations.of(context)!, name)
                                   : '',
                               style: const TextStyle(
                                 color: GameTheme.mutedOnGround,
@@ -362,7 +365,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                 ),
                 ],
                 if (sessions.isNotEmpty) ...[
-                  _inset(const _SectionTitle(GameStrings.continuePlaying)),
+                  _inset(_SectionTitle(GameText.continuePlaying(AppLocalizations.of(context)!))),
                   GameHubTwoRows(
                     side: _side,
                     children: [
@@ -371,7 +374,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                   ),
                 ],
                 if (previous.isNotEmpty) ...[
-                  _inset(const _SectionTitle(GameStrings.previouslyPlayed)),
+                  _inset(_SectionTitle(GameText.previouslyPlayed(AppLocalizations.of(context)!))),
                   _carousel(previous, plusFor),
                 ],
                 if (launch.isNotEmpty) ...[
@@ -379,7 +382,10 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                   for (final category in _categories(launch))
                     GameHubCategoryRows(
                       key: ValueKey('game-hub-category-${category.key}'),
-                      title: category.key,
+                      title: GameText.collectionName(
+                        AppLocalizations.of(context)!,
+                        category.key,
+                      ),
                       games: category.value,
                       plusFor: plusFor,
                       onOpen: _openLanding,
@@ -389,7 +395,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                 if (comingSoon.isNotEmpty)
                   GameHubCategoryRows(
                     key: const ValueKey('game-hub-category-coming-soon'),
-                    title: GameStrings.comingSoon,
+                    title: GameText.comingSoon(AppLocalizations.of(context)!),
                     games: comingSoon,
                     side: _side,
                   ),
@@ -517,14 +523,23 @@ class _SessionRow extends ConsumerWidget {
     final action =
         state.status == GameLandingStatus.loading || !state.moveKnown
             ? null
-            : landingAction(state);
-    final title = definition?.title ?? gameTypeDisplayName(gameType);
+            : landingAction(state, AppLocalizations.of(context)!);
+    final title =
+        definition?.titleIn(AppLocalizations.of(context)!) ??
+        GameText.gameName(AppLocalizations.of(context)!, gameType);
 
     return Semantics(
       container: true,
       excludeSemantics: true,
       button: true,
-      label: action == null ? title : '$title, ${action.label}',
+      label:
+          action == null
+              ? title
+              : GameText.titleAndStatus(
+                AppLocalizations.of(context)!,
+                title,
+                action.label,
+              ),
       onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

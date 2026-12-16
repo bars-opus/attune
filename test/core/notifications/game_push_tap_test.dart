@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Tap {
   late BuildContext context;
@@ -102,7 +103,9 @@ Future<_Tap> _pump(WidgetTester tester, {String gameType = 'word_hunt'}) async {
           return (gameType: gameType, relationshipId: 'r1');
         }),
       ],
-      child: MaterialApp.router(routerConfig: router),
+      child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,routerConfig: router),
     ),
   );
   await tester.pumpAndSettle();

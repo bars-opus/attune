@@ -48,12 +48,24 @@ final gameInviteGatewayProvider = Provider<GameInviteGateway>(
 /// backing out of a game you did not send must leave no trace, and the
 /// old flow created the session on selection, so a glance at the
 /// catalogue posted a card.
+/// Why a send failed when the app itself says so (the words come from the
+/// language files where the composer is drawn). A refusal that carries the
+/// server's own sentence is [GameComposerState.errorMessage] instead.
+enum GameComposerProblem {
+  /// The request did not get through.
+  couldNotSend,
+
+  /// A new 36 Questions journey needs Plus (Settings > Plan).
+  needsPlus,
+}
+
 @immutable
 class GameComposerState {
   const GameComposerState({
     this.gameType,
     this.sending = false,
     this.errorMessage,
+    this.problem,
   });
 
   /// The game waiting to be sent. Null when the composer is a text field.
@@ -61,18 +73,23 @@ class GameComposerState {
   final bool sending;
   final String? errorMessage;
 
+  /// The app's own reason for a failed send, shown in the reader's language.
+  final GameComposerProblem? problem;
+
   bool get isStaged => gameType != null;
 
   GameComposerState copyWith({
     String? gameType,
     bool? sending,
     String? errorMessage,
+    GameComposerProblem? problem,
     bool clearGame = false,
     bool clearError = false,
   }) => GameComposerState(
     gameType: clearGame ? null : (gameType ?? this.gameType),
     sending: sending ?? this.sending,
     errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+    problem: clearError ? null : (problem ?? this.problem),
   );
 }
 
@@ -161,23 +178,22 @@ class GameComposerNotifier extends StateNotifier<GameComposerState> {
       // the server refused it. Said plainly, never as a failure.
       if (premiumNeedOf(error) != null) {
         _resetKey();
-        state = state.copyWith(sending: false, errorMessage: kGameInvitePlusLine);
+        state = state.copyWith(
+          sending: false,
+          problem: GameComposerProblem.needsPlus,
+        );
         return null;
       }
       // Never surface the raw exception: it can carry connection
       // details and row contents (checklist 2.4, 5.5).
       state = state.copyWith(
         sending: false,
-        errorMessage: 'Could not send. Check your connection.',
+        problem: GameComposerProblem.couldNotSend,
       );
       return null;
     }
   }
 }
-
-/// What the composer says when a start needs Couples (Settings > Plan).
-const kGameInvitePlusLine =
-    'Starting a new 36 Questions journey is part of Plus. See Settings > Plan.';
 
 /// The composer for one conversation, keyed by relationship.
 final gameComposerProvider = StateNotifierProvider.family<

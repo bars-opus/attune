@@ -1,160 +1,195 @@
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
-/// Every sentence Snakes and Ladders shows, word for word as the phase 4b
-/// plan's "The words" gives it.
+/// Every sentence Snakes and Ladders shows, read from the language files.
+/// Each takes the screen's `AppLocalizations` first.
 ///
-/// `\u00A0` is the tables' `~`: a non-breaking space that keeps a last
-/// short word from standing alone on a line. A partner with no name is
-/// "your partner" ("Your partner" at the start of a sentence) through
-/// [GameStrings.partnerLabel]: never "Partner", never "both". No server
-/// sentence (SnakesApiError.message) is ever shown. No sentence says won,
-/// lost, beat, win, winner, loser, first or both.
+/// A partner with no name is "your partner" ("Your partner" at the start of
+/// a sentence) through [GameText.partnerLabel]: never "Partner", never
+/// "both". No server sentence (SnakesApiError.message) is ever shown. No
+/// sentence says won, lost, beat, win, winner, loser, first or both.
 abstract final class SnakesStrings {
-  static String _name(String? name) => GameStrings.partnerLabel(name);
-  static String _startName(String? name) =>
-      GameStrings.partnerLabel(name, sentenceStart: true);
+  static String _name(AppLocalizations l, String? name) =>
+      GameText.partnerLabel(l, name);
+  static String _startName(AppLocalizations l, String? name) =>
+      GameText.partnerLabel(l, name, sentenceStart: true);
+
+  static String title(AppLocalizations l) => l.games_platform_name_snakes;
+  static String tagline(AppLocalizations l) =>
+      l.games_platform_tagline_snakes;
+  static String inviteWaitingForYou(AppLocalizations l) =>
+      l.games_snakes_inviteWaitingForYou;
 
   // The game
-  static const String tagline = 'No questions, just a die';
-  static const List<String> howToPlay = [
-    'Take turns rolling one die. Your token moves that many squares.',
-    'Land at the foot of a ladder and you climb to its top.',
-    'Land on a snake\'s head and you slide down to its tail.',
-    'You need the exact number to land on 100. Roll more and your token '
-        'turns back from 100.',
-    'The game ends when one of you reaches 100.',
-    'There is no clock. Roll whenever you like.',
+  static List<String> howToPlay(AppLocalizations l) => [
+    l.games_snakes_howToPlay1,
+    l.games_snakes_howToPlay2,
+    l.games_snakes_howToPlay3,
+    l.games_snakes_howToPlay4,
+    l.games_snakes_howToPlay5,
+    l.games_snakes_howToPlay6,
   ];
-  static const List<String> coach = [
-    'Pull the die down and let go to roll. The further you pull, the more it tumbles.',
-    'A ladder carries you up. A snake carries you down.',
-    'Land exactly on 100 to finish.',
+  static List<String> coach(AppLocalizations l) => [
+    l.games_snakes_coach1,
+    l.games_snakes_coach2,
+    l.games_snakes_coach3,
   ];
-  static const String sampleLabel =
-      'A small board with a ladder, a snake and two tokens.';
+  static String sampleLabel(AppLocalizations l) => l.games_snakes_sampleLabel;
 
   // The landing page
-  static String captionInvited(String? name) =>
-      '${_startName(name)} started a game';
-  static const String captionInvitationSent = 'Invitation sent';
-  static const String captionNoRolls = 'No rolls yet';
-  static String captionPositions(int mine, int theirs, String? name) =>
-      'You $mine · ${_startName(name)} $theirs';
-  static const String seeLastGame = 'See the last game';
-  static const String pastGames = 'Past games';
-  static const String tooManyGames =
-      'That is enough new games for now. Try again in a little\u00A0while.';
-  static const String pastGamesEmpty = 'No finished games yet.';
-  static const String pastGamesFailed = 'Past games could not be loaded.';
+  static String captionInvited(AppLocalizations l, String? name) =>
+      l.games_snakes_captionInvited(_startName(l, name));
+  static String captionInvitationSent(AppLocalizations l) =>
+      l.games_snakes_captionInvitationSent;
+  static String captionNoRolls(AppLocalizations l) =>
+      l.games_snakes_captionNoRolls;
+  static String captionPositions(
+    AppLocalizations l,
+    int mine,
+    int theirs,
+    String? name,
+  ) => l.games_snakes_captionPositions(mine, _startName(l, name), theirs);
+  static String seeLastGame(AppLocalizations l) => l.games_snakes_seeLastGame;
+  static String pastGames(AppLocalizations l) => l.games_snakes_pastGames;
+  static String tooManyGames(AppLocalizations l) =>
+      l.games_snakes_tooManyGames;
+  static String pastGamesEmpty(AppLocalizations l) =>
+      l.games_snakes_pastGamesEmpty;
+  static String pastGamesFailed(AppLocalizations l) =>
+      l.games_snakes_pastGamesFailed;
 
   /// A Past games row, for a screen reader; [date] is what the row shows
   /// (`MyDateFormat.join([toDate, toTime])` of the local time).
-  static String pastGameLabel(String date) => 'Game of $date';
+  static String pastGameLabel(AppLocalizations l, String date) =>
+      l.games_snakes_pastGameLabel(date);
 
   // The invitation
-  static String invitationTitle(String? name) =>
-      '${_startName(name)} started a\u00A0game';
-  static const String invitationBody =
-      'Take turns rolling one die up a board of ladders and snakes. You '
-      'have the opening roll. There is no\u00A0clock.';
-  static const String join = 'Join the game';
-  static const String notNow = 'Not now';
-  static const String joinFailed = 'You could not join. Try\u00A0again.';
-  static String sentTitle(String? name) =>
-      'Waiting for ${_name(name)} to\u00A0join';
-  static String sentBody(String? name) =>
-      'The invitation is in your chat. ${_startName(name)} has the opening '
-      'roll after\u00A0joining.';
-  static const String cancelInvitation = 'Cancel invitation';
+  static String invitationTitle(AppLocalizations l, String? name) =>
+      l.games_snakes_invitationTitle(_startName(l, name));
+  static String invitationBody(AppLocalizations l) =>
+      l.games_snakes_invitationBody;
+  static String join(AppLocalizations l) => l.games_snakes_join;
+  static String notNow(AppLocalizations l) => l.games_snakes_notNow;
+  static String joinFailed(AppLocalizations l) => l.games_snakes_joinFailed;
+  static String sentTitle(AppLocalizations l, String? name) =>
+      l.games_snakes_sentTitle(_name(l, name));
+  static String sentBody(AppLocalizations l, String? name) =>
+      l.games_snakes_sentBody(_startName(l, name));
+  static String cancelInvitation(AppLocalizations l) =>
+      l.games_snakes_cancelInvitation;
 
   // The board
   /// Square 0 is the word `start`, in both readouts.
-  static String _square(int square) => square == 0 ? 'start' : '$square';
-  static String readoutYou(int square) => 'You: ${_square(square)}';
-  static String readoutPartner(String? name, int square) =>
-      '${_startName(name)}: ${_square(square)}';
+  static String _square(AppLocalizations l, int square) =>
+      square == 0 ? l.games_snakes_squareStart : '$square';
+  static String readoutYou(AppLocalizations l, int square) =>
+      l.games_snakes_readoutYou(_square(l, square));
+  static String readoutPartner(AppLocalizations l, String? name, int square) =>
+      l.games_snakes_readoutPartner(_startName(l, name), _square(l, square));
 
   /// [readoutPartner] in two parts, so a long name can give way on screen
   /// and the square never does: the name, then the rest. Joined, they are
   /// [readoutPartner] exactly.
-  static String readoutPartnerName(String? name) => _startName(name);
-  static String readoutPartnerSquare(int square) => ': ${_square(square)}';
-  static const String noRollsYet = 'Nobody has rolled\u00A0yet.';
-  static const String yourRoll = 'Your\u00A0roll';
-  static String yourRollExact(int n) =>
-      'Your roll. Exactly $n reaches\u00A0100.';
-  static String partnersRoll(String? name) =>
-      '${_startName(name)}\'s\u00A0roll';
-  static const String rollFailed =
-      'The roll did not go through. Pull the die\u00A0again.';
-  static const String notSetUp =
-      'This game could not be set up. End it, then start a new\u00A0one.';
-  static const String endThisGame = 'End this game';
-  static const String leaveTitle = 'End this game?';
-  static String leaveBody(String? name) =>
-      'It ends for you and ${_name(name)}. Nobody reaches\u00A0100.';
-  static const String keepPlaying = 'Keep playing';
-  static const String endGame = 'End game';
+  static String readoutPartnerName(AppLocalizations l, String? name) =>
+      _startName(l, name);
+  static String readoutPartnerSquare(AppLocalizations l, int square) =>
+      l.games_snakes_readoutSquareAfterName(_square(l, square));
+  static String noRollsYet(AppLocalizations l) => l.games_snakes_noRollsYet;
+  static String yourRoll(AppLocalizations l) => l.games_snakes_yourRoll;
+  static String yourRollExact(AppLocalizations l, int n) =>
+      l.games_snakes_yourRollExact(n);
+  static String partnersRoll(AppLocalizations l, String? name) =>
+      l.games_snakes_partnersRoll(_startName(l, name));
+  static String rollFailed(AppLocalizations l) => l.games_snakes_rollFailed;
+  static String notSetUp(AppLocalizations l) => l.games_snakes_notSetUp;
+  static String endThisGame(AppLocalizations l) => l.games_snakes_endThisGame;
+  static String leaveTitle(AppLocalizations l) => l.games_snakes_leaveTitle;
+  static String leaveBody(AppLocalizations l, String? name) =>
+      l.games_snakes_leaveBody(_name(l, name));
+  static String keepPlaying(AppLocalizations l) => l.games_snakes_keepPlaying;
+  static String endGame(AppLocalizations l) => l.games_snakes_endGame;
 
   // A move: snakesMoveSentence. [who] is "You" or the partner's name at
   // the start of a sentence; [n] the die; [m] the square it ended on.
-  static String movedReached(String who, int n) =>
-      '$who rolled $n and reached\u00A0100.';
-  static String movedBouncedSlid(String who, int n, int m) =>
-      '$who rolled $n, turned back from 100 and slid down to\u00A0$m.';
-  static String movedBouncedClimbed(String who, int n, int m) =>
-      '$who rolled $n, turned back from 100 and climbed to\u00A0$m.';
-  static String movedBounced(String who, int n, int m) =>
-      '$who rolled $n, turned back from 100 and stopped on\u00A0$m.';
-  static String movedClimbed(String who, int n, int m) =>
-      '$who rolled $n and climbed to\u00A0$m.';
-  static String movedSlid(String who, int n, int m) =>
-      '$who rolled $n and slid down to\u00A0$m.';
-  static String movedTo(String who, int n, int m) =>
-      '$who rolled $n and moved to\u00A0$m.';
-  static const String you = 'You';
-  static String who(String? name) => _startName(name);
+  static String movedReached(AppLocalizations l, String who, int n) =>
+      l.games_snakes_movedReached(who, n);
+  static String movedBouncedSlid(AppLocalizations l, String who, int n, int m) =>
+      l.games_snakes_movedBouncedSlid(who, n, m);
+  static String movedBouncedClimbed(
+    AppLocalizations l,
+    String who,
+    int n,
+    int m,
+  ) => l.games_snakes_movedBouncedClimbed(who, n, m);
+  static String movedBounced(AppLocalizations l, String who, int n, int m) =>
+      l.games_snakes_movedBounced(who, n, m);
+  static String movedClimbed(AppLocalizations l, String who, int n, int m) =>
+      l.games_snakes_movedClimbed(who, n, m);
+  static String movedSlid(AppLocalizations l, String who, int n, int m) =>
+      l.games_snakes_movedSlid(who, n, m);
+  static String movedTo(AppLocalizations l, String who, int n, int m) =>
+      l.games_snakes_movedTo(who, n, m);
+  static String you(AppLocalizations l) => l.games_snakes_you;
+  static String who(AppLocalizations l, String? name) => _startName(l, name);
 
   // The ending
-  static const String headlineMine = 'You reached\u00A0100';
-  static String headlineTheirs(String? name) =>
-      '${_startName(name)} reached\u00A0100';
+  static String headlineMine(AppLocalizations l) => l.games_snakes_headlineMine;
+  static String headlineTheirs(AppLocalizations l, String? name) =>
+      l.games_snakes_headlineTheirs(_startName(l, name));
 
   /// A completed game whose winner is neither partner: defensive.
-  static const String headlineOver = 'The game is\u00A0over';
-  static const String resultWord = 'HOME';
-  static String rollsLine(int n) => 'The game took $n\u00A0rolls.';
-  static const String endedTitle =
-      'This game ended before anyone reached\u00A0100.';
-  static String endedBody(int mine, int theirs, String? name) {
-    final own = mine == 0 ? 'You were at the start.' : 'You were on $mine.';
+  static String headlineOver(AppLocalizations l) => l.games_snakes_headlineOver;
+  static String resultWord(AppLocalizations l) => l.games_snakes_resultWord;
+  static String rollsLine(AppLocalizations l, int n) =>
+      l.games_snakes_rollsLine(n);
+  static String endedTitle(AppLocalizations l) => l.games_snakes_endedTitle;
+  static String endedBody(
+    AppLocalizations l,
+    int mine,
+    int theirs,
+    String? name,
+  ) {
+    final own =
+        mine == 0
+            ? l.games_snakes_endedYouStart
+            : l.games_snakes_endedYouOn(mine);
     final other =
         theirs == 0
-            ? '${_startName(name)} was at the\u00A0start.'
-            : '${_startName(name)} was on\u00A0$theirs.';
+            ? l.games_snakes_endedPartnerStart(_startName(l, name))
+            : l.games_snakes_endedPartnerOn(_startName(l, name), theirs);
     return '$own $other';
   }
 
-  static const String endedUnplayedTitle =
-      'This game ended before it was\u00A0played.';
-  static const String endedUnplayedBody =
-      'Start a new one from Snakes and Ladders whenever you\u00A0like.';
-  static const String notFoundTitle = 'This game could not be\u00A0found.';
+  static String endedUnplayedTitle(AppLocalizations l) =>
+      l.games_snakes_endedUnplayedTitle;
+  static String endedUnplayedBody(AppLocalizations l) =>
+      l.games_snakes_endedUnplayedBody;
+  static String notFoundTitle(AppLocalizations l) =>
+      l.games_snakes_notFoundTitle;
 
   // For a screen reader
-  static String boardLabel(int mine, int theirs, String? name) {
+  static String boardLabel(
+    AppLocalizations l,
+    int mine,
+    int theirs,
+    String? name,
+  ) {
     final own =
-        mine == 0 ? 'You are at the start.' : 'You are on square $mine.';
+        mine == 0
+            ? l.games_snakes_boardLabelYouStart
+            : l.games_snakes_boardLabelYouOn(mine);
     final other =
         theirs == 0
-            ? '${_startName(name)} is at the start.'
-            : '${_startName(name)} is on square $theirs.';
-    return 'Board of 100 squares. $own $other';
+            ? l.games_snakes_boardLabelPartnerStart(_startName(l, name))
+            : l.games_snakes_boardLabelPartnerOn(_startName(l, name), theirs);
+    return l.games_snakes_boardLabel(own, other);
   }
 
-  static const String rollTheDie = 'Roll the die';
-  static const String rolling = 'Rolling';
-  static String dieShows(int n) => 'The die shows $n';
-  static const String tokenYou = 'Your token';
-  static String tokenPartner(String? name) => '${_startName(name)}\'s token';
+  static String rollTheDie(AppLocalizations l) => l.games_snakes_rollTheDie;
+  static String rolling(AppLocalizations l) => l.games_snakes_rolling;
+  static String dieShows(AppLocalizations l, int n) =>
+      l.games_snakes_dieShows(n);
+  static String tokenYou(AppLocalizations l) => l.games_snakes_tokenYou;
+  static String tokenPartner(AppLocalizations l, String? name) =>
+      l.games_snakes_tokenPartner(_startName(l, name));
 }

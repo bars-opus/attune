@@ -145,6 +145,118 @@ abstract final class GameText {
   static String playWith(AppLocalizations l, String name) => l.games_platform_playWith(name);
   static String comingSoonNamed(AppLocalizations l, String title) => l.games_platform_comingSoonNamed(title);
   static String playedTimes(AppLocalizations l, int n) => l.games_platform_playedTimes(n);
+  static String titleAndStatus(AppLocalizations l, String title, String status) => l.games_platform_titleAndStatus(title, status);
+  static String titleAndTagline(AppLocalizations l, String title, String tagline) => l.games_platform_titleAndTagline(title, tagline);
+  static String plusFeature(AppLocalizations l, String label) => l.games_platform_plusFeature(label);
+
+  /// "a", "a and b", "a, b and c", in the language's own words.
+  static String joinList(AppLocalizations l, List<String> items) {
+    if (items.length <= 1) return items.join();
+    return l.games_platform_listAnd(
+      items.sublist(0, items.length - 1).join(l.games_platform_listComma),
+      items.last,
+    );
+  }
+
+  /// The name of a game for its `game_sessions.game_type`. An unknown type
+  /// reads as title-cased words, as gameTypeDisplayName does.
+  static String gameName(AppLocalizations l, String gameType) =>
+      knownGameName(l, gameType) ??
+      gameType
+          .split('_')
+          .where((word) => word.isNotEmpty)
+          .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
+          .join(' ');
+
+  /// [gameName] for a game the app ships; null for any other type.
+  static String? knownGameName(AppLocalizations l, String gameType) {
+    switch (gameType) {
+      case 'this_or_that':
+        return l.games_platform_name_thisOrThat;
+      case 'truth_or_dare':
+        return l.games_platform_name_truthOrDare;
+      case '36_questions':
+        return l.games_platform_name_thirtySix;
+      case 'mirror':
+        return l.games_platform_name_mirror;
+      case 'sliding_scale':
+        return l.games_platform_name_slidingScale;
+      case 'scenario':
+        return l.games_platform_name_scenario;
+      case 'love_map':
+        return l.games_platform_name_loveMap;
+      case 'paint_ball':
+        return l.games_platform_name_paintBall;
+      case 'snakes_and_ladders':
+        return l.games_platform_name_snakes;
+      case 'chess':
+        return l.games_platform_name_chess;
+      case 'pool':
+        return l.games_platform_name_pool;
+      case 'word_hunt':
+        return l.games_platform_name_wordHunt;
+      case 'never_have_i_ever':
+        return l.games_platform_name_neverHaveIEver;
+    }
+    return null;
+  }
+
+  /// The one-line description under a game's name; [fallback] for a type
+  /// with none.
+  static String gameTagline(
+    AppLocalizations l,
+    String gameType,
+    String fallback,
+  ) {
+    switch (gameType) {
+      case 'this_or_that':
+        return l.games_platform_tagline_thisOrThat;
+      case 'truth_or_dare':
+        return l.games_platform_tagline_truthOrDare;
+      case '36_questions':
+        return l.games_platform_tagline_thirtySix;
+      case 'mirror':
+        return l.games_platform_tagline_mirror;
+      case 'sliding_scale':
+        return l.games_platform_tagline_slidingScale;
+      case 'scenario':
+        return l.games_platform_tagline_scenario;
+      case 'love_map':
+        return l.games_platform_tagline_loveMap;
+      case 'paint_ball':
+        return l.games_platform_tagline_paintBall;
+      case 'snakes_and_ladders':
+        return l.games_platform_tagline_snakes;
+      case 'chess':
+        return l.games_platform_tagline_chess;
+      case 'pool':
+        return l.games_platform_tagline_pool;
+      case 'word_hunt':
+        return l.games_platform_tagline_wordHunt;
+      case 'never_have_i_ever':
+        return l.games_platform_tagline_neverHaveIEver;
+    }
+    return fallback;
+  }
+
+  /// The shelf name a definition carries (its English label is also the
+  /// grouping key); [label] itself when it is not one of the known shelves.
+  static String collectionName(AppLocalizations l, String label) {
+    switch (label) {
+      case 'Arcade':
+        return l.games_platform_collection_arcade;
+      case 'Quick play':
+        return l.games_platform_collection_quickPlay;
+      case 'Fun and playful':
+        return l.games_platform_collection_funAndPlayful;
+      case 'Go deeper':
+        return l.games_platform_collection_goDeeper;
+      case 'Coming soon':
+        return l.games_platform_comingSoon;
+    }
+    return label;
+  }
+
   /// The name, or the stand-in ('Your partner' at sentence start). A known
   /// name comes back as given.
   static String partnerLabel(

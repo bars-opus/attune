@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../platform/support/game_alone_host.dart';
 import '../../platform/support/game_test_support.dart';
 import 'snakes_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The page under the game: its one button opens the game again.
 const String snakesRouterOpener = 'open the game';
@@ -113,6 +114,8 @@ Future<void> pumpSnakesRouter(
         ...overrides,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: theme ?? ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,
@@ -186,6 +189,8 @@ Future<ValueNotifier<SnakesHandOver>> pumpSnakesRouterHandedOver(
         ...overrides,
       ],
       child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         builder:

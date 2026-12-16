@@ -417,7 +417,8 @@ void main() {
         ..stage('36_questions');
       expect(await n.send(), isNull);
       final state = c.read(gameComposerProvider('r1'));
-      expect(state.errorMessage, kGameInvitePlusLine);
+      expect(state.problem, GameComposerProblem.needsPlus);
+      expect(state.errorMessage, isNull);
       expect(state.sending, isFalse);
     },
   );

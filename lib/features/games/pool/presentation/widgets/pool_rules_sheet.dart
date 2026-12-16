@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:typed_data';
 
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -30,8 +31,8 @@ class PoolRulesSheet extends StatefulWidget {
   /// its foul opens at.
   static String? ruleOf(String? openAt) {
     if (openAt == null) return null;
-    for (final rule in PoolStrings.rules) {
-      if (rule.id == openAt) return rule.id;
+    for (final id in PoolStrings.ruleIds) {
+      if (id == openAt) return id;
     }
     return PoolStrings.ruleFor(openAt);
   }
@@ -41,6 +42,8 @@ class PoolRulesSheet extends StatefulWidget {
 }
 
 class _PoolRulesSheetState extends State<PoolRulesSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   final GlobalKey _marked = GlobalKey();
 
   @override
@@ -59,11 +62,11 @@ class _PoolRulesSheetState extends State<PoolRulesSheet> {
   Widget build(BuildContext context) {
     final marked = PoolRulesSheet.ruleOf(widget.openAt);
     return GameInfoSheet(
-      title: PoolStrings.rulesTitle,
+      title: PoolStrings.rulesTitle(l),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final rule in PoolStrings.rules)
+          for (final rule in PoolStrings.rules(l))
             KeyedSubtree(
               key: PoolRulesSheet.entryKey(rule.id),
               child: Padding(

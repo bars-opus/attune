@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -76,6 +77,8 @@ const String _coachGame = 'snakes_and_ladders';
 
 class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     with TickerProviderStateMixin, GameWriteGates<SnakesPlayScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// The newest round whose showing has begun.
   int _seen = 0;
 
@@ -516,26 +519,26 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     // said before, until the move's die has landed).
     final Widget lineA;
     if (widget.leaveFailed && _leaveFailedAt == _seen) {
-      lineA = const GameFailureLine(text: GameStrings.notThrough);
+      lineA = GameFailureLine(text: GameText.notThrough(l));
     } else if (widget.leaving) {
       lineA = const GameWriteStatus(working: true, failed: false);
     } else if (_roll.failed && _rollFailedAt == _seen) {
-      lineA = const GameFailureLine(text: SnakesStrings.rollFailed);
+      lineA = GameFailureLine(text: SnakesStrings.rollFailed(l));
     } else if (notSetUp) {
-      lineA = const GameFailureLine(text: SnakesStrings.notSetUp);
+      lineA = GameFailureLine(text: SnakesStrings.notSetUp(l));
     } else if (_sentence case final turn?) {
       lineA = Semantics(
         container: true,
         liveRegion: true,
         child: Text(
-          snakesTurnSentence(reading, turn, partnerName: name),
+          snakesTurnSentence(l, reading, turn, partnerName: name),
           textAlign: TextAlign.center,
           style: _sentenceStyle,
         ),
       );
     } else {
-      lineA = const Text(
-        SnakesStrings.noRollsYet,
+      lineA = Text(
+        SnakesStrings.noRollsYet(l),
         textAlign: TextAlign.center,
         style: _quietStyle,
       );
@@ -550,10 +553,10 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
         final exact = snakesExactNeeded(snakesPositions(session, viewer).mine);
         lineB =
             exact == null
-                ? SnakesStrings.yourRoll
-                : SnakesStrings.yourRollExact(exact);
+                ? SnakesStrings.yourRoll(l)
+                : SnakesStrings.yourRollExact(l, exact);
       } else {
-        lineB = SnakesStrings.partnersRoll(name);
+        lineB = SnakesStrings.partnersRoll(l, name);
       }
     }
 
@@ -561,7 +564,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     final Widget dieRow;
     if (notSetUp) {
       dieRow = GameSecondaryButton(
-        label: SnakesStrings.endThisGame,
+        label: SnakesStrings.endThisGame(l),
         onTap: widget.leaving ? null : widget.onLeave,
       );
     } else if (myDie || mineInPlay || quiet) {
@@ -634,9 +637,9 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     final steps =
         _coachDue
             ? [
-              GameCoachStep(text: SnakesStrings.coach[0], target: _dieKey),
-              GameCoachStep(text: SnakesStrings.coach[1], target: _boardKey),
-              GameCoachStep(text: SnakesStrings.coach[2]),
+              GameCoachStep(text: SnakesStrings.coach(l)[0], target: _dieKey),
+              GameCoachStep(text: SnakesStrings.coach(l)[1], target: _boardKey),
+              GameCoachStep(text: SnakesStrings.coach(l)[2]),
             ]
             : const <GameCoachStep>[];
 
@@ -690,7 +693,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
                               mine: rests.mine,
                               theirs: rests.theirs,
                               moving: _player,
-                              label: SnakesStrings.boardLabel(
+                              label: SnakesStrings.boardLabel(l, 
                                 rests.mine,
                                 rests.theirs,
                                 name,
@@ -735,20 +738,20 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
                                     children: [
                                       readout(
                                         mine: true,
-                                        mark: SnakesStrings.tokenYou,
+                                        mark: SnakesStrings.tokenYou(l),
                                         words: oneLine(
-                                          SnakesStrings.readoutYou(rests.mine),
+                                          SnakesStrings.readoutYou(l, rests.mine),
                                         ),
                                       ),
                                       const SizedBox(width: 16),
                                       Flexible(
                                         child: readout(
                                           mine: false,
-                                          mark: SnakesStrings.tokenPartner(name),
+                                          mark: SnakesStrings.tokenPartner(l, name),
                                           // The name gives way, never the square:
                                           // two texts, said as one.
                                           words: Semantics(
-                                            label: SnakesStrings.readoutPartner(
+                                            label: SnakesStrings.readoutPartner(l, 
                                               name,
                                               rests.theirs,
                                             ),
@@ -758,14 +761,14 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
                                               children: [
                                                 Flexible(
                                                   child: oneLine(
-                                                    SnakesStrings.readoutPartnerName(
+                                                    SnakesStrings.readoutPartnerName(l, 
                                                       name,
                                                     ),
                                                     cut: true,
                                                   ),
                                                 ),
                                                 oneLine(
-                                                  SnakesStrings.readoutPartnerSquare(
+                                                  SnakesStrings.readoutPartnerSquare(l, 
                                                     rests.theirs,
                                                   ),
                                                 ),

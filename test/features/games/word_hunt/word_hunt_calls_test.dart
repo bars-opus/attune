@@ -18,6 +18,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../platform/support/quietly.dart';
 import 'support/word_hunt_fakes.dart';
+import '../support/en.dart';
 
 /// Lets every pending microtask and timer-free future run.
 Future<void> settle() async {
@@ -636,21 +637,21 @@ void main() {
     }
     expect(failure, isA<WordHuntTooManyGames>());
     expect(
-      wordHuntStartFailureText(failure!),
+      wordHuntStartFailureText(en, failure!),
       'That is enough new games for now. Try again in a little while.',
     );
-    expect(wordHuntStartFailureText(failure), WordHuntStrings.tooManyGames);
+    expect(wordHuntStartFailureText(en, failure), WordHuntStrings.tooManyGames(en));
     // Every other failure is the shell's sentence; never the server's.
     expect(
-      wordHuntStartFailureText(wordHuntRefusal('NO_PUZZLE')),
+      wordHuntStartFailureText(en, wordHuntRefusal('NO_PUZZLE')),
       GameStrings.couldNotStart,
     );
     expect(
-      wordHuntStartFailureText(Exception('offline')),
+      wordHuntStartFailureText(en, Exception('offline')),
       GameStrings.couldNotStart,
     );
     expect(
-      wordHuntStartFailureText(const WordHuntNeedsRelationship()),
+      wordHuntStartFailureText(en, const WordHuntNeedsRelationship()),
       GameStrings.needsRelationship,
     );
   });
@@ -853,7 +854,7 @@ void main() {
         failure = error;
       }
       expect(failure, isA<StateError>());
-      expect(wordHuntStartFailureText(failure!), GameStrings.couldNotStart);
+      expect(wordHuntStartFailureText(en, failure!), GameStrings.couldNotStart);
       expect(gateway.calls, isEmpty);
       expect(gateway.coupleReads, isEmpty);
       nobody.listen(wordHuntPastHuntsProvider, (_, __) {});

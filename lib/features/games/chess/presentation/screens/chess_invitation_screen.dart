@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/chess/domain/chess_state.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
@@ -56,6 +57,8 @@ enum _Write { join, decline }
 
 class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
     with GameWriteGates<ChessInvitationScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   String get _sessionId => widget.reading.session!.sessionId;
 
   bool _rereading() => chessRereading(
@@ -157,7 +160,7 @@ class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
           : _last == _Write.decline && _decline.failed;
 
   String get _failureText =>
-      _last == _Write.join ? ChessStrings.joinFailed : GameStrings.notThrough;
+      _last == _Write.join ? ChessStrings.joinFailed(l) : GameText.notThrough(l);
 
   bool get _declining => _decline.busy != null || _decline.written;
 
@@ -172,11 +175,11 @@ class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
         icon: Icons.flag_outlined,
         label:
             white
-                ? ChessStrings.inviteYouAreWhite
-                : ChessStrings.inviteYouAreBlack(widget.partnerName),
+                ? ChessStrings.inviteYouAreWhite(l)
+                : ChessStrings.inviteYouAreBlack(l, widget.partnerName),
       ),
-      (icon: Icons.timer_off_outlined, label: ChessStrings.inviteNoClock),
-      (icon: Icons.touch_app_outlined, label: ChessStrings.inviteShowsMoves),
+      (icon: Icons.timer_off_outlined, label: ChessStrings.inviteNoClock(l)),
+      (icon: Icons.touch_app_outlined, label: ChessStrings.inviteShowsMoves(l)),
     ];
   }
 
@@ -184,10 +187,10 @@ class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
     final quiet = _quiet;
     return GameInviteScreen(
       definition: chessGame,
-      status: ChessStrings.inviteWaitingForYou,
-      heading: ChessStrings.inviteHeading(widget.partnerName),
+      status: ChessStrings.inviteWaitingForYou(l),
+      heading: ChessStrings.inviteHeading(l, widget.partnerName),
       facts: _facts,
-      note: ChessStrings.inviteNote,
+      note: ChessStrings.inviteNote(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -199,14 +202,14 @@ class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
             failureText: _failureText,
           ),
           GamePrimaryButton(
-            label: ChessStrings.join,
+            label: ChessStrings.join(l),
             // In, and the game being read again: it is on its way.
             busy: _join.busy != null || _join.written,
             onTap: quiet ? null : _joinGame,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: ChessStrings.notNow,
+            label: ChessStrings.notNow(l),
             onTap: quiet ? null : _declineGame,
           ),
         ],
@@ -218,10 +221,10 @@ class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
     final quiet = _quiet;
     return GameInviteScreen(
       definition: chessGame,
-      status: ChessStrings.captionInvitationSent,
-      heading: ChessStrings.inviteSentHeading(widget.partnerName),
+      status: ChessStrings.captionInvitationSent(l),
+      heading: ChessStrings.inviteSentHeading(l, widget.partnerName),
       facts: _facts,
-      note: ChessStrings.inviteNote,
+      note: ChessStrings.inviteNote(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -233,7 +236,7 @@ class _ChessInvitationScreenState extends ConsumerState<ChessInvitationScreen>
             failureText: _failureText,
           ),
           GameSecondaryButton(
-            label: ChessStrings.cancelInvitation,
+            label: ChessStrings.cancelInvitation(l),
             onTap: quiet ? null : _declineGame,
           ),
         ],

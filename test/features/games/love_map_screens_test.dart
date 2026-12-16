@@ -3,6 +3,7 @@ import 'package:attune/features/games/love_map/presentation/screens/love_map_que
 import 'package:attune/features/games/love_map/presentation/screens/love_map_reveal_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _q = LoveMapQuestion(
   id: 'q1',
@@ -17,6 +18,8 @@ void main() {
   testWidgets('the subject is told to answer about themselves', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: LoveMapQuestionScreen(
           question: _q,
           isSubject: true,
@@ -32,6 +35,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: LoveMapQuestionScreen(
           question: _q,
           isSubject: false,
@@ -47,6 +52,8 @@ void main() {
     var submitted = false;
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: LoveMapQuestionScreen(
           question: _q,
           isSubject: false,
@@ -63,7 +70,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: LoveMapRevealScreen(
           yourAnswer: 'my guess',
           theirAnswer: 'their truth',
@@ -79,7 +88,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: LoveMapRevealScreen(
           yourAnswer: 'my truth',
           theirAnswer: 'their guess',
@@ -94,7 +105,9 @@ void main() {
 
   testWidgets('the reveal shows no score, tally or percentage', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: LoveMapRevealScreen(
           yourAnswer: 'a',
           theirAnswer: 'b',
