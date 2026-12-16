@@ -12289,19 +12289,19 @@ abstract class AppLocalizations {
   /// **'Seal my side now'**
   String get relationships_sealMySide;
 
-  /// Title of the sheet the other partner sees once, after the partner ended the shared space. {name} is the partner's first name.
+  /// Title of the sheet a person sees once after their partner ended the shared space. {name} is the partner's first name.
   ///
   /// In en, this message translates to:
   /// **'{name} has ended your shared space.'**
   String relationships_endedByPartnerNamed(String name);
 
-  /// Title of the sheet the other partner sees once, after the partner ended the shared space, when the partner's name is unknown.
+  /// Title of the sheet a person sees once after their partner ended the shared space, when the partner's name is unknown.
   ///
   /// In en, this message translates to:
   /// **'Your partner has ended your shared space.'**
   String get relationships_endedByPartnerUnnamed;
 
-  /// Body of the ending sheet the other partner sees once. {date} is when the 30-day window closes.
+  /// Body of the sheet a person sees once after their partner ended the shared space. {date} is when the 30-day reading window closes. Retention text: copy exactly.
   ///
   /// In en, this message translates to:
   /// **'For 30 days you can read what you shared. After {date} it closes, and 12 months later it is deleted.'**
