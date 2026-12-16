@@ -6729,7 +6729,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healing_reflectionEx1a => 'Ob es an etwas Behebbarem oder etwas Grundlegendem gescheitert ist';
 
   @override
-  String get healing_reflectionEx1b => 'Mein Anteil daran, wie es lief, nicht nur der des anderen';
+  String get healing_reflectionEx1b => 'Mein Anteil daran, wie es lief, nicht nur der der anderen Person';
 
   @override
   String get healing_reflectionEx1c => 'Warum ich so lange geblieben bin, wie ich geblieben bin';
@@ -6964,7 +6964,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pulse_noScoreTitle => 'Noch kein Wert';
 
   @override
-  String get pulse_noScoreBody => 'Dein erster Pulse-Wert erscheint, sobald ihr eine kleine gemeinsame Geschichte habt – haltet Momente fest, chattet und spielt zusammen.';
+  String get pulse_noScoreBody => 'Euer erster Pulse-Wert erscheint, sobald ihr eine kleine gemeinsame Geschichte habt – haltet Momente fest, chattet und spielt zusammen.';
 
   @override
   String get pulse_earlyTitle => 'Die Anfänge';
@@ -7619,7 +7619,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quiz_attachmentQ14 => 'Es fällt mir schwer, einem Partner völlig zu vertrauen.';
 
   @override
-  String get quiz_attachmentQ15 => 'Kleine Dinge, die mein Partner tut, können mich das Gefühl haben lassen, nicht geliebt zu werden.';
+  String get quiz_attachmentQ15 => 'Kleine Dinge, die mein Partner tut, können mir das Gefühl geben, nicht geliebt zu werden.';
 
   @override
   String get quiz_attachmentQ16 => 'Emotionale Nähe zu jemandem fühlt sich für mich natürlich an.';
@@ -7634,7 +7634,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quiz_attachmentQ19 => 'Ich mache mir nicht oft Sorgen, von der Person, mit der ich zusammen bin, verlassen zu werden.';
 
   @override
-  String get quiz_attachmentQ20 => 'Mich einem Partner ganz zu öffnen, lässt mich verletzlich und ungeschützt fühlen.';
+  String get quiz_attachmentQ20 => 'Mich einem Partner ganz zu öffnen, gibt mir das Gefühl, ungeschützt zu sein.';
 
   @override
   String get quiz_attachmentQ21 => 'Manchmal habe ich das Gefühl, dass mein Partner mich nicht so sehr schätzt, wie ich ihn schätze.';
@@ -7868,7 +7868,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quiz_attachmentPractice_secureAvoidant1 => 'Du blühst auf, wenn Beziehungen klare Grenzen bei Zeit und Raum haben';
 
   @override
-  String get quiz_attachmentPractice_secureAvoidant2 => 'Du drückst Fürsorge eher durch Taten als durch Worte aus – sorge dafür, dass dein Partner weiß, wie er das lesen kann';
+  String get quiz_attachmentPractice_secureAvoidant2 => 'Du drückst Fürsorge eher durch Taten als durch Worte aus – sorge dafür, dass dein Partner das zu deuten weiß';
 
   @override
   String get quiz_attachmentPractice_secureAvoidant3 => 'Du bist emotional verfügbarer, als du wirkst – anderen das gelegentlich zu zeigen, bewirkt viel';
@@ -8139,13 +8139,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quiz_commDescAssertive => 'Deine Antworten legen nahe, dass du oft versuchst, Bedürfnisse direkt auszudrücken und dabei Raum für die Sicht der anderen Person zu lassen.';
 
   @override
-  String get quiz_commDescPassive => 'Deine Antworten legen nahe, dass du manchmal Bedürfnisse oder Widerspruch zurückhältst, besonders wenn es schwerfällt, sich zu äußern.';
+  String get quiz_commDescPassive => 'Deine Antworten legen nahe, dass du manchmal vielleicht Bedürfnisse oder Widerspruch zurückhältst, besonders wenn es schwerfällt, sich zu äußern.';
 
   @override
-  String get quiz_commDescAggressive => 'Deine Antworten legen nahe, dass starke Gefühle manchmal als Unterbrechen, Vorwurf oder heftige Sprache herauskommen. Das ist ein Muster, das du bemerken kannst, kein Urteil über dich.';
+  String get quiz_commDescAggressive => 'Deine Antworten legen nahe, dass starke Gefühle manchmal als Unterbrechen, Vorwurf oder heftige Sprache herauskommen können. Das ist ein Muster, das du bemerken kannst, kein Urteil über dich.';
 
   @override
-  String get quiz_commDescPassiveAggressive => 'Deine Antworten legen nahe, dass Frust manchmal indirekt herauskommt, statt offen benannt zu werden. Das ist ein Muster, das du bemerken kannst, kein festes Etikett.';
+  String get quiz_commDescPassiveAggressive => 'Deine Antworten legen nahe, dass Frust manchmal indirekt herauskommen kann, statt offen benannt zu werden. Das ist ein Muster, das du bemerken kannst, kein festes Etikett.';
 
   @override
   String get quiz_conflictNameCollaborating => 'Kooperativ';
@@ -8194,10 +8194,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quiz_conflictDescCompeting => 'Deine Antworten legen nahe, dass du dich vielleicht entschieden für dein bevorzugtes Ergebnis einsetzt, besonders wenn dir die Sache, der Zeitpunkt oder ein Grundsatz wichtig ist.';
 
   @override
-  String get quiz_conflictDescAvoiding => 'Deine Antworten legen nahe, dass du dich manchmal zurückziehst, etwas aufschiebst oder eine Meinungsverschiedenheit ruhen lässt. Kontext und Sicherheit können beeinflussen, wann sich das möglich oder schützend anfühlt.';
+  String get quiz_conflictDescAvoiding => 'Deine Antworten legen nahe, dass du dich manchmal vielleicht zurückziehst, etwas aufschiebst oder eine Meinungsverschiedenheit ruhen lässt. Kontext und Sicherheit können beeinflussen, wann sich das möglich oder schützend anfühlt.';
 
   @override
-  String get quiz_conflictDescAccommodating => 'Deine Antworten legen nahe, dass du manchmal deine eigene Vorliebe zurückstellst, um die Harmonie oder die Anliegen der anderen Person zu unterstützen.';
+  String get quiz_conflictDescAccommodating => 'Deine Antworten legen nahe, dass du manchmal vielleicht deine eigene Vorliebe zurückstellst, um die Harmonie oder die Anliegen der anderen Person zu unterstützen.';
 
   @override
   String get quiz_conflictDescCompromising => 'Deine Antworten legen nahe, dass du oft nach einem tragfähigen Mittelweg suchst, bei dem jede Person etwas anpasst.';
@@ -8369,10 +8369,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quiz_partnerNotAvailable => 'Ergebnis nicht verfügbar';
 
   @override
-  String get quiz_partnerCommNote => 'Dein Partner hat das mit dir geteilt. Es zeigt, wie er oder sie an diesem Tag geantwortet hat, und kann sich mit Kontext, Sicherheit, Kultur und der Dynamik der Beziehung verändern.';
+  String get quiz_partnerCommNote => 'Dein Partner hat das mit dir geteilt. Es zeigt die Antworten von diesem Tag und kann sich mit Kontext, Sicherheit, Kultur und der Dynamik der Beziehung verändern.';
 
   @override
-  String get quiz_partnerConflictNote => 'Dein Partner hat das mit dir geteilt. Es zeigt, wie er oder sie an diesem Tag geantwortet hat. Reaktionen im Konflikt können sich mit Kontext, Machtverhältnissen, Sicherheit, Kultur und der Dynamik der Beziehung verändern.';
+  String get quiz_partnerConflictNote => 'Dein Partner hat das mit dir geteilt. Es zeigt die Antworten von diesem Tag. Reaktionen im Konflikt können sich mit Kontext, Machtverhältnissen, Sicherheit, Kultur und der Dynamik der Beziehung verändern.';
 
   @override
   String get quiz_shareDone => 'Ergebnis mit deinem Partner geteilt';
@@ -8405,9 +8405,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'conflict': 'Dein Partner sieht deine fünf Tendenzwerte und die Zusammenfassung. Deine einzelnen Antworten und früheren Ergebnisse sieht er oder sie nicht. Du kannst das Teilen jederzeit beenden.',
-        'communication': 'Dein Partner sieht deine vier Tendenzwerte und die Zusammenfassung. Deine einzelnen Antworten und früheren Ergebnisse sieht er oder sie nicht. Du kannst das Teilen jederzeit beenden.',
-        'other': 'Dein Partner sieht dein aktuelles Quiz-Ergebnis und die Zusammenfassung. Deine einzelnen Antworten und früheren Ergebnisse sieht er oder sie nicht. Du kannst das Teilen jederzeit beenden.',
+        'conflict': 'Dein Partner sieht deine fünf Tendenzwerte und die Zusammenfassung. Deine einzelnen Antworten und früheren Ergebnisse bekommt dein Partner nicht zu sehen. Du kannst das Teilen jederzeit beenden.',
+        'communication': 'Dein Partner sieht deine vier Tendenzwerte und die Zusammenfassung. Deine einzelnen Antworten und früheren Ergebnisse bekommt dein Partner nicht zu sehen. Du kannst das Teilen jederzeit beenden.',
+        'other': 'Dein Partner sieht dein aktuelles Quiz-Ergebnis und die Zusammenfassung. Deine einzelnen Antworten und früheren Ergebnisse bekommt dein Partner nicht zu sehen. Du kannst das Teilen jederzeit beenden.',
       },
     );
     return '$_temp0';

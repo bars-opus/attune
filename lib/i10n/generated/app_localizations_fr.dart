@@ -6699,7 +6699,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get healing_reflectionSave => 'Enregistrer';
 
   @override
-  String get healing_reflectionPrivateNote => 'Cela reste privé. Tes réponses ne seront pas partagées.';
+  String get healing_reflectionPrivateNote => 'Cela reste privé, rien que pour toi. Tes réponses ne seront pas partagées.';
 
   @override
   String get healing_reflectionIntro => 'Prends un moment pour réfléchir à ce que tu as appris.';
@@ -6964,7 +6964,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pulse_noScoreTitle => 'Pas encore de score';
 
   @override
-  String get pulse_noScoreBody => 'Ton premier score Pulse apparaît dès que vous avez un peu d\'histoire commune — enregistrez des moments, discutez et jouez ensemble.';
+  String get pulse_noScoreBody => 'Votre premier score Pulse apparaît dès que vous avez un peu d\'histoire commune — enregistrez des moments, discutez et jouez ensemble.';
 
   @override
   String get pulse_earlyTitle => 'Les débuts';
@@ -7189,7 +7189,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pulse_yourWeekNotThisWeek => 'Pas cette semaine';
 
   @override
-  String get reflectionJournal_prompt1 => 'Qu\'est-ce qui t\'a surpris aujourd\'hui ?';
+  String get reflectionJournal_prompt1 => 'Quelle surprise as-tu eue aujourd\'hui ?';
 
   @override
   String get reflectionJournal_prompt2 => 'Quel moment d\'aujourd\'hui veux-tu garder en mémoire ?';
@@ -7276,7 +7276,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reflectionJournal_prompt29 => 'Qu\'est-ce qui a été plus difficile que cela n\'aurait dû l\'être aujourd\'hui ?';
 
   @override
-  String get reflectionJournal_prompt30 => 'Quelle petite chose t\'a réconforté aujourd\'hui ?';
+  String get reflectionJournal_prompt30 => 'Quelle petite chose t\'a apporté du réconfort aujourd\'hui ?';
 
   @override
   String get reflectionJournal_prompt31 => 'Qu\'est-ce que tu te sens en mesure de lâcher ?';
@@ -7634,7 +7634,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quiz_attachmentQ19 => 'Je m\'inquiète rarement à l\'idée que la personne avec qui je suis m\'abandonne.';
 
   @override
-  String get quiz_attachmentQ20 => 'Me livrer entièrement à un partenaire me donne l\'impression d\'être mis à nu.';
+  String get quiz_attachmentQ20 => 'Me livrer entièrement à un partenaire me donne l\'impression de me mettre à nu.';
 
   @override
   String get quiz_attachmentQ21 => 'J\'ai parfois le sentiment que mon partenaire me valorise moins que je ne le valorise.';
@@ -7685,7 +7685,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quiz_communicationQ11 => 'Quand je ressens de la frustration, mes mots peuvent devenir durs ou méprisants.';
 
   @override
-  String get quiz_communicationQ12 => 'Il m\'arrive de montrer mon mécontentement en devenant volontairement muet au lieu de l\'expliquer.';
+  String get quiz_communicationQ12 => 'Il m\'arrive de montrer mon mécontentement en cessant volontairement de répondre au lieu de l\'expliquer.';
 
   @override
   String get quiz_communicationQ13 => 'Je peux ne pas être d\'accord sans attaquer la personnalité de l\'autre.';

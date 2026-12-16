@@ -6474,7 +6474,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String healing_styleWithTraits(String primary, String secondary) {
-    return '$primary con tratti $secondary';
+    return '$primary con tratti di tipo $secondary';
   }
 
   @override
@@ -6484,7 +6484,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String healing_styleWithSupport(String primary, String secondary) {
-    return '$primary con supporto $secondary';
+    return '$primary, con il supporto di $secondary';
   }
 
   @override
@@ -7394,7 +7394,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reflectionJournal_pin => 'Fissa';
 
   @override
-  String get reflectionJournal_unpin => 'Sblocca';
+  String get reflectionJournal_unpin => 'Non fissare più';
 
   @override
   String get reflectionJournal_loadingEntry => 'Caricamento della voce';
@@ -7733,7 +7733,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_conflictQ7 => 'In un disaccordo, sostengo con forza l\'esito che ritengo giusto.';
 
   @override
-  String get quiz_conflictQ8 => 'Rimando le conversazioni difficili quando affrontarle mi sembra inutile o troppo.';
+  String get quiz_conflictQ8 => 'Rimando le conversazioni difficili quando affrontarle mi sembra inutile o troppo pesante.';
 
   @override
   String get quiz_conflictQ9 => 'A volte assecondo la preferenza di un\'altra persona anche quando la mia è diversa.';
@@ -7829,7 +7829,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_attachmentPractice_secure3 => 'Ricomponi i conflitti con relativa facilità perché hai fiducia che la relazione possa reggere un disaccordo';
 
   @override
-  String get quiz_attachmentPractice_anxious1 => 'Potresti controllare più del previsto quando le cose ti sembrano incerte';
+  String get quiz_attachmentPractice_anxious1 => 'Potresti cercare conferme più spesso di quanto vorresti quando le cose ti sembrano incerte';
 
   @override
   String get quiz_attachmentPractice_anxious2 => 'I piccoli segnali del tuo partner possono avere per te un peso emotivo notevole';
@@ -7841,7 +7841,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_attachmentPractice_avoidant1 => 'Le conversazioni profonde o l\'intensità emotiva possono sembrarti stancanti più che avvicinanti';
 
   @override
-  String get quiz_attachmentPractice_avoidant2 => 'Potresti ritirarti quando un partner ha bisogno di più vicinanza di quanta ne senti a tuo agio';
+  String get quiz_attachmentPractice_avoidant2 => 'Potresti ritirarti quando un partner ha bisogno di più vicinanza di quella con cui ti senti a tuo agio';
 
   @override
   String get quiz_attachmentPractice_avoidant3 => 'Le relazioni migliori per te hanno spazi chiari e non richiedono una disponibilità emotiva costante';
@@ -7859,7 +7859,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_attachmentPractice_anxiousSecure1 => 'Per lo più ti senti stabile, ma ti fanno bene i check-in occasionali in cui il tuo partner conferma esplicitamente il legame';
 
   @override
-  String get quiz_attachmentPractice_anxiousSecure2 => 'Noti la distanza più in fretta di quanto il tuo partner probabilmente si renda conto';
+  String get quiz_attachmentPractice_anxiousSecure2 => 'Noti la distanza più in fretta di quanto il tuo partner probabilmente immagini';
 
   @override
   String get quiz_attachmentPractice_anxiousSecure3 => 'Il tuo istinto di cercare l\'altro nell\'incertezza è sano: fai attenzione che non scivoli nella ricerca eccessiva di rassicurazioni';
@@ -7871,7 +7871,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_attachmentPractice_secureAvoidant2 => 'Esprimi l\'affetto più con i gesti che con le parole: fa\' in modo che il tuo partner sappia leggerlo';
 
   @override
-  String get quiz_attachmentPractice_secureAvoidant3 => 'Hai più disponibilità emotiva di quanto sembri: lasciarlo vedere ogni tanto fa molta strada';
+  String get quiz_attachmentPractice_secureAvoidant3 => 'Hai più disponibilità emotiva di quanto sembri: lasciarlo vedere ogni tanto conta molto';
 
   @override
   String get quiz_attachmentPractice_anxiousAvoidant1 => 'Potresti provare frustrazione nel volere di più e, insieme, un senso di sopraffazione quando lo ottieni';
@@ -8127,7 +8127,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String quiz_commSummaryMixed(String primary, String secondary) {
-    return 'Le tue risposte mostrano uno schema misto, con $primary e $secondary molto vicine.';
+    return 'Le tue risposte mostrano uno schema misto, con punteggi molto vicini per $primary e $secondary.';
   }
 
   @override
@@ -8142,7 +8142,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_commDescPassive => 'Le tue risposte suggeriscono che a volte potresti trattenere bisogni o disaccordi, soprattutto quando farsi sentire sembra difficile.';
 
   @override
-  String get quiz_commDescAggressive => 'Le tue risposte suggeriscono che i sentimenti forti a volte possano emergere come interruzioni, accuse o parole aggressive. È uno schema da notare, non un giudizio su di te.';
+  String get quiz_commDescAggressive => 'Le tue risposte suggeriscono che i sentimenti forti a volte possano emergere come interruzioni, accuse o toni forti. È uno schema da notare, non un giudizio su di te.';
 
   @override
   String get quiz_commDescPassiveAggressive => 'Le tue risposte suggeriscono che la frustrazione a volte possa uscire in modo indiretto invece di essere detta apertamente. È uno schema da notare, non un\'etichetta fissa.';
@@ -8179,7 +8179,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String quiz_conflictSummaryMixed(String primary, String secondary) {
-    return 'Le tue risposte mostrano uno schema misto, con $primary e $secondary molto vicine.';
+    return 'Le tue risposte mostrano uno schema misto, con punteggi molto vicini per $primary e $secondary.';
   }
 
   @override
@@ -8200,7 +8200,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quiz_conflictDescAccommodating => 'Le tue risposte suggeriscono che a volte potresti mettere da parte la tua preferenza per sostenere l\'armonia o le preoccupazioni dell\'altra persona.';
 
   @override
-  String get quiz_conflictDescCompromising => 'Le tue risposte suggeriscono che spesso cerchi una via di mezzo praticabile in cui ciascuno cede qualcosa.';
+  String get quiz_conflictDescCompromising => 'Le tue risposte suggeriscono che spesso cerchi una via di mezzo praticabile in cui ciascuno adatta qualcosa.';
 
   @override
   String get quiz_resultPrimary => 'Principale';

@@ -6474,17 +6474,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String healing_styleWithTraits(String primary, String secondary) {
-    return '$primary com traços $secondary';
+    return '$primary com traços do tipo $secondary';
   }
 
   @override
   String healing_styleTendency(String style) {
-    return 'Tendência $style';
+    return 'Tendência: $style';
   }
 
   @override
   String healing_styleWithSupport(String primary, String secondary) {
-    return '$primary com apoio $secondary';
+    return '$primary, com apoio de $secondary';
   }
 
   @override
@@ -7568,7 +7568,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reflectionJournal_searchPromptTitle => 'Busque no seu diário';
 
   @override
-  String get reflectionJournal_searchPromptBody => 'Encontre palavras nos seus títulos e textos. Só você pode buscar nas suas entradas, e é preciso estar conectado.';
+  String get reflectionJournal_searchPromptBody => 'Encontre palavras nos seus títulos e textos. Só você pode buscar nas suas entradas, e é preciso ter conexão.';
 
   @override
   String get reflectionJournal_searchFailed => 'Suas entradas continuam aqui quando você limpar a busca.';
@@ -7598,7 +7598,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentQ7 => 'Preciso de muita garantia de que meu parceiro me ama.';
 
   @override
-  String get quiz_attachmentQ8 => 'É fácil para mim ser emocionalmente aberto com meu parceiro.';
+  String get quiz_attachmentQ8 => 'É fácil para mim me abrir emocionalmente com meu parceiro.';
 
   @override
   String get quiz_attachmentQ9 => 'Me preocupo muito com a possibilidade de meu parceiro não querer ficar comigo.';
@@ -7607,19 +7607,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentQ10 => 'Mantenho a guarda alta mesmo em relacionamentos que realmente me importam.';
 
   @override
-  String get quiz_attachmentQ11 => 'Quando meu parceiro está longe, me pego preocupado com ele.';
+  String get quiz_attachmentQ11 => 'Quando meu parceiro está longe, me pego me preocupando com ele.';
 
   @override
-  String get quiz_attachmentQ12 => 'Sinto-me sufocado quando alguém se aproxima demais, rápido demais.';
+  String get quiz_attachmentQ12 => 'Sinto que estou sufocando quando alguém se aproxima demais, rápido demais.';
 
   @override
-  String get quiz_attachmentQ13 => 'Sinto-me seguro sabendo que meu parceiro está ali por mim.';
+  String get quiz_attachmentQ13 => 'Sinto segurança sabendo que meu parceiro está ali por mim.';
 
   @override
   String get quiz_attachmentQ14 => 'Tenho dificuldade de confiar totalmente em um parceiro.';
 
   @override
-  String get quiz_attachmentQ15 => 'Pequenas coisas que meu parceiro faz podem me fazer sentir não amado.';
+  String get quiz_attachmentQ15 => 'Pequenas coisas que meu parceiro faz podem me fazer sentir que não recebo amor.';
 
   @override
   String get quiz_attachmentQ16 => 'A intimidade emocional com alguém me parece natural.';
@@ -7631,10 +7631,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentQ18 => 'Costumo manter meu parceiro romântico a uma certa distância.';
 
   @override
-  String get quiz_attachmentQ19 => 'Não costumo me preocupar em ser abandonado pela pessoa com quem estou.';
+  String get quiz_attachmentQ19 => 'Não costumo me preocupar com a possibilidade de a pessoa com quem estou me abandonar.';
 
   @override
-  String get quiz_attachmentQ20 => 'Abrir-me por completo para um parceiro me faz sentir exposto.';
+  String get quiz_attachmentQ20 => 'Abrir-me por completo para um parceiro me dá uma sensação de exposição.';
 
   @override
   String get quiz_attachmentQ21 => 'Às vezes sinto que meu parceiro não me valoriza tanto quanto eu o valorizo.';
@@ -7643,13 +7643,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentQ22 => 'Fico à vontade com meu parceiro sabendo a maior parte das coisas sobre mim.';
 
   @override
-  String get quiz_attachmentQ23 => 'Fico ansioso quando meu parceiro não responde rápido.';
+  String get quiz_attachmentQ23 => 'Sinto ansiedade quando meu parceiro não responde rápido.';
 
   @override
   String get quiz_attachmentQ24 => 'Valorizo minha independência mais do que a proximidade em um relacionamento.';
 
   @override
-  String get quiz_attachmentQ25 => 'Na maior parte do tempo me sinto relaxado e confiante no meu relacionamento.';
+  String get quiz_attachmentQ25 => 'Na maior parte do tempo sinto calma e confiança no meu relacionamento.';
 
   @override
   String get quiz_communicationQ1 => 'Expresso minhas necessidades de forma clara e direta.';
@@ -7661,7 +7661,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_communicationQ3 => 'Quando discordo com força, interrompo antes de a outra pessoa terminar.';
 
   @override
-  String get quiz_communicationQ4 => 'Quando estou frustrado, às vezes uso sarcasmo em vez de dizer o que está errado.';
+  String get quiz_communicationQ4 => 'Quando sinto frustração, às vezes uso sarcasmo em vez de dizer o que está errado.';
 
   @override
   String get quiz_communicationQ5 => 'Sinto que consigo estabelecer um limite com respeito.';
@@ -7682,7 +7682,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_communicationQ10 => 'Evito levantar um assunto mesmo quando ele importa para mim.';
 
   @override
-  String get quiz_communicationQ11 => 'Quando estou frustrado, minhas palavras podem ficar ásperas ou desdenhosas.';
+  String get quiz_communicationQ11 => 'Quando sinto frustração, minhas palavras podem ficar ásperas ou desdenhosas.';
 
   @override
   String get quiz_communicationQ12 => 'Às vezes demonstro desagrado ficando propositalmente sem responder, em vez de explicar.';
@@ -7697,7 +7697,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_communicationQ15 => 'Domino as conversas quando sinto algo com muita intensidade.';
 
   @override
-  String get quiz_communicationQ16 => 'Quando me sinto magoado, às vezes faço uma crítica indireta.';
+  String get quiz_communicationQ16 => 'Quando algo me magoa, às vezes faço uma crítica indireta.';
 
   @override
   String get quiz_communicationQ17 => 'Consigo pedir o que preciso sem exigir.';
@@ -7739,16 +7739,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_conflictQ9 => 'Posso aceitar a preferência de outra pessoa mesmo quando a minha é diferente.';
 
   @override
-  String get quiz_conflictQ10 => 'Estou disposto a abrir mão de parte do que quero para chegar a um acordo.';
+  String get quiz_conflictQ10 => 'Aceito abrir mão de parte do que quero para chegar a um acordo.';
 
   @override
-  String get quiz_conflictQ11 => 'Convido a uma conversa aberta para resolvermos o problema juntos.';
+  String get quiz_conflictQ11 => 'Convido a uma conversa aberta para resolvermos o problema em conjunto.';
 
   @override
   String get quiz_conflictQ12 => 'Quando há pouco tempo, sinto-me à vontade para insistir em uma decisão clara.';
 
   @override
-  String get quiz_conflictQ13 => 'Eu me retiro de um desacordo quando não me sinto pronto para continuar.';
+  String get quiz_conflictQ13 => 'Eu me retiro de um desacordo quando não me sinto em condições de continuar.';
 
   @override
   String get quiz_conflictQ14 => 'Posso ceder porque o relacionamento parece mais importante do que o assunto.';
@@ -7817,7 +7817,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentPoetic_avoidantAnxious => 'Você tende a manter distância nos relacionamentos, mas, quando algo ameaça o vínculo com quem você realmente se importa, a ansiedade aparece rápido. Sua independência é real, e sua capacidade de conexão também — elas só precisam das condições certas para coexistir.';
 
   @override
-  String get quiz_attachmentPoetic_fearfulSecure => 'Você está no meio do panorama do apego — nem fortemente seguro, nem fortemente inseguro. Você consegue se conectar e tem alguma incerteza em relação a isso. Esse equilíbrio significa que você está aberto ao crescimento nas duas direções.';
+  String get quiz_attachmentPoetic_fearfulSecure => 'Você está no meio do panorama do apego — nem com muita segurança, nem com muita insegurança. Você consegue se conectar e tem alguma incerteza em relação a isso. Esse equilíbrio significa que há espaço para crescer nas duas direções.';
 
   @override
   String get quiz_attachmentPractice_secure1 => 'Você consegue pedir o que precisa sem preocupação excessiva com a resposta';
@@ -7862,7 +7862,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentPractice_anxiousSecure2 => 'Você percebe a distância mais rápido do que seu parceiro provavelmente imagina';
 
   @override
-  String get quiz_attachmentPractice_anxiousSecure3 => 'Seu instinto de buscar contato na incerteza é saudável — fique atento para que ele não vire uma busca excessiva por reafirmação';
+  String get quiz_attachmentPractice_anxiousSecure3 => 'Seu instinto de buscar contato na incerteza é saudável — preste atenção para que ele não vire uma busca excessiva por reafirmação';
 
   @override
   String get quiz_attachmentPractice_secureAvoidant1 => 'Você vai bem quando os relacionamentos têm limites claros de tempo e espaço';
@@ -7874,7 +7874,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentPractice_secureAvoidant3 => 'Você está mais disponível emocionalmente do que parece — deixar as pessoas verem isso de vez em quando faz muita diferença';
 
   @override
-  String get quiz_attachmentPractice_anxiousAvoidant1 => 'Você pode se frustrar por querer mais e, ao mesmo tempo, se sentir sobrecarregado quando recebe';
+  String get quiz_attachmentPractice_anxiousAvoidant1 => 'Você pode se frustrar por querer mais e, ao mesmo tempo, sentir uma sobrecarga quando recebe';
 
   @override
   String get quiz_attachmentPractice_anxiousAvoidant2 => 'Nomear essa dinâmica em voz alta para o parceiro pode reduzir muita confusão entre vocês';
@@ -7895,7 +7895,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_attachmentPractice_fearfulSecure1 => 'Você tem flexibilidade na forma de se relacionar — use-a';
 
   @override
-  String get quiz_attachmentPractice_fearfulSecure2 => 'Você não está preso a um único padrão, o que significa que pode caminhar rumo à segurança com prática intencional';
+  String get quiz_attachmentPractice_fearfulSecure2 => 'Nenhum padrão único prende você, o que significa que você pode caminhar rumo à segurança com prática intencional';
 
   @override
   String get quiz_attachmentPractice_fearfulSecure3 => 'Perceba que condições fazem surgir o seu lado mais seguro e o menos seguro';
@@ -8085,7 +8085,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_stronglyAgree => 'Concordo\nplenamente';
 
   @override
-  String get quiz_scaleLow => 'Não, nem um pouco';
+  String get quiz_scaleLow => 'Não, na verdade não';
 
   @override
   String get quiz_scaleHigh => 'Sim, com certeza';
@@ -8142,7 +8142,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quiz_commDescPassive => 'Suas respostas sugerem que você às vezes pode guardar suas necessidades ou sua discordância, principalmente quando se manifestar parece difícil.';
 
   @override
-  String get quiz_commDescAggressive => 'Suas respostas sugerem que sentimentos fortes às vezes podem aparecer como interrupção, acusação ou linguagem agressiva. Este é um padrão para observar, não um julgamento sobre você.';
+  String get quiz_commDescAggressive => 'Suas respostas sugerem que sentimentos fortes às vezes podem aparecer como interrupção, acusação ou linguagem contundente. Este é um padrão para observar, não um julgamento sobre você.';
 
   @override
   String get quiz_commDescPassiveAggressive => 'Suas respostas sugerem que a frustração às vezes pode sair de forma indireta, em vez de ser nomeada abertamente. Este é um padrão para observar, não um rótulo fixo.';

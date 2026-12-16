@@ -7282,7 +7282,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reflectionJournal_prompt31 => '¿Qué estás en condiciones de soltar?';
 
   @override
-  String get reflectionJournal_prompt32 => '¿Qué pregunta sigues rondando una y otra vez?';
+  String get reflectionJournal_prompt32 => '¿A qué pregunta sigues volviendo una y otra vez?';
 
   @override
   String get reflectionJournal_purposePromptUnderstand1 => '¿En qué momento de hoy te sentiste más tú?';
@@ -7613,7 +7613,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quiz_attachmentQ12 => 'Siento que me ahogo cuando alguien se acerca demasiado rápido.';
 
   @override
-  String get quiz_attachmentQ13 => 'Me siento en seguridad sabiendo que mi pareja está ahí para mí.';
+  String get quiz_attachmentQ13 => 'Me da seguridad saber que mi pareja está ahí para mí.';
 
   @override
   String get quiz_attachmentQ14 => 'Me resulta difícil confiar por completo en una pareja.';
@@ -7742,7 +7742,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quiz_conflictQ10 => 'Acepto ceder parte de lo que quiero para llegar a un acuerdo.';
 
   @override
-  String get quiz_conflictQ11 => 'Invito a una conversación abierta para resolver el problema juntos.';
+  String get quiz_conflictQ11 => 'Invito a una conversación abierta para resolver el problema en conjunto.';
 
   @override
   String get quiz_conflictQ12 => 'Cuando hay poco tiempo, no tengo problema en insistir en una decisión clara.';
@@ -7796,7 +7796,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quiz_attachmentPoetic_secure => 'Te acercas a las relaciones desde la firmeza. Puedes estar cerca sin perderte y dar espacio sin miedo. Confías en que las personas que te quieren se quedarán, y esa confianza hace que sea fácil quererte.';
 
   @override
-  String get quiz_attachmentPoetic_anxious => 'Sientes todo con profundidad en las relaciones: la calidez, la conexión y la incertidumbre. Tu sensibilidad es real y te vuelve atención y cuidado hacia los demás. En los momentos de distancia, tu mente puede correr hacia lo peor. Eso es tu sistema nervioso, no la verdad de la situación.';
+  String get quiz_attachmentPoetic_anxious => 'Sientes todo con profundidad en las relaciones: la calidez, la conexión y la incertidumbre. Tu sensibilidad es real y te permite prestar atención y cuidar de los demás. En los momentos de distancia, tu mente puede correr hacia lo peor. Eso es tu sistema nervioso, no la verdad de la situación.';
 
   @override
   String get quiz_attachmentPoetic_avoidant => 'Valoras tu independencia y has aprendido a contar contigo. La cercanía puede sentirse complicada, no porque no te importe, sino porque te importa de maneras difíciles de mostrar. Tu autosuficiencia es una fortaleza, y también lo es aprender cuándo dejar entrar a alguien.';
@@ -7826,7 +7826,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quiz_attachmentPractice_secure2 => 'Le das espacio a tu pareja sin interpretarlo como rechazo';
 
   @override
-  String get quiz_attachmentPractice_secure3 => 'Reparas bien los conflictos porque confías en que la relación puede sobrevivir a un desacuerdo';
+  String get quiz_attachmentPractice_secure3 => 'Reparas los conflictos relativamente bien porque confías en que la relación puede sobrevivir a un desacuerdo';
 
   @override
   String get quiz_attachmentPractice_anxious1 => 'Puede que escribas o preguntes más de lo que quisieras cuando las cosas se sienten inciertas';
@@ -8085,7 +8085,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quiz_stronglyAgree => 'Muy de\nacuerdo';
 
   @override
-  String get quiz_scaleLow => 'No, para nada';
+  String get quiz_scaleLow => 'No, la verdad es que no';
 
   @override
   String get quiz_scaleHigh => 'Sí, totalmente';
