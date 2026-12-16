@@ -678,10 +678,10 @@ class _StreakViewerScreenState extends ConsumerState<StreakViewerScreen> {
                     ),
                     // A label rather than a tooltip: a tooltip is announced
                     // as well as the label, so "Close" would be read twice.
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
                       color: Colors.white,
-                      semanticLabel: 'Close',
+                      semanticLabel: AppLocalizations.of(context)!.chat_close,
                     ),
                     onPressed: () => unawaited(_finish()),
                   ),
@@ -743,12 +743,12 @@ class _StreakLoadingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (reduceMotionOf(context)) {
-      return const Icon(
+      return Icon(
         Icons.hourglass_top_rounded,
         key: ValueKey('streak-loading-static'),
         color: Colors.white70,
         size: 32,
-        semanticLabel: 'Loading',
+        semanticLabel: AppLocalizations.of(context)!.chat_loadingLabel,
       );
     }
     return const CircularProgressIndicator();

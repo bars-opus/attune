@@ -57,7 +57,7 @@ class _ImageCaptionScreenState extends State<ImageCaptionScreen> {
           // enabled regardless of what's typed.
           TextButton(
             onPressed: _send,
-            child: const Text('Send', style: TextStyle(color: Colors.white)),
+            child: Text(AppLocalizations.of(context)!.chat_send, style: TextStyle(color: Colors.white)),
           ),
         ],
       ),

@@ -641,7 +641,7 @@ class SupabaseChatRepository implements ChatRepository {
     final user = _currentUser;
     if (senderId != user.id) {
       throw const PostgrestException(
-        message: 'Authenticated sender mismatch.',
+        message: 'Authenticated sender mismatch.', // i18n-ignore: server error, never shown
         code: '42501',
       );
     }

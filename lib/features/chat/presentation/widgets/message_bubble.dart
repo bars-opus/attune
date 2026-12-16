@@ -1133,7 +1133,7 @@ class _StarAdornment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Starred',
+      label: AppLocalizations.of(context)!.chat_starred,
       excludeSemantics: true,
       child: const Icon(Icons.star_rounded, size: 16, color: Color(0xFFFFB020)),
     );
@@ -1362,7 +1362,7 @@ class _ReactionPickerSheetState extends State<_ReactionPickerSheet> {
                                     ),
                                   ),
                                   IconButton(
-                                    tooltip: 'Close',
+                                    tooltip: AppLocalizations.of(context)!.chat_close,
                                     onPressed:
                                         () => Navigator.of(context).pop(),
                                     icon: const Icon(Icons.close_rounded),
@@ -2379,7 +2379,7 @@ class _MessageMeta extends StatelessWidget {
     final items = <Widget>[
       if (isStarred)
         Semantics(
-          label: 'Starred',
+          label: AppLocalizations.of(context)!.chat_starred,
           excludeSemantics: true,
           child: Icon(Icons.star, size: 12, color: onBubbleColor),
         ),
@@ -2406,9 +2406,9 @@ class _MessageMeta extends StatelessWidget {
           readColor: colorScheme.primary,
         ),
       if (message.isFailed && onRetry != null)
-        TextButton(onPressed: onRetry, child: const Text('Retry')),
+        TextButton(onPressed: onRetry, child: Text(AppLocalizations.of(context)!.chat_retry)),
       if (message.isFailed && onRemove != null)
-        TextButton(onPressed: onRemove, child: const Text('Remove')),
+        TextButton(onPressed: onRemove, child: Text(AppLocalizations.of(context)!.chat_remove)),
     ];
 
     if (inline) {
@@ -2559,7 +2559,7 @@ class _MediaBusyOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Sending',
+      label: AppLocalizations.of(context)!.chat_statusSending,
       child: Container(
         width: 220,
         height: 220,

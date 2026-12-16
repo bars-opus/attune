@@ -7756,4 +7756,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chat_recordSend => 'Send voice message';
+
+  @override
+  String get chat_editHistoryCurrent => 'Current';
+
+  @override
+  String get chat_homeJournals => 'Journals';
+
+  @override
+  String get chat_homeTogether => 'Together';
+
+  @override
+  String get chat_close => 'Close';
+
+  @override
+  String get chat_loadingLabel => 'Loading';
+
+  @override
+  String get chat_fileOpening => 'Opening';
+
+  @override
+  String get chat_share => 'Share';
+
+  @override
+  String get chat_starred => 'Starred';
+
+  @override
+  String get chat_remove => 'Remove';
 }

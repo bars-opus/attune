@@ -88,7 +88,7 @@ class ConversationsScreen extends ConsumerWidget {
           // up with the cards below (owner 2026-11-30).
           CircleIconButton(
             icon: Icons.menu,
-            tooltip: 'Settings',
+            tooltip: AppLocalizations.of(context)!.chat_settings,
             // TEMP preview hook: pushes FeatureIntroFlowScreen directly
             // instead of RouteNames.healingJourney (FeatureIntroFlowGate
             // + SeenFeatureIntroStore), so the intro shows every tap for
@@ -231,8 +231,8 @@ class ConversationsScreen extends ConsumerWidget {
                       animateIn: settle,
                       firstStep: 2,
                       cards: [
-                        const HomeCard(id: 'journals', label: 'Journals', child: JournalsCard()),
-                        const HomeCard(id: 'together', label: 'Together', child: TogetherCard()),
+                        HomeCard(id: 'journals', label: AppLocalizations.of(context)!.chat_homeJournals, child: JournalsCard()),
+                        HomeCard(id: 'together', label: AppLocalizations.of(context)!.chat_homeTogether, child: TogetherCard()),
                         // Spec 2 W9 (§3.9 step 6, C-4): Dating's one card, while it has something to say.
                         if (datingLinkOfferShown(ref))
                           const HomeCard(

@@ -5390,7 +5390,7 @@ Future<void> _showEditHistorySheet(
                 ),
                 ListTile(
                   title: Text(message.content),
-                  subtitle: const Text('Current'),
+                  subtitle: Text(AppLocalizations.of(context)!.chat_editHistoryCurrent),
                 ),
               ],
             );

@@ -173,7 +173,7 @@ class _MediaReviewScreenState extends State<MediaReviewScreen> {
           TextButton(
             key: const ValueKey('media-review-send'),
             onPressed: _send,
-            child: const Text('Send', style: TextStyle(color: Colors.white)),
+            child: Text(AppLocalizations.of(context)!.chat_send, style: TextStyle(color: Colors.white)),
           ),
         ],
       ),

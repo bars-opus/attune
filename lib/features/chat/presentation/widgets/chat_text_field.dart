@@ -1036,7 +1036,7 @@ class _ChatTextFieldState extends State<ChatTextField>
         ),
       if (widget.onShareContact != null)
         _ChatAttachAction(
-          title: 'Contact',
+          title: AppLocalizations.of(context)!.chat_contact,
           icon: Icons.person_outline,
           onTap: widget.onShareContact,
         ),

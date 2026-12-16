@@ -14190,6 +14190,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send voice message'**
   String get chat_recordSend;
+
+  /// Edit history sheet: label of the message's current version.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get chat_editHistoryCurrent;
+
+  /// Conversations: screen-reader label of the Journals card, read while reordering.
+  ///
+  /// In en, this message translates to:
+  /// **'Journals'**
+  String get chat_homeJournals;
+
+  /// Conversations: screen-reader label of the Together card, read while reordering.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get chat_homeTogether;
+
+  /// Close button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chat_close;
+
+  /// Screen-reader label of a loading spinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get chat_loadingLabel;
+
+  /// File card in chat: screen-reader label while the file downloads to open.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get chat_fileOpening;
+
+  /// Share button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get chat_share;
+
+  /// Screen-reader label of the star mark on a starred message.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred'**
+  String get chat_starred;
+
+  /// Button that removes a failed message from the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get chat_remove;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

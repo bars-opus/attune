@@ -1,5 +1,6 @@
 import 'package:attune/features/chat/domain/services/streak_recording_session.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The step between recording and sending: send, or cancel.
 ///
@@ -57,14 +58,14 @@ class StreakReviewSheet extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: onDiscard,
-                  child: const Text('Cancel'),
+                  child: Text(AppLocalizations.of(context)!.chat_cancel),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
                   onPressed: onSend,
-                  child: const Text('Send'),
+                  child: Text(AppLocalizations.of(context)!.chat_send),
                 ),
               ),
             ],

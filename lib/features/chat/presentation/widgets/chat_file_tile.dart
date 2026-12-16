@@ -56,13 +56,13 @@ class _ChatFileTileState extends ConsumerState<ChatFileTile> {
         progress: message.uploadProgress,
         color: color,
         onCancel: widget.onCancel,
-        label: 'Sending',
+        label: AppLocalizations.of(context)!.chat_statusSending,
       );
     } else if (_opening) {
       trailing = _Ring(
         progress: _downloadProgress,
         color: color,
-        label: 'Opening',
+        label: AppLocalizations.of(context)!.chat_fileOpening,
       );
     } else {
       trailing = Icon(
@@ -248,7 +248,7 @@ class _ChatFileViewerScreenState extends State<ChatFileViewerScreen> {
             builder:
                 (context) => CircleIconButton(
                   icon: Icons.ios_share_rounded,
-                  tooltip: 'Share',
+                  tooltip: AppLocalizations.of(context)!.chat_share,
                   onPressed: () => shareChatFile(context, widget.path),
                 ),
           ),
