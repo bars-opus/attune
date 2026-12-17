@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:attune/app/text_scale_policy.dart';
 import 'package:attune/features/stories/data/past_story_chapters_repository.dart';
 import 'package:attune/features/stories/presentation/screens/past_chapter_stories_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -74,12 +75,18 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => const MaterialApp(home: PastChapterStoriesScreen()),
+              (_, __) => const MaterialApp(
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: PastChapterStoriesScreen(),
+              ),
         ),
       ),
     );
     await t.pumpAndSettle();
-    final intro = find.text(PastChapterStoriesScreen.intro);
+    final intro = find.text(
+      lookupAppLocalizations(const Locale('en')).stories_pastIntro,
+    );
     expect(intro, findsOneWidget);
     expect(MediaQuery.textScalerOf(t.element(intro)).scale(10) / 10, 1.0);
   });

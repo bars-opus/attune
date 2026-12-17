@@ -13,8 +13,6 @@ void main() {
   test('is_win is read, defaulting to false', () {
     expect(TimelineEventModel.fromJson(_row(win: true)).isWin, isTrue);
     expect(TimelineEventModel.fromJson(_row()).isWin, isFalse);
-    expect(TimelineEventModel.fromJson(_row(win: true)).eventTypeDisplay, 'Win');
-    expect(TimelineEventModel.fromJson(_row()).eventTypeDisplay, 'Highlight');
     expect(TimelineEventModel.fromJson(_row(win: true)).toJson()['is_win'], isTrue);
   });
 }

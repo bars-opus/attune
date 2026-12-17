@@ -7808,4 +7808,26639 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get me_loading => 'Caricamento';
+
+  @override
+  String get quietStates_title => 'Un po\' di quiete';
+
+  @override
+  String get quietStates_comingSoon => 'In arrivo';
+
+  @override
+  String get quietStates_intro => 'Per un po\', Attune smette di festeggiare: niente scintille, niente avvisi sugli obiettivi, un riepilogo giornaliero più sobrio e niente «In questo giorno». Finisce da solo dopo 14 giorni. Solo tu puoi vederlo.';
+
+  @override
+  String get quietStates_hardTime => 'Un momento difficile';
+
+  @override
+  String get quietStates_loss => 'Una perdita';
+
+  @override
+  String quietStates_until(String date) {
+    return 'Fino al $date';
+  }
+
+  @override
+  String get quietStates_endNow => 'Termina ora';
+
+  @override
+  String get quietStates_changeFailed => 'Non è stato possibile cambiarlo. Riprova.';
+
+  @override
+  String get quietStates_sendFailed => 'Non è stato possibile inviarlo. Riprova.';
+
+  @override
+  String get quietStates_offerCanSend => 'Vuoi farglielo sapere? Puoi inviare questo, una sola volta:';
+
+  @override
+  String get quietStates_offerCannotSend => 'Se vuoi, potresti dire:';
+
+  @override
+  String get quietStates_line => 'Sto attraversando un periodo pesante. Potrei farmi sentire meno; non dipende da te.';
+
+  @override
+  String get quietStates_send => 'Invia';
+
+  @override
+  String get quietStates_notNow => 'Non ora';
+
+  @override
+  String get hiddenPeriods_title => 'Nascondi un periodo';
+
+  @override
+  String get hiddenPeriods_intro => 'Le date che nascondi non tornano mai in «In questo giorno» né come suggerimenti di ricordi, solo per te. I tuoi momenti restano dove sono.';
+
+  @override
+  String get hiddenPeriods_loadFailed => 'Non è stato possibile caricare i tuoi periodi nascosti. Controlla la connessione e riprova.';
+
+  @override
+  String get hiddenPeriods_tryAgain => 'Riprova';
+
+  @override
+  String get hiddenPeriods_loading => 'Caricamento dei tuoi periodi nascosti';
+
+  @override
+  String hiddenPeriods_range(String start, String end) {
+    return 'Dal $start al $end';
+  }
+
+  @override
+  String get hiddenPeriods_showAgain => 'Mostra di nuovo';
+
+  @override
+  String get hiddenPeriods_add => 'Aggiungi un periodo';
+
+  @override
+  String get dataExport_title => 'Scarica i miei dati';
+
+  @override
+  String get dataExport_intro => 'Una copia di ciò che è tuo: i tuoi messaggi e le foto che hai condiviso, i piani, il calendario, le storie, i check-in, il diario, le risposte ai quiz e gli approfondimenti e i resoconti che Attune ti ha mostrato. Mai nulla sulla sicurezza e mai l\'analisi delle tue chat fatta dietro le quinte.';
+
+  @override
+  String get dataExport_privateTitle => 'Conservala in un posto privato';
+
+  @override
+  String get dataExport_privateBody => 'Il download contiene il tuo diario, i tuoi check-in e i tuoi messaggi. Salvalo dove solo tu puoi aprirlo, non su un dispositivo o una cartella condivisi.';
+
+  @override
+  String get dataExport_download => 'Scarica';
+
+  @override
+  String dataExport_downloadPart(int part, int total) {
+    return 'Scarica la parte $part di $total';
+  }
+
+  @override
+  String dataExport_earlierReady(String date) {
+    return 'Il tuo download precedente è pronto fino al $date.';
+  }
+
+  @override
+  String get dataExport_loading => 'Caricamento dei tuoi dati';
+
+  @override
+  String get dataExport_checkFailed => 'Non è stato possibile controllare il tuo download. Controlla la connessione e riprova.';
+
+  @override
+  String get dataExport_tryAgain => 'Riprova';
+
+  @override
+  String get dataExport_gettingReady => 'Preparazione in corso… puoi uscire da questa schermata.';
+
+  @override
+  String dataExport_readyUntil(String date) {
+    return 'Pronto fino al $date.';
+  }
+
+  @override
+  String dataExport_askAfter(String when) {
+    return 'Potrai richiederne una nuova dopo $when.';
+  }
+
+  @override
+  String get dataExport_prepareNew => 'Preparane una nuova';
+
+  @override
+  String dataExport_failedTryAfter(String when) {
+    return 'Non è stato possibile prepararla. Potrai riprovare dopo $when.';
+  }
+
+  @override
+  String get dataExport_failedTryNow => 'Non è stato possibile prepararla. Riprova.';
+
+  @override
+  String get dataExport_expired => 'Il tuo ultimo download è scaduto.';
+
+  @override
+  String get dataExport_prepare => 'Prepara il mio download';
+
+  @override
+  String get dataExport_openFailed => 'Non è stato possibile aprire il download. Riprova.';
+
+  @override
+  String get account_devicesTitle => 'Dove hai effettuato l\'accesso';
+
+  @override
+  String get account_signOutOthersTitle => 'Disconnettere tutti gli altri dispositivi?';
+
+  @override
+  String get account_signOutOthersMessage => 'Tutti gli altri telefoni con l\'accesso al tuo account verranno disconnessi. Può volerci fino a un\'ora prima che un altro telefono se ne accorga.';
+
+  @override
+  String get account_signOutOthersConfirm => 'Disconnetti gli altri';
+
+  @override
+  String get account_signedOutOthers => 'Gli altri dispositivi sono stati disconnessi.';
+
+  @override
+  String get account_signOutOthersFailed => 'Non è stato possibile disconnettere gli altri dispositivi. Riprova.';
+
+  @override
+  String get account_devicesLoading => 'Caricamento dei tuoi dispositivi';
+
+  @override
+  String get account_devicesLoadFailed => 'Non è stato possibile caricare i tuoi dispositivi';
+
+  @override
+  String get account_devicesLoadFailedHint => 'Riprova tra un momento.';
+
+  @override
+  String get account_devicesWarning => 'I telefoni che non usi più restano qui finché non li disconnetti.';
+
+  @override
+  String get account_unnamedDevice => 'Dispositivo senza nome';
+
+  @override
+  String account_deviceThisPhone(String device) {
+    return '$device · Questo telefono';
+  }
+
+  @override
+  String account_deviceSignedIn(String date) {
+    return 'Accesso effettuato il $date';
+  }
+
+  @override
+  String account_deviceLastActive(String date) {
+    return 'Ultima attività: $date';
+  }
+
+  @override
+  String get account_onlyThisPhone => 'Solo questo telefono ha effettuato l\'accesso.';
+
+  @override
+  String get account_signOutOthers => 'Disconnetti tutti gli altri dispositivi';
+
+  @override
+  String get account_noticeReviewTitle => 'Controlla dove hai effettuato l\'accesso';
+
+  @override
+  String get account_noticeReviewBody => 'Ora puoi vedere i telefoni collegati al tuo account e disconnettere quelli che non usi.';
+
+  @override
+  String account_noticeNewDevice(String device, String date) {
+    return 'Un nuovo dispositivo ha effettuato l\'accesso al tuo account: $device, $date. Non eri tu? Controlla i tuoi dispositivi.';
+  }
+
+  @override
+  String get account_noticeDismiss => 'Chiudi';
+
+  @override
+  String get account_noticeReview => 'Controlla';
+
+  @override
+  String get relationships_endTitle => 'Terminare il vostro spazio condiviso?';
+
+  @override
+  String get relationships_endMessage => 'Potrete leggere entrambi la vostra chat per 30 giorni, poi si chiude. Le storie si chiudono subito per tutti e due. Puoi scaricare le tue da «Scarica i miei dati» in quei 30 giorni, ed eliminarle da lì in qualsiasi momento. Se sigilli la tua parte, tutto finisce subito: scarica prima, se vuoi una copia. Le chat chiuse vengono eliminate dopo 12 mesi. Il tuo partner non riceverà una notifica; lo vedrà la prossima volta che aprirà Attune.';
+
+  @override
+  String get relationships_endConfirm => 'Termina';
+
+  @override
+  String get relationships_endFailed => 'Non è stato possibile terminare questa relazione. Riprova.';
+
+  @override
+  String get relationships_endedSnack => 'Relazione terminata.';
+
+  @override
+  String get relationships_pauseTitle => 'Mettere in pausa il vostro spazio condiviso?';
+
+  @override
+  String get relationships_pauseMessage => 'La chat diventa di sola lettura per tutti e due e non viene condiviso nulla di nuovo. Le storie e il calendario delle storie restano nascosti per entrambi finché non riprendete. Ognuno di voi può riprendere o terminare entro 30 giorni. Paint Ball, Word Hunt, Snakes and Ladders, Chess e Pool terminano; gli altri giochi restano in attesa. Il tuo partner non riceverà una notifica.';
+
+  @override
+  String get relationships_pauseConfirm => 'Metti in pausa';
+
+  @override
+  String get relationships_pauseFailed => 'Non è stato possibile mettere in pausa. Riprova.';
+
+  @override
+  String get relationships_pausedSnack => 'In pausa.';
+
+  @override
+  String get relationships_resumeTitle => 'Riprendere il vostro spazio condiviso?';
+
+  @override
+  String get relationships_resumeMessage => 'La chat si riapre per tutti e due e le storie tornano. Il tuo partner non riceverà una notifica.';
+
+  @override
+  String get relationships_resumeConfirm => 'Riprendi';
+
+  @override
+  String get relationships_resumeFailed => 'Non è stato possibile riprendere. Riprova.';
+
+  @override
+  String get relationships_resumedSnack => 'Ripreso.';
+
+  @override
+  String get relationships_alreadyChanged => 'Questo spazio condiviso è già cambiato. Riapri Chat per vedere la versione più recente.';
+
+  @override
+  String get relationships_couldntDoThat => 'Non è stato possibile farlo. Riprova.';
+
+  @override
+  String relationships_pausedDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La chat è di sola lettura. Restano $count giorni per decidere.',
+      one: 'La chat è di sola lettura. Resta 1 giorno per decidere.',
+      zero: 'La chat è di sola lettura. Resta meno di un giorno per decidere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get relationships_sealTitle => 'Sigillare ora la tua parte?';
+
+  @override
+  String get relationships_sealMessage => 'La tua chat si chiude ora per te. Non può essere riaperta. Scarica prima ciò che avete condiviso: Impostazioni → Scarica i miei dati.';
+
+  @override
+  String get relationships_sealConfirm => 'Sigilla';
+
+  @override
+  String get relationships_endedTitle => 'Il vostro spazio condiviso è terminato';
+
+  @override
+  String get relationships_closedBody => 'La tua chat si è chiusa. Verrà eliminata tra 12 mesi.';
+
+  @override
+  String get relationships_endedShort => 'Il vostro spazio condiviso è terminato.';
+
+  @override
+  String get relationships_pausedTitle => 'Il vostro spazio condiviso è in pausa';
+
+  @override
+  String relationships_endedReadUntil(String date) {
+    return 'Puoi leggere la tua chat fino al $date. Dopo si chiude e 12 mesi più tardi viene eliminata.';
+  }
+
+  @override
+  String get relationships_readChat => 'Leggi la nostra chat';
+
+  @override
+  String get relationships_downloadShared => 'Scarica ciò che abbiamo condiviso';
+
+  @override
+  String get relationships_sealMySide => 'Sigilla subito la mia parte';
+
+  @override
+  String relationships_endedByPartnerNamed(String name) {
+    return '$name ha terminato il vostro spazio condiviso.';
+  }
+
+  @override
+  String get relationships_endedByPartnerUnnamed => 'Il tuo partner ha terminato il vostro spazio condiviso.';
+
+  @override
+  String relationships_endedSheetBody(String date) {
+    return 'Per 30 giorni puoi leggere ciò che avete condiviso. Dopo il $date si chiude e 12 mesi più tardi viene eliminato.';
+  }
+
+  @override
+  String get relationships_healingButton => 'Guarire da una rottura?';
+
+  @override
+  String get relationships_supportButton => 'Risorse di supporto';
+
+  @override
+  String get relationships_endedSheetClose => 'Chiudi';
+
+  @override
+  String get coupleProfile_togetherLoadFailed => 'Non è stato possibile caricare il vostro tempo insieme. Riprova tra un momento.';
+
+  @override
+  String get coupleProfile_togetherEmpty => 'Aggiungi da quando state insieme, e qui comparirà il vostro tempo insieme.';
+
+  @override
+  String get coupleProfile_togetherAdd => 'Aggiungi da quando state insieme';
+
+  @override
+  String get coupleProfile_daysTogetherTitle => 'Giorni insieme';
+
+  @override
+  String get coupleProfile_anniversaryToday => 'Oggi è il vostro anniversario';
+
+  @override
+  String coupleProfile_anniversaryIn(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString giorni all\'anniversario',
+      one: '1 giorno all\'anniversario',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coupleProfile_addTheDay => 'Aggiungi il giorno';
+
+  @override
+  String get coupleProfile_stripToday => 'Oggi';
+
+  @override
+  String coupleProfile_stripDay(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Giorno $countString';
+  }
+
+  @override
+  String get coupleProfile_stripFirstDay => 'Il giorno in cui vi siete messi insieme';
+
+  @override
+  String coupleProfile_stripAnniversary(String ordinal, int count) {
+    return 'Il vostro $countº anniversario';
+  }
+
+  @override
+  String get coupleProfile_stripTomorrow => 'Domani';
+
+  @override
+  String coupleProfile_stripInDays(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Tra $countString giorni';
+  }
+
+  @override
+  String coupleProfile_stripSemantics(String together, String untilAnniversary) {
+    return '$together, $untilAnniversary';
+  }
+
+  @override
+  String coupleProfile_stripDaysTogether(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString giorni insieme',
+      one: '1 giorno insieme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coupleProfile_stripDaysToAnniversary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni al vostro anniversario',
+      one: '1 giorno al vostro anniversario',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coupleProfile_stripHint => 'Apre il giorno';
+
+  @override
+  String get coupleProfile_heartsLabel => 'Cuori';
+
+  @override
+  String get coupleProfile_heartsHint => 'Riproduci di nuovo';
+
+  @override
+  String get coupleProfile_unitDays => 'Giorni';
+
+  @override
+  String get coupleProfile_unitHours => 'Ore';
+
+  @override
+  String get coupleProfile_unitMinutes => 'Minuti';
+
+  @override
+  String get coupleProfile_unitSeconds => 'Secondi';
+
+  @override
+  String coupleProfile_semanticsDays(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coupleProfile_semanticsHours(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString ore',
+      one: '1 ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coupleProfile_semanticsMinutes(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString minuti',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coupleProfile_semanticsSeconds(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString secondi',
+      one: '1 secondo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coupleProfile_loveNote1 => 'Ogni giorno in cui vi siete scelti è in questi numeri.';
+
+  @override
+  String get coupleProfile_loveNote2 => 'I piccoli momenti diventano qualcosa di grande. Ecco i vostri.';
+
+  @override
+  String get coupleProfile_loveNote3 => 'Ogni secondo qui lo avete passato fianco a fianco.';
+
+  @override
+  String get coupleProfile_loveNote4 => 'Avete costruito qualcosa che solo voi due conoscete.';
+
+  @override
+  String get coupleProfile_loveNote5 => 'Ai giorni ordinari che vi hanno resi voi due.';
+
+  @override
+  String get coupleProfile_loveNote6 => 'L\'amore cresce nelle piccole cose che fate l\'uno per l\'altro.';
+
+  @override
+  String get coupleProfile_loveNote7 => 'Ogni risata, ogni giorno difficile, ogni ciao: tutto conta.';
+
+  @override
+  String get coupleProfile_loveNote8 => 'Il tempo insieme è il regalo più bello che vi siete fatti.';
+
+  @override
+  String get coupleProfile_loveNote9 => 'Continuate a scegliervi, un giorno alla volta.';
+
+  @override
+  String get coupleProfile_loveNote10 => 'La vostra storia si sta ancora scrivendo, un secondo alla volta.';
+
+  @override
+  String get coupleProfile_loveNote11 => 'Ciò che condividete ha richiesto tempo. Si vede.';
+
+  @override
+  String get coupleProfile_loveNote12 => 'L\'amore non si conta in giorni, ma ognuno di questi è stato importante.';
+
+  @override
+  String get together_untitled => 'Senza titolo';
+
+  @override
+  String get together_notNow => 'Non ora';
+
+  @override
+  String get together_tryAgain => 'Riprova';
+
+  @override
+  String get together_today => 'Oggi';
+
+  @override
+  String get together_tomorrow => 'Domani';
+
+  @override
+  String together_inDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Tra $days giorni',
+      one: 'Tra 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String together_yearsAgo(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years anni fa',
+      one: '1 anno fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String together_needProposalSubtitle(String name) {
+    return '$name ha fatto una proposta. Scegli un orario.';
+  }
+
+  @override
+  String together_needRitualProposalSubtitle(String name) {
+    return '$name ha proposto un rituale';
+  }
+
+  @override
+  String get together_needSentProposalSubtitle => 'Ancora nessuna risposta';
+
+  @override
+  String together_needHandoffSubtitle(String name) {
+    return '$name ti ha chiesto di occupartene';
+  }
+
+  @override
+  String get together_needUnownedTodo => 'Non se ne occupa ancora nessuno';
+
+  @override
+  String together_needUnownedTodoDue(String date) {
+    return 'Non se ne occupa ancora nessuno - scade il $date';
+  }
+
+  @override
+  String get together_needPollSubtitle => 'Scegli le date che vanno bene per te';
+
+  @override
+  String get together_onThisDay => 'In questo giorno';
+
+  @override
+  String together_bothFree(String time) {
+    return 'Entrambi liberi $time';
+  }
+
+  @override
+  String together_partnerWindow(String from, String to, String name) {
+    return 'Per $name è dalle $from alle $to';
+  }
+
+  @override
+  String get together_tapToSuggest => 'Tocca per proporre qualcosa';
+
+  @override
+  String together_careBeforeTitle(String name, String title) {
+    return 'Il grande giorno di $name: $title';
+  }
+
+  @override
+  String together_careAfterTitle(String title) {
+    return 'Com\'è andata con $title?';
+  }
+
+  @override
+  String get together_careBeforeSubtitle => 'Manda un augurio di buona fortuna';
+
+  @override
+  String together_careAfterSubtitle(String name) {
+    return 'Chiedi a $name com\'è andata';
+  }
+
+  @override
+  String together_careDraftBefore(String title) {
+    return 'In bocca al lupo per $title. Ce la farai!';
+  }
+
+  @override
+  String together_careDraftAfter(String title) {
+    return 'Com\'è andata con $title?';
+  }
+
+  @override
+  String get together_chatUnavailable => 'La chat non è disponibile in questo momento.';
+
+  @override
+  String together_ritualWaitingFor(String name) {
+    return 'In attesa di $name';
+  }
+
+  @override
+  String get together_paused => 'In pausa';
+
+  @override
+  String together_ritualNext(String when) {
+    return 'Prossimo: $when';
+  }
+
+  @override
+  String together_winTitle(String name, String title) {
+    return '$name ha condiviso un traguardo: $title';
+  }
+
+  @override
+  String together_winSubtitle(String name) {
+    return 'Chiedi a $name com\'è andata: qual è stata la parte più bella?';
+  }
+
+  @override
+  String get together_loadingPlans => 'Caricamento dei vostri piani';
+
+  @override
+  String get together_loadPlansFailedTitle => 'Impossibile caricare i vostri piani';
+
+  @override
+  String get together_loadPlansFailedSubtitle => 'Controlla la connessione e riprova.';
+
+  @override
+  String get together_sectionNeedsYou => 'Tocca a te';
+
+  @override
+  String get together_more => 'Altro';
+
+  @override
+  String together_partnerBusy(String name, String times) {
+    return '$name non è disponibile $times';
+  }
+
+  @override
+  String get together_nothingToday => 'Niente in programma oggi.';
+
+  @override
+  String get together_sectionThisWeek => 'Questa settimana';
+
+  @override
+  String get together_sectionFreeTogether => 'Liberi insieme';
+
+  @override
+  String get together_sectionRituals => 'Rituali';
+
+  @override
+  String get together_addRitual => 'Aggiungi un rituale';
+
+  @override
+  String get together_addRitualHint => 'Serata di coppia, un check-in settimanale…';
+
+  @override
+  String get together_sectionComingUp => 'In arrivo';
+
+  @override
+  String get together_sectionOurStory => 'La nostra storia';
+
+  @override
+  String get together_allMemories => 'Tutti i ricordi';
+
+  @override
+  String get together_viewAgenda => 'Agenda';
+
+  @override
+  String get together_viewMonth => 'Mese';
+
+  @override
+  String get together_noRelationship => 'Nessuna relazione attiva trovata';
+
+  @override
+  String get together_headerTitle => 'Un viaggio insieme';
+
+  @override
+  String get together_tagline => 'I vostri piani, i vostri rituali e i vostri momenti, fianco a fianco. Un viaggio nel tempo.';
+
+  @override
+  String get together_calendarPreferences => 'Preferenze del calendario';
+
+  @override
+  String get together_emptyTitle => 'La vostra vita insieme comincia qui';
+
+  @override
+  String get together_emptySubtitle => 'Aggiungete le date che contano, poi organizzate qualcosa.';
+
+  @override
+  String get together_emptyStartWith => 'Cominciate da';
+
+  @override
+  String get together_addAnniversary => 'Aggiungi il vostro anniversario';
+
+  @override
+  String get together_addBirthday => 'Aggiungi un compleanno';
+
+  @override
+  String get together_setUpRitual => 'Imposta un rituale';
+
+  @override
+  String get together_partnerFallback => 'Partner';
+
+  @override
+  String get together_yourPartner => 'Il tuo partner';
+
+  @override
+  String get together_memoryPromptToday => 'Aggiungere una riga su oggi?';
+
+  @override
+  String get together_memoryPromptYesterday => 'Aggiungere una riga su ieri?';
+
+  @override
+  String together_memoryPromptDay(String day) {
+    return 'Aggiungere una riga su $day?';
+  }
+
+  @override
+  String get together_writeLineFirst => 'Scrivi prima una riga';
+
+  @override
+  String get together_memoryAdded => 'Aggiunto alla vostra storia.';
+
+  @override
+  String get together_saveFailed => 'Impossibile salvare. Riprova.';
+
+  @override
+  String get together_addMemory => 'Aggiungi un ricordo';
+
+  @override
+  String get together_save => 'Salva';
+
+  @override
+  String get together_memoryLineLabel => 'Una riga per ricordarlo';
+
+  @override
+  String get together_loadMemoriesFailed => 'Impossibile caricare i vostri ricordi.';
+
+  @override
+  String wins_draft(String title) {
+    return '$title! Qual è stata la parte più bella?';
+  }
+
+  @override
+  String get together_you => 'Tu';
+
+  @override
+  String get together_dateNight => 'Serata di coppia';
+
+  @override
+  String get together_kindReminder => 'Promemoria';
+
+  @override
+  String get together_kindPlan => 'Piano';
+
+  @override
+  String get together_kindBill => 'Bolletta';
+
+  @override
+  String get together_kindTodo => 'Cosa da fare';
+
+  @override
+  String get together_kindMoment => 'Momento';
+
+  @override
+  String get together_allDay => 'Tutto il giorno';
+
+  @override
+  String together_withCouple(String name) {
+    return 'Con $name';
+  }
+
+  @override
+  String get together_edit => 'Modifica';
+
+  @override
+  String get together_delete => 'Elimina';
+
+  @override
+  String get together_deleteMomentTitle => 'Eliminare questo momento?';
+
+  @override
+  String get together_deleteMomentMessage => 'Non si può annullare.';
+
+  @override
+  String get together_momentDeleted => 'Momento eliminato';
+
+  @override
+  String get together_momentDeleteFailed => 'Impossibile eliminare quel momento. Riprova.';
+
+  @override
+  String get together_feedSheetTitle => 'Il tuo link del calendario';
+
+  @override
+  String get together_feedCopyLink => 'Copia link';
+
+  @override
+  String get together_feedCopyHint => 'Google Calendar: Altri calendari → Da URL';
+
+  @override
+  String get together_feedCopied => 'Link copiato.';
+
+  @override
+  String get together_feedOpenInCalendar => 'Apri in Calendario';
+
+  @override
+  String get together_feedOpenHint => 'Apple Calendar si iscrive subito';
+
+  @override
+  String get together_feedNoCalendarApp => 'Nessuna app di calendario è riuscita ad aprirlo.';
+
+  @override
+  String get together_feedPrivacyTitle => 'Tieni questo link per te';
+
+  @override
+  String get together_feedPrivacyBody => 'Chiunque abbia questo link può vedere il tuo calendario di Insieme. Viene mostrato solo questa volta, quindi aggiungilo subito al tuo calendario. Puoi disattivarlo o ottenere un nuovo link in Preferenze del calendario.';
+
+  @override
+  String get together_feedRefreshNote => 'Google aggiorna i calendari sottoscritti ogni 12–24 ore; Apple ti lascia scegliere la frequenza.';
+
+  @override
+  String get together_aiOff => 'L\'aiuto dell\'IA non è disponibile per voi due in questo momento.';
+
+  @override
+  String get together_aiRateLimited => 'Hai usato l\'aiuto dell\'IA di oggi. Riprova più tardi.';
+
+  @override
+  String get together_aiIdeasFailed => 'Impossibile ottenere idee in questo momento. Riprova.';
+
+  @override
+  String get together_aiIdeasFailedShort => 'Impossibile ottenere idee in questo momento.';
+
+  @override
+  String together_freeSheetTitle(String date, String time) {
+    return 'Entrambi liberi $date, $time';
+  }
+
+  @override
+  String get together_freeSuggest => 'Proponi qualcosa per questo momento';
+
+  @override
+  String together_freeSuggestHint(String name) {
+    return '$name risponde sì o no';
+  }
+
+  @override
+  String get together_getIdeas => 'Ottieni 3 idee';
+
+  @override
+  String get together_getIdeasHint => 'Solo suggerimenti; non viene inviato nulla finché non scegli';
+
+  @override
+  String together_proposalSheetTitle(String name) {
+    return '$name ha fatto una proposta';
+  }
+
+  @override
+  String get together_accept => 'Accetta';
+
+  @override
+  String get together_pickTimeFirst => 'Scegli prima un orario';
+
+  @override
+  String get together_addedToTogether => 'Aggiunto a Insieme.';
+
+  @override
+  String get together_addNoteOptional => 'Aggiungi una nota (facoltativo)';
+
+  @override
+  String get together_cantMakeThese => 'Nessuno va bene';
+
+  @override
+  String get together_sent => 'Inviato.';
+
+  @override
+  String together_waitingFor(String name) {
+    return 'In attesa di $name';
+  }
+
+  @override
+  String get together_withdraw => 'Ritira';
+
+  @override
+  String get together_withdrawn => 'Ritirato.';
+
+  @override
+  String together_handoffTitle(String name) {
+    return '$name ti ha chiesto di occupartene';
+  }
+
+  @override
+  String get together_takeIt => 'Me ne occupo io';
+
+  @override
+  String get together_itsYours => 'Ora tocca a te.';
+
+  @override
+  String get together_suggestionExpired => 'Questa proposta è scaduta.';
+
+  @override
+  String get together_actionFailed => 'Impossibile eseguire l\'azione. Riprova.';
+
+  @override
+  String get together_yourPartnerLower => 'il tuo partner';
+
+  @override
+  String together_ritualWeekly(String day, String time) {
+    String _temp0 = intl.Intl.selectLogic(
+      day,
+      {
+        'mon': 'Ogni lunedì alle $time',
+        'tue': 'Ogni martedì alle $time',
+        'wed': 'Ogni mercoledì alle $time',
+        'thu': 'Ogni giovedì alle $time',
+        'fri': 'Ogni venerdì alle $time',
+        'sat': 'Ogni sabato alle $time',
+        'sun': 'Ogni domenica alle $time',
+        'other': 'Ogni settimana alle $time',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String together_ritualFortnightly(String weekday, String time) {
+    return 'Un $weekday su due alle $time';
+  }
+
+  @override
+  String together_ritualInZone(String when, String city) {
+    return '$when (ora di $city)';
+  }
+
+  @override
+  String get together_templateDateNightBlurb => 'Tempo solo per voi due';
+
+  @override
+  String get together_templateStateOfUnion => 'Il punto di coppia';
+
+  @override
+  String get together_templateStateOfUnionBlurb => 'Un\'ora per fare il punto su come state entrambi';
+
+  @override
+  String get together_templateWeeklyCall => 'Chiamata settimanale';
+
+  @override
+  String get together_templateWeeklyCallBlurb => 'Una chiamata più lunga quando siete lontani';
+
+  @override
+  String get together_templateBedtime => 'Check-in dopo la nanna';
+
+  @override
+  String get together_templateBedtimeBlurb => 'Venti minuti quando i bambini dormono';
+
+  @override
+  String get together_templateCustom => 'Qualcosa di nostro';
+
+  @override
+  String get together_templateCustomBlurb => 'Dategli un nome e scegliete un orario';
+
+  @override
+  String together_lengthMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String together_lengthHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ore',
+      one: '1 ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get together_ritualCouldNot => 'Impossibile eseguire l\'azione. Riprova.';
+
+  @override
+  String get together_skipTitle => 'Saltare questa settimana?';
+
+  @override
+  String get together_skipMessage => 'Nessun problema: tornerà la settimana dopo.';
+
+  @override
+  String get together_skipIt => 'Salta';
+
+  @override
+  String get together_keepIt => 'Tienilo';
+
+  @override
+  String get together_giveName => 'Dagli un nome';
+
+  @override
+  String together_sentTo(String name) {
+    return 'Inviato a $name.';
+  }
+
+  @override
+  String get together_saved => 'Salvato.';
+
+  @override
+  String get together_newRitual => 'Nuovo rituale';
+
+  @override
+  String get together_changeRitual => 'Modifica rituale';
+
+  @override
+  String together_sendTo(String name) {
+    return 'Invia a $name';
+  }
+
+  @override
+  String get together_kind => 'Tipo';
+
+  @override
+  String get together_kindHint => 'Un rituale è qualcosa di piccolo che fate insieme in un giorno fisso, come una serata di coppia settimanale o un check-in della domenica. Tocca sopra per cambiare il tipo di rituale che state creando.';
+
+  @override
+  String get together_nameHeading => 'Nome';
+
+  @override
+  String get together_nameHint => 'Come lo chiamerete entrambi nel calendario.';
+
+  @override
+  String get together_namePlaceholder => 'Passeggiata della domenica, Mattina di pancake...';
+
+  @override
+  String get together_whenHeading => 'Quando';
+
+  @override
+  String get together_whenHint => 'Torna in questo giorno e a quest\'ora. Ogni 2 settimane va bene se ogni settimana è troppo.';
+
+  @override
+  String get together_everyWeek => 'Ogni settimana';
+
+  @override
+  String get together_every2Weeks => 'Ogni 2 settimane';
+
+  @override
+  String get together_time => 'Ora';
+
+  @override
+  String get together_howLong => 'Durata';
+
+  @override
+  String get together_howLongHint => 'Abbastanza lungo da goderselo, abbastanza breve da farlo ogni volta.';
+
+  @override
+  String together_ritualIntroTitle(String couple) {
+    return 'Un rituale per $couple';
+  }
+
+  @override
+  String together_ritualIntroBody(String name) {
+    return 'Dà a entrambi qualcosa da aspettare con piacere e vi tiene vicini quando la vita si fa frenetica. Prima si chiede a $name.';
+  }
+
+  @override
+  String together_skipDate(String date) {
+    return 'Salta il $date';
+  }
+
+  @override
+  String get together_skipSubtitle => 'Nessun problema: tornerà la settimana dopo';
+
+  @override
+  String get together_skippedWeek => 'Questa settimana è stata saltata.';
+
+  @override
+  String get together_changeTime => 'Cambia orario';
+
+  @override
+  String get together_resume => 'Riprendi';
+
+  @override
+  String get together_pause => 'Metti in pausa';
+
+  @override
+  String get together_backOn => 'Di nuovo attivo.';
+
+  @override
+  String get together_pausedDone => 'In pausa.';
+
+  @override
+  String get together_endRitual => 'Termina questo rituale';
+
+  @override
+  String get together_endRitualTitle => 'Terminare questo rituale?';
+
+  @override
+  String get together_endRitualMessage => 'Le prossime settimane escono da entrambi i calendari.';
+
+  @override
+  String get together_endIt => 'Termina';
+
+  @override
+  String get together_ended => 'Terminato.';
+
+  @override
+  String get together_memories => 'Ricordi';
+
+  @override
+  String get together_memoriesEmpty => 'Dopo una settimana, aggiungi una riga su di esso da Insieme.';
+
+  @override
+  String together_ritualProposalTitle(String name) {
+    return '$name ha proposto un rituale';
+  }
+
+  @override
+  String get together_weAreIn => 'Ci siamo';
+
+  @override
+  String get together_weAreInHint => 'Va in entrambi i calendari ogni settimana';
+
+  @override
+  String get together_onYourCalendars => 'Nei vostri calendari.';
+
+  @override
+  String together_cadenceInZone(String cadence, String city) {
+    return '$cadence · ora di $city';
+  }
+
+  @override
+  String get together_day => 'Giorno';
+
+  @override
+  String get together_whatNext => 'Cosa succede dopo';
+
+  @override
+  String together_whatNextBody(String name) {
+    return '$name lo vedrà in «Tocca a te». Appena si dirà di sì, finirà nei calendari di entrambi.';
+  }
+
+  @override
+  String get together_settingsTitle => 'Preferenze del calendario';
+
+  @override
+  String get together_settingsCouldNotSave => 'Impossibile salvare. Riprova.';
+
+  @override
+  String get together_settingsCalendarAccessOff => 'L\'accesso al calendario è disattivato. Puoi consentirlo in Impostazioni.';
+
+  @override
+  String get together_settingsOpenSettings => 'Apri Impostazioni';
+
+  @override
+  String get together_settingsTurnOffTitle => 'Disattivare il tuo link del calendario?';
+
+  @override
+  String get together_settingsTurnOffMessage => 'La tua app di calendario smette di ricevere Insieme. Il link smette di funzionare.';
+
+  @override
+  String get together_settingsTurnOffConfirm => 'Disattiva';
+
+  @override
+  String get together_titlesOnPhone => 'Mostra come si chiama ogni piano. Chiunque veda il tuo telefono può leggerlo.';
+
+  @override
+  String get together_titlesInCalendar => 'Copia il titolo e il luogo di ogni piano. Chiunque veda il tuo calendario può leggerli.';
+
+  @override
+  String get together_showPlanTitles => 'Mostra i titoli dei piani';
+
+  @override
+  String get together_morningSummary => 'Riepilogo del mattino';
+
+  @override
+  String get together_morningSummaryHint => 'Una nota alle 8 quando qualcosa ti riguarda. La domenica: la tua settimana.';
+
+  @override
+  String together_bigDays(String name) {
+    return 'I grandi giorni di $name';
+  }
+
+  @override
+  String get together_bigDaysHint => 'Un promemoria per fare un augurio e chiedere com\'è andata';
+
+  @override
+  String get together_freeTimeHeading => 'Tempo libero insieme';
+
+  @override
+  String get together_freeTimePrivacy => 'Dal tuo telefono esce solo il fatto che non sei disponibile, mai titoli, luoghi o persone. I momenti liberi compaiono quando lo avete scelto entrambi. Disattivarlo elimina subito i tuoi momenti di impegno.';
+
+  @override
+  String get together_couldNotLoadThis => 'Impossibile caricare';
+
+  @override
+  String get together_tapToTryAgain => 'Tocca per riprovare';
+
+  @override
+  String get together_overlayOff => 'Disattivato';
+
+  @override
+  String get together_overlayFree => 'Mostra quando siamo liberi entrambi';
+
+  @override
+  String together_overlayStrips(String name) {
+    return 'Mostra a $name anche i miei momenti di impegno';
+  }
+
+  @override
+  String get together_widgetTitle => 'Prossimi piani sulla mia schermata Home';
+
+  @override
+  String get together_widgetPrivacy => 'Disattivato finché non lo attivi. Mostra «Next plan» e l\'orario, senza nomi e senza titoli a meno che tu non li attivi. Chiunque veda il tuo telefono può vederlo; l\'uscita rapida lo cancella.';
+
+  @override
+  String get together_liveTitle => 'Il piano di stasera sulla mia schermata di blocco';
+
+  @override
+  String get together_livePrivacy => 'Disattivato finché non lo attivi. Un piano a cui partecipate entrambi compare come «Next plan» con il suo orario e un conto alla rovescia da 4 ore prima, senza nomi e senza titoli a meno che tu non li attivi. Chiunque veda il tuo telefono può vederlo; l\'uscita rapida lo cancella.';
+
+  @override
+  String get together_mirrorTitle => 'Copia i nostri piani nel calendario del mio telefono';
+
+  @override
+  String get together_mirrorPrivacy => 'Disattivato finché non lo attivi. Aggiunge un calendario chiamato «Plans» con i piani dei prossimi 60 giorni a cui partecipi, ciascuno come «Plan» con il suo orario, mai nomi o note, e né titoli né luoghi a meno che tu non li attivi. Se il tuo telefono tiene i calendari in iCloud, può comparire anche sugli altri tuoi dispositivi. Disattivarlo o usare l\'uscita rapida lo elimina.';
+
+  @override
+  String get together_yourCalendarApp => 'La tua app di calendario';
+
+  @override
+  String get together_feedCheckFailed => 'Impossibile controllare il tuo link del calendario';
+
+  @override
+  String get together_feedActive => 'Insieme è nella tua app di calendario';
+
+  @override
+  String together_feedOnSince(String date) {
+    return 'Attivo dal $date';
+  }
+
+  @override
+  String get together_feedNewLink => 'Ottieni un nuovo link';
+
+  @override
+  String get together_feedNewLinkHint => 'Il vecchio smette di funzionare';
+
+  @override
+  String get together_feedShow => 'Mostra Insieme nella mia app di calendario';
+
+  @override
+  String get together_feedShowHint => 'Google, Apple o Outlook: un link privato che usi solo tu';
+
+  @override
+  String get together_cancel => 'Annulla';
+
+  @override
+  String get together_me => 'Io';
+
+  @override
+  String get together_added => 'Aggiunto.';
+
+  @override
+  String together_savedCouldntAsk(String name) {
+    return 'Salvato, ma non è stato possibile chiederlo a $name.';
+  }
+
+  @override
+  String together_addedCouldntAsk(String name) {
+    return 'Aggiunto, ma non è stato possibile chiederlo a $name.';
+  }
+
+  @override
+  String get together_remindNone => 'Nessun promemoria';
+
+  @override
+  String get together_remindAtTime => 'All\'ora dell\'evento';
+
+  @override
+  String get together_remind1Hour => '1 ora prima';
+
+  @override
+  String get together_remind1Day => '1 giorno prima';
+
+  @override
+  String get together_repeatNone => 'Non si ripete';
+
+  @override
+  String get together_repeatDaily => 'Ogni giorno';
+
+  @override
+  String get together_repeatMonthly => 'Ogni mese';
+
+  @override
+  String get together_repeatYearly => 'Ogni anno';
+
+  @override
+  String get together_errNotFound => 'Non è più nel tuo calendario.';
+
+  @override
+  String get together_errOwnerHandoff => 'Chiedi invece al tuo partner di occuparsene.';
+
+  @override
+  String get together_errForbidden => 'Solo chi l\'ha creato può cambiare chi lo vede.';
+
+  @override
+  String get together_scopeChangeTitle => 'Cambiare solo questo o tutte le ripetizioni?';
+
+  @override
+  String get together_scopeDeleteTitle => 'Eliminare solo questo o tutte le ripetizioni?';
+
+  @override
+  String together_scopeThisOne(String date) {
+    return 'Questo è il $date.';
+  }
+
+  @override
+  String together_scopeThisOneBoth(String date) {
+    return 'Questo è il $date. Verrà rimosso per entrambi.';
+  }
+
+  @override
+  String get together_allRepeats => 'Tutte le ripetizioni';
+
+  @override
+  String get together_thisOneOnly => 'Solo questo';
+
+  @override
+  String get together_deletedThisOne => 'Questo è stato eliminato.';
+
+  @override
+  String get together_deleted => 'Eliminato.';
+
+  @override
+  String get together_deleteEventTitle => 'Eliminare questo dal tuo calendario?';
+
+  @override
+  String get together_deleteBoth => 'Verrà rimosso per entrambi.';
+
+  @override
+  String get together_deleteOnlyYou => 'Verrà eliminato.';
+
+  @override
+  String get together_youLeft => 'Non partecipi più.';
+
+  @override
+  String get together_filledIn => 'Compilato. Controlla, poi salva.';
+
+  @override
+  String together_aiRateLimitedHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ore',
+      one: '1 ora',
+    );
+    return 'Hai usato l\'aiuto dell\'IA di oggi. Riprova tra $_temp0.';
+  }
+
+  @override
+  String get together_aiReadFailed => 'Impossibile leggerlo. Riprova o compilalo tu.';
+
+  @override
+  String get together_addToCalendar => 'Aggiungi al calendario';
+
+  @override
+  String get together_describeIt => 'Descrivilo';
+
+  @override
+  String get together_describeHint => 'Scrivilo come lo diresti, poi tocca Compila e controlla cosa è stato compilato.';
+
+  @override
+  String get together_describePlaceholder => 'es. cena con Kofi sab 19:00';
+
+  @override
+  String get together_fillIn => 'Compila';
+
+  @override
+  String get together_what => 'Cosa';
+
+  @override
+  String get together_whatHint => 'Dagli un nome che riconoscerete entrambi e un luogo, se ce l\'ha.';
+
+  @override
+  String get together_titleLabel => 'Titolo';
+
+  @override
+  String get together_titlePlaceholder => 'Cena, un viaggio, il dentista…';
+
+  @override
+  String get together_whereOptional => 'Dove (facoltativo)';
+
+  @override
+  String together_whenProposeHint(String name) {
+    return 'Proporrai gli orari qui sotto perché $name scelga.';
+  }
+
+  @override
+  String get together_whenHintDefault => 'Imposta quando inizia. Attiva Tutto il giorno per un viaggio o un giorno libero.';
+
+  @override
+  String get together_starts => 'Inizia';
+
+  @override
+  String get together_ends => 'Finisce';
+
+  @override
+  String get together_addEnd => 'Aggiungi una fine';
+
+  @override
+  String get together_repeats => 'Si ripete';
+
+  @override
+  String get together_whoFor => 'Per chi è';
+
+  @override
+  String together_whoForHintAsk(String name) {
+    return 'Scegli per chi è. L\'orario non è deciso? Chiedi a $name di scegliere tra un massimo di tre.';
+  }
+
+  @override
+  String get together_whoForHint => 'Scegli per chi è.';
+
+  @override
+  String get together_bigDayForMe => 'Un grande giorno per me';
+
+  @override
+  String together_bigDayForMeHint(String name) {
+    return 'A $name verrà ricordato di farti gli auguri';
+  }
+
+  @override
+  String together_askToPick(String name) {
+    return 'Chiedi a $name di scegliere';
+  }
+
+  @override
+  String get together_askToPickHint => 'Proponi fino a tre orari';
+
+  @override
+  String together_option(int number) {
+    return 'Opzione $number';
+  }
+
+  @override
+  String get together_addAnotherTime => 'Aggiungi un altro orario';
+
+  @override
+  String get together_whoCanSee => 'Chi può vederlo';
+
+  @override
+  String together_whoCanSeeHintShared(String name) {
+    return '«Solo non disponibile» mostra a $name che non sei disponibile, senza i dettagli. Chi se ne occupa fa in modo che accada.';
+  }
+
+  @override
+  String together_whoCanSeeHintPrivate(String name) {
+    return '«Solo non disponibile» mostra a $name che non sei disponibile, senza i dettagli. «Solo io» lo tiene solo per te.';
+  }
+
+  @override
+  String get together_visBoth => 'Entrambi';
+
+  @override
+  String get together_visBusyOnly => 'Solo non disponibile';
+
+  @override
+  String get together_visJustMe => 'Solo io';
+
+  @override
+  String get together_whoHolding => 'Chi se ne occupa';
+
+  @override
+  String get together_holderNobody => 'Nessuno';
+
+  @override
+  String get together_remindHeading => 'Ricorda';
+
+  @override
+  String get together_remindHint => 'Ricevi una notifica prima che inizi.';
+
+  @override
+  String get together_noteHeading => 'Nota';
+
+  @override
+  String get together_noteHint => 'Aggiungi tutto ciò che aiuta, come cosa portare.';
+
+  @override
+  String get together_noteOptional => 'Nota (facoltativo)';
+
+  @override
+  String get together_cantMakeIt => 'Non posso esserci';
+
+  @override
+  String get together_cantMakeItHint => 'Ti toglie dall\'evento';
+
+  @override
+  String get together_saveToPhone => 'Salva nel calendario del mio telefono';
+
+  @override
+  String get together_saveToPhoneOnlyThis => 'Solo questa volta: il tuo calendario non può ripeterlo allo stesso modo';
+
+  @override
+  String get together_saveToPhoneHint => 'Apre la tua app di calendario, pronta per salvare';
+
+  @override
+  String get together_calendarAppFailed => 'Impossibile aprire la tua app di calendario.';
+
+  @override
+  String get together_addMemoryHint => 'Una riga su com\'è andata';
+
+  @override
+  String get together_skipWeek => 'Salta questa settimana';
+
+  @override
+  String get together_errTitleEmpty => 'Dagli un titolo';
+
+  @override
+  String get together_errTitleLong => 'Tieni il titolo sotto i 120 caratteri';
+
+  @override
+  String get together_errEndBeforeStart => 'Non può finire prima di iniziare';
+
+  @override
+  String get together_errChooseWho => 'Scegli per chi è';
+
+  @override
+  String get together_errRepeatUntil => '«Ripeti fino al» deve essere dopo l\'inizio';
+
+  @override
+  String get together_errRepeatOneDay => 'Gli eventi ripetuti durano un giorno';
+
+  @override
+  String get together_loadingSettings => 'Caricamento delle impostazioni';
+
+  @override
+  String get reminders_occasionBirthday => 'Compleanno';
+
+  @override
+  String get reminders_occasionAnniversary => 'Anniversario';
+
+  @override
+  String get reminders_occasionCheckIn => 'Check-in';
+
+  @override
+  String get reminders_occasionSuggested => 'Suggerito';
+
+  @override
+  String get reminders_occasionReminder => 'Promemoria';
+
+  @override
+  String get reminders_occasionOther => 'Altro';
+
+  @override
+  String get reminders_leadOnTheDay => 'Nel giorno stesso';
+
+  @override
+  String get reminders_leadOneDay => '1 giorno prima';
+
+  @override
+  String get reminders_leadThreeDays => '3 giorni prima';
+
+  @override
+  String get reminders_leadOneWeek => '1 settimana prima';
+
+  @override
+  String get reminders_errTitle => 'Aggiungi un titolo.';
+
+  @override
+  String get reminders_errType => 'Scegli a cosa serve.';
+
+  @override
+  String get reminders_errDate => 'Scegli una data.';
+
+  @override
+  String get reminders_errPastOneOff => 'Scegli oggi o una data successiva per un promemoria singolo.';
+
+  @override
+  String get reminders_saved => 'Salvato.';
+
+  @override
+  String get reminders_added => 'Promemoria aggiunto.';
+
+  @override
+  String get reminders_addedTimelineFailed => 'Promemoria aggiunto. Non è stato possibile aggiungerlo alla vostra Cronologia.';
+
+  @override
+  String get reminders_saveFailed => 'Impossibile salvare. Riprova.';
+
+  @override
+  String get reminders_deleteTitle => 'Eliminare questo promemoria?';
+
+  @override
+  String get reminders_deleteMessage => 'Verrà rimosso per entrambi.';
+
+  @override
+  String get reminders_delete => 'Elimina';
+
+  @override
+  String get reminders_cancel => 'Annulla';
+
+  @override
+  String get reminders_deleted => 'Promemoria eliminato.';
+
+  @override
+  String get reminders_deletedMemoryStays => 'Promemoria eliminato. Il ricordo resta nella vostra Cronologia.';
+
+  @override
+  String get reminders_deleteFailed => 'Impossibile eliminare. Riprova.';
+
+  @override
+  String get reminders_timelineTitle => 'Aggiungerlo anche alla vostra Cronologia?';
+
+  @override
+  String get reminders_timelineMessage => 'Verrà registrato anche come un ricordo da rivedere.';
+
+  @override
+  String get reminders_timelineConfirm => 'Aggiungilo';
+
+  @override
+  String get reminders_timelineDecline => 'Non ora';
+
+  @override
+  String get reminders_editTitle => 'Modifica promemoria';
+
+  @override
+  String get reminders_addTitle => 'Aggiungi promemoria';
+
+  @override
+  String get reminders_save => 'Salva';
+
+  @override
+  String get reminders_sectionReminder => 'Il promemoria';
+
+  @override
+  String get reminders_sectionReminderHint => 'Dategli un nome che riconoscerete entrambi. Compleanni e anniversari tornano da soli ogni anno.';
+
+  @override
+  String get reminders_titleLabel => 'Titolo';
+
+  @override
+  String get reminders_titlePlaceholder => 'Il nostro anniversario, il compleanno di Emma...';
+
+  @override
+  String get reminders_sectionWhen => 'Quando';
+
+  @override
+  String get reminders_whenLockedHint => 'Questa data viene da Su di noi, quindi cambiala lì.';
+
+  @override
+  String get reminders_whenHint => 'Scegli il giorno. Disattiva Si ripete ogni anno se accade una sola volta.';
+
+  @override
+  String get reminders_dateLabel => 'Data';
+
+  @override
+  String get reminders_repeatsYearly => 'Si ripete ogni anno';
+
+  @override
+  String get reminders_sectionRemindUs => 'Avvisarci';
+
+  @override
+  String get reminders_remindUsHint => 'Scegliete quando riceverete entrambi una notifica. Sceglietene quante volete; almeno una resta attiva.';
+
+  @override
+  String get reminders_sectionNote => 'Nota';
+
+  @override
+  String get reminders_noteHint => 'Aggiungi tutto ciò che aiuta, come un\'idea regalo o un posto dove andare.';
+
+  @override
+  String get reminders_noteLabel => 'Nota (facoltativo)';
+
+  @override
+  String get reminders_deleteReminder => 'Elimina promemoria';
+
+  @override
+  String get appreciation_removeFailed => 'Impossibile rimuoverlo. Riprova.';
+
+  @override
+  String get appreciation_removed => 'Rimosso dal tuo barattolo';
+
+  @override
+  String get appreciation_undo => 'Annulla';
+
+  @override
+  String get appreciation_jarTitle => 'Il tuo barattolo dei ringraziamenti';
+
+  @override
+  String get appreciation_comingSoon => 'In arrivo';
+
+  @override
+  String get appreciation_openFailed => 'Impossibile aprirlo.';
+
+  @override
+  String get appreciation_empty => 'Le note che conservi saranno qui.';
+
+  @override
+  String get appreciation_remove => 'Rimuovi dal mio barattolo';
+
+  @override
+  String get appreciation_sheetTitle => 'Ho notato…';
+
+  @override
+  String get appreciation_sheetHint => 'Il preciso batte il generico.';
+
+  @override
+  String get appreciation_whatYouNoticed => 'Cosa hai notato';
+
+  @override
+  String get appreciation_tooLong => 'Un po\' più corto, per favore.';
+
+  @override
+  String get appreciation_send => 'Invia';
+
+  @override
+  String get appreciation_sendFailed => 'Impossibile inviarlo. Riprova.';
+
+  @override
+  String get wins_shareFailed => 'Impossibile condividerlo. Riprova.';
+
+  @override
+  String get wins_shareTitle => 'Condividi un traguardo';
+
+  @override
+  String wins_shareIntro(String name) {
+    return 'Va nel tuo calendario e $name può chiederti di più.';
+  }
+
+  @override
+  String get wins_whatHappened => 'Cos\'è successo?';
+
+  @override
+  String get wins_anythingToAdd => 'Vuoi aggiungere altro? (facoltativo)';
+
+  @override
+  String get wins_share => 'Condividi';
+
+  @override
+  String get wins_supportTitle => 'Cosa ti aiuterebbe?';
+
+  @override
+  String get wins_supportVent => 'Ho bisogno di sfogarmi';
+
+  @override
+  String get wins_supportVentDraft => 'Ho bisogno di sfogarmi. Puoi solo ascoltarmi per un po\'?';
+
+  @override
+  String get wins_supportDecide => 'Aiutami a decidere';
+
+  @override
+  String get wins_supportDecideDraft => 'Puoi aiutarmi a decidere una cosa?';
+
+  @override
+  String get wins_supportSit => 'Resta semplicemente con me';
+
+  @override
+  String get wins_supportSitDraft => 'Puoi stare un po\' con me?';
+
+  @override
+  String get planning_errClosed => 'La pianificazione è chiusa per questa relazione.';
+
+  @override
+  String get planning_errSignInAgain => 'Accedi di nuovo per continuare a pianificare.';
+
+  @override
+  String get planning_errRemovedByPartner => 'Il tuo partner l\'ha eliminato.';
+
+  @override
+  String get planning_errPartnerChangedThis => 'Il tuo partner ha appena modificato questo elemento.';
+
+  @override
+  String get planning_errLimitBlocksPerEntry => 'Questa pagina è piena. Rimuovi un blocco per aggiungerne un altro.';
+
+  @override
+  String get planning_errLimitItemsPerBlock => 'Questo elenco è pieno. Creane uno nuovo per aggiungere altro.';
+
+  @override
+  String get planning_errLimitCategories => 'Hai raggiunto il numero massimo di categorie. Nascondine o eliminane una prima.';
+
+  @override
+  String get planning_errLimitTextTooLong => 'Il testo è troppo lungo. Dividilo in due blocchi.';
+
+  @override
+  String get planning_errLimitPinned => 'Qui puoi fissare fino a 20 piani. Togline uno per fissare questo.';
+
+  @override
+  String get planning_errLimitTableRows => 'Questa tabella è piena (500 righe). Creane una nuova per aggiungere altro.';
+
+  @override
+  String get planning_errLimitContributions => 'Questo obiettivo è pieno (5.000 voci). Creane uno nuovo per continuare.';
+
+  @override
+  String get planning_errHabitDayTaken => 'Già conteggiato per quel giorno.';
+
+  @override
+  String get planning_errPickDuplicate => 'È già nell\'elenco.';
+
+  @override
+  String get planning_errGoalBelowZero => 'Così l\'obiettivo scenderebbe sotto zero. Prima annulla una riga \"Detratto\".';
+
+  @override
+  String get planning_errLimitPhotos => 'Un blocco foto contiene 10 foto. Aggiungi un altro blocco foto.';
+
+  @override
+  String get planning_errLimitGeneric => 'Hai superato il limite. Accorcia e riprova.';
+
+  @override
+  String get planning_errInvalidTitle => 'Dagli un titolo (massimo 120 caratteri).';
+
+  @override
+  String get planning_errInvalidName => 'Dagli un nome (massimo 40 caratteri).';
+
+  @override
+  String get planning_errInvalidText => 'Scrivi qualcosa (massimo 500 caratteri).';
+
+  @override
+  String get planning_errInvalidAttribute => 'Una parte della formattazione non è supportata. Rimuovila e salva di nuovo.';
+
+  @override
+  String get planning_errInvalidUrl => 'Inserisci un indirizzo web che inizi con http:// o https://.';
+
+  @override
+  String get planning_errInvalidAmount => 'Inserisci per cosa era e un importo come 12,50.';
+
+  @override
+  String get planning_errInvalidSplitShare => 'La quota dell\'altra persona non può superare l\'importo.';
+
+  @override
+  String get planning_errInvalidSplitPct => 'Inserisci una percentuale da 0 a 100';
+
+  @override
+  String get planning_errInvalidRepeat => 'Una bolletta può ripetersi solo ogni mese.';
+
+  @override
+  String get planning_errInvalidLabel => 'Dagli un nome (massimo 120 caratteri).';
+
+  @override
+  String get planning_errInvalidCurrency => 'Scegli una valuta.';
+
+  @override
+  String get planning_errInvalidColumns => 'Dai un nome a ogni colonna (massimo 40 caratteri).';
+
+  @override
+  String get planning_errInvalidPhoto => 'Non è stato possibile aggiungere quella foto. Provane un\'altra.';
+
+  @override
+  String get planning_errInvalidGeneric => 'Non è stato possibile salvare. Controlla e riprova.';
+
+  @override
+  String get planning_errNetworkError => 'Impossibile raggiungere Attune. Controlla la connessione e riprova.';
+
+  @override
+  String get planning_errPlusRequired => 'Questo fa parte di Plus.';
+
+  @override
+  String get planning_homeSearchTooltip => 'Cerca piani';
+
+  @override
+  String get planning_homeAboutTooltip => 'Informazioni sul diario di coppia';
+
+  @override
+  String get planning_homeTabPlanning => 'Pianificazione';
+
+  @override
+  String get planning_homeTabCalendar => 'Calendario';
+
+  @override
+  String get planning_homeLoadingCategories => 'Caricamento delle categorie';
+
+  @override
+  String planning_homeHiddenCount(int count) {
+    return 'Nascoste ($count)';
+  }
+
+  @override
+  String get planning_homeNewCategory => 'Nuova categoria';
+
+  @override
+  String get planning_homeSharedTitle => 'Condiviso da voi due';
+
+  @override
+  String get planning_homeSharedBody => 'Qui tutto è condiviso: ognuno di voi può aggiungere, modificare o eliminare qualsiasi piano, e vedete entrambi ogni modifica. Per i pensieri solo tuoi, usa il tuo Diario di riflessione: lo vedi solo tu.';
+
+  @override
+  String get planning_homeDoneTitle => 'Hai finito con un piano?';
+
+  @override
+  String get planning_homeDoneBody => 'Segnalo come fatto, oppure scegli \"Metti da parte con calma\" nel suo menu per archiviarlo in silenzio: nessuno riceve notifiche, i suoi promemoria si fermano e Riapri lo riporta indietro.';
+
+  @override
+  String get planning_homeStartFromIdea => 'Parti da un\'idea';
+
+  @override
+  String get planning_homeSuggestedForYou => 'Consigliate per te';
+
+  @override
+  String get planning_homeMoreIdeas => 'Altre idee';
+
+  @override
+  String get planning_homeBlankCategory => 'Categoria vuota';
+
+  @override
+  String get planning_homeBlankCategoryHint => 'Dalle un nome e costruisci tu il suo modello';
+
+  @override
+  String get planning_homeLoadingIdeas => 'Caricamento delle idee';
+
+  @override
+  String get planning_homeIdeasError => 'Impossibile caricare le idee. Puoi comunque iniziare con una categoria vuota.';
+
+  @override
+  String get planning_homeOpeningMap => 'Apertura della mappa…';
+
+  @override
+  String get planning_newPlanDatesHelp => 'Le vostre date';
+
+  @override
+  String get planning_newPlanWhereTitle => 'Dove andate?';
+
+  @override
+  String get planning_newPlanWhenTitle => 'Quando è il giorno?';
+
+  @override
+  String get planning_newPlanCreate => 'Crea';
+
+  @override
+  String get planning_newPlanNext => 'Avanti';
+
+  @override
+  String get planning_newPlanTitleLabel => 'Titolo';
+
+  @override
+  String get planning_newPlanTitleError => 'Dagli un titolo';
+
+  @override
+  String get planning_newPlanUseTemplate => 'Usa il modello';
+
+  @override
+  String get planning_newPlanUseTemplatePlus => 'Usa il modello, funzione Plus';
+
+  @override
+  String get planning_newPlanStartBlank => 'Inizia da zero';
+
+  @override
+  String planning_newPlanIdeaPicked(String idea) {
+    return 'Aggiungeremo al piano di che cosa parla $idea e alcune cose da provare.';
+  }
+
+  @override
+  String get planning_newPlanBrowseIdeas => 'Ti serve un\'idea? Sfoglia le idee';
+
+  @override
+  String get planning_newPlanDatesKnown => 'Le conosco';
+
+  @override
+  String get planning_newPlanPickDates => 'Scegli le date';
+
+  @override
+  String get planning_newPlanDatesLater => 'Non ancora';
+
+  @override
+  String get planning_newPlanDatesLaterSubtitle => 'Sceglietele insieme nel piano';
+
+  @override
+  String get planning_newPlanPickDate => 'Scegli la data';
+
+  @override
+  String get planning_newPlanBudget => 'Budget';
+
+  @override
+  String get planning_newPlanDetailMoney => 'Per quanto stai risparmiando?';
+
+  @override
+  String get planning_newPlanDetailCount => 'Che numero vuoi raggiungere?';
+
+  @override
+  String get planning_newPlanDetailChecklist => 'Per quando vuoi completarlo?';
+
+  @override
+  String get planning_newPlanDetailHabit => 'Quante volte a settimana?';
+
+  @override
+  String get planning_newPlanTarget => 'Obiettivo';
+
+  @override
+  String get planning_newPlanTargetNumber => 'Numero obiettivo';
+
+  @override
+  String get planning_newPlanSavedSoFar => 'Risparmiato finora';
+
+  @override
+  String get planning_newPlanDoneSoFar => 'Fatto finora';
+
+  @override
+  String get planning_newPlanDestination => 'Destinazione';
+
+  @override
+  String get planning_newPlanSearchPlace => 'Cerca un luogo';
+
+  @override
+  String get planning_newPlanTheDay => 'Il giorno';
+
+  @override
+  String get planning_newPlanWhenLater => 'Non lo sai ancora? Crealo ora e aggiungi il giorno più tardi.';
+
+  @override
+  String get planning_newPlanTargetDate => 'Data obiettivo';
+
+  @override
+  String get planning_newPlanChooseOne => 'Scegline una, oppure tocca Salta';
+
+  @override
+  String get planning_newPlanSkip => 'Salta';
+
+  @override
+  String planning_newPlanRange(String start, String end) {
+    return 'dal $start al $end';
+  }
+
+  @override
+  String get planning_newPlanSelected => 'Selezionato';
+
+  @override
+  String planning_newPlanTimesAWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volte a settimana',
+      one: 'Una volta a settimana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_countdownToday => 'Oggi';
+
+  @override
+  String get planning_countdownTomorrow => 'Domani';
+
+  @override
+  String get planning_countdownYesterday => 'Ieri';
+
+  @override
+  String planning_countdownDaysAway(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '$count giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_countdownDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni fa',
+      one: '$count giorno fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_countdownDaysToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mancano $count giorni',
+      one: 'manca $count giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_countdownChooseTitle => 'Conta fino a';
+
+  @override
+  String get planning_countdownDateFallback => 'Data';
+
+  @override
+  String get planning_countdownSingleDate => 'Una singola data';
+
+  @override
+  String get planning_countdownDateRange => 'Una data di inizio e una di fine';
+
+  @override
+  String get planning_countdownRemoveDate => 'Rimuovi la data';
+
+  @override
+  String get planning_countdownPartnerChangedCountdown => 'Il tuo partner ha appena modificato il conto alla rovescia. Mostriamo il suo.';
+
+  @override
+  String get planning_countdownPartnerChangedDate => 'Il tuo partner ha appena modificato questa data. Mostriamo la sua.';
+
+  @override
+  String get planning_countdownDefaultTitle => 'Conto alla rovescia';
+
+  @override
+  String planning_countdownSemantics(String title, String chip, String line, String days) {
+    return 'Conto alla rovescia, $title. $chip, $line. $days';
+  }
+
+  @override
+  String planning_countdownDaysGone(int gone, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total giorni',
+      one: '$total giorno',
+    );
+    return '$gone di $_temp0 trascorsi.';
+  }
+
+  @override
+  String planning_countdownDaysTogether(int day, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total giorni',
+      one: '$total giorno',
+    );
+    return '$day di $_temp0 insieme.';
+  }
+
+  @override
+  String get planning_countdownTogetherNow => 'Insieme adesso';
+
+  @override
+  String planning_countdownDayOf(int day, int total) {
+    return 'Giorno $day di $total';
+  }
+
+  @override
+  String get planning_countdownAllDaysGone => 'Tutti i suoi giorni sono trascorsi.';
+
+  @override
+  String get planning_countdownNoDateYet => 'Ancora nessuna data';
+
+  @override
+  String get planning_countdownPickDate => 'Scegli una data';
+
+  @override
+  String planning_countdownNoDateSemantics(String title) {
+    return 'Conto alla rovescia, $title. Ancora nessuna data. Scegli una data.';
+  }
+
+  @override
+  String planning_countdownCountsTo(String title) {
+    return 'Conta fino a: $title';
+  }
+
+  @override
+  String get planning_countdownAddDateHintPoll => 'Fissa una data nel sondaggio e il conto alla rovescia parte.';
+
+  @override
+  String get planning_countdownAddDateHint => 'Aggiungi una data a questo piano e il conto alla rovescia parte.';
+
+  @override
+  String planning_countdownDayUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni',
+      one: 'giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_countdownToGoCaption => 'alla data';
+
+  @override
+  String get planning_countdownAgoCaption => 'fa';
+
+  @override
+  String planning_countdownSaid(String headline, String line) {
+    return 'Conto alla rovescia. $headline. $line';
+  }
+
+  @override
+  String get planning_countdownThePoll => 'il sondaggio';
+
+  @override
+  String planning_countdownReadyWorks(String range, String couple) {
+    return '$range va bene per $couple';
+  }
+
+  @override
+  String get planning_countdownLockStarts => 'Confermala e il conto alla rovescia parte.';
+
+  @override
+  String get planning_countdownPickYourDates => 'Scegliete le vostre date';
+
+  @override
+  String planning_countdownSuggestDates(String poll) {
+    return 'Proponi qualche data in $poll e il conto alla rovescia parte.';
+  }
+
+  @override
+  String planning_countdownMarkDates(String poll) {
+    return 'Segna in $poll le date che vanno bene per te.';
+  }
+
+  @override
+  String planning_countdownGoTo(String poll) {
+    return 'Vai a $poll';
+  }
+
+  @override
+  String planning_countdownTogetherSemantics(int day, int total) {
+    return 'Conto alla rovescia. Insieme adesso. Giorno $day di $total';
+  }
+
+  @override
+  String get planning_countdownLockIt => 'Conferma';
+
+  @override
+  String get planning_dateIdea_beach_day_title => 'Giornata al mare';
+
+  @override
+  String get planning_dateIdea_beach_day_about => 'Un\'intera giornata in riva all\'acqua, senza altro da fare. L\'aria salmastra e la sabbia vi fanno rallentare entrambi.';
+
+  @override
+  String get planning_dateIdea_beach_day_activity1 => 'Preparate un picnic e portate una cassa';
+
+  @override
+  String get planning_dateIdea_beach_day_activity2 => 'Costruite un castello di sabbia e giudicate a vicenda il vostro';
+
+  @override
+  String get planning_dateIdea_beach_day_activity3 => 'Fate il bagno, poi un pisolino sotto l\'ombrellone';
+
+  @override
+  String get planning_dateIdea_beach_day_activity4 => 'Restate fino al tramonto';
+
+  @override
+  String get planning_dateIdea_hiking_title => 'Escursione';
+
+  @override
+  String get planning_dateIdea_hiking_about => 'Scegliete un sentiero e percorretelo fianco a fianco. Camminare insieme vi lascia il tempo di parlare davvero.';
+
+  @override
+  String get planning_dateIdea_hiking_activity1 => 'Scegliete un sentiero adatto a entrambi';
+
+  @override
+  String get planning_dateIdea_hiking_activity2 => 'Portate acqua e snack da condividere';
+
+  @override
+  String get planning_dateIdea_hiking_activity3 => 'Fermatevi al punto panoramico più bello per le foto';
+
+  @override
+  String get planning_dateIdea_hiking_activity4 => 'Scambiatevi storie sulla via del ritorno';
+
+  @override
+  String get planning_dateIdea_zoo_title => 'Zoo';
+
+  @override
+  String get planning_dateIdea_zoo_about => 'Passeggiate tra gli animali come due bambini. È facile ridere insieme quando una scimmia ruba la scena.';
+
+  @override
+  String get planning_dateIdea_zoo_activity1 => 'Scegliete ciascuno il vostro animale preferito';
+
+  @override
+  String get planning_dateIdea_zoo_activity2 => 'Indovinate a cosa pensa ogni animale';
+
+  @override
+  String get planning_dateIdea_zoo_activity3 => 'Dividetevi uno snack vicino allo stagno';
+
+  @override
+  String get planning_dateIdea_zoo_activity4 => 'Fatevi una foto buffa al negozio di souvenir';
+
+  @override
+  String get planning_dateIdea_picnic_in_the_park_title => 'Picnic al parco';
+
+  @override
+  String get planning_dateIdea_picnic_in_the_park_about => 'Stendete un telo sotto un albero e mangiate con calma. Un cibo semplice all\'aperto sembra una piccola vacanza.';
+
+  @override
+  String get planning_dateIdea_picnic_in_the_park_activity1 => 'Portate cibo che amate entrambi';
+
+  @override
+  String get planning_dateIdea_picnic_in_the_park_activity2 => 'Portate una coperta e un pallone';
+
+  @override
+  String get planning_dateIdea_picnic_in_the_park_activity3 => 'Mettete via il telefono per un\'ora';
+
+  @override
+  String get planning_dateIdea_picnic_in_the_park_activity4 => 'Sdraiatevi e cercate forme nelle nuvole';
+
+  @override
+  String get planning_dateIdea_sunset_walk_title => 'Passeggiata al tramonto';
+
+  @override
+  String get planning_dateIdea_sunset_walk_about => 'Camminate mentre il giorno si rinfresca e il cielo cambia colore. È un modo dolce di chiudere la giornata insieme.';
+
+  @override
+  String get planning_dateIdea_sunset_walk_activity1 => 'Scegliete un percorso con una bella vista';
+
+  @override
+  String get planning_dateIdea_sunset_walk_activity2 => 'Tenetevi per mano e camminate piano';
+
+  @override
+  String get planning_dateIdea_sunset_walk_activity3 => 'Raccontatevi la parte più bella della giornata';
+
+  @override
+  String get planning_dateIdea_sunset_walk_activity4 => 'Scattate una foto al cielo';
+
+  @override
+  String get planning_dateIdea_stargazing_title => 'Osservare le stelle';
+
+  @override
+  String get planning_dateIdea_stargazing_about => 'Trovate un posto buio e guardate in su insieme. Sentirsi piccoli sotto il cielo rende le vostre parole più profonde.';
+
+  @override
+  String get planning_dateIdea_stargazing_activity1 => 'Portate un telo e una coperta leggera';
+
+  @override
+  String get planning_dateIdea_stargazing_activity2 => 'Trovate la stella più luminosa e datele un nome';
+
+  @override
+  String get planning_dateIdea_stargazing_activity3 => 'Esprimete un desiderio ciascuno';
+
+  @override
+  String get planning_dateIdea_stargazing_activity4 => 'Restate finché non vedete una stella cadente';
+
+  @override
+  String get planning_dateIdea_fishing_title => 'Pesca';
+
+  @override
+  String get planning_dateIdea_fishing_about => 'Sedetevi in riva all\'acqua con la lenza in acqua e senza fretta. L\'attesa tranquilla fa nascere conversazioni facili.';
+
+  @override
+  String get planning_dateIdea_fishing_activity1 => 'Scegliete un posto calmo vicino a un fiume o a un lago';
+
+  @override
+  String get planning_dateIdea_fishing_activity2 => 'Portate snack e bevande fresche';
+
+  @override
+  String get planning_dateIdea_fishing_activity3 => 'Vedete chi prende il primo pesce';
+
+  @override
+  String get planning_dateIdea_fishing_activity4 => 'Cucinate il pescato, se potete';
+
+  @override
+  String get planning_dateIdea_botanical_garden_title => 'Orto botanico';
+
+  @override
+  String get planning_dateIdea_botanical_garden_about => 'Passeggiate tra viali di fiori e alberi insoliti. È un\'uscita calma, bella e leggera per il budget.';
+
+  @override
+  String get planning_dateIdea_botanical_garden_activity1 => 'Trovate la pianta più strana che c\'è';
+
+  @override
+  String get planning_dateIdea_botanical_garden_activity2 => 'Sedetevi su una panchina e osservate la gente';
+
+  @override
+  String get planning_dateIdea_botanical_garden_activity3 => 'Fatevi foto a vicenda tra i fiori';
+
+  @override
+  String get planning_dateIdea_botanical_garden_activity4 => 'Scegliete una pianta da far crescere a casa';
+
+  @override
+  String get planning_dateIdea_bike_ride_title => 'Giro in bici';
+
+  @override
+  String get planning_dateIdea_bike_ride_about => 'Pedalate in un posto dove non siete mai stati. Muovervi fianco a fianco vi mantiene allo stesso ritmo.';
+
+  @override
+  String get planning_dateIdea_bike_ride_activity1 => 'Pianificate un anello con una sosta per bere qualcosa';
+
+  @override
+  String get planning_dateIdea_bike_ride_activity2 => 'Gareggiate fino alla prossima curva';
+
+  @override
+  String get planning_dateIdea_bike_ride_activity3 => 'Pedalate piano e chiacchierate';
+
+  @override
+  String get planning_dateIdea_bike_ride_activity4 => 'Fermatevi a riposare in un punto panoramico';
+
+  @override
+  String get planning_dateIdea_sunrise_watch_title => 'Alba insieme';
+
+  @override
+  String get planning_dateIdea_sunrise_watch_about => 'Alzatevi presto e guardate insieme l\'inizio del giorno. Un inizio tranquillo come questo resta nella memoria.';
+
+  @override
+  String get planning_dateIdea_sunrise_watch_activity1 => 'Scegliete un posto con l\'orizzonte libero';
+
+  @override
+  String get planning_dateIdea_sunrise_watch_activity2 => 'Portate una bevanda calda e una coperta';
+
+  @override
+  String get planning_dateIdea_sunrise_watch_activity3 => 'Dite che cosa sperate per la giornata';
+
+  @override
+  String get planning_dateIdea_sunrise_watch_activity4 => 'Fate colazione dopo';
+
+  @override
+  String get planning_dateIdea_bird_watching_title => 'Birdwatching';
+
+  @override
+  String get planning_dateIdea_bird_watching_about => 'Rallentate e cercate uccelli in un parco o in un giardino. Notare le piccole cose insieme è un modo calmo di sentirvi vicini.';
+
+  @override
+  String get planning_dateIdea_bird_watching_activity1 => 'Portate un quaderno per annotare quello che vedete';
+
+  @override
+  String get planning_dateIdea_bird_watching_activity2 => 'Date a ogni uccello un nome buffo';
+
+  @override
+  String get planning_dateIdea_bird_watching_activity3 => 'Restate fermi ad ascoltare i richiami';
+
+  @override
+  String get planning_dateIdea_bird_watching_activity4 => 'Gareggiate per l\'avvistamento più raro';
+
+  @override
+  String get planning_dateIdea_plant_something_together_title => 'Piantare qualcosa insieme';
+
+  @override
+  String get planning_dateIdea_plant_something_together_about => 'Piantate un seme, un albero o un vaso di erbe aromatiche di cui vi prendete cura voi due. Vederlo crescere vi dà un progetto condiviso.';
+
+  @override
+  String get planning_dateIdea_plant_something_together_activity1 => 'Scegliete una pianta che piaccia a entrambi';
+
+  @override
+  String get planning_dateIdea_plant_something_together_activity2 => 'Scavate e invasatela insieme';
+
+  @override
+  String get planning_dateIdea_plant_something_together_activity3 => 'Scegliete un nome per lei';
+
+  @override
+  String get planning_dateIdea_plant_something_together_activity4 => 'Fissate un giorno a settimana per innaffiarla';
+
+  @override
+  String get planning_dateIdea_lakeside_stroll_title => 'Passeggiata sul lago';
+
+  @override
+  String get planning_dateIdea_lakeside_stroll_about => 'Seguite la riva di un lago, di un fiume o di una laguna con passo tranquillo. L\'acqua aiuta a rilassarsi.';
+
+  @override
+  String get planning_dateIdea_lakeside_stroll_activity1 => 'Fate tutto il giro';
+
+  @override
+  String get planning_dateIdea_lakeside_stroll_activity2 => 'Fate rimbalzare i sassi sull\'acqua';
+
+  @override
+  String get planning_dateIdea_lakeside_stroll_activity3 => 'Trovate una panchina dove sedervi';
+
+  @override
+  String get planning_dateIdea_lakeside_stroll_activity4 => 'Dividetevi una bibita fresca alla fine';
+
+  @override
+  String get planning_dateIdea_bowling_title => 'Bowling';
+
+  @override
+  String get planning_dateIdea_bowling_about => 'Qualche partita di sana competizione con tante risate. Nessuno dei due è bravo, ed è questo il bello.';
+
+  @override
+  String get planning_dateIdea_bowling_activity1 => 'Inventate nomi buffi per le squadre';
+
+  @override
+  String get planning_dateIdea_bowling_activity2 => 'Scommettete un piccolo premio sul vincitore';
+
+  @override
+  String get planning_dateIdea_bowling_activity3 => 'Provate un tiro ad effetto ciascuno';
+
+  @override
+  String get planning_dateIdea_bowling_activity4 => 'Festeggiate ogni strike con un balletto';
+
+  @override
+  String get planning_dateIdea_ice_skating_title => 'Pattinaggio sul ghiaccio';
+
+  @override
+  String get planning_dateIdea_ice_skating_about => 'Reggetevi, barcollate e ridete mentre scivolate intorno alla pista. Aiutarvi a stare in piedi crea fiducia.';
+
+  @override
+  String get planning_dateIdea_ice_skating_activity1 => 'Tenetevi per mano per il primo giro';
+
+  @override
+  String get planning_dateIdea_ice_skating_activity2 => 'Fate una gara di un giro ciascuno';
+
+  @override
+  String get planning_dateIdea_ice_skating_activity3 => 'Fate una pausa con una bevanda calda';
+
+  @override
+  String get planning_dateIdea_ice_skating_activity4 => 'Provate a pattinare all\'indietro';
+
+  @override
+  String get planning_dateIdea_dance_class_title => 'Corso di ballo';
+
+  @override
+  String get planning_dateIdea_dance_class_about => 'Imparate qualche passo insieme da chi sa come si fa. Muoversi a tempo è un bel modo di sentirvi vicini.';
+
+  @override
+  String get planning_dateIdea_dance_class_activity1 => 'Iscrivetevi a un corso per principianti';
+
+  @override
+  String get planning_dateIdea_dance_class_activity2 => 'Ridete dei vostri errori';
+
+  @override
+  String get planning_dateIdea_dance_class_activity3 => 'Esercitate i passi a casa';
+
+  @override
+  String get planning_dateIdea_dance_class_activity4 => 'Scegliete una canzone da ballare';
+
+  @override
+  String get planning_dateIdea_swim_together_title => 'Nuotare insieme';
+
+  @override
+  String get planning_dateIdea_swim_together_about => 'Passate un pomeriggio in piscina, al mare o in un fiume. È un modo fresco e facile di giocare e fare movimento.';
+
+  @override
+  String get planning_dateIdea_swim_together_activity1 => 'Fate una gara di una vasca';
+
+  @override
+  String get planning_dateIdea_swim_together_activity2 => 'Fate un gioco di schizzi';
+
+  @override
+  String get planning_dateIdea_swim_together_activity3 => 'Galleggiate e chiacchierate';
+
+  @override
+  String get planning_dateIdea_swim_together_activity4 => 'Asciugatevi con uno snack fresco';
+
+  @override
+  String get planning_dateIdea_badminton_or_tennis_title => 'Badminton o tennis';
+
+  @override
+  String get planning_dateIdea_badminton_or_tennis_about => 'Rimandatevi la palla e tenete un punteggio amichevole. Un pizzico di rivalità rende tutto più vivace.';
+
+  @override
+  String get planning_dateIdea_badminton_or_tennis_activity1 => 'Fate uno scambio più lungo che potete';
+
+  @override
+  String get planning_dateIdea_badminton_or_tennis_activity2 => 'Giocate al primo a dieci punti';
+
+  @override
+  String get planning_dateIdea_badminton_or_tennis_activity3 => 'Cambiate campo per pareggiare le cose';
+
+  @override
+  String get planning_dateIdea_badminton_or_tennis_activity4 => 'Chi perde offre le bibite fresche';
+
+  @override
+  String get planning_dateIdea_morning_run_title => 'Corsa al mattino';
+
+  @override
+  String get planning_dateIdea_morning_run_about => 'Correte o fate jogging allo stesso passo tranquillo prima che inizi la giornata. Finite stando bene e avendolo fatto insieme.';
+
+  @override
+  String get planning_dateIdea_morning_run_activity1 => 'Scegliete un percorso piano e semplice';
+
+  @override
+  String get planning_dateIdea_morning_run_activity2 => 'Trovate un ritmo che piaccia a entrambi';
+
+  @override
+  String get planning_dateIdea_morning_run_activity3 => 'Camminate per rilassare i muscoli';
+
+  @override
+  String get planning_dateIdea_morning_run_activity4 => 'Fate stretching e poi colazione';
+
+  @override
+  String get planning_dateIdea_yoga_together_title => 'Yoga insieme';
+
+  @override
+  String get planning_dateIdea_yoga_together_about => 'Seguite una sessione di yoga dolce fianco a fianco. Allunga il corpo e rallenta la mente.';
+
+  @override
+  String get planning_dateIdea_yoga_together_activity1 => 'Stendete due tappetini o due asciugamani';
+
+  @override
+  String get planning_dateIdea_yoga_together_activity2 => 'Seguite un video per principianti';
+
+  @override
+  String get planning_dateIdea_yoga_together_activity3 => 'Provate una posizione in coppia';
+
+  @override
+  String get planning_dateIdea_yoga_together_activity4 => 'Finite con qualche minuto di silenzio';
+
+  @override
+  String get planning_dateIdea_mini_golf_title => 'Minigolf';
+
+  @override
+  String get planning_dateIdea_mini_golf_about => 'Fate un putt tra ostacoli buffi e tenete il punteggio. Costa poco, diverte ed è facile per chiunque.';
+
+  @override
+  String get planning_dateIdea_mini_golf_activity1 => 'Date un nome alle vostre palline';
+
+  @override
+  String get planning_dateIdea_mini_golf_activity2 => 'Datevi un handicap a vicenda';
+
+  @override
+  String get planning_dateIdea_mini_golf_activity3 => 'Fate un tiro ad effetto all\'ultima buca';
+
+  @override
+  String get planning_dateIdea_mini_golf_activity4 => 'Chi vince sceglie il dolce';
+
+  @override
+  String get planning_dateIdea_rock_climbing_title => 'Arrampicata';
+
+  @override
+  String get planning_dateIdea_rock_climbing_about => 'Provate una parete di arrampicata al chiuso e fate il tifo a vicenda. Fidarvi a vicenda sulla corda crea vicinanza.';
+
+  @override
+  String get planning_dateIdea_rock_climbing_activity1 => 'Prenotate una sessione per principianti';
+
+  @override
+  String get planning_dateIdea_rock_climbing_activity2 => 'Scegliete una via ciascuno';
+
+  @override
+  String get planning_dateIdea_rock_climbing_activity3 => 'Fate il tifo da terra';
+
+  @override
+  String get planning_dateIdea_rock_climbing_activity4 => 'Dividetevi uno snack quando avete finito';
+
+  @override
+  String get planning_dateIdea_football_kickabout_title => 'Partita di calcio';
+
+  @override
+  String get planning_dateIdea_football_kickabout_about => 'Tirate calci a un pallone in un campo aperto o per strada. Un gioco semplice, con spazio per un po\' di sana competizione.';
+
+  @override
+  String get planning_dateIdea_football_kickabout_activity1 => 'Tirate dei rigori a vicenda';
+
+  @override
+  String get planning_dateIdea_football_kickabout_activity2 => 'Giocate passaggi a due tocchi';
+
+  @override
+  String get planning_dateIdea_football_kickabout_activity3 => 'Fate le porte con le scarpe';
+
+  @override
+  String get planning_dateIdea_football_kickabout_activity4 => 'Stringetevi la mano e dichiarate il pareggio';
+
+  @override
+  String get planning_dateIdea_roller_skating_title => 'Pattinaggio a rotelle';
+
+  @override
+  String get planning_dateIdea_roller_skating_about => 'Allacciate i pattini e giratevi intorno a una pista o su un percorso liscio. È giocoso e un po\' nostalgico.';
+
+  @override
+  String get planning_dateIdea_roller_skating_activity1 => 'Tenetevi per mano per il primo giro';
+
+  @override
+  String get planning_dateIdea_roller_skating_activity2 => 'Scegliete una playlist di una volta';
+
+  @override
+  String get planning_dateIdea_roller_skating_activity3 => 'Provate una piroetta';
+
+  @override
+  String get planning_dateIdea_roller_skating_activity4 => 'Premiatevi con uno snack';
+
+  @override
+  String get planning_dateIdea_couples_workout_title => 'Allenamento di coppia';
+
+  @override
+  String get planning_dateIdea_couples_workout_about => 'Fate insieme un breve allenamento a casa e spingetevi a vicenda. Sudare fianco a fianco è un modo silenzioso di fare squadra.';
+
+  @override
+  String get planning_dateIdea_couples_workout_activity1 => 'Scegliete cinque esercizi semplici';
+
+  @override
+  String get planning_dateIdea_couples_workout_activity2 => 'Contate le ripetizioni a vicenda';
+
+  @override
+  String get planning_dateIdea_couples_workout_activity3 => 'Fate una sfida di plank';
+
+  @override
+  String get planning_dateIdea_couples_workout_activity4 => 'Defaticatevi con acqua e stretching';
+
+  @override
+  String get planning_dateIdea_walk_and_talk_title => 'Camminare e parlare';
+
+  @override
+  String get planning_dateIdea_walk_and_talk_about => 'Fate una lunga camminata a passo svelto, senza meta. Camminando si parla più facilmente, soprattutto delle cose importanti.';
+
+  @override
+  String get planning_dateIdea_walk_and_talk_activity1 => 'Scegliete un quartiere che non conoscete';
+
+  @override
+  String get planning_dateIdea_walk_and_talk_activity2 => 'Lasciate il telefono in tasca';
+
+  @override
+  String get planning_dateIdea_walk_and_talk_activity3 => 'Fatevi a vicenda una grande domanda';
+
+  @override
+  String get planning_dateIdea_walk_and_talk_activity4 => 'Finite in un posto dove mangiare qualcosa';
+
+  @override
+  String get planning_dateIdea_video_games_title => 'Videogiochi';
+
+  @override
+  String get planning_dateIdea_video_games_about => 'Scegliete un gioco da fare insieme, in squadra o da rivali. Vincere e perdere insieme crea belle storie.';
+
+  @override
+  String get planning_dateIdea_video_games_activity1 => 'Scegliete un gioco cooperativo';
+
+  @override
+  String get planning_dateIdea_video_games_activity2 => 'Fate una rivincita veloce';
+
+  @override
+  String get planning_dateIdea_video_games_activity3 => 'Chi perde sceglie gli snack';
+
+  @override
+  String get planning_dateIdea_video_games_activity4 => 'Insegnatevi un gioco nuovo';
+
+  @override
+  String get planning_dateIdea_puzzle_games_title => 'Giochi di logica';
+
+  @override
+  String get planning_dateIdea_puzzle_games_about => 'Lavorate fianco a fianco su indovinelli, rompicapi o enigmi logici. Risolvere problemi insieme fa stare bene.';
+
+  @override
+  String get planning_dateIdea_puzzle_games_activity1 => 'Scegliete un libro o un\'app di enigmi';
+
+  @override
+  String get planning_dateIdea_puzzle_games_activity2 => 'Fate a gara a risolverne uno ciascuno';
+
+  @override
+  String get planning_dateIdea_puzzle_games_activity3 => 'Inventatevi indovinelli a vicenda';
+
+  @override
+  String get planning_dateIdea_puzzle_games_activity4 => 'Festeggiate ogni enigma difficile che risolvete';
+
+  @override
+  String get planning_dateIdea_game_night_title => 'Serata giochi';
+
+  @override
+  String get planning_dateIdea_game_night_about => 'Sgombrate il tavolo e giocate ai vostri giochi preferiti. È facile, costa poco e vi fa sempre ridere.';
+
+  @override
+  String get planning_dateIdea_game_night_activity1 => 'Scegliete tre giochi da alternare';
+
+  @override
+  String get planning_dateIdea_game_night_activity2 => 'Tenete un punteggio complessivo';
+
+  @override
+  String get planning_dateIdea_game_night_activity3 => 'Stabilite un premio buffo';
+
+  @override
+  String get planning_dateIdea_game_night_activity4 => 'Preparate degli snack da dividere';
+
+  @override
+  String get planning_dateIdea_card_tournament_title => 'Torneo di carte';
+
+  @override
+  String get planning_dateIdea_card_tournament_about => 'Giocate a qualche gioco di carte e tenete una classifica complessiva. Una piccola posta rende tutto emozionante.';
+
+  @override
+  String get planning_dateIdea_card_tournament_activity1 => 'Giocate a tre giochi di carte diversi';
+
+  @override
+  String get planning_dateIdea_card_tournament_activity2 => 'Tenete la classifica su carta';
+
+  @override
+  String get planning_dateIdea_card_tournament_activity3 => 'Stabilite un premio per chi vince';
+
+  @override
+  String get planning_dateIdea_card_tournament_activity4 => 'Insegnatevi un gioco';
+
+  @override
+  String get planning_dateIdea_trivia_night_title => 'Serata quiz';
+
+  @override
+  String get planning_dateIdea_trivia_night_about => 'Interrogatevi su argomenti che conoscete e su altri che non conoscete. Scoprite che cosa sa l\'altro.';
+
+  @override
+  String get planning_dateIdea_trivia_night_activity1 => 'Scrivete dieci domande ciascuno';
+
+  @override
+  String get planning_dateIdea_trivia_night_activity2 => 'Create una categoria a vicenda';
+
+  @override
+  String get planning_dateIdea_trivia_night_activity3 => 'Tenete il punteggio';
+
+  @override
+  String get planning_dateIdea_trivia_night_activity4 => 'Chi perde lava i piatti';
+
+  @override
+  String get planning_dateIdea_scavenger_hunt_title => 'Caccia al tesoro';
+
+  @override
+  String get planning_dateIdea_scavenger_hunt_about => 'Nascondetevi a vicenda degli indizi per casa o nel quartiere. L\'inseguimento è metà del divertimento.';
+
+  @override
+  String get planning_dateIdea_scavenger_hunt_activity1 => 'Scrivete cinque indizi ciascuno';
+
+  @override
+  String get planning_dateIdea_scavenger_hunt_activity2 => 'Nascondete un piccolo premio alla fine';
+
+  @override
+  String get planning_dateIdea_scavenger_hunt_activity3 => 'Cronometratevi a vicenda';
+
+  @override
+  String get planning_dateIdea_scavenger_hunt_activity4 => 'Scambiatevi i ruoli e ricominciate';
+
+  @override
+  String get planning_dateIdea_escape_room_title => 'Escape room';
+
+  @override
+  String get planning_dateIdea_escape_room_about => 'Collaborate per risolvere gli enigmi prima che scada il tempo. Mostra quanto ragionate bene in due.';
+
+  @override
+  String get planning_dateIdea_escape_room_activity1 => 'Prenotate una stanza adatta ai principianti';
+
+  @override
+  String get planning_dateIdea_escape_room_activity2 => 'Dividetevi gli enigmi';
+
+  @override
+  String get planning_dateIdea_escape_room_activity3 => 'Dite le vostre idee ad alta voce';
+
+  @override
+  String get planning_dateIdea_escape_room_activity4 => 'Parlatene dopo';
+
+  @override
+  String get planning_dateIdea_arcade_visit_title => 'Giornata in sala giochi';
+
+  @override
+  String get planning_dateIdea_arcade_visit_about => 'Passate un pomeriggio tra i classici giochi da sala e i premi. Solo gioco, senza niente da dimostrare.';
+
+  @override
+  String get planning_dateIdea_arcade_visit_activity1 => 'Fissate un budget di gettoni ciascuno';
+
+  @override
+  String get planning_dateIdea_arcade_visit_activity2 => 'Fate una gara a un gioco';
+
+  @override
+  String get planning_dateIdea_arcade_visit_activity3 => 'Provate a vincere un premio buffo';
+
+  @override
+  String get planning_dateIdea_arcade_visit_activity4 => 'Dividetevi un grande snack';
+
+  @override
+  String get planning_dateIdea_charades_title => 'Mimo';
+
+  @override
+  String get planning_dateIdea_charades_about => 'Mimate le parole senza emettere suoni e indovinate quelle dell\'altro. Riderete in pochi minuti.';
+
+  @override
+  String get planning_dateIdea_charades_activity1 => 'Scrivete parole su dei bigliettini';
+
+  @override
+  String get planning_dateIdea_charades_activity2 => 'Impostate un timer di un minuto';
+
+  @override
+  String get planning_dateIdea_charades_activity3 => 'Mimate un film o una canzone';
+
+  @override
+  String get planning_dateIdea_charades_activity4 => 'Provate a farvi ridere a vicenda';
+
+  @override
+  String get planning_dateIdea_ludo_night_title => 'Serata Ludo';
+
+  @override
+  String get planning_dateIdea_ludo_night_about => 'Giocate a un classico gioco da tavolo che conoscete entrambi fin da bambini. Barare un po\' per scherzo è incoraggiato.';
+
+  @override
+  String get planning_dateIdea_ludo_night_activity1 => 'Tirate i dadi per decidere chi inizia';
+
+  @override
+  String get planning_dateIdea_ludo_night_activity2 => 'Stabilite un piccolo premio';
+
+  @override
+  String get planning_dateIdea_ludo_night_activity3 => 'Giocate un secondo round';
+
+  @override
+  String get planning_dateIdea_ludo_night_activity4 => 'Raccontatevi i giochi dell\'infanzia';
+
+  @override
+  String get planning_dateIdea_draw_and_guess_title => 'Disegna e indovina';
+
+  @override
+  String get planning_dateIdea_draw_and_guess_about => 'A turno, uno disegna e l\'altro indovina che cos\'è. Sono i brutti disegni a renderlo bello.';
+
+  @override
+  String get planning_dateIdea_draw_and_guess_activity1 => 'Scrivete idee su dei bigliettini';
+
+  @override
+  String get planning_dateIdea_draw_and_guess_activity2 => 'Disegnate per trenta secondi';
+
+  @override
+  String get planning_dateIdea_draw_and_guess_activity3 => 'Provate con la mano meno abile';
+
+  @override
+  String get planning_dateIdea_draw_and_guess_activity4 => 'Conservate i disegni migliori';
+
+  @override
+  String get planning_dateIdea_jigsaw_puzzle_title => 'Puzzle';
+
+  @override
+  String get planning_dateIdea_jigsaw_puzzle_about => 'Passate una serata su un grande puzzle. Lavorate insieme a una cosa sola e alla fine avete qualcosa da guardare.';
+
+  @override
+  String get planning_dateIdea_jigsaw_puzzle_activity1 => 'Sistemate prima i pezzi dei bordi';
+
+  @override
+  String get planning_dateIdea_jigsaw_puzzle_activity2 => 'Dividetevi una teiera di tè';
+
+  @override
+  String get planning_dateIdea_jigsaw_puzzle_activity3 => 'Mettete un po\' di musica';
+
+  @override
+  String get planning_dateIdea_jigsaw_puzzle_activity4 => 'Incorniciatelo se vi piace';
+
+  @override
+  String get planning_dateIdea_word_games_title => 'Giochi di parole';
+
+  @override
+  String get planning_dateIdea_word_games_about => 'Giocate a Scarabeo, a catene di parole o a qualsiasi gioco di parole. È tranquillo e intelligente, e una buona scusa per parlare.';
+
+  @override
+  String get planning_dateIdea_word_games_activity1 => 'Giocate un turno a Scarabeo';
+
+  @override
+  String get planning_dateIdea_word_games_activity2 => 'Provate le catene di parole in auto';
+
+  @override
+  String get planning_dateIdea_word_games_activity3 => 'Inventate una parola nuova e il suo significato';
+
+  @override
+  String get planning_dateIdea_word_games_activity4 => 'Scegliete un tema per ogni round';
+
+  @override
+  String get planning_dateIdea_oware_or_draughts_title => 'Oware o dama';
+
+  @override
+  String get planning_dateIdea_oware_or_draughts_about => 'Giocate a un classico gioco di strategia su una scacchiera. Pensare in silenzio fianco a fianco è un bel modo di stare vicini.';
+
+  @override
+  String get planning_dateIdea_oware_or_draughts_activity1 => 'Preparate la scacchiera con degli snack';
+
+  @override
+  String get planning_dateIdea_oware_or_draughts_activity2 => 'Giocate al meglio delle tre';
+
+  @override
+  String get planning_dateIdea_oware_or_draughts_activity3 => 'Concedetevi di annullare una mossa a testa';
+
+  @override
+  String get planning_dateIdea_oware_or_draughts_activity4 => 'Insegnate le regole a un amico più tardi';
+
+  @override
+  String get planning_dateIdea_movie_night_at_home_title => 'Serata film a casa';
+
+  @override
+  String get planning_dateIdea_movie_night_at_home_about => 'Scegliete un film, abbassate le luci e mettetevi comodi. È facile e comodo, ed è sempre una bella serata.';
+
+  @override
+  String get planning_dateIdea_movie_night_at_home_activity1 => 'A turno, scegliete il film';
+
+  @override
+  String get planning_dateIdea_movie_night_at_home_activity2 => 'Fate i popcorn o altri snack';
+
+  @override
+  String get planning_dateIdea_movie_night_at_home_activity3 => 'Preparate cuscini e coperte';
+
+  @override
+  String get planning_dateIdea_movie_night_at_home_activity4 => 'Parlate del finale';
+
+  @override
+  String get planning_dateIdea_blanket_fort_title => 'Tenda di coperte';
+
+  @override
+  String get planning_dateIdea_blanket_fort_about => 'Costruite una tenda con coperte e cuscini e nascondetevi dentro. Tornate bambini per un po\'.';
+
+  @override
+  String get planning_dateIdea_blanket_fort_activity1 => 'Usate sedie e lenzuola per la struttura';
+
+  @override
+  String get planning_dateIdea_blanket_fort_activity2 => 'Aggiungete delle lucine, se le avete';
+
+  @override
+  String get planning_dateIdea_blanket_fort_activity3 => 'Portate dentro snack e cuscini';
+
+  @override
+  String get planning_dateIdea_blanket_fort_activity4 => 'Leggete o guardate qualcosa lì dentro';
+
+  @override
+  String get planning_dateIdea_breakfast_in_bed_title => 'Colazione a letto';
+
+  @override
+  String get planning_dateIdea_breakfast_in_bed_about => 'Preparate la colazione e portatela a letto. Un inizio lento rende più gentile tutta la giornata.';
+
+  @override
+  String get planning_dateIdea_breakfast_in_bed_activity1 => 'Cucinate qualcosa di semplice ma speciale';
+
+  @override
+  String get planning_dateIdea_breakfast_in_bed_activity2 => 'Aggiungete dei fiori o un biglietto';
+
+  @override
+  String get planning_dateIdea_breakfast_in_bed_activity3 => 'Mangiate con calma e parlate';
+
+  @override
+  String get planning_dateIdea_breakfast_in_bed_activity4 => 'Lasciate stare il telefono finché non avete finito';
+
+  @override
+  String get planning_dateIdea_candlelit_dinner_at_home_title => 'Cena a lume di candela a casa';
+
+  @override
+  String get planning_dateIdea_candlelit_dinner_at_home_about => 'Apparecchiate bene, accendete le candele e cucinate un buon pasto. Impegnarsi a casa sembra speciale.';
+
+  @override
+  String get planning_dateIdea_candlelit_dinner_at_home_activity1 => 'Pianificate un menu per due';
+
+  @override
+  String get planning_dateIdea_candlelit_dinner_at_home_activity2 => 'Apparecchiate con cura';
+
+  @override
+  String get planning_dateIdea_candlelit_dinner_at_home_activity3 => 'Mettete una musica soft';
+
+  @override
+  String get planning_dateIdea_candlelit_dinner_at_home_activity4 => 'Condividete una cosa di cui siete grati';
+
+  @override
+  String get planning_dateIdea_photo_album_night_title => 'Serata album di foto';
+
+  @override
+  String get planning_dateIdea_photo_album_night_about => 'Sfogliate vecchie foto e ricordate i momenti belli. Vedere quanta strada avete fatto scalda il cuore.';
+
+  @override
+  String get planning_dateIdea_photo_album_night_activity1 => 'Scegliete ciascuno la vostra foto preferita';
+
+  @override
+  String get planning_dateIdea_photo_album_night_activity2 => 'Raccontate la storia dietro ognuna';
+
+  @override
+  String get planning_dateIdea_photo_album_night_activity3 => 'Sceglietene alcune da stampare';
+
+  @override
+  String get planning_dateIdea_photo_album_night_activity4 => 'Aggiungete una foto nuova di stasera';
+
+  @override
+  String get planning_dateIdea_indoor_picnic_title => 'Picnic in casa';
+
+  @override
+  String get planning_dateIdea_indoor_picnic_about => 'Stendete un telo sul pavimento e mangiate come se foste all\'aperto. La pioggia non può annullare questo.';
+
+  @override
+  String get planning_dateIdea_indoor_picnic_activity1 => 'Stendete un telo o una coperta';
+
+  @override
+  String get planning_dateIdea_indoor_picnic_activity2 => 'Preparate cibo da mangiare con le mani';
+
+  @override
+  String get planning_dateIdea_indoor_picnic_activity3 => 'Mettete un po\' di musica';
+
+  @override
+  String get planning_dateIdea_indoor_picnic_activity4 => 'Fate finta di essere in vacanza';
+
+  @override
+  String get planning_dateIdea_karaoke_at_home_title => 'Karaoke a casa';
+
+  @override
+  String get planning_dateIdea_karaoke_at_home_about => 'Cantate le vostre canzoni preferite, male o bene come vi pare. È un ottimo modo di fare gli sciocchi insieme.';
+
+  @override
+  String get planning_dateIdea_karaoke_at_home_activity1 => 'Trovate online i video con i testi';
+
+  @override
+  String get planning_dateIdea_karaoke_at_home_activity2 => 'Create una playlist di duetti';
+
+  @override
+  String get planning_dateIdea_karaoke_at_home_activity3 => 'Scegliete una canzone a vicenda';
+
+  @override
+  String get planning_dateIdea_karaoke_at_home_activity4 => 'Datevi un voto a vicenda';
+
+  @override
+  String get planning_dateIdea_bake_together_title => 'Cucinare dolci insieme';
+
+  @override
+  String get planning_dateIdea_bake_together_about => 'Preparate da zero una torta, del pane o dei biscotti. La cucina profuma di buono e avete qualcosa da dividere.';
+
+  @override
+  String get planning_dateIdea_bake_together_activity1 => 'Scegliete una ricetta che non avete mai provato';
+
+  @override
+  String get planning_dateIdea_bake_together_activity2 => 'Dividetevi i passaggi';
+
+  @override
+  String get planning_dateIdea_bake_together_activity3 => 'Decoratelo insieme';
+
+  @override
+  String get planning_dateIdea_bake_together_activity4 => 'Portate una fetta a un vicino';
+
+  @override
+  String get planning_dateIdea_read_together_title => 'Leggere insieme';
+
+  @override
+  String get planning_dateIdea_read_together_about => 'Sedetevi fianco a fianco e leggete, oppure leggete ad alta voce a turno. È un modo calmo di stare vicini.';
+
+  @override
+  String get planning_dateIdea_read_together_activity1 => 'Scegliete un libro da leggere ad alta voce';
+
+  @override
+  String get planning_dateIdea_read_together_activity2 => 'Scambiatevi le pagine';
+
+  @override
+  String get planning_dateIdea_read_together_activity3 => 'Condividete una frase preferita';
+
+  @override
+  String get planning_dateIdea_read_together_activity4 => 'Preparate un tè o una bevanda calda';
+
+  @override
+  String get planning_dateIdea_series_marathon_title => 'Maratona di serie TV';
+
+  @override
+  String get planning_dateIdea_series_marathon_about => 'Scegliete una serie e guardate diversi episodi di fila. Avere qualcosa che seguite entrambi vi dà un argomento di cui parlare.';
+
+  @override
+  String get planning_dateIdea_series_marathon_activity1 => 'Scegliete insieme una serie nuova';
+
+  @override
+  String get planning_dateIdea_series_marathon_activity2 => 'Preparate gli snack in anticipo';
+
+  @override
+  String get planning_dateIdea_series_marathon_activity3 => 'Fate pausa per indovinare cosa succede';
+
+  @override
+  String get planning_dateIdea_series_marathon_activity4 => 'Fissate la sera dopo per continuare';
+
+  @override
+  String get planning_dateIdea_music_swap_night_title => 'Serata scambio di musica';
+
+  @override
+  String get planning_dateIdea_music_swap_night_about => 'A turno, fate ascoltare canzoni che contano per voi e dite perché. Con la musica si scoprono tante cose l\'uno dell\'altro.';
+
+  @override
+  String get planning_dateIdea_music_swap_night_activity1 => 'Scegliete cinque canzoni ciascuno';
+
+  @override
+  String get planning_dateIdea_music_swap_night_activity2 => 'Spiegate che cosa significa ognuna per voi';
+
+  @override
+  String get planning_dateIdea_music_swap_night_activity3 => 'Create una playlist condivisa';
+
+  @override
+  String get planning_dateIdea_music_swap_night_activity4 => 'Ballate sulla più bella';
+
+  @override
+  String get planning_dateIdea_dream_home_planning_title => 'Progettare la casa dei sogni';
+
+  @override
+  String get planning_dateIdea_dream_home_planning_about => 'Descrivete la casa che vi piacerebbe condividere un giorno e disegnatela. È un modo dolce di parlare del futuro.';
+
+  @override
+  String get planning_dateIdea_dream_home_planning_activity1 => 'Disegnate una piantina approssimativa';
+
+  @override
+  String get planning_dateIdea_dream_home_planning_activity2 => 'Scegliete colori e mobili';
+
+  @override
+  String get planning_dateIdea_dream_home_planning_activity3 => 'Decidete dove va il giardino';
+
+  @override
+  String get planning_dateIdea_dream_home_planning_activity4 => 'Salvate un elenco delle idee migliori';
+
+  @override
+  String get planning_dateIdea_slow_morning_in_title => 'Mattinata lenta in casa';
+
+  @override
+  String get planning_dateIdea_slow_morning_in_about => 'Restate a casa, dormite un po\' di più e non fate niente di particolare. Riposare insieme è un regalo in una settimana piena.';
+
+  @override
+  String get planning_dateIdea_slow_morning_in_activity1 => 'Preparate una colazione lunga';
+
+  @override
+  String get planning_dateIdea_slow_morning_in_activity2 => 'Leggete o ascoltate musica';
+
+  @override
+  String get planning_dateIdea_slow_morning_in_activity3 => 'Restate in pigiama';
+
+  @override
+  String get planning_dateIdea_slow_morning_in_activity4 => 'Fate una breve passeggiata se ne avete voglia';
+
+  @override
+  String get planning_dateIdea_art_class_title => 'Corso d\'arte';
+
+  @override
+  String get planning_dateIdea_art_class_about => 'Imparate a disegnare o dipingere con un insegnante che vi guida. Vi vedete provare qualcosa di nuovo.';
+
+  @override
+  String get planning_dateIdea_art_class_activity1 => 'Scegliete un corso per principianti';
+
+  @override
+  String get planning_dateIdea_art_class_activity2 => 'Dipingete la stessa cosa e confrontate';
+
+  @override
+  String get planning_dateIdea_art_class_activity3 => 'Incorniciate l\'opera che preferite';
+
+  @override
+  String get planning_dateIdea_art_class_activity4 => 'Appendetela a casa';
+
+  @override
+  String get planning_dateIdea_write_poems_title => 'Scrivere poesie';
+
+  @override
+  String get planning_dateIdea_write_poems_about => 'Scrivete una breve poesia a vicenda e leggetela ad alta voce. Anche parole goffe, ma dal cuore, contano molto.';
+
+  @override
+  String get planning_dateIdea_write_poems_activity1 => 'Scegliete un tema o un ricordo';
+
+  @override
+  String get planning_dateIdea_write_poems_activity2 => 'Scrivete per dieci minuti';
+
+  @override
+  String get planning_dateIdea_write_poems_activity3 => 'Leggete la vostra ad alta voce';
+
+  @override
+  String get planning_dateIdea_write_poems_activity4 => 'Conservatele in un quaderno condiviso';
+
+  @override
+  String get planning_dateIdea_paint_together_title => 'Dipingere insieme';
+
+  @override
+  String get planning_dateIdea_paint_together_about => 'Preparate carta e colori e create qualcosa fianco a fianco. Qui non c\'è giusto o sbagliato.';
+
+  @override
+  String get planning_dateIdea_paint_together_activity1 => 'Dipingete la stessa vista e confrontate';
+
+  @override
+  String get planning_dateIdea_paint_together_activity2 => 'Provate a dipingere a occhi chiusi';
+
+  @override
+  String get planning_dateIdea_paint_together_activity3 => 'Appendete i vostri lavori alla parete';
+
+  @override
+  String get planning_dateIdea_paint_together_activity4 => 'Aggiungete la data';
+
+  @override
+  String get planning_dateIdea_pottery_class_title => 'Corso di ceramica';
+
+  @override
+  String get planning_dateIdea_pottery_class_about => 'Sporcatevi le mani modellando l\'argilla al tornio o a mano. Alla fine avrete qualcosa fatto insieme.';
+
+  @override
+  String get planning_dateIdea_pottery_class_activity1 => 'Prenotate un corso per principianti';
+
+  @override
+  String get planning_dateIdea_pottery_class_activity2 => 'Fate una tazza a vicenda';
+
+  @override
+  String get planning_dateIdea_pottery_class_activity3 => 'Ridete di quelle storte';
+
+  @override
+  String get planning_dateIdea_pottery_class_activity4 => 'Ritiratele dopo la cottura';
+
+  @override
+  String get planning_dateIdea_photo_walk_title => 'Passeggiata fotografica';
+
+  @override
+  String get planning_dateIdea_photo_walk_about => 'Camminate con una fotocamera o il telefono e fotografate quello che attira la vostra attenzione. Scoprite come l\'altro vede il mondo.';
+
+  @override
+  String get planning_dateIdea_photo_walk_activity1 => 'Scegliete un tema, come porte o colori';
+
+  @override
+  String get planning_dateIdea_photo_walk_activity2 => 'A turno, scegliete i soggetti';
+
+  @override
+  String get planning_dateIdea_photo_walk_activity3 => 'Fatevi un ritratto a vicenda';
+
+  @override
+  String get planning_dateIdea_photo_walk_activity4 => 'Scegliete le vostre tre migliori alla fine';
+
+  @override
+  String get planning_dateIdea_write_a_song_title => 'Scrivere una canzone';
+
+  @override
+  String get planning_dateIdea_write_a_song_about => 'Scrivete le parole, o una melodia, per una canzone solo vostra. Non deve essere bella per essere speciale.';
+
+  @override
+  String get planning_dateIdea_write_a_song_activity1 => 'Scegliete un argomento che conta per voi';
+
+  @override
+  String get planning_dateIdea_write_a_song_activity2 => 'Scrivete insieme un ritornello';
+
+  @override
+  String get planning_dateIdea_write_a_song_activity3 => 'Canticchiate una melodia';
+
+  @override
+  String get planning_dateIdea_write_a_song_activity4 => 'Registratela con il telefono';
+
+  @override
+  String get planning_dateIdea_scrapbook_title => 'Album dei ricordi';
+
+  @override
+  String get planning_dateIdea_scrapbook_about => 'Tagliate, incollate e scrivete ricordi in un libro. Diventa qualcosa che potete conservare per anni.';
+
+  @override
+  String get planning_dateIdea_scrapbook_activity1 => 'Raccogliete foto e biglietti';
+
+  @override
+  String get planning_dateIdea_scrapbook_activity2 => 'Scrivete una riga sotto ognuno';
+
+  @override
+  String get planning_dateIdea_scrapbook_activity3 => 'Decorate le pagine';
+
+  @override
+  String get planning_dateIdea_scrapbook_activity4 => 'Lasciate le ultime pagine in bianco per dopo';
+
+  @override
+  String get planning_dateIdea_diy_gift_title => 'Regalo fatto a mano';
+
+  @override
+  String get planning_dateIdea_diy_gift_about => 'Fate un piccolo regalo per qualcuno che amate entrambi. Farlo insieme è già un regalo.';
+
+  @override
+  String get planning_dateIdea_diy_gift_activity1 => 'Scegliete a chi fare una sorpresa';
+
+  @override
+  String get planning_dateIdea_diy_gift_activity2 => 'Scegliete qualcosa di facile da fare';
+
+  @override
+  String get planning_dateIdea_diy_gift_activity3 => 'Scrivete insieme un biglietto';
+
+  @override
+  String get planning_dateIdea_diy_gift_activity4 => 'Nascondetelo fino al giorno';
+
+  @override
+  String get planning_dateIdea_learn_an_instrument_title => 'Imparare uno strumento';
+
+  @override
+  String get planning_dateIdea_learn_an_instrument_about => 'Prendete una chitarra, una tastiera o un tamburo e imparate insieme una canzone semplice. Imparare da zero è più facile se non siete soli.';
+
+  @override
+  String get planning_dateIdea_learn_an_instrument_activity1 => 'Trovate un tutorial per principianti';
+
+  @override
+  String get planning_dateIdea_learn_an_instrument_activity2 => 'Imparate una canzone semplice';
+
+  @override
+  String get planning_dateIdea_learn_an_instrument_activity3 => 'A turno, suonate e cantate';
+
+  @override
+  String get planning_dateIdea_learn_an_instrument_activity4 => 'Suonatela a un amico più tardi';
+
+  @override
+  String get planning_dateIdea_make_a_short_film_title => 'Girare un cortometraggio';
+
+  @override
+  String get planning_dateIdea_make_a_short_film_about => 'Filmate una piccola storia con i vostri telefoni. Pianificarla e recitarla insieme è molto divertente.';
+
+  @override
+  String get planning_dateIdea_make_a_short_film_activity1 => 'Scrivete una breve storia con un colpo di scena';
+
+  @override
+  String get planning_dateIdea_make_a_short_film_activity2 => 'Assegnatevi i ruoli';
+
+  @override
+  String get planning_dateIdea_make_a_short_film_activity3 => 'Girate in poche riprese';
+
+  @override
+  String get planning_dateIdea_make_a_short_film_activity4 => 'Guardatelo con i popcorn';
+
+  @override
+  String get planning_dateIdea_sketch_each_other_title => 'Schizzarsi a vicenda';
+
+  @override
+  String get planning_dateIdea_sketch_each_other_about => 'Disegnate i vostri ritratti, comunque vengano. Guardare qualcuno con attenzione è una forma di cura.';
+
+  @override
+  String get planning_dateIdea_sketch_each_other_activity1 => 'Sedetevi uno di fronte all\'altro';
+
+  @override
+  String get planning_dateIdea_sketch_each_other_activity2 => 'Disegnate per dieci minuti';
+
+  @override
+  String get planning_dateIdea_sketch_each_other_activity3 => 'Scambiatevi i disegni e confrontateli';
+
+  @override
+  String get planning_dateIdea_sketch_each_other_activity4 => 'Conservate gli schizzi';
+
+  @override
+  String get planning_dateIdea_bead_making_title => 'Creare con le perline';
+
+  @override
+  String get planning_dateIdea_bead_making_about => 'Infilate perline per fare braccialetti o collane da regalarvi. Un piccolo lavoro manuale permette di chiacchierare senza pressione.';
+
+  @override
+  String get planning_dateIdea_bead_making_activity1 => 'Scegliete i colori a vicenda';
+
+  @override
+  String get planning_dateIdea_bead_making_activity2 => 'Scegliete un significato per ogni colore';
+
+  @override
+  String get planning_dateIdea_bead_making_activity3 => 'Scambiatevi i pezzi finiti';
+
+  @override
+  String get planning_dateIdea_bead_making_activity4 => 'Indossateli quando uscite';
+
+  @override
+  String get planning_dateIdea_tie_dye_day_title => 'Giornata tie-dye';
+
+  @override
+  String get planning_dateIdea_tie_dye_day_about => 'Tingete vecchi tessuti o magliette con motivi vivaci. Resterete sorpresi da come viene ognuno.';
+
+  @override
+  String get planning_dateIdea_tie_dye_day_activity1 => 'Scegliete capi di cotone semplice';
+
+  @override
+  String get planning_dateIdea_tie_dye_day_activity2 => 'Piegate e legate in modi diversi';
+
+  @override
+  String get planning_dateIdea_tie_dye_day_activity3 => 'Apriteli insieme';
+
+  @override
+  String get planning_dateIdea_tie_dye_day_activity4 => 'Appendeteli ad asciugare';
+
+  @override
+  String get planning_dateIdea_try_a_new_restaurant_title => 'Provare un nuovo ristorante';
+
+  @override
+  String get planning_dateIdea_try_a_new_restaurant_about => 'Scegliete un posto dove nessuno dei due è mai stato e ordinate qualcosa che di solito non mangiate. È una piccola avventura a cena.';
+
+  @override
+  String get planning_dateIdea_try_a_new_restaurant_activity1 => 'Scegliete una cucina che non avete provato';
+
+  @override
+  String get planning_dateIdea_try_a_new_restaurant_activity2 => 'Ordinate un piatto ciascuno da dividere';
+
+  @override
+  String get planning_dateIdea_try_a_new_restaurant_activity3 => 'Dategli un voto da uno a dieci';
+
+  @override
+  String get planning_dateIdea_try_a_new_restaurant_activity4 => 'Decidete se ci tornerete';
+
+  @override
+  String get planning_dateIdea_cook_something_new_together_title => 'Cucinare insieme qualcosa di nuovo';
+
+  @override
+  String get planning_dateIdea_cook_something_new_together_about => 'Scegliete una ricetta che non avete mai fatto e cucinatela fianco a fianco. Dividersi il lavoro rende il pasto più buono.';
+
+  @override
+  String get planning_dateIdea_cook_something_new_together_activity1 => 'Scegliete una ricetta e fate la spesa';
+
+  @override
+  String get planning_dateIdea_cook_something_new_together_activity2 => 'Dividetevi i compiti in cucina';
+
+  @override
+  String get planning_dateIdea_cook_something_new_together_activity3 => 'Assaggiate mentre cucinate';
+
+  @override
+  String get planning_dateIdea_cook_something_new_together_activity4 => 'Mangiate a lume di candela';
+
+  @override
+  String get planning_dateIdea_street_food_crawl_title => 'Giro di street food';
+
+  @override
+  String get planning_dateIdea_street_food_crawl_about => 'Andate da una bancarella all\'altra e assaggiate un boccone a ognuna. Costa poco, è buono ed è un bel modo di vedere la vostra città.';
+
+  @override
+  String get planning_dateIdea_street_food_crawl_activity1 => 'Fissate un piccolo budget ciascuno';
+
+  @override
+  String get planning_dateIdea_street_food_crawl_activity2 => 'Provate qualcosa di cui non sapete il nome';
+
+  @override
+  String get planning_dateIdea_street_food_crawl_activity3 => 'Date un voto a ogni tappa';
+
+  @override
+  String get planning_dateIdea_street_food_crawl_activity4 => 'Finite con qualcosa di dolce';
+
+  @override
+  String get planning_dateIdea_market_trip_and_cook_title => 'Mercato e cucina';
+
+  @override
+  String get planning_dateIdea_market_trip_and_cook_about => 'Fate la spesa insieme in un mercato locale, poi cucinate con quello che avete comprato. Scegliere insieme cibo fresco è un piacere.';
+
+  @override
+  String get planning_dateIdea_market_trip_and_cook_activity1 => 'Scegliete tre ingredienti ciascuno';
+
+  @override
+  String get planning_dateIdea_market_trip_and_cook_activity2 => 'Contrattate insieme';
+
+  @override
+  String get planning_dateIdea_market_trip_and_cook_activity3 => 'Pianificate il pasto mentre tornate a casa';
+
+  @override
+  String get planning_dateIdea_market_trip_and_cook_activity4 => 'Cucinatelo e mangiatelo quella sera';
+
+  @override
+  String get planning_dateIdea_wine_tasting_title => 'Degustazione';
+
+  @override
+  String get planning_dateIdea_wine_tasting_about => 'Assaggiate qualche vino o succo e parlate di ciò che notate. Rallentare per assaporare rende speciale la serata.';
+
+  @override
+  String get planning_dateIdea_wine_tasting_activity1 => 'Sceglietene tre da provare';
+
+  @override
+  String get planning_dateIdea_wine_tasting_activity2 => 'Descrivete ogni sapore';
+
+  @override
+  String get planning_dateIdea_wine_tasting_activity3 => 'Abbinateli a degli snack';
+
+  @override
+  String get planning_dateIdea_wine_tasting_activity4 => 'Scegliete un preferito';
+
+  @override
+  String get planning_dateIdea_pizza_from_scratch_title => 'Pizza fatta in casa';
+
+  @override
+  String get planning_dateIdea_pizza_from_scratch_about => 'Fate l\'impasto, stendetelo e riempitelo di condimenti. Ognuno ha esattamente la pizza che vuole.';
+
+  @override
+  String get planning_dateIdea_pizza_from_scratch_activity1 => 'Fate l\'impasto insieme';
+
+  @override
+  String get planning_dateIdea_pizza_from_scratch_activity2 => 'Scegliete i condimenti a vicenda';
+
+  @override
+  String get planning_dateIdea_pizza_from_scratch_activity3 => 'Cuocete e confrontate';
+
+  @override
+  String get planning_dateIdea_pizza_from_scratch_activity4 => 'Portate una fetta a un vicino';
+
+  @override
+  String get planning_dateIdea_dessert_crawl_title => 'Giro di dolci';
+
+  @override
+  String get planning_dateIdea_dessert_crawl_about => 'Saltate la cena e passate da un dolcetto all\'altro. È giocoso e un po\' ribelle.';
+
+  @override
+  String get planning_dateIdea_dessert_crawl_activity1 => 'Scegliete tre posti dolci';
+
+  @override
+  String get planning_dateIdea_dessert_crawl_activity2 => 'Dividetevi un dolce in ognuno';
+
+  @override
+  String get planning_dateIdea_dessert_crawl_activity3 => 'Dategli un voto';
+
+  @override
+  String get planning_dateIdea_dessert_crawl_activity4 => 'Scegliete il vincitore assoluto';
+
+  @override
+  String get planning_dateIdea_coffee_or_tea_date_title => 'Caffè o tè insieme';
+
+  @override
+  String get planning_dateIdea_coffee_or_tea_date_about => 'Scegliete un caffè accogliente e sedetevi con una bevanda calda per tutto il tempo che volete. Nessuna fretta, solo tempo per parlare.';
+
+  @override
+  String get planning_dateIdea_coffee_or_tea_date_activity1 => 'Scegliete un posto che nessuno dei due conosce';
+
+  @override
+  String get planning_dateIdea_coffee_or_tea_date_activity2 => 'Ordinate qualcosa di nuovo';
+
+  @override
+  String get planning_dateIdea_coffee_or_tea_date_activity3 => 'Fatevi tre domande a vicenda';
+
+  @override
+  String get planning_dateIdea_coffee_or_tea_date_activity4 => 'Lasciate il telefono nella borsa';
+
+  @override
+  String get planning_dateIdea_ice_cream_run_title => 'Gelato insieme';
+
+  @override
+  String get planning_dateIdea_ice_cream_run_about => 'Andate a piedi alla vostra gelateria preferita e portate i gelati in un bel posto. Costa poco, è dolce ed è sempre un bel momento.';
+
+  @override
+  String get planning_dateIdea_ice_cream_run_activity1 => 'Provate un gusto che non avete mai provato';
+
+  @override
+  String get planning_dateIdea_ice_cream_run_activity2 => 'Scambiatevi le palline a metà';
+
+  @override
+  String get planning_dateIdea_ice_cream_run_activity3 => 'Trovate una panchina dove sedervi';
+
+  @override
+  String get planning_dateIdea_ice_cream_run_activity4 => 'Tornate a casa a passo lento';
+
+  @override
+  String get planning_dateIdea_backyard_cookout_title => 'Grigliata in giardino';
+
+  @override
+  String get planning_dateIdea_backyard_cookout_about => 'Grigliate, friggete o arrostite qualcosa all\'aperto e mangiatelo appena fatto. Cucinare fuori fa sembrare tutto una festa per due.';
+
+  @override
+  String get planning_dateIdea_backyard_cookout_activity1 => 'Scegliete che cosa grigliare';
+
+  @override
+  String get planning_dateIdea_backyard_cookout_activity2 => 'Preparate insieme i contorni';
+
+  @override
+  String get planning_dateIdea_backyard_cookout_activity3 => 'Mangiate fuori mentre si fa buio';
+
+  @override
+  String get planning_dateIdea_backyard_cookout_activity4 => 'Dividetevi il riordino';
+
+  @override
+  String get planning_dateIdea_brunch_date_title => 'Brunch insieme';
+
+  @override
+  String get planning_dateIdea_brunch_date_about => 'Incontratevi a tarda mattina per un pasto lungo e rilassato. È un bel punto d\'incontro tra colazione e pranzo.';
+
+  @override
+  String get planning_dateIdea_brunch_date_activity1 => 'Scegliete un posto con un bel menu';
+
+  @override
+  String get planning_dateIdea_brunch_date_activity2 => 'Ordinate da dividere';
+
+  @override
+  String get planning_dateIdea_brunch_date_activity3 => 'Fermatevi ancora con una seconda bevanda';
+
+  @override
+  String get planning_dateIdea_brunch_date_activity4 => 'Fate una passeggiata dopo';
+
+  @override
+  String get planning_dateIdea_cooking_class_title => 'Corso di cucina';
+
+  @override
+  String get planning_dateIdea_cooking_class_about => 'Iscrivetevi a un corso e imparate un piatto nuovo da un cuoco. Ve ne andate con una nuova abilità e la pancia piena.';
+
+  @override
+  String get planning_dateIdea_cooking_class_activity1 => 'Scegliete un piatto di un\'altra cultura';
+
+  @override
+  String get planning_dateIdea_cooking_class_activity2 => 'Lavorate come una squadra';
+
+  @override
+  String get planning_dateIdea_cooking_class_activity3 => 'Assaggiate il lavoro dell\'altro';
+
+  @override
+  String get planning_dateIdea_cooking_class_activity4 => 'Cucinatelo di nuovo a casa';
+
+  @override
+  String get planning_dateIdea_cook_each_others_favourite_title => 'Cucinare il piatto preferito dell\'altro';
+
+  @override
+  String get planning_dateIdea_cook_each_others_favourite_about => 'Ciascuno cucina il piatto che l\'altro ama di più. Mostra che fate attenzione a ciò che conta per l\'altro.';
+
+  @override
+  String get planning_dateIdea_cook_each_others_favourite_activity1 => 'Chiedete la ricetta e la storia';
+
+  @override
+  String get planning_dateIdea_cook_each_others_favourite_activity2 => 'Cucinate nella stessa cucina';
+
+  @override
+  String get planning_dateIdea_cook_each_others_favourite_activity3 => 'Servitevi a vicenda';
+
+  @override
+  String get planning_dateIdea_cook_each_others_favourite_activity4 => 'Dite che cosa vi è piaciuto di più';
+
+  @override
+  String get planning_dateIdea_fresh_juice_taste_test_title => 'Assaggio di succhi freschi';
+
+  @override
+  String get planning_dateIdea_fresh_juice_taste_test_about => 'Frullate o spremete frutti diversi e provate le combinazioni. È sano, colorato e facile.';
+
+  @override
+  String get planning_dateIdea_fresh_juice_taste_test_activity1 => 'Comprate cinque frutti che vi piacciono';
+
+  @override
+  String get planning_dateIdea_fresh_juice_taste_test_activity2 => 'Mescolate nuove combinazioni';
+
+  @override
+  String get planning_dateIdea_fresh_juice_taste_test_activity3 => 'Date un nome a ognuna';
+
+  @override
+  String get planning_dateIdea_fresh_juice_taste_test_activity4 => 'Votate la migliore';
+
+  @override
+  String get planning_dateIdea_museum_visit_title => 'Visita a un museo';
+
+  @override
+  String get planning_dateIdea_museum_visit_about => 'Passate un pomeriggio a guardare cose del passato. In ogni sala troverete qualcosa di cui parlare.';
+
+  @override
+  String get planning_dateIdea_museum_visit_activity1 => 'Scegliete un museo che nessuno dei due ha visitato';
+
+  @override
+  String get planning_dateIdea_museum_visit_activity2 => 'Scegliete un\'opera preferita ciascuno';
+
+  @override
+  String get planning_dateIdea_museum_visit_activity3 => 'Indovinate la storia dietro un oggetto';
+
+  @override
+  String get planning_dateIdea_museum_visit_activity4 => 'Mangiate qualcosa dopo';
+
+  @override
+  String get planning_dateIdea_art_gallery_title => 'Galleria d\'arte';
+
+  @override
+  String get planning_dateIdea_art_gallery_about => 'Camminate in una galleria e dite che cosa vedete in ogni opera. Scoprirete come ragiona l\'altro.';
+
+  @override
+  String get planning_dateIdea_art_gallery_activity1 => 'Scegliete un\'opera che piace a entrambi';
+
+  @override
+  String get planning_dateIdea_art_gallery_activity2 => 'Scegliete un\'opera che non piace a nessuno dei due';
+
+  @override
+  String get planning_dateIdea_art_gallery_activity3 => 'Indovinate che cosa intendeva l\'artista';
+
+  @override
+  String get planning_dateIdea_art_gallery_activity4 => 'Comprate una piccola stampa';
+
+  @override
+  String get planning_dateIdea_live_music_title => 'Musica dal vivo';
+
+  @override
+  String get planning_dateIdea_live_music_about => 'Andate ad ascoltare una band, un cantante o un coro di persona. Condividere un momento dal vivo è difficile da battere.';
+
+  @override
+  String get planning_dateIdea_live_music_activity1 => 'Trovate un concerto locale';
+
+  @override
+  String get planning_dateIdea_live_music_activity2 => 'Arrivate presto per un buon posto';
+
+  @override
+  String get planning_dateIdea_live_music_activity3 => 'Cantate le canzoni che conoscete';
+
+  @override
+  String get planning_dateIdea_live_music_activity4 => 'Parlate della vostra canzone preferita dopo';
+
+  @override
+  String get planning_dateIdea_theatre_show_title => 'Spettacolo a teatro';
+
+  @override
+  String get planning_dateIdea_theatre_show_about => 'Andate a vedere una commedia, un musical o uno spettacolo di danza. Vestirsi bene e vedere una storia dal vivo ha il sapore di un\'occasione.';
+
+  @override
+  String get planning_dateIdea_theatre_show_activity1 => 'Scegliete uno spettacolo adatto a entrambi';
+
+  @override
+  String get planning_dateIdea_theatre_show_activity2 => 'Vestitevi un po\' eleganti';
+
+  @override
+  String get planning_dateIdea_theatre_show_activity3 => 'Dividetevi uno snack all\'intervallo';
+
+  @override
+  String get planning_dateIdea_theatre_show_activity4 => 'Parlate dei personaggi dopo';
+
+  @override
+  String get planning_dateIdea_history_walk_title => 'Passeggiata nella storia';
+
+  @override
+  String get planning_dateIdea_history_walk_about => 'Camminate nella parte antica della vostra città e leggete le sue storie. Vedrete luoghi familiari in un modo nuovo.';
+
+  @override
+  String get planning_dateIdea_history_walk_activity1 => 'Trovate una mappa o una guida online';
+
+  @override
+  String get planning_dateIdea_history_walk_activity2 => 'Fermatevi a ogni edificio antico';
+
+  @override
+  String get planning_dateIdea_history_walk_activity3 => 'Fate una foto a ogni tappa';
+
+  @override
+  String get planning_dateIdea_history_walk_activity4 => 'Cercate ancora una storia dopo';
+
+  @override
+  String get planning_dateIdea_bookshop_browse_title => 'Giro in libreria';
+
+  @override
+  String get planning_dateIdea_bookshop_browse_about => 'Girate in una libreria e scegliete un libro a vicenda. Regalare un libro dice che conoscete l\'altro.';
+
+  @override
+  String get planning_dateIdea_bookshop_browse_activity1 => 'Fissate un piccolo budget';
+
+  @override
+  String get planning_dateIdea_bookshop_browse_activity2 => 'Scegliete un libro a vicenda';
+
+  @override
+  String get planning_dateIdea_bookshop_browse_activity3 => 'Leggete la prima pagina ad alta voce';
+
+  @override
+  String get planning_dateIdea_bookshop_browse_activity4 => 'Bevete qualcosa dopo';
+
+  @override
+  String get planning_dateIdea_learn_a_language_title => 'Imparare una lingua';
+
+  @override
+  String get planning_dateIdea_learn_a_language_about => 'Imparate qualche frase in una lingua che volete imparare entrambi. Potete esercitarvi l\'uno con l\'altro.';
+
+  @override
+  String get planning_dateIdea_learn_a_language_activity1 => 'Scegliete una lingua';
+
+  @override
+  String get planning_dateIdea_learn_a_language_activity2 => 'Imparate dieci parole utili';
+
+  @override
+  String get planning_dateIdea_learn_a_language_activity3 => 'Interrogatevi a vicenda';
+
+  @override
+  String get planning_dateIdea_learn_a_language_activity4 => 'Usatele per tutta la settimana';
+
+  @override
+  String get planning_dateIdea_documentary_night_title => 'Serata documentario';
+
+  @override
+  String get planning_dateIdea_documentary_night_about => 'Guardate un documentario su un argomento che conoscete poco. Avrete molto di cui parlare dopo.';
+
+  @override
+  String get planning_dateIdea_documentary_night_activity1 => 'A turno, scegliete l\'argomento';
+
+  @override
+  String get planning_dateIdea_documentary_night_activity2 => 'Fate una pausa per dire che cosa vi ha sorpreso';
+
+  @override
+  String get planning_dateIdea_documentary_night_activity3 => 'Cercate una cosa di cui parlava';
+
+  @override
+  String get planning_dateIdea_documentary_night_activity4 => 'Decidete che cosa guardare dopo';
+
+  @override
+  String get planning_dateIdea_open_mic_night_title => 'Serata open mic';
+
+  @override
+  String get planning_dateIdea_open_mic_night_about => 'Andate a un open mic e ascoltate i talenti del posto. È vivace, costa poco e può succedere di tutto.';
+
+  @override
+  String get planning_dateIdea_open_mic_night_activity1 => 'Trovate un locale vicino a voi';
+
+  @override
+  String get planning_dateIdea_open_mic_night_activity2 => 'Scegliete un\'esibizione preferita';
+
+  @override
+  String get planning_dateIdea_open_mic_night_activity3 => 'Applaudite forte';
+
+  @override
+  String get planning_dateIdea_open_mic_night_activity4 => 'Sfidatevi a esibirvi';
+
+  @override
+  String get planning_dateIdea_local_festival_title => 'Festa locale';
+
+  @override
+  String get planning_dateIdea_local_festival_about => 'Andate a un festival, a una fiera o a una sfilata della vostra zona. Unirsi alla folla fa sentire parte di qualcosa.';
+
+  @override
+  String get planning_dateIdea_local_festival_activity1 => 'Cercate che cosa c\'è questo mese';
+
+  @override
+  String get planning_dateIdea_local_festival_activity2 => 'Provate il cibo della festa';
+
+  @override
+  String get planning_dateIdea_local_festival_activity3 => 'Ballate un po\'';
+
+  @override
+  String get planning_dateIdea_local_festival_activity4 => 'Fate una foto di gruppo';
+
+  @override
+  String get planning_dateIdea_heritage_site_visit_title => 'Visita a un sito storico';
+
+  @override
+  String get planning_dateIdea_heritage_site_visit_about => 'Visitate un luogo storico, un castello o un monumento vicino a voi. Capire da dove venite dà profondità alla giornata.';
+
+  @override
+  String get planning_dateIdea_heritage_site_visit_activity1 => 'Leggete una breve storia prima di andare';
+
+  @override
+  String get planning_dateIdea_heritage_site_visit_activity2 => 'Unitevi a una visita guidata, se c\'è';
+
+  @override
+  String get planning_dateIdea_heritage_site_visit_activity3 => 'Fate una foto all\'ingresso';
+
+  @override
+  String get planning_dateIdea_heritage_site_visit_activity4 => 'Parlate di quello che avete imparato';
+
+  @override
+  String get planning_dateIdea_library_afternoon_title => 'Pomeriggio in biblioteca';
+
+  @override
+  String get planning_dateIdea_library_afternoon_about => 'Passate un pomeriggio tranquillo tra gli scaffali e scegliete qualcosa di nuovo. È gratis e rilassante.';
+
+  @override
+  String get planning_dateIdea_library_afternoon_activity1 => 'Scegliete un libro a vicenda';
+
+  @override
+  String get planning_dateIdea_library_afternoon_activity2 => 'Leggete fianco a fianco';
+
+  @override
+  String get planning_dateIdea_library_afternoon_activity3 => 'Trovate un argomento che nessuno dei due conosce';
+
+  @override
+  String get planning_dateIdea_library_afternoon_activity4 => 'Prendete in prestito qualcosa da leggere insieme';
+
+  @override
+  String get planning_dateIdea_attend_a_talk_title => 'Andare a una conferenza';
+
+  @override
+  String get planning_dateIdea_attend_a_talk_about => 'Andate a una conferenza, una lezione o un laboratorio gratuito su un tema che vi interessa. Imparare insieme vi dà cose nuove da condividere.';
+
+  @override
+  String get planning_dateIdea_attend_a_talk_activity1 => 'Cercate gli eventi locali';
+
+  @override
+  String get planning_dateIdea_attend_a_talk_activity2 => 'Scegliete un argomento che non conoscete';
+
+  @override
+  String get planning_dateIdea_attend_a_talk_activity3 => 'Fate una domanda';
+
+  @override
+  String get planning_dateIdea_attend_a_talk_activity4 => 'Parlatene davanti a una bevanda';
+
+  @override
+  String get planning_dateIdea_spa_day_title => 'Giornata alla spa';
+
+  @override
+  String get planning_dateIdea_spa_day_about => 'Passate una giornata a farvi coccolare in una spa o in un centro benessere. Riposo e cura reciproca vi ricaricano entrambi.';
+
+  @override
+  String get planning_dateIdea_spa_day_activity1 => 'Prenotate un massaggio o un trattamento al viso';
+
+  @override
+  String get planning_dateIdea_spa_day_activity2 => 'Rilassatevi in piscina o in sauna';
+
+  @override
+  String get planning_dateIdea_spa_day_activity3 => 'Mettete i vestiti più comodi';
+
+  @override
+  String get planning_dateIdea_spa_day_activity4 => 'Restate a pranzo dopo';
+
+  @override
+  String get planning_dateIdea_home_spa_night_title => 'Serata spa a casa';
+
+  @override
+  String get planning_dateIdea_home_spa_night_about => 'Trasformate il bagno in una spa per la sera. Costa poco, è facile e dà una sensazione di coccola.';
+
+  @override
+  String get planning_dateIdea_home_spa_night_activity1 => 'Preparate una maschera per il viso con ingredienti di cucina';
+
+  @override
+  String get planning_dateIdea_home_spa_night_activity2 => 'Accendete candele e mettete musica soft';
+
+  @override
+  String get planning_dateIdea_home_spa_night_activity3 => 'Mettete i piedi a bagno in acqua calda';
+
+  @override
+  String get planning_dateIdea_home_spa_night_activity4 => 'Bevete una tisana';
+
+  @override
+  String get planning_dateIdea_foot_massage_swap_title => 'Scambio di massaggi ai piedi';
+
+  @override
+  String get planning_dateIdea_foot_massage_swap_about => 'Fatevi a vicenda un dolce massaggio ai piedi o alle mani. Un tocco attento aiuta entrambi a rilassarsi.';
+
+  @override
+  String get planning_dateIdea_foot_massage_swap_activity1 => 'Scaldate un po\' di olio o di crema';
+
+  @override
+  String get planning_dateIdea_foot_massage_swap_activity2 => 'Massaggiatevi per dieci minuti ciascuno';
+
+  @override
+  String get planning_dateIdea_foot_massage_swap_activity3 => 'Chiedete che cosa fa stare bene';
+
+  @override
+  String get planning_dateIdea_foot_massage_swap_activity4 => 'Finite con una bevanda calda';
+
+  @override
+  String get planning_dateIdea_meditate_together_title => 'Meditare insieme';
+
+  @override
+  String get planning_dateIdea_meditate_together_about => 'Sedetevi in silenzio e respirate fianco a fianco per qualche minuto. Non fare niente insieme è meglio di quanto sembri.';
+
+  @override
+  String get planning_dateIdea_meditate_together_activity1 => 'Scegliete una breve sessione guidata';
+
+  @override
+  String get planning_dateIdea_meditate_together_activity2 => 'Sedetevi comodi uno di fronte all\'altro';
+
+  @override
+  String get planning_dateIdea_meditate_together_activity3 => 'Respirate lentamente insieme';
+
+  @override
+  String get planning_dateIdea_meditate_together_activity4 => 'Dite come vi sentite dopo';
+
+  @override
+  String get planning_dateIdea_nap_date_title => 'Pisolino insieme';
+
+  @override
+  String get planning_dateIdea_nap_date_about => 'Programmate un pisolino pomeridiano insieme. Un buon riposo è sottovalutato, ed è più bello se condiviso.';
+
+  @override
+  String get planning_dateIdea_nap_date_activity1 => 'Chiudete le tende';
+
+  @override
+  String get planning_dateIdea_nap_date_activity2 => 'Mettete il telefono in silenzioso';
+
+  @override
+  String get planning_dateIdea_nap_date_activity3 => 'Impostate una sveglia di trenta minuti';
+
+  @override
+  String get planning_dateIdea_nap_date_activity4 => 'Svegliatevi con una bevanda fresca';
+
+  @override
+  String get planning_dateIdea_lazy_sunday_title => 'Domenica pigra';
+
+  @override
+  String get planning_dateIdea_lazy_sunday_about => 'Non fate programmi e seguite il vostro ritmo per tutto il giorno. Vi permette di rallentare dopo una settimana piena.';
+
+  @override
+  String get planning_dateIdea_lazy_sunday_activity1 => 'Dormite fino a tardi';
+
+  @override
+  String get planning_dateIdea_lazy_sunday_activity2 => 'Preparate una colazione tardiva';
+
+  @override
+  String get planning_dateIdea_lazy_sunday_activity3 => 'Scegliete un film per il pomeriggio';
+
+  @override
+  String get planning_dateIdea_lazy_sunday_activity4 => 'Restate con i vestiti comodi';
+
+  @override
+  String get planning_dateIdea_hammock_afternoon_title => 'Pomeriggio in amaca';
+
+  @override
+  String get planning_dateIdea_hammock_afternoon_about => 'Appendete un\'amaca o stendete un telo all\'ombra e riposatevi. Una brezza leggera, buona compagnia, niente da fare.';
+
+  @override
+  String get planning_dateIdea_hammock_afternoon_activity1 => 'Trovate un posto all\'ombra';
+
+  @override
+  String get planning_dateIdea_hammock_afternoon_activity2 => 'Portate una bevanda fresca';
+
+  @override
+  String get planning_dateIdea_hammock_afternoon_activity3 => 'Ascoltate le foglie';
+
+  @override
+  String get planning_dateIdea_hammock_afternoon_activity4 => 'Parlate del più e del meno';
+
+  @override
+  String get planning_dateIdea_tea_and_talk_title => 'Tè e chiacchiere';
+
+  @override
+  String get planning_dateIdea_tea_and_talk_about => 'Preparate una teiera di tè e fate una lunga conversazione tranquilla. È un modo semplice per aggiornarvi davvero.';
+
+  @override
+  String get planning_dateIdea_tea_and_talk_activity1 => 'Preparate qualcosa che piace a entrambi';
+
+  @override
+  String get planning_dateIdea_tea_and_talk_activity2 => 'Chiedete qual è stata la parte migliore della settimana';
+
+  @override
+  String get planning_dateIdea_tea_and_talk_activity3 => 'Chiedete qual è stata la parte più difficile';
+
+  @override
+  String get planning_dateIdea_tea_and_talk_activity4 => 'Ascoltate senza cercare di risolvere';
+
+  @override
+  String get planning_dateIdea_gratitude_evening_title => 'Serata della gratitudine';
+
+  @override
+  String get planning_dateIdea_gratitude_evening_about => 'A turno, dite di che cosa siete grati l\'uno dell\'altro e della vostra vita. Vi ricorda perché vi siete scelti.';
+
+  @override
+  String get planning_dateIdea_gratitude_evening_activity1 => 'Scrivete tre cose ciascuno';
+
+  @override
+  String get planning_dateIdea_gratitude_evening_activity2 => 'Leggetele ad alta voce';
+
+  @override
+  String get planning_dateIdea_gratitude_evening_activity3 => 'Aggiungetene ancora qualcuna';
+
+  @override
+  String get planning_dateIdea_gratitude_evening_activity4 => 'Conservate i biglietti in un barattolo';
+
+  @override
+  String get planning_dateIdea_phone_free_evening_title => 'Serata senza telefono';
+
+  @override
+  String get planning_dateIdea_phone_free_evening_about => 'Spegnete il telefono per tutta la sera. La piena attenzione dell\'altro è rara, e fa stare bene.';
+
+  @override
+  String get planning_dateIdea_phone_free_evening_activity1 => 'Mettete i telefoni in un\'altra stanza';
+
+  @override
+  String get planning_dateIdea_phone_free_evening_activity2 => 'Cucinate o fate un gioco';
+
+  @override
+  String get planning_dateIdea_phone_free_evening_activity3 => 'Accendete una candela';
+
+  @override
+  String get planning_dateIdea_phone_free_evening_activity4 => 'Notate quanto è diverso';
+
+  @override
+  String get planning_dateIdea_pool_day_title => 'Giornata in piscina';
+
+  @override
+  String get planning_dateIdea_pool_day_about => 'Passate un pomeriggio a rilassarvi in piscina. L\'acqua fresca e nessun programma rendono la giornata facile.';
+
+  @override
+  String get planning_dateIdea_pool_day_activity1 => 'Portate un libro e la crema solare';
+
+  @override
+  String get planning_dateIdea_pool_day_activity2 => 'Galleggiate insieme per un po\'';
+
+  @override
+  String get planning_dateIdea_pool_day_activity3 => 'Dividetevi uno snack fresco';
+
+  @override
+  String get planning_dateIdea_pool_day_activity4 => 'Fate una vasca di gara per gioco';
+
+  @override
+  String get planning_dateIdea_stretch_and_breathe_title => 'Stretching e respiro';
+
+  @override
+  String get planning_dateIdea_stretch_and_breathe_about => 'Fate una routine di stretching dolce e rallentate il respiro. Il vostro corpo vi ringrazierà.';
+
+  @override
+  String get planning_dateIdea_stretch_and_breathe_activity1 => 'Seguite un breve video';
+
+  @override
+  String get planning_dateIdea_stretch_and_breathe_activity2 => 'Fate stretching fianco a fianco';
+
+  @override
+  String get planning_dateIdea_stretch_and_breathe_activity3 => 'Contate i respiri insieme';
+
+  @override
+  String get planning_dateIdea_stretch_and_breathe_activity4 => 'Finite con un bicchiere d\'acqua';
+
+  @override
+  String get planning_dateIdea_sit_by_the_water_title => 'Sedersi in riva all\'acqua';
+
+  @override
+  String get planning_dateIdea_sit_by_the_water_about => 'Trovate un posto tranquillo vicino a un lago, un fiume o al mare e restate semplicemente seduti. L\'acqua calma, e lì il silenzio viene facile.';
+
+  @override
+  String get planning_dateIdea_sit_by_the_water_activity1 => 'Portate una coperta e un po\' di frutta';
+
+  @override
+  String get planning_dateIdea_sit_by_the_water_activity2 => 'Guardate l\'acqua';
+
+  @override
+  String get planning_dateIdea_sit_by_the_water_activity3 => 'Parlate oppure restate in silenzio';
+
+  @override
+  String get planning_dateIdea_sit_by_the_water_activity4 => 'Restate finché cambia la luce';
+
+  @override
+  String get planning_dateIdea_night_drive_title => 'Giro in auto di notte';
+
+  @override
+  String get planning_dateIdea_night_drive_about => 'Guidate con i finestrini abbassati e la musica accesa, senza un piano. Le strade tranquille di notte sembrano un segreto.';
+
+  @override
+  String get planning_dateIdea_night_drive_activity1 => 'Scegliete una playlist che amate entrambi';
+
+  @override
+  String get planning_dateIdea_night_drive_activity2 => 'Scegliete un percorso sicuro e tranquillo';
+
+  @override
+  String get planning_dateIdea_night_drive_activity3 => 'Fermatevi per uno snack lungo la strada';
+
+  @override
+  String get planning_dateIdea_night_drive_activity4 => 'Parcheggiate in un posto con una bella vista';
+
+  @override
+  String get planning_dateIdea_explore_a_new_town_title => 'Esplorare una nuova città';
+
+  @override
+  String get planning_dateIdea_explore_a_new_town_about => 'Visitate una città o un quartiere dove non siete mai stati. Scoprirlo insieme lo rende vostro.';
+
+  @override
+  String get planning_dateIdea_explore_a_new_town_activity1 => 'Scegliete un posto a un\'ora o due da voi';
+
+  @override
+  String get planning_dateIdea_explore_a_new_town_activity2 => 'Girate senza mappa per un po\'';
+
+  @override
+  String get planning_dateIdea_explore_a_new_town_activity3 => 'Mangiate in un locale del posto';
+
+  @override
+  String get planning_dateIdea_explore_a_new_town_activity4 => 'Trovate una cosa da portare a casa';
+
+  @override
+  String get planning_dateIdea_weekend_getaway_title => 'Weekend fuori città';
+
+  @override
+  String get planning_dateIdea_weekend_getaway_about => 'Lasciate la città per una o due notti e vedete un posto nuovo. Cambiare scenario vi permette di staccare davvero.';
+
+  @override
+  String get planning_dateIdea_weekend_getaway_activity1 => 'Scegliete un posto adatto al vostro budget';
+
+  @override
+  String get planning_dateIdea_weekend_getaway_activity2 => 'Pianificate una cosa sola e lasciate libero il resto';
+
+  @override
+  String get planning_dateIdea_weekend_getaway_activity3 => 'Fate un pasto che ricorderete';
+
+  @override
+  String get planning_dateIdea_weekend_getaway_activity4 => 'Fate tante foto';
+
+  @override
+  String get planning_dateIdea_hot_air_balloon_title => 'Giro in mongolfiera';
+
+  @override
+  String get planning_dateIdea_hot_air_balloon_about => 'Fluttuate sopra la campagna all\'alba. È un momento da lista dei desideri che condividete.';
+
+  @override
+  String get planning_dateIdea_hot_air_balloon_activity1 => 'Prenotate un volo in una giornata limpida';
+
+  @override
+  String get planning_dateIdea_hot_air_balloon_activity2 => 'Vestitevi caldo';
+
+  @override
+  String get planning_dateIdea_hot_air_balloon_activity3 => 'Tenetevi per mano mentre salite';
+
+  @override
+  String get planning_dateIdea_hot_air_balloon_activity4 => 'Fate colazione dopo l\'atterraggio';
+
+  @override
+  String get planning_dateIdea_road_trip_title => 'Viaggio in auto';
+
+  @override
+  String get planning_dateIdea_road_trip_about => 'Scegliete una direzione, fate il pieno e partite. Il viaggio è il punto.';
+
+  @override
+  String get planning_dateIdea_road_trip_activity1 => 'Create insieme una playlist';
+
+  @override
+  String get planning_dateIdea_road_trip_activity2 => 'Portate snack e acqua';
+
+  @override
+  String get planning_dateIdea_road_trip_activity3 => 'Fermatevi a tutto ciò che è interessante';
+
+  @override
+  String get planning_dateIdea_road_trip_activity4 => 'A turno, guidate e fate da navigatori';
+
+  @override
+  String get planning_dateIdea_tourist_in_your_city_title => 'Turisti nella vostra città';
+
+  @override
+  String get planning_dateIdea_tourist_in_your_city_about => 'Passate una giornata a visitare i posti dove vanno i turisti, nella vostra stessa città. Troverete cose che non avevate mai notato.';
+
+  @override
+  String get planning_dateIdea_tourist_in_your_city_activity1 => 'Cercate le attrazioni principali';
+
+  @override
+  String get planning_dateIdea_tourist_in_your_city_activity2 => 'Fate una foto a ciascuna';
+
+  @override
+  String get planning_dateIdea_tourist_in_your_city_activity3 => 'Mangiate come turisti';
+
+  @override
+  String get planning_dateIdea_tourist_in_your_city_activity4 => 'Date un voto da uno a dieci alla vostra città';
+
+  @override
+  String get planning_dateIdea_amusement_park_title => 'Parco divertimenti';
+
+  @override
+  String get planning_dateIdea_amusement_park_about => 'Salite sulle giostre e mangiate gli snack come bambini. Urlare insieme vi avvicina più di quanto pensiate.';
+
+  @override
+  String get planning_dateIdea_amusement_park_activity1 => 'Scegliete le giostre che non potete perdere';
+
+  @override
+  String get planning_dateIdea_amusement_park_activity2 => 'Tenetevi per mano su quella che fa paura';
+
+  @override
+  String get planning_dateIdea_amusement_park_activity3 => 'Dividetevi qualcosa di dolce';
+
+  @override
+  String get planning_dateIdea_amusement_park_activity4 => 'Vincete un premio a una bancarella';
+
+  @override
+  String get planning_dateIdea_boat_ride_title => 'Giro in barca';
+
+  @override
+  String get planning_dateIdea_boat_ride_about => 'Prendete una barca su un lago, un fiume o il mare. Stare sull\'acqua cambia l\'aspetto di tutto.';
+
+  @override
+  String get planning_dateIdea_boat_ride_activity1 => 'Scegliete un breve tragitto';
+
+  @override
+  String get planning_dateIdea_boat_ride_activity2 => 'Portate una giacca leggera';
+
+  @override
+  String get planning_dateIdea_boat_ride_activity3 => 'Guardate la riva che scorre';
+
+  @override
+  String get planning_dateIdea_boat_ride_activity4 => 'Dividetevi uno snack sul ponte';
+
+  @override
+  String get planning_dateIdea_camping_title => 'Campeggio';
+
+  @override
+  String get planning_dateIdea_camping_about => 'Passate una notte in tenda o sotto le stelle. Cucinerete, chiacchiererete e dormirete lontano dal rumore.';
+
+  @override
+  String get planning_dateIdea_camping_activity1 => 'Scegliete un posto sicuro e tranquillo';
+
+  @override
+  String get planning_dateIdea_camping_activity2 => 'Portate cibo facile da cucinare';
+
+  @override
+  String get planning_dateIdea_camping_activity3 => 'Accendete un fuoco se è permesso';
+
+  @override
+  String get planning_dateIdea_camping_activity4 => 'Svegliatevi presto per vedere l\'alba';
+
+  @override
+  String get planning_dateIdea_volunteer_together_title => 'Fare volontariato insieme';
+
+  @override
+  String get planning_dateIdea_volunteer_together_about => 'Dedicate un pomeriggio a una causa che vi sta a cuore. Aiutare gli altri in due fa stare bene e mostra ciò che conta per voi.';
+
+  @override
+  String get planning_dateIdea_volunteer_together_activity1 => 'Scegliete una causa che condividete';
+
+  @override
+  String get planning_dateIdea_volunteer_together_activity2 => 'Iscrivetevi a un turno breve';
+
+  @override
+  String get planning_dateIdea_volunteer_together_activity3 => 'Parlate di come vi siete sentiti';
+
+  @override
+  String get planning_dateIdea_volunteer_together_activity4 => 'Programmate di rifarlo';
+
+  @override
+  String get planning_dateIdea_market_wander_title => 'Giro al mercato';
+
+  @override
+  String get planning_dateIdea_market_wander_about => 'Passeggiate in un mercato affollato senza una lista. Colori, rumori e piccoli tesori ovunque.';
+
+  @override
+  String get planning_dateIdea_market_wander_activity1 => 'Fissate un piccolo budget ciascuno';
+
+  @override
+  String get planning_dateIdea_market_wander_activity2 => 'Trovate qualcosa a vicenda';
+
+  @override
+  String get planning_dateIdea_market_wander_activity3 => 'Provate uno snack da una bancarella';
+
+  @override
+  String get planning_dateIdea_market_wander_activity4 => 'Contrattate insieme';
+
+  @override
+  String get planning_dateIdea_random_bus_ride_title => 'Giro in autobus a caso';
+
+  @override
+  String get planning_dateIdea_random_bus_ride_about => 'Salite su un autobus, andate fino al capolinea e vedete che cosa c\'è. Non costa quasi niente.';
+
+  @override
+  String get planning_dateIdea_random_bus_ride_activity1 => 'Scegliete una linea che non avete mai preso';
+
+  @override
+  String get planning_dateIdea_random_bus_ride_activity2 => 'Scendete a una fermata che sembra interessante';
+
+  @override
+  String get planning_dateIdea_random_bus_ride_activity3 => 'Trovate un posto dove mangiare';
+
+  @override
+  String get planning_dateIdea_random_bus_ride_activity4 => 'Ritrovate insieme la strada di casa';
+
+  @override
+  String get planning_dateIdea_mystery_date_title => 'Uscita a sorpresa';
+
+  @override
+  String get planning_dateIdea_mystery_date_about => 'Uno di voi pianifica tutta la giornata e la tiene segreta. Fidarvi l\'uno dell\'altro per la sorpresa è metà del divertimento.';
+
+  @override
+  String get planning_dateIdea_mystery_date_activity1 => 'Scegliete chi pianifica';
+
+  @override
+  String get planning_dateIdea_mystery_date_activity2 => 'Date solo l\'orario dell\'incontro';
+
+  @override
+  String get planning_dateIdea_mystery_date_activity3 => 'Vestitevi per qualsiasi cosa';
+
+  @override
+  String get planning_dateIdea_mystery_date_activity4 => 'Scambiatevi i ruoli la prossima volta';
+
+  @override
+  String get planning_dateIdea_waterfall_trip_title => 'Gita a una cascata';
+
+  @override
+  String get planning_dateIdea_waterfall_trip_about => 'Camminate fino a una cascata e rinfrescatevi nella nebbiolina. Il suono e il verde intorno vi rigenerano.';
+
+  @override
+  String get planning_dateIdea_waterfall_trip_activity1 => 'Scegliete un sentiero sicuro e conosciuto';
+
+  @override
+  String get planning_dateIdea_waterfall_trip_activity2 => 'Portate acqua e uno snack';
+
+  @override
+  String get planning_dateIdea_waterfall_trip_activity3 => 'Fate foto tra gli spruzzi';
+
+  @override
+  String get planning_dateIdea_waterfall_trip_activity4 => 'Riposatevi e godetevi il suono';
+
+  @override
+  String get planning_catScrResetTitle => 'Ripristinare il modello?';
+
+  @override
+  String get planning_catScrResetBody => 'I nuovi piani partiranno dalla versione di Attune. I piani che hai già creato non cambiano.';
+
+  @override
+  String get planning_catScrResetConfirm => 'Ripristina';
+
+  @override
+  String planning_catScrDeleteTitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminare $name e i suoi $count piani?',
+      one: 'Eliminare $name e il suo piano?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_catScrDeleteBody => 'Puoi chiedere all\'assistenza di ripristinarla entro 30 giorni.';
+
+  @override
+  String get planning_catScrDeleteConfirm => 'Elimina';
+
+  @override
+  String get planning_catScrOptionsTooltip => 'Opzioni della categoria';
+
+  @override
+  String get planning_catScrMenuClosed => 'Fatti e archiviati';
+
+  @override
+  String get planning_catScrMenuEditTemplate => 'Modifica il modello';
+
+  @override
+  String get planning_catScrMenuEdit => 'Rinomina o cambia stile';
+
+  @override
+  String get planning_catScrMenuShow => 'Mostra in Pianificazione';
+
+  @override
+  String get planning_catScrMenuHide => 'Nascondi';
+
+  @override
+  String get planning_catScrMenuReset => 'Ripristina il modello';
+
+  @override
+  String get planning_catScrMenuDelete => 'Elimina la categoria';
+
+  @override
+  String get planning_catScrNewNote => 'Nuova nota';
+
+  @override
+  String get planning_catScrNewPlan => 'Nuovo piano';
+
+  @override
+  String get planning_catScrLoadingNotes => 'Caricamento delle note';
+
+  @override
+  String get planning_catScrLoadingPlans => 'Caricamento dei piani';
+
+  @override
+  String get planning_catScrNoNotes => 'Ancora nessuna nota';
+
+  @override
+  String get planning_catScrNoPlans => 'Ancora nessun piano qui';
+
+  @override
+  String get planning_catScrNoNotesDetail => 'Scrivi qualcosa: lo vedrete entrambi.';
+
+  @override
+  String get planning_catScrNoPlansDetail => 'Inizia un piano e lo vedrete entrambi qui.';
+
+  @override
+  String get planning_catScrWriteOne => 'Scrivine una';
+
+  @override
+  String get planning_catScrStartOne => 'Iniziane uno';
+
+  @override
+  String get planning_catScrLoadingMore => 'Caricamento di altri';
+
+  @override
+  String get planning_catScrLoadMoreFailed => 'Impossibile caricare altro. Riprova';
+
+  @override
+  String get planning_catScrNothingFinished => 'Ancora niente di concluso';
+
+  @override
+  String get planning_catScrPinned => 'Fissati';
+
+  @override
+  String planning_catScrChecklistDone(int done, int total) {
+    return '$done di $total fatti';
+  }
+
+  @override
+  String get planning_catScrPreviousDates => 'Appuntamenti passati';
+
+  @override
+  String planning_catScrLovedNudge(String title) {
+    return 'Com\'è andata con $title? Aggiungi che cosa ti è piaciuto.';
+  }
+
+  @override
+  String get planning_catScrLoadingDateIdeas => 'Caricamento delle idee per gli appuntamenti';
+
+  @override
+  String get planning_catScrSurpriseUs => 'Sorprendici';
+
+  @override
+  String get planning_catScrBrowseIdeas => 'Sfoglia le idee';
+
+  @override
+  String get planning_catScrReadyTitle => 'Pronti per una serata di coppia?';
+
+  @override
+  String get planning_catScrReadyBody => 'Sfoglia le idee e pianificane una che amerete entrambi, oppure tocca Sorprendici e ne sceglieremo una per voi.';
+
+  @override
+  String get planning_catScrIdeasRetry => 'Impossibile caricare le idee. Riprova';
+
+  @override
+  String get planning_catScrLikesPrivate => 'Metti \"Mi piace\" alle idee mentre le sfogli. I tuoi \"Mi piace\" restano privati finché non piace a entrambi la stessa idea.';
+
+  @override
+  String get planning_catScrLoading => 'Caricamento';
+
+  @override
+  String get planning_catScrNoDatesYet => 'Le serate di coppia che avete fatto compariranno qui.';
+
+  @override
+  String get planning_guidePlusFaqQ => 'Perché il mio nuovo piano è partito vuoto?';
+
+  @override
+  String get planning_guidePlusFaqA => 'Iniziare un piano da questo modello fa parte di Plus, quindi senza Plus un nuovo piano parte vuoto, e puoi toccare Usa il modello per vedere Plus.';
+
+  @override
+  String get planning_guideOwnPlans_title => 'I tuoi piani';
+
+  @override
+  String get planning_guideOwnPlans_heading => 'Come funzionano i tuoi piani';
+
+  @override
+  String get planning_guideOwnPlans_blocksTitle => 'I blocchi del tuo piano';
+
+  @override
+  String get planning_guideOwnPlans_note => 'Aggiungi i blocchi che ti servono con Inserisci, nella barra in fondo al tuo piano.';
+
+  @override
+  String get planning_guideOwnPlans_about => 'Un piano in una categoria che hai creato parte vuoto, e scegli tu i blocchi che gli servono.';
+
+  @override
+  String get planning_guideOwnPlans_step1 => 'Tocca + nella pagina della categoria e dai un titolo al tuo piano.';
+
+  @override
+  String get planning_guideOwnPlans_step2 => 'Una volta dentro il tuo piano, tocca Inserisci nella barra in fondo.';
+
+  @override
+  String get planning_guideOwnPlans_step3 => 'Tocca un blocco, come Checklist, Data, Luogo o Budget, e si inserisce dove si trova il cursore.';
+
+  @override
+  String get planning_guideOwnPlans_step4 => 'Puoi aggiungere altri blocchi man mano che il piano cresce.';
+
+  @override
+  String get planning_guideOwnPlans_step5 => 'Torna quando vuoi, e anche il tuo partner può aggiungere e cambiare cose.';
+
+  @override
+  String get planning_guideOwnPlans_tip1 => 'Inizia con uno o due blocchi che ti servono, e aggiungine altri più tardi.';
+
+  @override
+  String get planning_guideOwnPlans_tip2 => 'Un conto alla rovescia conta fino a una data, quindi se il tuo piano ha più di una data, tocca il conto alla rovescia per scegliere quale usare.';
+
+  @override
+  String get planning_guideOwnPlans_faq1Q => 'Posso far partire ogni nuovo piano con gli stessi blocchi?';
+
+  @override
+  String get planning_guideOwnPlans_faq1A => 'Sì, tocca Modifica il modello nel menu della categoria, e i nuovi piani potranno partire da lì.';
+
+  @override
+  String get planning_guideOwnPlans_faq2Q => 'Dove va un nuovo blocco?';
+
+  @override
+  String get planning_guideOwnPlans_faq2A => 'Va dove si trova il cursore, e se non c\'è un cursore, va dopo l\'ultimo blocco che hai toccato, oppure in fondo.';
+
+  @override
+  String get planning_guideOwnPlans_faq3Q => 'Una data comparirà sul mio calendario?';
+
+  @override
+  String get planning_guideOwnPlans_faq3A => 'Sì, una data che imposti in un blocco Data compare nella scheda Calendario.';
+
+  @override
+  String get planning_guideOwnPlans_faq4Q => 'Posso spostare o eliminare un blocco?';
+
+  @override
+  String get planning_guideOwnPlans_faq4A => 'Sì, apri il menu del blocco e tocca Sposta su, Sposta giù o Elimina.';
+
+  @override
+  String get planning_guideDateNights_title => 'Serate di coppia';
+
+  @override
+  String get planning_guideDateNights_heading => 'Come funziona pianificare una serata di coppia';
+
+  @override
+  String get planning_guideDateNights_blocksTitle => 'I blocchi del tuo piano per la serata di coppia';
+
+  @override
+  String get planning_guideDateNights_note => 'Pianificate una serata fuori, fate il conto alla rovescia e tenete i ricordi.';
+
+  @override
+  String get planning_guideDateNights_about => 'Serate di coppia ti aiuta a pianificare una serata fuori, e poi conserva ciò che vi è piaciuto e le vostre foto.';
+
+  @override
+  String get planning_guideDateNights_step1 => 'Quando crei il piano di una serata di coppia, ti viene chiesto \"Quando è l\'appuntamento?\", e se non lo sai ancora, puoi toccare Salta.';
+
+  @override
+  String get planning_guideDateNights_step2 => 'Compila Where, e poi scrivi il tuo piano in The plan.';
+
+  @override
+  String get planning_guideDateNights_step3 => 'Se hai un link per l\'idea, aggiungilo in Idea link.';
+
+  @override
+  String get planning_guideDateNights_step4 => 'Aggiungi quello che pensi di spendere in Spese, che parte con Food, Drinks e Transport.';
+
+  @override
+  String get planning_guideDateNights_step5 => 'Dopo la serata, scrivi che cosa vi è piaciuto e aggiungi le vostre foto o i vostri video a Memories.';
+
+  @override
+  String get planning_guideDateNights_tip1 => 'Se non sai cosa fare, tocca Sfoglia le idee o Sorprendici nella pagina Serate di coppia.';
+
+  @override
+  String get planning_guideDateNights_tip2 => 'Aggiungi la data appena la sai, perché da lì parte il conto alla rovescia.';
+
+  @override
+  String get planning_guideDateNights_tip3 => 'Scrivi che cosa vi è piaciuto poco dopo la serata, perché le piccole cose si dimenticano facilmente.';
+
+  @override
+  String get planning_guideDateNights_faq1Q => 'Posso pianificare una serata di coppia prima di sapere la data?';
+
+  @override
+  String get planning_guideDateNights_faq1A => 'Sì, tocca Salta quando il piano della serata di coppia chiede la data, e potrai aggiungerla più tardi.';
+
+  @override
+  String get planning_guideDateNights_faq2Q => 'La data comparirà sul mio calendario?';
+
+  @override
+  String get planning_guideDateNights_faq2A => 'Sì, la data in When compare nella scheda Calendario.';
+
+  @override
+  String get planning_guideDateNights_faq3Q => 'La mia serata di coppia compare sulla mappa?';
+
+  @override
+  String get planning_guideDateNights_faq3A => 'Sì, quando Where ha un luogo, compare come segnaposto nella scheda Mappa, e quando tocchi il segnaposto si apre il piano della serata di coppia.';
+
+  @override
+  String get planning_guideDateNights_faq4Q => 'Il mio partner può vedere le idee che mi piacciono?';
+
+  @override
+  String get planning_guideDateNights_faq4A => 'No, i tuoi \"Mi piace\" sono privati, e un\'idea compare come gradita solo quando piace anche al tuo partner.';
+
+  @override
+  String get planning_guideDateNights_faq5Q => 'Che cosa fa Sorprendici?';
+
+  @override
+  String get planning_guideDateNights_faq5A => 'Sceglie un\'idea per l\'appuntamento a caso e salta le idee che hai pianificato negli ultimi 30 giorni, e puoi toccare Un\'altra per sceglierne un\'altra.';
+
+  @override
+  String get planning_guideDateNights_faq6Q => 'Posso aggiungere un video a Memories?';
+
+  @override
+  String get planning_guideDateNights_faq6A => 'Sì, tocca Aggiungi un video, e un video può durare fino a 3 minuti.';
+
+  @override
+  String get planning_guideDiet_title => 'Alimentazione';
+
+  @override
+  String get planning_guideDiet_heading => 'Come funziona pianificare i tuoi pasti';
+
+  @override
+  String get planning_guideDiet_blocksTitle => 'I blocchi del tuo piano dei pasti';
+
+  @override
+  String get planning_guideDiet_note => 'Pianifica i pasti della settimana e cucina più spesso a casa.';
+
+  @override
+  String get planning_guideDiet_about => 'Alimentazione ti aiuta a pianificare i pasti della settimana, e conta anche quante volte cucini a casa.';
+
+  @override
+  String get planning_guideDiet_step1 => 'Quando crei un piano dei pasti, ti viene chiesto quante volte a settimana vuoi cucinare a casa, e puoi sceglierne da 1 a 7.';
+
+  @override
+  String get planning_guideDiet_step2 => 'Compila la tabella Meal plan per ogni giorno.';
+
+  @override
+  String get planning_guideDiet_step3 => 'Aggiungi quello che devi comprare a Shopping.';
+
+  @override
+  String get planning_guideDiet_step4 => 'Ogni volta che cucini a casa, tocca Fatto oggi in Cook at home.';
+
+  @override
+  String get planning_guideDiet_step5 => 'Se hai dimenticato un giorno, tocca Un altro giorno e scegli quello.';
+
+  @override
+  String get planning_guideDiet_tip1 => 'Scegli un numero che riesci a mantenere, e tocca Volte a settimana quando vuoi cambiarlo.';
+
+  @override
+  String get planning_guideDiet_tip2 => 'Una nuova settimana inizia ogni lunedì, e la settimana scorsa non si somma.';
+
+  @override
+  String get planning_guideDiet_faq1Q => 'Quante volte a settimana posso scegliere?';
+
+  @override
+  String get planning_guideDiet_faq1A => 'Puoi scegliere da una volta a settimana fino a 7 volte a settimana.';
+
+  @override
+  String get planning_guideDiet_faq2Q => 'Anche il mio partner può segnare un giorno?';
+
+  @override
+  String get planning_guideDiet_faq2A => 'Sì, puoi toccare Fatto oggi tu o il tuo partner, e ogni giorno conta una volta sola.';
+
+  @override
+  String get planning_guideDiet_faq3Q => 'Ieri ho dimenticato di toccare, posso rimediare?';
+
+  @override
+  String get planning_guideDiet_faq3A => 'Sì, tocca Un altro giorno, e puoi scegliere uno qualsiasi degli ultimi 7 giorni.';
+
+  @override
+  String get planning_guideDiet_faq4Q => 'Quando ricomincia la settimana?';
+
+  @override
+  String get planning_guideDiet_faq4A => 'Ricomincia ogni lunedì.';
+
+  @override
+  String get planning_guideDiet_faq5Q => 'Posso vedere come è andata?';
+
+  @override
+  String get planning_guideDiet_faq5A => 'Sì, Progresso nel tempo mostra ogni settimana passata come una barra.';
+
+  @override
+  String get planning_guideEvents_title => 'Eventi';
+
+  @override
+  String get planning_guideEvents_heading => 'Come funziona pianificare un evento';
+
+  @override
+  String get planning_guideEvents_blocksTitle => 'I blocchi del tuo piano per l\'evento';
+
+  @override
+  String get planning_guideEvents_note => 'Pianifica un grande giorno, come un matrimonio o un compleanno, con tutto in un posto solo.';
+
+  @override
+  String get planning_guideEvents_about => 'Eventi serve per i grandi giorni che pianifichi insieme al tuo partner, e tiene la data, i costi, le prenotazioni e gli ospiti in un unico piano.';
+
+  @override
+  String get planning_guideEvents_step1 => 'Quando crei il piano di un evento, scegli che cosa state festeggiando, e poi aggiungi il giorno se lo sai.';
+
+  @override
+  String get planning_guideEvents_step2 => 'Sulla copertina, tocca il nome per rinominare il tuo evento.';
+
+  @override
+  String get planning_guideEvents_step3 => 'Aggiungi i tuoi importi in Spese, le cui righe partono senza importi.';
+
+  @override
+  String get planning_guideEvents_step4 => 'Passa in rassegna To book, e spunta ogni cosa una volta prenotata.';
+
+  @override
+  String get planning_guideEvents_step5 => 'Aggiungi i tuoi ospiti alla tabella Guests.';
+
+  @override
+  String get planning_guideEvents_tip1 => 'Scegli il tipo all\'inizio, perché l\'elenco To book e i costi sono pensati per quel tipo.';
+
+  @override
+  String get planning_guideEvents_tip2 => 'Tocca un conteggio sopra l\'elenco degli ospiti, come Coming, per vedere solo quegli ospiti.';
+
+  @override
+  String get planning_guideEvents_tip3 => 'Aggiungi il catering, il locale e gli altri fornitori a Suppliers, così tu o il tuo partner potete chiamarli o scrivere loro dal piano dell\'evento con un tocco.';
+
+  @override
+  String get planning_guideEvents_faq1Q => 'Che tipi di evento posso scegliere?';
+
+  @override
+  String get planning_guideEvents_faq1A => 'Puoi scegliere Matrimonio, Compleanno, Anniversario, Fidanzamento, Baby shower, Laurea, Festa o Qualcos\'altro.';
+
+  @override
+  String get planning_guideEvents_faq2Q => 'Posso cambiare il tipo più tardi?';
+
+  @override
+  String get planning_guideEvents_faq2A => 'Sì, tocca il tipo sotto il nome sulla copertina, e i tuoi elenchi restano come sono.';
+
+  @override
+  String get planning_guideEvents_faq3Q => 'Un anniversario ha un elenco di ospiti?';
+
+  @override
+  String get planning_guideEvents_faq3A => 'No, se all\'inizio scegli Anniversario, il piano del tuo evento non ha la tabella Guests.';
+
+  @override
+  String get planning_guideEvents_faq4Q => 'Quanti ospiti posso aggiungere?';
+
+  @override
+  String get planning_guideEvents_faq4A => 'Puoi aggiungerne fino a 500.';
+
+  @override
+  String get planning_guideEvents_faq5Q => 'Come vedo solo gli ospiti che vengono?';
+
+  @override
+  String get planning_guideEvents_faq5A => 'Tocca Coming sopra l\'elenco, e toccalo di nuovo per vedere tutti.';
+
+  @override
+  String get planning_guideEvents_faq6Q => 'Posso saltare le domande?';
+
+  @override
+  String get planning_guideEvents_faq6A => 'Sì, tocca Salta, e il piano del tuo evento parte dal modello così com\'è.';
+
+  @override
+  String get planning_guideBaby_title => 'Bebè';
+
+  @override
+  String get planning_guideBaby_heading => 'Come funziona pianificare l\'arrivo del bebè';
+
+  @override
+  String get planning_guideBaby_blocksTitle => 'I blocchi del tuo piano per il bebè';
+
+  @override
+  String get planning_guideBaby_note => 'Preparatevi insieme all\'arrivo del bebè, con la data presunta, la borsa per l\'ospedale e la cameretta in un posto solo.';
+
+  @override
+  String get planning_guideBaby_about => 'Bebè serve per i mesi prima dell\'arrivo del vostro bebè, e tiene in un unico piano la data presunta, che cosa mettere in valigia, chi chiamare e i nomi che vi piacciono.';
+
+  @override
+  String get planning_guideBaby_step1 => 'Quando crei un piano per il bebè, aggiungi la data presunta del parto se la sai, e il conto alla rovescia conta fino a quel giorno.';
+
+  @override
+  String get planning_guideBaby_step2 => 'Spunta la borsa per l\'ospedale mentre la prepari, iniziando da ciò che serve alla mamma.';
+
+  @override
+  String get planning_guideBaby_step3 => 'Aggiungi la tua ostetrica, il tuo ospedale e chiunque altro potresti dover chiamare a Midwife & hospital.';
+
+  @override
+  String get planning_guideBaby_step4 => 'Passa in rassegna l\'elenco Nursery man mano che prepari ogni cosa.';
+
+  @override
+  String get planning_guideBaby_step5 => 'Aggiungi nomi a Names we like, e metti un cuore a quelli che ami.';
+
+  @override
+  String get planning_guideBaby_tip1 => 'Prepara la borsa per l\'ospedale qualche settimana prima della data presunta, così è pronta se il bebè arriva in anticipo.';
+
+  @override
+  String get planning_guideBaby_tip2 => 'Inserisci per primi l\'ospedale e l\'ostetrica, così tu o il tuo partner potete chiamarli con un tocco quando arriva il giorno.';
+
+  @override
+  String get planning_guideBaby_faq1Q => 'Il mio partner può vedere i nomi a cui metto un cuore?';
+
+  @override
+  String get planning_guideBaby_faq1A => 'No, i tuoi cuori sono privati, e un nome compare come amato solo quando gli date un cuore entrambi.';
+
+  @override
+  String get planning_guideBaby_faq2Q => 'E se la data presunta cambia?';
+
+  @override
+  String get planning_guideBaby_faq2A => 'Tocca la data presunta e cambiala, e il conto alla rovescia cambia con lei.';
+
+  @override
+  String get planning_guideBaby_faq3Q => 'Posso aggiungere cose alla borsa per l\'ospedale?';
+
+  @override
+  String get planning_guideBaby_faq3A => 'Sì, tocca Aggiungi un elemento in fondo all\'elenco, e puoi eliminare le cose che non ti servono.';
+
+  @override
+  String get planning_guideBaby_faq4Q => 'La data presunta comparirà sul mio calendario?';
+
+  @override
+  String get planning_guideBaby_faq4A => 'Sì, la data presunta compare nella scheda Calendario.';
+
+  @override
+  String get planning_guideFamily_title => 'Famiglia';
+
+  @override
+  String get planning_guideFamily_heading => 'Come funziona pianificare per la tua famiglia';
+
+  @override
+  String get planning_guideFamily_blocksTitle => 'I blocchi del tuo piano per la famiglia';
+
+  @override
+  String get planning_guideFamily_note => 'Tieni traccia delle visite, delle rette e delle attività dei bambini, e di chi chiamare, in un posto solo.';
+
+  @override
+  String get planning_guideFamily_about => 'Famiglia serve per gestire insieme la vita familiare, come gli appuntamenti dei bambini, le rette scolastiche e le attività, e le persone che chiamate per queste cose.';
+
+  @override
+  String get planning_guideFamily_step1 => 'Tocca + e dai un titolo al tuo piano per la famiglia, come Questo trimestre.';
+
+  @override
+  String get planning_guideFamily_step2 => 'Spunta l\'elenco Kids man mano, e aggiungi le cose di ciascun bambino.';
+
+  @override
+  String get planning_guideFamily_step3 => 'Imposta il prossimo appuntamento, come il medico o il dentista, e compare nella scheda Calendario.';
+
+  @override
+  String get planning_guideFamily_step4 => 'Aggiungi la scuola, il medico, la babysitter e chiunque altro chiami a Who to call.';
+
+  @override
+  String get planning_guideFamily_tip1 => 'Inizia un nuovo piano per la famiglia a ogni trimestre, così ognuno tiene solo ciò che succede adesso.';
+
+  @override
+  String get planning_guideFamily_tip2 => 'Aggiungi un contatto a una cosa da fare, come Pagare la retta scolastica, così la scuola è a un tocco quando ti serve.';
+
+  @override
+  String get planning_guideFamily_faq1Q => 'Anche il mio partner può aggiungere cose?';
+
+  @override
+  String get planning_guideFamily_faq1A => 'Sì, i piani sono condivisi, quindi il tuo partner può aggiungere, cambiare o spuntare le cose.';
+
+  @override
+  String get planning_guideFamily_faq2Q => 'Come chiamo qualcuno in Who to call?';
+
+  @override
+  String get planning_guideFamily_faq2A => 'Tocca il pulsante di chiamata accanto al suo nome, oppure tocca il suo nome per scrivere un messaggio o un\'email o salvare il contatto sul telefono.';
+
+  @override
+  String get planning_guideFamily_faq3Q => 'Posso avere più di un appuntamento?';
+
+  @override
+  String get planning_guideFamily_faq3A => 'Sì, tocca Inserisci e poi Data per aggiungere un\'altra data, e ognuna compare nella scheda Calendario.';
+
+  @override
+  String get planning_guideEveryday_title => 'Quotidiano';
+
+  @override
+  String get planning_guideEveryday_heading => 'Come funzionano i tuoi piani quotidiani';
+
+  @override
+  String get planning_guideEveryday_blocksTitle => 'I blocchi del tuo piano quotidiano';
+
+  @override
+  String get planning_guideEveryday_note => 'Una pagina bianca per piccole note e cose che vuoi ricordare.';
+
+  @override
+  String get planning_guideEveryday_about => 'Quotidiano parte come una pagina bianca, e puoi usarla per qualsiasi cosa che non rientra in un\'altra categoria.';
+
+  @override
+  String get planning_guideEveryday_step1 => 'Tocca + e dai un titolo al tuo piano quotidiano.';
+
+  @override
+  String get planning_guideEveryday_step2 => 'Scrivi direttamente nella pagina.';
+
+  @override
+  String get planning_guideEveryday_step3 => 'Tocca Home per aggiungere titoli, colori ed elenchi.';
+
+  @override
+  String get planning_guideEveryday_step4 => 'Tocca Inserisci per aggiungere un blocco, come una checklist o una data, e si inserisce dove si trova il cursore.';
+
+  @override
+  String get planning_guideEveryday_tip1 => 'Inizia solo con le parole, e aggiungi blocchi quando ti servono.';
+
+  @override
+  String get planning_guideEveryday_faq1Q => 'Posso aggiungere una checklist più tardi?';
+
+  @override
+  String get planning_guideEveryday_faq1A => 'Sì, tocca Inserisci e poi Checklist, e si inserisce dove si trova il cursore.';
+
+  @override
+  String get planning_guideEveryday_faq2Q => 'Anche il mio partner può scrivere qui?';
+
+  @override
+  String get planning_guideEveryday_faq2A => 'Sì, i piani sono condivisi, quindi il tuo partner può aggiungere, cambiare o eliminare cose.';
+
+  @override
+  String get planning_guideEveryday_faq3Q => 'Posso mettere da parte un piano senza eliminarlo?';
+
+  @override
+  String get planning_guideEveryday_faq3A => 'Sì, tocca Metti da parte con calma nel menu del piano, e va in Fatti e archiviati, dove puoi aprirlo e toccare Riapri per riportarlo indietro.';
+
+  @override
+  String get planning_guideGoals_title => 'Obiettivi';
+
+  @override
+  String get planning_guideGoals_heading => 'Come funzionano i tuoi obiettivi';
+
+  @override
+  String get planning_guideGoals_blocksTitle => 'I blocchi del tuo piano per l\'obiettivo';
+
+  @override
+  String get planning_guideGoals_note => 'Scegli qualcosa verso cui lavorare e seguilo insieme al tuo partner.';
+
+  @override
+  String get planning_guideGoals_about => 'Obiettivi ti aiuta a lavorare verso qualcosa insieme al tuo partner, che sia denaro, un numero, un elenco di passaggi o un\'abitudine.';
+
+  @override
+  String get planning_guideGoals_step1 => 'Quando crei il piano di un obiettivo, ti viene chiesto di scegliere un tipo, che può essere Raggiungi un importo, Raggiungi un numero, Completa i passaggi o Crea un\'abitudine.';
+
+  @override
+  String get planning_guideGoals_step2 => 'Poi scegli una data obiettivo, e gli obiettivi di denaro e di numero chiedono anche un traguardo, mentre un\'abitudine chiede quante volte a settimana.';
+
+  @override
+  String get planning_guideGoals_step3 => 'Ogni volta che metti denaro o un numero verso il tuo obiettivo, tocca Aggiungi.';
+
+  @override
+  String get planning_guideGoals_step4 => 'Spunta gli elementi in Steps, e un obiettivo Completa i passaggi avanza a ogni spunta.';
+
+  @override
+  String get planning_guideGoals_step5 => 'Scrivi perché è importante per te sotto Why this matters to us.';
+
+  @override
+  String get planning_guideGoals_tip1 => 'Se stai creando un\'abitudine, tocca Fatto oggi ogni volta che la fai.';
+
+  @override
+  String get planning_guideGoals_tip2 => 'Guarda Progresso nel tempo per vedere come si è mosso il tuo obiettivo.';
+
+  @override
+  String get planning_guideGoals_tip3 => 'Inizia in piccolo, perché anche un piccolo passo a settimana conta.';
+
+  @override
+  String get planning_guideGoals_faq1Q => 'Che tipi di obiettivo ci sono?';
+
+  @override
+  String get planning_guideGoals_faq1A => 'Ce ne sono quattro: Raggiungi un importo, Raggiungi un numero, Completa i passaggi e Crea un\'abitudine.';
+
+  @override
+  String get planning_guideGoals_faq2Q => 'Posso cambiare il tipo più tardi?';
+
+  @override
+  String get planning_guideGoals_faq2A => 'Sì, tocca Cambia tipo nel menu dell\'obiettivo, ma una volta aggiunto qualcosa, un obiettivo di denaro non può diventare un obiettivo di numero o di abitudine.';
+
+  @override
+  String get planning_guideGoals_faq3Q => 'Mostra chi ha aggiunto che cosa?';
+
+  @override
+  String get planning_guideGoals_faq3A => 'Sì, ogni voce mostra chi l\'ha aggiunta e quando, e non viene fatta nessuna somma per persona.';
+
+  @override
+  String get planning_guideGoals_faq4Q => 'Che cosa succede quando l\'obiettivo è raggiunto?';
+
+  @override
+  String get planning_guideGoals_faq4A => 'Tu e il tuo partner vedete una piccola festa una volta, e poi una scheda Obiettivo raggiunto compare in cima al piano del vostro obiettivo.';
+
+  @override
+  String get planning_guideGoals_faq5Q => 'Posso aggiungere un check-in settimanale?';
+
+  @override
+  String get planning_guideGoals_faq5A => 'Sì, attiva Check-in settimanale nel menu dell\'obiettivo, e allora tu e il tuo partner potete aggiungere ciascuno una riga e uno stato d\'animo, ma resta disattivato finché non lo attivi.';
+
+  @override
+  String get planning_guideGoals_faq6Q => 'Posso annullare un importo che ho aggiunto?';
+
+  @override
+  String get planning_guideGoals_faq6A => 'Sì, scorrilo verso destra, e tocca Annulla se cambi idea.';
+
+  @override
+  String get planning_guideGroceries_title => 'Spesa';
+
+  @override
+  String get planning_guideGroceries_heading => 'Come funziona la tua lista della spesa';
+
+  @override
+  String get planning_guideGroceries_blocksTitle => 'I blocchi della tua lista della spesa';
+
+  @override
+  String get planning_guideGroceries_note => 'Una lista della spesa che condividi con il tuo partner.';
+
+  @override
+  String get planning_guideGroceries_about => 'Spesa è una lista della spesa che condividi con il tuo partner.';
+
+  @override
+  String get planning_guideGroceries_step1 => 'Quando crei una lista della spesa, ti viene chiesto il tuo budget per la spesa.';
+
+  @override
+  String get planning_guideGroceries_step2 => 'Aggiungi ciò che ti serve, e ogni elemento va sotto la sua corsia, come Produce o Dairy.';
+
+  @override
+  String get planning_guideGroceries_step3 => 'Tocca un elemento per aggiungere quanti ne servono e un prezzo, e la lista mostra un Totale stimato.';
+
+  @override
+  String get planning_guideGroceries_step4 => 'Quando sei al negozio, tocca Sono al negozio, e il tuo partner riceve un messaggio che chiede che cosa aggiungere.';
+
+  @override
+  String get planning_guideGroceries_step5 => 'Quando hai finito, tocca Spesa finita e scrivi quanto è costata.';
+
+  @override
+  String get planning_guideGroceries_tip1 => 'Se un elemento è nella corsia sbagliata, toccalo e scegli la sua corsia, e la lista se lo ricorda la volta dopo.';
+
+  @override
+  String get planning_guideGroceries_tip2 => 'Se compri spesso le stesse cose, apri Comprato prima e tocca Aggiungi di nuovo.';
+
+  @override
+  String get planning_guideGroceries_faq1Q => 'Che cosa riceve il mio partner quando sono al negozio?';
+
+  @override
+  String get planning_guideGroceries_faq1A => 'Riceve un messaggio che chiede se c\'è qualcosa da aggiungere, e quello che aggiunge compare nella tua vista negozio, segnato come Nuovo.';
+
+  @override
+  String get planning_guideGroceries_faq2Q => 'Posso togliere la spunta a qualcosa che ho spuntato per errore?';
+
+  @override
+  String get planning_guideGroceries_faq2A => 'Sì, nella vista negozio, tocca di nuovo l\'elemento.';
+
+  @override
+  String get planning_guideGroceries_faq3Q => 'Da dove vengono le corsie?';
+
+  @override
+  String get planning_guideGroceries_faq3A => 'L\'app ne sceglie una dal nome dell\'elemento, come Produce o Dairy, e tutto quello che non conosce va sotto Other.';
+
+  @override
+  String get planning_guideGroceries_faq4Q => 'Posso registrare quanto ho speso?';
+
+  @override
+  String get planning_guideGroceries_faq4A => 'Sì, attiva Registrala come spesa condivisa in Spesa finita, e va in Casa e bollette se hai quel piano, e se no, va nelle spese della tua lista della spesa.';
+
+  @override
+  String get planning_guideGroceries_faq5Q => 'Posso dare un prezzo a un elemento al chilo?';
+
+  @override
+  String get planning_guideGroceries_faq5A => 'Sì, scegli un\'unità, come kg o confezione, e il prezzo è per unità.';
+
+  @override
+  String get planning_guideHomeBills_title => 'Casa e bollette';
+
+  @override
+  String get planning_guideHomeBills_heading => 'Come funziona pianificare la casa e le bollette';
+
+  @override
+  String get planning_guideHomeBills_blocksTitle => 'I blocchi del tuo piano per la casa e le bollette';
+
+  @override
+  String get planning_guideHomeBills_note => 'Tieni traccia delle bollette che dividete ogni mese.';
+
+  @override
+  String get planning_guideHomeBills_about => 'Casa e bollette tiene in un posto solo le bollette di casa, così vedi che cosa scade, che cosa è pagato e che cosa resta.';
+
+  @override
+  String get planning_guideHomeBills_step1 => 'Quando crei un piano per la casa e le bollette, ti viene chiesto il tuo budget mensile.';
+
+  @override
+  String get planning_guideHomeBills_step2 => 'Bills parte con Rent, Electricity, Water, Internet e TV, e tocchi una bolletta per aggiungere il suo importo.';
+
+  @override
+  String get planning_guideHomeBills_step3 => 'Dai a ogni bolletta una scadenza, e compare nella scheda Calendario.';
+
+  @override
+  String get planning_guideHomeBills_step4 => 'Quando paghi una bolletta, scorrila verso sinistra per segnarla come pagata.';
+
+  @override
+  String get planning_guideHomeBills_step5 => 'Tocca Aggiungi una spesa per qualsiasi altra bolletta.';
+
+  @override
+  String get planning_guideHomeBills_tip1 => 'Dai a ogni bolletta una scadenza, e ricevi un promemoria il giorno prima.';
+
+  @override
+  String get planning_guideHomeBills_tip2 => 'Tocca Dividi le spese nel menu del piano per condividere i costi, e puoi dividere ogni riga in parti uguali o per importo.';
+
+  @override
+  String get planning_guideHomeBills_tip3 => 'Puoi anche dividere una riga per percentuale.';
+
+  @override
+  String get planning_guideHomeBills_faq1Q => 'Una bolletta si ripete?';
+
+  @override
+  String get planning_guideHomeBills_faq1A => 'Sì, qui una bolletta con una scadenza si ripete ogni mese, e quando la paghi passa alla scadenza successiva.';
+
+  @override
+  String get planning_guideHomeBills_faq2Q => 'Una bolletta può ripetersi ogni 3 mesi o ogni anno?';
+
+  @override
+  String get planning_guideHomeBills_faq2A => 'Sì, apri la bolletta e scegline una sotto Si ripete.';
+
+  @override
+  String get planning_guideHomeBills_faq3Q => 'Ho segnato una bolletta come pagata per errore, posso annullare?';
+
+  @override
+  String get planning_guideHomeBills_faq3A => 'Sì, scorrila di nuovo verso sinistra poco dopo per segnarla come non pagata.';
+
+  @override
+  String get planning_guideHomeBills_faq4Q => 'Riceverò un promemoria?';
+
+  @override
+  String get planning_guideHomeBills_faq4A => 'Sì, arriva la mattina del giorno prima della scadenza di una bolletta.';
+
+  @override
+  String get planning_guideHomeBills_faq5Q => 'Che cos\'è una ricarica?';
+
+  @override
+  String get planning_guideHomeBills_faq5A => 'Una ricarica serve per cose che paghi in anticipo, come la luce o i dati, quindi non ha una scadenza, e la scorri verso sinistra per ricaricarla e poi dici quanto e chi ha pagato.';
+
+  @override
+  String get planning_guideHomeBills_faq6Q => 'Dove posso tenere il numero del proprietario di casa o di un idraulico?';
+
+  @override
+  String get planning_guideHomeBills_faq6A => 'Aggiungili a Useful numbers nel tuo piano per la casa e le bollette, e tu o il tuo partner potete poi chiamarli o scrivere loro con un tocco.';
+
+  @override
+  String get planning_guideNotes_title => 'Note';
+
+  @override
+  String get planning_guideNotes_heading => 'Come funzionano le tue note';
+
+  @override
+  String get planning_guideNotes_blocksTitle => 'I blocchi della tua nota';
+
+  @override
+  String get planning_guideNotes_note => 'Una pagina bianca su cui scrivere, con spazio per aggiungere altro quando serve.';
+
+  @override
+  String get planning_guideNotes_about => 'Note è una pagina bianca che condividete, dove scrivi quello che vuoi e aggiungi blocchi quando servono.';
+
+  @override
+  String get planning_guideNotes_step1 => 'Tocca + per iniziare una nuova nota.';
+
+  @override
+  String get planning_guideNotes_step2 => 'Scrivi direttamente nella pagina.';
+
+  @override
+  String get planning_guideNotes_step3 => 'Tocca Home per aggiungere titoli, colori ed elenchi.';
+
+  @override
+  String get planning_guideNotes_step4 => 'Tocca Inserisci per aggiungere una checklist, una tabella, una data e altro, e si inserisce dove si trova il cursore.';
+
+  @override
+  String get planning_guideNotes_tip1 => 'Aggiungi blocchi solo quando ti servono, perché una pagina bianca va benissimo.';
+
+  @override
+  String get planning_guideNotes_tip2 => 'Anche il tuo partner può aggiungere cose alle tue note.';
+
+  @override
+  String get planning_guideNotes_faq1Q => 'Il mio partner può cambiare la mia nota?';
+
+  @override
+  String get planning_guideNotes_faq1A => 'Sì, le note sono condivise, quindi il tuo partner può aggiungere, cambiare o eliminare cose.';
+
+  @override
+  String get planning_guideNotes_faq2Q => 'Posso aggiungere una checklist o una foto?';
+
+  @override
+  String get planning_guideNotes_faq2A => 'Sì, tocca Inserisci e poi Checklist o Foto.';
+
+  @override
+  String get planning_guideNotes_faq3Q => 'Quante foto può contenere un blocco Foto?';
+
+  @override
+  String get planning_guideNotes_faq3A => 'Può contenerne fino a 10.';
+
+  @override
+  String get planning_guideNotes_faq4Q => 'Ho eliminato una nota per errore, posso recuperarla?';
+
+  @override
+  String get planning_guideNotes_faq4A => 'Sì, tocca Annulla subito dopo averla scorsa via.';
+
+  @override
+  String get planning_guideTodos_title => 'Cose da fare';
+
+  @override
+  String get planning_guideTodos_heading => 'Come funzionano le tue cose da fare';
+
+  @override
+  String get planning_guideTodos_blocksTitle => 'I blocchi della tua lista di cose da fare';
+
+  @override
+  String get planning_guideTodos_note => 'Una breve lista di cose da fare questa settimana.';
+
+  @override
+  String get planning_guideTodos_about => 'Cose da fare è una breve lista di cose da fare, e i suoi elementi compaiono anche nell\'elenco Cose da fare nella pagina Pianificazione.';
+
+  @override
+  String get planning_guideTodos_step1 => 'Quando crei una lista di cose da fare, parte con da 3 a 5 cose da fare scelte in base alle tue risposte in Su di noi.';
+
+  @override
+  String get planning_guideTodos_step2 => 'Tocca un elemento per dargli una scadenza o per dire a chi tocca.';
+
+  @override
+  String get planning_guideTodos_step3 => 'Puoi anche dargli un promemoria o una ripetizione.';
+
+  @override
+  String get planning_guideTodos_step4 => 'Spunta un elemento quando è fatto, e scorrilo verso destra per rimuoverlo.';
+
+  @override
+  String get planning_guideTodos_step5 => 'Nella pagina Pianificazione, tocca Vedi tutti su Cose da fare per vedere ogni cosa da fare.';
+
+  @override
+  String get planning_guideTodos_tip1 => 'Di\' a chi tocca un elemento, e solo quella persona riceve il suo promemoria.';
+
+  @override
+  String get planning_guideTodos_tip2 => 'Rimuovi le cose da fare iniziali che non fanno per te scorrendole verso destra.';
+
+  @override
+  String get planning_guideTodos_faq1Q => 'Dove vedo tutte le mie cose da fare?';
+
+  @override
+  String get planning_guideTodos_faq1A => 'Nella pagina Pianificazione, tocca Vedi tutti su Cose da fare, che elenca gli elementi aperti con una scadenza o con qualcuno a cui toccano, e lì compaiono anche le bollette con una scadenza.';
+
+  @override
+  String get planning_guideTodos_faq2Q => 'Un elemento della mia lista di cose da fare ha bisogno di una data per comparire lì?';
+
+  @override
+  String get planning_guideTodos_faq2A => 'No, ogni elemento aperto di una lista di cose da fare compare nell\'elenco.';
+
+  @override
+  String get planning_guideTodos_faq3Q => 'Quando arrivano i promemoria?';
+
+  @override
+  String get planning_guideTodos_faq3A => 'Arrivano la mattina in cui una cosa da fare scade, e li riceve la persona a cui tocca, ma se non tocca a nessuno, li ricevete entrambi.';
+
+  @override
+  String get planning_guideTodos_faq4Q => 'Mi viene ricordato di nuovo se è scaduto?';
+
+  @override
+  String get planning_guideTodos_faq4A => 'Una volta, perché una cosa da fare scaduta riceve un altro promemoria entro una settimana, e dopo non viene più ricordata.';
+
+  @override
+  String get planning_guideTodos_faq5Q => 'E se nessuno ha preso un elemento?';
+
+  @override
+  String get planning_guideTodos_faq5A => 'Se scade entro una settimana, compare sotto Aspetta te nella scheda Calendario.';
+
+  @override
+  String get planning_guideTodos_faq6Q => 'Posso disattivare i promemoria?';
+
+  @override
+  String get planning_guideTodos_faq6A => 'Sì, vai in Impostazioni, poi in Notifiche, e disattiva Promemoria delle cose da fare.';
+
+  @override
+  String get planning_guideTrips_title => 'Viaggi';
+
+  @override
+  String get planning_guideTrips_heading => 'Come funziona pianificare un viaggio';
+
+  @override
+  String get planning_guideTrips_blocksTitle => 'I blocchi del tuo piano di viaggio';
+
+  @override
+  String get planning_guideTrips_note => 'Pianifica un viaggio con le sue date, i luoghi, i costi e che cosa mettere in valigia.';
+
+  @override
+  String get planning_guideTrips_about => 'Viaggi tiene tutto ciò che riguarda un viaggio in un unico piano, comprese le date, i luoghi, i costi e la lista per la valigia.';
+
+  @override
+  String get planning_guideTrips_step1 => 'Quando crei un piano di viaggio, ti viene chiesto se conoscete le date, e puoi anche dire dove andate.';
+
+  @override
+  String get planning_guideTrips_step2 => 'Dopo aver creato il piano di viaggio, aggiungi foto a Cover così compaiono in alto.';
+
+  @override
+  String get planning_guideTrips_step3 => 'Se non hai ancora le date, tocca Proponi delle date in Pick dates, e poi tocca Va bene per me su quelle che puoi fare.';
+
+  @override
+  String get planning_guideTrips_step4 => 'Aggiungi quanto costa il viaggio a Spese, che parte con Flights e Stay.';
+
+  @override
+  String get planning_guideTrips_step5 => 'Pianifica ogni giorno in Itinerary, e spunta la lista Packing prima di partire.';
+
+  @override
+  String get planning_guideTrips_tip1 => 'Quando il viaggio ha le sue date, Itinerary mostra ogni giorno del viaggio.';
+
+  @override
+  String get planning_guideTrips_tip2 => 'Tocca Aggiungi a questo giorno per aggiungere un programma a quel giorno.';
+
+  @override
+  String get planning_guideTrips_tip3 => 'Aggiungi il tuo hotel, il tuo autista o la tua guida a Trip contacts, così tu o il tuo partner potete chiamarli o scrivere loro dal piano di viaggio con un tocco.';
+
+  @override
+  String get planning_guideTrips_faq1Q => 'E se non conosco ancora le date?';
+
+  @override
+  String get planning_guideTrips_faq1A => 'Tocca Non ancora, e il tuo piano di viaggio tiene Pick dates così potrai scegliere le date più tardi.';
+
+  @override
+  String get planning_guideTrips_faq2Q => 'Perché non c\'è Pick dates?';
+
+  @override
+  String get planning_guideTrips_faq2A => 'Hai indicato le date quando hai creato il piano di viaggio, quindi sono in Dates e non c\'è niente da scegliere.';
+
+  @override
+  String get planning_guideTrips_faq3Q => 'Anche il mio partner può scegliere le date?';
+
+  @override
+  String get planning_guideTrips_faq3A => 'Sì, ognuno di voi tocca Va bene per me sulle date che può fare, e quando scegliete la stessa, tocca Conferma e diventa la data del vostro piano di viaggio.';
+
+  @override
+  String get planning_guideTrips_faq4Q => 'L\'itinerario raggruppa le cose per giorno?';
+
+  @override
+  String get planning_guideTrips_faq4A => 'Sì, le righe stanno sotto il loro giorno e quelle senza giorno stanno in fondo, e quando il viaggio ha le sue date compaiono anche i giorni vuoti, per viaggi fino a 31 giorni.';
+
+  @override
+  String get planning_guideTrips_faq5Q => 'Il mio viaggio compare sul calendario e sulla mappa?';
+
+  @override
+  String get planning_guideTrips_faq5A => 'Sì, le date del viaggio compaiono nella scheda Calendario, e un viaggio con una Destination compare come segnaposto nella scheda Mappa.';
+
+  @override
+  String get planning_guideTrips_faq6Q => 'Le mie foto mantengono la posizione?';
+
+  @override
+  String get planning_guideTrips_faq6A => 'No, i dati sulla posizione vengono rimossi prima che le foto vengano salvate.';
+
+  @override
+  String get planning_guideWishlist_title => 'Lista dei desideri';
+
+  @override
+  String get planning_guideWishlist_heading => 'Come funziona la tua lista dei desideri';
+
+  @override
+  String get planning_guideWishlist_blocksTitle => 'I blocchi della tua lista dei desideri';
+
+  @override
+  String get planning_guideWishlist_note => 'Condividi ciò che ameresti, così i regali sono facili da scegliere.';
+
+  @override
+  String get planning_guideWishlist_about => 'Lista dei desideri è un posto per le cose che ameresti avere e per le idee regalo per il tuo partner.';
+
+  @override
+  String get planning_guideWishlist_step1 => 'Quando crei una lista dei desideri, ti viene chiesto il tuo budget per i regali.';
+
+  @override
+  String get planning_guideWishlist_step2 => 'Tocca Aggiungi un desiderio e dagli un nome, e aggiungi un link, un prezzo o delle note se vuoi.';
+
+  @override
+  String get planning_guideWishlist_step3 => 'Quando pensi di comprare uno dei desideri del tuo partner, tocca Lo prendo io, e il tuo partner non lo vedrà.';
+
+  @override
+  String get planning_guideWishlist_step4 => 'Tieni le idee regalo per il tuo partner con Aggiungi un\'idea, che puoi vedere solo tu.';
+
+  @override
+  String get planning_guideWishlist_step5 => 'Se hai comprato uno dei tuoi desideri, tocca Ce l\'ho.';
+
+  @override
+  String get planning_guideWishlist_tip1 => 'Aggiungi un link a un desiderio, e può mostrare un\'immagine dell\'articolo.';
+
+  @override
+  String get planning_guideWishlist_tip2 => 'Attiva Il più desiderato per i desideri che vuoi di più, e mostrano una stella.';
+
+  @override
+  String get planning_guideWishlist_faq1Q => 'Il mio partner saprà che sto facendo un regalo?';
+
+  @override
+  String get planning_guideWishlist_faq1A => 'No, il tuo partner non vede che qualcuno lo sta prendendo.';
+
+  @override
+  String get planning_guideWishlist_faq2Q => 'Come fa il mio partner a sapere che l\'ho regalato?';
+
+  @override
+  String get planning_guideWishlist_faq2A => 'Apri il menu del desiderio e tocca Segna come regalato, e il tuo partner lo vede come Ricevuto.';
+
+  @override
+  String get planning_guideWishlist_faq3Q => 'E se il mio partner rimuove un desiderio che stavo per prendere?';
+
+  @override
+  String get planning_guideWishlist_faq3A => 'Passa tra le tue Idee, e vedi anche una breve nota in proposito.';
+
+  @override
+  String get planning_guideWishlist_faq4Q => 'Il mio partner può vedere le mie Idee?';
+
+  @override
+  String get planning_guideWishlist_faq4A => 'No, solo tu puoi vederle.';
+
+  @override
+  String get planning_guideWishlist_faq5Q => 'Ho comprato un mio desiderio, che cosa faccio?';
+
+  @override
+  String get planning_guideWishlist_faq5A => 'Tocca Ce l\'ho, e va in fondo, segnato come Preso, così il tuo partner vede che l\'hai preso e nessuno lo compra due volte, e se cambi idea, tocca Non ancora nel menu del desiderio.';
+
+  @override
+  String get planning_guideWishlist_faq6Q => 'Che cos\'è Nostri: da sistemare?';
+
+  @override
+  String get planning_guideWishlist_faq6A => 'Lì stanno i desideri che non appartengono ancora a nessuno, e puoi spostare ognuno in I miei desideri o nei desideri del tuo partner.';
+
+  @override
+  String planning_progressStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passaggi',
+      one: '$count passaggio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_progressPaceFirstStepLead => 'Spunta un primo passaggio';
+
+  @override
+  String get planning_progressPaceFirstAmountLead => 'Aggiungi un primo importo';
+
+  @override
+  String get planning_progressPaceFirstRest => 'per vedere il tuo ritmo';
+
+  @override
+  String get planning_progressPaceOverdueLead => 'La data è passata';
+
+  @override
+  String get planning_progressPaceOverdueRest => 'scegline una nuova quando vuoi';
+
+  @override
+  String get planning_progressPaceTodayLead => 'La data è oggi';
+
+  @override
+  String planning_progressPaceTodayRest(String amount) {
+    return 'mancano $amount';
+  }
+
+  @override
+  String get planning_progressPaceOnTrackLead => 'In linea';
+
+  @override
+  String planning_progressPaceOnTrackRest(String date) {
+    return 'per il $date';
+  }
+
+  @override
+  String get planning_progressPaceAheadLead => 'In anticipo sul ritmo';
+
+  @override
+  String planning_progressPaceAheadRest(String date) {
+    return 'finito entro il $date a questo ritmo';
+  }
+
+  @override
+  String get planning_progressPaceBehindLead => 'Un po\' indietro';
+
+  @override
+  String planning_progressPaceBehindDayRest(String amount) {
+    return 'circa $amount al giorno ti porterebbero al traguardo';
+  }
+
+  @override
+  String planning_progressPaceBehindWeekRest(String amount) {
+    return 'circa $amount a settimana ti porterebbero al traguardo';
+  }
+
+  @override
+  String get planning_progressKindMoneyTitle => 'Raggiungi un importo';
+
+  @override
+  String get planning_progressKindMoneySubtitle => 'Aggiungi denaro verso un obiettivo';
+
+  @override
+  String get planning_progressKindCountTitle => 'Raggiungi un numero';
+
+  @override
+  String get planning_progressKindCountSubtitle => 'Allenamenti, libri, tutto ciò che conti';
+
+  @override
+  String get planning_progressKindChecklistTitle => 'Completa i passaggi';
+
+  @override
+  String get planning_progressKindChecklistSubtitle => 'Si riempie man mano che spunti la checklist di questo piano';
+
+  @override
+  String get planning_progressKindHabitTitle => 'Crea un\'abitudine';
+
+  @override
+  String get planning_progressKindHabitSubtitle => 'Qualche volta a settimana, da zero ogni lunedì';
+
+  @override
+  String get planning_progressKindPickerTitle => 'Che tipo di obiettivo?';
+
+  @override
+  String get planning_progressTimesAWeek => 'Volte a settimana';
+
+  @override
+  String get planning_progressPartnerChangedProgress => 'Il tuo partner ha appena modificato il progresso. Mostriamo il suo.';
+
+  @override
+  String get planning_progressPartnerChangedTarget => 'Il tuo partner ha appena modificato l\'obiettivo. Mostriamo il suo.';
+
+  @override
+  String get planning_progressKindCantHold => 'Quel tipo non può contenere ciò che è già stato aggiunto.';
+
+  @override
+  String get planning_progressWhoYou => 'Tu';
+
+  @override
+  String get planning_progressWhoSomeone => 'Qualcuno';
+
+  @override
+  String get planning_progressToday => 'Oggi';
+
+  @override
+  String get planning_progressYesterday => 'Ieri';
+
+  @override
+  String get planning_progressAddTitle => 'Aggiungi all\'obiettivo';
+
+  @override
+  String get planning_progressAmount => 'Importo';
+
+  @override
+  String get planning_progressAdd => 'Aggiungi';
+
+  @override
+  String get planning_progressDeductTitle => 'Detrai dall\'obiettivo';
+
+  @override
+  String get planning_progressDeduct => 'Detrai';
+
+  @override
+  String get planning_progressDeductNoteHint => 'Per cosa era';
+
+  @override
+  String get planning_progressNoteHintDefault => 'Soldi del compleanno';
+
+  @override
+  String get planning_progressNoteLabel => 'Nota (facoltativa)';
+
+  @override
+  String planning_progressInGoal(String amount) {
+    return '$amount in questo obiettivo';
+  }
+
+  @override
+  String get planning_progressChangeTargetTitle => 'Cambia il traguardo';
+
+  @override
+  String get planning_progressSetTargetTitle => 'Imposta il traguardo';
+
+  @override
+  String get planning_progressTargetLabel => 'Traguardo';
+
+  @override
+  String get planning_progressTrackTitle => 'Segui';
+
+  @override
+  String get planning_progressChecklistDefault => 'Checklist';
+
+  @override
+  String get planning_progressNoStepsYet => 'Ancora nessun passaggio';
+
+  @override
+  String get planning_progressRemoved => 'Rimosso';
+
+  @override
+  String get planning_progressCountedAlready => 'Già conteggiato per quel giorno';
+
+  @override
+  String planning_progressCountedAlreadyBy(String name) {
+    return '$name ha già conteggiato quel giorno';
+  }
+
+  @override
+  String get planning_progressWhichDay => 'Quale giorno?';
+
+  @override
+  String get planning_progressAlreadyCounted => 'Già conteggiato';
+
+  @override
+  String planning_progressThisWeek(int count) {
+    return '$count questa settimana';
+  }
+
+  @override
+  String planning_progressThisWeekOf(int count, int per) {
+    return '$count su $per questa settimana';
+  }
+
+  @override
+  String get planning_progressThisWeekSuffix => 'questa settimana';
+
+  @override
+  String planning_progressThisWeekOfSuffix(int per) {
+    return 'su $per questa settimana';
+  }
+
+  @override
+  String get planning_progressWeekDone => 'Questa settimana è fatta';
+
+  @override
+  String get planning_progressCountedToday => 'Conteggiato oggi';
+
+  @override
+  String get planning_progressDidItToday => 'Fatto oggi';
+
+  @override
+  String get planning_progressAnotherDay => 'Un altro giorno';
+
+  @override
+  String get planning_progressLatest60 => 'Mostriamo gli ultimi 60';
+
+  @override
+  String get planning_progressRowCounted => 'Conteggiato';
+
+  @override
+  String get planning_progressRowDeducted => 'Detratto';
+
+  @override
+  String get planning_progressRowAdded => 'Aggiunto';
+
+  @override
+  String planning_progressSemCounted(String who, String when) {
+    return 'Conteggiato, aggiunto da $who, $when';
+  }
+
+  @override
+  String planning_progressSemDeducted(String amount, String who, String when) {
+    return '$amount detratti da $who, $when';
+  }
+
+  @override
+  String planning_progressSemAdded(String amount, String who, String when) {
+    return '$amount, aggiunti da $who, $when';
+  }
+
+  @override
+  String get planning_progressAddStepsPrompt => 'Aggiungi passaggi a una checklist in questo piano';
+
+  @override
+  String planning_progressStepsDone(int done, int total) {
+    return '$done di $total fatti';
+  }
+
+  @override
+  String planning_progressSoFar(String amount) {
+    return '$amount finora';
+  }
+
+  @override
+  String get planning_progressSoFarSuffix => 'finora';
+
+  @override
+  String planning_progressAmountOf(String current, String target) {
+    return '$current su $target';
+  }
+
+  @override
+  String planning_progressSemSummary(String summary, int percent) {
+    return '$summary, $percent percento';
+  }
+
+  @override
+  String get planning_progressDefaultTitle => 'Progresso';
+
+  @override
+  String get planning_progressReached => 'Raggiunto 🎉';
+
+  @override
+  String planning_progressFollowsTitle(String name) {
+    return 'Segue la tua checklist $name';
+  }
+
+  @override
+  String planning_progressFollowsBody(String name) {
+    return 'Ogni elemento che spunti in $name conta come un passaggio verso questo obiettivo.';
+  }
+
+  @override
+  String planning_progressFollowsBodyChoose(String name) {
+    return 'Ogni elemento che spunti in $name conta come un passaggio verso questo obiettivo. Tocca per seguire un\'altra checklist.';
+  }
+
+  @override
+  String planning_progressFollowsSem(String title, String body) {
+    return '$title. $body';
+  }
+
+  @override
+  String get planning_progressSetTarget => 'Imposta il traguardo';
+
+  @override
+  String get planning_progressChangeTarget => 'Cambia il traguardo';
+
+  @override
+  String planning_progressDaySemCounted(String weekday) {
+    return '$weekday, conteggiato';
+  }
+
+  @override
+  String planning_progressDaySemNotYet(String weekday) {
+    return '$weekday, non ancora';
+  }
+
+  @override
+  String get planning_progressOverTime => 'Progresso nel tempo';
+
+  @override
+  String get planning_progressCheckinTitle => 'Come sta andando?';
+
+  @override
+  String get planning_progressCheckinBody => 'Aggiungi una riga per questa settimana';
+
+  @override
+  String get planning_progressCheckinNotThisWeek => 'Non questa settimana';
+
+  @override
+  String get planning_progressStoryTitle => 'Com\'è andata finora';
+
+  @override
+  String planning_progressWeekOf(String date) {
+    return 'Settimana del $date';
+  }
+
+  @override
+  String get planning_progressShowAll => 'Mostra tutti';
+
+  @override
+  String get planning_guideSectionAbout => 'A cosa serve';
+
+  @override
+  String get planning_guideSectionSteps => 'Come si usa';
+
+  @override
+  String get planning_guideSectionTips => 'Suggerimenti';
+
+  @override
+  String planning_contactShareSent(String name, String chatName) {
+    return '$name è stato inviato a $chatName.';
+  }
+
+  @override
+  String get planning_contactShareContactFailed => 'La tua chat non è disponibile in questo momento, quindi il contatto non è stato inviato.';
+
+  @override
+  String get planning_contactSharePlanFailed => 'La tua chat non è disponibile in questo momento, quindi il piano non è stato inviato.';
+
+  @override
+  String get planning_contactShareSendInChat => 'Invia in chat';
+
+  @override
+  String get planning_uiItemChanged => 'Il tuo partner ha appena modificato questo elemento. Mostriamo il suo.';
+
+  @override
+  String get planning_uiSummaryStart => 'Iniziate a pianificare insieme';
+
+  @override
+  String planning_uiSummaryOverdue(String title) {
+    return '$title era in scadenza';
+  }
+
+  @override
+  String planning_uiSummaryOverdueOn(String title, String date) {
+    return '$title era in scadenza il $date';
+  }
+
+  @override
+  String get planning_uiPickDate => 'Scegli una data';
+
+  @override
+  String get planning_uiCouldNotLoad => 'Impossibile caricare questa schermata';
+
+  @override
+  String get planning_uiClosed => 'La pianificazione è chiusa';
+
+  @override
+  String get planning_uiNewFromPartner => 'Novità dal tuo partner';
+
+  @override
+  String get planning_uiUrlHint => 'Inserisci un indirizzo web, come airbnb.com/rooms/1';
+
+  @override
+  String get planning_uiMemberPartner => 'Partner';
+
+  @override
+  String get planning_uiMemberSomeone => 'Qualcuno';
+
+  @override
+  String get planning_uiUnavailable => 'Pianificazione non disponibile.';
+
+  @override
+  String planning_tableRowTitle(int n) {
+    return 'Riga $n';
+  }
+
+  @override
+  String get planning_tablePartnerChangedRow => 'Il tuo partner ha appena modificato questa riga. Mostriamo la sua.';
+
+  @override
+  String get planning_tableRowRemoved => 'Riga rimossa';
+
+  @override
+  String get planning_tableUndo => 'Annulla';
+
+  @override
+  String get planning_tableAddContactTitle => 'Aggiungi un contatto';
+
+  @override
+  String get planning_tableAddContactSave => 'Aggiungi';
+
+  @override
+  String get planning_tableEditContact => 'Modifica il contatto';
+
+  @override
+  String get planning_tableRemoveContactFromRow => 'Rimuovi da questa riga';
+
+  @override
+  String planning_tableContactRemovedSnack(String name) {
+    return '$name rimosso da questa riga';
+  }
+
+  @override
+  String planning_tableAddContactTooltip(String column) {
+    return 'Aggiungi un contatto a $column';
+  }
+
+  @override
+  String get planning_tableYes => 'Sì';
+
+  @override
+  String get planning_tableNo => 'No';
+
+  @override
+  String get planning_tableAddToDay => 'Aggiungi a questo giorno';
+
+  @override
+  String get planning_tableTotal => 'Totale';
+
+  @override
+  String planning_tableFilterChipSemantics(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe',
+      one: '1 riga',
+    );
+    return '$label, $_temp0, filtro';
+  }
+
+  @override
+  String get planning_tableDefaultTitle => 'Tabella';
+
+  @override
+  String get planning_tableEditColumnsTooltip => 'Modifica le colonne';
+
+  @override
+  String get planning_tableSearchRows => 'Cerca righe';
+
+  @override
+  String get planning_tableNoRowsMatch => 'Nessuna riga corrisponde';
+
+  @override
+  String planning_tableShowMore(int shown, int total) {
+    return 'Mostra altre $shown di $total';
+  }
+
+  @override
+  String get planning_tableTotalsForAllRows => 'I totali valgono per tutte le righe';
+
+  @override
+  String planning_tableTotalOfAll(String amount) {
+    return 'Totale complessivo: $amount';
+  }
+
+  @override
+  String get planning_tableAddRow => 'Aggiungi riga';
+
+  @override
+  String get planning_tableEnterNumber => 'Inserisci un numero';
+
+  @override
+  String get planning_tableEnterAmount => 'Inserisci un importo come 500';
+
+  @override
+  String get planning_tableNoAnswer => 'Nessuna risposta';
+
+  @override
+  String get planning_tableNoDate => 'Nessuna data';
+
+  @override
+  String planning_tableClearField(String column) {
+    return 'Cancella $column';
+  }
+
+  @override
+  String get planning_tableMe => 'Io';
+
+  @override
+  String get planning_tablePartner => 'Partner';
+
+  @override
+  String planning_tableRemovedOption(String option) {
+    return '$option (rimossa)';
+  }
+
+  @override
+  String planning_tableColumnN(int n) {
+    return 'Colonna $n';
+  }
+
+  @override
+  String get planning_tableGroupByDay => 'Raggruppa per giorno';
+
+  @override
+  String planning_tableOptionN(int n) {
+    return 'Opzione $n';
+  }
+
+  @override
+  String get planning_tableOptionInUse => 'In uso';
+
+  @override
+  String get planning_tableRemoveOption => 'Rimuovi l\'opzione';
+
+  @override
+  String get planning_tableAddOption => 'Aggiungi un\'opzione';
+
+  @override
+  String get planning_tableTypeText => 'Testo';
+
+  @override
+  String get planning_tableTypeNumber => 'Numero';
+
+  @override
+  String get planning_tableTypeMoney => 'Denaro';
+
+  @override
+  String get planning_tableTypeDate => 'Data';
+
+  @override
+  String get planning_tableTypeYesNo => 'Sì / no';
+
+  @override
+  String get planning_tableTypePerson => 'Persona';
+
+  @override
+  String get planning_tableTypeChoice => 'Scelta';
+
+  @override
+  String get planning_tableTypeContact => 'Contatto';
+
+  @override
+  String get planning_tableOptionsNameEvery => 'Dai un nome a ogni opzione in uso';
+
+  @override
+  String get planning_tableOptionsAddOne => 'Aggiungi almeno un\'opzione';
+
+  @override
+  String get planning_tableOptionsDiffer => 'Le opzioni devono essere diverse';
+
+  @override
+  String get planning_tableNameColumn => 'Dai un nome a questa colonna';
+
+  @override
+  String get planning_tableRemoveColumn => 'Rimuovi la colonna';
+
+  @override
+  String planning_tableMaxContactColumns(int max) {
+    return 'Una tabella può avere fino a $max colonne Contatto.';
+  }
+
+  @override
+  String get planning_tableAddColumn => 'Aggiungi colonna';
+
+  @override
+  String get planning_infoMemoriesNote => 'Tieni qui i momenti di questo appuntamento: le foto e i video che avete fatto insieme. Li avete già condivisi online? Aggiungi il link. Puoi ritrovare questo appuntamento anche nel calendario e sulla mappa.';
+
+  @override
+  String get planning_infoIdeaLinkNote => 'Hai visto online un appuntamento come questo? Aggiungi il link al post, al video o alla foto che ti ha dato l\'idea, così potete rivederla entrambi mentre pianificate.';
+
+  @override
+  String get planning_notesReadMore => 'Leggi di più';
+
+  @override
+  String planning_notesReadMoreSemantics(String title) {
+    return 'Leggi di più: $title';
+  }
+
+  @override
+  String get planning_metaHandBackTitle => 'Restituiscilo';
+
+  @override
+  String get planning_metaHandBackLabel => 'Una nota (facoltativa)';
+
+  @override
+  String get planning_metaHandBackHint => 'Settimana piena';
+
+  @override
+  String planning_metaDue(String date) {
+    return 'Scade il $date';
+  }
+
+  @override
+  String planning_metaRepeatsTurnsSemantics(String turn) {
+    return 'Si ripete, a turno, $turn';
+  }
+
+  @override
+  String get planning_metaRepeats => 'Si ripete';
+
+  @override
+  String get planning_metaHasNotes => 'Ha delle note';
+
+  @override
+  String planning_metaContactSemantics(String name) {
+    return 'Contatto: $name';
+  }
+
+  @override
+  String planning_metaStepsDoneSemantics(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done di $total passaggi fatti',
+      one: '$done di $total passaggio fatto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_metaTickedThis(String name) {
+    return '$name l\'ha spuntato';
+  }
+
+  @override
+  String planning_metaSentHeart(String name) {
+    return '$name ha mandato un cuore';
+  }
+
+  @override
+  String planning_metaAsked(String name) {
+    return 'Chiesto a $name';
+  }
+
+  @override
+  String planning_metaHandedBack(String name) {
+    return '$name l\'ha restituito';
+  }
+
+  @override
+  String planning_metaHandedBackNote(String name, String note) {
+    return '$name l\'ha restituito: $note';
+  }
+
+  @override
+  String planning_metaAskedYou(String name) {
+    return '$name te l\'ha chiesto';
+  }
+
+  @override
+  String get planning_metaHandBack => 'Restituisci';
+
+  @override
+  String get planning_metaHeartSent => 'Cuore inviato';
+
+  @override
+  String get planning_metaSendHeart => 'Manda un cuore';
+
+  @override
+  String get planning_recentPinned => 'Fissato';
+
+  @override
+  String get planning_recentTitle => 'Recenti';
+
+  @override
+  String get planning_recentSeeAll => 'Vedi tutti';
+
+  @override
+  String get planning_searchHint => 'Cerca nei tuoi piani';
+
+  @override
+  String get planning_searchPromptTitle => 'Cerca nel tuo diario di coppia';
+
+  @override
+  String get planning_searchPromptSubtitle => 'Trova parole nei tuoi piani: titoli, note ed elementi degli elenchi. Serve una connessione.';
+
+  @override
+  String get planning_searchFailedSubtitle => 'I tuoi piani sono ancora qui quando cancelli la ricerca.';
+
+  @override
+  String get planning_snoozeTitle => 'Ricordamelo ancora';
+
+  @override
+  String get planning_snoozeNotNow => 'Non ora';
+
+  @override
+  String get planning_snoozeInHour => 'Tra 1 ora';
+
+  @override
+  String get planning_snoozeTomorrow => 'Domani mattina';
+
+  @override
+  String planning_spendSemantics(String currency) {
+    return 'Ripartizione delle spese in $currency';
+  }
+
+  @override
+  String get planning_spendPaid => 'Pagato';
+
+  @override
+  String get planning_spendUnpaid => 'Non ancora pagato';
+
+  @override
+  String get planning_spendCounted => 'Conteggiato';
+
+  @override
+  String get planning_spendLeft => 'Rimasto nel budget';
+
+  @override
+  String get planning_guideAboutSubtitle => 'A cosa serve';
+
+  @override
+  String get planning_guideStepsTitle => 'Come si usa';
+
+  @override
+  String planning_guideBlocksTitle(String thing) {
+    return 'I blocchi del tuo $thing';
+  }
+
+  @override
+  String get planning_guideTipsTitle => 'Suggerimenti';
+
+  @override
+  String get planning_skeletonLoadingPlans => 'Caricamento dei piani';
+
+  @override
+  String get planning_coverRename => 'Rinomina';
+
+  @override
+  String get planning_coverRenameLabel => 'Titolo';
+
+  @override
+  String get planning_coverChangeKindHint => 'Cambia il tipo di evento';
+
+  @override
+  String get planning_coverKindPrompt => 'Che tipo di evento?';
+
+  @override
+  String get planning_entryPin => 'Fissa';
+
+  @override
+  String get planning_entryUnpin => 'Sblocca';
+
+  @override
+  String get planning_entryDelete => 'Elimina';
+
+  @override
+  String get planning_entrySendInChat => 'Invia in chat';
+
+  @override
+  String planning_entryDeleted(String title) {
+    return '$title eliminato';
+  }
+
+  @override
+  String get planning_entryUndo => 'Annulla';
+
+  @override
+  String get planning_ribbonHighlightNone => 'Nessuna evidenziazione';
+
+  @override
+  String get planning_ribbonTextColourDefault => 'Colore del testo predefinito';
+
+  @override
+  String planning_ribbonHighlightToken(String color) {
+    return 'Evidenziazione $color';
+  }
+
+  @override
+  String planning_ribbonTextToken(String color) {
+    return 'Testo $color';
+  }
+
+  @override
+  String get planning_ribbonColorYellow => 'giallo';
+
+  @override
+  String get planning_ribbonColorGreen => 'verde';
+
+  @override
+  String get planning_ribbonColorBlue => 'blu';
+
+  @override
+  String get planning_ribbonColorPink => 'rosa';
+
+  @override
+  String get planning_ribbonColorPurple => 'viola';
+
+  @override
+  String get planning_ribbonParagraphStyle => 'Stile del paragrafo';
+
+  @override
+  String get planning_ribbonNormalText => 'Testo normale';
+
+  @override
+  String planning_ribbonHeadingLevel(int level) {
+    return 'Titolo $level';
+  }
+
+  @override
+  String get planning_ribbonHeadingsOwnSize => 'I titoli hanno una dimensione propria. Scegli Testo normale in Titolo per cambiarla.';
+
+  @override
+  String get planning_ribbonTextSize => 'Dimensione del testo';
+
+  @override
+  String get planning_ribbonSizeSmall => 'Piccola';
+
+  @override
+  String get planning_ribbonSizeNormal => 'Normale';
+
+  @override
+  String get planning_ribbonSizeLarge => 'Grande';
+
+  @override
+  String get planning_ribbonSizeHuge => 'Enorme';
+
+  @override
+  String get planning_ribbonTapIntoText => 'Tocca il testo per formattarlo';
+
+  @override
+  String get planning_ribbonHeading => 'Titolo';
+
+  @override
+  String get planning_ribbonHighlight => 'Evidenzia';
+
+  @override
+  String get planning_ribbonTextColour => 'Colore del testo';
+
+  @override
+  String get planning_ribbonHome => 'Home';
+
+  @override
+  String get planning_ribbonInsert => 'Inserisci';
+
+  @override
+  String get planning_billAmountError => 'Inserisci un importo come 250';
+
+  @override
+  String get planning_billAmountLabel => 'Importo';
+
+  @override
+  String get planning_billAmountPaidBy => 'Pagato da';
+
+  @override
+  String get planning_billSpendYou => 'Tu';
+
+  @override
+  String get planning_billSpendMonth => 'Mese';
+
+  @override
+  String get planning_billSpendQuarter => 'Trimestre';
+
+  @override
+  String get planning_billSpendYear => 'Anno';
+
+  @override
+  String get planning_billSpendPrevious => 'Precedente';
+
+  @override
+  String get planning_billSpendNext => 'Successivo';
+
+  @override
+  String get planning_billSpendLoadError => 'Impossibile caricare le spese.';
+
+  @override
+  String get planning_billSpendLoading => 'Caricamento delle spese';
+
+  @override
+  String get planning_billSpendEmpty => 'Niente di pagato in questo periodo.';
+
+  @override
+  String get planning_billSpendTotal => 'Totale';
+
+  @override
+  String get planning_toolTrayText => 'Testo';
+
+  @override
+  String get planning_toolTrayChecklist => 'Checklist';
+
+  @override
+  String get planning_toolTrayDate => 'Data';
+
+  @override
+  String get planning_toolTrayTable => 'Tabella';
+
+  @override
+  String get planning_toolTrayPhotos => 'Foto';
+
+  @override
+  String get planning_toolTrayLink => 'Link';
+
+  @override
+  String get planning_toolTrayPlace => 'Luogo';
+
+  @override
+  String get planning_toolTrayExpenses => 'Spese';
+
+  @override
+  String get planning_toolTrayBudget => 'Budget';
+
+  @override
+  String get planning_toolTrayDatePoll => 'Sondaggio sulla data';
+
+  @override
+  String get planning_toolTrayCountdown => 'Conto alla rovescia';
+
+  @override
+  String get planning_toolTrayProgress => 'Progressi';
+
+  @override
+  String get planning_toolTrayDualClock => 'Doppio orologio';
+
+  @override
+  String get planning_toolTrayContacts => 'Contatti';
+
+  @override
+  String get planning_toolTrayWishlist => 'Lista dei desideri';
+
+  @override
+  String get planning_toolTrayPickList => 'Cuori privati';
+
+  @override
+  String get planning_toolTrayBlock => 'Blocco';
+
+  @override
+  String get planning_conflictTitle => 'Il tuo partner ha appena modificato questo elemento';
+
+  @override
+  String get planning_conflictTheirVersion => 'La sua versione:';
+
+  @override
+  String get planning_conflictYourVersion => 'La tua versione:';
+
+  @override
+  String get planning_conflictEmpty => '(vuoto)';
+
+  @override
+  String get planning_conflictKeepMine => 'Tieni la mia';
+
+  @override
+  String get planning_conflictUseTheirs => 'Usa la sua';
+
+  @override
+  String get planning_conflictCopyMine => 'Copia la mia, poi usa la sua';
+
+  @override
+  String get planning_dateBlockChanged => 'Il tuo partner ha appena modificato questa data. Mostriamo la sua.';
+
+  @override
+  String get planning_dateBlockSingle => 'Una singola data';
+
+  @override
+  String get planning_dateBlockRange => 'Una data di inizio e una di fine';
+
+  @override
+  String get planning_dateBlockRemove => 'Rimuovi la data';
+
+  @override
+  String get planning_dateBlockEditHint => 'Cambia o rimuovi la data';
+
+  @override
+  String get planning_dateBlockPick => 'Scegli una data';
+
+  @override
+  String get planning_datePollSuggest => 'Proponi delle date';
+
+  @override
+  String get planning_datePollRemoved => 'Date rimosse';
+
+  @override
+  String get planning_datePollEmpty => 'Proponi qualche data e votate quella che va bene.';
+
+  @override
+  String planning_datePollWorksFor(String name) {
+    return 'Va bene per $name';
+  }
+
+  @override
+  String get planning_datePollWorksForMe => 'Va bene per me';
+
+  @override
+  String get planning_dualClockWaiting => 'L\'ora del tuo partner compare qui quando condivide la sua posizione.';
+
+  @override
+  String get planning_dualClockYou => 'Tu';
+
+  @override
+  String get planning_dualClockThem => 'Partner';
+
+  @override
+  String get planning_doneShoppingTitle => 'Spesa finita';
+
+  @override
+  String get planning_doneShoppingTotalLabel => 'Quanto è costata';
+
+  @override
+  String get planning_doneShoppingTotalError => 'Scrivi il totale';
+
+  @override
+  String get planning_doneShoppingLog => 'Registrala come spesa condivisa';
+
+  @override
+  String get planning_doneShoppingGoesUnknown => 'Va in Casa e bollette, se ce l\'hai, oppure nelle spese di questo piano';
+
+  @override
+  String planning_doneShoppingGoesBills(String title) {
+    return 'Va in $title in Casa e bollette';
+  }
+
+  @override
+  String get planning_doneShoppingGoesPlan => 'Va nelle spese di questo piano';
+
+  @override
+  String get planning_goalFeelingGreat => 'Ottimo 😄';
+
+  @override
+  String get planning_goalFeelingGood => 'Bene 🙂';
+
+  @override
+  String get planning_goalFeelingOkay => 'Così così 😐';
+
+  @override
+  String get planning_goalFeelingHard => 'Dura 😕';
+
+  @override
+  String get planning_goalCheckinTitle => 'Come sta andando?';
+
+  @override
+  String get planning_goalCheckinLabel => 'Questa settimana';
+
+  @override
+  String get planning_goalCheckinHint => 'Una riga su questa settimana';
+
+  @override
+  String get planning_goalCheckinDelete => 'Elimina';
+
+  @override
+  String planning_goalReachedWinTitle(String title) {
+    return 'Ce l\'abbiamo fatta: $title';
+  }
+
+  @override
+  String get planning_goalReachedTitle => 'Obiettivo raggiunto';
+
+  @override
+  String planning_goalReachedBody(String couple, String title) {
+    return '$couple ha raggiunto \"$title\"';
+  }
+
+  @override
+  String get planning_goalReachedShare => 'Condividi una vittoria';
+
+  @override
+  String get planning_goalReachedClose => 'Chiudi';
+
+  @override
+  String get planning_placeBlockChoose => 'Scegli un luogo';
+
+  @override
+  String get planning_placeBlockChange => 'Cambia luogo';
+
+  @override
+  String get planning_placeBlockOpenMaps => 'Apri in Mappe';
+
+  @override
+  String get planning_placeBlockSearchUnavailable => 'La ricerca non è disponibile in questo momento. Puoi comunque salvare il nome.';
+
+  @override
+  String planning_placeBlockUseTyped(String typed) {
+    return 'Usa \"$typed\"';
+  }
+
+  @override
+  String get planning_placeBlockNoPin => 'Senza segnaposto sulla mappa';
+
+  @override
+  String get planning_categoryEditorEdit => 'Modifica la categoria';
+
+  @override
+  String get planning_categoryEditorName => 'Nome';
+
+  @override
+  String get planning_categoryEditorNameHint => 'Trasloco';
+
+  @override
+  String get planning_categoryEditorIconHeading => 'Icona';
+
+  @override
+  String planning_categoryEditorIconLabel(String name) {
+    return 'Icona $name';
+  }
+
+  @override
+  String get planning_categoryEditorColourHeading => 'Colore';
+
+  @override
+  String planning_categoryEditorColourLabel(String name) {
+    return 'Colore $name';
+  }
+
+  @override
+  String get planning_startPlanTitle => 'Inizia un piano';
+
+  @override
+  String get planning_startPlanIntro => 'Che tipo di piano? Si apre in Pianificazione, pronto per elenchi, un budget e un conto alla rovescia.';
+
+  @override
+  String get planning_startPlanLoadError => 'Impossibile caricare i tuoi piani.';
+
+  @override
+  String planning_categoryTilePlans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count piani',
+      one: '$count piano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_categoryTileMore(String name) {
+    return 'Altro per $name';
+  }
+
+  @override
+  String get planning_categoryTileOpen => 'Apri';
+
+  @override
+  String get planning_categoryTileMoveUp => 'Sposta su';
+
+  @override
+  String get planning_categoryTileMoveDown => 'Sposta giù';
+
+  @override
+  String get planning_categoryTileHide => 'Nascondi';
+
+  @override
+  String get planning_categoryTileShow => 'Mostra di nuovo';
+
+  @override
+  String get planning_contactFieldAdd => 'Aggiungi un contatto';
+
+  @override
+  String get planning_contactFieldEdit => 'Modifica il contatto';
+
+  @override
+  String get planning_contactFieldAddSave => 'Aggiungi';
+
+  @override
+  String get planning_contactFieldNone => 'Ancora nessun contatto';
+
+  @override
+  String planning_contactFieldRemove(String name) {
+    return 'Rimuovi $name';
+  }
+
+  @override
+  String planning_contactCall(String name) {
+    return 'Chiama $name';
+  }
+
+  @override
+  String get planning_contactChipHint => 'Apre le azioni possibili con questo contatto';
+
+  @override
+  String get planning_entScrRemindAgain => 'Te lo ricorderemo ancora.';
+
+  @override
+  String planning_entScrOfflineRemoved(String name) {
+    return 'Qualcosa che hai modificato offline è stato rimosso da $name.';
+  }
+
+  @override
+  String get planning_entScrOfflineRemovedNoName => 'Qualcosa che hai modificato offline è stato rimosso dal tuo partner.';
+
+  @override
+  String planning_entScrConflictTitle(String name) {
+    return 'Anche $name ha modificato questo elemento';
+  }
+
+  @override
+  String get planning_entScrConflictTitleNoName => 'Anche il tuo partner ha modificato questo elemento';
+
+  @override
+  String get planning_entScrPutAwaySnack => 'Messo da parte. È in Fatti e archiviati.';
+
+  @override
+  String get planning_entScrUndo => 'Annulla';
+
+  @override
+  String planning_entScrDeleted(String title) {
+    return '$title eliminato';
+  }
+
+  @override
+  String get planning_entScrBlockRemoved => 'Blocco rimosso';
+
+  @override
+  String get planning_entScrAddLinkTitle => 'Aggiungi un link';
+
+  @override
+  String get planning_entScrAddLinkLabel => 'Indirizzo web';
+
+  @override
+  String get planning_entScrAddLinkHint => 'airbnb.com/rooms/…';
+
+  @override
+  String get planning_entScrChoosingTitle => 'Che cosa state scegliendo?';
+
+  @override
+  String get planning_entScrChoosingNames => 'Nomi';
+
+  @override
+  String get planning_entScrChoosingNamesHint => 'I cuori restano privati finché non amate entrambi lo stesso nome';
+
+  @override
+  String get planning_entScrChoosingIdeas => 'Idee';
+
+  @override
+  String get planning_entScrChoosingIdeasHint => 'I \"Mi piace\" restano privati finché non piace a entrambi la stessa idea';
+
+  @override
+  String get planning_entScrGoalMoney => 'Risparmiare denaro';
+
+  @override
+  String get planning_entScrGoalMoneyHint => 'Aggiungi importi verso un obiettivo';
+
+  @override
+  String get planning_entScrGoalCount => 'Contare qualcosa';
+
+  @override
+  String get planning_entScrGoalCountHint => 'Allenamenti, libri, sere cucinate a casa';
+
+  @override
+  String get planning_entScrGoalChecklist => 'Seguire una checklist';
+
+  @override
+  String get planning_entScrGoalChecklistHint => 'Si riempie man mano che spunti la checklist di questo piano';
+
+  @override
+  String get planning_entScrNewerVersion => 'Questo blocco richiede una versione più recente di Attune.';
+
+  @override
+  String get planning_entScrSearchIdeas => 'Cerca idee';
+
+  @override
+  String get planning_entScrPlanOptions => 'Opzioni del piano';
+
+  @override
+  String get planning_entScrMenuSendInChat => 'Invia in chat';
+
+  @override
+  String get planning_entScrMenuDone => 'Segna come fatto';
+
+  @override
+  String get planning_entScrMenuReopen => 'Riapri';
+
+  @override
+  String get planning_entScrMenuPutAway => 'Metti da parte con calma';
+
+  @override
+  String get planning_entScrMenuNext => 'Inizia il prossimo';
+
+  @override
+  String get planning_entScrMenuSplitOn => 'Dividi le spese';
+
+  @override
+  String get planning_entScrMenuSplitOff => 'Smetti di dividere le spese';
+
+  @override
+  String planning_entScrMenuTellMe(String name) {
+    return 'Avvisami quando $name modifica questo piano';
+  }
+
+  @override
+  String get planning_entScrMenuTellMeNoName => 'Avvisami quando il tuo partner modifica questo piano';
+
+  @override
+  String get planning_entScrMenuDelete => 'Elimina';
+
+  @override
+  String get planning_entScrLoadingPlan => 'Caricamento del piano';
+
+  @override
+  String planning_entScrBlockOptions(String name) {
+    return 'Opzioni per $name';
+  }
+
+  @override
+  String get planning_entScrBlockEditLink => 'Modifica il link';
+
+  @override
+  String get planning_entScrBlockChangeKind => 'Cambia tipo';
+
+  @override
+  String get planning_entScrBlockCheckin => 'Check-in settimanale';
+
+  @override
+  String get planning_entScrBlockUp => 'Sposta su';
+
+  @override
+  String get planning_entScrBlockDown => 'Sposta giù';
+
+  @override
+  String get planning_entScrSortDue => 'Scadenza più vicina';
+
+  @override
+  String get planning_entScrSortAdded => 'Ordine di inserimento';
+
+  @override
+  String get planning_entScrSortLowest => 'Dal più basso al più alto';
+
+  @override
+  String get planning_entScrSortHighest => 'Dal più alto al più basso';
+
+  @override
+  String get planning_entScrPaidByAnyone => 'Pagato da chiunque';
+
+  @override
+  String planning_entScrPaidBy(String name) {
+    return 'Pagato da $name';
+  }
+
+  @override
+  String planning_entScrChangesWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche in attesa di sincronizzazione',
+      one: '1 modifica in attesa di sincronizzazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_entScrRetrySync => 'Riprova la sincronizzazione';
+
+  @override
+  String planning_entScrChangesDropped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche non sono state salvate',
+      one: '1 modifica non è stata salvata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_entScrTemplateNote => 'Modello. I nuovi piani partono da qui.';
+
+  @override
+  String get planning_entScrShowDate => 'Mostra la data';
+
+  @override
+  String planning_entScrChecklistDone(int done, int total) {
+    return '$done di $total fatti';
+  }
+
+  @override
+  String get planning_entScrShowChecklist => 'Mostra la checklist';
+
+  @override
+  String get planning_entScrSettleTitle => 'Pareggiare i conti?';
+
+  @override
+  String get planning_entScrSettleBody => 'Segna tutto quanto finora come rimborsato. Le nuove spese iniziano un saldo nuovo.';
+
+  @override
+  String get planning_entScrSettleConfirm => 'Pareggia';
+
+  @override
+  String get planning_entScrAllEven => 'Siamo in pari';
+
+  @override
+  String planning_entScrOwes(String debtor, String creditor, String amount) {
+    return '$debtor deve $amount a $creditor';
+  }
+
+  @override
+  String get planning_entScrMarkSettled => 'Segna come saldato';
+
+  @override
+  String get planning_entScrTitleHint => 'Titolo';
+
+  @override
+  String planning_spendChangeUp(String period, int percent) {
+    String _temp0 = intl.Intl.selectLogic(
+      period,
+      {
+        'month': 'In aumento del $percent% rispetto al mese scorso',
+        'quarter': 'In aumento del $percent% rispetto al trimestre scorso',
+        'other': 'In aumento del $percent% rispetto all\'anno scorso',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_spendChangeDown(String period, int percent) {
+    String _temp0 = intl.Intl.selectLogic(
+      period,
+      {
+        'month': 'In calo del $percent% rispetto al mese scorso',
+        'quarter': 'In calo del $percent% rispetto al trimestre scorso',
+        'other': 'In calo del $percent% rispetto all\'anno scorso',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_spendChangeSame(String period) {
+    String _temp0 = intl.Intl.selectLogic(
+      period,
+      {
+        'month': 'Uguale al mese scorso',
+        'quarter': 'Uguale al trimestre scorso',
+        'other': 'Uguale all\'anno scorso',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_billDueToday => 'Scade oggi';
+
+  @override
+  String planning_billDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scade tra $count giorni',
+      one: 'Scade tra 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_topupToday => 'Ultima ricarica oggi';
+
+  @override
+  String get planning_topupYesterday => 'Ultima ricarica ieri';
+
+  @override
+  String planning_topupDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ultima ricarica $count giorni fa',
+      one: 'Ultima ricarica 1 giorno fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_topupOnDate(String date) {
+    return 'Ultima ricarica il $date';
+  }
+
+  @override
+  String planning_billPaidFor(String month) {
+    return 'Pagata per $month';
+  }
+
+  @override
+  String get planning_billPaid => 'Pagata';
+
+  @override
+  String get planning_itineraryNoDay => 'Ancora nessun giorno';
+
+  @override
+  String planning_itineraryDayNumber(int number) {
+    return 'Giorno $number';
+  }
+
+  @override
+  String get planning_pickBothLove => 'Vi piace molto a entrambi';
+
+  @override
+  String get planning_pickBothLiked => 'Vi piace a entrambi';
+
+  @override
+  String planning_pickLastTime(String date) {
+    return 'L\'ultima volta: $date';
+  }
+
+  @override
+  String planning_historyThisWeek(int count, int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks settimane mostrate',
+      one: '1 settimana mostrata',
+    );
+    return 'Questa settimana $count; $_temp0';
+  }
+
+  @override
+  String planning_historyThisWeekOf(int count, int target, int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks settimane mostrate',
+      one: '1 settimana mostrata',
+    );
+    return 'Questa settimana $count su $target; $_temp0';
+  }
+
+  @override
+  String get planning_historyNoProgress => 'Ancora nessun progresso';
+
+  @override
+  String planning_historyFromTo(String from, String fromDate, String to, String toDate) {
+    return 'Da $from il $fromDate a $to il $toDate';
+  }
+
+  @override
+  String planning_historyFromToTarget(String from, String fromDate, String to, String toDate, String target) {
+    return 'Da $from il $fromDate a $to il $toDate, obiettivo $target';
+  }
+
+  @override
+  String planning_expenseRowN(int number) {
+    return 'Riga $number';
+  }
+
+  @override
+  String get planning_expenseLeftInBudget => 'Rimasto nel budget';
+
+  @override
+  String get planning_expenseOther => 'Altro';
+
+  @override
+  String get planning_expensePartnerChanged => 'Il tuo partner ha appena modificato questa spesa. Mostriamo la sua.';
+
+  @override
+  String get planning_expenseHowMuchThisTime => 'Quanto questa volta?';
+
+  @override
+  String get planning_expenseShowingLatest => 'Mostriamo la più recente.';
+
+  @override
+  String get planning_expenseAlreadyPaidLatest => 'Già pagata. Mostriamo la più recente.';
+
+  @override
+  String planning_expenseBillPaid(String item, String month) {
+    return '$item pagata per $month.';
+  }
+
+  @override
+  String planning_expenseBillPaidNextDue(String item, String month, String date) {
+    return '$item pagata per $month. Prossima scadenza il $date';
+  }
+
+  @override
+  String get planning_expenseUndo => 'Annulla';
+
+  @override
+  String get planning_expenseTopUp => 'Ricarica';
+
+  @override
+  String planning_expenseRemoved(String name) {
+    return '$name rimosso';
+  }
+
+  @override
+  String get planning_expenseNothingSpent => 'Ancora nessuna spesa.';
+
+  @override
+  String planning_expenseNothingPaidBy(String name) {
+    return '$name non ha ancora pagato niente.';
+  }
+
+  @override
+  String get planning_expenseItemsHeader => 'Voci';
+
+  @override
+  String get planning_expensePricesHeader => 'Prezzi';
+
+  @override
+  String get planning_expenseMarkUnpaid => 'Segna come non pagata';
+
+  @override
+  String get planning_expenseMarkPaid => 'Segna come pagata';
+
+  @override
+  String get planning_expenseDelete => 'Elimina';
+
+  @override
+  String planning_expenseDue(String date) {
+    return 'Scade il $date';
+  }
+
+  @override
+  String get planning_expenseYou => 'Tu';
+
+  @override
+  String get planning_expenseRepeatsEvery3Months => 'Si ripete ogni 3 mesi';
+
+  @override
+  String get planning_expenseRepeatsEveryYear => 'Si ripete ogni anno';
+
+  @override
+  String get planning_expenseRepeatsMonthly => 'Si ripete ogni mese';
+
+  @override
+  String planning_expensePaidBySemantics(String name) {
+    return 'Pagato da $name';
+  }
+
+  @override
+  String get planning_expensePaid => 'Pagato';
+
+  @override
+  String get planning_expenseLeftToPay => 'Ancora da pagare';
+
+  @override
+  String get planning_expenseTotal => 'Totale';
+
+  @override
+  String get planning_expenseAllPaid => 'Tutto pagato';
+
+  @override
+  String get planning_expenseAddExpense => 'Aggiungi una spesa';
+
+  @override
+  String get planning_expenseEditExpense => 'Modifica la spesa';
+
+  @override
+  String get planning_expenseDefaultTitle => 'Spese';
+
+  @override
+  String get planning_expenseTabBills => 'Bollette';
+
+  @override
+  String get planning_expenseTabSpent => 'Speso';
+
+  @override
+  String get planning_expenseKind => 'Tipo';
+
+  @override
+  String get planning_expenseKindBill => 'Bolletta';
+
+  @override
+  String get planning_expenseKindTopUp => 'Ricarica';
+
+  @override
+  String get planning_expenseKindOneOff => 'Una tantum';
+
+  @override
+  String get planning_expenseRepeats => 'Si ripete';
+
+  @override
+  String get planning_expenseEveryMonth => 'Ogni mese';
+
+  @override
+  String get planning_expenseEvery3Months => 'Ogni 3 mesi';
+
+  @override
+  String get planning_expenseEveryYear => 'Ogni anno';
+
+  @override
+  String get planning_expenseRepeatsEveryMonth => 'Si ripete ogni mese';
+
+  @override
+  String get planning_expenseSayWhatFor => 'Scrivi per che cosa era';
+
+  @override
+  String get planning_expenseEnterAmountLike => 'Inserisci un importo come 12,50';
+
+  @override
+  String get planning_expenseEnterAmount => 'Inserisci un importo';
+
+  @override
+  String get planning_expenseEnterShare => 'Inserisci la sua quota, fino all\'importo';
+
+  @override
+  String get planning_expenseEnterPercent => 'Inserisci una percentuale da 0 a 100';
+
+  @override
+  String get planning_expenseWhatFor => 'Per che cosa';
+
+  @override
+  String get planning_expenseWhatForHint => 'Cena, taxi, biglietti…';
+
+  @override
+  String get planning_expenseAmount => 'Importo';
+
+  @override
+  String get planning_expenseNoDueDate => 'Nessuna scadenza';
+
+  @override
+  String get planning_expenseClearDueDate => 'Cancella la scadenza';
+
+  @override
+  String get planning_expensePaidByLabel => 'Pagato da';
+
+  @override
+  String get planning_expenseMe => 'Io';
+
+  @override
+  String get planning_expensePartner => 'Partner';
+
+  @override
+  String get planning_expenseSplit => 'Divisione';
+
+  @override
+  String get planning_expenseSplitEqual => 'Uguale';
+
+  @override
+  String get planning_expenseSplitAmount => 'Un importo';
+
+  @override
+  String get planning_expenseSplitPercent => 'Una percentuale';
+
+  @override
+  String get planning_expenseOtherShare => 'La quota dell\'altra persona';
+
+  @override
+  String get planning_expenseOtherShareHelper => 'Quanto deve chi non ha pagato';
+
+  @override
+  String get planning_expenseOtherSharePercent => 'La quota dell\'altra persona (%)';
+
+  @override
+  String get planning_expenseSplitEqually => 'Dividi in parti uguali';
+
+  @override
+  String get planning_ideaLibOwnGroup => 'Le vostre idee';
+
+  @override
+  String get planning_ideaLibNoMatch => 'Nessuna idea corrisponde. Prova con meno filtri.';
+
+  @override
+  String get planning_ideaLibNoneHere => 'Per ora non ci sono idee qui.';
+
+  @override
+  String planning_ideaLibLike(String title) {
+    return 'Metti \"Mi piace\" a $title';
+  }
+
+  @override
+  String get planning_ideaLibAbout => 'Su questa idea';
+
+  @override
+  String get planning_ideaLibThingsToDo => 'Cose da fare';
+
+  @override
+  String get planning_ideaLibAddToOurs => 'Aggiungi alle nostre idee';
+
+  @override
+  String get planning_ideaLibPlanThis => 'Pianifica questo appuntamento';
+
+  @override
+  String get planning_itemDetailsYourPartner => 'il tuo partner';
+
+  @override
+  String get planning_itemDetailsWhoMe => 'Io';
+
+  @override
+  String get planning_itemDetailsDelete => 'Elimina';
+
+  @override
+  String get planning_itemDetailsRemindMeAt => 'Ricordamelo alle';
+
+  @override
+  String planning_itemDetailsAskedOnSave(String name) {
+    return 'A $name verrà chiesto quando salvi';
+  }
+
+  @override
+  String planning_itemDetailsAsk(String name) {
+    return 'Chiedi a $name';
+  }
+
+  @override
+  String planning_itemDetailsWhoHintSolo(String couple) {
+    return 'Scegli \"$couple\" quando è per tutti e due.';
+  }
+
+  @override
+  String planning_itemDetailsWhoHintPick(String couple) {
+    return 'Scegli chi lo farà, oppure \"$couple\" se può farlo uno qualsiasi di voi.';
+  }
+
+  @override
+  String planning_itemDetailsWhoHintPickAsk(String couple, String name) {
+    return 'Scegli chi lo farà, oppure \"$couple\" se può farlo uno qualsiasi di voi. Con Chiedi a $name, $name riceve la richiesta da accettare o rifiutare.';
+  }
+
+  @override
+  String get planning_itemDetailsAddDueDate => 'Aggiungi una scadenza';
+
+  @override
+  String planning_itemDetailsDue(String date) {
+    return 'Scade il $date';
+  }
+
+  @override
+  String get planning_itemDetailsClearDueDate => 'Cancella la scadenza';
+
+  @override
+  String get planning_itemDetailsPriceEach => 'Prezzo unitario';
+
+  @override
+  String planning_itemDetailsPricePerUnit(String unit) {
+    return 'Prezzo per $unit';
+  }
+
+  @override
+  String get planning_itemDetailsPriceError => 'Scrivi un prezzo';
+
+  @override
+  String get planning_itemDetailsAisle => 'Corsia';
+
+  @override
+  String get planning_itemDetailsNoUnit => 'Nessuna unità';
+
+  @override
+  String get planning_itemDetailsQuantity => 'Quantità';
+
+  @override
+  String get planning_itemDetailsQuantityError => 'Scrivi un numero';
+
+  @override
+  String get planning_itemDetailsUnit => 'Unità';
+
+  @override
+  String get planning_itemDetailsTakeTurns => 'A turno';
+
+  @override
+  String planning_itemDetailsTurnsYouFirst(String partner) {
+    return 'Si alterna tra te e $partner ogni volta che è fatto';
+  }
+
+  @override
+  String planning_itemDetailsTurnsPartnerFirst(String partner) {
+    return 'Si alterna tra $partner e te ogni volta che è fatto';
+  }
+
+  @override
+  String get planning_itemDetailsImportant => 'Importante';
+
+  @override
+  String get planning_itemDetailsRepeatNever => 'Mai';
+
+  @override
+  String get planning_itemDetailsRepeatDaily => 'Ogni giorno';
+
+  @override
+  String get planning_itemDetailsRepeatWeekly => 'Ogni settimana';
+
+  @override
+  String get planning_itemDetailsRepeatMonthly => 'Ogni mese';
+
+  @override
+  String get planning_itemDetailsRepeatDays => 'Giorni scelti';
+
+  @override
+  String get planning_itemDetailsRepeat => 'Ripeti';
+
+  @override
+  String get planning_itemDetailsStartsToday => 'Ancora nessuna scadenza, quindi parte da oggi.';
+
+  @override
+  String planning_itemDetailsDaySelected(String day) {
+    return '$day, selezionato';
+  }
+
+  @override
+  String get planning_itemDetailsReminderMorning => 'Il giorno stesso, al mattino';
+
+  @override
+  String get planning_itemDetailsReminderDayOf => 'Il giorno stesso, a un\'ora precisa';
+
+  @override
+  String get planning_itemDetailsReminderDayBefore => 'Il giorno prima, a un\'ora precisa';
+
+  @override
+  String get planning_itemDetailsReminderNone => 'Nessun promemoria';
+
+  @override
+  String get planning_itemDetailsReminder => 'Promemoria';
+
+  @override
+  String get planning_itemDetailsReminderNeedsDue => 'Aggiungi una scadenza qui sopra per avere questo promemoria.';
+
+  @override
+  String planning_itemDetailsRemindAt(String time) {
+    return 'Ricordamelo alle $time';
+  }
+
+  @override
+  String get planning_itemDetailsRemoveStep => 'Rimuovi il passaggio';
+
+  @override
+  String get planning_itemDetailsNewStep => 'Nuovo passaggio';
+
+  @override
+  String get planning_itemDetailsAddStep => 'Aggiungi un passaggio';
+
+  @override
+  String planning_itemDetailsStepsMax(int count) {
+    return 'Al massimo $count passaggi.';
+  }
+
+  @override
+  String planning_itemDetailsAddedBy(String name) {
+    return 'Aggiunto da $name';
+  }
+
+  @override
+  String get planning_itemDetailsAdded => 'Aggiunto';
+
+  @override
+  String planning_itemDetailsLastDoneBy(String name) {
+    return 'Ultima volta fatto da $name';
+  }
+
+  @override
+  String get planning_itemDetailsLastDone => 'Ultima volta fatto';
+
+  @override
+  String get planning_itemDetailsSave => 'Salva';
+
+  @override
+  String get planning_itemDetailsCardItem => 'L\'elemento';
+
+  @override
+  String get planning_itemDetailsCardItemHint => 'Che cos\'è e quanto te ne serve. Attiva Importante per tenerlo in cima alla sua sezione.';
+
+  @override
+  String get planning_itemDetailsItemLabel => 'Elemento';
+
+  @override
+  String get planning_itemDetailsItemHint => 'Latte';
+
+  @override
+  String get planning_itemDetailsItemError => 'Scrivi l\'elemento';
+
+  @override
+  String get planning_itemDetailsCardWhere => 'Dove va';
+
+  @override
+  String get planning_itemDetailsCardWhereAisleHint => 'Scegli la sua corsia e la tua lista segue il negozio, così fai il giro in ordine.';
+
+  @override
+  String get planning_itemDetailsCardWhereSectionHint => 'Dagli una sezione, come Latticini, e starà insieme agli altri latticini nella tua lista.';
+
+  @override
+  String get planning_itemDetailsSectionLabel => 'Sezione (facoltativa)';
+
+  @override
+  String get planning_itemDetailsSectionHint => 'Come Frutta e verdura o Latticini';
+
+  @override
+  String get planning_itemDetailsCardWho => 'A chi tocca';
+
+  @override
+  String get planning_itemDetailsCardWhen => 'Quando';
+
+  @override
+  String get planning_itemDetailsCardWhenHint => 'Aggiungi una scadenza per avere un promemoria. Ripeti lo riporta ogni volta che lo spunti.';
+
+  @override
+  String get planning_itemDetailsCardWhenHintBasic => 'Una scadenza mostra quando va fatto.';
+
+  @override
+  String get planning_itemDetailsCardSteps => 'Passaggi';
+
+  @override
+  String get planning_itemDetailsCardStepsHint => 'Dividilo in passaggi più piccoli e spunta ognuno man mano.';
+
+  @override
+  String get planning_itemDetailsCardContact => 'Contatto';
+
+  @override
+  String get planning_itemDetailsCardContactHint => 'Chi chiamare per questo, come l\'idraulico. Quando ha un numero, l\'elemento mostra un pulsante per chiamare.';
+
+  @override
+  String get planning_itemDetailsCardNotes => 'Note';
+
+  @override
+  String get planning_itemDetailsCardNotesHint => 'Tutto ciò che vale la pena ricordare: una marca, una taglia, un link.';
+
+  @override
+  String get planning_itemDetailsNotesHint => 'Tutto ciò che vale la pena ricordare';
+
+  @override
+  String get planning_surpriseFinding => 'Ricerca di un\'idea per l\'appuntamento';
+
+  @override
+  String get planning_surprisePicking => 'Stiamo scegliendo un appuntamento per voi…';
+
+  @override
+  String get planning_surpriseThingsToTry => 'Cose da provare';
+
+  @override
+  String get planning_surpriseWhen => 'Quando è l\'appuntamento?';
+
+  @override
+  String get planning_surpriseNotYetHint => 'Sceglietela insieme nel piano';
+
+  @override
+  String get planning_surpriseNone => 'Per ora nessuna idea.';
+
+  @override
+  String get planning_surpriseAnother => 'Un\'altra';
+
+  @override
+  String get planning_featureNote_shoppingTitle => 'Al negozio';
+
+  @override
+  String get planning_featureNote_shoppingBody => 'Tocca \"Sono al negozio\" per avvisare il tuo partner, poi fai la spesa corsia per corsia. Se aggiungi i prezzi, prima di andare vedi un Totale stimato.';
+
+  @override
+  String get planning_featureNote_checklistTitle => 'Più di una spunta';
+
+  @override
+  String get planning_featureNote_checklistBody => 'Tocca un elemento per dargli una scadenza, un promemoria, una ripetizione o qualcuno a cui tocca, e scorri verso destra per rimuoverlo.';
+
+  @override
+  String get planning_featureNote_goalTitle => 'Segui il tuo obiettivo';
+
+  @override
+  String get planning_featureNote_goalBody => 'Tocca Aggiungi ogni volta che metti qualcosa da parte, e quando ci sono un obiettivo e una data, la riga qui sopra dice a che ritmo stai andando. Se devi annullare un contributo, scorrilo verso destra.';
+
+  @override
+  String get planning_featureNote_stepsTitle => 'I passaggi si sommano';
+
+  @override
+  String get planning_featureNote_stepsBody => 'Ogni elemento che spunti nella checklist che segue fa avanzare l\'obiettivo, e quando c\'è una data, la riga qui sopra dice a che ritmo stai andando.';
+
+  @override
+  String get planning_featureNote_habitTitle => 'Una settimana nuova, ogni settimana';
+
+  @override
+  String get planning_featureNote_habitBody => 'Tocca Fatto oggi ogni volta, oppure Un altro giorno per uno che hai saltato, e la settimana ricomincia ogni lunedì.';
+
+  @override
+  String get planning_featureNote_budgetTitle => 'Budget e Ripartizione';
+
+  @override
+  String get planning_featureNote_budgetBody => 'Tocca Conteggia per scegliere che cosa somma, che può essere ogni spesa del piano o un singolo elenco, e Ripartizione mostra dove va il denaro.';
+
+  @override
+  String get planning_featureNote_expensesTitle => 'Pagato o ancora da pagare';
+
+  @override
+  String get planning_featureNote_expensesBody => 'Scorri verso sinistra per segnare una spesa come pagata, o verso destra per eliminarla, e i totali mostrano quanto è pagato e quanto resta da pagare.';
+
+  @override
+  String get planning_featureNote_datePollTitle => 'Scegliete le date insieme';
+
+  @override
+  String get planning_featureNote_datePollBody => 'Proponi qualche data e tocca Va bene per me su quelle che puoi fare, e quando tutti sono d\'accordo su una, Conferma la rende la data del piano.';
+
+  @override
+  String get planning_featureNote_countdownTitle => 'Il conto alla rovescia';
+
+  @override
+  String get planning_featureNote_countdownBody => 'Tocca il conto alla rovescia per contare fino a una delle date del piano o a una data tutta sua, e mostra quanti giorni mancano.';
+
+  @override
+  String get planning_featureNote_dualClockTitle => 'La tua ora e la sua';
+
+  @override
+  String get planning_featureNote_dualClockBody => 'Qui compaiono la tua ora e quella del tuo partner, con la sua città, e si compila quando il tuo partner condivide la sua posizione.';
+
+  @override
+  String get planning_featureNote_wishlistTitle => 'I regali restano una sorpresa';
+
+  @override
+  String get planning_featureNote_wishlistBody => 'Tocca Lo prendo io su un desiderio del tuo partner, che resta una sorpresa finché non lo segni come regalato, oppure tocca Ce l\'ho su un tuo desiderio quando l\'hai già comprato. Le idee per il tuo partner sono regali a cui stai pensando, e solo tu puoi vederle.';
+
+  @override
+  String get planning_featureNote_pickListTitle => 'I cuori restano privati';
+
+  @override
+  String get planning_featureNote_pickListBody => 'Quello a cui metti un cuore o un \"Mi piace\" resta privato finché non scegliete la stessa cosa entrambi, e allora compare come un match per tutti e due.';
+
+  @override
+  String get planning_featureNote_contactsTitle => 'Chi chiamare';
+
+  @override
+  String get planning_featureNote_contactsBody => 'Tocca un contatto per chiamarlo, scrivergli o mandargli un\'email, oppure per salvarlo sul telefono, e scorri verso destra per rimuoverlo.';
+
+  @override
+  String get planning_featureNote_tableTitle => 'Rendi tua la tabella';
+
+  @override
+  String get planning_featureNote_tableBody => 'Tocca il pulsante delle colonne per aggiungere denaro, date, sì o no e altro. Per modificare una riga, toccala, e per eliminarla, scorrila verso destra.';
+
+  @override
+  String get planning_featureNote_placeTitle => 'Trova la strada';
+
+  @override
+  String get planning_featureNote_placeBody => 'Tocca Apri in Mappe per arrivarci, e usa la matita per cambiare il luogo.';
+
+  @override
+  String get planning_featureNote_linkTitle => 'I link si aprono qui';
+
+  @override
+  String get planning_featureNote_linkBody => 'Un link mostra un\'anteprima, e i link di YouTube si riproducono proprio qui, e puoi cambiarlo con Modifica il link nel menu del blocco.';
+
+  @override
+  String get planning_featureNote_photoTitle => 'Le tue foto';
+
+  @override
+  String get planning_featureNote_photoBody => 'Puoi aggiungere fino a 10 foto, e i dati sulla posizione vengono rimossi prima del salvataggio. Scorri la pila per sfogliare e tocca una foto per aprirla.';
+
+  @override
+  String get planning_featureNote_dateTitle => 'Sul tuo calendario';
+
+  @override
+  String get planning_featureNote_dateBody => 'Una data che imposti qui compare sul calendario condiviso, con un conto alla rovescia sotto, e puoi scegliere un singolo giorno oppure un inizio e una fine.';
+
+  @override
+  String get planning_featureNote_textTitle => 'Scrivi a modo tuo';
+
+  @override
+  String get planning_featureNote_textBody => 'Tocca il testo e usa Home per titoli, colori ed elenchi, e Inserisci aggiunge una checklist, una data e altro dove si trova il cursore.';
+
+  @override
+  String get planning_eventType_wedding => 'Matrimonio';
+
+  @override
+  String get planning_eventWhen_wedding => 'Quando è il matrimonio?';
+
+  @override
+  String get planning_eventType_birthday => 'Compleanno';
+
+  @override
+  String get planning_eventWhen_birthday => 'Quando è il compleanno?';
+
+  @override
+  String get planning_eventType_anniversary => 'Anniversario';
+
+  @override
+  String get planning_eventWhen_anniversary => 'Quando è l\'anniversario?';
+
+  @override
+  String get planning_eventType_engagement => 'Fidanzamento';
+
+  @override
+  String get planning_eventWhen_engagement => 'Quando è il fidanzamento?';
+
+  @override
+  String get planning_eventType_babyShower => 'Baby shower';
+
+  @override
+  String get planning_eventWhen_babyShower => 'Quando è la baby shower?';
+
+  @override
+  String get planning_eventType_graduation => 'Laurea';
+
+  @override
+  String get planning_eventWhen_graduation => 'Quando è la laurea?';
+
+  @override
+  String get planning_eventType_party => 'Festa';
+
+  @override
+  String get planning_eventWhen_party => 'Quando è la festa?';
+
+  @override
+  String get planning_eventType_other => 'Qualcos\'altro';
+
+  @override
+  String get planning_eventWhen_other => 'Quando è il giorno?';
+
+  @override
+  String get planning_starter_goalPrompt => 'Verso che cosa lavorate?';
+
+  @override
+  String get planning_starter_datesPrompt => 'Conoscete già le date?';
+
+  @override
+  String get planning_starter_eventPrompt => 'Che cosa festeggiate?';
+
+  @override
+  String get planning_starter_dateNightPrompt => 'Quando è l\'appuntamento?';
+
+  @override
+  String get planning_starter_dateNightLabel => 'L\'appuntamento';
+
+  @override
+  String get planning_starter_babyPrompt => 'Qual è la data presunta del parto?';
+
+  @override
+  String get planning_starter_babyLabel => 'Data presunta del parto';
+
+  @override
+  String get planning_starter_dietPrompt => 'Quante volte a settimana volete cucinare a casa?';
+
+  @override
+  String get planning_starter_groceriesPrompt => 'Qual è il vostro budget per la spesa?';
+
+  @override
+  String get planning_starter_wishlistPrompt => 'Qual è il vostro budget per i regali?';
+
+  @override
+  String get planning_starter_homeBillsPrompt => 'Qual è il vostro budget mensile?';
+
+  @override
+  String get planning_titleHint_trips => 'Lisbona a maggio';
+
+  @override
+  String get planning_titleHint_events => 'Il 30º compleanno di Marco';
+
+  @override
+  String get planning_titleHint_dateNights => 'Picnic al lago';
+
+  @override
+  String get planning_titleHint_goals => 'Correre 10 km entro giugno';
+
+  @override
+  String get planning_titleHint_groceries => 'La spesa della settimana';
+
+  @override
+  String get planning_titleHint_homeBills => 'Bollette di settembre';
+
+  @override
+  String get planning_titleHint_baby => 'In attesa del bebè';
+
+  @override
+  String get planning_titleHint_family => 'Questo trimestre scolastico';
+
+  @override
+  String get planning_titleHint_wedding => 'Il giorno del nostro matrimonio';
+
+  @override
+  String get planning_titleHint_wishlist => 'Cose che ameremmo per Natale';
+
+  @override
+  String get planning_titleHint_diet => 'Mangiare bene questo mese';
+
+  @override
+  String get planning_titleHint_everyday => 'Commissioni del sabato';
+
+  @override
+  String get planning_titleHint_nextVisit => 'La vostra visita a marzo';
+
+  @override
+  String get planning_titleHint_notes => 'Idee per il soggiorno';
+
+  @override
+  String get planning_titleHint_todos => 'Questo weekend';
+
+  @override
+  String get planning_titleHint_default => 'Il nostro prossimo piano';
+
+  @override
+  String get planning_inlineTextGone => 'Il tuo partner ha rimosso questo blocco.';
+
+  @override
+  String planning_budgetSourceGroceries(String title) {
+    return '$title (stima)';
+  }
+
+  @override
+  String planning_budgetSourceTable(String title) {
+    return '$title (tabella)';
+  }
+
+  @override
+  String planning_budgetSourceWishlist(String title) {
+    return '$title (i tuoi regali)';
+  }
+
+  @override
+  String get planning_budgetShoppingList => 'Lista della spesa';
+
+  @override
+  String get planning_budgetWishlist => 'Lista dei desideri';
+
+  @override
+  String planning_budgetSubGroceries(String title) {
+    return '$title - totale stimato';
+  }
+
+  @override
+  String get planning_budgetSubTable => 'Tabella - tutte le sue colonne di denaro';
+
+  @override
+  String planning_budgetSubWishlist(String title) {
+    return '$title - i tuoi regali e le tue idee';
+  }
+
+  @override
+  String get planning_budgetPartnerChanged => 'Il tuo partner ha appena modificato il budget. Mostriamo il suo.';
+
+  @override
+  String get planning_budgetWhatItCounts => 'Che cosa conteggia';
+
+  @override
+  String get planning_budgetAllExpenses => 'Tutte le spese';
+
+  @override
+  String get planning_budgetAllExpensesHint => 'Ogni spesa di questo piano';
+
+  @override
+  String planning_budgetNoneEstimated(String amount) {
+    return 'Nessun budget impostato. Totale stimato: $amount';
+  }
+
+  @override
+  String planning_budgetNoneSpent(String amount) {
+    return 'Nessun budget impostato. Speso finora: $amount';
+  }
+
+  @override
+  String planning_budgetOver(String amount) {
+    return '$amount oltre il budget';
+  }
+
+  @override
+  String planning_budgetLeft(String amount) {
+    return '$amount rimasti';
+  }
+
+  @override
+  String planning_budgetOf(String amount) {
+    return 'su $amount';
+  }
+
+  @override
+  String planning_budgetEstimatedAmount(String amount) {
+    return '$amount stimati';
+  }
+
+  @override
+  String planning_budgetSpentAmount(String amount) {
+    return '$amount spesi';
+  }
+
+  @override
+  String planning_budgetAlsoEstimated(String amounts) {
+    return 'Stimati anche $amounts (non conteggiati)';
+  }
+
+  @override
+  String planning_budgetAlsoSpent(String amounts) {
+    return 'Spesi anche $amounts (non conteggiati)';
+  }
+
+  @override
+  String planning_budgetCounts(String source) {
+    return 'Conteggia: $source';
+  }
+
+  @override
+  String get planning_budgetSet => 'Imposta il budget';
+
+  @override
+  String get planning_budgetBreakdownEmpty => 'Aggiungi almeno due importi per vedere la ripartizione.';
+
+  @override
+  String get planning_budgetTabBreakdown => 'Ripartizione';
+
+  @override
+  String planning_budgetOnlyCurrency(String currency, String left) {
+    return 'Verranno conteggiati solo gli importi in $currency. $left no.';
+  }
+
+  @override
+  String planning_budgetAmountsJoin(String first, String second) {
+    return '$first e $second';
+  }
+
+  @override
+  String get planning_budgetEnterAmount => 'Inserisci un importo come 500';
+
+  @override
+  String planning_checklistRemoved(String item) {
+    return '$item rimosso';
+  }
+
+  @override
+  String get planning_checklistImportant => 'Importante';
+
+  @override
+  String planning_checklistAssignedTo(String name) {
+    return 'Assegnato a $name';
+  }
+
+  @override
+  String planning_checklistSemDone(String item) {
+    return '$item, fatto';
+  }
+
+  @override
+  String planning_checklistSemNotDone(String item) {
+    return '$item, non fatto';
+  }
+
+  @override
+  String planning_checklistSemPriceDone(String item, String price) {
+    return '$item, $price, fatto';
+  }
+
+  @override
+  String planning_checklistSemPriceNotDone(String item, String price) {
+    return '$item, $price, non fatto';
+  }
+
+  @override
+  String get planning_checklistMoveUp => 'Sposta su';
+
+  @override
+  String get planning_checklistMoveDown => 'Sposta giù';
+
+  @override
+  String get planning_checklistReorder => 'Riordina';
+
+  @override
+  String planning_checklistDue(String date) {
+    return 'Scade il $date';
+  }
+
+  @override
+  String get planning_checklistYourPartner => 'Il tuo partner';
+
+  @override
+  String planning_checklistOfflineNotTold(String name) {
+    return 'Sei offline, quindi $name non è stato avvisato.';
+  }
+
+  @override
+  String get planning_checklistAtTheShopButton => 'Sono al negozio';
+
+  @override
+  String get planning_checklistYouAtShop => 'Sei al negozio';
+
+  @override
+  String planning_checklistPartnerAtShop(String name) {
+    return '$name è al negozio';
+  }
+
+  @override
+  String planning_checklistShopSince(String time) {
+    return 'dalle $time';
+  }
+
+  @override
+  String get planning_checklistOpenShop => 'Apri la vista negozio';
+
+  @override
+  String get planning_checklistShoppingList => 'Lista della spesa';
+
+  @override
+  String get planning_checklistEstimatedTotal => 'Totale stimato';
+
+  @override
+  String planning_checklistStillToBuy(int count) {
+    return '$count ancora da comprare';
+  }
+
+  @override
+  String planning_checklistWithoutPrice(int count) {
+    return '$count senza prezzo';
+  }
+
+  @override
+  String get planning_checklistBoughtBefore => 'Comprato prima';
+
+  @override
+  String planning_checklistAddAgainSem(String item) {
+    return 'Aggiungi di nuovo $item';
+  }
+
+  @override
+  String get planning_checklistAddAgain => 'Aggiungi di nuovo';
+
+  @override
+  String get planning_checklistShowAll => 'Mostra tutti';
+
+  @override
+  String get planning_checklistAddItem => 'Aggiungi un elemento';
+
+  @override
+  String get planning_checklistDefaultTitle => 'Checklist';
+
+  @override
+  String planning_checklistDoneCount(int count) {
+    return '$count fatti';
+  }
+
+  @override
+  String get planning_contactsEmpty => 'Tieni qui le persone che servono a questo piano, come il catering o l\'hotel, così uno di voi può chiamarle con un tocco.';
+
+  @override
+  String planning_contactsRemoved(String name) {
+    return '$name rimosso';
+  }
+
+  @override
+  String get planning_contactsRemoveFromPlan => 'Rimuovi da questo piano';
+
+  @override
+  String get planning_contactsOpenHint => 'Apre le azioni possibili con questo contatto';
+
+  @override
+  String planning_contactsText(String name) {
+    return 'Scrivi un messaggio a $name';
+  }
+
+  @override
+  String get planning_linkAdd => 'Aggiungi un link';
+
+  @override
+  String get planning_linkPlayVideo => 'Riproduci il video';
+
+  @override
+  String get planning_linkOpenYoutube => 'Apri in YouTube';
+
+  @override
+  String planning_pickListBothLoveName(String name) {
+    return 'Vi piace molto $name a entrambi';
+  }
+
+  @override
+  String get planning_pickListBothLiked => 'Vi piace a entrambi';
+
+  @override
+  String get planning_pickListAlreadyOnList => 'È già nell\'elenco.';
+
+  @override
+  String planning_pickListAddedToIdeas(String title) {
+    return '$title aggiunto alle tue idee';
+  }
+
+  @override
+  String planning_pickListRemoved(String item) {
+    return '$item rimosso';
+  }
+
+  @override
+  String planning_pickListAddedBy(String name) {
+    return 'Aggiunto da $name';
+  }
+
+  @override
+  String get planning_pickListAddedByYou => 'Aggiunto da te';
+
+  @override
+  String get planning_pickListPartnerChanged => 'Il tuo partner ha appena modificato questo elemento. Mostriamo il suo.';
+
+  @override
+  String get planning_pickListLovedPrivate => 'Amato, solo tu lo vedi';
+
+  @override
+  String get planning_pickListLikedPrivate => 'Piaciuto, solo tu lo vedi';
+
+  @override
+  String planning_pickListLoveName(String name) {
+    return 'Metti un cuore a $name';
+  }
+
+  @override
+  String planning_pickListLikeIdea(String idea) {
+    return 'Metti \"Mi piace\" a $idea';
+  }
+
+  @override
+  String get planning_pickListNew => 'Nuovo';
+
+  @override
+  String get planning_pickListDefaultTitleNames => 'Nomi che ci piacciono';
+
+  @override
+  String get planning_pickListDefaultTitleIdeas => 'Idee';
+
+  @override
+  String get planning_pickListLoadingList => 'Caricamento dell\'elenco';
+
+  @override
+  String get planning_pickListAddNameLabel => 'Aggiungi un nome';
+
+  @override
+  String get planning_pickListAddIdeaLabel => 'Aggiungi un\'idea';
+
+  @override
+  String get planning_pickListAddNameTooltip => 'Aggiungi un nome';
+
+  @override
+  String get planning_pickListAddIdeaTooltip => 'Aggiungi un\'idea';
+
+  @override
+  String get planning_pickListTemplateNoteNames => 'I cuori si aggiungono in ogni piano, non nel modello.';
+
+  @override
+  String get planning_pickListTemplateNoteIdeas => 'I \"Mi piace\" si aggiungono in ogni piano, non nel modello.';
+
+  @override
+  String get planning_pickListPrivacyNames => 'I tuoi cuori sono privati. Un nome compare qui come amato solo quando gli date un cuore entrambi.';
+
+  @override
+  String get planning_pickListPrivacyIdeas => 'I tuoi \"Mi piace\" sono privati. Un\'idea compare come gradita solo quando piace a entrambi.';
+
+  @override
+  String get planning_pickListOnlyMyHearts => 'Solo i miei cuori';
+
+  @override
+  String get planning_pickListOnlyMyLikes => 'Solo i miei \"Mi piace\"';
+
+  @override
+  String get planning_pickListSearchNames => 'Cerca nomi';
+
+  @override
+  String get planning_pickListSearchIdeas => 'Cerca idee';
+
+  @override
+  String planning_pickListSearchCountNames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nomi',
+      one: '$count nome',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_pickListSearchCountIdeas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count idee',
+      one: '$count idea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planning_pickListWriteSomething => 'Scrivi qualcosa';
+
+  @override
+  String get planning_pickListSheetNameTitle => 'Nome';
+
+  @override
+  String get planning_pickListSheetIdea => 'Idea';
+
+  @override
+  String get planning_pickListSheetNote => 'Nota';
+
+  @override
+  String get planning_pickListSheetNoteHintNames => 'Che cosa significa, chi onora…';
+
+  @override
+  String get planning_pickListSheetNoteHintIdeas => 'Qualcosa da ricordare';
+
+  @override
+  String get planning_pickListSheetLink => 'Link (facoltativo)';
+
+  @override
+  String get planning_pickListSheetLinkHint => 'instagram.com/p/…';
+
+  @override
+  String get planning_pickListSheetDelete => 'Elimina';
+
+  @override
+  String get planning_pickListSheetPlanDate => 'Pianifica questo appuntamento';
+
+  @override
+  String get planning_pickListNoteOpensHearts => 'Apre la spiegazione di come funzionano i cuori';
+
+  @override
+  String get planning_noteWritePlaceholder => 'Scrivi qualcosa…';
+
+  @override
+  String get planning_noteTooLong => 'Il testo è troppo lungo per essere salvato. Dividilo in due blocchi.';
+
+  @override
+  String get planning_noteFormattingRemoved => 'Una parte della formattazione non è supportata qui ed è stata rimossa.';
+
+  @override
+  String get planning_noteCopied => 'Il tuo testo è stato copiato.';
+
+  @override
+  String get planning_tripCoverNone => 'Ancora nessuna foto di copertina. Usa la fotocamera per aggiungerne una.';
+
+  @override
+  String get planning_tripCoverOne => 'Foto di copertina. Tocca due volte per aprirla.';
+
+  @override
+  String planning_tripCoverMany(int index, int total) {
+    return 'Foto di copertina $index di $total. Scorri per vederne altre. Tocca due volte per aprirla.';
+  }
+
+  @override
+  String get planning_tripCoverSeeOnMap => 'Vedi sulla mappa';
+
+  @override
+  String get planning_tripCoverEdit => 'Modifica la copertina';
+
+  @override
+  String get planning_tripCoverAddPhotos => 'Aggiungi foto';
+
+  @override
+  String get planning_tripCoverAddFromLink => 'Aggiungi da un link';
+
+  @override
+  String get planning_tripCoverRemove => 'Rimuovi questa foto';
+
+  @override
+  String get planning_wishlistGiveTitle => 'Segnare come regalato?';
+
+  @override
+  String planning_wishlistGiveMessage(String partner) {
+    return '$partner lo vedrà come ricevuto.';
+  }
+
+  @override
+  String get planning_wishlistGiveConfirm => 'Segna come regalato';
+
+  @override
+  String get planning_wishlistRemoveWishTitle => 'Rimuovere questo desiderio?';
+
+  @override
+  String planning_wishlistRemoveWishMessage(String wish) {
+    return '\"$wish\" verrà rimosso dalla lista.';
+  }
+
+  @override
+  String get planning_wishlistRemove => 'Rimuovi';
+
+  @override
+  String get planning_wishlistRemoveIdeaTitle => 'Rimuovere questa idea?';
+
+  @override
+  String planning_wishlistRemoveIdeaMessage(String idea) {
+    return '\"$idea\" verrà rimossa dalle tue idee.';
+  }
+
+  @override
+  String get planning_wishlistYourPartner => 'Il tuo partner';
+
+  @override
+  String get planning_wishlistTitle => 'Lista dei desideri';
+
+  @override
+  String get planning_wishlistTemplateNote => 'I desideri si aggiungono in ogni piano, non nel modello.';
+
+  @override
+  String get planning_wishlistOptions => 'Opzioni del desiderio';
+
+  @override
+  String get planning_wishlistEdit => 'Modifica';
+
+  @override
+  String get planning_wishlistNotYet => 'Non ancora';
+
+  @override
+  String planning_wishlistNoticeGot(String who, String wish) {
+    return '$who ha preso \"$wish\": non serve prenderlo.';
+  }
+
+  @override
+  String planning_wishlistNoticeRemoved(String who, String wish) {
+    return '$who ha rimosso \"$wish\": è nelle tue Idee per $who.';
+  }
+
+  @override
+  String get planning_wishlistSectionOurs => 'Nostri: da sistemare';
+
+  @override
+  String get planning_wishlistGotIt => 'Preso';
+
+  @override
+  String get planning_wishlistGiven => 'Regalato';
+
+  @override
+  String get planning_wishlistWeGotIt => 'Lo abbiamo preso';
+
+  @override
+  String get planning_wishlistMoveToMine => 'Sposta tra i miei desideri';
+
+  @override
+  String planning_wishlistMoveToPartner(String partner) {
+    return 'Sposta tra i desideri di $partner';
+  }
+
+  @override
+  String get planning_wishlistSectionMine => 'I miei desideri';
+
+  @override
+  String get planning_wishlistReceived => 'Ricevuto';
+
+  @override
+  String get planning_wishlistIGotIt => 'Ce l\'ho';
+
+  @override
+  String get planning_wishlistAddWish => 'Aggiungi un desiderio';
+
+  @override
+  String planning_wishlistSectionPartner(String partner) {
+    return 'I desideri di $partner';
+  }
+
+  @override
+  String planning_wishlistPartnerGotThis(String partner) {
+    return '$partner l\'ha preso';
+  }
+
+  @override
+  String get planning_wishlistYouGave => 'L\'hai regalato tu';
+
+  @override
+  String get planning_wishlistGivenByPartner => 'Regalato';
+
+  @override
+  String get planning_wishlistYoureGetting => 'Lo prendi tu';
+
+  @override
+  String get planning_wishlistIllGet => 'Lo prendo io';
+
+  @override
+  String get planning_wishlistGiftOptions => 'Opzioni del regalo';
+
+  @override
+  String get planning_wishlistNotGetting => 'Alla fine non lo prendo';
+
+  @override
+  String planning_wishlistIdeasTitle(String partner) {
+    return 'Idee per $partner';
+  }
+
+  @override
+  String get planning_wishlistIdeasPrivate => 'Solo tu puoi vederle.';
+
+  @override
+  String get planning_wishlistIdeaOptions => 'Opzioni dell\'idea';
+
+  @override
+  String get planning_wishlistAddIdea => 'Aggiungi un\'idea';
+
+  @override
+  String planning_wishlistGiftsTotal(String partner, String amount) {
+    return 'I tuoi regali per $partner: $amount';
+  }
+
+  @override
+  String get planning_wishlistDismiss => 'Chiudi';
+
+  @override
+  String get planning_wishlistMostWanted => 'Il più desiderato';
+
+  @override
+  String get planning_wishEditorAddWish => 'Aggiungi un desiderio';
+
+  @override
+  String get planning_wishEditorEditWish => 'Modifica il desiderio';
+
+  @override
+  String get planning_wishEditorChanged => 'Questo desiderio è appena cambiato. Mostriamo la versione più recente.';
+
+  @override
+  String planning_wishEditorAddIdea(String partner) {
+    return 'Aggiungi un\'idea per $partner';
+  }
+
+  @override
+  String get planning_wishEditorEditIdea => 'Modifica l\'idea';
+
+  @override
+  String get planning_wishEditorNameError => 'Dai un nome al desiderio';
+
+  @override
+  String get planning_wishEditorPriceError => 'Inserisci un prezzo come 12,50';
+
+  @override
+  String get planning_wishEditorSave => 'Salva';
+
+  @override
+  String get planning_wishEditorName => 'Nome';
+
+  @override
+  String get planning_wishEditorNameHint => 'Cuffie, un weekend fuori…';
+
+  @override
+  String get planning_wishEditorLink => 'Link (facoltativo)';
+
+  @override
+  String get planning_wishEditorLinkHint => 'negozio.example/articolo';
+
+  @override
+  String get planning_wishEditorPrice => 'Prezzo (facoltativo)';
+
+  @override
+  String get planning_wishEditorNotes => 'Taglia, colore o note';
+
+  @override
+  String get planning_wishEditorNotesHint => 'M, blu';
+
+  @override
+  String get planning_wishEditorMostWanted => 'Il più desiderato';
+
+  @override
+  String get planning_photoVideoUnreadable => 'Non è stato possibile leggere quel video. Provane un altro.';
+
+  @override
+  String get planning_photoVideoTooBig => 'Quel video è troppo grande. Provane uno più breve.';
+
+  @override
+  String get planning_photoVideoTooLong => 'I video possono durare fino a 3 minuti. Accorcialo un po\'.';
+
+  @override
+  String get planning_photoVideoTypeUnsupported => 'Quel tipo di video non si può usare. Provane un altro.';
+
+  @override
+  String get planning_photoVideoUnusable => 'Non è stato possibile usare quel video. Provane un altro.';
+
+  @override
+  String get planning_photoRejectedOne => 'Non è stato possibile usare una foto. Prova con JPEG o PNG.';
+
+  @override
+  String planning_photoRejectedMany(int count) {
+    return 'Non è stato possibile usare $count foto. Prova con JPEG o PNG.';
+  }
+
+  @override
+  String get planning_photoLinkTitle => 'Aggiungi da un link';
+
+  @override
+  String get planning_photoLinkLabel => 'Indirizzo web';
+
+  @override
+  String get planning_photoLinkHint => 'Un pin di Pinterest, una pagina o un\'immagine';
+
+  @override
+  String get planning_photoRemoveVideoTitle => 'Rimuovere questo video?';
+
+  @override
+  String get planning_photoRemovePhotoTitle => 'Rimuovere questa foto?';
+
+  @override
+  String get planning_photoRemoveMessage => 'Viene rimossa per entrambi.';
+
+  @override
+  String get planning_photoRemoveConfirm => 'Rimuovi';
+
+  @override
+  String get planning_photoBlockTitle => 'Foto';
+
+  @override
+  String planning_photoSemMany(String media) {
+    return '$media. Scorri per sfogliare. Tocca due volte per aprire.';
+  }
+
+  @override
+  String planning_photoSemOne(String media) {
+    return '$media. Tocca due volte per aprire.';
+  }
+
+  @override
+  String planning_photoAddingProgress(int n, int total) {
+    return 'Aggiunta di $n su $total';
+  }
+
+  @override
+  String get planning_photoAddingVideo => 'Aggiunta del video…';
+
+  @override
+  String get planning_photoGettingPicture => 'Recupero dell\'immagine…';
+
+  @override
+  String get planning_photoAddPhotos => 'Aggiungi foto';
+
+  @override
+  String get planning_photoAddVideo => 'Aggiungi un video';
+
+  @override
+  String planning_photoViewerCount(int current, int total) {
+    return '$current di $total';
+  }
+
+  @override
+  String get planning_photoRemoveVideoTip => 'Rimuovi il video';
+
+  @override
+  String get planning_photoRemovePhotoTip => 'Rimuovi la foto';
+
+  @override
+  String planning_photoCountPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto',
+      one: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_photoCountVideos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count video',
+      one: '$count video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planning_photoCountBoth(String photos, String videos) {
+    return '$photos e $videos';
+  }
+
+  @override
+  String get planning_photoLinkLimit => 'Qui entrano fino a 10 foto. Rimuovine una per aggiungerne un\'altra.';
+
+  @override
+  String get planning_photoLinkRateLimited => 'Troppi link tutti insieme. Riprova tra un minuto.';
+
+  @override
+  String get planning_photoLinkTooBig => 'Quell\'immagine è troppo grande. Provane una più piccola.';
+
+  @override
+  String get planning_photoLinkBlockRemoved => 'Questo blocco foto è stato rimosso.';
+
+  @override
+  String get planning_photoLinkStillWorking => 'Ci stiamo ancora lavorando. Comparirà qui se va a buon fine.';
+
+  @override
+  String get planning_photoLinkNoImage => 'Non abbiamo trovato un\'immagine a quel link. Prova con l\'indirizzo dell\'immagine stessa.';
+
+  @override
+  String get planning_photoLinkFailed => 'Non è stato possibile aggiungere quella foto adesso. Riprova tra poco.';
+
+  @override
+  String get planning_dateIdeaSection_outdoors => 'All\'aperto e natura';
+
+  @override
+  String get planning_dateIdeaSection_active => 'Attività e sport';
+
+  @override
+  String get planning_dateIdeaSection_games => 'Giochi e divertimento';
+
+  @override
+  String get planning_dateIdeaSection_home => 'Comodi a casa';
+
+  @override
+  String get planning_dateIdeaSection_creative => 'Creatività';
+
+  @override
+  String get planning_dateIdeaSection_food => 'Cibo e bevande';
+
+  @override
+  String get planning_dateIdeaSection_culture => 'Cultura e apprendimento';
+
+  @override
+  String get planning_dateIdeaSection_relax => 'Relax e coccole';
+
+  @override
+  String get planning_dateIdeaSection_adventure => 'Avventure e uscite';
+
+  @override
+  String get planning_dateIdeaFilter_free => 'Gratis';
+
+  @override
+  String get planning_dateIdeaFilter_atHome => 'A casa';
+
+  @override
+  String get planning_dateIdeaFilter_daytime => 'Di giorno';
+
+  @override
+  String get planning_dateIdeaFilter_evening => 'Di sera';
+
+  @override
+  String get planning_dateIdeaFilter_rainyDay => 'Giorno di pioggia';
+
+  @override
+  String get planning_recentLoadingMore => 'Caricamento di altri';
+
+  @override
+  String get planning_shopNew => 'Nuovo';
+
+  @override
+  String get planning_shopLoadingList => 'Caricamento della lista';
+
+  @override
+  String get planning_shopTitleFallback => 'Lista della spesa';
+
+  @override
+  String get planning_shopAllTicked => 'Tutto spuntato.';
+
+  @override
+  String get planning_shopAddItem => 'Aggiungi un elemento';
+
+  @override
+  String get planning_shopAddItemHint => 'Latte';
+
+  @override
+  String planning_shopEstimatedTotal(String amount) {
+    return 'Totale stimato $amount';
+  }
+
+  @override
+  String get planning_shopDone => 'Spesa finita';
+
+  @override
+  String get planning_shopNothingLogged => 'Non è stato registrato niente. Riprova.';
+
+  @override
+  String planning_shopLogged(String amount, String plan) {
+    return 'Registrati $amount in $plan';
+  }
+
+  @override
+  String get planning_shopThisPlan => 'questo piano';
+
+  @override
+  String get planning_shopOffline => 'Sei offline. La spesa resta aperta finché non torni online.';
+
+  @override
+  String get healing_journeyTitle => 'Percorso di guarigione';
+
+  @override
+  String get healing_docsTooltip => 'Guida';
+
+  @override
+  String healing_loadError(String error) {
+    return 'Errore: $error';
+  }
+
+  @override
+  String get healing_journeyComplete => '✨ Percorso completato';
+
+  @override
+  String healing_stageOfFive(int stage) {
+    return 'Fase $stage di 5';
+  }
+
+  @override
+  String get healing_continueArrow => 'Continua →';
+
+  @override
+  String get healing_emptyTitle => 'Quando te la senti, è disponibile un percorso di guarigione. Questo percorso privato è qui per te quando ne hai bisogno.';
+
+  @override
+  String get healing_emptySubtitle => 'Guarigione diventa disponibile dopo una relazione finita o un percorso salvato in precedenza.';
+
+  @override
+  String get healing_startJourney => 'Inizia il percorso';
+
+  @override
+  String get healing_stageLabelReflect => 'Rifletti';
+
+  @override
+  String get healing_stageLabelPostMortem => 'Bilancio';
+
+  @override
+  String get healing_stageLabelPatterns => 'Schemi';
+
+  @override
+  String get healing_stageLabelPortrait => 'Ritratto';
+
+  @override
+  String get healing_stageLabelReadiness => 'Prontezza';
+
+  @override
+  String get healing_stageTitleReflection => 'Riflessione';
+
+  @override
+  String get healing_stageTitleRelationshipReflection => 'Riflessione sulla relazione';
+
+  @override
+  String get healing_stageTitlePatternAwareness => 'Consapevolezza degli schemi';
+
+  @override
+  String get healing_stageTitlePortrait => 'Il ritratto dei tuoi schemi personali';
+
+  @override
+  String get healing_stageTitleReadiness => 'Check-in sulla prontezza';
+
+  @override
+  String get healing_stageDescReflection => 'Prenditi un momento per riflettere su ciò che hai imparato da questa relazione.';
+
+  @override
+  String get healing_stageDescPostMortem => 'Un\'osservazione concreta e senza colpe sugli schemi che c\'erano.';
+
+  @override
+  String get healing_stageDescPatterns => 'Le dimensioni dei tuoi quiz e le tue tendenze nelle relazioni, con indicazioni chiare sulla fonte.';
+
+  @override
+  String get healing_stageDescPortrait => 'Una sintesi calda di come ti presenti nelle relazioni.';
+
+  @override
+  String get healing_stageDescReadiness => 'Sette domande di auto-riflessione per fare il punto su di te.';
+
+  @override
+  String get healing_retakeButton => 'Ripeti il check-in sulla prontezza';
+
+  @override
+  String healing_retakeInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Potrai ripeterlo tra $days giorni.',
+      one: 'Potrai ripeterlo tra 1 giorno.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healing_notTakenYet => 'Non ancora fatto';
+
+  @override
+  String healing_styleWithTraits(String primary, String secondary) {
+    return '$primary con tratti di tipo $secondary';
+  }
+
+  @override
+  String healing_styleTendency(String style) {
+    return 'Tendenza: $style';
+  }
+
+  @override
+  String healing_styleWithSupport(String primary, String secondary) {
+    return '$primary, con il supporto di $secondary';
+  }
+
+  @override
+  String get healing_patternsHeading => 'Ecco a cosa fare attenzione la prossima volta:';
+
+  @override
+  String get healing_patternsNote => 'Sono schemi, non etichette. Puoi crescere e cambiare.';
+
+  @override
+  String get healing_attachmentStyle => 'Stile di attaccamento';
+
+  @override
+  String get healing_basedOnAttachmentQuiz => 'In base al tuo quiz sull\'attaccamento';
+
+  @override
+  String get healing_completeAttachmentQuiz => 'Completa il quiz sull\'attaccamento per ottenere spunti';
+
+  @override
+  String get healing_communicationTendency => 'Tendenza nella comunicazione';
+
+  @override
+  String get healing_basedOnCommunicationQuiz => 'In base al tuo quiz sulla comunicazione';
+
+  @override
+  String get healing_completeCommunicationQuiz => 'Completa il quiz sulla comunicazione per ottenere spunti';
+
+  @override
+  String get healing_conflictTendency => 'Nei conflitti, tendi a:';
+
+  @override
+  String get healing_basedOnConflictQuiz => 'In base al tuo quiz sui conflitti';
+
+  @override
+  String get healing_completeConflictQuiz => 'Completa il quiz sui conflitti per ottenere spunti';
+
+  @override
+  String get healing_skipForNow => 'Salta per ora';
+
+  @override
+  String get healing_skip => 'Salta';
+
+  @override
+  String healing_saveFailed(String error) {
+    return 'Salvataggio non riuscito: $error';
+  }
+
+  @override
+  String healing_completeFailed(String error) {
+    return 'Completamento non riuscito: $error';
+  }
+
+  @override
+  String healing_submitFailed(String error) {
+    return 'Invio non riuscito: $error';
+  }
+
+  @override
+  String get healing_portraitTitle => 'Ritratto dei tuoi schemi personali';
+
+  @override
+  String get healing_portraitCreating => 'Sto creando il tuo ritratto...';
+
+  @override
+  String get healing_portraitHowYouShowUp => 'Come ti presenti nelle relazioni:';
+
+  @override
+  String get healing_portraitFamiliar => 'Quale parte di tutto questo ti suona familiare?';
+
+  @override
+  String get healing_portraitHint => 'Scrivi qui i tuoi pensieri...';
+
+  @override
+  String get healing_portraitNone => 'Nessun ritratto disponibile per ora.';
+
+  @override
+  String get healing_portraitContinueOwnPace => 'Continua ai tuoi tempi.';
+
+  @override
+  String get healing_portraitReady => 'Vuoi vedere un ritratto concreto delle tue tendenze nelle relazioni?';
+
+  @override
+  String get healing_portraitSave => 'Salva il ritratto →';
+
+  @override
+  String get healing_portraitGenerate => 'Crea il ritratto';
+
+  @override
+  String get healing_anticipation1 => 'Rileggo quello che hai condiviso...';
+
+  @override
+  String get healing_anticipation2 => 'Noto gli schemi...';
+
+  @override
+  String get healing_anticipation3 => 'Cerco ciò che questo ha mostrato...';
+
+  @override
+  String get healing_anticipation4 => 'Lo metto in parole...';
+
+  @override
+  String get healing_postMortemPattern => 'Uno schema emerso:';
+
+  @override
+  String healing_confidence(String level) {
+    String _temp0 = intl.Intl.selectLogic(
+      level,
+      {
+        'high': 'Affidabilità: ALTA',
+        'medium': 'Affidabilità: MEDIA',
+        'low': 'Affidabilità: BASSA',
+        'other': 'Affidabilità: $level',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healing_basedOnAvailableData => 'In base ai dati disponibili';
+
+  @override
+  String get healing_postMortemNotJudgment => 'Si basa su dati condivisi. Non è un giudizio.';
+
+  @override
+  String get healing_postMortemNotEnough => 'Non ci sono ancora abbastanza informazioni per una riflessione fondata.';
+
+  @override
+  String get healing_postMortemReady => 'Vuoi una riflessione fondata sulle dinamiche della relazione?';
+
+  @override
+  String get healing_postMortemPrivate => 'Questa analisi è privata e si basa su dati condivisi.';
+
+  @override
+  String get healing_postMortemGenerate => 'Crea la riflessione';
+
+  @override
+  String get healing_scaleNotAtAll => 'Per niente';
+
+  @override
+  String get healing_scaleALittle => 'Un po\'';
+
+  @override
+  String get healing_scaleSomewhat => 'Abbastanza';
+
+  @override
+  String get healing_scaleMostly => 'Per lo più';
+
+  @override
+  String get healing_scaleCompletely => 'Del tutto';
+
+  @override
+  String get healing_readinessQ1 => 'Ho fatto spazio per riflettere sulla relazione.';
+
+  @override
+  String get healing_readinessQ2 => 'Riesco a descrivere la mia parte nelle dinamiche della relazione senza prendermi tutta la colpa.';
+
+  @override
+  String get healing_readinessQ3 => 'Riesco a nominare le qualità e i limiti che contano per me in una relazione futura.';
+
+  @override
+  String get healing_readinessQ4 => 'L\'interesse per conoscere qualcuno di nuovo mi sembra una scelta, non solo una fuga da questa fine.';
+
+  @override
+  String get healing_readinessQ5 => 'I pensieri sulla fine della relazione mi sembrano abbastanza gestibili per la vita di tutti i giorni.';
+
+  @override
+  String get healing_readinessQ6 => 'Provo curiosità, e non pressione, all\'idea di conoscere qualcuno di nuovo.';
+
+  @override
+  String get healing_readinessQ7 => 'Riesco a passare del tempo per conto mio senza che questo decida il mio valore.';
+
+  @override
+  String get healing_readinessHeading => 'Fai il punto su di te';
+
+  @override
+  String get healing_readinessDisclaimer => 'Questo check-in rispecchia le tue risposte di oggi. Non può stabilire se la tua guarigione è compiuta o se è il momento giusto.';
+
+  @override
+  String get healing_readinessCompleteWithoutScore => 'Concludi senza punteggio';
+
+  @override
+  String get healing_readinessSubmit => 'Invia';
+
+  @override
+  String get healing_readinessDoneTitle => 'Check-in completato';
+
+  @override
+  String get healing_readinessScoreLabel => 'Punteggio del check-in';
+
+  @override
+  String healing_readinessScoringVersion(String version) {
+    return 'Versione del punteggio: $version';
+  }
+
+  @override
+  String get healing_readinessNotClinical => 'È un indicatore di auto-riflessione, non una valutazione clinica.';
+
+  @override
+  String get healing_readinessToCompletion => 'Vai alla conclusione del percorso →';
+
+  @override
+  String get healing_readinessBack => 'Torna al percorso';
+
+  @override
+  String get healing_resultMoreToExplore => 'Le tue risposte suggeriscono che potrebbe esserci altro che vuoi esplorare. Vai ai tuoi tempi.';
+
+  @override
+  String get healing_resultComplete => 'Il tuo check-in è completo. Guarigione resta qui ogni volta che ne hai voglia.';
+
+  @override
+  String get healing_reflectionTitle => 'Riflessione';
+
+  @override
+  String get healing_reflectionSave => 'Salva';
+
+  @override
+  String get healing_reflectionPrivateNote => 'Questo è privato, solo per te. Le tue risposte non verranno condivise.';
+
+  @override
+  String get healing_reflectionIntro => 'Prenditi un momento per riflettere su ciò che hai imparato.';
+
+  @override
+  String get healing_reflectionHint => 'Scrivi la tua risposta';
+
+  @override
+  String get healing_reflectionExamples => 'Esempi';
+
+  @override
+  String get healing_reflectionSaved => 'Progressi salvati';
+
+  @override
+  String get healing_reflectionComplete => 'Concludi la riflessione →';
+
+  @override
+  String get healing_reflectionQ1 => 'Che cosa vuoi capire di ciò che è successo?';
+
+  @override
+  String get healing_reflectionQ2 => 'Che cosa hai imparato su di te?';
+
+  @override
+  String get healing_reflectionQ3 => 'Che cosa vorresti portare con te?';
+
+  @override
+  String get healing_reflectionEx1a => 'Se è finita per qualcosa di risolvibile o per qualcosa di fondamentale';
+
+  @override
+  String get healing_reflectionEx1b => 'La mia parte in come sono andate le cose, non solo la loro';
+
+  @override
+  String get healing_reflectionEx1c => 'Perché ho continuato a restare così a lungo';
+
+  @override
+  String get healing_reflectionEx2a => 'Mi chiudo nel silenzio invece di dire di cosa ho davvero bisogno';
+
+  @override
+  String get healing_reflectionEx2b => 'Ho scambiato l\'intensità per vicinanza';
+
+  @override
+  String get healing_reflectionEx2c => 'So stare con me più di quanto pensassi';
+
+  @override
+  String get healing_reflectionEx3a => 'Parlare prima, invece di aspettare che mi salga il risentimento';
+
+  @override
+  String get healing_reflectionEx3b => 'Che va bene avere bisogno di rassicurazioni, ogni tanto';
+
+  @override
+  String get healing_reflectionEx3c => 'Un\'idea più chiara di ciò su cui la prossima volta non scenderò a compromessi';
+
+  @override
+  String get healing_selfReportError => 'Non è stato possibile avviare il tuo percorso di guarigione. Riprova.';
+
+  @override
+  String get healing_selfReportTitle => 'Stai guarendo da una rottura?';
+
+  @override
+  String get healing_selfReportBody => 'Avvia un percorso di guarigione privato, anche se non è stato registrato in Attune.';
+
+  @override
+  String get healing_selfReportDateHint => 'Se non ricordi la data esatta, puoi scegliere un giorno qualsiasi di quel mese che si avvicini.';
+
+  @override
+  String get healing_selfReportHappenedOn => 'È successo il:';
+
+  @override
+  String get healing_selfReportWhen => 'Quando è successo?';
+
+  @override
+  String get healing_selfReportStart => 'Avvia il percorso di guarigione';
+
+  @override
+  String get healing_fairUse => 'Per oggi è già molto: il resto a domani.';
+
+  @override
+  String healing_generateFailed(String error) {
+    return 'Creazione non riuscita: $error';
+  }
+
+  @override
+  String get pulse_dimCommunication => 'Comunicazione';
+
+  @override
+  String get pulse_dimCommunicationShort => 'Com.';
+
+  @override
+  String get pulse_dimCommunicationDesc => 'Quanto vi esprimete in modo chiaro e gentile';
+
+  @override
+  String get pulse_dimConnection => 'Connessione';
+
+  @override
+  String get pulse_dimConnectionShort => 'Conn.';
+
+  @override
+  String get pulse_dimConnectionDesc => 'Vicinanza emotiva e calore';
+
+  @override
+  String get pulse_dimConflictHealth => 'Salute dei conflitti';
+
+  @override
+  String get pulse_dimConflictHealthShort => 'Conflitti';
+
+  @override
+  String get pulse_dimConflictHealthDesc => 'Quanto bene affrontate i disaccordi';
+
+  @override
+  String get pulse_dimAlignment => 'Sintonia';
+
+  @override
+  String get pulse_dimAlignmentShort => 'Sint.';
+
+  @override
+  String get pulse_dimAlignmentDesc => 'Valori e direzione condivisi';
+
+  @override
+  String get pulse_dimEmotionalSafety => 'Sicurezza emotiva';
+
+  @override
+  String get pulse_conflictHealthTitle => 'Salute dei conflitti';
+
+  @override
+  String pulse_weightLine(int percent) {
+    return 'Pesa per il $percent% sul punteggio condiviso.';
+  }
+
+  @override
+  String get pulse_emotionalSafetyPrivateNote => 'La sicurezza emotiva non fa parte del punteggio condiviso. Ognuno di voi vede la propria in La tua settimana.';
+
+  @override
+  String pulse_scoreOutOf(int score) {
+    return 'Punteggio: $score/100';
+  }
+
+  @override
+  String get pulse_limitedData => 'Dati limitati: miglioreranno con più momenti registrati e con il tempo, mentre impariamo dalle vostre conversazioni.';
+
+  @override
+  String get pulse_close => 'Chiudi';
+
+  @override
+  String get pulse_refreshUnderHour => 'Potrai aggiornare di nuovo tra meno di un\'ora.';
+
+  @override
+  String pulse_refreshInHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ore',
+      one: '1 ora',
+    );
+    return 'Potrai aggiornare di nuovo tra circa $_temp0.';
+  }
+
+  @override
+  String get pulse_refreshFailed => 'Non è stato possibile aggiornare Pulse. Riprova.';
+
+  @override
+  String get pulse_checkinCompleteTitle => 'Check-in completato';
+
+  @override
+  String get pulse_checkinSavedTitle => 'Check-in salvato';
+
+  @override
+  String get pulse_checkinSavedBody => 'La tua riflessione settimanale è stata salvata. Solo tu puoi vedere le tue risposte; compaiono in La tua settimana su Pulse.';
+
+  @override
+  String get pulse_backToChat => 'Torna alla chat';
+
+  @override
+  String get pulse_weeklyCheckin => 'Check-in settimanale';
+
+  @override
+  String get pulse_bannerBody => 'Un check-in settimanale privato, solo per te. Richiede circa 60 secondi.';
+
+  @override
+  String get pulse_openCheckin => 'Apri il check-in';
+
+  @override
+  String get pulse_pausedTitle => 'Pulse è in pausa';
+
+  @override
+  String get pulse_pausedBody => 'Finché la vostra relazione è in pausa, non viene calcolato né mostrato nulla.';
+
+  @override
+  String get pulse_yourWeeksTitle => 'Le tue settimane';
+
+  @override
+  String get pulse_yourWeeksEmpty => 'Le tue settimane compaiono qui dopo i tuoi primi check-in.';
+
+  @override
+  String get pulse_yourWeeksLocked => 'Le tue settimane fanno parte di Solo.';
+
+  @override
+  String get pulse_yourWeeksIntro => 'La sicurezza emotiva, settimana per settimana. Solo tu la vedi.';
+
+  @override
+  String get pulse_yourWeeksSubtitle => 'Il tuo punteggio, settimana per settimana';
+
+  @override
+  String get pulse_identityHint => '\"Scegli un nome di coppia come Japerl34\" oppure \"TeamNogre\".';
+
+  @override
+  String get pulse_nameUpdateFailed => 'Non è stato possibile aggiornare il nome, riprova.';
+
+  @override
+  String get pulse_photoRejected => 'Non è stato possibile usare quella foto, provane un\'altra.';
+
+  @override
+  String get pulse_photoUpdated => 'Foto della chat aggiornata.';
+
+  @override
+  String get pulse_photoUpdateFailed => 'Non è stato possibile aggiornare la foto, riprova.';
+
+  @override
+  String get pulse_editChatIdentity => 'Modifica l\'identità della chat';
+
+  @override
+  String get pulse_changePhoto => 'Cambia foto';
+
+  @override
+  String get pulse_coupleNameLabel => 'Nome della coppia';
+
+  @override
+  String get pulse_coupleNameHint => 'ad es. Japerl34';
+
+  @override
+  String get pulse_saving => 'Salvataggio…';
+
+  @override
+  String get pulse_saved => 'Salvato';
+
+  @override
+  String get pulse_nameVisibleToBoth => 'Visibile a entrambi. Ognuno di voi può cambiarlo in qualsiasi momento.';
+
+  @override
+  String get pulse_lastUpdatedLabel => 'Data dell\'ultimo aggiornamento';
+
+  @override
+  String pulse_loadError(String error) {
+    return 'Errore: $error';
+  }
+
+  @override
+  String get pulse_scoreCardTitle => 'Punteggio';
+
+  @override
+  String get pulse_learnMore => 'Scopri di più';
+
+  @override
+  String get pulse_relationshipCenter => 'Centro della relazione';
+
+  @override
+  String get pulse_dimensionsTitle => 'Dimensioni';
+
+  @override
+  String get pulse_historyLocked => 'Lo storico di Pulse fa parte di Plus.';
+
+  @override
+  String get pulse_noScoreTitle => 'Ancora nessun punteggio';
+
+  @override
+  String get pulse_noScoreBody => 'Il vostro primo punteggio di Pulse compare quando avrete un po\' di storia in comune: registrate momenti, chattate e giocate insieme.';
+
+  @override
+  String get pulse_earlyTitle => 'Agli inizi';
+
+  @override
+  String get pulse_earlyBody => 'In base ai primi dati. Diventa più preciso man mano che registrate momenti, continuate a chattare e giocate insieme.';
+
+  @override
+  String get pulse_noDataTitle => 'Ancora nessun punteggio di Pulse';
+
+  @override
+  String get pulse_noDataBody => 'Registrate un momento insieme\nper avviare il polso della vostra relazione.';
+
+  @override
+  String get pulse_startCheckin => 'Inizia il check-in';
+
+  @override
+  String get pulse_logFirstMoment => 'Registra il tuo primo momento';
+
+  @override
+  String get pulse_notYet => 'Non ancora';
+
+  @override
+  String get pulse_checkinRowSubtitle => 'Cinque domande veloci. Richiede circa 60 secondi.';
+
+  @override
+  String get pulse_outsidePerspectiveTitle => 'Uno sguardo esterno qualificato';
+
+  @override
+  String get pulse_outsidePerspectiveSubtitle => 'Che cos\'è la terapia di coppia e come trovarla';
+
+  @override
+  String get pulse_tipsTitle => 'Consigli per la relazione';
+
+  @override
+  String pulse_tipsSubtitle(String couple) {
+    return 'Idee scelte per $couple';
+  }
+
+  @override
+  String get pulse_attachmentTitle => 'Stile di attaccamento';
+
+  @override
+  String get pulse_attachmentSubtitle => 'Come tendi a presentarti nella vicinanza';
+
+  @override
+  String get pulse_statPulse => 'Pulse';
+
+  @override
+  String get pulse_statThisWeek => 'Questa settimana';
+
+  @override
+  String get pulse_statConfidence => 'Affidabilità';
+
+  @override
+  String get pulse_confidenceHigh => 'Alta';
+
+  @override
+  String get pulse_confidenceMedium => 'Media';
+
+  @override
+  String get pulse_confidenceLow => 'Bassa';
+
+  @override
+  String get pulse_confidenceEarly => 'Iniziale';
+
+  @override
+  String get pulse_tabSettings => 'Impostazioni';
+
+  @override
+  String get pulse_tabPulse => 'Pulse';
+
+  @override
+  String get pulse_tabInsights => 'Approfondimenti';
+
+  @override
+  String get pulse_chatDetails => 'Dettagli della chat';
+
+  @override
+  String get pulse_docsTooltip => 'Guida';
+
+  @override
+  String get pulse_chatSettingsUnavailable => 'Le impostazioni della chat non sono disponibili in questo momento.';
+
+  @override
+  String pulse_submitFailed(String error) {
+    return 'Invio non riuscito: $error';
+  }
+
+  @override
+  String pulse_checkinWeekOf(String range) {
+    return 'Settimana del $range';
+  }
+
+  @override
+  String pulse_checkinIntro(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Cinque domande veloci sulla tua settimana con $name.',
+        'other': 'Cinque domande veloci sulla tua settimana con il tuo partner.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulse_checkinNoWrong => 'Rispondi come l\'hai vissuta davvero. Non ci sono risposte giuste o sbagliate.';
+
+  @override
+  String pulse_checkinQ1(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Quanto bene vi siete espressi tu e $name questa settimana?',
+        'other': 'Quanto bene vi siete espressi tu e il tuo partner questa settimana?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pulse_checkinQ2(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Quanta vicinanza hai sentito con $name questa settimana?',
+        'other': 'Quanta vicinanza hai sentito con il tuo partner questa settimana?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulse_checkinQ3 => 'Se questa settimana ci sono stati disaccordi, quanto bene li avete affrontati insieme?';
+
+  @override
+  String pulse_checkinQ4(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Tu e $name sentite di andare nella stessa direzione?',
+        'other': 'Tu e il tuo partner sentite di andare nella stessa direzione?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pulse_checkinQ5(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Quanto ti è sembrato sicuro mostrarti per come sei con $name questa settimana?',
+        'other': 'Quanto ti è sembrato sicuro mostrarti per come sei con il tuo partner questa settimana?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulse_checkinSubmit => 'Invia il check-in';
+
+  @override
+  String get pulse_scalePoor => 'Scarso';
+
+  @override
+  String get pulse_scaleExcellent => 'Ottimo';
+
+  @override
+  String get pulse_checkinNA => 'N/D: questa settimana nessun disaccordo';
+
+  @override
+  String get pulse_numberViewCaption => 'Il polso della vostra relazione questa settimana';
+
+  @override
+  String get pulse_ringOutOf => 'su 100';
+
+  @override
+  String get pulse_trendTitle => 'Andamento su 4 settimane';
+
+  @override
+  String get pulse_trendWeek1 => 'Settimana 1';
+
+  @override
+  String get pulse_trendWeek2 => 'Settimana 2';
+
+  @override
+  String get pulse_trendWeek3 => 'Settimana 3';
+
+  @override
+  String get pulse_trendCurrent => 'Attuale';
+
+  @override
+  String get pulse_viewRing => 'Anello';
+
+  @override
+  String get pulse_viewRadar => 'Radar';
+
+  @override
+  String get pulse_viewNumber => 'Numero';
+
+  @override
+  String get pulse_yourWeekTitle => 'La tua settimana';
+
+  @override
+  String get pulse_yourWeekPrivate => 'Solo tu puoi vederlo.';
+
+  @override
+  String get pulse_yourWeekNone => 'Questa settimana non c\'è ancora un check-in.';
+
+  @override
+  String get pulse_yourWeekSafetyNote => 'Dal tuo check-in e dai momenti che avete registrato entrambi.';
+
+  @override
+  String get pulse_yourAnswers => 'Le tue risposte';
+
+  @override
+  String get pulse_yourWeekSafetyAnswer => 'Risposta sulla sicurezza emotiva';
+
+  @override
+  String get pulse_yourWeekNotThisWeek => 'Non questa settimana';
+
+  @override
+  String get reflectionJournal_prompt1 => 'Qual è una cosa che ti ha sorpreso oggi?';
+
+  @override
+  String get reflectionJournal_prompt2 => 'Quale momento di oggi vuoi ricordare?';
+
+  @override
+  String get reflectionJournal_prompt3 => 'Che cosa occupa più spazio nella tua mente in questo momento?';
+
+  @override
+  String get reflectionJournal_prompt4 => 'Che cosa hai notato del modo in cui hai reagito a qualcosa oggi?';
+
+  @override
+  String get reflectionJournal_prompt5 => 'Che cosa non hai detto ad alta voce oggi, ma avresti voluto dire?';
+
+  @override
+  String get reflectionJournal_prompt6 => 'Che cosa ha reso oggi diverso da ieri?';
+
+  @override
+  String get reflectionJournal_prompt7 => 'Qual è una conversazione che ti è rimasta dentro?';
+
+  @override
+  String get reflectionJournal_prompt8 => 'Quale piccola cosa è andata bene oggi?';
+
+  @override
+  String get reflectionJournal_prompt9 => 'Che cosa ti porti dietro verso domani?';
+
+  @override
+  String get reflectionJournal_prompt10 => 'Che cosa hai imparato su di te questa settimana?';
+
+  @override
+  String get reflectionJournal_prompt11 => 'Che cosa hai notato ma non hai messo in pratica?';
+
+  @override
+  String get reflectionJournal_prompt12 => 'Qual è un\'emozione che hai provato oggi e a cui non hai ancora dato un nome?';
+
+  @override
+  String get reflectionJournal_prompt13 => 'Che cosa stai evitando di pensare?';
+
+  @override
+  String get reflectionJournal_prompt14 => 'Che cosa diresti al te di questa mattina?';
+
+  @override
+  String get reflectionJournal_prompt15 => 'Che cosa è cambiato ultimamente nel tuo modo di vedere le cose?';
+
+  @override
+  String get reflectionJournal_prompt16 => 'Che cosa hai fatto oggi che ti è sembrato molto da te?';
+
+  @override
+  String get reflectionJournal_prompt17 => 'Qual è stato il momento di oggi in cui hai sentito di essere davvero te?';
+
+  @override
+  String get reflectionJournal_prompt18 => 'Che cosa stai ancora cercando di capire?';
+
+  @override
+  String get reflectionJournal_prompt19 => 'Quale schema hai notato in te questo mese?';
+
+  @override
+  String get reflectionJournal_prompt20 => 'Che cosa avresti voluto che qualcuno ti chiedesse oggi?';
+
+  @override
+  String get reflectionJournal_prompt21 => 'Quale decisione hai preso oggi e come ti ha fatto sentire?';
+
+  @override
+  String get reflectionJournal_prompt22 => 'Qual è una cosa che ti riempie di orgoglio e che nessun altro ha notato?';
+
+  @override
+  String get reflectionJournal_prompt23 => 'Che cosa ti pesa e non hai ancora scritto?';
+
+  @override
+  String get reflectionJournal_prompt24 => 'Quale ricordo è affiorato oggi all\'improvviso?';
+
+  @override
+  String get reflectionJournal_prompt25 => 'Di che cosa avevi bisogno oggi e non hai avuto?';
+
+  @override
+  String get reflectionJournal_prompt26 => 'Qual è un limite che hai mantenuto, o che avresti voluto mantenere?';
+
+  @override
+  String get reflectionJournal_prompt27 => 'Che cosa ti incuriosisce di te in questo momento?';
+
+  @override
+  String get reflectionJournal_prompt28 => 'Quale momento di oggi vorresti capire meglio?';
+
+  @override
+  String get reflectionJournal_prompt29 => 'Che cosa oggi è stato più difficile di quanto avrebbe dovuto?';
+
+  @override
+  String get reflectionJournal_prompt30 => 'Quale piccola cosa ti ha dato conforto oggi?';
+
+  @override
+  String get reflectionJournal_prompt31 => 'Che cosa è arrivato il momento di lasciar andare?';
+
+  @override
+  String get reflectionJournal_prompt32 => 'Qual è una domanda a cui continui a tornare?';
+
+  @override
+  String get reflectionJournal_purposePromptUnderstand1 => 'Qual è stato il momento di oggi in cui hai sentito di essere davvero te?';
+
+  @override
+  String get reflectionJournal_purposePromptUnderstand2 => 'Che cosa ti sta a cuore e ha dato forma alla tua giornata?';
+
+  @override
+  String get reflectionJournal_purposePromptUnderstand3 => 'Che cosa vorresti capire meglio di te in questo momento?';
+
+  @override
+  String get reflectionJournal_purposePromptWorkThrough1 => 'Che cosa hai in mente e vorresti elaborare?';
+
+  @override
+  String get reflectionJournal_purposePromptWorkThrough2 => 'Che cosa è successo, con parole tue, e come ti ha fatto sentire?';
+
+  @override
+  String get reflectionJournal_purposePromptWorkThrough3 => 'Qual è la parte più dura di ciò che porti dentro in questo momento?';
+
+  @override
+  String get reflectionJournal_purposePromptPatterns1 => 'Quando oggi è comparsa una sensazione familiare, e che cosa l\'ha fatta scattare?';
+
+  @override
+  String get reflectionJournal_purposePromptPatterns2 => 'Che cosa ti torna in mente di continuo ultimamente?';
+
+  @override
+  String get reflectionJournal_purposePromptPatterns3 => 'Che cosa tende a sollevarti l\'umore e che cosa a prosciugarlo?';
+
+  @override
+  String get reflectionJournal_signOutTitle => 'Scrittura del diario non salvata';
+
+  @override
+  String get reflectionJournal_signOutBody => 'Una parte di ciò che hai scritto nel diario non è ancora salvata. Se esci ora, verrà eliminata da questo telefono.';
+
+  @override
+  String get reflectionJournal_signOutConfirm => 'Esci comunque';
+
+  @override
+  String get reflectionJournal_signOutCancel => 'Non uscire';
+
+  @override
+  String get reflectionJournal_startFirstReflection => 'Inizia la tua prima riflessione';
+
+  @override
+  String get reflectionJournal_newEntry => 'Nuova voce';
+
+  @override
+  String reflectionJournal_listJoin(String start, String last) {
+    return '$start e $last';
+  }
+
+  @override
+  String get reflectionJournal_blockText => 'Testo';
+
+  @override
+  String get reflectionJournal_blockPhoto => 'Foto';
+
+  @override
+  String get reflectionJournal_needsConnectionKept => 'Serve una connessione. Quello che hai scritto è al sicuro.';
+
+  @override
+  String get reflectionJournal_conflictGone => 'Questa parte è stata rimossa su un altro dispositivo';
+
+  @override
+  String get reflectionJournal_conflictKept => 'Non è stato possibile salvare questa parte';
+
+  @override
+  String get reflectionJournal_conflictChanged => 'Hai modificato questa parte su un altro dispositivo';
+
+  @override
+  String get reflectionJournal_textCopied => 'Il tuo testo è stato copiato.';
+
+  @override
+  String reflectionJournal_entryFull(int parts, int photos) {
+    return 'Questa voce è piena ($parts parti, $photos foto).';
+  }
+
+  @override
+  String get reflectionJournal_actionFailed => 'Non è stato possibile farlo. Riprova.';
+
+  @override
+  String get reflectionJournal_photosNeedConnection => 'Per le foto serve una connessione.';
+
+  @override
+  String get reflectionJournal_photoRejected => 'Non è stato possibile usare quella foto.';
+
+  @override
+  String get reflectionJournal_photoAddFailed => 'Non è stato possibile aggiungere questa foto, riprova.';
+
+  @override
+  String get reflectionJournal_retry => 'Riprova';
+
+  @override
+  String get reflectionJournal_deleteEntryTitle => 'Eliminare questa voce?';
+
+  @override
+  String get reflectionJournal_deleteEntryBody => 'Non si può annullare. La voce, le sue foto e la sua riflessione verranno rimosse per sempre.';
+
+  @override
+  String get reflectionJournal_delete => 'Elimina';
+
+  @override
+  String get reflectionJournal_deleteEntryFailed => 'Non è stato possibile eliminarla. Riprova.';
+
+  @override
+  String get reflectionJournal_entryOptions => 'Opzioni della voce';
+
+  @override
+  String get reflectionJournal_pin => 'Fissa';
+
+  @override
+  String get reflectionJournal_unpin => 'Non fissare più';
+
+  @override
+  String get reflectionJournal_loadingEntry => 'Caricamento della voce';
+
+  @override
+  String get reflectionJournal_entryOpenFailed => 'Non è stato possibile aprire questa voce';
+
+  @override
+  String get reflectionJournal_tryAgain => 'Riprova';
+
+  @override
+  String get reflectionJournal_reflectionsSolo => 'Le riflessioni fanno parte di Solo.';
+
+  @override
+  String reflectionJournal_blockOptions(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Opzioni della foto',
+        'other': 'Opzioni del testo',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reflectionJournal_moveUp => 'Sposta su';
+
+  @override
+  String get reflectionJournal_moveDown => 'Sposta giù';
+
+  @override
+  String get reflectionJournal_remove => 'Rimuovi';
+
+  @override
+  String get reflectionJournal_placeholder => 'Scrivi quello che hai in mente…';
+
+  @override
+  String get reflectionJournal_renameFailed => 'Non è stato possibile rinominarla. Riprova.';
+
+  @override
+  String get reflectionJournal_dismissPrompt => 'Chiudi il suggerimento';
+
+  @override
+  String get reflectionJournal_aReflection => 'Una riflessione';
+
+  @override
+  String get reflectionJournal_tabEntries => 'Voci';
+
+  @override
+  String get reflectionJournal_tabPatterns => 'Schemi';
+
+  @override
+  String get reflectionJournal_title => 'Diario di riflessione personale';
+
+  @override
+  String get reflectionJournal_searchTooltip => 'Cerca nelle voci';
+
+  @override
+  String get reflectionJournal_helpTooltip => 'Aiuto sul diario';
+
+  @override
+  String get reflectionJournal_startEntryFailed => 'Non è stato possibile iniziare una nuova voce. Riprova.';
+
+  @override
+  String get reflectionJournal_loadingEntries => 'Caricamento delle voci';
+
+  @override
+  String get reflectionJournal_somethingWrong => 'Qualcosa è andato storto';
+
+  @override
+  String get reflectionJournal_entriesLoadFailed => 'In questo momento non siamo riusciti a caricare le tue voci.';
+
+  @override
+  String get reflectionJournal_emptyTitle => 'Il tuo diario è vuoto';
+
+  @override
+  String get reflectionJournal_emptyBody => 'Scrivi la tua prima voce quando vuoi.';
+
+  @override
+  String get reflectionJournal_writeEntry => 'Scrivi una voce';
+
+  @override
+  String get reflectionJournal_offlineNote => 'Sei offline. Vedi le voci scritte su questo telefono.';
+
+  @override
+  String get reflectionJournal_pinned => 'Fissate';
+
+  @override
+  String get reflectionJournal_loadingPatterns => 'Caricamento degli schemi';
+
+  @override
+  String get reflectionJournal_patternsLoadFailed => 'In questo momento non siamo riusciti a caricare i tuoi schemi. Riprova tra poco.';
+
+  @override
+  String get reflectionJournal_patternsNotEnoughTitle => 'Ancora poche voci';
+
+  @override
+  String get reflectionJournal_patternsNotEnoughBody => 'Quando avrai scritto alcune voci, qui compariranno gli schemi che le attraversano.';
+
+  @override
+  String get reflectionJournal_patternsSolo => 'Gli schemi fanno parte di Solo.';
+
+  @override
+  String get reflectionJournal_patternsPausedTitle => 'Per ora gli schemi sono in pausa';
+
+  @override
+  String get reflectionJournal_patternsPausedBody => 'Le tue voci sono salvate e restano private, solo tue.';
+
+  @override
+  String get reflectionJournal_deleteRowFailed => 'Non è stato possibile eliminarla. Riprova.';
+
+  @override
+  String get reflectionJournal_entryDeleted => 'Voce eliminata';
+
+  @override
+  String get reflectionJournal_undo => 'Annulla';
+
+  @override
+  String get reflectionJournal_restoreFailed => 'Non è stato possibile ripristinarla.';
+
+  @override
+  String get reflectionJournal_notSavedYet => 'Non ancora salvata';
+
+  @override
+  String get reflectionJournal_hasPhoto => 'Ha una foto';
+
+  @override
+  String get reflectionJournal_photoNotAdded => 'Foto non ancora aggiunta';
+
+  @override
+  String get reflectionJournal_discard => 'Scarta';
+
+  @override
+  String get reflectionJournal_privacyTitle => 'Il tuo spazio privato';
+
+  @override
+  String get reflectionJournal_gotIt => 'Ho capito';
+
+  @override
+  String get reflectionJournal_privacyDiary => 'Scrivi qui come in un diario.';
+
+  @override
+  String reflectionJournal_privacyOnlyYouPartner(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Solo tu puoi leggere le tue voci. $name non può vederle.',
+        'other': 'Solo tu puoi leggere le tue voci. Il tuo partner non può vederle.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reflectionJournal_privacyOnlyYou => 'Solo tu puoi leggere le tue voci.';
+
+  @override
+  String get reflectionJournal_privacyAi => 'L\'IA le legge soltanto per mostrarti i tuoi schemi.';
+
+  @override
+  String get reflectionJournal_privacyNothingShared => 'Qui nulla viene mai condiviso con nessuno.';
+
+  @override
+  String get reflectionJournal_saved => 'Salvato';
+
+  @override
+  String get reflectionJournal_searchHint => 'Cerca nelle tue voci';
+
+  @override
+  String get reflectionJournal_searchPromptTitle => 'Cerca nel tuo diario';
+
+  @override
+  String get reflectionJournal_searchPromptBody => 'Trova parole nei titoli e in ciò che hai scritto. Solo tu puoi cercare nelle tue voci, e serve una connessione.';
+
+  @override
+  String get reflectionJournal_searchFailed => 'Le tue voci sono ancora qui quando cancelli la ricerca.';
+
+  @override
+  String get reflectionJournal_searchPending => 'Le voci non ancora salvate non vengono cercate finché non lo sono.';
+
+  @override
+  String get quiz_attachmentQ1 => 'Mi preoccupo che il mio partner tenga davvero a me.';
+
+  @override
+  String get quiz_attachmentQ2 => 'Preferisco non fare troppo affidamento sul mio partner.';
+
+  @override
+  String get quiz_attachmentQ3 => 'Mi chiedo spesso se il mio partner voglia davvero stare con me.';
+
+  @override
+  String get quiz_attachmentQ4 => 'Faccio fatica a lasciarmi dipendere da una persona con cui sto.';
+
+  @override
+  String get quiz_attachmentQ5 => 'Condividere i miei sentimenti con il mio partner mi mette a mio agio.';
+
+  @override
+  String get quiz_attachmentQ6 => 'Provo disagio quando un partner vuole una vicinanza molto stretta.';
+
+  @override
+  String get quiz_attachmentQ7 => 'Ho bisogno di molte rassicurazioni sul fatto che il mio partner mi ami.';
+
+  @override
+  String get quiz_attachmentQ8 => 'Mi viene facile aprirmi emotivamente con il mio partner.';
+
+  @override
+  String get quiz_attachmentQ9 => 'Mi preoccupo molto che il mio partner non voglia restare con me.';
+
+  @override
+  String get quiz_attachmentQ10 => 'Tengo alta la guardia anche nelle relazioni a cui tengo davvero.';
+
+  @override
+  String get quiz_attachmentQ11 => 'Quando il mio partner è lontano mi ritrovo a preoccuparmi per lui o per lei.';
+
+  @override
+  String get quiz_attachmentQ12 => 'Mi sento soffocare quando qualcuno si avvicina troppo e troppo in fretta.';
+
+  @override
+  String get quiz_attachmentQ13 => 'Sapere che il mio partner c\'è per me mi dà sicurezza.';
+
+  @override
+  String get quiz_attachmentQ14 => 'Faccio fatica a fidarmi completamente di un partner.';
+
+  @override
+  String get quiz_attachmentQ15 => 'Piccole cose che fa il mio partner a volte mi danno la sensazione che non mi ami.';
+
+  @override
+  String get quiz_attachmentQ16 => 'L\'intimità emotiva con qualcuno mi viene naturale.';
+
+  @override
+  String get quiz_attachmentQ17 => 'Spesso ho l\'impressione che il mio partner non voglia una vicinanza stretta quanto me.';
+
+  @override
+  String get quiz_attachmentQ18 => 'Tendo a tenere il mio partner sentimentale a una certa distanza.';
+
+  @override
+  String get quiz_attachmentQ19 => 'Mi preoccupo di rado che la persona con cui sto mi abbandoni.';
+
+  @override
+  String get quiz_attachmentQ20 => 'Aprirmi del tutto con un partner mi fa sentire senza difese.';
+
+  @override
+  String get quiz_attachmentQ21 => 'A volte ho l\'impressione che il mio partner mi dia meno valore di quanto io ne dia a lui o a lei.';
+
+  @override
+  String get quiz_attachmentQ22 => 'Mi sta bene che il mio partner sappia quasi tutto di me.';
+
+  @override
+  String get quiz_attachmentQ23 => 'Mi viene l\'ansia quando il mio partner non risponde in fretta.';
+
+  @override
+  String get quiz_attachmentQ24 => 'In una relazione do più valore alla mia indipendenza che alla vicinanza.';
+
+  @override
+  String get quiz_attachmentQ25 => 'Nella mia relazione, per la maggior parte del tempo, provo calma e fiducia.';
+
+  @override
+  String get quiz_communicationQ1 => 'Esprimo i miei bisogni in modo chiaro e diretto.';
+
+  @override
+  String get quiz_communicationQ2 => 'Trattengo i miei veri sentimenti per evitare un disaccordo.';
+
+  @override
+  String get quiz_communicationQ3 => 'Quando sono fortemente in disaccordo, interrompo prima che l\'altra persona abbia finito.';
+
+  @override
+  String get quiz_communicationQ4 => 'Quando provo frustrazione, a volte uso il sarcasmo invece di dire che cosa non va.';
+
+  @override
+  String get quiz_communicationQ5 => 'Mi sento in grado di porre un limite in modo rispettoso.';
+
+  @override
+  String get quiz_communicationQ6 => 'Faccio fatica a dire di no quando non voglio essere d\'accordo.';
+
+  @override
+  String get quiz_communicationQ7 => 'Quando qualcosa va storto, mi concentro subito su ciò che l\'altra persona ha sbagliato.';
+
+  @override
+  String get quiz_communicationQ8 => 'A volte accetto qualcosa e poi mostro il mio risentimento più tardi.';
+
+  @override
+  String get quiz_communicationQ9 => 'Faccio spazio al punto di vista di un\'altra persona mentre spiego il mio.';
+
+  @override
+  String get quiz_communicationQ10 => 'Evito di sollevare un problema anche quando per me conta.';
+
+  @override
+  String get quiz_communicationQ11 => 'Quando provo frustrazione, le mie parole possono diventare dure o sprezzanti.';
+
+  @override
+  String get quiz_communicationQ12 => 'A volte mostro il mio disappunto smettendo di proposito di rispondere, invece di spiegarlo.';
+
+  @override
+  String get quiz_communicationQ13 => 'Riesco a non essere d\'accordo senza attaccare il carattere dell\'altra persona.';
+
+  @override
+  String get quiz_communicationQ14 => 'Metto da parte i miei bisogni anche quando preferirei farmi sentire.';
+
+  @override
+  String get quiz_communicationQ15 => 'Prendo il controllo delle conversazioni quando una cosa mi sta molto a cuore.';
+
+  @override
+  String get quiz_communicationQ16 => 'Quando qualcosa mi ferisce, a volte faccio un\'osservazione critica indiretta.';
+
+  @override
+  String get quiz_communicationQ17 => 'Riesco a chiedere ciò di cui ho bisogno senza pretenderlo.';
+
+  @override
+  String get quiz_communicationQ18 => 'Faccio fatica a parlare quando altre persone potrebbero non essere d\'accordo.';
+
+  @override
+  String get quiz_communicationQ19 => 'Durante un conflitto, faccio accuse sul comportamento dell\'altra persona.';
+
+  @override
+  String get quiz_communicationQ20 => 'Evito di affrontare un problema direttamente, ma lascio trasparire la mia frustrazione in altri modi.';
+
+  @override
+  String get quiz_conflictQ1 => 'Durante un disaccordo, cerco di capire le preoccupazioni che stanno dietro la posizione di ciascuno.';
+
+  @override
+  String get quiz_conflictQ2 => 'Quando un esito mi sta molto a cuore, spingo con decisione per la mia posizione preferita.';
+
+  @override
+  String get quiz_conflictQ3 => 'A volte mi tiro indietro da un disaccordo invece di affrontarlo subito.';
+
+  @override
+  String get quiz_conflictQ4 => 'A volte metto da parte ciò che voglio per preservare l\'armonia.';
+
+  @override
+  String get quiz_conflictQ5 => 'Cerco una via di mezzo che ciascuno possa accettare.';
+
+  @override
+  String get quiz_conflictQ6 => 'Dedico tempo a trovare un\'opzione che risponda ai bisogni importanti di tutti.';
+
+  @override
+  String get quiz_conflictQ7 => 'In un disaccordo, sostengo con forza l\'esito che ritengo giusto.';
+
+  @override
+  String get quiz_conflictQ8 => 'Rimando le conversazioni difficili quando affrontarle mi sembra inutile o troppo pesante.';
+
+  @override
+  String get quiz_conflictQ9 => 'A volte assecondo la preferenza di un\'altra persona anche quando la mia è diversa.';
+
+  @override
+  String get quiz_conflictQ10 => 'Accetto di rinunciare a una parte di ciò che voglio per raggiungere un accordo.';
+
+  @override
+  String get quiz_conflictQ11 => 'Invito a una discussione aperta per risolvere il problema insieme.';
+
+  @override
+  String get quiz_conflictQ12 => 'Quando c\'è poco tempo, spingere per una decisione chiara non mi crea disagio.';
+
+  @override
+  String get quiz_conflictQ13 => 'Mi ritiro da un disaccordo quando non me la sento di proseguirlo.';
+
+  @override
+  String get quiz_conflictQ14 => 'A volte cedo perché la relazione mi sembra più importante della questione.';
+
+  @override
+  String get quiz_conflictQ15 => 'Propongo che ciascuno aggiusti la propria posizione per andare avanti.';
+
+  @override
+  String get quiz_conflictQ16 => 'Lavoro con l\'altra persona per creare una soluzione che nessuno dei due aveva considerato all\'inizio.';
+
+  @override
+  String get quiz_conflictQ17 => 'Resto sulle mie posizioni quando credo che sia in gioco un principio importante.';
+
+  @override
+  String get quiz_conflictQ18 => 'Preferisco lasciare perdere alcuni disaccordi piuttosto che risolvere ogni questione.';
+
+  @override
+  String get quiz_attachmentName_secure => 'Sicuro';
+
+  @override
+  String get quiz_attachmentName_anxious => 'Ansioso';
+
+  @override
+  String get quiz_attachmentName_avoidant => 'Evitante';
+
+  @override
+  String get quiz_attachmentName_fearful => 'Timoroso-evitante';
+
+  @override
+  String get quiz_attachmentName_anxiousSecure => 'Ansioso-sicuro';
+
+  @override
+  String get quiz_attachmentName_secureAvoidant => 'Sicuro-evitante';
+
+  @override
+  String get quiz_attachmentName_anxiousAvoidant => 'Ansioso-evitante';
+
+  @override
+  String get quiz_attachmentName_avoidantAnxious => 'Evitante-ansioso';
+
+  @override
+  String get quiz_attachmentName_fearfulSecure => 'Sicuro con cautela';
+
+  @override
+  String get quiz_attachmentPoetic_secure => 'Affronti le relazioni da un luogo di solidità. Puoi avvicinarti senza perderti e lasciare spazio senza paura. Hai fiducia che le persone che tengono a te resteranno, e questa fiducia ti rende facile da amare.';
+
+  @override
+  String get quiz_attachmentPoetic_anxious => 'Senti tutto in profondità nelle relazioni: il calore, il legame e l\'incertezza. La tua sensibilità è reale e ti rende capace di attenzione e di cura. Nei momenti di distanza, la mente può correre verso il peggio. È il tuo sistema nervoso, non la verità della situazione.';
+
+  @override
+  String get quiz_attachmentPoetic_avoidant => 'Dai valore alla tua indipendenza e hai imparato a contare su di te. La vicinanza può sembrarti complicata, non perché non ti importi, ma perché ti importa in modi difficili da mostrare. La tua autosufficienza è una forza, e lo è anche imparare quando lasciare entrare qualcuno.';
+
+  @override
+  String get quiz_attachmentPoetic_fearful => 'Desideri la vicinanza e allo stesso tempo ti spaventa. È una delle esperienze più umane che esistano: volere il legame e al tempo stesso proteggersi da esso. In te non c\'è nulla di rotto. Hai imparato la cautela, e puoi imparare la fiducia.';
+
+  @override
+  String get quiz_attachmentPoetic_anxiousSecure => 'Nelle relazioni hai per lo più una base salda, ma nei momenti di incertezza senti le cose più intensamente degli altri. Il tuo calore e la tua attenzione sono punti di forza autentici. Quando lo stress sale, le rassicurazioni ti aiutano a tornare al tuo equilibrio.';
+
+  @override
+  String get quiz_attachmentPoetic_secureAvoidant => 'Nelle relazioni stai per lo più a tuo agio, ma custodisci con cura la tua indipendenza. Puoi legarti in profondità quando scegli di farlo e hai bisogno di spazio per sentirti te. La consapevolezza di ciò che ti serve è uno dei tuoi più grandi punti di forza nelle relazioni.';
+
+  @override
+  String get quiz_attachmentPoetic_anxiousAvoidant => 'Vivi insieme la spinta verso il legame e il disagio della vicinanza. Questo crea nelle tue relazioni una dinamica di avvicinamento e fuga che può essere estenuante. Capire questo schema è il primo passo verso qualcosa di più stabile.';
+
+  @override
+  String get quiz_attachmentPoetic_avoidantAnxious => 'Tendi a mantenere le distanze nelle relazioni, ma quando qualcosa minaccia il legame a cui tieni, l\'ansia emerge in fretta. La tua indipendenza è reale, e lo è anche la tua capacità di legarti: hanno solo bisogno delle condizioni giuste per convivere.';
+
+  @override
+  String get quiz_attachmentPoetic_fearfulSecure => 'Ti trovi a metà del panorama dell\'attaccamento: né una forte sicurezza né una forte insicurezza. Sai creare legami e ne hai un po\' di incertezza. Questo equilibrio significa che c\'è spazio per crescere in entrambe le direzioni.';
+
+  @override
+  String get quiz_attachmentPractice_secure1 => 'Puoi chiedere ciò di cui hai bisogno senza preoccuparti troppo della risposta';
+
+  @override
+  String get quiz_attachmentPractice_secure2 => 'Lasci spazio al tuo partner senza leggerlo come un rifiuto';
+
+  @override
+  String get quiz_attachmentPractice_secure3 => 'Ricomponi i conflitti con relativa facilità perché hai fiducia che la relazione possa reggere un disaccordo';
+
+  @override
+  String get quiz_attachmentPractice_anxious1 => 'Potresti cercare conferme più spesso di quanto vorresti quando le cose ti sembrano incerte';
+
+  @override
+  String get quiz_attachmentPractice_anxious2 => 'I piccoli segnali del tuo partner possono avere per te un peso emotivo notevole';
+
+  @override
+  String get quiz_attachmentPractice_anxious3 => 'Le rassicurazioni esplicite ti aiutano: chiederle direttamente è più efficace che sperare che arrivino';
+
+  @override
+  String get quiz_attachmentPractice_avoidant1 => 'Le conversazioni profonde o l\'intensità emotiva possono sembrarti stancanti più che avvicinanti';
+
+  @override
+  String get quiz_attachmentPractice_avoidant2 => 'Potresti ritirarti quando un partner ha bisogno di più vicinanza di quella con cui ti senti a tuo agio';
+
+  @override
+  String get quiz_attachmentPractice_avoidant3 => 'Le relazioni migliori per te hanno spazi chiari e non richiedono una disponibilità emotiva costante';
+
+  @override
+  String get quiz_attachmentPractice_fearful1 => 'Potresti ritrovarti a desiderare la vicinanza e poi a ritrarti quando arriva';
+
+  @override
+  String get quiz_attachmentPractice_fearful2 => 'La fiducia per te si costruisce molto lentamente, ed è legittimo: va guadagnata nel tempo';
+
+  @override
+  String get quiz_attachmentPractice_fearful3 => 'La terapia o una riflessione su di sé strutturata tendono a produrre i cambiamenti più significativi per questo stile';
+
+  @override
+  String get quiz_attachmentPractice_anxiousSecure1 => 'Per lo più ti senti stabile, ma ti fanno bene i check-in occasionali in cui il tuo partner conferma esplicitamente il legame';
+
+  @override
+  String get quiz_attachmentPractice_anxiousSecure2 => 'Noti la distanza più in fretta di quanto il tuo partner probabilmente immagini';
+
+  @override
+  String get quiz_attachmentPractice_anxiousSecure3 => 'Il tuo istinto di cercare l\'altro nell\'incertezza è sano: fai attenzione che non scivoli nella ricerca eccessiva di rassicurazioni';
+
+  @override
+  String get quiz_attachmentPractice_secureAvoidant1 => 'Dai il meglio quando le relazioni hanno confini chiari per tempo e spazio';
+
+  @override
+  String get quiz_attachmentPractice_secureAvoidant2 => 'Esprimi l\'affetto più con i gesti che con le parole: fa\' in modo che il tuo partner sappia leggerlo';
+
+  @override
+  String get quiz_attachmentPractice_secureAvoidant3 => 'Hai più disponibilità emotiva di quanto sembri: lasciarlo vedere ogni tanto conta molto';
+
+  @override
+  String get quiz_attachmentPractice_anxiousAvoidant1 => 'Potresti provare frustrazione nel volere di più e, insieme, un senso di sopraffazione quando lo ottieni';
+
+  @override
+  String get quiz_attachmentPractice_anxiousAvoidant2 => 'Dire ad alta voce questa dinamica al tuo partner può ridurre molta confusione tra voi';
+
+  @override
+  String get quiz_attachmentPractice_anxiousAvoidant3 => 'Qui l\'autocompassione serve più dell\'autoanalisi: questo schema di solito ha radici profonde';
+
+  @override
+  String get quiz_attachmentPractice_avoidantAnxious1 => 'Tendi a stare bene finché qualcosa di preciso non fa scattare la preoccupazione: allora l\'ansia arriva in fretta';
+
+  @override
+  String get quiz_attachmentPractice_avoidantAnxious2 => 'Capire i tuoi inneschi specifici serve più che affrontare in generale l\'evitamento o l\'ansia';
+
+  @override
+  String get quiz_attachmentPractice_avoidantAnxious3 => 'Funzionano bene per te i partner che rispettano il tuo bisogno di spazio e allo stesso tempo sono costanti';
+
+  @override
+  String get quiz_attachmentPractice_fearfulSecure1 => 'Hai flessibilità nel modo di relazionarti: usala';
+
+  @override
+  String get quiz_attachmentPractice_fearfulSecure2 => 'Nessuno schema ti vincola per sempre, quindi con una pratica intenzionale puoi muoverti verso la sicurezza';
+
+  @override
+  String get quiz_attachmentPractice_fearfulSecure3 => 'Nota quali condizioni fanno emergere il tuo lato più sicuro e quali quello meno sicuro';
+
+  @override
+  String get quiz_attachmentCaveat => 'Scritto per la popolazione generale; se sei nello spettro autistico o hai l\'ADHD, alcune voci potrebbero non adattarsi.';
+
+  @override
+  String get quiz_resumeTitle => 'Riprendere da dove avevi lasciato?';
+
+  @override
+  String quiz_resumeAnswered(int answered, int total) {
+    return 'Hai completato $answered domande su $total.';
+  }
+
+  @override
+  String quiz_resumeLastSaved(String when) {
+    return 'Ultimo salvataggio: $when';
+  }
+
+  @override
+  String quiz_savedDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni fa',
+      one: '1 giorno fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quiz_savedHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore fa',
+      one: '1 ora fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quiz_savedMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti fa',
+      one: '1 minuto fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quiz_savedJustNow => 'poco fa';
+
+  @override
+  String get quiz_resumeCommunication => 'Hai un quiz sullo stile di comunicazione in corso.';
+
+  @override
+  String get quiz_resumeConflict => 'Hai un quiz sullo stile nei conflitti in corso.';
+
+  @override
+  String get quiz_startOver => 'Ricomincia';
+
+  @override
+  String get quiz_exitTitle => 'Uscire dal quiz?';
+
+  @override
+  String get quiz_exitBody => 'I tuoi progressi verranno salvati. Potrai continuare più tardi.';
+
+  @override
+  String get quiz_exitConfirm => 'Esci';
+
+  @override
+  String get quiz_answerAll => 'Rispondi a tutte le domande prima di inviare.';
+
+  @override
+  String get quiz_invalidAnswer => 'Rilevata una risposta non valida. Riprova.';
+
+  @override
+  String get quiz_attachmentStyleTitle => 'Stile di attaccamento';
+
+  @override
+  String get quiz_communicationStyleTitle => 'Stile di comunicazione';
+
+  @override
+  String get quiz_conflictStyleTitle => 'Stile nei conflitti';
+
+  @override
+  String get quiz_loveLanguageTitle => 'Che cosa fa sentire amore';
+
+  @override
+  String get quiz_titleDefault => 'Quiz';
+
+  @override
+  String quiz_questionCount(int count, int minutes) {
+    return '$count domande · circa $minutes minuti';
+  }
+
+  @override
+  String get quiz_loveLanguageCount => 'Cinque valutazioni · meno di un minuto';
+
+  @override
+  String get quiz_entryAttachment => 'Questo quiz ti aiuta a capire come tendi a presentarti nelle relazioni, e perché.';
+
+  @override
+  String get quiz_entryLoveLanguage => 'Che cosa ti fa sentire amore in questo momento. Si basa su un modello molto diffuso, non su una scienza. Puoi cambiarlo quando vuoi.';
+
+  @override
+  String get quiz_entryCommunication => 'Capisci i tuoi schemi di comunicazione naturali in condizioni diverse.';
+
+  @override
+  String get quiz_entryConflict => 'Questa riflessione può aiutarti a notare gli approcci che potresti usare durante un disaccordo. La tua risposta può cambiare con la situazione, la relazione, la cultura e il senso di sicurezza.';
+
+  @override
+  String get quiz_entryNoRightAnswers => 'Non ci sono risposte giuste o sbagliate. Rispondi come senti davvero, non come pensi di dover sentire.';
+
+  @override
+  String get quiz_entryPrivate => 'Il tuo risultato è privato. Sei tu a scegliere se condividerlo.';
+
+  @override
+  String get quiz_entryStart => 'Inizia il quiz →';
+
+  @override
+  String get quiz_saveFailedTitle => 'Non è stato possibile salvare il tuo risultato';
+
+  @override
+  String get quiz_saveFailedBody => 'Le tue risposte sono ancora salvate su questo dispositivo. Puoi riprovare adesso oppure tornare indietro e riprendere più tardi.';
+
+  @override
+  String get quiz_back => 'Indietro';
+
+  @override
+  String get quiz_tryAgain => 'Riprova';
+
+  @override
+  String get quiz_analysing => 'Sto analizzando le tue risposte...';
+
+  @override
+  String get quiz_loadingAttachment => 'Capire come ti presenti nelle relazioni';
+
+  @override
+  String get quiz_loadingAttachmentSemantics => 'Salvataggio del tuo risultato';
+
+  @override
+  String get quiz_loadingCommunication => 'Capire come comunichi';
+
+  @override
+  String get quiz_loadingCommunicationSemantics => 'Salvataggio del risultato sul tuo stile di comunicazione';
+
+  @override
+  String get quiz_loadingConflict => 'Capire come rispondi ai conflitti';
+
+  @override
+  String get quiz_loadingConflictSemantics => 'Salvataggio del risultato sul tuo stile nei conflitti';
+
+  @override
+  String get quiz_comingSoon => 'Presto disponibile';
+
+  @override
+  String get quiz_comingSoonBody => 'Questa riflessione viene controllata da un clinico prima di aprirsi.';
+
+  @override
+  String quiz_screenCounter(int current, int total) {
+    return 'Schermata $current di $total';
+  }
+
+  @override
+  String get quiz_previous => '← Indietro';
+
+  @override
+  String get quiz_submit => 'Invia';
+
+  @override
+  String get quiz_next => 'Avanti →';
+
+  @override
+  String quiz_questionNumber(int number) {
+    return 'D$number';
+  }
+
+  @override
+  String get quiz_stronglyDisagree => 'Per niente\nd\'accordo';
+
+  @override
+  String get quiz_stronglyAgree => 'Del tutto\nd\'accordo';
+
+  @override
+  String get quiz_scaleLow => 'No, non proprio';
+
+  @override
+  String get quiz_scaleHigh => 'Sì, decisamente';
+
+  @override
+  String quiz_scaleLegend(String low, int points, String high) {
+    return '1 = $low, \n$points = $high';
+  }
+
+  @override
+  String quiz_answerHint(String high, String low) {
+    return 'Se è un sì chiaro, scegli \"$high\". Se è un no chiaro, scegli \"$low\". Anche una via di mezzo va bene: scegli ciò che ci si avvicina di più.';
+  }
+
+  @override
+  String get quiz_readMore => 'Leggi di più';
+
+  @override
+  String get quiz_commNameAssertive => 'Assertività';
+
+  @override
+  String get quiz_commNamePassive => 'Passività';
+
+  @override
+  String get quiz_commNameAggressive => 'Aggressività';
+
+  @override
+  String get quiz_commNamePassiveAggressive => 'Passivo-aggressività';
+
+  @override
+  String quiz_commMixed(String primary, String secondary) {
+    return 'Misto: $primary + $secondary';
+  }
+
+  @override
+  String quiz_commSummaryTie(String primary, String secondary) {
+    return 'Le tue risposte mostrano uno schema misto, con $primary e $secondary alla pari.';
+  }
+
+  @override
+  String quiz_commSummaryMixed(String primary, String secondary) {
+    return 'Le tue risposte mostrano uno schema misto, con punteggi molto vicini per $primary e $secondary.';
+  }
+
+  @override
+  String quiz_commSummaryLean(String primary, String secondary) {
+    return 'Le tue risposte tendono soprattutto verso $primary, con presenza anche di $secondary.';
+  }
+
+  @override
+  String get quiz_commDescAssertive => 'Le tue risposte suggeriscono che spesso cerchi di esprimere i bisogni in modo diretto, facendo spazio al punto di vista dell\'altra persona.';
+
+  @override
+  String get quiz_commDescPassive => 'Le tue risposte suggeriscono che a volte potresti trattenere bisogni o disaccordi, soprattutto quando farsi sentire sembra difficile.';
+
+  @override
+  String get quiz_commDescAggressive => 'Le tue risposte suggeriscono che i sentimenti forti a volte possano emergere come interruzioni, accuse o toni forti. È uno schema da notare, non un giudizio su di te.';
+
+  @override
+  String get quiz_commDescPassiveAggressive => 'Le tue risposte suggeriscono che la frustrazione a volte possa uscire in modo indiretto invece di essere detta apertamente. È uno schema da notare, non un\'etichetta fissa.';
+
+  @override
+  String get quiz_conflictNameCollaborating => 'Collaborazione';
+
+  @override
+  String get quiz_conflictNameCompeting => 'Competizione';
+
+  @override
+  String get quiz_conflictNameAvoiding => 'Evitamento';
+
+  @override
+  String get quiz_conflictNameAccommodating => 'Accomodamento';
+
+  @override
+  String get quiz_conflictNameCompromising => 'Compromesso';
+
+  @override
+  String quiz_conflictTied(String primary, String secondary) {
+    return 'Pari: $primary + $secondary';
+  }
+
+  @override
+  String quiz_conflictMixed(String primary, String secondary) {
+    return 'Misto: $primary + $secondary';
+  }
+
+  @override
+  String quiz_conflictSummaryTie(String primary, String secondary) {
+    return 'Le tue risposte mettono $primary e $secondary alla pari in cima.';
+  }
+
+  @override
+  String quiz_conflictSummaryMixed(String primary, String secondary) {
+    return 'Le tue risposte mostrano uno schema misto, con punteggi molto vicini per $primary e $secondary.';
+  }
+
+  @override
+  String quiz_conflictSummaryLean(String primary, String secondary) {
+    return 'Le tue risposte tendono soprattutto verso $primary, con presenza anche di $secondary.';
+  }
+
+  @override
+  String get quiz_conflictDescCollaborating => 'Le tue risposte suggeriscono che spesso cerchi di capire le preoccupazioni in gioco e di lavorare verso una soluzione che risponda ai bisogni importanti di ciascuna parte.';
+
+  @override
+  String get quiz_conflictDescCompeting => 'Le tue risposte suggeriscono che potresti spingere con decisione per l\'esito che preferisci, soprattutto quando la questione, il momento o il principio ti sembrano importanti.';
+
+  @override
+  String get quiz_conflictDescAvoiding => 'Le tue risposte suggeriscono che a volte potresti tirarti indietro, rimandare o lasciare perdere un disaccordo. Il contesto e la sicurezza possono influire su quando questo ti sembra possibile o protettivo.';
+
+  @override
+  String get quiz_conflictDescAccommodating => 'Le tue risposte suggeriscono che a volte potresti mettere da parte la tua preferenza per sostenere l\'armonia o le preoccupazioni dell\'altra persona.';
+
+  @override
+  String get quiz_conflictDescCompromising => 'Le tue risposte suggeriscono che spesso cerchi una via di mezzo praticabile in cui ciascuno adatta qualcosa.';
+
+  @override
+  String get quiz_resultPrimary => 'Principale';
+
+  @override
+  String get quiz_resultSecondary => 'Secondario';
+
+  @override
+  String get quiz_resultTopTendency => 'Tendenza principale';
+
+  @override
+  String get quiz_resultAlsoTied => 'Alla pari';
+
+  @override
+  String get quiz_yourSpectrum => 'Il tuo spettro';
+
+  @override
+  String get quiz_theirSpectrum => 'Il suo spettro';
+
+  @override
+  String get quiz_whatThisMeans => 'Che cosa significa';
+
+  @override
+  String get quiz_retake => 'Rifai il quiz';
+
+  @override
+  String get quiz_backToProfile => 'Torna al profilo';
+
+  @override
+  String get quiz_especially => 'In particolare';
+
+  @override
+  String get quiz_commSnapshotTitle => 'Un\'istantanea della tua comunicazione';
+
+  @override
+  String get quiz_conflictSnapshotTitle => 'Un\'istantanea dei tuoi conflitti';
+
+  @override
+  String get quiz_commLimitation => 'Questo rispecchia come hai risposto oggi. La comunicazione può cambiare con il contesto, la sicurezza, la cultura e le dinamiche della relazione.';
+
+  @override
+  String get quiz_conflictLimitation => 'Questo rispecchia come hai risposto oggi. Le risposte ai conflitti possono cambiare con il contesto, il potere, la sicurezza, la cultura e le dinamiche della relazione.';
+
+  @override
+  String get quiz_attachmentYourStyle => 'Il tuo stile di attaccamento';
+
+  @override
+  String get quiz_spectrumSecure => 'Sicuro';
+
+  @override
+  String get quiz_spectrumAnxious => 'Ansioso';
+
+  @override
+  String get quiz_spectrumAvoidant => 'Evitante';
+
+  @override
+  String get quiz_spectrumFearful => 'Timoroso';
+
+  @override
+  String get quiz_attachmentInPractice => 'Che cosa significa nella pratica';
+
+  @override
+  String get quiz_attachmentSnapshot => 'È un\'istantanea, non un\'etichetta. Gli stili di attaccamento cambiano con la crescita, la terapia e l\'esperienza.';
+
+  @override
+  String get quiz_frameworkNote => 'Si basa su un modello molto diffuso, non su una scienza.';
+
+  @override
+  String get quiz_loveIntro => 'Che cosa ti fa sentire amore in questo momento? Valuta ogni voce. Puoi cambiarlo quando vuoi.';
+
+  @override
+  String get quiz_loveEspeciallyOptional => 'In particolare (facoltativo)';
+
+  @override
+  String get quiz_loveSaveFailed => 'Non è stato possibile salvare. Riprova.';
+
+  @override
+  String get quiz_loveResultTitle => 'Che cosa mi fa sentire amore in questo momento';
+
+  @override
+  String get quiz_loveEarlier => 'Dalle tue risposte precedenti. Puoi cambiarle quando vuoi.';
+
+  @override
+  String get quiz_loveChange => 'Cambia';
+
+  @override
+  String get quiz_lovingWayWords => 'Parole';
+
+  @override
+  String get quiz_lovingWayInlineWords => 'parole';
+
+  @override
+  String get quiz_lovingWayTime => 'Tempo insieme';
+
+  @override
+  String get quiz_lovingWayInlineTime => 'tempo insieme';
+
+  @override
+  String get quiz_lovingWayHelp => 'Aiuto';
+
+  @override
+  String get quiz_lovingWayInlineHelp => 'aiuto';
+
+  @override
+  String get quiz_lovingWayTouch => 'Contatto fisico';
+
+  @override
+  String get quiz_lovingWayInlineTouch => 'contatto fisico';
+
+  @override
+  String get quiz_lovingWayGifts => 'Piccoli regali';
+
+  @override
+  String get quiz_lovingWayInlineGifts => 'piccoli regali';
+
+  @override
+  String get quiz_lovingRatingNotReally => 'Non proprio';
+
+  @override
+  String get quiz_lovingRatingALittle => 'Un po\'';
+
+  @override
+  String get quiz_lovingRatingALot => 'Molto';
+
+  @override
+  String get quiz_lovingMomentStressed => 'Nei momenti di stress';
+
+  @override
+  String get quiz_lovingMomentSad => 'Nei momenti di tristezza';
+
+  @override
+  String get quiz_lovingMomentCelebrating => 'Quando si festeggia';
+
+  @override
+  String get quiz_lovingMomentEveryday => 'Ogni giorno';
+
+  @override
+  String quiz_lovingSummaryALot(String ways) {
+    return 'Molto: $ways';
+  }
+
+  @override
+  String quiz_lovingSummaryALittle(String ways) {
+    return 'Un po\': $ways';
+  }
+
+  @override
+  String get quiz_lovingSummaryNone => 'Non ancora impostato';
+
+  @override
+  String get quiz_partnerLoveTitle => 'Che cosa fa sentire amore al tuo partner';
+
+  @override
+  String get quiz_partnerCommTitle => 'Stile di comunicazione del tuo partner';
+
+  @override
+  String get quiz_partnerConflictTitle => 'Stile nei conflitti del tuo partner';
+
+  @override
+  String get quiz_partnerDefaultTitle => 'Risultato del quiz del tuo partner';
+
+  @override
+  String get quiz_partnerAttachmentStays => 'I risultati sull\'attaccamento restano a chi ha fatto il quiz.';
+
+  @override
+  String get quiz_partnerNotAvailable => 'Risultato non disponibile';
+
+  @override
+  String get quiz_partnerCommNote => 'Il tuo partner l\'ha condiviso con te. Rispecchia come ha risposto quel giorno e può cambiare con il contesto, la sicurezza, la cultura e le dinamiche della relazione.';
+
+  @override
+  String get quiz_partnerConflictNote => 'Il tuo partner l\'ha condiviso con te. Rispecchia come ha risposto quel giorno. Le risposte ai conflitti possono cambiare con il contesto, il potere, la sicurezza, la cultura e le dinamiche della relazione.';
+
+  @override
+  String get quiz_shareDone => 'Risultato condiviso con il tuo partner';
+
+  @override
+  String quiz_shareFailed(String error) {
+    return 'Condivisione non riuscita: $error';
+  }
+
+  @override
+  String get quiz_sharePrivateAgain => 'Il risultato è di nuovo privato';
+
+  @override
+  String get quiz_shareStopFailed => 'Non è stato possibile interrompere la condivisione. Riprova.';
+
+  @override
+  String quiz_shareConfirmTitle(String who, String name) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'named': 'Condividere con $name?',
+        'other': 'Condividere con il tuo partner?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quiz_shareConfirmBody(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'conflict': 'Vedrà i tuoi cinque punteggi di tendenza e il riepilogo. Non vedrà le tue singole risposte né i risultati precedenti. Puoi interrompere la condivisione in qualsiasi momento.',
+        'communication': 'Vedrà i tuoi quattro punteggi di tendenza e il riepilogo. Non vedrà le tue singole risposte né i risultati precedenti. Puoi interrompere la condivisione in qualsiasi momento.',
+        'other': 'Vedrà il tuo risultato attuale del quiz e il riepilogo. Non vedrà le tue singole risposte né i risultati precedenti. Puoi interrompere la condivisione in qualsiasi momento.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quiz_shareConfirmYes => 'Sì, condividi';
+
+  @override
+  String get quiz_shareSharedLabel => 'Condiviso con il tuo partner';
+
+  @override
+  String get quiz_shareStop => 'Interrompi la condivisione';
+
+  @override
+  String get quiz_shareButton => 'Condividi con il tuo partner';
+
+  @override
+  String get reflectionJournal_partRemovedSnack => 'Questa parte è stata rimossa su un altro dispositivo.';
+
+  @override
+  String get reflectionJournal_textTooLong => 'Quel testo è troppo lungo per essere salvato.';
+
+  @override
+  String get reflectionJournal_saveRetrying => 'Non è stato possibile salvare. Riproveremo.';
+
+  @override
+  String get games_platform_play => 'Gioca';
+
+  @override
+  String get games_platform_join => 'Unisciti';
+
+  @override
+  String get games_platform_yourTurn => 'Tocca a te';
+
+  @override
+  String get games_platform_playAgain => 'Gioca ancora';
+
+  @override
+  String get games_platform_comingSoon => 'In arrivo';
+
+  @override
+  String get games_platform_waitingForPartner => 'In attesa del tuo partner';
+
+  @override
+  String get games_platform_remind => 'Invia un promemoria';
+
+  @override
+  String get games_platform_openGame => 'Apri il gioco';
+
+  @override
+  String get games_platform_games => 'Giochi';
+
+  @override
+  String get games_platform_notAvailable => 'Questo gioco non è disponibile.';
+
+  @override
+  String get games_platform_couldNotStart => 'Non è stato possibile avviare il gioco. Riprova.';
+
+  @override
+  String get games_platform_needsRelationship => 'Questo gioco si sblocca quando una relazione è attiva.';
+
+  @override
+  String get games_platform_notPlayedYet => 'Non ancora giocato';
+
+  @override
+  String get games_platform_moreGames => 'Altri giochi';
+
+  @override
+  String get games_platform_continueTitle => 'Continua';
+
+  @override
+  String get games_platform_continuePlaying => 'Continua a giocare';
+
+  @override
+  String get games_platform_previouslyPlayed => 'Giocati di recente';
+
+  @override
+  String get games_platform_playTogether => 'Giocate insieme';
+
+  @override
+  String get games_platform_back => 'Indietro';
+
+  @override
+  String get games_platform_settings => 'Impostazioni';
+
+  @override
+  String get games_platform_howToPlay => 'Come si gioca';
+
+  @override
+  String get games_platform_close => 'Chiudi';
+
+  @override
+  String get games_platform_general => 'Generale';
+
+  @override
+  String get games_platform_support => 'Assistenza';
+
+  @override
+  String get games_platform_soundEffects => 'Effetti sonori';
+
+  @override
+  String get games_platform_soundEffectsHint => 'Tocchi, rivelazioni e vittorie';
+
+  @override
+  String get games_platform_music => 'Musica';
+
+  @override
+  String get games_platform_musicHint => 'Una melodia leggera mentre giochi';
+
+  @override
+  String get games_platform_haptics => 'Vibrazione';
+
+  @override
+  String get games_platform_hapticsHint => 'Un piccolo tocco che senti';
+
+  @override
+  String get games_platform_reportProblem => 'Segnala un problema';
+
+  @override
+  String get games_platform_leaveGame => 'Lascia il gioco';
+
+  @override
+  String get games_platform_stay => 'Resta';
+
+  @override
+  String get games_platform_next => 'Avanti';
+
+  @override
+  String get games_platform_skip => 'Salta';
+
+  @override
+  String get games_platform_gotIt => 'Ho capito';
+
+  @override
+  String get games_platform_backToGames => 'Torna ai giochi';
+
+  @override
+  String get games_platform_somethingWentWrong => 'Qualcosa è andato storto.';
+
+  @override
+  String get games_platform_tryAgain => 'Riprova';
+
+  @override
+  String get games_platform_signInToContinue => 'Accedi per continuare.';
+
+  @override
+  String get games_platform_notThrough => 'Non è andato a buon fine. Riprova.';
+
+  @override
+  String get games_platform_working => 'Un momento';
+
+  @override
+  String games_platform_waitingFor(String name) {
+    return 'In attesa che giochi $name';
+  }
+
+  @override
+  String games_platform_entryNumber(int number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String games_platform_roundOf(int round, int total) {
+    return 'Round $round di $total';
+  }
+
+  @override
+  String games_platform_lastPlayedOn(String date) {
+    return 'Ultima partita: $date';
+  }
+
+  @override
+  String games_platform_playWith(String name) {
+    return 'Gioca con $name';
+  }
+
+  @override
+  String games_platform_comingSoonNamed(String title) {
+    return '$title, in arrivo';
+  }
+
+  @override
+  String games_platform_playedTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Giocato $n volte',
+      one: 'Giocato una volta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_platform_partnerLabel => 'il tuo partner';
+
+  @override
+  String get games_platform_partnerLabelStart => 'Il tuo partner';
+
+  @override
+  String get games_platform_name_thisOrThat => 'Questo o quello';
+
+  @override
+  String get games_platform_name_truthOrDare => 'Verità o Obbligo';
+
+  @override
+  String get games_platform_name_thirtySix => '36 domande';
+
+  @override
+  String get games_platform_name_mirror => 'Specchio';
+
+  @override
+  String get games_platform_name_slidingScale => 'Scala graduata';
+
+  @override
+  String get games_platform_name_scenario => 'Scenario';
+
+  @override
+  String get games_platform_name_loveMap => 'Mappa dell\'amore';
+
+  @override
+  String get games_platform_name_paintBall => 'Paint Ball';
+
+  @override
+  String get games_platform_name_snakes => 'Serpenti e scale';
+
+  @override
+  String get games_platform_name_chess => 'Scacchi';
+
+  @override
+  String get games_platform_name_pool => 'Biliardo';
+
+  @override
+  String get games_platform_name_wordHunt => 'Caccia alla parola';
+
+  @override
+  String get games_platform_name_neverHaveIEver => 'Non ho mai';
+
+  @override
+  String get games_platform_tagline_thisOrThat => 'Scelte veloci, risultati rivelati insieme';
+
+  @override
+  String get games_platform_tagline_truthOrDare => 'Spunti giocosi per due';
+
+  @override
+  String get games_platform_tagline_thirtySix => 'Un modo lento e guidato per sentirsi più vicini';
+
+  @override
+  String get games_platform_tagline_wordHunt => 'Una parola nascosta. Trovala a modo tuo.';
+
+  @override
+  String get games_platform_tagline_snakes => 'Niente domande, solo un dado';
+
+  @override
+  String get games_platform_tagline_chess => 'L\'antico gioco dei re, una mossa ogni volta che hai un minuto';
+
+  @override
+  String get games_platform_tagline_pool => 'Palla 8, un tiro alla volta';
+
+  @override
+  String get games_platform_tagline_mirror => 'Quanto vi sapete leggere in questo momento?';
+
+  @override
+  String get games_platform_tagline_slidingScale => 'Dove si colloca ciascuno di voi su ciò che conta';
+
+  @override
+  String get games_platform_tagline_scenario => 'Cosa fareste ciascuno di voi, e perché';
+
+  @override
+  String get games_platform_tagline_loveMap => 'Il suo mondo interiore, pochi spunti alla volta';
+
+  @override
+  String get games_platform_tagline_paintBall => 'Battaglia di colori a turni';
+
+  @override
+  String get games_platform_tagline_neverHaveIEver => 'Confessioni leggere e risate';
+
+  @override
+  String get games_platform_collection_arcade => 'Arcade';
+
+  @override
+  String get games_platform_collection_quickPlay => 'Partite veloci';
+
+  @override
+  String get games_platform_collection_funAndPlayful => 'Divertenti e giocosi';
+
+  @override
+  String get games_platform_collection_goDeeper => 'Più a fondo';
+
+  @override
+  String games_platform_plusFeature(String label) {
+    return '$label, funzione Plus';
+  }
+
+  @override
+  String games_platform_titleAndTagline(String title, String tagline) {
+    return '$title, $tagline';
+  }
+
+  @override
+  String games_platform_titleAndStatus(String title, String status) {
+    return '$title, $status';
+  }
+
+  @override
+  String games_platform_listAnd(String start, String last) {
+    return '$start e $last';
+  }
+
+  @override
+  String get games_platform_listComma => ', ';
+
+  @override
+  String get games_platform_cardLetsPlay => 'Giochiamo!';
+
+  @override
+  String get games_platform_cardRevealReady => 'Rivelazione pronta';
+
+  @override
+  String get games_platform_cardFinished => 'Finita';
+
+  @override
+  String get games_platform_cardYouWon => 'Hai vinto!';
+
+  @override
+  String get games_platform_cardYouLost => 'Hai perso';
+
+  @override
+  String get games_platform_cardEnded => 'Terminata';
+
+  @override
+  String games_platform_cardYourTurnCount(int answered, int total) {
+    return 'Tocca a te · $answered di $total';
+  }
+
+  @override
+  String get games_platform_cardTapToPlay => 'Tocca per giocare';
+
+  @override
+  String get games_platform_cardYourMove => 'Tocca a te';
+
+  @override
+  String games_platform_cardTheirMove(String name) {
+    return 'Muove $name';
+  }
+
+  @override
+  String get games_platform_cardInProgress => 'In corso';
+
+  @override
+  String games_platform_cardAnswersToRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n risposte da leggere',
+      one: '1 risposta da leggere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_platform_cardGone => 'Non più disponibile';
+
+  @override
+  String get games_platform_cardUnavailable => 'Non disponibile';
+
+  @override
+  String get games_platform_cardGame => 'Gioco';
+
+  @override
+  String get games_platform_cardCouldNotLoad => 'Impossibile caricare ora';
+
+  @override
+  String games_platform_cardSemantics(String title, String label) {
+    return '$title. $label';
+  }
+
+  @override
+  String get games_platform_backToChat => 'Torna alla chat';
+
+  @override
+  String get games_platform_inviteSubtitle => 'Invitalo o invitala a giocare';
+
+  @override
+  String get games_platform_removeInvite => 'Rimuovi l\'invito al gioco';
+
+  @override
+  String get games_platform_inviteCouldNotSend => 'Invio non riuscito. Controlla la connessione.';
+
+  @override
+  String get games_platform_invitePlus => 'Iniziare un nuovo percorso di 36 domande fa parte di Plus. Vedi Impostazioni > Piano.';
+
+  @override
+  String get games_chess_side_white => 'Bianco';
+
+  @override
+  String get games_chess_side_black => 'Nero';
+
+  @override
+  String get games_chess_kind_pawn => 'pedone';
+
+  @override
+  String get games_chess_kind_knight => 'cavallo';
+
+  @override
+  String get games_chess_kind_bishop => 'alfiere';
+
+  @override
+  String get games_chess_kind_rook => 'torre';
+
+  @override
+  String get games_chess_kind_queen => 'donna';
+
+  @override
+  String get games_chess_kind_king => 're';
+
+  @override
+  String get games_chess_pieceTitle_pawn => 'Pedone';
+
+  @override
+  String get games_chess_pieceTitle_knight => 'Cavallo';
+
+  @override
+  String get games_chess_pieceTitle_bishop => 'Alfiere';
+
+  @override
+  String get games_chess_pieceTitle_rook => 'Torre';
+
+  @override
+  String get games_chess_pieceTitle_queen => 'Donna';
+
+  @override
+  String get games_chess_pieceTitle_king => 'Re';
+
+  @override
+  String games_chess_squareMoveTo(String piece, String square) {
+    return 'Muovi: $piece in $square';
+  }
+
+  @override
+  String games_chess_squareMoveToCapture(String piece, String square, String taken) {
+    return 'Muovi: $piece in $square e cattura: $taken';
+  }
+
+  @override
+  String games_chess_squareEmpty(String square) {
+    return '$square, vuota';
+  }
+
+  @override
+  String games_chess_squareOccupied(String side, String piece, String square, String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'selected': ', selezionato',
+        'inCheck': ', sotto scacco',
+        'both': ', selezionato, sotto scacco',
+        'other': '',
+      },
+    );
+    return '$piece del $side in $square$_temp0';
+  }
+
+  @override
+  String get games_chess_yourMove => 'Tocca a te muovere.';
+
+  @override
+  String games_chess_theirMove(String name) {
+    return 'Ora muove $name.';
+  }
+
+  @override
+  String games_chess_youPlay(String side) {
+    return 'Giochi col $side.';
+  }
+
+  @override
+  String games_chess_captionInvited(String name) {
+    return '$name ha iniziato una partita';
+  }
+
+  @override
+  String get games_chess_captionInvitationSent => 'Invito inviato';
+
+  @override
+  String get games_chess_seeLastGame => 'Vedi l\'ultima partita';
+
+  @override
+  String get games_chess_pastGames => 'Partite passate';
+
+  @override
+  String get games_chess_tooManyGames => 'Per ora basta nuove partite. Riprova tra un po\'.';
+
+  @override
+  String get games_chess_notFoundTitle => 'Non è stato possibile trovare questa partita a scacchi.';
+
+  @override
+  String get games_chess_endedUnplayedTitle => 'Questa partita a scacchi è finita prima di essere giocata.';
+
+  @override
+  String get games_chess_endedUnplayedBody => 'Iniziane una nuova da Scacchi quando vuoi.';
+
+  @override
+  String get games_chess_endedTitle => 'Questa partita a scacchi è stata terminata prima della fine.';
+
+  @override
+  String games_chess_endedBody(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves mosse',
+      one: '1 mossa',
+    );
+    return 'Questa partita è finita dopo $_temp0, senza vincitore.';
+  }
+
+  @override
+  String games_chess_endedBodyLapsed(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves mosse',
+      one: '1 mossa',
+    );
+    return 'Nessuno ha mosso per 14 giorni, quindi questa partita è finita dopo $_temp0, senza vincitore.';
+  }
+
+  @override
+  String get games_chess_howToPlay1 => 'Tu e il tuo partner muovete un pezzo a turno. Il Bianco muove per primo.';
+
+  @override
+  String get games_chess_howToPlay2 => 'Tocca uno dei tuoi pezzi per vedere tutte le caselle in cui può andare.';
+
+  @override
+  String get games_chess_howToPlay3 => 'Vinci con lo scacco matto: il re del tuo partner è sotto attacco e non può scappare.';
+
+  @override
+  String get games_chess_howToPlay4 => 'Non c\'è nessun orologio. Muovi quando hai un minuto, e il tuo partner viene avvisato quando tocca a lui o a lei.';
+
+  @override
+  String get games_chess_howToPlay5 => 'Tocca il pulsante rotondo con il cappello accanto al tuo nome per vedere come si muove ciascun pezzo.';
+
+  @override
+  String get games_chess_cardDraw => 'Patta';
+
+  @override
+  String get games_chess_pastGamesEmpty => 'Ancora nessuna partita finita.';
+
+  @override
+  String get games_chess_pastGamesFailed => 'Non è stato possibile caricare le partite passate.';
+
+  @override
+  String get games_chess_pastDrawStalemate => 'Patta per stallo';
+
+  @override
+  String get games_chess_pastDrawAgreed => 'Patta concordata';
+
+  @override
+  String get games_chess_pastDrawRepetition => 'Patta perché una posizione si è presentata tre volte';
+
+  @override
+  String get games_chess_pastDraw75 => 'Patta dopo 75 mosse per parte senza catture né mosse di pedone';
+
+  @override
+  String get games_chess_pastDrawInsufficient => 'Patta con troppo pochi pezzi per vincere';
+
+  @override
+  String get games_chess_pastDraw => 'Patta';
+
+  @override
+  String games_chess_pastResignedThem(String name) {
+    return '$name ha abbandonato';
+  }
+
+  @override
+  String get games_chess_pastResignedYou => 'Hai abbandonato';
+
+  @override
+  String get games_chess_pastWonMate => 'Hai vinto per scacco matto';
+
+  @override
+  String games_chess_pastLostMate(String name) {
+    return '$name ha vinto per scacco matto';
+  }
+
+  @override
+  String games_chess_pastGameLabel(String date, String line) {
+    return 'Partita del $date. $line';
+  }
+
+  @override
+  String get games_chess_youInCheck => 'Sei sotto scacco.';
+
+  @override
+  String games_chess_theyInCheck(String name) {
+    return '$name è sotto scacco.';
+  }
+
+  @override
+  String get games_chess_you => 'Tu';
+
+  @override
+  String games_chess_takenItem(String piece) {
+    return '$piece';
+  }
+
+  @override
+  String get games_chess_takenNothing => 'ancora niente';
+
+  @override
+  String games_chess_playerRowMine(String side, String taken) {
+    return 'Giochi col $side e hai catturato: $taken.';
+  }
+
+  @override
+  String games_chess_playerRowTheirs(String name, String side, String taken) {
+    return '$name gioca col $side e ha catturato: $taken.';
+  }
+
+  @override
+  String get games_chess_moveSent => 'Inviata';
+
+  @override
+  String get games_chess_moveNotSent => 'La tua mossa non è stata inviata. Controlla la connessione e riprova.';
+
+  @override
+  String get games_chess_moveNotAccepted => 'Quella mossa non è stata accettata, quindi non è cambiato nulla.';
+
+  @override
+  String get games_chess_promotionTitle => 'Il tuo pedone ha raggiunto l\'ultima traversa. Scegli il pezzo in cui si trasforma.';
+
+  @override
+  String games_chess_promoteTo(String piece) {
+    return 'Promuovi a $piece';
+  }
+
+  @override
+  String get games_chess_offerDraw => 'Offri patta';
+
+  @override
+  String games_chess_offerDrawTitle(String name) {
+    return 'Offrire patta a $name?';
+  }
+
+  @override
+  String get games_chess_offerDrawBody => 'Se accetta, la partita finisce senza vincitore.';
+
+  @override
+  String games_chess_drawOffered(String name) {
+    return 'Hai offerto patta. $name può accettarla o continuare a giocare.';
+  }
+
+  @override
+  String games_chess_drawDeclined(String name) {
+    return '$name ha continuato a giocare, quindi la partita prosegue.';
+  }
+
+  @override
+  String games_chess_drawOfferFrom(String name) {
+    return '$name offre patta.';
+  }
+
+  @override
+  String get games_chess_acceptDraw => 'Accetta la patta';
+
+  @override
+  String get games_chess_declineDraw => 'Continua a giocare';
+
+  @override
+  String get games_chess_drawTooSoon => 'Puoi offrire di nuovo patta dopo che avete fatto entrambi un\'altra mossa.';
+
+  @override
+  String get games_chess_drawNotSent => 'Non è stato inviato. Controlla la connessione e riprova.';
+
+  @override
+  String get games_chess_drawOfferStale => 'La scacchiera è cambiata, quindi la tua offerta di patta non è stata inviata.';
+
+  @override
+  String get games_chess_resultWordCheckmate => 'SCACCO MATTO';
+
+  @override
+  String get games_chess_resultWordResigned => 'ABBANDONO';
+
+  @override
+  String get games_chess_resultWordStalemate => 'STALLO';
+
+  @override
+  String get games_chess_resultWordDraw => 'PATTA';
+
+  @override
+  String get games_chess_resultWordOver => 'FINITA';
+
+  @override
+  String get games_chess_resultCheckmate => 'Scacco matto.';
+
+  @override
+  String get games_chess_resultCheckmateWon => 'Scacco matto. Hai vinto.';
+
+  @override
+  String games_chess_resultCheckmateLost(String name) {
+    return 'Scacco matto. Ha vinto $name.';
+  }
+
+  @override
+  String games_chess_resultResignedWon(String name) {
+    return '$name ha abbandonato, quindi hai vinto.';
+  }
+
+  @override
+  String games_chess_resultResignedLost(String name) {
+    return 'Hai abbandonato, quindi ha vinto $name.';
+  }
+
+  @override
+  String get games_chess_resultStalemateMine => 'È patta per stallo: non hai nessuna mossa consentita e non sei sotto scacco.';
+
+  @override
+  String games_chess_resultStalemateTheirs(String name) {
+    return 'È patta per stallo: $name non ha nessuna mossa consentita e non è sotto scacco.';
+  }
+
+  @override
+  String get games_chess_resultAgreed => 'Avete concordato una patta.';
+
+  @override
+  String get games_chess_resultRepetition => 'È patta, perché la stessa posizione si è presentata tre volte.';
+
+  @override
+  String get games_chess_result75 => 'È patta, perché sono passate 75 mosse per parte senza catture e senza mosse di pedone.';
+
+  @override
+  String get games_chess_resultInsufficient => 'È patta, perché nessuno dei due ha abbastanza pezzi per dare scacco matto.';
+
+  @override
+  String get games_chess_resultOver => 'Questa partita a scacchi è finita.';
+
+  @override
+  String games_chess_movesPlayed(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves mosse',
+      one: '1 mossa',
+    );
+    return 'La partita è durata $_temp0.';
+  }
+
+  @override
+  String get games_chess_endGame => 'Termina la partita';
+
+  @override
+  String get games_chess_endGameTitle => 'Terminare questa partita?';
+
+  @override
+  String get games_chess_endGameBody => 'Non avete ancora fatto entrambi una mossa, quindi questa partita finirà senza risultato.';
+
+  @override
+  String get games_chess_resign => 'Abbandona';
+
+  @override
+  String get games_chess_resignTitle => 'Abbandonare questa partita?';
+
+  @override
+  String games_chess_resignBody(String name) {
+    return 'Se abbandoni, la partita la vince $name.';
+  }
+
+  @override
+  String get games_chess_keepPlaying => 'Continua a giocare';
+
+  @override
+  String get games_chess_leaveFailed => 'Non è stato inviato. Controlla la connessione e riprova.';
+
+  @override
+  String get games_chess_inviteYouAreWhite => 'Giochi col Bianco e fai la prima mossa';
+
+  @override
+  String games_chess_inviteYouAreBlack(String name) {
+    return '$name gioca col Bianco e fa la prima mossa';
+  }
+
+  @override
+  String get games_chess_inviteNoClock => 'Nessun orologio';
+
+  @override
+  String get games_chess_inviteShowsMoves => 'Mostra dove può andare ogni pezzo';
+
+  @override
+  String games_chess_inviteSentHeading(String name) {
+    return 'In attesa che $name si unisca';
+  }
+
+  @override
+  String games_chess_inviteHeading(String name) {
+    return '$name vuole giocare a scacchi con te';
+  }
+
+  @override
+  String get games_chess_inviteNote => 'Prime volte con gli scacchi? Tocca un pezzo qualsiasi e la scacchiera mostra dove può andare.';
+
+  @override
+  String get games_chess_inviteWaitingForYou => 'Aspetta te';
+
+  @override
+  String get games_chess_notNow => 'Non ora';
+
+  @override
+  String get games_chess_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_chess_joinFailed => 'Non è stato possibile unirti. Riprova.';
+
+  @override
+  String get games_chess_shapePawn => 'Il pedone avanza di una casella in linea retta, o di due alla sua prima mossa, e cattura di una casella in diagonale.';
+
+  @override
+  String get games_chess_shapeKnight => 'Il cavallo si muove a L: due caselle in una direzione, poi una di lato.';
+
+  @override
+  String get games_chess_shapeBishop => 'L\'alfiere si muove in diagonale, finché la strada è libera.';
+
+  @override
+  String get games_chess_shapeRook => 'La torre si muove in linea retta, lungo una traversa o una colonna, finché la strada è libera.';
+
+  @override
+  String get games_chess_shapeQueen => 'La donna si muove in linea retta o in diagonale, finché la strada è libera.';
+
+  @override
+  String get games_chess_shapeKing => 'Il re si muove di una casella in qualsiasi direzione.';
+
+  @override
+  String get games_chess_refusalBlocked => 'C\'è un altro pezzo in mezzo, e solo il cavallo può saltare i pezzi.';
+
+  @override
+  String get games_chess_refusalPawnStraightCapture => 'Il pedone non può avanzare dritto su un altro pezzo. Cattura di una casella in diagonale.';
+
+  @override
+  String get games_chess_refusalPawnDiagonalNeedsCapture => 'Il pedone si muove in diagonale solo quando cattura un pezzo lì.';
+
+  @override
+  String get games_chess_refusalPawnDoubleStep => 'Il pedone può avanzare di due caselle solo alla sua prima mossa.';
+
+  @override
+  String get games_chess_refusalLeavesKingInCheck => 'Così lasceresti il tuo re sotto scacco.';
+
+  @override
+  String get games_chess_refusalKingIntoCheck => 'Il tuo re non può andare su una casella attaccata.';
+
+  @override
+  String get games_chess_refusalMustAnswerCheck => 'Sei sotto scacco, quindi la tua mossa deve togliere il tuo re dallo scacco.';
+
+  @override
+  String get games_chess_refusalCastleNoRight => 'Non puoi più arroccare da quel lato, perché il tuo re si è mosso, oppure quella torre si è mossa o è stata catturata.';
+
+  @override
+  String get games_chess_refusalCastleOutOfCheck => 'Non puoi arroccare mentre il tuo re è sotto scacco.';
+
+  @override
+  String get games_chess_refusalCastleBlocked => 'Puoi arroccare solo quando le caselle tra il tuo re e la tua torre sono libere.';
+
+  @override
+  String get games_chess_refusalCastleThroughCheck => 'Il tuo re non può arroccare passando o finendo su una casella attaccata.';
+
+  @override
+  String games_chess_nowhereInCheck(String piece) {
+    return 'Questo pezzo ($piece) non può togliere il tuo re dallo scacco.';
+  }
+
+  @override
+  String games_chess_nowhereToGo(String piece) {
+    return 'Questo pezzo ($piece) per ora non ha dove andare.';
+  }
+
+  @override
+  String games_chess_partnersPiece(String name) {
+    return 'Quel pezzo lo muove $name.';
+  }
+
+  @override
+  String get games_chess_showMoves => 'Mostra dove possono andare i pezzi';
+
+  @override
+  String get games_chess_showMovesBody => 'Quando tocchi uno dei tuoi pezzi, la scacchiera segna tutte le caselle in cui può andare.';
+
+  @override
+  String get games_chess_piecesTitle => 'Come si muovono i pezzi';
+
+  @override
+  String get games_chess_entryCheckTitle => 'Scacco';
+
+  @override
+  String get games_chess_entryCheckBody => 'Il tuo re è sotto attacco. La tua prossima mossa deve fermare l\'attacco.';
+
+  @override
+  String get games_chess_entryCheckmateTitle => 'Scacco matto';
+
+  @override
+  String get games_chess_entryCheckmateBody => 'Il re è sotto attacco e nessuna mossa può salvarlo. La partita è finita.';
+
+  @override
+  String get games_chess_entryCastlingTitle => 'Arrocco';
+
+  @override
+  String get games_chess_entryCastlingBody => 'Una volta per partita il tuo re può spostarsi di due caselle verso una torre, e la torre gli salta oltre. Nessuno dei due deve essersi mosso, le caselle tra loro devono essere libere e il re non deve essere sotto scacco né attraversare una casella attaccata.';
+
+  @override
+  String get games_chess_entryPassingTitle => 'Presa en passant';
+
+  @override
+  String get games_chess_entryPassingBody => 'Quando un pedone avanza di due caselle e finisce accanto al tuo pedone, puoi catturarlo alla mossa immediatamente successiva come se avesse avanzato di una. La scacchiera cerchia la casella vuota in cui va il tuo pedone, e il pedone accanto viene catturato.';
+
+  @override
+  String get games_chess_entryPromotionTitle => 'Promozione';
+
+  @override
+  String get games_chess_entryPromotionBody => 'Un pedone che raggiunge l\'ultima traversa diventa una donna, una torre, un alfiere o un cavallo. Scegli tu.';
+
+  @override
+  String get games_chess_entryDrawsTitle => 'Patte';
+
+  @override
+  String get games_chess_entryDrawsBody => 'La partita è patta quando chi deve muovere non ha nessuna mossa e non è sotto scacco, quando la stessa posizione si presenta tre volte, quando passano 75 mosse per parte senza catture e senza mosse di pedone, quando nessuno dei due può dare scacco matto, o quando siete d\'accordo entrambi.';
+
+  @override
+  String get games_chess_coachSideWhite => 'Questa è la scacchiera dal tuo lato. Giochi col Bianco, quindi fai tu la prima mossa.';
+
+  @override
+  String games_chess_coachSideBlack(String name) {
+    return 'Questa è la scacchiera dal tuo lato. Giochi col Nero, quindi inizia $name.';
+  }
+
+  @override
+  String get games_chess_coachTouch => 'Tocca uno dei tuoi pezzi per vedere dove può andare. Un punto è una casella libera e un anello è un pezzo che puoi catturare.';
+
+  @override
+  String get games_chess_coachWhy => 'Tocca una casella segnata per spostarti lì. Se una mossa non è consentita, il gioco ti dice perché.';
+
+  @override
+  String get games_chess_coachHelp => 'Questo pulsante mostra come si muove ciascun pezzo, ogni volta che vuoi.';
+
+  @override
+  String get games_chess_castledKingMine => 'Hai arroccato sul lato del re.';
+
+  @override
+  String get games_chess_castledQueenMine => 'Hai arroccato sul lato della donna.';
+
+  @override
+  String games_chess_castledKingTheirs(String name) {
+    return '$name ha arroccato sul lato del re.';
+  }
+
+  @override
+  String games_chess_castledQueenTheirs(String name) {
+    return '$name ha arroccato sul lato della donna.';
+  }
+
+  @override
+  String games_chess_promoCaptureMine(String name, String captured, String square, String promotion) {
+    return 'Il tuo pedone ha catturato un pezzo di $name ($captured) in $square ed è stato promosso a $promotion.';
+  }
+
+  @override
+  String games_chess_promoCaptureTheirs(String name, String captured, String square, String promotion) {
+    return '$name muove: il pedone cattura un tuo pezzo ($captured) in $square ed è promosso a $promotion.';
+  }
+
+  @override
+  String games_chess_promoMine(String promotion) {
+    return 'Il tuo pedone ha raggiunto l\'ultima traversa ed è stato promosso a $promotion.';
+  }
+
+  @override
+  String games_chess_promoTheirs(String name, String promotion) {
+    return '$name muove: il pedone raggiunge l\'ultima traversa ed è promosso a $promotion.';
+  }
+
+  @override
+  String games_chess_passingMine(String name) {
+    return 'Il tuo pedone ha catturato en passant un pedone di $name.';
+  }
+
+  @override
+  String games_chess_passingTheirs(String name) {
+    return '$name muove: il pedone cattura en passant un tuo pedone.';
+  }
+
+  @override
+  String games_chess_tookMine(String piece, String name, String captured, String square) {
+    return 'Muovi tu: $piece cattura un pezzo di $name ($captured) in $square.';
+  }
+
+  @override
+  String games_chess_tookTheirs(String name, String piece, String captured, String square) {
+    return '$name muove: $piece cattura un tuo pezzo ($captured) in $square.';
+  }
+
+  @override
+  String games_chess_movedMine(String piece, String square) {
+    return 'Muovi tu: $piece in $square.';
+  }
+
+  @override
+  String games_chess_movedTheirs(String name, String piece, String square) {
+    return '$name muove: $piece in $square.';
+  }
+
+  @override
+  String get games_chess_wordsCastleKing => 'arrocco sul lato del re';
+
+  @override
+  String get games_chess_wordsCastleQueen => 'arrocco sul lato della donna';
+
+  @override
+  String get games_chess_wordsPassing => 'pedone cattura pedone en passant';
+
+  @override
+  String games_chess_wordsMove(String piece, String square) {
+    return '$piece in $square';
+  }
+
+  @override
+  String games_chess_wordsMovePromo(String piece, String square, String promotion) {
+    return '$piece in $square, promosso a $promotion';
+  }
+
+  @override
+  String games_chess_wordsTakes(String piece, String captured, String square) {
+    return '$piece cattura $captured in $square';
+  }
+
+  @override
+  String games_chess_wordsTakesPromo(String piece, String captured, String square, String promotion) {
+    return '$piece cattura $captured in $square, promosso a $promotion';
+  }
+
+  @override
+  String games_chess_wordsCheck(String words) {
+    return '$words, scacco';
+  }
+
+  @override
+  String get games_chess_seeMoves => 'Vedi le mosse';
+
+  @override
+  String get games_chess_movesKey => 'Ogni mossa indica il pezzo e la casella in cui è andato. Le lettere sono quelle inglesi: K è il re, Q la donna, R una torre, B un alfiere e N un cavallo, mentre il pedone non ha lettera. Una x indica una cattura, + lo scacco, # lo scacco matto, =Q un pedone promosso a donna e O-O l\'arrocco.';
+
+  @override
+  String get games_chess_movesTitle => 'Le mosse finora';
+
+  @override
+  String get games_chess_noMovesYet => 'Nessuno ha ancora mosso.';
+
+  @override
+  String get games_chess_whiteIsMine => 'Giochi col Bianco.';
+
+  @override
+  String games_chess_whiteIsTheirs(String name) {
+    return '$name gioca col Bianco.';
+  }
+
+  @override
+  String games_chess_moveRowWhite(int number, String white) {
+    return 'Mossa $number. Bianco: $white.';
+  }
+
+  @override
+  String games_chess_moveRowBoth(int number, String white, String black) {
+    return 'Mossa $number. Bianco: $white. Nero: $black.';
+  }
+
+  @override
+  String get games_chess_newestMove => 'Questa è la mossa più recente.';
+
+  @override
+  String get games_pool_ballCue => 'la palla bianca';
+
+  @override
+  String games_pool_ballNumbered(int id) {
+    return 'la palla $id';
+  }
+
+  @override
+  String get games_pool_pocket_bottomLeft => 'la buca in basso a sinistra';
+
+  @override
+  String get games_pool_pocket_bottomRight => 'la buca in basso a destra';
+
+  @override
+  String get games_pool_pocket_middleLeft => 'la buca centrale a sinistra';
+
+  @override
+  String get games_pool_pocket_middleRight => 'la buca centrale a destra';
+
+  @override
+  String get games_pool_pocket_topLeft => 'la buca in alto a sinistra';
+
+  @override
+  String get games_pool_pocket_topRight => 'la buca in alto a destra';
+
+  @override
+  String get games_pool_pocket_other => 'una buca';
+
+  @override
+  String get games_pool_group_solids => 'le palle a tinta unita';
+
+  @override
+  String get games_pool_group_stripes => 'le palle a righe';
+
+  @override
+  String get games_pool_groupTitle_solids => 'Tinta unita';
+
+  @override
+  String get games_pool_groupTitle_stripes => 'A righe';
+
+  @override
+  String get games_pool_you => 'Tu';
+
+  @override
+  String get games_pool_yourShot => 'Tocca a te tirare.';
+
+  @override
+  String games_pool_theirShot(String name) {
+    return 'Ora tira $name.';
+  }
+
+  @override
+  String get games_pool_placeCueBall => 'Hai la palla bianca in mano, quindi mettila ovunque sul tavolo.';
+
+  @override
+  String get games_pool_placeForBreak => 'Metti la palla bianca dietro la linea, poi fai la spaccata.';
+
+  @override
+  String get games_pool_placementOff => 'La palla bianca deve stare sul tavolo, dentro le sponde.';
+
+  @override
+  String get games_pool_placementPocket => 'La palla bianca non può essere messa in una buca.';
+
+  @override
+  String get games_pool_placementBall => 'La palla bianca non può essere messa sopra un\'altra palla.';
+
+  @override
+  String get games_pool_placementHead => 'Alla spaccata, la palla bianca deve stare dietro la linea.';
+
+  @override
+  String get games_pool_placementOther => 'La palla bianca non può essere messa lì.';
+
+  @override
+  String get games_pool_callThePocket => 'Sei sulla palla 8, quindi tocca la buca in cui la metterai prima di tirare.';
+
+  @override
+  String games_pool_calledPocket(String pocket) {
+    return 'Per la palla 8 hai indicato $pocket.';
+  }
+
+  @override
+  String get games_pool_refusalEightOnOpenTable => 'Finché il tavolo è aperto, la palla bianca non può toccare per prima la palla 8.';
+
+  @override
+  String get games_pool_refusalNotMyGroup => 'La palla bianca deve toccare per prima una delle tue palle.';
+
+  @override
+  String get games_pool_refusalNotTheEight => 'Sei sulla palla 8, quindi la palla bianca deve toccarla per prima.';
+
+  @override
+  String get games_pool_inTheWayCue => 'La palla bianca è in mezzo.';
+
+  @override
+  String games_pool_inTheWayNumbered(int id) {
+    return 'La palla $id è in mezzo.';
+  }
+
+  @override
+  String get games_pool_cutTooThin => 'Quel taglio è troppo sottile da fare da dove si trova la palla bianca.';
+
+  @override
+  String games_pool_shotBreakNone(String who) {
+    return '$who: spaccata, nessuna palla in buca.';
+  }
+
+  @override
+  String games_pool_shotMissed(String who) {
+    return '$who: nessuna palla in buca.';
+  }
+
+  @override
+  String games_pool_shotBrokePocketed(String who, String balls) {
+    return '$who: spaccata, in buca $balls.';
+  }
+
+  @override
+  String games_pool_shotPocketed(String who, String balls) {
+    return '$who: in buca $balls.';
+  }
+
+  @override
+  String games_pool_shotOtherOneMine(String balls, String name) {
+    return '$balls è di $name.';
+  }
+
+  @override
+  String games_pool_shotOtherManyMine(String balls, String name) {
+    return '$balls sono di $name.';
+  }
+
+  @override
+  String games_pool_shotOtherOneYours(String balls) {
+    return '$balls è tua.';
+  }
+
+  @override
+  String games_pool_shotOtherManyYours(String balls) {
+    return '$balls sono tue.';
+  }
+
+  @override
+  String get games_pool_foulNoContact => 'La palla bianca non ha toccato nessuna palla.';
+
+  @override
+  String games_pool_foulWrongEightTheirs(String name) {
+    return '$name è sulla palla 8, quindi la palla bianca deve toccarla per prima.';
+  }
+
+  @override
+  String games_pool_foulWrongGroupTheirs(String name) {
+    return 'La palla bianca deve toccare per prima una delle palle di $name.';
+  }
+
+  @override
+  String get games_pool_foulNoRail => 'Dopo che la palla bianca ha toccato una palla, nessuna palla è finita in buca né ha raggiunto una sponda.';
+
+  @override
+  String get games_pool_foulScratch => 'La palla bianca è finita in buca.';
+
+  @override
+  String get games_pool_foulSoftBreak => 'Alla spaccata, una palla deve finire in buca oppure quattro palle devono raggiungere una sponda.';
+
+  @override
+  String get games_pool_foulOther => 'Quel tiro era un fallo.';
+
+  @override
+  String get games_pool_eightSpotted => 'La palla 8 è andata in buca alla spaccata, quindi è di nuovo sul suo punto.';
+
+  @override
+  String games_pool_assignedMine(String mine, String name, String theirs) {
+    return 'Tu hai $mine, e $name ha $theirs.';
+  }
+
+  @override
+  String games_pool_assignedTheirs(String name, String theirs, String mine) {
+    return '$name ha $theirs, e tu hai $mine.';
+  }
+
+  @override
+  String games_pool_ballInHandTheirs(String name) {
+    return '$name ha la palla bianca in mano, quindi può metterla ovunque.';
+  }
+
+  @override
+  String get games_pool_ballInHandYours => 'Hai la palla bianca in mano, quindi puoi metterla ovunque.';
+
+  @override
+  String get games_pool_goAgainMine => 'Tiri di nuovo.';
+
+  @override
+  String games_pool_goAgainTheirs(String name) {
+    return '$name tira di nuovo.';
+  }
+
+  @override
+  String get games_pool_onEightMine => 'Ora sei sulla palla 8.';
+
+  @override
+  String games_pool_onEightTheirs(String name) {
+    return 'Ora $name è sulla palla 8.';
+  }
+
+  @override
+  String get games_pool_replaySingleMine => 'Questo è il tuo tiro.';
+
+  @override
+  String games_pool_replaySingleTheirs(String name) {
+    return 'Questo è il tiro che ha fatto $name.';
+  }
+
+  @override
+  String games_pool_replayOrdinalMine(String index, String total) {
+    String _temp0 = intl.Intl.selectLogic(
+      index,
+      {
+        '1': 'primo',
+        '2': 'secondo',
+        '3': 'terzo',
+        '4': 'quarto',
+        '5': 'quinto',
+        '6': 'sesto',
+        '7': 'settimo',
+        '8': 'ottavo',
+        '9': 'nono',
+        '10': 'decimo',
+        '11': 'undicesimo',
+        '12': 'dodicesimo',
+        'other': '$index°',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      total,
+      {
+        '1': 'uno',
+        '2': 'due',
+        '3': 'tre',
+        '4': 'quattro',
+        '5': 'cinque',
+        '6': 'sei',
+        '7': 'sette',
+        '8': 'otto',
+        '9': 'nove',
+        '10': 'dieci',
+        '11': 'undici',
+        '12': 'dodici',
+        '13': 'tredici',
+        '14': 'quattordici',
+        '15': 'quindici',
+        'other': '$total',
+      },
+    );
+    return 'Questo è il tuo $_temp0 tiro su $_temp1.';
+  }
+
+  @override
+  String games_pool_replayOrdinalTheirs(String name, String index, String total) {
+    String _temp0 = intl.Intl.selectLogic(
+      index,
+      {
+        '1': 'primo',
+        '2': 'secondo',
+        '3': 'terzo',
+        '4': 'quarto',
+        '5': 'quinto',
+        '6': 'sesto',
+        '7': 'settimo',
+        '8': 'ottavo',
+        '9': 'nono',
+        '10': 'decimo',
+        '11': 'undicesimo',
+        '12': 'dodicesimo',
+        'other': '$index°',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      total,
+      {
+        '1': 'uno',
+        '2': 'due',
+        '3': 'tre',
+        '4': 'quattro',
+        '5': 'cinque',
+        '6': 'sei',
+        '7': 'sette',
+        '8': 'otto',
+        '9': 'nove',
+        '10': 'dieci',
+        '11': 'undici',
+        '12': 'dodici',
+        '13': 'tredici',
+        '14': 'quattordici',
+        '15': 'quindici',
+        'other': '$total',
+      },
+    );
+    return 'Questo è il $_temp0 tiro su $_temp1 che ha fatto $name.';
+  }
+
+  @override
+  String get games_pool_skipLabel => 'Salta al tavolo com\'è adesso';
+
+  @override
+  String get games_pool_why => 'Perché?';
+
+  @override
+  String get games_pool_whyLabel => 'Perché era un fallo?';
+
+  @override
+  String get games_pool_tableNotStarted => 'La partita non è ancora iniziata.';
+
+  @override
+  String get games_pool_tableOver => 'La partita è finita.';
+
+  @override
+  String get games_pool_tableYourShotInHand => 'Tocca a te tirare, e hai la palla bianca in mano.';
+
+  @override
+  String games_pool_tableBreak(String count) {
+    String _temp0 = intl.Intl.selectLogic(
+      count,
+      {
+        '1': 'c\'è una palla',
+        '2': 'ci sono due palle',
+        '3': 'ci sono tre palle',
+        '4': 'ci sono quattro palle',
+        '5': 'ci sono cinque palle',
+        '6': 'ci sono sei palle',
+        '7': 'ci sono sette palle',
+        '8': 'ci sono otto palle',
+        '9': 'ci sono nove palle',
+        '10': 'ci sono dieci palle',
+        '11': 'ci sono undici palle',
+        '12': 'ci sono dodici palle',
+        '13': 'ci sono tredici palle',
+        '14': 'ci sono quattordici palle',
+        '15': 'ci sono quindici palle',
+        'other': 'ci sono $count palle',
+      },
+    );
+    return 'Le palle sono nel triangolo per la spaccata, e sul tavolo $_temp0.';
+  }
+
+  @override
+  String games_pool_tableOpen(String count) {
+    String _temp0 = intl.Intl.selectLogic(
+      count,
+      {
+        '1': 'Oltre alla palla bianca, sul tavolo c\'è una palla',
+        '2': 'Oltre alla palla bianca, sul tavolo ci sono due palle',
+        '3': 'Oltre alla palla bianca, sul tavolo ci sono tre palle',
+        '4': 'Oltre alla palla bianca, sul tavolo ci sono quattro palle',
+        '5': 'Oltre alla palla bianca, sul tavolo ci sono cinque palle',
+        '6': 'Oltre alla palla bianca, sul tavolo ci sono sei palle',
+        '7': 'Oltre alla palla bianca, sul tavolo ci sono sette palle',
+        '8': 'Oltre alla palla bianca, sul tavolo ci sono otto palle',
+        '9': 'Oltre alla palla bianca, sul tavolo ci sono nove palle',
+        '10': 'Oltre alla palla bianca, sul tavolo ci sono dieci palle',
+        '11': 'Oltre alla palla bianca, sul tavolo ci sono undici palle',
+        '12': 'Oltre alla palla bianca, sul tavolo ci sono dodici palle',
+        '13': 'Oltre alla palla bianca, sul tavolo ci sono tredici palle',
+        '14': 'Oltre alla palla bianca, sul tavolo ci sono quattordici palle',
+        '15': 'Oltre alla palla bianca, sul tavolo ci sono quindici palle',
+        'other': 'Oltre alla palla bianca, sul tavolo ci sono $count palle',
+      },
+    );
+    return 'Il tavolo è aperto, quindi nessuno ha ancora le palle a tinta unita o a righe. $_temp0.';
+  }
+
+  @override
+  String get games_pool_tableNoneLeft => 'Non ti resta nessuna palla, quindi sei sulla palla 8.';
+
+  @override
+  String games_pool_tableMyLeft(String count, String balls) {
+    String _temp0 = intl.Intl.selectLogic(
+      count,
+      {
+        '1': 'Ti resta una palla',
+        '2': 'Ti restano due palle',
+        '3': 'Ti restano tre palle',
+        '4': 'Ti restano quattro palle',
+        '5': 'Ti restano cinque palle',
+        '6': 'Ti restano sei palle',
+        '7': 'Ti restano sette palle',
+        'other': 'Ti restano $count palle',
+      },
+    );
+    return '$_temp0: $balls.';
+  }
+
+  @override
+  String games_pool_tableTheirNone(String name) {
+    return '$name non ha più palle, quindi è sulla palla 8.';
+  }
+
+  @override
+  String games_pool_tableTheirLeft(String name, String count) {
+    String _temp0 = intl.Intl.selectLogic(
+      count,
+      {
+        '1': 'una palla',
+        '2': 'due palle',
+        '3': 'tre palle',
+        '4': 'quattro palle',
+        '5': 'cinque palle',
+        '6': 'sei palle',
+        '7': 'sette palle',
+        'other': '$count palle',
+      },
+    );
+    return '$name ha ancora $_temp0.';
+  }
+
+  @override
+  String get games_pool_resultEightBallWon => 'Hai imbucato la palla 8 nella buca che avevi indicato.';
+
+  @override
+  String games_pool_resultEightBallLost(String them, String name) {
+    return '$them ha imbucato la palla 8 nella buca indicata, quindi vince $name.';
+  }
+
+  @override
+  String games_pool_resultEightEarlyWon(String them) {
+    return '$them ha imbucato la palla 8 prima di finire le proprie palle, quindi vinci tu.';
+  }
+
+  @override
+  String games_pool_resultEightEarlyLost(String name) {
+    return 'Hai imbucato la palla 8 prima di finire le tue palle, quindi vince $name.';
+  }
+
+  @override
+  String games_pool_resultWrongPocketWon(String them) {
+    return '$them ha imbucato la palla 8 in una buca non indicata, quindi vinci tu.';
+  }
+
+  @override
+  String games_pool_resultWrongPocketLost(String name) {
+    return 'Hai imbucato la palla 8 in una buca che non avevi indicato, quindi vince $name.';
+  }
+
+  @override
+  String games_pool_resultEightFoulWon(String them) {
+    return '$them ha imbucato la palla 8 su un fallo, quindi vinci tu.';
+  }
+
+  @override
+  String games_pool_resultEightFoulLost(String name) {
+    return 'Hai imbucato la palla 8 su un fallo, quindi vince $name.';
+  }
+
+  @override
+  String games_pool_resultResignedWon(String them) {
+    return '$them ha abbandonato, quindi vinci tu.';
+  }
+
+  @override
+  String games_pool_resultResignedLost(String name) {
+    return 'Hai abbandonato, quindi vince $name.';
+  }
+
+  @override
+  String get games_pool_resultShotLimit => 'Dopo 200 tiri senza vincitore, la partita è patta.';
+
+  @override
+  String get games_pool_resultWonOther => 'Hai vinto questa partita a biliardo.';
+
+  @override
+  String games_pool_resultLostOther(String them) {
+    return '$them ha vinto questa partita a biliardo.';
+  }
+
+  @override
+  String get games_pool_resultWordEightBall => 'PALLA 8';
+
+  @override
+  String get games_pool_resultWordTooEarly => 'TROPPO PRESTO';
+
+  @override
+  String get games_pool_resultWordWrongPocket => 'BUCA SBAGLIATA';
+
+  @override
+  String get games_pool_resultWordFoul => 'FALLO';
+
+  @override
+  String get games_pool_resultWordResigned => 'ABBANDONO';
+
+  @override
+  String get games_pool_resultWordDraw => 'PATTA';
+
+  @override
+  String get games_pool_resultWordOver => 'FINITA';
+
+  @override
+  String games_pool_shotsPlayed(int shots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shots,
+      locale: localeName,
+      other: '$shots tiri',
+      one: '1 tiro',
+    );
+    return 'La partita è durata $_temp0.';
+  }
+
+  @override
+  String get games_pool_notFoundTitle => 'Non è stato possibile trovare questa partita a biliardo.';
+
+  @override
+  String get games_pool_endedUnplayedTitle => 'Questa partita a biliardo è finita prima che qualcuno tirasse.';
+
+  @override
+  String get games_pool_endedUnplayedBody => 'Iniziane una nuova da Biliardo quando vuoi.';
+
+  @override
+  String get games_pool_endedTitle => 'Questa partita a biliardo è stata terminata prima della fine.';
+
+  @override
+  String games_pool_endedBody(int shots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shots,
+      locale: localeName,
+      other: '$shots tiri',
+      one: '1 tiro',
+    );
+    return 'Questa partita è finita dopo $_temp0, senza vincitore.';
+  }
+
+  @override
+  String games_pool_endedBodyLapsed(int shots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shots,
+      locale: localeName,
+      other: '$shots tiri',
+      one: '1 tiro',
+    );
+    return 'Nessuno ha tirato per 14 giorni, quindi questa partita è finita dopo $_temp0, senza vincitore.';
+  }
+
+  @override
+  String games_pool_captionInvited(String name) {
+    return '$name ha iniziato una partita';
+  }
+
+  @override
+  String get games_pool_captionInvitationSent => 'Invito inviato';
+
+  @override
+  String get games_pool_seeLastGame => 'Vedi l\'ultima partita';
+
+  @override
+  String get games_pool_pastGames => 'Partite passate';
+
+  @override
+  String get games_pool_tooManyGames => 'Per ora basta nuove partite. Riprova tra un po\'.';
+
+  @override
+  String get games_pool_cardDraw => 'Patta';
+
+  @override
+  String get games_pool_pastGamesEmpty => 'Ancora nessuna partita finita.';
+
+  @override
+  String get games_pool_pastGamesFailed => 'Non è stato possibile caricare le partite passate.';
+
+  @override
+  String get games_pool_pastDraw => 'Patta dopo 200 tiri';
+
+  @override
+  String get games_pool_pastEightBallWon => 'Hai imbucato la palla 8 e hai vinto';
+
+  @override
+  String games_pool_pastEightBallLost(String them) {
+    return '$them ha imbucato la palla 8 e ha vinto';
+  }
+
+  @override
+  String games_pool_pastEightEarlyWon(String them) {
+    return '$them ha imbucato la palla 8 troppo presto, quindi hai vinto';
+  }
+
+  @override
+  String games_pool_pastEightEarlyLost(String name) {
+    return 'Hai imbucato la palla 8 troppo presto, quindi ha vinto $name';
+  }
+
+  @override
+  String games_pool_pastWrongPocketWon(String them) {
+    return '$them ha imbucato la palla 8 nella buca sbagliata, quindi hai vinto';
+  }
+
+  @override
+  String games_pool_pastWrongPocketLost(String name) {
+    return 'Hai imbucato la palla 8 nella buca sbagliata, quindi ha vinto $name';
+  }
+
+  @override
+  String games_pool_pastEightFoulWon(String them) {
+    return '$them ha imbucato la palla 8 su un fallo, quindi hai vinto';
+  }
+
+  @override
+  String games_pool_pastEightFoulLost(String name) {
+    return 'Hai imbucato la palla 8 su un fallo, quindi ha vinto $name';
+  }
+
+  @override
+  String games_pool_pastResignedThem(String them) {
+    return '$them ha abbandonato';
+  }
+
+  @override
+  String get games_pool_pastResignedYou => 'Hai abbandonato';
+
+  @override
+  String get games_pool_pastWonYou => 'Hai vinto';
+
+  @override
+  String games_pool_pastWonThem(String them) {
+    return '$them ha vinto';
+  }
+
+  @override
+  String games_pool_pastGameLabel(String date, String line) {
+    return 'Partita del $date. $line.';
+  }
+
+  @override
+  String get games_pool_shotNotSent => 'Il tuo tiro non è stato inviato. Controlla la connessione, poi invialo di nuovo.';
+
+  @override
+  String get games_pool_sendAgain => 'Invia di nuovo';
+
+  @override
+  String get games_pool_shotNotChecked => 'Quel tiro non è valido, perché il gioco non ha potuto controllarlo, quindi puoi rifarlo.';
+
+  @override
+  String games_pool_inviteHeading(String name) {
+    return '$name vuole giocare a biliardo con te';
+  }
+
+  @override
+  String games_pool_inviteSentHeading(String name) {
+    return 'In attesa che $name si unisca';
+  }
+
+  @override
+  String get games_pool_inviteYouBreak => 'Fai tu il primo tiro, la spaccata.';
+
+  @override
+  String games_pool_inviteTheyBreak(String name) {
+    return '$name fa il primo tiro, la spaccata.';
+  }
+
+  @override
+  String get games_pool_inviteNoClock => 'Non c\'è nessun orologio, quindi tira quando hai un minuto.';
+
+  @override
+  String get games_pool_inviteNote => 'Prime volte col biliardo? La linea di mira mostra dove andranno le palle prima che tiri.';
+
+  @override
+  String get games_pool_inviteWaitingForYou => 'Aspetta te';
+
+  @override
+  String get games_pool_notNow => 'Non ora';
+
+  @override
+  String get games_pool_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_pool_joinFailed => 'Non è stato possibile unirti. Riprova.';
+
+  @override
+  String get games_pool_endGame => 'Termina la partita';
+
+  @override
+  String get games_pool_endGameTitle => 'Terminare questa partita?';
+
+  @override
+  String get games_pool_endGameBody => 'Sono stati fatti meno di due tiri, quindi questa partita finirà senza risultato.';
+
+  @override
+  String get games_pool_resign => 'Abbandona';
+
+  @override
+  String get games_pool_resignTitle => 'Abbandonare questa partita?';
+
+  @override
+  String games_pool_resignBody(String name) {
+    return 'Se abbandoni, la partita la vince $name.';
+  }
+
+  @override
+  String get games_pool_keepPlaying => 'Continua a giocare';
+
+  @override
+  String get games_pool_leaveFailed => 'Non è stato inviato. Controlla la connessione e riprova.';
+
+  @override
+  String get games_pool_rulesTitle => 'Le regole del biliardo';
+
+  @override
+  String get games_pool_howToPlay1 => 'Trascina ovunque sul tavolo per mirare, e usa il righello sotto il tavolo per girare la mira un poco alla volta.';
+
+  @override
+  String get games_pool_howToPlay2 => 'Tira la stecca verso destra per scegliere quanto forte colpire e lascia andare per tirare. Rimettila all\'inizio per annullare.';
+
+  @override
+  String get games_pool_howToPlay3 => 'Tocca il pulsante della palla bianca per scegliere dove la stecca colpisce la palla bianca, il che le dà effetto.';
+
+  @override
+  String get games_pool_howToPlay4 => 'Tu e il tuo partner giocate a turno. Imbuca tutte le tue palle, a tinta unita o a righe, poi indica una buca e metti lì la palla 8 per vincere.';
+
+  @override
+  String get games_pool_howToPlay5 => 'Non c\'è nessun orologio. Tira quando hai un minuto, e il tuo partner viene avvisato quando tocca a lui o a lei.';
+
+  @override
+  String get games_pool_ruleBreakTitle => 'La spaccata';
+
+  @override
+  String get games_pool_ruleBreakBody => 'La partita inizia con la spaccata. Metti la palla bianca ovunque dietro la linea e tira contro il triangolo. Una palla deve finire in buca, oppure quattro palle devono raggiungere una sponda, altrimenti la spaccata è un fallo. Se la palla 8 va in buca alla spaccata, viene rimessa sul suo punto.';
+
+  @override
+  String get games_pool_ruleOpenTitle => 'Il tavolo aperto';
+
+  @override
+  String get games_pool_ruleOpenBody => 'Dopo la spaccata il tavolo è aperto, quindi nessuno ha ancora le palle a tinta unita o a righe. Puoi mirare a qualsiasi palla tranne la palla 8.';
+
+  @override
+  String get games_pool_ruleGroupsTitle => 'A tinta unita e a righe';
+
+  @override
+  String get games_pool_ruleGroupsBody => 'La prima palla imbucata in un tiro senza fallo decide i gruppi. Se è a tinta unita, numerata da 1 a 7, chi l\'ha tirata ha quelle a tinta unita, e l\'altra persona ha quelle a righe, numerate da 9 a 15.';
+
+  @override
+  String get games_pool_ruleLegalTitle => 'Un buon tiro';
+
+  @override
+  String get games_pool_ruleLegalBody => 'La palla bianca deve toccare per prima una delle tue palle. Poi una palla deve finire in buca, oppure una palla deve raggiungere una sponda. Se una delle tue palle va in buca, tiri di nuovo.';
+
+  @override
+  String get games_pool_ruleFoulsTitle => 'Falli';
+
+  @override
+  String get games_pool_ruleFoulsBody => 'È fallo quando la palla bianca non tocca nessuna palla, quando tocca per prima la palla sbagliata, quando finisce in buca, o quando dopo il primo contatto nessuna palla finisce in buca né raggiunge una sponda.';
+
+  @override
+  String get games_pool_ruleInHandTitle => 'Palla in mano';
+
+  @override
+  String get games_pool_ruleInHandBody => 'Dopo ogni fallo, l\'altra persona ha la palla bianca in mano e può metterla ovunque sul tavolo, tranne sopra un\'altra palla o in una buca.';
+
+  @override
+  String get games_pool_ruleEightTitle => 'La palla 8 e la sua buca';
+
+  @override
+  String get games_pool_ruleEightBody => 'Quando le tue palle sono finite, sei sulla palla 8. Tocca la buca in cui la metterai, poi tira. La palla bianca deve toccare per prima la palla 8.';
+
+  @override
+  String get games_pool_ruleEndTitle => 'Come finisce una partita';
+
+  @override
+  String get games_pool_ruleEndBody => 'Vinci imbucando la palla 8 nella buca che hai indicato. Perdi se la imbuchi prima che le tue palle siano finite, in una buca che non hai indicato, o su un fallo. Se nessuno ha vinto dopo 200 tiri, la partita è patta, e dopo i primi due tiri ciascuno di voi può abbandonare.';
+
+  @override
+  String get games_pool_coachTableMine => 'Questo è il tavolo, e tocca a te tirare.';
+
+  @override
+  String games_pool_coachTableTheirs(String name) {
+    return 'Questo è il tavolo, e ora tira $name.';
+  }
+
+  @override
+  String get games_pool_coachAim => 'Trascina ovunque sul tavolo per mirare. L\'anello mostra dove sarà la palla bianca quando tocca la prima palla.';
+
+  @override
+  String get games_pool_coachPull => 'Tira la stecca verso destra per scegliere quanto forte colpire, poi lascia andare per tirare.';
+
+  @override
+  String get games_pool_coachSpin => 'Questo pulsante dà effetto alla palla bianca, così può fermarsi, seguire o tornare indietro dopo l\'urto.';
+
+  @override
+  String get games_pool_coachBalls => 'Queste sono le tue palle. Imbucale tutte, poi metti la palla 8 nella buca che indichi.';
+
+  @override
+  String get games_pool_firstOnEight => 'Le tue palle sono finite, quindi sei sulla palla 8. Tocca una buca per indicarla: per vincere, la palla 8 deve finire lì.';
+
+  @override
+  String get games_pool_aimLine => 'Mostra la linea di mira';
+
+  @override
+  String get games_pool_aimLineBody => 'Il tavolo disegna dove andranno la palla bianca e la prima palla che tocca.';
+
+  @override
+  String get games_pool_stepControls => 'Controlli a passi';
+
+  @override
+  String get games_pool_stepControlsBody => 'Dei pulsanti prendono il posto del trascinamento, così puoi mirare, scegliere quanto forte colpire e tirare solo con dei tocchi.';
+
+  @override
+  String get games_pool_cueLabel => 'Questa è la stecca. Trascinala verso destra per tirarla indietro, e lascia andare per tirare.';
+
+  @override
+  String get games_pool_rulerLabel => 'Questa è la mira fine. Trascinala per girare la mira un poco alla volta.';
+
+  @override
+  String get games_pool_spinButton => 'Effetto';
+
+  @override
+  String get games_pool_spinTitle => 'Scegli dove la stecca colpisce la palla bianca.';
+
+  @override
+  String get games_pool_spinCentre => 'Centro';
+
+  @override
+  String get games_pool_spinOnCueBall => 'Effetto sulla palla bianca';
+
+  @override
+  String get games_pool_spinPad => 'La palla bianca. Trascina il punto dove la stecca la colpirà.';
+
+  @override
+  String get games_pool_cueBallInHand => 'La palla bianca in mano. Trascinala per posizionarla.';
+
+  @override
+  String get games_pool_spinSaidMiddle => 'La stecca colpirà la palla bianca al centro.';
+
+  @override
+  String get games_pool_spinSaidHigh => 'La stecca colpirà la palla bianca in alto.';
+
+  @override
+  String get games_pool_spinSaidLow => 'La stecca colpirà la palla bianca in basso.';
+
+  @override
+  String get games_pool_spinSaidRight => 'La stecca colpirà la palla bianca a destra.';
+
+  @override
+  String get games_pool_spinSaidLeft => 'La stecca colpirà la palla bianca a sinistra.';
+
+  @override
+  String get games_pool_spinSaidHighRight => 'La stecca colpirà la palla bianca in alto a destra.';
+
+  @override
+  String get games_pool_spinSaidHighLeft => 'La stecca colpirà la palla bianca in alto a sinistra.';
+
+  @override
+  String get games_pool_spinSaidLowRight => 'La stecca colpirà la palla bianca in basso a destra.';
+
+  @override
+  String get games_pool_spinSaidLowLeft => 'La stecca colpirà la palla bianca in basso a sinistra.';
+
+  @override
+  String get games_pool_aimAt => 'Mira a…';
+
+  @override
+  String get games_pool_aimAtTitle => 'Scegli una palla a cui mirare.';
+
+  @override
+  String games_pool_aimAtBall(String ball) {
+    return 'Mira: $ball';
+  }
+
+  @override
+  String games_pool_aimAtPocketTitle(String ball) {
+    return 'Scegli la buca per $ball.';
+  }
+
+  @override
+  String games_pool_aimAtPocket(String pocket) {
+    return 'Mandala in $pocket';
+  }
+
+  @override
+  String get games_pool_nudgeLeftDegree => 'Gira la mira di 1 grado a sinistra';
+
+  @override
+  String get games_pool_nudgeRightDegree => 'Gira la mira di 1 grado a destra';
+
+  @override
+  String get games_pool_nudgeLeftTenth => 'Gira la mira di 0,1 gradi a sinistra';
+
+  @override
+  String get games_pool_nudgeRightTenth => 'Gira la mira di 0,1 gradi a destra';
+
+  @override
+  String get games_pool_power_softTouch => 'Tocco leggero';
+
+  @override
+  String get games_pool_power_gentle => 'Delicato';
+
+  @override
+  String get games_pool_power_medium => 'Medio';
+
+  @override
+  String get games_pool_power_firm => 'Deciso';
+
+  @override
+  String get games_pool_power_break => 'Spaccata';
+
+  @override
+  String get games_pool_stepPowerSoftTouch => 'Scegli quanto forte colpire. Ora è tocco leggero.';
+
+  @override
+  String get games_pool_stepPowerGentle => 'Scegli quanto forte colpire. Ora è delicato.';
+
+  @override
+  String get games_pool_stepPowerMedium => 'Scegli quanto forte colpire. Ora è medio.';
+
+  @override
+  String get games_pool_stepPowerFirm => 'Scegli quanto forte colpire. Ora è deciso.';
+
+  @override
+  String get games_pool_stepPowerBreak => 'Scegli quanto forte colpire. Ora è da spaccata.';
+
+  @override
+  String get games_pool_spinPos_highLeft => 'In alto a sinistra';
+
+  @override
+  String get games_pool_spinPos_high => 'In alto';
+
+  @override
+  String get games_pool_spinPos_highRight => 'In alto a destra';
+
+  @override
+  String get games_pool_spinPos_left => 'A sinistra';
+
+  @override
+  String get games_pool_spinPos_centre => 'Centro';
+
+  @override
+  String get games_pool_spinPos_right => 'A destra';
+
+  @override
+  String get games_pool_spinPos_lowLeft => 'In basso a sinistra';
+
+  @override
+  String get games_pool_spinPos_low => 'In basso';
+
+  @override
+  String get games_pool_spinPos_lowRight => 'In basso a destra';
+
+  @override
+  String get games_pool_shoot => 'Tira';
+
+  @override
+  String games_pool_callPocketLabel(String pocket) {
+    return 'Indica $pocket';
+  }
+
+  @override
+  String get games_pool_placeHeadSpot => 'Metti la palla bianca sul punto di testa';
+
+  @override
+  String get games_pool_placeCentre => 'Metti la palla bianca al centro';
+
+  @override
+  String get games_pool_placeFootSpot => 'Metti la palla bianca sul punto di fondo';
+
+  @override
+  String get games_pool_moveCueLeft => 'Sposta la palla bianca a sinistra';
+
+  @override
+  String get games_pool_moveCueRight => 'Sposta la palla bianca a destra';
+
+  @override
+  String get games_pool_moveCueUp => 'Sposta la palla bianca in alto';
+
+  @override
+  String get games_pool_moveCueDown => 'Sposta la palla bianca in basso';
+
+  @override
+  String get games_pool_stepCall => 'Indica la buca per la palla 8';
+
+  @override
+  String get games_pool_stepPlace => 'Posiziona la palla bianca';
+
+  @override
+  String get games_pool_stepPowerTitle => 'Scegli quanto forte colpire.';
+
+  @override
+  String get games_pool_stepCallTitle => 'Scegli la buca per la palla 8.';
+
+  @override
+  String get games_pool_stepPlaceTitle => 'Scegli dove mettere la palla bianca.';
+
+  @override
+  String get games_pool_stepCallShort => 'Indica';
+
+  @override
+  String get games_pool_stepPlaceShort => 'Posiziona';
+
+  @override
+  String get games_snakes_howToPlay1 => 'Tirate a turno un solo dado. La tua pedina avanza di quel numero di caselle.';
+
+  @override
+  String get games_snakes_howToPlay2 => 'Se atterri ai piedi di una scala, sali fino in cima.';
+
+  @override
+  String get games_snakes_howToPlay3 => 'Se atterri sulla testa di un serpente, scivoli fino alla coda.';
+
+  @override
+  String get games_snakes_howToPlay4 => 'Ti serve il numero esatto per atterrare sul 100. Se tiri di più, la tua pedina torna indietro dal 100.';
+
+  @override
+  String get games_snakes_howToPlay5 => 'La partita finisce quando uno di voi arriva a 100.';
+
+  @override
+  String get games_snakes_howToPlay6 => 'Non c\'è nessun orologio. Tira quando vuoi.';
+
+  @override
+  String get games_snakes_coach1 => 'Tira giù il dado e lascia andare per lanciarlo. Più tiri, più rotola.';
+
+  @override
+  String get games_snakes_coach2 => 'Una scala ti porta su. Un serpente ti porta giù.';
+
+  @override
+  String get games_snakes_coach3 => 'Atterra esattamente sul 100 per finire.';
+
+  @override
+  String get games_snakes_sampleLabel => 'Un piccolo tabellone con una scala, un serpente e due pedine.';
+
+  @override
+  String games_snakes_captionInvited(String name) {
+    return '$name ha iniziato una partita';
+  }
+
+  @override
+  String get games_snakes_captionInvitationSent => 'Invito inviato';
+
+  @override
+  String get games_snakes_captionNoRolls => 'Ancora nessun tiro';
+
+  @override
+  String games_snakes_captionPositions(int mine, String name, int theirs) {
+    return 'Tu $mine · $name $theirs';
+  }
+
+  @override
+  String get games_snakes_seeLastGame => 'Vedi l\'ultima partita';
+
+  @override
+  String get games_snakes_pastGames => 'Partite passate';
+
+  @override
+  String get games_snakes_tooManyGames => 'Per ora basta nuove partite. Riprova tra un po\'.';
+
+  @override
+  String get games_snakes_pastGamesEmpty => 'Ancora nessuna partita finita.';
+
+  @override
+  String get games_snakes_pastGamesFailed => 'Non è stato possibile caricare le partite passate.';
+
+  @override
+  String games_snakes_pastGameLabel(String date) {
+    return 'Partita del $date';
+  }
+
+  @override
+  String games_snakes_invitationTitle(String name) {
+    return '$name ha iniziato una partita';
+  }
+
+  @override
+  String get games_snakes_invitationBody => 'Tirate a turno un solo dado su un tabellone di scale e serpenti. Il primo tiro è tuo. Non c\'è nessun orologio.';
+
+  @override
+  String get games_snakes_join => 'Unisciti alla partita';
+
+  @override
+  String get games_snakes_notNow => 'Non ora';
+
+  @override
+  String get games_snakes_joinFailed => 'Non è stato possibile unirti. Riprova.';
+
+  @override
+  String games_snakes_sentTitle(String name) {
+    return 'In attesa che $name si unisca';
+  }
+
+  @override
+  String games_snakes_sentBody(String name) {
+    return 'L\'invito è nella tua chat. Dopo essersi unito o unita, $name fa il primo tiro.';
+  }
+
+  @override
+  String get games_snakes_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_snakes_squareStart => 'partenza';
+
+  @override
+  String games_snakes_readoutYou(String square) {
+    return 'Tu: $square';
+  }
+
+  @override
+  String games_snakes_readoutPartner(String name, String square) {
+    return '$name: $square';
+  }
+
+  @override
+  String games_snakes_readoutSquareAfterName(String square) {
+    return ': $square';
+  }
+
+  @override
+  String get games_snakes_noRollsYet => 'Nessuno ha ancora tirato.';
+
+  @override
+  String get games_snakes_yourRoll => 'Tocca a te tirare';
+
+  @override
+  String games_snakes_yourRollExact(int n) {
+    return 'Tocca a te tirare. Con esattamente $n arrivi a 100.';
+  }
+
+  @override
+  String games_snakes_partnersRoll(String name) {
+    return 'Ora tira $name';
+  }
+
+  @override
+  String get games_snakes_rollFailed => 'Il tiro non è andato a buon fine. Tira di nuovo giù il dado.';
+
+  @override
+  String get games_snakes_notSetUp => 'Non è stato possibile preparare questa partita. Terminala, poi iniziane una nuova.';
+
+  @override
+  String get games_snakes_endThisGame => 'Termina questa partita';
+
+  @override
+  String get games_snakes_leaveTitle => 'Terminare questa partita?';
+
+  @override
+  String games_snakes_leaveBody(String name) {
+    return 'Finisce per te e per $name. Nessuno arriva a 100.';
+  }
+
+  @override
+  String get games_snakes_keepPlaying => 'Continua a giocare';
+
+  @override
+  String get games_snakes_endGame => 'Termina la partita';
+
+  @override
+  String get games_snakes_you => 'Tu';
+
+  @override
+  String games_snakes_movedReached(String who, int n) {
+    return '$who: esce $n, arrivo a 100.';
+  }
+
+  @override
+  String games_snakes_movedBouncedSlid(String who, int n, int m) {
+    return '$who: esce $n, rimbalzo dal 100 e giù per un serpente fino a $m.';
+  }
+
+  @override
+  String games_snakes_movedBouncedClimbed(String who, int n, int m) {
+    return '$who: esce $n, rimbalzo dal 100 e su per una scala fino a $m.';
+  }
+
+  @override
+  String games_snakes_movedBounced(String who, int n, int m) {
+    return '$who: esce $n, rimbalzo dal 100 e sosta sulla casella $m.';
+  }
+
+  @override
+  String games_snakes_movedClimbed(String who, int n, int m) {
+    return '$who: esce $n, su per una scala fino a $m.';
+  }
+
+  @override
+  String games_snakes_movedSlid(String who, int n, int m) {
+    return '$who: esce $n, giù per un serpente fino a $m.';
+  }
+
+  @override
+  String games_snakes_movedTo(String who, int n, int m) {
+    return '$who: esce $n, avanti fino alla casella $m.';
+  }
+
+  @override
+  String get games_snakes_headlineMine => 'Hai raggiunto 100';
+
+  @override
+  String games_snakes_headlineTheirs(String name) {
+    return '$name ha raggiunto 100';
+  }
+
+  @override
+  String get games_snakes_headlineOver => 'La partita è finita';
+
+  @override
+  String get games_snakes_resultWord => 'ARRIVO';
+
+  @override
+  String games_snakes_rollsLine(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'La partita è durata $n tiri.',
+      one: 'La partita è durata 1 tiro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_snakes_endedTitle => 'Questa partita è finita prima che qualcuno arrivasse a 100.';
+
+  @override
+  String get games_snakes_endedYouStart => 'Eri alla partenza.';
+
+  @override
+  String games_snakes_endedYouOn(int square) {
+    return 'Eri sulla casella $square.';
+  }
+
+  @override
+  String games_snakes_endedPartnerStart(String name) {
+    return '$name era alla partenza.';
+  }
+
+  @override
+  String games_snakes_endedPartnerOn(String name, int square) {
+    return '$name era sulla casella $square.';
+  }
+
+  @override
+  String get games_snakes_endedUnplayedTitle => 'Questa partita è finita prima di essere giocata.';
+
+  @override
+  String get games_snakes_endedUnplayedBody => 'Iniziane una nuova da Serpenti e scale quando vuoi.';
+
+  @override
+  String get games_snakes_notFoundTitle => 'Non è stato possibile trovare questa partita.';
+
+  @override
+  String get games_snakes_boardLabelYouStart => 'Sei alla partenza.';
+
+  @override
+  String games_snakes_boardLabelYouOn(int square) {
+    return 'Sei sulla casella $square.';
+  }
+
+  @override
+  String games_snakes_boardLabelPartnerStart(String name) {
+    return '$name è alla partenza.';
+  }
+
+  @override
+  String games_snakes_boardLabelPartnerOn(String name, int square) {
+    return '$name è sulla casella $square.';
+  }
+
+  @override
+  String games_snakes_boardLabel(String own, String other) {
+    return 'Tabellone di 100 caselle. $own $other';
+  }
+
+  @override
+  String get games_snakes_rollTheDie => 'Tira il dado';
+
+  @override
+  String get games_snakes_rolling => 'Il dado rotola';
+
+  @override
+  String games_snakes_dieShows(int n) {
+    return 'Il dado mostra $n';
+  }
+
+  @override
+  String get games_snakes_tokenYou => 'La tua pedina';
+
+  @override
+  String games_snakes_tokenPartner(String name) {
+    return 'Pedina: $name';
+  }
+
+  @override
+  String get games_snakes_inviteWaitingForYou => 'Aspetta te';
+
+  @override
+  String get games_wordHunt_howToPlay1 => 'Una parola è nascosta in una griglia di lettere.';
+
+  @override
+  String get games_wordHunt_howToPlay2 => 'Trascina sulle sue lettere per segnarla. Può andare in qualsiasi direzione, anche all\'indietro e in diagonale.';
+
+  @override
+  String get games_wordHunt_howToPlay3 => 'Il tuo orologio parte quando tocchi Inizia, e hai 10 minuti.';
+
+  @override
+  String get games_wordHunt_howToPlay4 => 'Ciascuno di voi caccia per conto proprio, quando vuole.';
+
+  @override
+  String get games_wordHunt_howToPlay5 => 'Quando avete finito entrambi, si apre il risultato: i due tempi e dove si trovava la parola.';
+
+  @override
+  String get games_wordHunt_howToPlay6 => 'Nessuno vince. Un tentativo sbagliato non costa nulla.';
+
+  @override
+  String get games_wordHunt_coach1 => 'Una parola è nascosta in una griglia di lettere.';
+
+  @override
+  String get games_wordHunt_coach2 => 'Trascina sulle sue lettere. Vale qualsiasi direzione, anche all\'indietro e in diagonale.';
+
+  @override
+  String get games_wordHunt_coach3 => 'Il tuo orologio parte quando tocchi Inizia.';
+
+  @override
+  String games_wordHunt_captionInvited(String name) {
+    return '$name ha iniziato una caccia';
+  }
+
+  @override
+  String get games_wordHunt_captionInvitationSent => 'Invito inviato';
+
+  @override
+  String get games_wordHunt_captionStart => 'Inizia quando vuoi';
+
+  @override
+  String get games_wordHunt_captionHunting => 'Il tuo orologio sta correndo';
+
+  @override
+  String get games_wordHunt_captionFound => 'L\'hai trovata';
+
+  @override
+  String get games_wordHunt_captionNotFound => 'Questa volta non l\'hai trovata';
+
+  @override
+  String get games_wordHunt_seeLastHunt => 'Vedi l\'ultima caccia';
+
+  @override
+  String get games_wordHunt_pastGames => 'Partite passate';
+
+  @override
+  String get games_wordHunt_tooManyGames => 'Per ora basta nuove partite. Riprova tra un po\'.';
+
+  @override
+  String get games_wordHunt_pastGamesEmpty => 'Ancora nessuna caccia finita.';
+
+  @override
+  String get games_wordHunt_pastGamesFailed => 'Non è stato possibile caricare le partite passate.';
+
+  @override
+  String games_wordHunt_pastHuntLabel(String date) {
+    return 'Caccia del $date';
+  }
+
+  @override
+  String games_wordHunt_invitationTitle(String name) {
+    return '$name ha iniziato una caccia';
+  }
+
+  @override
+  String get games_wordHunt_invitationBody => 'Una parola è nascosta in una griglia di lettere. Ciascuno di voi la cerca per conto proprio. Il tuo orologio parte quando tocchi Inizia, non adesso.';
+
+  @override
+  String get games_wordHunt_join => 'Unisciti alla caccia';
+
+  @override
+  String get games_wordHunt_notNow => 'Non ora';
+
+  @override
+  String get games_wordHunt_joinFailed => 'Non è stato possibile unirti. Riprova.';
+
+  @override
+  String games_wordHunt_sentTitle(String name) {
+    return 'In attesa che $name si unisca';
+  }
+
+  @override
+  String games_wordHunt_sentBody(String name) {
+    return 'L\'invito è nella tua chat. Non parte nulla finché $name non si unisce. Il tuo orologio parte solo quando tocchi Inizia.';
+  }
+
+  @override
+  String get games_wordHunt_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String games_wordHunt_startTitle(int n) {
+    return 'Nella griglia è nascosta una parola di $n lettere.';
+  }
+
+  @override
+  String get games_wordHunt_startBody => 'Può andare in qualsiasi direzione, anche all\'indietro e in diagonale. Quando la vedi, trascina sulle sue lettere.';
+
+  @override
+  String get games_wordHunt_startClock => 'Il tuo orologio parte quando tocchi Inizia. Hai 10 minuti.';
+
+  @override
+  String get games_wordHunt_start => 'Inizia';
+
+  @override
+  String get games_wordHunt_startFailed => 'Non è stato possibile iniziare la caccia. Riprova.';
+
+  @override
+  String get games_wordHunt_endThisHunt => 'Termina questa caccia';
+
+  @override
+  String get games_wordHunt_endHuntTitle => 'Terminare questa caccia?';
+
+  @override
+  String games_wordHunt_endHuntBody(String name) {
+    return 'Così la caccia termina per te e per $name. Una caccia si può terminare solo finché nessuno di voi ha cominciato a cercare.';
+  }
+
+  @override
+  String get games_wordHunt_keepHunt => 'Tienila';
+
+  @override
+  String get games_wordHunt_endHunt => 'Termina la caccia';
+
+  @override
+  String get games_wordHunt_endRefused => 'Non è stato possibile terminare questa caccia. Potrebbe essere già iniziata.';
+
+  @override
+  String get games_wordHunt_find => 'Trova';
+
+  @override
+  String get games_wordHunt_time => 'Tempo';
+
+  @override
+  String get games_wordHunt_timeLeft => 'Tempo rimasto';
+
+  @override
+  String get games_wordHunt_timeUp => 'Tempo scaduto.';
+
+  @override
+  String get games_wordHunt_guessFailed => 'Quel tentativo non è andato a buon fine. Riprova.';
+
+  @override
+  String get games_wordHunt_stopLooking => 'Smetti di cercare';
+
+  @override
+  String get games_wordHunt_stopTitle => 'Smettere di cercare?';
+
+  @override
+  String games_wordHunt_stopBody(String name) {
+    return 'La tua caccia finisce qui. Vedrai dov\'era la parola quando avrà finito anche $name. In nessun caso si danno punteggi.';
+  }
+
+  @override
+  String get games_wordHunt_keepLooking => 'Continua a cercare';
+
+  @override
+  String get games_wordHunt_waitFound => 'L\'hai trovata';
+
+  @override
+  String get games_wordHunt_waitNotFound => 'Questa volta non l\'hai trovata';
+
+  @override
+  String games_wordHunt_waitLine(String name) {
+    return 'Il risultato si apre quando $name ha finito.';
+  }
+
+  @override
+  String get games_wordHunt_whereItWas => 'Dov\'era';
+
+  @override
+  String get games_wordHunt_withinASecond => 'A meno di un secondo di distanza.';
+
+  @override
+  String get games_wordHunt_you => 'Tu';
+
+  @override
+  String get games_wordHunt_didNotFindIt => 'Non l\'ha trovata';
+
+  @override
+  String get games_wordHunt_didNotPlay => 'Non ha giocato';
+
+  @override
+  String get games_wordHunt_notFoundTitle => 'Non è stato possibile trovare questa caccia.';
+
+  @override
+  String get games_wordHunt_endedTitle => 'Questa caccia è finita prima di essere giocata.';
+
+  @override
+  String get games_wordHunt_endedBody => 'Iniziane una nuova da Caccia alla parola quando vuoi.';
+
+  @override
+  String get games_wordHunt_notSetUpTitle => 'Non è stato possibile preparare questa caccia.';
+
+  @override
+  String get games_wordHunt_notSetUpBody => 'Si risolve da sola entro un giorno. Poi potrai iniziarne una nuova.';
+
+  @override
+  String games_wordHunt_headlineTogether(String name) {
+    return 'Tu e $name l\'avete trovata';
+  }
+
+  @override
+  String get games_wordHunt_headlineYou => 'L\'hai trovata';
+
+  @override
+  String games_wordHunt_headlinePartner(String name) {
+    return '$name l\'ha trovata';
+  }
+
+  @override
+  String get games_wordHunt_headlineNobody => 'Questa volta nessuno l\'ha trovata';
+
+  @override
+  String get games_wordHunt_gridLabel => 'Griglia di lettere, 10 per 10';
+
+  @override
+  String games_wordHunt_cellLabel(String letter, int row, int column) {
+    return '$letter, riga $row, colonna $column';
+  }
+
+  @override
+  String get games_wordHunt_firstLetterHint => 'Tocca due volte la prima lettera della parola';
+
+  @override
+  String get games_wordHunt_lastLetterHint => 'Tocca due volte l\'ultima lettera della parola';
+
+  @override
+  String get games_wordHunt_missAnnounced => 'Non è lì.';
+
+  @override
+  String get games_wordHunt_foundAnnounced => 'L\'hai trovata.';
+
+  @override
+  String get games_wordHunt_sampleLabel => 'Una griglia di esempio con la parola LOVE segnata.';
+
+  @override
+  String games_wordHunt_placementLabel(String word, int fromRow, int fromColumn, int toRow, int toColumn) {
+    return 'La parola era $word, dalla riga $fromRow, colonna $fromColumn, alla riga $toRow, colonna $toColumn.';
+  }
+
+  @override
+  String get games_wordHunt_inviteWaitingForYou => 'Aspetta te';
+
+  @override
+  String get games_thirtySix_howToPlay1 => 'Tre capitoli di dodici domande. Ogni capitolo va un po\' più a fondo.';
+
+  @override
+  String get games_thirtySix_howToPlay2 => 'Rispondete entrambi alla stessa domanda, ciascuno con parole sue.';
+
+  @override
+  String get games_thirtySix_howToPlay3 => 'Le risposte si vedono quando avete risposto entrambi, mai prima.';
+
+  @override
+  String get games_thirtySix_howToPlay4 => 'Rispondi coi tuoi tempi: non devi mai aspettare per passare alla domanda successiva.';
+
+  @override
+  String get games_thirtySix_howToPlay5 => 'Un capitolo ha due salti da dividere tra voi.';
+
+  @override
+  String get games_thirtySix_howToPlay6 => 'Non c\'è nessun orologio. Un capitolo può aspettare giorni.';
+
+  @override
+  String get games_thirtySix_yourJourney => 'Il vostro percorso';
+
+  @override
+  String get games_thirtySix_fromCommunity => 'Dalla community';
+
+  @override
+  String games_thirtySix_afterChapter(int number) {
+    return 'Dopo il Capitolo $number';
+  }
+
+  @override
+  String get games_thirtySix_startHere => 'Inizia da qui';
+
+  @override
+  String get games_thirtySix_completed => 'Completato';
+
+  @override
+  String get games_thirtySix_inProgress => 'In corso';
+
+  @override
+  String get games_thirtySix_next => 'Prossimo';
+
+  @override
+  String get games_thirtySix_ended => 'Terminato';
+
+  @override
+  String games_thirtySix_invitePartner(String name) {
+    return 'Invita $name';
+  }
+
+  @override
+  String get games_thirtySix_chapterName1 => 'Riscaldamento';
+
+  @override
+  String get games_thirtySix_chapterName2 => 'Più in profondità';
+
+  @override
+  String get games_thirtySix_chapterName3 => 'Vulnerabilità';
+
+  @override
+  String get games_thirtySix_chapterDesc1 => 'La conversazione inizia qui. Mettiamoci comodi insieme.';
+
+  @override
+  String get games_thirtySix_chapterDesc2 => 'Vi siete scaldati insieme. Il Capitolo 2 va più a fondo.';
+
+  @override
+  String get games_thirtySix_chapterDesc3 => 'Siete andati più a fondo della maggior parte delle coppie. Il Capitolo 3 è il più vulnerabile.';
+
+  @override
+  String games_thirtySix_chapterNumbered(int number) {
+    return 'Capitolo $number';
+  }
+
+  @override
+  String games_thirtySix_chapterTitle(int number, String name) {
+    return 'Capitolo $number: $name';
+  }
+
+  @override
+  String games_thirtySix_captionNext(int number) {
+    return 'Prossimo: Capitolo $number';
+  }
+
+  @override
+  String games_thirtySix_captionChapter(int number) {
+    return 'Capitolo $number';
+  }
+
+  @override
+  String games_thirtySix_captionQuestions(int number, int total) {
+    return 'Capitolo $number · $total domande';
+  }
+
+  @override
+  String games_thirtySix_captionAnswersToRead(int number, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count risposte da leggere',
+      one: '1 risposta da leggere',
+    );
+    return 'Capitolo $number · $_temp0';
+  }
+
+  @override
+  String games_thirtySix_captionQuestionOf(int number, int question, int total) {
+    return 'Capitolo $number · Domanda $question di $total';
+  }
+
+  @override
+  String games_thirtySix_captionAllAnswered(int number, int total) {
+    return 'Capitolo $number · Tutte le $total con risposta';
+  }
+
+  @override
+  String games_thirtySix_captionReady(int number) {
+    return 'Capitolo $number · Pronto da concludere';
+  }
+
+  @override
+  String get games_thirtySix_startNeedsRelationship => 'I giochi si sbloccano solo per una relazione attiva.';
+
+  @override
+  String get games_thirtySix_startNoChapterLeft => 'In questo percorso non resta nessun capitolo da iniziare.';
+
+  @override
+  String get games_thirtySix_startInvitationNotSent => 'Non è stato possibile inviare l\'invito. Riprova.';
+
+  @override
+  String get games_thirtySix_startNewJourneyTitle => 'Iniziare un nuovo percorso?';
+
+  @override
+  String games_thirtySix_startNewJourneyBody(String partner, String partnerStart) {
+    return 'Tu e $partner ricominciate dal Capitolo 1. $partnerStart riceve un invito.';
+  }
+
+  @override
+  String get games_thirtySix_startYes => 'Inizia';
+
+  @override
+  String games_thirtySix_inviteTitle(String partner, int number) {
+    return 'Invitare $partner al Capitolo $number?';
+  }
+
+  @override
+  String games_thirtySix_inviteBody(String chapterTitle, int count) {
+    return '$chapterTitle. $count domande, circa 20 minuti.';
+  }
+
+  @override
+  String get games_thirtySix_sendInvitation => 'Invia l\'invito';
+
+  @override
+  String get games_thirtySix_notNow => 'Non ora';
+
+  @override
+  String get games_thirtySix_endJourney => 'Termina il percorso';
+
+  @override
+  String get games_thirtySix_endJourneyTitle => 'Terminare questo percorso?';
+
+  @override
+  String games_thirtySix_endJourneyBodyInPlay(String partner) {
+    return 'Il percorso termina per te e per $partner, e con esso il capitolo in corso. Un nuovo percorso riparte dal Capitolo 1.';
+  }
+
+  @override
+  String games_thirtySix_endJourneyBodyBetween(String partner) {
+    return 'Il percorso termina per te e per $partner. Un nuovo percorso riparte dal Capitolo 1.';
+  }
+
+  @override
+  String get games_thirtySix_keepGoing => 'Continua';
+
+  @override
+  String get games_thirtySix_chapterNotFound => 'Non è stato possibile trovare questo capitolo.';
+
+  @override
+  String get games_thirtySix_invitationEnded => 'Questo invito è scaduto';
+
+  @override
+  String get games_thirtySix_chapterEnded => 'Questo capitolo è terminato';
+
+  @override
+  String get games_thirtySix_invitationEndedBody => 'Gli inviti durano 48 ore. Ricomincia il capitolo da 36 domande.';
+
+  @override
+  String get games_thirtySix_chapterEndedBody => 'Ricomincia da 36 domande quando vuoi.';
+
+  @override
+  String get games_thirtySix_waitingForYou => 'Aspetta te';
+
+  @override
+  String games_thirtySix_invitedYouTo(String partner, String chapterTitle) {
+    return '$partner ti ha invitato o invitata a $chapterTitle';
+  }
+
+  @override
+  String get games_thirtySix_invitationSent => 'Invito inviato';
+
+  @override
+  String games_thirtySix_invitationSentTo(String partner) {
+    return 'Hai invitato $partner';
+  }
+
+  @override
+  String games_thirtySix_invitationSentBody(String chapterTitle) {
+    return '$chapterTitle. Questo invito scade tra 48 ore. Puoi iniziare a rispondere adesso.';
+  }
+
+  @override
+  String get games_thirtySix_startAnswering => 'Inizia a rispondere';
+
+  @override
+  String get games_thirtySix_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String games_thirtySix_alreadyJoined(String partner) {
+    return '$partner si era già unito o unita. Il capitolo è iniziato.';
+  }
+
+  @override
+  String games_thirtySix_factQuestions(int count) {
+    return '$count domande';
+  }
+
+  @override
+  String get games_thirtySix_factMinutes => 'Circa 20 minuti';
+
+  @override
+  String get games_thirtySix_begin => 'Comincia';
+
+  @override
+  String games_thirtySix_chapterLength(int count) {
+    return '$count domande · circa 20 minuti';
+  }
+
+  @override
+  String get games_thirtySix_leaveForNowTitle => 'Uscire per ora?';
+
+  @override
+  String get games_thirtySix_leaveForNowBody => 'I tuoi progressi sono salvati. Il gioco resta nella tua chat, e puoi riprenderlo da lì.';
+
+  @override
+  String get games_thirtySix_leave => 'Esci';
+
+  @override
+  String get games_thirtySix_nextQuestion => 'Domanda successiva';
+
+  @override
+  String get games_thirtySix_seeTheAnswers => 'Vedi le risposte';
+
+  @override
+  String get games_thirtySix_seeAnswersSoFar => 'Vedi le risposte finora';
+
+  @override
+  String get games_thirtySix_yourAnswer => 'La tua risposta';
+
+  @override
+  String games_thirtySix_partnerHasAnswered(String partner) {
+    return '$partner ha risposto';
+  }
+
+  @override
+  String get games_thirtySix_answersReady => 'Le vostre risposte sono pronte.';
+
+  @override
+  String games_thirtySix_partnerSeesOnceAnswered(String partner) {
+    return '$partner vedrà la tua risposta dopo aver risposto.';
+  }
+
+  @override
+  String get games_thirtySix_you => 'Tu';
+
+  @override
+  String get games_thirtySix_answerRemoved => 'Questa risposta è stata rimossa.';
+
+  @override
+  String games_thirtySix_partnerNotAnsweredYet(String partner) {
+    return '$partner non ha ancora risposto.';
+  }
+
+  @override
+  String get games_thirtySix_shortAnswerTitle => 'Risposta breve';
+
+  @override
+  String get games_thirtySix_shortAnswerBody => 'La tua risposta è piuttosto breve. Una frase o due bastano.\n\nVuoi inviarla comunque?';
+
+  @override
+  String get games_thirtySix_keepWriting => 'Continua a scrivere';
+
+  @override
+  String get games_thirtySix_submitAnyway => 'Invia comunque';
+
+  @override
+  String get games_thirtySix_skipTitle => 'Saltare questa domanda?';
+
+  @override
+  String games_thirtySix_skipBody(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Ti restano $left salti',
+      one: 'Ti resta 1 salto',
+    );
+    return 'Verrà scelta una domanda sostitutiva. $_temp0.';
+  }
+
+  @override
+  String get games_thirtySix_cancel => 'Annulla';
+
+  @override
+  String get games_thirtySix_skip => 'Salta';
+
+  @override
+  String get games_thirtySix_coach1 => 'Leggi la domanda. Non c\'è nessun orologio.';
+
+  @override
+  String get games_thirtySix_coach2 => 'Scrivi la tua risposta. Una frase o due bastano.';
+
+  @override
+  String games_thirtySix_coach3(String partner) {
+    return '$partner risponde alla stessa domanda. Vedete le vostre risposte quando avete risposto entrambi.';
+  }
+
+  @override
+  String get games_thirtySix_skipFailed => 'Non è stato possibile saltare la domanda. Riprova.';
+
+  @override
+  String get games_thirtySix_sendFailed => 'Non è stato possibile inviare la tua risposta. Riprova.';
+
+  @override
+  String get games_thirtySix_noSkipsLeft => 'Non restano salti. Ne avete due in comune per capitolo.';
+
+  @override
+  String games_thirtySix_partnerAlready(String partner) {
+    return '$partner ha già risposto a questa.';
+  }
+
+  @override
+  String get games_thirtySix_questionSwapped => 'Questa domanda è stata sostituita. Le tue parole sono ancora qui.';
+
+  @override
+  String get games_thirtySix_answerHint => 'Una frase o due bastano...';
+
+  @override
+  String games_thirtySix_partnerSeesAfter(String partner) {
+    return '$partner vede la tua risposta quando avete risposto entrambi.';
+  }
+
+  @override
+  String games_thirtySix_partnerAnsweredThis(String partner) {
+    return '$partner ha risposto a questa.';
+  }
+
+  @override
+  String get games_thirtySix_submitAnswer => 'Invia la risposta';
+
+  @override
+  String get games_thirtySix_skipQuestion => 'Salta la domanda';
+
+  @override
+  String games_thirtySix_questionOf(int number, int total) {
+    return 'Domanda $number di $total';
+  }
+
+  @override
+  String get games_thirtySix_completeWord => 'Completato';
+
+  @override
+  String games_thirtySix_chapterShowedUp(String partner, String chapterName) {
+    return 'Tu e $partner ci siete stati per $chapterName.';
+  }
+
+  @override
+  String get games_thirtySix_reflectionThread => 'Un filo tra le vostre risposte';
+
+  @override
+  String get games_thirtySix_viewAnswers => 'Vedi le risposte';
+
+  @override
+  String get games_thirtySix_seeYourJourney => 'Vedi il vostro percorso';
+
+  @override
+  String games_thirtySix_startChapter(int number) {
+    return 'Inizia il Capitolo $number';
+  }
+
+  @override
+  String games_thirtySix_continueChapter(int number) {
+    return 'Continua il Capitolo $number';
+  }
+
+  @override
+  String get games_thirtySix_chapterNotClosed => 'Non è stato possibile chiudere questo capitolo.';
+
+  @override
+  String get games_thirtySix_journeySummary => '36 domande. 3 capitoli.';
+
+  @override
+  String games_thirtySix_journeyShowedUp(String partner) {
+    return 'Tu e $partner ci siete stati dall\'inizio alla fine.';
+  }
+
+  @override
+  String get games_thirtySix_journeyReflection => 'La riflessione sul vostro percorso';
+
+  @override
+  String get games_thirtySix_removeFailed => 'Non è stato possibile rimuovere la tua risposta. Riprova.';
+
+  @override
+  String get games_thirtySix_notAnswered => 'Nessuna risposta ancora.';
+
+  @override
+  String get games_thirtySix_shownOnceEach => 'Visibile quando avete risposto entrambi.';
+
+  @override
+  String get games_thirtySix_removeYourAnswer => 'Rimuovi la tua risposta';
+
+  @override
+  String games_thirtySix_removeYourAnswerSemantics(int number) {
+    return 'Rimuovi la tua risposta alla domanda $number';
+  }
+
+  @override
+  String get games_thirtySix_removeTitle => 'Rimuovere la tua risposta?';
+
+  @override
+  String games_thirtySix_removeBody(String partner, String removed) {
+    return 'Viene rimossa da qui. $partner vede «$removed»';
+  }
+
+  @override
+  String get games_thirtySix_remove => 'Rimuovi';
+
+  @override
+  String get games_thirtySix_noAnswersYet => 'Ancora nessuna risposta.';
+
+  @override
+  String games_thirtySix_questionNumber(int number) {
+    return 'Domanda $number';
+  }
+
+  @override
+  String get games_thirtySix_journeyNotFound => 'Non è stato possibile trovare questo percorso.';
+
+  @override
+  String get games_thirtySix_journeyEnded => 'Questo percorso è terminato';
+
+  @override
+  String get games_thirtySix_journeyComplete => 'Percorso completato';
+
+  @override
+  String games_thirtySix_journeyChapterOf(int number, int total) {
+    return 'Capitolo $number di $total';
+  }
+
+  @override
+  String get games_thirtySix_view => 'Vedi';
+
+  @override
+  String get games_thisOrThat_tone_connecting => 'Che avvicina';
+
+  @override
+  String get games_thisOrThat_tone_romantic => 'Romantiche';
+
+  @override
+  String get games_thisOrThat_tone_playful => 'Giocose';
+
+  @override
+  String get games_thisOrThat_tone_spicy => 'Piccanti';
+
+  @override
+  String get games_thisOrThat_tone_intimate => 'Intime';
+
+  @override
+  String get games_thisOrThat_toneDesc_connecting => 'Domande facili che vi avvicinano';
+
+  @override
+  String get games_thisOrThat_toneDesc_romantic => 'Dolci, affettuose e un po\' sognanti';
+
+  @override
+  String get games_thisOrThat_toneDesc_playful => 'Scelte buffe e dibattiti sorprendenti';
+
+  @override
+  String get games_thisOrThat_toneDesc_spicy => 'Scelte maliziose con più calore';
+
+  @override
+  String get games_thisOrThat_toneDesc_intimate => 'Domande più profonde da adulti, con consenso';
+
+  @override
+  String get games_thisOrThat_howToPlay1 => 'Tocca QUESTO o QUELLO per rispondere a ciascuna delle dieci domande.';
+
+  @override
+  String get games_thisOrThat_howToPlay2 => 'Controlla le tue risposte, poi bloccale.';
+
+  @override
+  String get games_thisOrThat_howToPlay3 => 'Le tue risposte restano nascoste finché non avete bloccato entrambi.';
+
+  @override
+  String get games_thisOrThat_howToPlay4 => 'Poi ogni risposta si gira, una domanda alla volta.';
+
+  @override
+  String get games_thisOrThat_howToPlay5 => 'Non ci sono risposte sbagliate.';
+
+  @override
+  String get games_thisOrThat_captionLockedIn => 'Le tue risposte sono bloccate';
+
+  @override
+  String games_thisOrThat_captionAnswered(int answered, int total) {
+    return '$answered di $total con risposta';
+  }
+
+  @override
+  String games_thisOrThat_nudgeSent(String name) {
+    return '$name ha ricevuto un delicato promemoria.';
+  }
+
+  @override
+  String get games_thisOrThat_nudgeFailed => 'Non è ancora possibile inviare il promemoria.';
+
+  @override
+  String get games_thisOrThat_yourQuestions => 'Le tue domande';
+
+  @override
+  String get games_thisOrThat_pastGames => 'Partite passate';
+
+  @override
+  String get games_thisOrThat_fromCommunity => 'Dalla community';
+
+  @override
+  String get games_thisOrThat_heroSemantics => 'QUESTO o QUELLO';
+
+  @override
+  String get games_thisOrThat_heroOr => 'o';
+
+  @override
+  String get games_thisOrThat_sideThis => 'Questo';
+
+  @override
+  String get games_thisOrThat_sideThat => 'Quello';
+
+  @override
+  String get games_thisOrThat_couldNotStart => 'Non è stato possibile avviare il gioco. Riprova.';
+
+  @override
+  String get games_thisOrThat_needsRelationship => 'Questo gioco si sblocca quando una relazione è attiva.';
+
+  @override
+  String get games_thisOrThat_intimateDialogTitle => 'Scegliete Intime insieme';
+
+  @override
+  String get games_thisOrThat_intimateDialogBody => 'Questo tono include domande per adulti pensate per coppie impegnate. Anche al tuo partner verrà chiesto prima che la partita inizi.';
+
+  @override
+  String get games_thisOrThat_notNow => 'Non ora';
+
+  @override
+  String get games_thisOrThat_continue => 'Continua';
+
+  @override
+  String get games_thisOrThat_signInTitle => 'Accedi per continuare a giocare';
+
+  @override
+  String get games_thisOrThat_signInBody => 'La tua partita ti aspetta al sicuro.';
+
+  @override
+  String get games_thisOrThat_loadFailedTitle => 'Non è stato possibile caricare la partita';
+
+  @override
+  String get games_thisOrThat_loadFailedBody => 'Controlla la connessione e riprova.';
+
+  @override
+  String get games_thisOrThat_tryAgain => 'Riprova';
+
+  @override
+  String get games_thisOrThat_endedTitle => 'Questa partita è finita';
+
+  @override
+  String get games_thisOrThat_endedBody => 'Iniziate un nuovo round quando siete pronti entrambi.';
+
+  @override
+  String get games_thisOrThat_backToGames => 'Torna ai giochi';
+
+  @override
+  String get games_thisOrThat_partnerNotFoundTitle => 'Non è stato possibile trovare il tuo partner';
+
+  @override
+  String get games_thisOrThat_partnerNotFoundBody => 'La partita sarà pronta quando tornerà la connessione.';
+
+  @override
+  String get games_thisOrThat_outOfReachTitle => 'La partita non è raggiungibile';
+
+  @override
+  String get games_thisOrThat_outOfReachBody => 'Non siamo ancora riusciti a ricollegare entrambi i giocatori.';
+
+  @override
+  String get games_thisOrThat_roundEndedTitle => 'Questo round è finito';
+
+  @override
+  String get games_thisOrThat_roundEndedBody => 'Nessun conto da regolare. Iniziane un altro quando ne avete voglia.';
+
+  @override
+  String get games_thisOrThat_roundsSyncTitle => 'Non è stato possibile sincronizzare i round';
+
+  @override
+  String get games_thisOrThat_roundsSyncBody => 'I tuoi progressi sono al sicuro. Prova a caricarli di nuovo.';
+
+  @override
+  String get games_thisOrThat_cancelFailed => 'Non è stato possibile annullare l\'invito. Riprova.';
+
+  @override
+  String get games_thisOrThat_invitationSent => 'Invito inviato';
+
+  @override
+  String games_thisOrThat_partnerHasMove(String name) {
+    return 'La prossima mossa la fa $name';
+  }
+
+  @override
+  String get games_thisOrThat_inviteSentBody => 'Ti riporteremo qui appena si unisce. Nel frattempo puoi uscire tranquillamente.';
+
+  @override
+  String get games_thisOrThat_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_thisOrThat_notGoneThrough => 'Non è andato a buon fine. Controlla la connessione e riprova.';
+
+  @override
+  String get games_thisOrThat_waitingForYou => 'Aspetta te';
+
+  @override
+  String games_thisOrThat_pickedGameForYou(String name) {
+    return '$name ha scelto un gioco per te';
+  }
+
+  @override
+  String get games_thisOrThat_inviteBody => 'Le vostre risposte restano nascoste finché non avete scelto entrambi. Poi vedete la rivelazione insieme.';
+
+  @override
+  String games_thisOrThat_moodFact(String mood) {
+    return 'Tono: $mood';
+  }
+
+  @override
+  String get games_thisOrThat_minutesFact => 'Circa 5 minuti';
+
+  @override
+  String get games_thisOrThat_intimateNote => 'Questo tono include domande per adulti. Unisciti solo se ti senti a tuo agio; scegliendo Piccanti il gioco diventa semplicemente più leggero.';
+
+  @override
+  String get games_thisOrThat_iAmIn => 'Ci sto';
+
+  @override
+  String get games_thisOrThat_letsPlay => 'Giochiamo';
+
+  @override
+  String get games_thisOrThat_playAtSpicy => 'Gioca invece con Piccanti';
+
+  @override
+  String get games_thisOrThat_maybeLater => 'Magari più tardi';
+
+  @override
+  String get games_thisOrThat_settingCards => 'Prepariamo le carte';
+
+  @override
+  String get games_thisOrThat_recapTitle => 'Riepilogo della partita';
+
+  @override
+  String get games_thisOrThat_recapUnavailable => 'Riepilogo non disponibile';
+
+  @override
+  String get games_thisOrThat_recapLoadBody => 'Non siamo ancora riusciti a caricare questa partita.';
+
+  @override
+  String get games_thisOrThat_gameNotFound => 'Partita non trovata';
+
+  @override
+  String get games_thisOrThat_gameNotFoundBody => 'Questo riepilogo potrebbe essere stato rimosso dalla tua vista.';
+
+  @override
+  String get games_thisOrThat_recapPlayersBody => 'Non siamo riusciti a identificare entrambi i giocatori.';
+
+  @override
+  String get games_thisOrThat_roundsUnavailable => 'Round non disponibili';
+
+  @override
+  String get games_thisOrThat_roundsUnavailableBody => 'La tua partita è al sicuro. Prova a caricare di nuovo il riepilogo.';
+
+  @override
+  String games_thisOrThat_sharedPicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scelte in comune',
+      one: '1 scelta in comune',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_gameWorthTalking => 'Una partita di cui parlare';
+
+  @override
+  String games_thisOrThat_matchedAcross(int percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round',
+      one: '1 round',
+    );
+    return '$percent% di coincidenze su $_temp0';
+  }
+
+  @override
+  String games_thisOrThat_roundsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round, con tanto da scoprire nelle differenze',
+      one: '1 round, con tanto da scoprire nelle differenze',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_noCompletedRounds => 'Nessun round completato da mostrare.';
+
+  @override
+  String games_thisOrThat_toneGame(String tone) {
+    return 'Partita: $tone';
+  }
+
+  @override
+  String get games_thisOrThat_game => 'Partita';
+
+  @override
+  String games_thisOrThat_roundNumber(int number) {
+    return 'Round $number';
+  }
+
+  @override
+  String get games_thisOrThat_ownerYou => 'Tu';
+
+  @override
+  String get games_thisOrThat_ownerPartner => 'Partner';
+
+  @override
+  String get games_thisOrThat_noAnswer => 'Nessuna risposta';
+
+  @override
+  String get games_thisOrThat_historyLoadFailed => 'Non è stato possibile caricare le tue partite passate. Controlla la connessione.';
+
+  @override
+  String get games_thisOrThat_moreGamesFailed => 'Non è ancora possibile caricare altre partite.';
+
+  @override
+  String get games_thisOrThat_hideTitle => 'Nascondere questa partita?';
+
+  @override
+  String get games_thisOrThat_hideBody => 'Sparisce solo dalla tua cronologia. Il tuo partner conserva la sua copia.';
+
+  @override
+  String get games_thisOrThat_keepIt => 'Tienila';
+
+  @override
+  String get games_thisOrThat_hide => 'Nascondi';
+
+  @override
+  String get games_thisOrThat_gameHidden => 'Partita nascosta dalla tua vista.';
+
+  @override
+  String get games_thisOrThat_hideFailed => 'Non è ancora possibile nascondere quella partita.';
+
+  @override
+  String get games_thisOrThat_historyOutOfReach => 'La cronologia non è raggiungibile';
+
+  @override
+  String get games_thisOrThat_historyEmptyTitle => 'Le vostre rivelazioni saranno qui';
+
+  @override
+  String get games_thisOrThat_historyEmptyBody => 'Finite una partita insieme, poi tornate alle scelte che hanno avviato una conversazione.';
+
+  @override
+  String get games_thisOrThat_playThisOrThat => 'Gioca a Questo o quello';
+
+  @override
+  String get games_thisOrThat_historyIntro => 'Rivedi una partita senza cambiare nulla di ciò che vede il tuo partner.';
+
+  @override
+  String get games_thisOrThat_gameOptions => 'Opzioni della partita';
+
+  @override
+  String get games_thisOrThat_hideFromView => 'Nascondi dalla mia vista';
+
+  @override
+  String get games_thisOrThat_differentPerspectives => 'Punti di vista diversi';
+
+  @override
+  String games_thisOrThat_roundsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_pickNotSaved => 'La tua scelta non è stata salvata. Riprova.';
+
+  @override
+  String get games_thisOrThat_optionA => 'Opzione A';
+
+  @override
+  String get games_thisOrThat_optionB => 'Opzione B';
+
+  @override
+  String get games_thisOrThat_questionUnavailable => 'Domanda non disponibile';
+
+  @override
+  String get games_thisOrThat_answersNotReached => 'Alcune risposte non ci sono ancora arrivate. Controlla la connessione e riprova.';
+
+  @override
+  String get games_thisOrThat_lockedIn => 'Bloccate';
+
+  @override
+  String get games_thisOrThat_lockInAnswers => 'Blocca le mie risposte';
+
+  @override
+  String get games_thisOrThat_lockInNote => 'Una volta bloccate, le tue risposte non si possono cambiare.';
+
+  @override
+  String get games_thisOrThat_yourTenAnswers => 'Le tue dieci risposte';
+
+  @override
+  String get games_thisOrThat_tapToChange => 'Tocca una domanda per cambiare la tua scelta.';
+
+  @override
+  String get games_thisOrThat_noPickYet => 'Nessuna scelta ancora';
+
+  @override
+  String games_thisOrThat_reviewRowSemantics(int number, String question, String pick) {
+    return 'Domanda $number: $question. La tua scelta: $pick.';
+  }
+
+  @override
+  String get games_thisOrThat_writeQuestion => 'Scrivi una domanda';
+
+  @override
+  String get games_thisOrThat_addToDeck => 'Aggiungi al mio mazzo';
+
+  @override
+  String get games_thisOrThat_questionNotSaved => 'Non è stato possibile salvare la tua domanda. Riprova.';
+
+  @override
+  String get games_thisOrThat_giveFace => 'Dai un volto a questa scelta';
+
+  @override
+  String get games_thisOrThat_makeItYours => 'Rendila tua';
+
+  @override
+  String get games_thisOrThat_chooseBetween => 'Tra cosa dovreste scegliere entrambi?';
+
+  @override
+  String get games_thisOrThat_keepItClear => 'Falla chiara, precisa e divertente da rivelare insieme.';
+
+  @override
+  String get games_thisOrThat_hintThis => 'Restare a casa';
+
+  @override
+  String get games_thisOrThat_hintThat => 'Uscire';
+
+  @override
+  String get games_thisOrThat_sectionMood => 'Tono';
+
+  @override
+  String get games_thisOrThat_sectionQuestion => 'Domanda';
+
+  @override
+  String get games_thisOrThat_hintQuestion => 'Domenica perfetta: restare a casa o uscire?';
+
+  @override
+  String get games_thisOrThat_chooseEmoji => 'Scegli un\'emoji';
+
+  @override
+  String get games_thisOrThat_onlyMe => 'Solo io';
+
+  @override
+  String get games_thisOrThat_shareWithPartner => 'Condividi con il mio partner';
+
+  @override
+  String get games_thisOrThat_onlyMeHint => 'Puoi comunque usarla quando scegli una carta.';
+
+  @override
+  String get games_thisOrThat_sharedHint => 'Compare nei mazzi di domande di entrambi.';
+
+  @override
+  String get games_thisOrThat_reminderFailed => 'Non è ancora possibile inviare il promemoria.';
+
+  @override
+  String games_thisOrThat_waitingFor(String name) {
+    return 'In attesa che risponda $name';
+  }
+
+  @override
+  String get games_thisOrThat_revealOpens => 'La rivelazione si apre appena blocca le sue risposte.';
+
+  @override
+  String get games_thisOrThat_sending => 'Invio in corso…';
+
+  @override
+  String games_thisOrThat_nudge(String name) {
+    return 'Sollecita $name';
+  }
+
+  @override
+  String get games_thisOrThat_leaveForNowTitle => 'Uscire per ora?';
+
+  @override
+  String get games_thisOrThat_leaveForNowBody => 'Le tue risposte sono bloccate. Puoi tornare quando il tuo partner avrà dato le sue.';
+
+  @override
+  String get games_thisOrThat_keepWaiting => 'Continua ad aspettare';
+
+  @override
+  String get games_thisOrThat_leaveGame => 'Lascia il gioco';
+
+  @override
+  String get games_thisOrThat_nextNotReady => 'Il prossimo round non è ancora pronto. Riprova.';
+
+  @override
+  String get games_thisOrThat_seeOurResult => 'Vedi il nostro risultato';
+
+  @override
+  String get games_thisOrThat_nextRound => 'Round successivo';
+
+  @override
+  String get games_thisOrThat_nextAnswer => 'Risposta successiva';
+
+  @override
+  String get games_thisOrThat_skipToResult => 'Salta al nostro risultato';
+
+  @override
+  String get games_thisOrThat_you => 'Tu';
+
+  @override
+  String get games_thisOrThat_noMatchesSoFar => 'Ancora nessuna coincidenza';
+
+  @override
+  String games_thisOrThat_matchesSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coincidenze finora',
+      one: '1 coincidenza finora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_theReveal => 'La rivelazione';
+
+  @override
+  String get games_thisOrThat_endWord => 'Completato';
+
+  @override
+  String games_thisOrThat_matchedOn(int count, int total) {
+    return 'Avete coinciso su $count di $total.';
+  }
+
+  @override
+  String get games_thisOrThat_endHeadlineSync => 'Davvero in sintonia';
+
+  @override
+  String get games_thisOrThat_endHeadlineAlike => 'Più simili che diversi';
+
+  @override
+  String get games_thisOrThat_endHeadlineSurprises => 'Piena di sorprese';
+
+  @override
+  String games_thisOrThat_endSubSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volte',
+      one: '1 volta',
+    );
+    return 'Avete scelto lo stesso lato $_temp0. Merita una rivincita.';
+  }
+
+  @override
+  String get games_thisOrThat_endSubAlike => 'Un po\' di sintonia, un po\' di scoperta. Proprio il bello.';
+
+  @override
+  String get games_thisOrThat_endSubSurprises => 'Le risposte diverse non sono errori. Sono inviti a conoscervi meglio.';
+
+  @override
+  String get games_thisOrThat_talkAboutThis => 'Parlatene';
+
+  @override
+  String get games_thisOrThat_previous => 'Precedente';
+
+  @override
+  String get games_thisOrThat_noWrongAnswer => 'Nessuna risposta sbagliata. Scegli quella che ti sembra vera per prima.';
+
+  @override
+  String get games_thisOrThat_answersHidden => 'Le tue risposte restano nascoste finché non avete bloccato entrambi.';
+
+  @override
+  String get games_thisOrThat_waitingToConnect => 'In attesa di connessione. Le tue scelte sono salvate su questo dispositivo.';
+
+  @override
+  String get games_thisOrThat_coach1 => 'Tocca la carta QUESTO o la carta QUELLO per scegliere.';
+
+  @override
+  String games_thisOrThat_coach2(String name) {
+    return 'Rispondi a tutte e dieci, poi bloccale. $name non vede nulla finché non avete bloccato entrambi.';
+  }
+
+  @override
+  String get games_thisOrThat_coach3 => 'Quando avete bloccato entrambi, ogni risposta si gira.';
+
+  @override
+  String get games_thisOrThat_decksTitle => 'I nostri mazzi di domande';
+
+  @override
+  String get games_thisOrThat_decksIntro => 'Fai suonare il gioco più come voi due.';
+
+  @override
+  String get games_thisOrThat_mine => 'Mie';
+
+  @override
+  String get games_thisOrThat_deckWaiting => 'Il tuo mazzo ti aspetta';
+
+  @override
+  String get games_thisOrThat_deckWaitingBody => 'Scrivi una scelta a cui solo voi due potreste rispondere.';
+
+  @override
+  String games_thisOrThat_noSharedYet(String name) {
+    return '$name non ha ancora condiviso una domanda';
+  }
+
+  @override
+  String get games_thisOrThat_noSharedYetBody => 'Le domande condivise compariranno qui quando saranno pronte.';
+
+  @override
+  String get games_thisOrThat_deckLoadFailed => 'Non è stato possibile caricare questo mazzo';
+
+  @override
+  String get games_thisOrThat_deckLoadFailedBody => 'Controlla la connessione e riprova.';
+
+  @override
+  String games_thisOrThat_partnerIsDone(String name) {
+    return '$name ha finito';
+  }
+
+  @override
+  String get games_thisOrThat_showReveal => 'Mostra la rivelazione';
+
+  @override
+  String get games_thisOrThat_bothLockedIn => 'Avete bloccato entrambi';
+
+  @override
+  String get games_thisOrThat_hereComesReveal => 'Ecco la rivelazione';
+
+  @override
+  String get games_thisOrThat_changeFailed => 'Quella modifica non è andata a buon fine. Riprova.';
+
+  @override
+  String get games_thisOrThat_deleteThisTitle => 'Eliminare questa domanda?';
+
+  @override
+  String get games_thisOrThat_deleteThisBody => 'Sparirà da entrambi i mazzi di domande. Le rivelazioni delle partite passate restano invariate.';
+
+  @override
+  String get games_thisOrThat_delete => 'Elimina';
+
+  @override
+  String get games_thisOrThat_shareAnonTitle => 'Condividere in forma anonima?';
+
+  @override
+  String get games_thisOrThat_shareAnonBody => 'Altre coppie di Attune potrebbero vedere questa domanda. La tua identità non viene mai collegata.';
+
+  @override
+  String get games_thisOrThat_share => 'Condividi';
+
+  @override
+  String get games_thisOrThat_reportWhy => 'Perché lo stai segnalando?';
+
+  @override
+  String get games_thisOrThat_reportInappropriate => 'Contenuto inappropriato';
+
+  @override
+  String get games_thisOrThat_reportHate => 'Incitamento all\'odio';
+
+  @override
+  String get games_thisOrThat_reportExplicit => 'Troppo esplicita per il suo tono';
+
+  @override
+  String get games_thisOrThat_reportOther => 'Altro';
+
+  @override
+  String get games_thisOrThat_withPartner => 'Con il partner';
+
+  @override
+  String get games_thisOrThat_community => 'Community';
+
+  @override
+  String get games_thisOrThat_questionActions => 'Azioni sulla domanda';
+
+  @override
+  String get games_thisOrThat_shareWithPartnerItem => 'Condividi con il partner';
+
+  @override
+  String get games_thisOrThat_makePrivate => 'Rendi privata';
+
+  @override
+  String get games_thisOrThat_removeFromCommunity => 'Rimuovi dalla community';
+
+  @override
+  String get games_thisOrThat_shareAnonymously => 'Condividi in forma anonima';
+
+  @override
+  String get games_thisOrThat_reportQuestion => 'Segnala la domanda';
+
+  @override
+  String games_thisOrThat_playedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Giocata $count volte',
+      one: 'Giocata 1 volta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_deleteQuestionTitle => 'Eliminare la domanda?';
+
+  @override
+  String get games_thisOrThat_deleteQuestionBody => 'Questa domanda verrà rimossa sia per te sia per il tuo partner.';
+
+  @override
+  String get games_thisOrThat_cancel => 'Annulla';
+
+  @override
+  String get games_thisOrThat_shareOrPrivate => 'Condividi con il partner / Rendi privata';
+
+  @override
+  String get games_thisOrThat_reportBody => 'Perché stai segnalando questa domanda?';
+
+  @override
+  String get games_thisOrThat_inappropriate => 'Inappropriata';
+
+  @override
+  String get games_thisOrThat_offensive => 'Offensiva';
+
+  @override
+  String get games_thisOrThat_report => 'Segnala';
+
+  @override
+  String games_thisOrThat_usedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Usata $count volte',
+      one: 'Usata 1 volta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_matchTitleSame => 'Stessa lunghezza d\'onda';
+
+  @override
+  String get games_thisOrThat_matchTitleDifferent => 'Una cosa nuova da sapere';
+
+  @override
+  String get games_thisOrThat_matchLineSame => 'Avete scelto entrambi lo stesso lato.';
+
+  @override
+  String get games_thisOrThat_matchLineDifferent => 'Le scelte diverse fanno nascere le conversazioni migliori.';
+
+  @override
+  String get games_thisOrThat_matchSemanticsSame => 'Avete coinciso. Avete scelto entrambi la stessa risposta.';
+
+  @override
+  String get games_thisOrThat_matchSemanticsDifferent => 'Scelte diverse. Avete scelto risposte diverse.';
+
+  @override
+  String games_thisOrThat_cardSemantics(String side, String answer) {
+    String _temp0 = intl.Intl.selectLogic(
+      side,
+      {
+        'a': 'Questo',
+        'other': 'Quello',
+      },
+    );
+    return '$_temp0: $answer';
+  }
+
+  @override
+  String games_thisOrThat_cardSemanticsLocked(String side, String answer) {
+    String _temp0 = intl.Intl.selectLogic(
+      side,
+      {
+        'a': 'Questo',
+        'other': 'Quello',
+      },
+    );
+    return 'La tua scelta bloccata. $_temp0: $answer';
+  }
+
+  @override
+  String games_thisOrThat_pickSemantics(String owner, String answer) {
+    return '$owner: $answer';
+  }
+
+  @override
+  String get games_thisOrThat_cardOr => 'O';
+
+  @override
+  String get games_truthOrDare_tone_connecting => 'Che avvicina';
+
+  @override
+  String get games_truthOrDare_tone_romantic => 'Romantiche';
+
+  @override
+  String get games_truthOrDare_tone_playful => 'Giocose';
+
+  @override
+  String get games_truthOrDare_tone_spicy => 'Piccanti';
+
+  @override
+  String get games_truthOrDare_tone_intimate => 'Intime';
+
+  @override
+  String get games_truthOrDare_toneDesc_connecting => 'Domande calde e obblighi gentili';
+
+  @override
+  String get games_truthOrDare_toneDesc_romantic => 'Dolci, vicine e affettuose';
+
+  @override
+  String get games_truthOrDare_toneDesc_playful => 'Verità buffe e obblighi ancora più buffi';
+
+  @override
+  String get games_truthOrDare_toneDesc_spicy => 'Maliziose, con più calore';
+
+  @override
+  String get games_truthOrDare_toneDesc_intimate => 'Spunti per adulti, e a ciascuno di voi viene chiesto prima';
+
+  @override
+  String get games_truthOrDare_howToPlay1 => 'Andate a turno. Chi ha accettato l\'invito parte per primo.';
+
+  @override
+  String get games_truthOrDare_howToPlay2 => 'Al tuo turno, scegli una busta: Verità o Obbligo. Si apre sulla tua domanda o sul tuo obbligo.';
+
+  @override
+  String get games_truthOrDare_howToPlay3 => 'Rispondi alla verità, oppure fai l\'obbligo e tocca Fatto. Il tuo partner lo conferma prima del round successivo.';
+
+  @override
+  String get games_truthOrDare_howToPlay4 => 'Dieci round. Non c\'è nessun punteggio.';
+
+  @override
+  String get games_truthOrDare_yourPrompts => 'I tuoi spunti';
+
+  @override
+  String get games_truthOrDare_pastGames => 'Partite passate';
+
+  @override
+  String get games_truthOrDare_fromCommunity => 'Dalla community';
+
+  @override
+  String get games_truthOrDare_heroSemantics => 'VERITÀ o OBBLIGO';
+
+  @override
+  String get games_truthOrDare_heroOr => 'o';
+
+  @override
+  String get games_truthOrDare_kindTruth => 'Verità';
+
+  @override
+  String get games_truthOrDare_kindDare => 'Obbligo';
+
+  @override
+  String get games_truthOrDare_leaveTitle => 'Lasciare questo gioco?';
+
+  @override
+  String games_truthOrDare_leaveBody(String name) {
+    return 'Il gioco termina per te e per $name.';
+  }
+
+  @override
+  String get games_truthOrDare_sessionNotFound => 'Sessione non trovata.';
+
+  @override
+  String get games_truthOrDare_sessionExpired => 'Sessione scaduta';
+
+  @override
+  String get games_truthOrDare_sessionExpiredBody => 'Questa sessione non è più attiva. Inizia una nuova partita quando vuoi.';
+
+  @override
+  String get games_truthOrDare_notJoinedYet => 'Non si è ancora unito o unita';
+
+  @override
+  String games_truthOrDare_invitationSentTo(String name) {
+    return 'Hai invitato $name';
+  }
+
+  @override
+  String get games_truthOrDare_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_truthOrDare_waitingForYou => 'Aspetta te';
+
+  @override
+  String games_truthOrDare_invitedYou(String name) {
+    return '$name ti ha invitato o invitata a giocare';
+  }
+
+  @override
+  String get games_truthOrDare_intimateNote => 'Questo tono contiene contenuti per adulti. Vuoi giocare a questo livello?';
+
+  @override
+  String get games_truthOrDare_yesImIn => 'Sì, ci sto';
+
+  @override
+  String get games_truthOrDare_letsPlay => 'Giochiamo!';
+
+  @override
+  String get games_truthOrDare_declineSpicy => 'Rifiuta: gioca invece con Piccanti';
+
+  @override
+  String get games_truthOrDare_maybeLater => 'Magari più tardi';
+
+  @override
+  String games_truthOrDare_toneFact(String tone) {
+    return 'Tono: $tone';
+  }
+
+  @override
+  String get games_truthOrDare_minutesFact => '~15 minuti';
+
+  @override
+  String games_truthOrDare_roundsFact(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_truthOrDare_you => 'Tu';
+
+  @override
+  String games_truthOrDare_confirmedDare(String name) {
+    return '$name ha confermato il tuo obbligo';
+  }
+
+  @override
+  String get games_truthOrDare_nextRoundNote => 'Si passa al round successivo.';
+
+  @override
+  String games_truthOrDare_announceChose(String who, String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'truth': 'Verità',
+        'other': 'Obbligo',
+      },
+    );
+    return '$who ha scelto $_temp0';
+  }
+
+  @override
+  String get games_truthOrDare_leaveForNowTitle => 'Uscire per ora?';
+
+  @override
+  String get games_truthOrDare_leaveForNowBody => 'I tuoi progressi sono salvati. Il gioco resta nella tua chat, e puoi riprenderlo da lì.';
+
+  @override
+  String get games_truthOrDare_leave => 'Esci';
+
+  @override
+  String games_truthOrDare_waitingAnswer(String name) {
+    return 'In attesa che risponda $name';
+  }
+
+  @override
+  String games_truthOrDare_saysDareDone(String name) {
+    return '$name dice che l\'obbligo è fatto. L\'ha fatto davvero?';
+  }
+
+  @override
+  String get games_truthOrDare_answerNotSent => 'Non è stato possibile inviare la tua risposta. Riprova.';
+
+  @override
+  String get games_truthOrDare_yesTheyDidIt => 'Sì, è fatto';
+
+  @override
+  String get games_truthOrDare_notYet => 'Non ancora';
+
+  @override
+  String games_truthOrDare_waitingDoDare(String name) {
+    return 'In attesa che $name faccia l\'obbligo';
+  }
+
+  @override
+  String games_truthOrDare_isChoosing(String name) {
+    return '$name sta scegliendo…';
+  }
+
+  @override
+  String games_truthOrDare_theirTurnToChoose(String name) {
+    return 'Ora sceglie $name';
+  }
+
+  @override
+  String get games_truthOrDare_envelopeNotOpened => 'Non è stato possibile aprire la tua busta.';
+
+  @override
+  String get games_truthOrDare_sendIt => 'Invia';
+
+  @override
+  String games_truthOrDare_seesOnceSent(String name) {
+    return '$name lo vedrà quando lo invii.';
+  }
+
+  @override
+  String games_truthOrDare_waitingConfirm(String name) {
+    return 'In attesa che $name confermi';
+  }
+
+  @override
+  String get games_truthOrDare_doneNotSent => 'Non è stato possibile inviare Fatto. Riprova.';
+
+  @override
+  String get games_truthOrDare_done => 'Fatto';
+
+  @override
+  String get games_truthOrDare_sent => 'Inviata';
+
+  @override
+  String games_truthOrDare_notConfirmedYet(String name) {
+    return '$name non l\'ha ancora confermato';
+  }
+
+  @override
+  String games_truthOrDare_confirmsOnDone(String name) {
+    return '$name lo conferma quando tocchi Fatto.';
+  }
+
+  @override
+  String get games_truthOrDare_chooseEnvelope => 'Scegli una busta';
+
+  @override
+  String get games_truthOrDare_answerHint => 'Dillo come lo diresti ad alta voce...';
+
+  @override
+  String get games_truthOrDare_seeHowItWent => 'Guarda com\'è andata';
+
+  @override
+  String get games_truthOrDare_nextRound => 'Round successivo';
+
+  @override
+  String games_truthOrDare_didIt(String name) {
+    return '$name: obbligo fatto.';
+  }
+
+  @override
+  String get games_truthOrDare_keptYours => 'Questa l\'hai tenuta per te.';
+
+  @override
+  String games_truthOrDare_keptTheirs(String name) {
+    return '$name l\'ha tenuta per sé.';
+  }
+
+  @override
+  String games_truthOrDare_isReading(String name) {
+    return '$name la sta leggendo.';
+  }
+
+  @override
+  String get games_truthOrDare_endHeadline => 'Ecco com\'è andata la partita';
+
+  @override
+  String get games_truthOrDare_endWord => 'Completato';
+
+  @override
+  String games_truthOrDare_tally(String who, String truths, String dares) {
+    return '$who: $truths, $dares.';
+  }
+
+  @override
+  String games_truthOrDare_truthsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count verità',
+      one: '1 verità',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_truthOrDare_daresCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obblighi',
+      one: '1 obbligo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_truthOrDare_dareDoneBy(String name) {
+    return '$name: obbligo fatto';
+  }
+
+  @override
+  String get games_truthOrDare_stayedWithUs => 'quella che ci è rimasta dentro';
+
+  @override
+  String get games_truthOrDare_wentWrongGoBack => 'Qualcosa è andato storto. Torna indietro e riprova.';
+
+  @override
+  String get games_truthOrDare_noHistory => 'Ancora nessuna cronologia delle partite';
+
+  @override
+  String get games_truthOrDare_noHistoryBody => 'Gioca una partita a Verità o Obbligo per vedere qui la tua cronologia.';
+
+  @override
+  String games_truthOrDare_truthsChip(int count) {
+    return 'Verità: $count';
+  }
+
+  @override
+  String games_truthOrDare_daresChip(int count) {
+    return 'Obblighi: $count';
+  }
+
+  @override
+  String games_truthOrDare_roundsChip(int count) {
+    return 'Round: $count';
+  }
+
+  @override
+  String get games_truthOrDare_questionSaved => 'Domanda salvata!';
+
+  @override
+  String get games_truthOrDare_questionNotSaved => 'Non è stato possibile salvare la tua domanda. Riprova.';
+
+  @override
+  String get games_truthOrDare_writeQuestion => 'Scrivi una domanda';
+
+  @override
+  String get games_truthOrDare_saveQuestion => 'Salva la domanda';
+
+  @override
+  String get games_truthOrDare_sectionType => 'Tipo';
+
+  @override
+  String get games_truthOrDare_typeTruth => '🗣 Verità';
+
+  @override
+  String get games_truthOrDare_typeDare => '🎯 Obbligo';
+
+  @override
+  String get games_truthOrDare_questionLabel => 'Domanda';
+
+  @override
+  String get games_truthOrDare_dareInstruction => 'Istruzione dell\'obbligo';
+
+  @override
+  String get games_truthOrDare_hintTruth => 'es. Qual è una cosa che non hai mai detto a nessuno?';
+
+  @override
+  String get games_truthOrDare_hintDare => 'es. Invia un messaggio vocale dicendo tre cose che ami del tuo partner';
+
+  @override
+  String get games_truthOrDare_sectionTone => 'Tono';
+
+  @override
+  String get games_truthOrDare_private => 'Privata';
+
+  @override
+  String get games_truthOrDare_sharedWithPartner => 'Condivisa con il tuo partner';
+
+  @override
+  String get games_truthOrDare_privateHint => 'Solo tu puoi vedere e usare questa domanda';
+
+  @override
+  String get games_truthOrDare_sharedHint => 'Il tuo partner può vedere e usare questa domanda';
+
+  @override
+  String get games_truthOrDare_mine => 'Mie';
+
+  @override
+  String get games_truthOrDare_noCustom => 'Ancora nessuna domanda personalizzata';
+
+  @override
+  String get games_truthOrDare_noCustomBody => 'Crea le tue domande di Verità o Obbligo per te e il tuo partner.';
+
+  @override
+  String get games_truthOrDare_noShared => 'Ancora nessuna domanda condivisa';
+
+  @override
+  String games_truthOrDare_noSharedBody(String name) {
+    return '$name non ha ancora condiviso una domanda.';
+  }
+
+  @override
+  String get games_truthOrDare_reportThanks => 'Grazie della segnalazione. La esamineremo.';
+
+  @override
+  String get games_truthOrDare_changeFailed => 'Quella modifica non è andata a buon fine. Riprova.';
+
+  @override
+  String get games_truthOrDare_deleteTitle => 'Eliminare la domanda?';
+
+  @override
+  String get games_truthOrDare_deleteBody => 'Questa domanda verrà rimossa per te e per il tuo partner.';
+
+  @override
+  String get games_truthOrDare_cancel => 'Annulla';
+
+  @override
+  String get games_truthOrDare_delete => 'Elimina';
+
+  @override
+  String get games_truthOrDare_reportTitle => 'Segnala la domanda';
+
+  @override
+  String get games_truthOrDare_reportBody => 'Perché stai segnalando questa domanda?';
+
+  @override
+  String get games_truthOrDare_inappropriate => 'Inappropriata';
+
+  @override
+  String get games_truthOrDare_offensive => 'Offensiva';
+
+  @override
+  String get games_truthOrDare_questionActions => 'Azioni sulla domanda';
+
+  @override
+  String get games_truthOrDare_shareWithPartner => 'Condividi con il tuo partner';
+
+  @override
+  String get games_truthOrDare_makePrivate => 'Rendi privata';
+
+  @override
+  String get games_truthOrDare_report => 'Segnala';
+
+  @override
+  String games_truthOrDare_usedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Usata $count volte',
+      one: 'Usata 1 volta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_truthOrDare_writtenBy(String author) {
+    return 'Scritta da: $author';
+  }
+
+  @override
+  String get games_truthOrDare_yourAnswer => 'La tua risposta';
+
+  @override
+  String games_truthOrDare_characterCount(int count, int max) {
+    return '$count di $max caratteri';
+  }
+
+  @override
+  String get games_truthOrDare_opensTruth => 'Apre una domanda di verità';
+
+  @override
+  String get games_truthOrDare_opensDare => 'Apre un obbligo';
+
+  @override
+  String get games_truthOrDare_couldNotStart => 'Al momento non è possibile avviare Verità o Obbligo.';
+
+  @override
+  String get games_truthOrDare_needsRelationship => 'I giochi si sbloccano solo per una relazione attiva.';
+
+  @override
+  String get games_truthOrDare_intimateDialogTitle => 'Tono Intime';
+
+  @override
+  String get games_truthOrDare_intimateDialogBody => 'Questo tono contiene contenuti per adulti pensati per coppie impegnate. Il tuo partner dovrà confermare prima che la partita inizi.';
+
+  @override
+  String get games_truthOrDare_yesSetIntimate => 'Sì, scegli Intime';
+
+  @override
+  String games_paintBall_battleTitle(int round) {
+    return 'Paint Ball - Round $round';
+  }
+
+  @override
+  String get games_paintBall_sessionEnded => 'Questa sessione è terminata.';
+
+  @override
+  String get games_paintBall_knockout => 'Knockout';
+
+  @override
+  String get games_paintBall_howToTitle => 'Come si gioca';
+
+  @override
+  String get games_paintBall_howToBody => 'Scegli uno scudo dietro cui nasconderti, poi scegli dove pensi che si sia nascosto il tuo partner. Entrambe le scelte vengono inviate insieme.\n\nSe indovini, togli una vita. Dopo ogni colpo scopri dove si trovava davvero il tuo partner. La prima mossa è un\'apertura gratuita, perché nessuno si è ancora nascosto.\n\nA zero vite, uno spunto facoltativo di Verità o Obbligo chiude la partita.';
+
+  @override
+  String get games_paintBall_retry => 'Riprova';
+
+  @override
+  String games_paintBall_retryAvailable(String message) {
+    return '$message. Puoi riprovare.';
+  }
+
+  @override
+  String get games_paintBall_dismissError => 'Chiudi l\'errore';
+
+  @override
+  String get games_paintBall_tapTarget => 'Tocca un bersaglio.';
+
+  @override
+  String get games_paintBall_tapYourself => 'Tocca te stesso o te stessa per sparare.';
+
+  @override
+  String get games_paintBall_errorNotYourTurn => 'Non è il tuo turno.';
+
+  @override
+  String get games_paintBall_errorGameEnded => 'Questa partita è già finita.';
+
+  @override
+  String get games_paintBall_errorCouldNotSend => 'Non è stato possibile inviare quel turno. Riprova.';
+
+  @override
+  String get games_paintBall_errorNoPenalty => 'Nessuna penitenza in sospeso da risolvere.';
+
+  @override
+  String get games_paintBall_errorGeneric => 'Qualcosa è andato storto. Riprova.';
+
+  @override
+  String games_paintBall_livesSemantics(String theirs, int opponentLives, int myLives, String turn) {
+    String _temp0 = intl.Intl.pluralLogic(
+      opponentLives,
+      locale: localeName,
+      other: '$opponentLives vite',
+      one: '1 vita',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      myLives,
+      locale: localeName,
+      other: '$myLives vite',
+      one: '1 vita',
+    );
+    return '$theirs ha $_temp0. Tu hai $_temp1. $turn';
+  }
+
+  @override
+  String get games_paintBall_turnYours => 'È il tuo turno.';
+
+  @override
+  String games_paintBall_turnTheirs(String name) {
+    return 'Ora gioca $name.';
+  }
+
+  @override
+  String get games_paintBall_them => 'Partner';
+
+  @override
+  String get games_paintBall_you => 'Tu';
+
+  @override
+  String get games_paintBall_theirMove => 'Tocca al partner';
+
+  @override
+  String get games_paintBall_yourCover => 'Il tuo riparo';
+
+  @override
+  String get games_paintBall_theirCover => 'Riparo del partner';
+
+  @override
+  String games_paintBall_sameSpot(int count) {
+    return 'STESSO POSTO x$count';
+  }
+
+  @override
+  String games_paintBall_targetLabel(String position) {
+    String _temp0 = intl.Intl.selectLogic(
+      position,
+      {
+        'left': 'Bersaglio a sinistra',
+        'middle': 'Bersaglio al centro',
+        'right': 'Bersaglio a destra',
+        'other': 'Bersaglio sconosciuto',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_paintBall_coverLabel(String position) {
+    String _temp0 = intl.Intl.selectLogic(
+      position,
+      {
+        'left': 'Riparo a sinistra',
+        'middle': 'Riparo al centro',
+        'right': 'Riparo a destra',
+        'other': 'Riparo sconosciuto',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_paintBall_noLivesYou => 'Non hai più vite';
+
+  @override
+  String get games_paintBall_noLivesPartner => 'Il tuo partner non ha più vite';
+
+  @override
+  String get games_paintBall_knockedOut => 'Eliminazione';
+
+  @override
+  String get games_paintBall_finalHit => 'Colpo finale';
+
+  @override
+  String get games_paintBall_penaltyTruth => 'Verità';
+
+  @override
+  String get games_paintBall_penaltyDare => 'Obbligo';
+
+  @override
+  String get games_paintBall_oneLastMoment => 'Un ultimo momento';
+
+  @override
+  String get games_paintBall_completeOrSkip => 'Completalo se ti diverte, oppure saltalo liberamente.';
+
+  @override
+  String get games_paintBall_promptMissing => 'Non è stato possibile caricare questo spunto. Puoi saltarlo e finire la partita.';
+
+  @override
+  String get games_paintBall_complete => 'Completa';
+
+  @override
+  String get games_paintBall_skipThisOne => 'Salta questo';
+
+  @override
+  String get games_paintBall_skipNote => 'Saltarlo non cambia nulla tra voi e non viene mai registrato come qualcosa di dovuto.';
+
+  @override
+  String get games_paintBall_youReadRight => 'Hai indovinato le sue mosse.';
+
+  @override
+  String games_paintBall_partnerHasPrompt(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'dare': 'Obbligo',
+        'other': 'Verità',
+      },
+    );
+    return 'Il tuo partner ha uno spunto di $_temp0 che può completare o saltare. Vanno benissimo entrambe le scelte.';
+  }
+
+  @override
+  String get games_paintBall_waitingWrapUp => 'In attesa che concluda';
+
+  @override
+  String get games_paintBall_niceRead => 'Bella lettura.';
+
+  @override
+  String get games_paintBall_finalHitYou => 'Hai messo a segno il colpo finale.';
+
+  @override
+  String get games_paintBall_finalHitPartner => 'Il tuo partner ha messo a segno il colpo finale.';
+
+  @override
+  String get games_paintBall_yourHits => 'I tuoi colpi a segno';
+
+  @override
+  String games_paintBall_partnerHits(String name) {
+    return 'Colpi a segno: $name';
+  }
+
+  @override
+  String get games_paintBall_skipped => 'Saltato';
+
+  @override
+  String get games_paintBall_completed => 'Completato';
+
+  @override
+  String get games_paintBall_tryAnotherGame => 'Prova un altro gioco';
+
+  @override
+  String get games_paintBall_recapNote => 'Questo riepilogo appartiene solo a questa partita. Attune non tiene un punteggio complessivo.';
+
+  @override
+  String get games_paintBall_historyLoadFailed => 'Non è stato possibile caricare la cronologia di Paint Ball.';
+
+  @override
+  String get games_paintBall_hideTitle => 'Nascondere questa partita?';
+
+  @override
+  String get games_paintBall_hideBody => 'Sparirà solo dalla tua cronologia. Il tuo partner conserva la sua copia.';
+
+  @override
+  String get games_paintBall_cancel => 'Annulla';
+
+  @override
+  String get games_paintBall_hide => 'Nascondi';
+
+  @override
+  String get games_paintBall_hideFailed => 'Non è stato possibile nascondere quella partita. Riprova.';
+
+  @override
+  String get games_paintBall_historyTitle => 'Cronologia di Paint Ball';
+
+  @override
+  String get games_paintBall_noFinished => 'Ancora nessuna partita finita';
+
+  @override
+  String get games_paintBall_noFinishedBody => 'Le partite completate compariranno qui, una alla volta.';
+
+  @override
+  String get games_paintBall_loadMore => 'Carica altre';
+
+  @override
+  String get games_paintBall_historyWon => 'Hai messo a segno il colpo finale';
+
+  @override
+  String get games_paintBall_historyLost => 'Ha vinto il tuo partner';
+
+  @override
+  String games_paintBall_historyLine(String tone, String kind, String outcome, String date) {
+    String _temp0 = intl.Intl.selectLogic(
+      tone,
+      {
+        'connecting': 'Che avvicina',
+        'romantic': 'Romantiche',
+        'other': 'Giocose',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      kind,
+      {
+        'dare': 'Obbligo',
+        'other': 'Verità',
+      },
+    );
+    String _temp2 = intl.Intl.selectLogic(
+      outcome,
+      {
+        'skipped': 'saltato',
+        'other': 'completato',
+      },
+    );
+    return '$_temp0 - spunto di $_temp1 $_temp2 - $date';
+  }
+
+  @override
+  String get games_paintBall_gameOptions => 'Opzioni della partita';
+
+  @override
+  String get games_paintBall_hideFromHistory => 'Nascondi dalla mia cronologia';
+
+  @override
+  String get games_paintBall_lobbyTagline => 'Una lettura veloce della persona che conosci meglio';
+
+  @override
+  String get games_paintBall_howItWorks => 'Come funziona';
+
+  @override
+  String get games_paintBall_howItWorksBody => 'Scegli dove nasconderti e dove pensi che si sia nascosto il tuo partner. Se indovini, togli una vita; ogni rivelazione ti dà un indizio per il turno successivo.';
+
+  @override
+  String get games_paintBall_featureLives => 'Vite';
+
+  @override
+  String get games_paintBall_featureChoices => 'Scelte';
+
+  @override
+  String get games_paintBall_featurePrompt => 'Spunto';
+
+  @override
+  String get games_paintBall_chooseTone => 'Scegli il tono';
+
+  @override
+  String get games_paintBall_tonePlayful => 'Giocose';
+
+  @override
+  String get games_paintBall_toneConnecting => 'Che avvicina';
+
+  @override
+  String get games_paintBall_toneRomantic => 'Romantiche';
+
+  @override
+  String get games_paintBall_includePartnerPrompts => 'Includi gli spunti condivisi dal partner';
+
+  @override
+  String get games_paintBall_includePartnerPromptsHint => 'Se nessuno è adatto a questo tono, Attune usa invece un suo spunto.';
+
+  @override
+  String games_paintBall_invitedAtTone(String tone) {
+    String _temp0 = intl.Intl.selectLogic(
+      tone,
+      {
+        'connecting': 'Che avvicina',
+        'romantic': 'Romantiche',
+        'other': 'Giocose',
+      },
+    );
+    return 'Il tuo partner ti ha invitato o invitata a giocare con il tono $_temp0.';
+  }
+
+  @override
+  String get games_paintBall_invitationSent => 'Invito inviato. Il tuo partner può rispondere quando è pronto o pronta.';
+
+  @override
+  String get games_paintBall_penaltyReady => 'La penitenza è pronta.';
+
+  @override
+  String get games_paintBall_gameInProgress => 'Partita in corso.';
+
+  @override
+  String get games_paintBall_sessionComplete => 'Sessione completata.';
+
+  @override
+  String get games_paintBall_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_paintBall_startGame => 'Inizia la partita';
+
+  @override
+  String get games_paintBall_resumeGame => 'Riprendi la partita';
+
+  @override
+  String get games_constellation_title => 'Costellazione';
+
+  @override
+  String get games_constellation_restart => 'Ricomincia';
+
+  @override
+  String get games_constellation_madeTogether => 'L\'avete creata insieme.';
+
+  @override
+  String games_constellation_turn(String player) {
+    return 'Turno di $player';
+  }
+
+  @override
+  String games_constellation_progress(int played, int total) {
+    return '$played di $total';
+  }
+
+  @override
+  String get games_constellation_again => 'Ancora';
+
+  @override
+  String get games_constellation_tapStar => 'Tocca una stella luminosa.';
+
+  @override
+  String get games_dotsAndBoxes_title => 'Punti e quadrati';
+
+  @override
+  String get games_dotsAndBoxes_newGame => 'Nuova partita';
+
+  @override
+  String games_dotsAndBoxes_result(String first, int firstScore, String second, int secondScore) {
+    return '$first ha preso $firstScore, $second ha preso $secondScore.';
+  }
+
+  @override
+  String get games_dotsAndBoxes_hintChoose => 'Tocca uno spazio per scegliere una linea.';
+
+  @override
+  String get games_dotsAndBoxes_hintConfirm => 'Toccalo di nuovo per tracciarla.';
+
+  @override
+  String games_dotsAndBoxes_gamesWon(int count) {
+    return '$count vinte';
+  }
+
+  @override
+  String get games_loveMap_openError => 'Non è stato possibile aprire la tua Mappa dell\'amore. Riprova.';
+
+  @override
+  String get games_loveMap_nothingNew => 'Per ora niente di nuovo. Ogni settimana arrivano altri spunti.';
+
+  @override
+  String get games_loveMap_subjectPrompt => 'Rispondi con sincerità su di te: il tuo partner sta cercando di leggerti.';
+
+  @override
+  String get games_loveMap_hintSubject => 'Cosa vale davvero per te in questo momento?';
+
+  @override
+  String get games_loveMap_hintGuess => 'Cosa pensi che direbbe?';
+
+  @override
+  String get games_loveMap_submit => 'Invia';
+
+  @override
+  String get games_loveMap_youSaid => 'Hai detto';
+
+  @override
+  String games_loveMap_partnerSaid(String name) {
+    return '$name ha detto';
+  }
+
+  @override
+  String get games_loveMap_sixMonthsAgo => 'Sei mesi fa hai detto';
+
+  @override
+  String games_loveMap_newCount(int count) {
+    return '$count nuovi';
+  }
+
+  @override
+  String games_loveMap_coverage(int answered, int total) {
+    return 'Conosci $answered risposte su $total';
+  }
+
+  @override
+  String get games_mirror_subjectPrompt => 'Rispondi con sincerità su di te: il tuo partner sta cercando di leggerti.';
+
+  @override
+  String get games_mirror_hintSubject => 'Cosa vale davvero per te in questo momento?';
+
+  @override
+  String get games_mirror_hintGuess => 'Cosa pensi che direbbe?';
+
+  @override
+  String get games_mirror_submit => 'Invia';
+
+  @override
+  String get games_mirror_youSaid => 'Hai detto';
+
+  @override
+  String games_mirror_partnerGuessed(String name) {
+    return '$name ha provato a indovinare';
+  }
+
+  @override
+  String get games_mirror_readRight => 'Ha indovinato la tua risposta?';
+
+  @override
+  String get games_mirror_notQuite => 'Non proprio';
+
+  @override
+  String get games_mirror_yes => 'Sì';
+
+  @override
+  String get games_scenario_situationLabel => 'la situazione';
+
+  @override
+  String get games_scenario_unavailable => 'Questa domanda al momento non è disponibile.';
+
+  @override
+  String get games_scenario_whatWouldYouDo => 'cosa faresti?';
+
+  @override
+  String get games_slidingScale_submit => 'Invia';
+
+  @override
+  String get games_session_startError => 'Non è stato possibile avviare questo gioco. Riprova.';
+
+  @override
+  String get games_session_leaveTitle => 'Lasciare questo gioco?';
+
+  @override
+  String get games_session_leaveBody => 'Le risposte date finora vengono scartate, e puoi ricominciare il gioco quando vuoi.';
+
+  @override
+  String get games_session_leave => 'Lascia';
+
+  @override
+  String get games_session_leaveTooltip => 'Lascia questo gioco';
+
+  @override
+  String get games_session_invitationSent => 'Invito inviato.';
+
+  @override
+  String get games_session_invitationNoRush => 'Il gioco inizia quando lo apre. Non c\'è fretta né orologio.';
+
+  @override
+  String get games_session_cancelInvitation => 'Annulla l\'invito';
+
+  @override
+  String get games_session_sameAnswer => 'avete detto la stessa cosa';
+
+  @override
+  String get games_session_you => 'Tu';
+
+  @override
+  String get games_session_partner => 'Partner';
+
+  @override
+  String get games_session_theEnd => 'è finita';
+
+  @override
+  String games_session_scoreOf(int total) {
+    return 'su $total volte hai letto bene le sue risposte';
+  }
+
+  @override
+  String get games_session_showedUp => 'Ci siete stati entrambi, fino in fondo.';
+
+  @override
+  String get games_session_done => 'Fatto';
+
+  @override
+  String get games_session_notAvailable => 'Questo gioco non è ancora disponibile.';
+
+  @override
+  String get games_session_answerSaved => 'La tua risposta è salvata. Puoi continuare nella chat: ti avviseremo quando risponde.';
+
+  @override
+  String get games_session_noAnswer => 'Nessuna risposta registrata.';
+
+  @override
+  String get translator_registerGentle => 'Gentile (CNV)';
+
+  @override
+  String get translator_registerPlain => 'Parole semplici';
+
+  @override
+  String get translator_close => 'Chiudi';
+
+  @override
+  String get translator_finding => 'Sto cercando un modo migliore per dirlo...';
+
+  @override
+  String get translator_findingHint => 'Di solito ci vuole un momento.';
+
+  @override
+  String get translator_rewriteFailed => 'Non è stato possibile riscrivere. Riprova.';
+
+  @override
+  String get translator_tryAgain => 'Riprova';
+
+  @override
+  String get translator_whatYouWrote => 'Quello che hai scritto';
+
+  @override
+  String get translator_oneWay => 'Un modo per dirlo';
+
+  @override
+  String get translator_suggestionNote => 'Questa riscrittura è solo un suggerimento: potrebbe non rendere esattamente quello che intendi. Fidati del tuo istinto.';
+
+  @override
+  String get translator_sendMine => 'Invia il mio';
+
+  @override
+  String get translator_sendThis => 'Invia questo';
+
+  @override
+  String get translator_editThis => 'Modifica questo';
+
+  @override
+  String get translator_helpMeSay => 'Aiutami a dirlo';
+
+  @override
+  String translator_underlyingNeed(String need) {
+    return 'Bisogno di fondo: $need';
+  }
+
+  @override
+  String get translator_limitReached => 'Oggi hai usato molto il traduttore. Riprova domani.';
+
+  @override
+  String get translator_need_respect => 'ascolto';
+
+  @override
+  String get translator_need_fairness => 'un trattamento equo';
+
+  @override
+  String get translator_need_affection => 'sentirsi apprezzati';
+
+  @override
+  String get translator_need_security => 'sicurezza';
+
+  @override
+  String get translator_need_autonomy => 'spazio';
+
+  @override
+  String get translator_need_rest => 'sollievo';
+
+  @override
+  String get translator_need_communal_obligation => 'onorare la famiglia e la comunità';
+
+  @override
+  String get verdict_coFraming => 'Questo è uno schema ricorrente, non un verdetto su nessuno dei due. Usarlo come prova in una discussione di solito si ritorce contro: se vuoi parlarne, chiedi, non citare.';
+
+  @override
+  String get verdict_title => 'Il tuo riepilogo mensile';
+
+  @override
+  String get verdict_notEnoughBody => 'Continua a usare Attune coi tuoi tempi e questo riepilogo sarà disponibile quando ci saranno abbastanza elementi su cui basarlo.';
+
+  @override
+  String get verdict_strengths => 'Punti di forza';
+
+  @override
+  String get verdict_watchAreas => 'Aree da tenere d\'occhio';
+
+  @override
+  String get verdict_conversationStarter => 'Uno spunto di conversazione';
+
+  @override
+  String get verdict_dismiss => 'Chiudi';
+
+  @override
+  String get verdict_notEnoughTitle => 'Ancora pochi dati condivisi';
+
+  @override
+  String get verdict_startCheckIn => 'Inizia un check-in';
+
+  @override
+  String get verdict_preparing => 'Il tuo riepilogo è in preparazione';
+
+  @override
+  String get verdict_preparingBody => 'Ripassa tra poco per vedere gli schemi che emergono dai vostri dati condivisi.';
+
+  @override
+  String get verdict_unavailable => 'Il tuo riepilogo non è disponibile in questo momento.';
+
+  @override
+  String get verdict_unavailableBody => 'Riprova più tardi.';
+
+  @override
+  String get toolkit_repair1 => 'Possiamo ricominciare?';
+
+  @override
+  String get toolkit_repair2 => 'Vedo la mia parte in tutto questo.';
+
+  @override
+  String get toolkit_repair3 => 'Mi è uscito male.';
+
+  @override
+  String get toolkit_repair4 => 'Sto dalla tua parte, anche adesso.';
+
+  @override
+  String get toolkit_repair5 => 'Possiamo rallentare?';
+
+  @override
+  String get toolkit_repair6 => 'Mi serve un minuto, poi torno.';
+
+  @override
+  String get toolkit_apologyLine => 'Una promessa non è una riparazione; un\'azione sì.';
+
+  @override
+  String get toolkit_noForgivenessNote => 'Delle scuse non devono chiedere nulla in cambio.';
+
+  @override
+  String get toolkit_selfSoothing => '[DRAFT] Fai qualcosa che ti assorba: una passeggiata, della musica, una doccia. Cerca di non rimuginare sulla discussione.';
+
+  @override
+  String get toolkit_returnPrompt => 'È ora di riprendere il contatto';
+
+  @override
+  String toolkit_backIn(int minutes) {
+    return 'Torno tra circa $minutes min';
+  }
+
+  @override
+  String get toolkit_need_respect => 'di ricevere rispetto';
+
+  @override
+  String get toolkit_need_fairness => 'di equità';
+
+  @override
+  String get toolkit_need_affection => 'di sentire che tieni a me';
+
+  @override
+  String get toolkit_need_security => 'di sentirmi al sicuro con te';
+
+  @override
+  String get toolkit_need_autonomy => 'di un po\' di spazio';
+
+  @override
+  String get toolkit_need_rest => 'di un po\' di riposo';
+
+  @override
+  String get toolkit_need_communal_obligation => 'di onorare la mia famiglia e la mia comunità';
+
+  @override
+  String toolkit_apology_did(String did) {
+    return 'Mi dispiace di $did.';
+  }
+
+  @override
+  String toolkit_apology_cost(String cost) {
+    return 'So che $cost.';
+  }
+
+  @override
+  String toolkit_apology_repair(String repair) {
+    return 'Per sistemare le cose, $repair.';
+  }
+
+  @override
+  String toolkit_apology_different(String different) {
+    return 'La prossima volta, $different.';
+  }
+
+  @override
+  String toolkit_start_feeling(String observation, String feeling) {
+    return 'Quando $observation, mi sento $feeling.';
+  }
+
+  @override
+  String toolkit_start_need(String need) {
+    return 'Ho bisogno $need.';
+  }
+
+  @override
+  String toolkit_start_request(String request) {
+    return 'Ti andrebbe di $request?';
+  }
+
+  @override
+  String get toolkit_hm_title => 'In un momento difficile';
+
+  @override
+  String get toolkit_hm_subtitle => 'Ognuno compila solo il campo del messaggio. Non viene inviato nulla da solo.';
+
+  @override
+  String get toolkit_hm_pause => 'Fai una pausa';
+
+  @override
+  String get toolkit_hm_pauseSub => 'Fai un passo indietro, con un orario per tornare';
+
+  @override
+  String get toolkit_hm_repair => 'Riparazione';
+
+  @override
+  String get toolkit_hm_repairSub => 'Una frase breve per addolcire le cose';
+
+  @override
+  String get toolkit_hm_apologise => 'Aiutami a chiedere scusa';
+
+  @override
+  String get toolkit_hm_apologiseSub => 'Con parole tue';
+
+  @override
+  String get toolkit_hm_start => 'Inizia una conversazione';
+
+  @override
+  String get toolkit_hm_startSub => 'Cosa è successo, come ti ha fatto sentire, di cosa hai bisogno';
+
+  @override
+  String get toolkit_sendFailed => 'Non è stato possibile inviarlo. Riprova.';
+
+  @override
+  String get toolkit_pauseTitle => 'Fai una pausa';
+
+  @override
+  String get toolkit_pauseSubtitle => 'Solo tu vedi il timer.';
+
+  @override
+  String get toolkit_send => 'Invia';
+
+  @override
+  String get toolkit_endNow => 'Termina ora';
+
+  @override
+  String get toolkit_notNow => 'Non ora';
+
+  @override
+  String get toolkit_start_subtitle => 'Cosa è successo, non chi è l\'altra persona.';
+
+  @override
+  String get toolkit_start_whatHappened => 'Cosa è successo';
+
+  @override
+  String get toolkit_start_howFelt => 'Come ti ha fatto sentire';
+
+  @override
+  String get toolkit_start_whatNeed => 'Di cosa ho bisogno';
+
+  @override
+  String get toolkit_start_whatAsking => 'Cosa sto chiedendo';
+
+  @override
+  String get toolkit_addToMessage => 'Aggiungi al messaggio';
+
+  @override
+  String get toolkit_apology_whatDid => 'Cosa ho fatto';
+
+  @override
+  String get toolkit_apology_whatCost => 'Cosa ti è costato';
+
+  @override
+  String get toolkit_apology_whatRepair => 'Cosa farò per rimediare';
+
+  @override
+  String get toolkit_apology_whatDifferent => 'Una cosa che farò diversamente';
+
+  @override
+  String get toolkit_more => 'Altro';
+
+  @override
+  String get toolkit_outsidePerspective => 'Un punto di vista esterno qualificato';
+
+  @override
+  String get toolkit_start_whenPrefix => 'Quando ';
+
+  @override
+  String get toolkit_start_feelPrefix => 'Mi sento ';
+
+  @override
+  String get toolkit_start_wouldYouPrefix => 'Ti andrebbe di ';
+
+  @override
+  String get toolkit_apology_didPrefix => 'Mi dispiace di ';
+
+  @override
+  String get toolkit_apology_costPrefix => 'So che ';
+
+  @override
+  String get toolkit_apology_repairPrefix => 'Per sistemare le cose, ';
+
+  @override
+  String get toolkit_apology_differentPrefix => 'La prossima volta, ';
+
+  @override
+  String get community_vs => 'contro';
+
+  @override
+  String get community_entrySubtitle => 'Scopri cosa si chiedono le altre coppie';
+
+  @override
+  String get community_typeThisOrThat => 'Questo o quello';
+
+  @override
+  String get community_typeTruth => 'Verità';
+
+  @override
+  String get community_typeDare => 'Obbligo';
+
+  @override
+  String get community_filterAll => 'Tutte';
+
+  @override
+  String get community_filterConnecting => 'Che avvicina';
+
+  @override
+  String get community_filterRomantic => 'Romantiche';
+
+  @override
+  String get community_filterPlayful => 'Giocose';
+
+  @override
+  String get community_filterSpicy => 'Piccanti';
+
+  @override
+  String get community_toneConnecting => '💙 Che avvicina';
+
+  @override
+  String get community_toneRomantic => '❤️ Romantica';
+
+  @override
+  String get community_tonePlayful => '😄 Giocosa';
+
+  @override
+  String get community_toneSpicy => '🔥 Piccante';
+
+  @override
+  String get community_toneIntimate => '🌙 Intima';
+
+  @override
+  String community_loadFailed(String error) {
+    return 'Impossibile caricare le domande della community: $error';
+  }
+
+  @override
+  String get community_title => 'Domande della community';
+
+  @override
+  String get community_search => 'Cerca domande...';
+
+  @override
+  String get community_emptyTitle => 'Ancora nessuna domanda della community';
+
+  @override
+  String get community_emptyBody => 'Sfoglia la nostra raccolta in evidenza\no condividi una tua domanda.';
+
+  @override
+  String get community_browseFeatured => 'Sfoglia in evidenza';
+
+  @override
+  String get community_createQuestion => 'Crea e condividi una domanda';
+
+  @override
+  String community_saveFailed(String error) {
+    return 'Salvataggio non riuscito: $error';
+  }
+
+  @override
+  String get community_reportTitle => 'Segnala la domanda';
+
+  @override
+  String get community_reportWhy => 'Perché stai segnalando questa domanda?';
+
+  @override
+  String get community_cancel => 'Annulla';
+
+  @override
+  String get community_reportThanks => 'Grazie per la segnalazione. La esamineremo.';
+
+  @override
+  String get community_reasonInappropriate => 'Inappropriata';
+
+  @override
+  String get community_reasonOffensive => 'Offensiva';
+
+  @override
+  String get community_report => 'Segnala';
+
+  @override
+  String community_usedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volte',
+      one: '1 volta',
+    );
+    return 'Usata $_temp0';
+  }
+
+  @override
+  String get community_saved => '✓ Salvata';
+
+  @override
+  String get community_save => 'Salva →';
+
+  @override
+  String get subscriptions_couplesTitle => 'Approfondite insieme';
+
+  @override
+  String get subscriptions_soloTitle => 'Di più per te';
+
+  @override
+  String get subscriptions_couplesWhat => '36 domande, approfondimenti e sessioni con l\'AI, cronologia di Pulse, più pacchetti';
+
+  @override
+  String subscriptions_couplesCovers(String couple) {
+    return 'Un solo piano copre $couple';
+  }
+
+  @override
+  String get subscriptions_soloWhat => 'Riflessioni del diario e la tua cronologia di Pulse';
+
+  @override
+  String subscriptions_soloJustYou(String couple) {
+    return 'Solo per te: le funzioni di $couple richiedono Couples';
+  }
+
+  @override
+  String subscriptions_trialLine(String date) {
+    return 'Hai il mese gratuito fino al $date. Abbonarti adesso fa partire il tuo piano da oggi.';
+  }
+
+  @override
+  String subscriptions_annualPrice(String price) {
+    return '$price / anno';
+  }
+
+  @override
+  String subscriptions_monthlyPrice(String price) {
+    return '$price / mese';
+  }
+
+  @override
+  String subscriptions_coveredBy(String name, String couple) {
+    return '$name copre già $couple.';
+  }
+
+  @override
+  String get subscriptions_upgradeLine => 'Il tempo Solo che ti resta viene conteggiato.';
+
+  @override
+  String get subscriptions_unavailable => 'I piani non sono disponibili in questa versione.';
+
+  @override
+  String get subscriptions_loadFailed => 'Impossibile caricare i piani. Riprova tra un momento.';
+
+  @override
+  String get subscriptions_retry => 'Riprova';
+
+  @override
+  String get subscriptions_restore => 'Ripristina acquisti';
+
+  @override
+  String get subscriptions_terms => 'Termini';
+
+  @override
+  String get subscriptions_privacy => 'Privacy';
+
+  @override
+  String get subscriptions_purchased => 'Tutto pronto.';
+
+  @override
+  String get subscriptions_pending => 'Lo sbloccheremo appena lo store conferma.';
+
+  @override
+  String get subscriptions_failed => 'Non è andata a buon fine. Se ti è stato addebitato qualcosa, comparirà qui a breve.';
+
+  @override
+  String get subscriptions_restored => 'Ripristinato.';
+
+  @override
+  String get subscriptions_nothingToRestore => 'Nessun acquisto trovato per questo account.';
+
+  @override
+  String get subscriptions_restoreFailed => 'Impossibile ripristinare in questo momento. Riprova tra un momento.';
+
+  @override
+  String get subscriptions_alreadyHaveCouples => 'Hai già Couples.';
+
+  @override
+  String get subscriptions_alreadyHaveSolo => 'Hai già Solo.';
+
+  @override
+  String subscriptions_otherStorePlay(String plan) {
+    return 'Il tuo piano $plan è fatturato da Google Play. Annullalo lì per non pagare due volte.';
+  }
+
+  @override
+  String subscriptions_otherStoreApple(String plan) {
+    return 'Il tuo piano $plan è fatturato dall\'App Store. Annullalo lì per non pagare due volte.';
+  }
+
+  @override
+  String get subscriptions_planCouples => 'Couples';
+
+  @override
+  String get subscriptions_planSolo => 'Solo';
+
+  @override
+  String get subscriptions_planFree => 'Gratuito';
+
+  @override
+  String get subscriptions_plusName => 'Plus';
+
+  @override
+  String subscriptions_plusFeature(String feature) {
+    return '$feature, funzione Plus';
+  }
+
+  @override
+  String get subscriptions_partOfPlus => 'Fa parte di Plus.';
+
+  @override
+  String get subscriptions_yourPartner => 'Il tuo partner';
+
+  @override
+  String get subscriptions_yourPartnerLower => 'il tuo partner';
+
+  @override
+  String subscriptions_rowTrial(String date) {
+    return 'Couples — mese gratuito fino al $date';
+  }
+
+  @override
+  String subscriptions_rowCovered(String name) {
+    return 'Couples — coperto da $name';
+  }
+
+  @override
+  String get subscriptions_paymentProblem => 'C\'è un problema con il tuo pagamento. Il tuo piano resta attivo mentre lo store riprova.';
+
+  @override
+  String subscriptions_redundant(String partner, String couple) {
+    return '$partner ha già un piano che copre $couple, quindi il tuo non serve per ora. Attune non può annullarlo al posto tuo: puoi farlo dalle impostazioni dello store. Il periodo già pagato non può essere rimborsato da Attune.';
+  }
+
+  @override
+  String subscriptions_partnerCovers(String partner, String couple) {
+    return '$partner ha un piano che copre $couple.';
+  }
+
+  @override
+  String subscriptions_planYearly(String plan) {
+    return '$plan — annuale';
+  }
+
+  @override
+  String subscriptions_planMonthly(String plan) {
+    return '$plan — mensile';
+  }
+
+  @override
+  String subscriptions_renewsOn(String date) {
+    return 'Si rinnova il $date';
+  }
+
+  @override
+  String subscriptions_endsOn(String date) {
+    return 'Termina il $date';
+  }
+
+  @override
+  String get subscriptions_couplesForTwo => 'Il tuo piano Couples è per due persone. Puoi passare a Solo o annullarlo dalle impostazioni dello store.';
+
+  @override
+  String subscriptions_freeMonthUntil(String date) {
+    return 'Il tuo mese gratuito dura fino al $date.';
+  }
+
+  @override
+  String get subscriptions_onFree => 'Hai il piano gratuito.';
+
+  @override
+  String get subscriptions_paused => 'In pausa — il tuo piano è ancora attivo.';
+
+  @override
+  String get subscriptions_plan => 'Piano';
+
+  @override
+  String subscriptions_deleteNotice(String plan) {
+    return 'Eliminare il tuo account non annulla il tuo piano $plan: lo store continua ad addebitarlo finché non lo annulli.';
+  }
+
+  @override
+  String get subscriptions_manage => 'Gestisci l\'abbonamento';
+
+  @override
+  String get subscriptions_manageGooglePlay => 'Gestisci su Google Play';
+
+  @override
+  String get subscriptions_manageAppStore => 'Gestisci nell\'App Store';
+
+  @override
+  String get subscriptions_switchToSolo => 'Passa a Solo';
+
+  @override
+  String get subscriptions_seePlans => 'Vedi i piani';
+
+  @override
+  String get subscriptions_loadingPlan => 'Caricamento del tuo piano';
+
+  @override
+  String get subscriptions_loadingPlans => 'Caricamento dei piani';
+
+  @override
+  String get subscriptions_seeSolo => 'Vedi Solo';
+
+  @override
+  String get subscriptions_manageYourPlan => 'Gestisci il tuo piano';
+
+  @override
+  String get subscriptions_dismiss => 'Chiudi';
+
+  @override
+  String get help_signing_in_title => 'Accesso';
+
+  @override
+  String get help_signing_in_subtitle => 'Codici, numeri e disconnessioni';
+
+  @override
+  String get help_signing_in_q1 => 'Il mio codice non è arrivato';
+
+  @override
+  String get help_signing_in_a1 => 'Controlla che il paese e il numero siano giusti e che il telefono abbia campo. Quando il conto alla rovescia finisce, tocca \"Invia un nuovo codice\". Se per il tuo numero è disponibile WhatsApp, puoi farti mandare il codice lì.';
+
+  @override
+  String get help_signing_in_q2 => 'Dice che il mio codice è sbagliato';
+
+  @override
+  String get help_signing_in_a2 => 'Usa il codice più recente: richiederne uno nuovo sostituisce il precedente. Controlla anche il numero sopra le caselle; \"Numero sbagliato? Cambialo\" è sotto di esse.';
+
+  @override
+  String get help_signing_in_q3 => 'Ho cambiato numero di telefono';
+
+  @override
+  String get help_signing_in_a3 => 'Accedi con il numero che ha il tuo account, quindi se puoi contatta l\'assistenza prima di perdere il vecchio. Dovremo essere sicuri che l\'account sia tuo, e la sola data di nascita non basta mai.';
+
+  @override
+  String get help_signing_in_q4 => 'Perché la mia sessione si è chiusa?';
+
+  @override
+  String get help_signing_in_a4 => 'La tua sessione potrebbe essere terminata, oppure il telefono potrebbe essere stato disconnesso da un altro (\"Dove hai effettuato l\'accesso\"). Accedi con lo stesso numero e il tuo account sarà come lo avevi lasciato.';
+
+  @override
+  String get help_signing_in_q5 => 'Dice che il mio account è in sospeso';
+
+  @override
+  String get help_signing_in_a5 => 'A volte dobbiamo controllare un account prima che possa essere usato. Se pensi che sia un errore, contatta l\'assistenza. Un account in sospeso può comunque scaricare i propri dati o essere eliminato.';
+
+  @override
+  String get help_signing_in_q6 => 'Dice che Attune è per adulti, ma io lo sono';
+
+  @override
+  String get help_signing_in_a6 => 'Attune è per persone dai 18 anni in su. Se hai inserito una data di nascita sbagliata, contatta l\'assistenza.';
+
+  @override
+  String get help_account_title => 'Il tuo account';
+
+  @override
+  String get help_account_subtitle => 'I tuoi dati, una pausa o l\'uscita';
+
+  @override
+  String get help_account_q1 => 'Come cambio il mio nome o la mia foto?';
+
+  @override
+  String get help_account_a1 => 'Impostazioni, poi il tuo profilo.';
+
+  @override
+  String get help_account_q2 => 'La mia data di nascita è sbagliata';
+
+  @override
+  String get help_account_a2 => 'Impostazioni, poi Data di nascita. Puoi correggerla una sola volta, nei primi giorni dopo l\'iscrizione; dopo, contatta l\'assistenza. Gli altri vedono sempre e solo la tua età.';
+
+  @override
+  String get help_account_q3 => 'Posso fare una pausa senza eliminare il mio account?';
+
+  @override
+  String get help_account_a3 => 'Sì. Puoi mettere in pausa uno spazio condiviso, uscire dall\'account o disattivare le notifiche della chat. Nessuna di queste azioni elimina qualcosa.';
+
+  @override
+  String get help_account_q4 => 'Come elimino il mio account?';
+
+  @override
+  String get help_account_a4 => 'Impostazioni, in fondo: Elimina l\'account. È definitivo, quindi scarica prima i tuoi dati se ne vuoi una copia.';
+
+  @override
+  String get help_partner_title => 'Collegarsi con il partner';
+
+  @override
+  String get help_partner_subtitle => 'Inviti e codici';
+
+  @override
+  String get help_partner_q1 => 'Come invito il mio partner?';
+
+  @override
+  String get help_partner_a1 => 'Apri la scheda Chat e condividi il tuo link o codice di invito. Quando il tuo partner entra con quello, il vostro spazio privato si apre.';
+
+  @override
+  String get help_partner_q2 => 'Il codice del mio partner non funziona';
+
+  @override
+  String get help_partner_a2 => 'I codici sono di 6 caratteri, tra lettere e numeri. Controllalo con la persona che lo ha inviato. Un codice smette di funzionare quando è stato usato o è scaduto, quindi chiedine uno nuovo.';
+
+  @override
+  String get help_partner_q3 => 'Il mio partner è entrato ma vedo ancora l\'invito';
+
+  @override
+  String get help_partner_a3 => 'Chiudi del tutto Attune e riaprilo con una connessione a internet. Se mostra ancora l\'invito, controlla che abbia usato il tuo codice più recente.';
+
+  @override
+  String get help_chat_title => 'Chat e messaggi';
+
+  @override
+  String get help_chat_subtitle => 'Invio, lettura e privacy nella tua chat';
+
+  @override
+  String get help_notifications_title => 'Notifiche';
+
+  @override
+  String get help_notifications_subtitle => 'Come riceverle e cosa dicono';
+
+  @override
+  String get help_notifications_q1 => 'Non ricevo le notifiche';
+
+  @override
+  String get help_notifications_a1 => 'Apri Impostazioni, poi Notifiche. Controlla che siano attive per questo telefono e che lo siano anche quelle della chat. Anche una modalità di concentrazione o il risparmio batteria del telefono possono bloccarle.';
+
+  @override
+  String get help_notifications_q2 => 'Una notifica può mostrare cosa ha scritto il mio partner?';
+
+  @override
+  String get help_notifications_a2 => 'Solo se attivi \"Mostra anteprime dei messaggi\" in Impostazioni, poi Notifiche. Altrimenti dice solo che c\'è un nuovo messaggio.';
+
+  @override
+  String get help_privacy_title => 'Privacy e sicurezza';
+
+  @override
+  String get help_privacy_subtitle => 'Chi vede cosa, e come restare al sicuro';
+
+  @override
+  String get help_dating_title => 'Incontri';
+
+  @override
+  String get help_dating_subtitle => 'Presentazioni, match e il tuo profilo';
+
+  @override
+  String get help_together_title => 'Piani, diario e giochi';
+
+  @override
+  String get help_together_subtitle => 'Le cose che fate insieme';
+
+  @override
+  String get help_yourself_title => 'Solo per te';
+
+  @override
+  String get help_yourself_subtitle => 'Il tuo diario, i quiz e Guarigione';
+
+  @override
+  String get help_not_working_title => 'Qualcosa non funziona';
+
+  @override
+  String get help_not_working_subtitle => 'Lento, bloccato o non si carica';
+
+  @override
+  String get help_not_working_q1 => 'Una schermata è bloccata o non si carica';
+
+  @override
+  String get help_not_working_a1 => 'Controlla la tua connessione a internet, poi chiudi del tutto Attune e riaprilo. Assicurati di avere l\'ultima versione.';
+
+  @override
+  String get help_not_working_q2 => 'Perderò qualcosa se reinstallo?';
+
+  @override
+  String get help_not_working_a2 => 'Quello che è già stato inviato o salvato resta con il tuo account. Le bozze e tutto ciò che su quel telefono è ancora in attesa di invio possono andare perse, quindi lascia che finiscano prima.';
+
+  @override
+  String get help_not_working_q3 => 'Come segnalo un problema?';
+
+  @override
+  String get help_not_working_a3 => 'Impostazioni, poi Invia un feedback, e scegli \"Scrivici\". Raccontaci cosa hai fatto e cosa è successo.';
+
+  @override
+  String get help_survey_working_veryWell => 'Molto bene';
+
+  @override
+  String get help_survey_working_well => 'Bene';
+
+  @override
+  String get help_survey_working_okay => 'Così così';
+
+  @override
+  String get help_survey_working_notWell => 'Non molto bene';
+
+  @override
+  String get help_survey_working_badly => 'Male';
+
+  @override
+  String get help_survey_withoutIt_very => 'Ne sentirei molto la mancanza';
+
+  @override
+  String get help_survey_withoutIt_somewhat => 'Ne sentirei un po\' la mancanza';
+
+  @override
+  String get help_survey_withoutIt_not => 'Non mi dispiacerebbe';
+
+  @override
+  String get help_survey_feature_chat => 'Chat';
+
+  @override
+  String get help_survey_feature_stories => 'Storie';
+
+  @override
+  String get help_survey_feature_plans => 'Calendario e promemoria';
+
+  @override
+  String get help_survey_feature_couplesJournal => 'Diario di coppia';
+
+  @override
+  String get help_survey_feature_map => 'Mappa';
+
+  @override
+  String get help_survey_feature_games => 'Giochi';
+
+  @override
+  String get help_survey_feature_pulse => 'Pulse';
+
+  @override
+  String get help_survey_feature_aiHelp => 'Chiedi ad Attune';
+
+  @override
+  String get help_survey_feature_dating => 'Incontri';
+
+  @override
+  String get help_survey_feature_quizzes => 'Quiz';
+
+  @override
+  String get help_survey_feature_reflection => 'Diario di riflessione';
+
+  @override
+  String get help_survey_feature_healing => 'Guarigione';
+
+  @override
+  String get help_survey_feature_opinions => 'Opinioni';
+
+  @override
+  String get help_survey_feature_other => 'Altro';
+
+  @override
+  String get help_survey_why_hardToFind => 'È difficile da trovare';
+
+  @override
+  String get help_survey_why_confusing => 'È confuso';
+
+  @override
+  String get help_survey_why_slowOrBroken => 'È lento o non funziona';
+
+  @override
+  String get help_survey_why_notNeeded => 'Non mi serve';
+
+  @override
+  String get help_survey_why_uncomfortable => 'Mi mette a disagio';
+
+  @override
+  String get help_survey_why_missing => 'Gli manca qualcosa';
+
+  @override
+  String get help_feedback_notRead => 'I feedback non vengono letti subito. Se hai bisogno di aiuto adesso, apri l\'assistenza.';
+
+  @override
+  String get help_feedback_thanksLine => 'Grazie. Una persona del nostro team li legge tutti.';
+
+  @override
+  String get help_feedback_writeHint => 'Evita di includere messaggi privati e dati di altre persone. Da qui non possiamo risponderti; per una risposta usa Aiuto.';
+
+  @override
+  String get help_survey_it => 'questo';
+
+  @override
+  String help_survey_q_leastWhy(String feature) {
+    return 'Cosa non ti convince di $feature?';
+  }
+
+  @override
+  String help_survey_questionOf(int number, int total, String title) {
+    return 'Domanda $number di $total. $title';
+  }
+
+  @override
+  String help_survey_chooseUpTo(int count) {
+    return 'Scegline fino a $count.';
+  }
+
+  @override
+  String help_survey_outOf10(int number) {
+    return '$number su 10';
+  }
+
+  @override
+  String get help_feedback_notInStore => 'Attune non è ancora nello store. Grazie per aver voluto valutarla.';
+
+  @override
+  String get help_feedback_rate => 'Valuta Attune';
+
+  @override
+  String get help_feedback_rateSub => 'Nell\'App Store o su Google Play';
+
+  @override
+  String get help_feedback_survey => 'Rispondi a un breve sondaggio';
+
+  @override
+  String get help_feedback_surveySub => 'Circa due minuti, e puoi saltare qualsiasi domanda';
+
+  @override
+  String get help_feedback_write => 'Scrivici';
+
+  @override
+  String get help_feedback_writeSub => 'Un suggerimento, o qualcosa che è andato storto';
+
+  @override
+  String get help_feedback_title => 'Invia un feedback';
+
+  @override
+  String get help_feedback_openSupport => 'Apri l\'assistenza';
+
+  @override
+  String get help_feedback_limit => 'Ne hai inviati molti oggi. Riprova domani.';
+
+  @override
+  String get help_feedback_invalid => 'Non siamo riusciti a inviarlo. Prova a scriverlo in modo diverso.';
+
+  @override
+  String get help_feedback_failed => 'Non siamo riusciti a inviarlo. Controlla la connessione e riprova.';
+
+  @override
+  String get help_feedback_thanks => 'Grazie';
+
+  @override
+  String get help_feedback_thanksBody => 'Una persona del nostro team li legge tutti.';
+
+  @override
+  String get help_done => 'Fatto';
+
+  @override
+  String get help_feedback_pictureTooBig => 'Quell\'immagine è troppo grande. Provane un\'altra.';
+
+  @override
+  String get help_feedback_hintSuggestion => 'Cosa renderebbe Attune migliore?';
+
+  @override
+  String get help_feedback_hintProblem => 'Cosa hai fatto e cosa è successo?';
+
+  @override
+  String get help_tooLong => 'È un po\' lungo. Accorcialo.';
+
+  @override
+  String get help_feedback_kindSuggestion => 'Un suggerimento';
+
+  @override
+  String get help_feedback_kindProblem => 'Qualcosa è andato storto';
+
+  @override
+  String get help_send => 'Invia';
+
+  @override
+  String get help_feedback_screenshotHint => 'Facoltativo. Escludi i messaggi privati; lo eliminiamo dopo 90 giorni.';
+
+  @override
+  String get help_feedback_addScreenshot => 'Aggiungi uno screenshot';
+
+  @override
+  String get help_feedback_screenshotAdded => 'Screenshot aggiunto';
+
+  @override
+  String get help_feedback_yourScreenshot => 'Il tuo screenshot';
+
+  @override
+  String get help_feedback_remove => 'Rimuovi';
+
+  @override
+  String get help_title => 'Aiuto';
+
+  @override
+  String get help_search => 'Con cosa hai bisogno di aiuto?';
+
+  @override
+  String get help_noAnswers => 'Nessuna risposta per questo';
+
+  @override
+  String get help_noAnswersBody => 'Prova con altre parole, o chiedici.';
+
+  @override
+  String get help_stillNeed => 'Hai ancora bisogno di aiuto?';
+
+  @override
+  String get help_emailUs => 'Scrivici via email e ti risponderà una persona.';
+
+  @override
+  String get help_survey_answerOne => 'Rispondi ad almeno una domanda per inviarlo.';
+
+  @override
+  String get help_survey_leaveTitle => 'Uscire dal sondaggio?';
+
+  @override
+  String get help_survey_leaveBody => 'Le tue risposte non verranno inviate.';
+
+  @override
+  String get help_survey_leave => 'Esci';
+
+  @override
+  String get help_survey_keepGoing => 'Continua';
+
+  @override
+  String get help_survey_q_working => 'Come ti trovi con Attune?';
+
+  @override
+  String get help_survey_q_withoutIt => 'Come ti sentiresti se non potessi più usare Attune?';
+
+  @override
+  String get help_survey_q_usesMost => 'Cosa usi di più?';
+
+  @override
+  String get help_survey_q_likesLeast => 'Cosa ti piace meno?';
+
+  @override
+  String get help_survey_q_improve => 'Cosa andrebbe migliorato di più?';
+
+  @override
+  String get help_survey_q_improveHow => 'Come potremmo renderlo migliore?';
+
+  @override
+  String get help_survey_q_addFeature => 'C\'è qualcosa che aggiungeresti ad Attune?';
+
+  @override
+  String get help_survey_q_recommend => 'Quanto è probabile che consiglieresti Attune a una persona di cui ti fidi?';
+
+  @override
+  String get help_survey_q_anythingElse => 'Altro che vuoi farci sapere?';
+
+  @override
+  String get help_survey_chooseAny => 'Scegli quelle che ti rappresentano.';
+
+  @override
+  String get help_survey_scaleHint => '0 è per niente probabile, 10 è molto probabile.';
+
+  @override
+  String get help_survey_leaveOutPrivate => 'Evita di includere messaggi privati e nomi.';
+
+  @override
+  String get help_survey_nothing => 'Niente, mi piace tutto';
+
+  @override
+  String get help_survey_ownWords => 'Con parole tue';
+
+  @override
+  String get help_survey_leaveTooltip => 'Esci dal sondaggio';
+
+  @override
+  String get help_continue => 'Continua';
+
+  @override
+  String get help_skip => 'Salta';
+
+  @override
+  String get location_for15Minutes => 'Per 15 minuti';
+
+  @override
+  String get location_for1Hour => 'Per 1 ora';
+
+  @override
+  String get location_for8Hours => 'Per 8 ore';
+
+  @override
+  String get location_updatedJustNow => 'Aggiornato proprio ora';
+
+  @override
+  String location_updatedMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minuti fa',
+      one: '1 minuto fa',
+    );
+    return 'Aggiornato $_temp0';
+  }
+
+  @override
+  String location_updatedHoursAgo(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ore fa',
+      one: '1 ora fa',
+    );
+    return 'Aggiornato $_temp0';
+  }
+
+  @override
+  String location_stopFailed(String time) {
+    return 'Attune non è riuscita a connettersi a internet per interrompere la condivisione. Il tuo partner potrebbe continuare a vedere la tua ultima posizione finché non torni online. La condivisione si interrompe allora, o al più tardi alle $time.';
+  }
+
+  @override
+  String location_requestTooSoon(String time) {
+    return 'Hai chiesto poco fa. Puoi chiedere di nuovo dopo le $time.';
+  }
+
+  @override
+  String get location_requestNotOpen => 'In questa chat non puoi chiedere dove si trova il tuo partner in questo momento.';
+
+  @override
+  String get location_requestFailed => 'La tua richiesta non è stata inviata. Controlla la connessione e riprova.';
+
+  @override
+  String get location_youAskedPartner => 'Hai chiesto al tuo partner dove si trova';
+
+  @override
+  String location_youAskedName(String name) {
+    return 'Hai chiesto dove si trova $name';
+  }
+
+  @override
+  String get location_partnerWouldLikePartner => 'Il tuo partner vorrebbe sapere dove ti trovi';
+
+  @override
+  String location_partnerWouldLikeName(String name) {
+    return '$name vorrebbe sapere dove ti trovi';
+  }
+
+  @override
+  String get location_firstUseNote => 'Condividi la tua posizione solo perché lo vuoi. Nessuno, nemmeno il tuo partner, dovrebbe metterti pressione. Se ti senti sotto pressione o non al sicuro, qui c\'è aiuto.';
+
+  @override
+  String get location_emergency => 'In caso di emergenza, chiama il tuo numero di emergenza locale. Attune non è un servizio di emergenza.';
+
+  @override
+  String get location_frequentRequestNote => 'Ti chiedono spesso dove sei? Non devi mai condividerlo.';
+
+  @override
+  String get location_accuracyOneMetre => 'Precisione di circa 1 metro';
+
+  @override
+  String location_accuracyKm(String km) {
+    return 'Precisione di circa $km km';
+  }
+
+  @override
+  String location_accuracyMetres(int metres) {
+    return 'Precisione di circa $metres metri';
+  }
+
+  @override
+  String location_distanceThousandKm(String thousands) {
+    return '${thousands}k km';
+  }
+
+  @override
+  String location_distanceKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String location_durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String location_durationHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ore',
+      one: '1 ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String location_clockAm(String time) {
+    return '$time am';
+  }
+
+  @override
+  String location_clockPm(String time) {
+    return '$time pm';
+  }
+
+  @override
+  String get location_practicallyTogether => 'Praticamente insieme';
+
+  @override
+  String location_away(String time) {
+    return 'A $time di distanza';
+  }
+
+  @override
+  String location_awayOnFoot(String time) {
+    return 'A $time a piedi';
+  }
+
+  @override
+  String location_byRoad(String time) {
+    return 'A $time in auto';
+  }
+
+  @override
+  String location_theyInCity(String city) {
+    return 'Il tuo partner a $city';
+  }
+
+  @override
+  String location_nameInCity(String name, String city) {
+    return '$name a $city';
+  }
+
+  @override
+  String get location_togetherToday => 'Insieme oggi';
+
+  @override
+  String get location_togetherTomorrow => 'Insieme domani';
+
+  @override
+  String location_daysUntilTogether(int days) {
+    return 'Mancano $days giorni a quando sarete insieme';
+  }
+
+  @override
+  String location_apartForNow(String distance) {
+    return '$distance di distanza per ora';
+  }
+
+  @override
+  String location_apart(String distance) {
+    return '$distance di distanza';
+  }
+
+  @override
+  String location_clockWhereTheyAre(String time) {
+    return '$time dove si trova';
+  }
+
+  @override
+  String location_clockThere(String time) {
+    return '$time lì';
+  }
+
+  @override
+  String get location_yourPartnerLower => 'il tuo partner';
+
+  @override
+  String get location_notifTitle => 'Condivisione della tua posizione';
+
+  @override
+  String get location_notifChannel => 'Posizione in tempo reale';
+
+  @override
+  String location_notifText(String chatName, String until) {
+    return 'Stai condividendo la tua posizione con $chatName fino alle $until';
+  }
+
+  @override
+  String location_bannerSharing(String until) {
+    return 'Stai condividendo la tua posizione fino alle $until';
+  }
+
+  @override
+  String get location_stop => 'Interrompi';
+
+  @override
+  String location_bubbleMineUntil(String until) {
+    return 'Stai condividendo la posizione in tempo reale · fino alle $until';
+  }
+
+  @override
+  String location_bubbleTheirsUntil(String name, String until) {
+    return '$name sta condividendo la posizione in tempo reale · fino alle $until';
+  }
+
+  @override
+  String get location_bubbleEnded => 'Posizione in tempo reale terminata';
+
+  @override
+  String get location_bubbleTitle => 'Posizione in tempo reale';
+
+  @override
+  String get location_bubbleMapMine => 'La tua posizione in tempo reale';
+
+  @override
+  String location_bubbleMapTheirs(String name) {
+    return 'Posizione di $name';
+  }
+
+  @override
+  String location_mapOf(String mapLabel) {
+    return 'Una mappa di $mapLabel';
+  }
+
+  @override
+  String get location_opensInMaps => 'La apre in Mappe';
+
+  @override
+  String location_bubbleStale(String name) {
+    return 'Il telefono di $name non invia aggiornamenti da un po\', quindi questo potrebbe non essere il punto in cui si trova ora.';
+  }
+
+  @override
+  String get location_stopSharing => 'Interrompi la condivisione';
+
+  @override
+  String get location_seeSupport => 'Vedi le opzioni di supporto';
+
+  @override
+  String get location_dismissNote => 'Chiudi questa nota';
+
+  @override
+  String get location_beforeYouAsk => 'Prima di chiedere o condividere';
+
+  @override
+  String get location_continue => 'Continua';
+
+  @override
+  String get location_notNow => 'Non ora';
+
+  @override
+  String get location_shareMine => 'Condividi la mia posizione';
+
+  @override
+  String get location_shareDistance => 'Condividi a che distanza siete';
+
+  @override
+  String get location_shareDistanceSub => 'Mostra la distanza, mai una posizione';
+
+  @override
+  String get location_together => 'Insieme';
+
+  @override
+  String get location_close => 'Chiudi';
+
+  @override
+  String get location_addPhoto => 'Aggiungi una foto';
+
+  @override
+  String get location_photoSentNote => 'La foto verrà inviata insieme al luogo.';
+
+  @override
+  String get location_removePhoto => 'Rimuovi la foto';
+
+  @override
+  String get location_photo => 'Foto';
+
+  @override
+  String get location_opensFullScreen => 'La apre a schermo intero';
+
+  @override
+  String location_sharedLocation(String label) {
+    return 'Una posizione condivisa, $label';
+  }
+
+  @override
+  String location_sharedLocationNote(String label, String note) {
+    return 'Una posizione condivisa, $label, con una nota: $note';
+  }
+
+  @override
+  String location_describedPhoto(String described) {
+    return '$described, e una foto';
+  }
+
+  @override
+  String get location_requestTitle => 'Chiedi la posizione';
+
+  @override
+  String get location_requestSending => 'Invio della tua richiesta';
+
+  @override
+  String location_requestSub(String name) {
+    return 'Chiedi dove si trova $name. Può scegliere se condividerla';
+  }
+
+  @override
+  String get location_placeNotFound => 'Non è stato possibile trovare quel luogo sulla mappa. Provane un altro.';
+
+  @override
+  String get location_addNote => 'Aggiungi una nota';
+
+  @override
+  String get location_sendPhotoFailed => 'La tua posizione non è stata inviata perché non è stato possibile caricare la foto. Controlla la connessione e riprova.';
+
+  @override
+  String get location_sendFailed => 'La tua posizione non è stata inviata. Controlla la connessione e riprova.';
+
+  @override
+  String get location_refresh => 'Trova di nuovo dove ti trovi';
+
+  @override
+  String get location_preciseTab => 'Posizione precisa';
+
+  @override
+  String get location_nearbyTab => 'Luoghi vicini';
+
+  @override
+  String get location_whatIsShared => 'Cosa viene condiviso';
+
+  @override
+  String get location_backToMe => 'Torna a dove ti trovi';
+
+  @override
+  String get location_searchHint => 'Cerca o inserisci un indirizzo';
+
+  @override
+  String get location_sendThis => 'Invia questa posizione';
+
+  @override
+  String get location_sendThisSub => 'Il punto sotto lo spillo sulla mappa';
+
+  @override
+  String get location_sendCurrent => 'Invia la tua posizione attuale';
+
+  @override
+  String get location_finding => 'Sto cercando dove ti trovi';
+
+  @override
+  String get location_notFoundNow => 'Non è stato possibile trovare la tua posizione proprio ora. Tocca aggiorna in alto per riprovare, oppure cerca un luogo in Luoghi vicini.';
+
+  @override
+  String get location_moveMap => 'Sposta la mappa per scegliere un punto.';
+
+  @override
+  String get location_searchResults => 'Risultati della ricerca';
+
+  @override
+  String get location_searchUnavailable => 'La ricerca non è disponibile in questo momento. Riprova tra un momento.';
+
+  @override
+  String get location_keepTyping => 'Continua a scrivere per cercare un luogo.';
+
+  @override
+  String get location_noMatch => 'Nessun luogo corrisponde a questa ricerca.';
+
+  @override
+  String get location_findingNearby => 'Sto cercando i luoghi vicini';
+
+  @override
+  String get location_nearbyUnavailable => 'Al momento non è possibile mostrare i luoghi vicini. Puoi comunque cercare un luogo.';
+
+  @override
+  String get location_noNearby => 'Nessun luogo vicino trovato';
+
+  @override
+  String get location_searchOrMove => 'Cerca un luogo, oppure sposta la mappa in Posizione precisa per scegliere un punto.';
+
+  @override
+  String get location_loadingPlaces => 'Caricamento dei luoghi';
+
+  @override
+  String get location_serviceOff => 'La localizzazione è disattivata su questo telefono, quindi la tua posizione attuale non viene mostrata. Puoi comunque cercare un luogo, oppure attivare la localizzazione in Impostazioni.';
+
+  @override
+  String get location_noPermission => 'Attune non può vedere dove ti trovi, quindi la tua posizione attuale non viene mostrata. Puoi comunque cercare un luogo, oppure consentire la posizione ad Attune in Impostazioni.';
+
+  @override
+  String get location_openSettings => 'Apri Impostazioni';
+
+  @override
+  String get location_explainOne => 'Viene inviato solo il luogo che scegli, una volta, quando tocchi invia. Il tuo partner lo vede nella chat come una piccola mappa con il suo nome e la tua nota, e può aprirlo in Mappe.';
+
+  @override
+  String get location_explainTwo => 'Attune non condivide mai da sola dove ti trovi, e dopo l\'invio nulla si aggiorna. Entro 5 minuti dall\'invio puoi eliminare il messaggio, e il suo luogo viene eliminato con esso. Dopo, resta nella chat.';
+
+  @override
+  String get location_explainThree => 'Se scegli di condividere la tua posizione in tempo reale, il tuo partner vede dove ti trovi mentre ti muovi, per 15 minuti, 1 ora o 8 ore. Viene conservata solo la tua ultima posizione, e viene eliminata quando la condivisione termina.';
+
+  @override
+  String get location_liveNoAccess => 'Attune non può vedere dove ti trovi, quindi la tua posizione in tempo reale non può essere condivisa. Per condividerla, consenti la posizione ad Attune in Impostazioni.';
+
+  @override
+  String get location_liveNoFix => 'Non è stato possibile trovare la tua posizione proprio ora, quindi non è stato condiviso nulla. Riprova tra un momento.';
+
+  @override
+  String get location_liveFailed => 'La tua posizione in tempo reale non è stata condivisa. Controlla la connessione e riprova.';
+
+  @override
+  String get location_shareLive => 'Condividi la posizione in tempo reale';
+
+  @override
+  String get location_shareLiveSub => 'Il tuo partner vede dove ti trovi mentre ti muovi, per il tempo che scegli';
+
+  @override
+  String get location_share => 'Condividi';
+
+  @override
+  String get location_liveExplainOne => 'Il tuo partner vede dove ti trovi nella chat, con aggiornamenti mentre ti muovi, fino all\'ora che scegli. Puoi interrompere la condivisione in qualsiasi momento.';
+
+  @override
+  String get location_liveExplainTwo => 'Viene conservata solo la tua ultima posizione, e viene eliminata quando la condivisione termina. La condivisione termina anche se disattivi la localizzazione o esci dall\'account.';
+
+  @override
+  String get couple_widgetNothingYet => 'Ancora niente da mostrare';
+
+  @override
+  String couple_widgetDays(int days) {
+    return '$days giorni';
+  }
+
+  @override
+  String get couple_widgetUntilTogether => 'a quando sarete insieme';
+
+  @override
+  String get coupleMap_widgetToggle => 'Mostra la distanza nella mia schermata Home';
+
+  @override
+  String get coupleMap_widgetToggleSub => 'Nessun nome né luogo. Cancellato dall\'uscita rapida.';
+
+  @override
+  String get coupleMap_widgetPreview => 'La tua schermata Home mostra più o meno questo';
+
+  @override
+  String get coupleMap_widgetHowToIos => 'Tieni premuta la schermata Home, tocca +, poi cerca Attune';
+
+  @override
+  String get coupleMap_widgetHowToAndroid => 'Tieni premuta la schermata Home, tocca Widget, poi cerca Attune';
+
+  @override
+  String get coupleMap_updateFailed => 'Non è stato possibile aggiornare la tua zona. Riprova.';
+
+  @override
+  String get coupleMap_noPlacesToRemove => 'Nessun luogo da rimuovere';
+
+  @override
+  String coupleMap_removedPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rimossi $count luoghi',
+      one: 'Rimosso 1 luogo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coupleMap_pausedLeft(String left) {
+    return 'In pausa · ancora $left';
+  }
+
+  @override
+  String coupleMap_approximate(String place) {
+    return '$place · approssimativo';
+  }
+
+  @override
+  String get coupleMap_pinToMap => 'Fissa sulla nostra mappa';
+
+  @override
+  String coupleMap_pinToMapSub(String sub) {
+    return 'Fissa sulla nostra mappa. $sub';
+  }
+
+  @override
+  String get coupleMap_sharing => 'Condivisione';
+
+  @override
+  String get coupleMap_chipOff => 'Disattivata';
+
+  @override
+  String get coupleMap_chipPaused => 'In pausa';
+
+  @override
+  String coupleMap_chipPausedFor(String left) {
+    return 'In pausa · $left';
+  }
+
+  @override
+  String get coupleMap_chipLocationOff => 'La posizione è disattivata per Attune';
+
+  @override
+  String coupleMap_chipSharingWith(String name) {
+    return 'Condivido la mia zona con $name';
+  }
+
+  @override
+  String coupleMap_minutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String coupleMap_hours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String coupleMap_hoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get coupleMap_noticeNotSharing => 'Scopri a che distanza siete: condivide il tuo quartiere, mai il tuo indirizzo';
+
+  @override
+  String get coupleMap_noticeLocationOff => 'Attiva la posizione per Attune per condividere la tua zona';
+
+  @override
+  String get coupleMap_noticeJustYou => 'Al momento sulla mappa ci sei solo tu';
+
+  @override
+  String get coupleMap_together => 'Insieme';
+
+  @override
+  String coupleMap_togetherIn(String city) {
+    return 'Insieme · $city';
+  }
+
+  @override
+  String coupleMap_inCity(String city) {
+    return 'a $city';
+  }
+
+  @override
+  String get coupleMap_back => 'Indietro';
+
+  @override
+  String get coupleMap_satellite => 'Vista satellite';
+
+  @override
+  String get coupleMap_mapView => 'Vista mappa';
+
+  @override
+  String get coupleMap_storiesBoth => 'Storie: di tutti e due';
+
+  @override
+  String get coupleMap_storiesMine => 'Storie: mie';
+
+  @override
+  String coupleMap_storiesPartner(String name) {
+    return 'Storie: $name';
+  }
+
+  @override
+  String get coupleMap_recentre => 'Ricentra su di noi';
+
+  @override
+  String get coupleMap_list => 'Elenco';
+
+  @override
+  String get coupleMap_zoomIn => 'Ingrandisci';
+
+  @override
+  String get coupleMap_zoomOut => 'Riduci';
+
+  @override
+  String get coupleMap_pinHint => 'Le storie che fissi dalla fotocamera appaiono qui';
+
+  @override
+  String get coupleMap_pinPaused => 'La tua zona è in pausa';
+
+  @override
+  String get coupleMap_pinNearHome => 'Sembra vicino alla tua zona di casa';
+
+  @override
+  String get coupleMap_pinNotFound => 'Non è stato possibile trovare questo luogo';
+
+  @override
+  String get coupleMap_pinAllow => 'Consenti la posizione ad Attune per fissare i luoghi';
+
+  @override
+  String get coupleMap_pinTurnOn => 'Attiva la posizione per fissare i luoghi';
+
+  @override
+  String get coupleMap_pinFinding => 'Sto cercando questo luogo…';
+
+  @override
+  String get coupleMap_asksLocation => 'Chiede la posizione';
+
+  @override
+  String get coupleMap_opensSettings => 'Apre Impostazioni';
+
+  @override
+  String get coupleMap_you => 'Tu';
+
+  @override
+  String get coupleMap_areaShared => 'La tua zona è condivisa';
+
+  @override
+  String get coupleMap_onMap => 'Sulla mappa';
+
+  @override
+  String get coupleMap_onOurMap => 'Sulla nostra mappa';
+
+  @override
+  String get coupleMap_loadFailed => 'Non è stato possibile caricare la tua mappa. Riprova.';
+
+  @override
+  String get coupleMap_loading => 'Caricamento della tua mappa…';
+
+  @override
+  String coupleMap_chipSemantics(String label) {
+    return 'Condivisione: $label';
+  }
+
+  @override
+  String get coupleMap_chipHint => 'Apre le impostazioni di condivisione';
+
+  @override
+  String get coupleMap_homeConfirmTitle => 'Usare il punto in cui ti trovi adesso come zona di casa?';
+
+  @override
+  String get coupleMap_homeConfirmBody => 'Resta su questo telefono. I punti fissati vicino a essa partono disattivati.';
+
+  @override
+  String get coupleMap_useHere => 'Usa questo punto';
+
+  @override
+  String get coupleMap_cancel => 'Annulla';
+
+  @override
+  String get coupleMap_homeNotFound => 'Non è stato possibile trovare dove ti trovi. Riprova.';
+
+  @override
+  String get coupleMap_removeAllTitle => 'Rimuovere tutti i tuoi luoghi?';
+
+  @override
+  String get coupleMap_removeAllBody => 'Le tue storie restano.';
+
+  @override
+  String get coupleMap_removeAll => 'Rimuovi tutti';
+
+  @override
+  String get coupleMap_untilTurnedOn => 'Finché non la riattivi';
+
+  @override
+  String get coupleMap_backNextOpen => 'Poi di nuovo attiva alla prossima apertura';
+
+  @override
+  String get coupleMap_shareArea => 'Condividi la mia zona approssimativa';
+
+  @override
+  String get coupleMap_shareAreaSub => 'Il tuo quartiere, mai il tuo indirizzo. Si aggiorna quando apri Attune.';
+
+  @override
+  String get coupleMap_pause1 => 'Pausa di 1 ora';
+
+  @override
+  String get coupleMap_pause8 => 'Pausa di 8 ore';
+
+  @override
+  String get coupleMap_pauseUntil => 'Pausa finché non riprendo';
+
+  @override
+  String get coupleMap_resume => 'Riprendi';
+
+  @override
+  String get coupleMap_pausedUntilResume => 'In pausa finché non riprendi';
+
+  @override
+  String get coupleMap_pauseNote => 'La pausa vi nasconde a vicenda. Nessuno viene avvisato.';
+
+  @override
+  String get coupleMap_warnHome => 'Avvisami vicino a casa';
+
+  @override
+  String get coupleMap_warnHomeSub => 'Usa il punto in cui ti trovi adesso. Resta solo su questo telefono.';
+
+  @override
+  String get coupleMap_homeSet => 'Zona di casa impostata';
+
+  @override
+  String get coupleMap_homeSetSub => 'I punti fissati vicino a essa partono disattivati';
+
+  @override
+  String get coupleMap_clearHome => 'Cancella la zona di casa';
+
+  @override
+  String get coupleMap_clearHomeSub => 'Dimenticala su questo telefono';
+
+  @override
+  String get coupleMap_removeAllMine => 'Rimuovi tutti i miei luoghi';
+
+  @override
+  String get coupleMap_removeAllMineSub => 'Le tue storie restano';
+
+  @override
+  String get timeline_typeMilestone => 'Traguardo';
+
+  @override
+  String get timeline_typeConflict => 'Conflitto';
+
+  @override
+  String get timeline_typeHighlight => 'Momento speciale';
+
+  @override
+  String get timeline_typeFirst => 'Prima volta';
+
+  @override
+  String get timeline_typeAnniversary => 'Anniversario';
+
+  @override
+  String get timeline_typeWin => 'Vittoria';
+
+  @override
+  String get timeline_logAMoment => 'Registra un momento';
+
+  @override
+  String timeline_editType(String type) {
+    return 'Modifica: $type';
+  }
+
+  @override
+  String get timeline_whatHappenedTitle => 'Cosa è successo?';
+
+  @override
+  String get timeline_hintMilestone => 'ad es. Ci siamo fidanzati, Siamo andati a vivere insieme';
+
+  @override
+  String get timeline_hintConflict => 'ad es. Litigio sui programmi, Disaccordo sui soldi';
+
+  @override
+  String get timeline_hintHighlight => 'ad es. Serata di coppia perfetta, Mi ha fatto ridere tantissimo';
+
+  @override
+  String get timeline_hintFirst => 'ad es. Primo bacio, Primo viaggio insieme';
+
+  @override
+  String get timeline_hintAnniversary => 'ad es. 1 anno insieme, Anniversario di fidanzamento';
+
+  @override
+  String get timeline_hintDefault => 'Inserisci un titolo';
+
+  @override
+  String get timeline_you => 'Tu';
+
+  @override
+  String get timeline_partner => 'Partner';
+
+  @override
+  String timeline_storyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count storie',
+      one: '1 storia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeline_upcomingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in arrivo',
+      one: 'In arrivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timeline_allMonths => 'Tutti i mesi';
+
+  @override
+  String get timeline_reminderFailed => 'Non è stato possibile aggiungere quel promemoria: riprova dal Calendario.';
+
+  @override
+  String get timeline_chooseType => 'Scegli che tipo di momento è.';
+
+  @override
+  String get timeline_giveTitle => 'Dagli un titolo.';
+
+  @override
+  String get timeline_saveFailed => 'Non è stato possibile salvare quel momento. Riprova.';
+
+  @override
+  String get timeline_revisitTitle => 'Vuoi un promemoria per ripensarci il prossimo anno?';
+
+  @override
+  String get timeline_revisitBody => 'Vi avviseremo entrambi più o meno in questa data ogni anno.';
+
+  @override
+  String get timeline_revisitYes => 'Aggiungilo';
+
+  @override
+  String get timeline_revisitNo => 'Non ora';
+
+  @override
+  String get timeline_whatKind => 'Che tipo di momento?';
+
+  @override
+  String get timeline_whenWasIt => 'Quando è stato?';
+
+  @override
+  String get timeline_howDidItFeel => 'Come è stato viverlo?';
+
+  @override
+  String get timeline_save => 'Salva';
+
+  @override
+  String get timeline_whatHappened => 'Cosa è successo';
+
+  @override
+  String get timeline_whatHappenedSub => 'Un titolo breve che riconoscerete entrambi. La nota serve solo per i dettagli.';
+
+  @override
+  String get timeline_titleLabel => 'Titolo';
+
+  @override
+  String get timeline_noteLabel => 'Nota (facoltativa)';
+
+  @override
+  String get timeline_noteHint => 'Cosa è successo? Come è stato viverlo?';
+
+  @override
+  String get timeline_when => 'Quando';
+
+  @override
+  String get timeline_whenSub => 'Il giorno in cui è successo. Può essere anche di anni fa.';
+
+  @override
+  String get timeline_dateLabel => 'Data';
+
+  @override
+  String get timeline_whoSees => 'Chi lo vede';
+
+  @override
+  String get timeline_whoSeesSub => 'Solo per me lo tiene fuori dalla cronologia del tuo partner. Ti aiuta comunque a ripensarci.';
+
+  @override
+  String get timeline_justForMe => 'Solo per me';
+
+  @override
+  String get timeline_howItFelt => 'Come è stato viverlo';
+
+  @override
+  String get timeline_howItFeltSub => 'Facoltativo. Lascia stare se preferisci non dirlo.';
+
+  @override
+  String get timeline_notSet => 'Non impostato';
+
+  @override
+  String get timeline_moodDifficult => 'Difficile';
+
+  @override
+  String get timeline_moodAmazing => 'Fantastico';
+
+  @override
+  String get timeline_typeScreenNote => 'I momenti che registri compaiono nella vostra cronologia condivisa, quindi li vede anche il tuo partner. Un conflitto può restare solo per te.';
+
+  @override
+  String get timeline_loadingMonth => 'Caricamento di questo mese';
+
+  @override
+  String get timeline_today => 'Oggi';
+
+  @override
+  String get timeline_tomorrow => 'Domani';
+
+  @override
+  String timeline_emptyMonth(String monthName) {
+    return 'Ancora niente a $monthName.';
+  }
+
+  @override
+  String get timeline_emptyMonthSub => 'Tocca + per aggiungere un momento, un promemoria o un piano.';
+
+  @override
+  String timeline_thisWeek(String range) {
+    return 'Questa settimana · $range';
+  }
+
+  @override
+  String timeline_weekRange(int w, String range) {
+    return 'Settimana $w · $range';
+  }
+
+  @override
+  String get timeline_all => 'Tutte';
+
+  @override
+  String timeline_week(int w) {
+    return 'Settimana $w';
+  }
+
+  @override
+  String timeline_emptyWeek(int week) {
+    return 'Niente nella settimana $week.';
+  }
+
+  @override
+  String get timeline_noRelationship => 'Nessuna relazione attiva trovata';
+
+  @override
+  String timeline_loadFailed(String error) {
+    return 'Errore nel caricamento del calendario: $error';
+  }
+
+  @override
+  String get timeline_momentSaved => 'Momento salvato.';
+
+  @override
+  String get timeline_addCalendar => 'Aggiungi al calendario';
+
+  @override
+  String get timeline_addCalendarSub => 'Un orario da tenere: cena alle 7, il dentista, un pomeriggio impegnato';
+
+  @override
+  String get timeline_startPlan => 'Inizia un piano';
+
+  @override
+  String get timeline_startPlanSub => 'Elenchi, un budget e un conto alla rovescia, in Pianificazione';
+
+  @override
+  String get timeline_logAMomentSub => 'Un traguardo, un conflitto, un momento speciale...';
+
+  @override
+  String get timeline_addReminder => 'Aggiungi un promemoria';
+
+  @override
+  String get timeline_addReminderSub => 'Un anniversario, un compleanno o qualsiasi data';
+
+  @override
+  String get timeline_iNoticed => 'Ho notato…';
+
+  @override
+  String get timeline_iNoticedSub => 'Un grazie per qualcosa di specifico';
+
+  @override
+  String get timeline_shareWin => 'Condividi una vittoria';
+
+  @override
+  String get timeline_shareWinSub => 'Una bella notizia, grande o piccola';
+
+  @override
+  String timeline_addToDay(String date) {
+    return 'Aggiungi al $date';
+  }
+
+  @override
+  String get timeline_legendStory => 'Storia';
+
+  @override
+  String get timeline_legendUpcoming => 'In arrivo';
+
+  @override
+  String get timeline_addToThisDay => 'Aggiungi a questo giorno';
+
+  @override
+  String get timeline_whatsOn => 'Cosa c\'è';
+
+  @override
+  String get timeline_dayEmpty => 'Nessun momento o piano in questo giorno.';
+
+  @override
+  String get timeline_loadingDay => 'Caricamento di questo giorno';
+
+  @override
+  String get timeline_loadingStories => 'Caricamento delle storie';
+
+  @override
+  String get timeline_dayStoriesFailed => 'Non è stato possibile caricare le storie di questo giorno.';
+
+  @override
+  String get timeline_retry => 'Riprova';
+
+  @override
+  String get timeline_monthStoriesFailed => 'Non è stato possibile caricare le storie di questo mese.';
+
+  @override
+  String get timeline_loadingMonthStories => 'Caricamento delle storie di questo mese';
+
+  @override
+  String get timeline_edit => 'Modifica';
+
+  @override
+  String get timeline_delete => 'Elimina';
+
+  @override
+  String get timeline_onlyYou => 'Solo tu puoi vederlo';
+
+  @override
+  String get timeline_mood => 'Umore:';
+
+  @override
+  String timeline_loggedBy(String loggedByName) {
+    return 'Registrato da: $loggedByName';
+  }
+
+  @override
+  String get timeline_listEmptyTitle => 'La storia della vostra relazione inizia qui.';
+
+  @override
+  String get timeline_listEmptySub => 'Registra il tuo primo momento: un traguardo, un momento speciale, o anche un conflitto che avete superato insieme.';
+
+  @override
+  String timeline_storiesFromDay(String label) {
+    return 'Storie di questo giorno, $label';
+  }
+
+  @override
+  String get timeline_storiesWord => 'Storie';
+
+  @override
+  String get opinions_opinionWord => 'Opinione';
+
+  @override
+  String get opinions_report => 'Segnala';
+
+  @override
+  String get opinions_hide => 'Nascondi questa opinione';
+
+  @override
+  String get opinions_hideSub => 'Non la vedrai più nei tuoi feed';
+
+  @override
+  String get opinions_mute => 'Silenzia questa persona';
+
+  @override
+  String get opinions_muteSub => 'Smetti di vedere le sue opinioni';
+
+  @override
+  String get opinions_edit => 'Modifica';
+
+  @override
+  String get opinions_editSub => 'Entro 15 minuti dalla pubblicazione';
+
+  @override
+  String get opinions_copyText => 'Copia il testo';
+
+  @override
+  String get opinions_copied => 'Copiato negli appunti';
+
+  @override
+  String get opinions_delete => 'Elimina';
+
+  @override
+  String get opinions_reportThisOpinion => 'Segnala questa opinione';
+
+  @override
+  String get opinions_reportThanks24 => 'Grazie. La esamineremo entro 24 ore.';
+
+  @override
+  String get opinions_unavailable => 'Questa opinione non è disponibile.';
+
+  @override
+  String get opinions_tabOpinions => 'Opinioni';
+
+  @override
+  String get opinions_tabReposts => 'Repost';
+
+  @override
+  String get opinions_tabBookmarks => 'Salvate';
+
+  @override
+  String get opinions_signInNeeded => 'Accedi per eseguire questa azione';
+
+  @override
+  String get opinions_following => 'Ora segui.';
+
+  @override
+  String get opinions_unfollowFailed => 'Non è stato possibile smettere di seguire.';
+
+  @override
+  String get opinions_followFailed => 'Non è stato possibile seguire.';
+
+  @override
+  String get opinions_unfollow => 'Smetti di seguire';
+
+  @override
+  String get opinions_follow => 'Segui';
+
+  @override
+  String get opinions_profileEmptyMine => 'Non hai ancora pubblicato nessuna opinione';
+
+  @override
+  String get opinions_noOpinionsYet => 'Ancora nessuna opinione';
+
+  @override
+  String get opinions_nothingReposted => 'Ancora nessun repost';
+
+  @override
+  String get opinions_nothingRepostedSub => 'Tocca l\'icona di ripetizione su qualsiasi opinione per condividerla e tenerla qui.';
+
+  @override
+  String get opinions_nothingSaved => 'Ancora niente di salvato';
+
+  @override
+  String get opinions_nothingSavedSub => 'Tocca il segnalibro su qualsiasi opinione per tenerla qui per dopo.';
+
+  @override
+  String get opinions_commentEditClosed => 'Quel commento non può più essere modificato: la finestra di 15 minuti si è chiusa.';
+
+  @override
+  String get opinions_commentLength => 'Un commento deve avere tra 1 e 5000 caratteri.';
+
+  @override
+  String get opinions_editSaveFailed => 'Non è stato possibile salvare quella modifica.';
+
+  @override
+  String get opinions_deleteCommentTitle => 'Eliminare questo commento?';
+
+  @override
+  String get opinions_cannotUndo => 'Questa azione non può essere annullata.';
+
+  @override
+  String opinions_postCommentFailed(String e) {
+    return 'Pubblicazione del commento non riuscita: $e';
+  }
+
+  @override
+  String get opinions_noComments => 'Ancora nessun commento';
+
+  @override
+  String get opinions_noCommentsSub => 'Cosa ne pensi? Dì pure la tua';
+
+  @override
+  String get opinions_replyingTo => 'Risposta a';
+
+  @override
+  String get opinions_addComment => 'Aggiungi un commento...';
+
+  @override
+  String get opinions_seeMore => 'Vedi altro';
+
+  @override
+  String get opinions_cancel => 'Annulla';
+
+  @override
+  String get opinions_saving => 'Salvataggio…';
+
+  @override
+  String get opinions_save => 'Salva';
+
+  @override
+  String get opinions_reply => 'Rispondi';
+
+  @override
+  String get opinions_likeFailed => 'Non è stato possibile aggiornare il tuo like.';
+
+  @override
+  String get opinions_reportThisComment => 'Segnala questo commento';
+
+  @override
+  String get opinions_all => 'Tutti';
+
+  @override
+  String get opinions_discoverEmptySub => 'Sii la prima persona a condividere il tuo pensiero';
+
+  @override
+  String get opinions_writeFirst => 'Scrivi la tua prima opinione';
+
+  @override
+  String get opinions_editOpinion => 'Modifica l\'opinione';
+
+  @override
+  String get opinions_editHint => 'Di\' quello che pensi…';
+
+  @override
+  String get opinions_editRule => 'Le modifiche sono consentite entro 15 minuti dalla pubblicazione. I post modificati mostrano l\'etichetta \"modificato\".';
+
+  @override
+  String get opinions_postEditClosed => 'Quel post non può più essere modificato: la finestra di 15 minuti si è chiusa.';
+
+  @override
+  String get opinions_opinionLength => 'La tua opinione deve avere tra 1 e 5000 caratteri.';
+
+  @override
+  String opinions_charsLeft(int remaining) {
+    return '$remaining caratteri rimanenti';
+  }
+
+  @override
+  String get opinions_followingLoggedOutTitle => 'Nessuna opinione';
+
+  @override
+  String get opinions_followingLoggedOutSub => 'Accedi per vedere le opinioni delle persone che segui';
+
+  @override
+  String get opinions_followingEmpty => 'Non segui ancora nessuno';
+
+  @override
+  String get opinions_followingEmptySub => 'Vai su Scopri per trovare voci in cui ti riconosci';
+
+  @override
+  String get opinions_mutedTitle => 'Silenziati';
+
+  @override
+  String get opinions_noOneMuted => 'Nessuno silenziato';
+
+  @override
+  String get opinions_noOneMutedSub => 'Silenzia qualcuno dal menu della sua opinione per smettere di vedere i suoi post nei tuoi feed.';
+
+  @override
+  String opinions_mutedWhen(String mutedAt) {
+    return 'Silenziamento: $mutedAt';
+  }
+
+  @override
+  String get opinions_unmute => 'Riattiva';
+
+  @override
+  String get opinions_unmuted => 'Riattivato. I suoi post possono riapparire.';
+
+  @override
+  String get opinions_unmuteFailed => 'Non è stato possibile riattivare quella persona.';
+
+  @override
+  String get opinions_needPhonePost => 'Continua con il numero di telefono dalla Chat per pubblicare un\'opinione.';
+
+  @override
+  String get opinions_needPhoneQuote => 'Continua con il numero di telefono dalla Chat per citare le opinioni.';
+
+  @override
+  String opinions_postFailed(String e) {
+    return 'Pubblicazione non riuscita: $e';
+  }
+
+  @override
+  String get opinions_post => 'Pubblica';
+
+  @override
+  String get opinions_composeHint => 'Cosa hai in mente?';
+
+  @override
+  String get opinions_shareHonestly => 'Condividi con sincerità';
+
+  @override
+  String get opinions_shareHonestlySub => 'Le opinioni sono un feed pubblico di pensieri sinceri sulle relazioni e sugli incontri. Aggiungi dei tag così chi sta vivendo la stessa cosa può trovarla.';
+
+  @override
+  String get opinions_anonymous => 'Anonime per scelta';
+
+  @override
+  String get opinions_anonymousSub => 'Gli altri vedono solo il tuo nome utente e lo stato della tua relazione nel momento in cui pubblichi, mai il tuo nome o la tua foto. Tieni fuori i dettagli che potrebbero identificare te o il tuo partner.';
+
+  @override
+  String get opinions_quotes => 'Citazioni';
+
+  @override
+  String get opinions_engagement => 'Interazioni';
+
+  @override
+  String get opinions_noQuotes => 'Ancora nessuna citazione';
+
+  @override
+  String get opinions_noQuotesSub => 'Quando qualcuno cita questa opinione per aggiungere un suo pensiero, compare qui.';
+
+  @override
+  String get opinions_noReposts => 'Ancora nessun repost';
+
+  @override
+  String get opinions_noRepostsSub => 'Quando qualcuno ripubblica questa opinione, compare qui.';
+
+  @override
+  String get opinions_addTooltip => 'Aggiungi un\'opinione';
+
+  @override
+  String get opinions_tags => 'Tag';
+
+  @override
+  String get opinions_tabFollowing => 'Seguiti';
+
+  @override
+  String get opinions_tabDiscover => 'Scopri';
+
+  @override
+  String get opinions_quoteTitle => 'Cita l\'opinione';
+
+  @override
+  String get opinions_quoteHint => 'Aggiungi il tuo punto di vista…';
+
+  @override
+  String opinions_followingTag(String tag) {
+    return 'Ora segui #$tag.';
+  }
+
+  @override
+  String get opinions_unfollowTagFailed => 'Non è stato possibile smettere di seguire quel tag.';
+
+  @override
+  String get opinions_followTagFailed => 'Non è stato possibile seguire quel tag.';
+
+  @override
+  String opinions_noTagged(String tag) {
+    return 'Nessuna opinione con il tag #$tag';
+  }
+
+  @override
+  String get opinions_noTaggedSub => 'Quando pubblichi, aggiungi questo tag a un\'opinione per iniziare.';
+
+  @override
+  String get opinions_findByTag => 'Trova opinioni con un tag';
+
+  @override
+  String get opinions_noMatchingTag => 'Nessun tag corrispondente';
+
+  @override
+  String get opinions_noMatchingTagSub => 'I tag sono un elenco fisso, quindi esistono solo questi argomenti.';
+
+  @override
+  String get opinions_hidden => 'Nascosta. Non la vedrai più.';
+
+  @override
+  String get opinions_hideFailed => 'Non è stato possibile nasconderla.';
+
+  @override
+  String get opinions_muted => 'Non vedrai più i post di questa persona.';
+
+  @override
+  String get opinions_muteFailed => 'Non è stato possibile silenziare quella persona.';
+
+  @override
+  String get opinions_unsaveFailed => 'Non è stato possibile rimuoverla dai salvati.';
+
+  @override
+  String get opinions_saveFailed => 'Non è stato possibile salvarla.';
+
+  @override
+  String get opinions_repostOwn => 'Non puoi ripubblicare la tua stessa opinione.';
+
+  @override
+  String get opinions_unrepostFailed => 'Non è stato possibile annullare quel repost.';
+
+  @override
+  String get opinions_repostFailed => 'Non è stato possibile ripubblicarla.';
+
+  @override
+  String get opinions_reactOwn => 'Non puoi reagire alla tua stessa opinione.';
+
+  @override
+  String get opinions_someone => 'Qualcuno';
+
+  @override
+  String get opinions_quotedGone => 'Questa opinione non è più disponibile';
+
+  @override
+  String opinions_followersSuffix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' follower',
+      one: ' follower',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opinions_commentsSuffix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' commenti',
+      one: ' commento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opinions_agoWeeks(int n) {
+    return '$n sett fa';
+  }
+
+  @override
+  String opinions_agoDays(int n) {
+    return '$n g fa';
+  }
+
+  @override
+  String opinions_agoHours(int n) {
+    return '$n h fa';
+  }
+
+  @override
+  String opinions_agoMinutes(int n) {
+    return '$n min fa';
+  }
+
+  @override
+  String get opinions_justNow => 'adesso';
+
+  @override
+  String get opinions_reasonRealPerson => 'Identifica una persona reale';
+
+  @override
+  String get opinions_reasonHarmful => 'Contenuti dannosi o pericolosi';
+
+  @override
+  String get opinions_reasonExplicit => 'Contenuti sessuali espliciti';
+
+  @override
+  String get opinions_reasonHate => 'Discorsi d\'odio o discriminazione';
+
+  @override
+  String get opinions_reasonSpam => 'Spam';
+
+  @override
+  String get opinions_reasonOther => 'Altro';
+
+  @override
+  String get stories_prepTooLong => 'Quel video dura più di un minuto.';
+
+  @override
+  String get stories_prepTooShort => 'Quel video è troppo breve. Tieni premuto un po\' di più.';
+
+  @override
+  String stories_prepCouldntPrepare(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Non è stato possibile preparare quella foto. Riprova.',
+        'other': 'Non è stato possibile preparare quel video. Riprova.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_prepNotSavedTry(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Quella foto non è stata salvata. Riprova.',
+        'other': 'Quel video non è stato salvato. Riprova.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_prepCouldntRead(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Non è stato possibile leggere quella foto. Riprova.',
+        'other': 'Non è stato possibile leggere quel video. Riprova.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_prepCouldntSave(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Non è stato possibile salvare quella foto. Riprova.',
+        'other': 'Non è stato possibile salvare quel video. Riprova.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_placeDropped => 'Condivisa senza un luogo. Non siamo riusciti a trovare dove ti trovi in tempo.';
+
+  @override
+  String get stories_signInToShare => 'Accedi di nuovo per condividere una storia.';
+
+  @override
+  String get stories_couldNotPost => 'Non è stato possibile pubblicarla.';
+
+  @override
+  String stories_retryPrepare(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Non è stato possibile preparare quella foto. Tocca Condividi per riprovare.',
+        'other': 'Non è stato possibile preparare quel video. Tocca Condividi per riprovare.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_noticePlaceDropped => 'La tua storia è stata condivisa senza un luogo. Non siamo riusciti a trovare dove ti trovi in tempo.';
+
+  @override
+  String get stories_noticeTooLong => 'La tua storia non è stata condivisa. Quel video dura più di un minuto. Registrane uno più breve per condividerla.';
+
+  @override
+  String get stories_noticeTooShort => 'La tua storia non è stata condivisa. Quel video era troppo breve. La prossima volta tieni premuto un po\' di più.';
+
+  @override
+  String stories_noticePrepared(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'La tua storia non è stata condivisa. Non è stato possibile preparare quella foto. Scattala di nuovo per condividerla.',
+        'other': 'La tua storia non è stata condivisa. Non è stato possibile preparare quel video. Giralo di nuovo per condividerla.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeNotSaved(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'La tua storia non è stata condivisa. Quella foto non è stata salvata. Scattala di nuovo per condividerla.',
+        'other': 'La tua storia non è stata condivisa. Quel video non è stato salvato. Giralo di nuovo per condividerla.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeUnreadable(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'La tua storia non è stata condivisa. Non è stato possibile leggere quella foto. Scattala di nuovo per condividerla.',
+        'other': 'La tua storia non è stata condivisa. Non è stato possibile leggere quel video. Giralo di nuovo per condividerla.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeNotSavedAfter(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'La tua storia non è stata condivisa. Non è stato possibile salvare quella foto. Scattala di nuovo per condividerla.',
+        'other': 'La tua storia non è stata condivisa. Non è stato possibile salvare quel video. Giralo di nuovo per condividerla.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeOther(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'La tua storia non è stata condivisa. Qualcosa è andato storto nella preparazione di quella foto. Scattala di nuovo per condividerla.',
+        'other': 'La tua storia non è stata condivisa. Qualcosa è andato storto nella preparazione di quel video. Giralo di nuovo per condividerlo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outMissing(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Questa foto non è più su questo telefono.',
+        'other': 'Questo video non è più su questo telefono.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outTooLarge(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Questa foto è troppo grande per essere pubblicata.',
+        'other': 'Questo video è troppo grande per essere pubblicato.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outRejected(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Questa foto non può essere pubblicata.',
+        'other': 'Questo video non può essere pubblicato.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_outForbidden => 'Non puoi più pubblicare in questa storia.';
+
+  @override
+  String stories_outInvalid(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Non è stato possibile pubblicare questa foto.',
+        'other': 'Non è stato possibile pubblicare questo video.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outSlow(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'La tua connessione era troppo lenta per pubblicare questa foto. Riprova con il Wi-Fi.',
+        'other': 'La tua connessione era troppo lenta per pubblicare questo video. Riprova con il Wi-Fi.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_outSignIn => 'Accedi di nuovo per pubblicare la tua storia.';
+
+  @override
+  String get stories_outDefault => 'Non è stato possibile pubblicare la tua storia.';
+
+  @override
+  String get stories_pendingStuck => 'Sto ancora cercando di pubblicare la tua storia. Potrebbe essere già stata pubblicata, quindi controlla la tua storia.';
+
+  @override
+  String get stories_pendingWaiting => 'In attesa di connessione. La tua storia verrà pubblicata quando torni online.';
+
+  @override
+  String get stories_posting => 'Pubblicazione della tua storia…';
+
+  @override
+  String get stories_ringAdd => 'Aggiungi alla tua storia';
+
+  @override
+  String stories_ringMine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi',
+      one: '1 elemento',
+    );
+    return 'La tua storia, $_temp0';
+  }
+
+  @override
+  String stories_ringPostingCount(int posted) {
+    return 'La tua storia, in pubblicazione, $posted pubblicati';
+  }
+
+  @override
+  String get stories_ringPosting => 'La tua storia, in pubblicazione';
+
+  @override
+  String stories_ringPartnerAllSeen(String name, int active) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active elementi',
+      one: '1 elemento',
+    );
+    return 'Storia di $name, $_temp0, tutti visti';
+  }
+
+  @override
+  String stories_ringPartnerNew(String name, int fresh, int active) {
+    return 'Storia di $name, $fresh nuovi su $active';
+  }
+
+  @override
+  String stories_dayRingMine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi',
+      one: '1 elemento',
+    );
+    return 'Le tue storie di questo giorno, $_temp0';
+  }
+
+  @override
+  String stories_dayRingPartner(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi',
+      one: '1 elemento',
+    );
+    return 'Le storie di $name di questo giorno, $_temp0';
+  }
+
+  @override
+  String stories_dayRingPartnerUnknown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi',
+      one: '1 elemento',
+    );
+    return 'Le storie del tuo partner di questo giorno, $_temp0';
+  }
+
+  @override
+  String get stories_ringsOffline => 'Sei offline';
+
+  @override
+  String get stories_ringsRefreshFailed => 'Non è stato possibile aggiornare le tue storie';
+
+  @override
+  String get stories_ringsLoadFailed => 'Non è stato possibile caricare le tue storie';
+
+  @override
+  String get stories_ringsShowingLast => 'Mostro le ultime che questo telefono ha visto.';
+
+  @override
+  String get stories_ringsTryAgain => 'Riprova tra un momento.';
+
+  @override
+  String get stories_ringsLoadOnline => 'Si caricheranno quando torni online.';
+
+  @override
+  String get stories_stillPosting => 'Ancora in pubblicazione. Sarà qui tra un momento.';
+
+  @override
+  String stories_orphaned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Non è stato possibile pubblicare $count storie di una relazione precedente.',
+      one: 'Non è stato possibile pubblicare una storia di una relazione precedente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_countStories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count storie',
+      one: '1 storia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_pastOpenAgain => 'Questo spazio è di nuovo aperto. Eliminale dal calendario.';
+
+  @override
+  String get stories_pastDeleteFailed => 'Non è stato possibile eliminare. Riprova.';
+
+  @override
+  String get stories_pastDeleteOffline => 'Non è stato possibile eliminare. Controlla la connessione, poi riprova.';
+
+  @override
+  String get stories_pastTitle => 'Le tue storie dei capitoli passati';
+
+  @override
+  String stories_pastSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count storie che solo tu puoi vedere ed eliminare',
+      one: '1 storia che solo tu puoi vedere ed eliminare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_pastIntro => 'Storie che hai pubblicato in uno spazio condiviso in pausa o terminato. Nessuno può vederle ora. Restano finché non le elimini; uno spazio terminato viene eliminato, insieme alle sue storie, 12 mesi dopo la chiusura.';
+
+  @override
+  String get stories_loadingYours => 'Caricamento delle tue storie';
+
+  @override
+  String get stories_loadYoursFailed => 'Non è stato possibile caricare le tue storie.';
+
+  @override
+  String get stories_tryAgain => 'Riprova';
+
+  @override
+  String get stories_pastNothingLeft => 'Qui non resta più nulla.';
+
+  @override
+  String get stories_pastScreenTitle => 'Storie dei capitoli passati';
+
+  @override
+  String get stories_pastDeleteTitle => 'Eliminare queste storie?';
+
+  @override
+  String stories_pastDeleteCanDownload(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Le tue $count storie di questo spazio verranno eliminate definitivamente.',
+      one: 'La tua storia di questo spazio verrà eliminata definitivamente.',
+    );
+    return '$_temp0 Se ne vuoi una copia, scarica prima i tuoi dati.';
+  }
+
+  @override
+  String stories_pastDeleteNoDownload(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Le tue $count storie di questo spazio verranno eliminate definitivamente.',
+      one: 'La tua storia di questo spazio verrà eliminata definitivamente.',
+    );
+    return 'Non possono più essere scaricate. $_temp0';
+  }
+
+  @override
+  String get stories_delete => 'Elimina';
+
+  @override
+  String get stories_pastDeleted => 'Eliminate.';
+
+  @override
+  String stories_pastNotAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'restano $count storie',
+      one: 'resta 1 storia',
+    );
+    return 'Non tutte eliminate: $_temp0. Riprova.';
+  }
+
+  @override
+  String get stories_pastDeleteOneTitle => 'Eliminare questa storia?';
+
+  @override
+  String get stories_pastDeleteOneBody => 'Verrà eliminata definitivamente.';
+
+  @override
+  String stories_pastRange(String first, String last) {
+    return 'dal $first al $last';
+  }
+
+  @override
+  String get stories_pastDeleting => 'Eliminazione…';
+
+  @override
+  String stories_pastDeleteAll(int count) {
+    return 'Elimina tutte e $count';
+  }
+
+  @override
+  String get stories_pastDeletingSem => 'Eliminazione delle tue storie';
+
+  @override
+  String stories_pastDeleteAllSem(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elimina tutte e $count le storie',
+      one: 'Elimina 1 storia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_hideThem => 'Nascondile';
+
+  @override
+  String get stories_seeThem => 'Mostrale';
+
+  @override
+  String get stories_couldntLoadThem => 'Non è stato possibile caricarle.';
+
+  @override
+  String get stories_video => 'Video';
+
+  @override
+  String get stories_photo => 'Foto';
+
+  @override
+  String get stories_deleting => 'Eliminazione';
+
+  @override
+  String stories_pastDeleteItem(String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Elimina il video del $date',
+        'other': 'Elimina la foto del $date',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_chapterPaused => 'Uno spazio in pausa';
+
+  @override
+  String get stories_chapterClosed => 'Uno spazio chiuso';
+
+  @override
+  String stories_chapterEnded(String date) {
+    return 'Uno spazio terminato il $date';
+  }
+
+  @override
+  String stories_discardTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Scartare questa foto?',
+        'other': 'Scartare questo video?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_discardBody => 'Non è stato condiviso.';
+
+  @override
+  String get stories_keep => 'Tieni';
+
+  @override
+  String get stories_discard => 'Scarta';
+
+  @override
+  String get stories_camSaveFailed => 'Non è stato possibile salvarlo. Riprova.';
+
+  @override
+  String get stories_replyStillHere => 'Quella storia non è più disponibile. La tua risposta è ancora qui.';
+
+  @override
+  String stories_progressOf(int current, int total) {
+    return 'Storia $current di $total';
+  }
+
+  @override
+  String get stories_paused => 'In pausa';
+
+  @override
+  String get stories_playing => 'In riproduzione';
+
+  @override
+  String get stories_deleteStoryTitle => 'Eliminare questa storia?';
+
+  @override
+  String get stories_deleteStoryBody => 'La rimuove definitivamente dalla sequenza e dal calendario. Questa azione non può essere annullata.';
+
+  @override
+  String get stories_cancel => 'Annulla';
+
+  @override
+  String get stories_deleteFailed => 'Non è stato possibile eliminare questa storia.';
+
+  @override
+  String get stories_removePlaceTitle => 'Rimuovere dalla nostra mappa?';
+
+  @override
+  String get stories_removePlaceBody => 'La storia resta. Il suo luogo viene rimosso definitivamente.';
+
+  @override
+  String get stories_remove => 'Rimuovi';
+
+  @override
+  String get stories_removePlaceFailed => 'Non è stato possibile rimuovere il luogo. Riprova.';
+
+  @override
+  String get stories_replySent => 'Risposta inviata';
+
+  @override
+  String get stories_replyFailed => 'Non è stato possibile inviare la tua risposta.';
+
+  @override
+  String get stories_you => 'Tu';
+
+  @override
+  String get stories_partner => 'Partner';
+
+  @override
+  String get stories_removeFromMap => 'Rimuovi dalla mappa';
+
+  @override
+  String get stories_deleteStory => 'Elimina questa storia';
+
+  @override
+  String get stories_closeStory => 'Chiudi la storia';
+
+  @override
+  String get stories_replyHint => 'Rispondi alla storia...';
+
+  @override
+  String get stories_sendReply => 'Invia la risposta';
+
+  @override
+  String get stories_viewer => 'Visualizzatore di storie';
+
+  @override
+  String get stories_viewerHintIos => 'Scorri verso l\'alto o verso destra per la storia successiva, verso il basso o verso sinistra per la precedente. Per mettere in pausa o riprodurre, usa l\'azione Metti in pausa la storia.';
+
+  @override
+  String get stories_viewerHintOther => 'Scorri verso l\'alto o verso destra per la storia successiva, verso il basso o verso sinistra per la precedente. Tocca due volte e tieni premuto per mettere in pausa o riprodurre.';
+
+  @override
+  String get stories_playStory => 'Riproduci la storia';
+
+  @override
+  String get stories_pauseStory => 'Metti in pausa la storia';
+
+  @override
+  String get stories_loadStoryFailed => 'Non è stato possibile caricare questa storia.';
+
+  @override
+  String get stories_retry => 'Riprova';
+
+  @override
+  String get stories_next => 'Avanti';
+
+  @override
+  String get stories_noneToShow => 'Nessuna storia da mostrare.';
+
+  @override
+  String get stories_alreadyPosted => 'È già stata pubblicata. Puoi eliminarla dalla tua storia.';
+
+  @override
+  String get stories_mayHavePosted => 'Potrebbe essere già stata pubblicata: controlla la tua storia.';
+
+  @override
+  String get stories_discardStuckBody => 'Potrebbe essere già stata pubblicata. Controlla prima la tua storia. Se non lo è, non può essere recuperata.';
+
+  @override
+  String get stories_cancelStoryTitle => 'Annullare questa storia?';
+
+  @override
+  String get stories_cancelStoryBody => 'Non è ancora stata pubblicata.';
+
+  @override
+  String get stories_keepPosting => 'Continua a pubblicare';
+
+  @override
+  String get stories_cancelStory => 'Annulla la storia';
+
+  @override
+  String get stories_discardNotPosted => 'Non è stata pubblicata e non può essere recuperata.';
+
+  @override
+  String get stories_discardOneTitle => 'Scartare questa storia?';
+
+  @override
+  String get stories_discardManyTitle => 'Scartare queste storie?';
+
+  @override
+  String get stories_discardManyBody => 'Non sono state pubblicate e non possono essere recuperate.';
+
+  @override
+  String get stories_justNow => 'Adesso';
+
+  @override
+  String stories_minutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String stories_hoursShort(int n) {
+    return '$n h';
+  }
+
+  @override
+  String get stories_seen => 'Vista';
+
+  @override
+  String stories_seenBy(String name) {
+    return 'Vista da $name';
+  }
+
+  @override
+  String get stories_reviewPhoto => 'La tua foto, non ancora condivisa';
+
+  @override
+  String get stories_reviewVideo => 'Il tuo video, non ancora condiviso';
+
+  @override
+  String get stories_retake => 'Rifai';
+
+  @override
+  String get stories_share => 'Condividi';
+
+  @override
+  String get stories_sharing => 'Condivisione…';
+
+  @override
+  String stories_spokenPostedDateTime(String date, String time) {
+    return 'pubblicata il $date alle $time';
+  }
+
+  @override
+  String stories_spokenPostedAt(String time) {
+    return 'pubblicata alle $time';
+  }
+
+  @override
+  String get stories_spokenJustNow => 'adesso';
+
+  @override
+  String stories_spokenMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti fa',
+      one: '1 minuto fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_spokenHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore fa',
+      one: '1 ora fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_ok => 'OK';
+
+  @override
+  String get ai_ideas => 'Idee';
+
+  @override
+  String get ai_nearby => 'Nelle vicinanze';
+
+  @override
+  String get ai_justMe => 'Solo io';
+
+  @override
+  String get ai_bothOfUs => 'Tutti e due';
+
+  @override
+  String get ai_start => 'Inizia';
+
+  @override
+  String get ai_approveAndStart => 'Approva e inizia';
+
+  @override
+  String get ai_reviewAgain => 'Rivedi di nuovo';
+
+  @override
+  String get ai_checkAgain => 'Controlla di nuovo';
+
+  @override
+  String get ai_shareToChat => 'Condividi nella chat';
+
+  @override
+  String get ai_shareWithPartner => 'Condividi con il tuo partner';
+
+  @override
+  String get ai_discard => 'Scarta';
+
+  @override
+  String get ai_endSession => 'Termina la sessione';
+
+  @override
+  String get ai_includeRecent => 'Includi i messaggi recenti';
+
+  @override
+  String get ai_shortened => 'Abbreviato';
+
+  @override
+  String get ai_waitingPartnerApprove => 'In attesa che il tuo partner approvi.';
+
+  @override
+  String get ai_contextChanged => 'Il contesto è cambiato. Rivedilo prima di iniziare.';
+
+  @override
+  String get ai_emptyTranscript => 'Ancora niente qui. Chiedi qualcosa qui sotto.';
+
+  @override
+  String get ai_sessionEnded => 'Questa sessione è terminata.';
+
+  @override
+  String get ai_sessionsUnavailable => 'Le sessioni non sono disponibili in questo momento.';
+
+  @override
+  String get ai_genericRedirect => 'Posso aiutarti con idee o luoghi nelle vicinanze. Vuoi provare una di queste?';
+
+  @override
+  String get ai_supportResources => 'Risorse di supporto';
+
+  @override
+  String get ai_ok => 'OK';
+
+  @override
+  String get ai_whatKind => 'Di che tipo?';
+
+  @override
+  String get ai_whoCanSee => 'Chi può vederlo?';
+
+  @override
+  String get ai_reviewWhatAttuneSees => 'Rivedi cosa vedrà Attune';
+
+  @override
+  String get ai_onlyYouCanSee => 'Solo tu puoi vederlo';
+
+  @override
+  String get ai_askForSomething => 'Chiedi qualcosa';
+
+  @override
+  String get ai_draftExpired => 'Questo suggerimento è scaduto: chiedi di nuovo';
+
+  @override
+  String get ai_nearbyDisclosure => 'Attune userà la tua posizione approssimativa per suggerire luoghi nelle vicinanze. Viene usata solo per questa richiesta e non viene memorizzata.';
+
+  @override
+  String get ai_allow => 'Consenti';
+
+  @override
+  String get ai_anythingSpecific => 'Qualcosa di specifico? (facoltativo)';
+
+  @override
+  String get ai_ideasHint => 'ad es. qualcosa di tranquillo, al chiuso';
+
+  @override
+  String get ai_generate => 'Genera';
+
+  @override
+  String get ai_privatePreview => 'Anteprima privata: solo tu puoi vederla';
+
+  @override
+  String get ai_shareInChat => 'Condividi nella chat';
+
+  @override
+  String get ai_editAsMine => 'Modifica come mio messaggio';
+
+  @override
+  String get ai_close => 'Chiudi';
+
+  @override
+  String get ai_getIdeas => 'Ottieni idee';
+
+  @override
+  String get ai_uncertaintyFraming => 'Attune non può sapere cosa intendesse il tuo partner. Queste sono possibili interpretazioni, non una risposta.';
+
+  @override
+  String get ai_cannotReadMessage => 'Attune non può offrire una lettura di questo messaggio.';
+
+  @override
+  String get ai_understandFooter => 'Sono supposizioni basate solo sulle parole. Solo l\'altra persona sa cosa intendeva. Se si tratta di fiducia, un punto di vista esterno qualificato aiuta più di una lettura.';
+
+  @override
+  String get ai_possibleWaysToRead => 'Possibili modi di leggere questo messaggio';
+
+  @override
+  String get ai_readCleared => 'Questa lettura è stata cancellata quando hai lasciato Attune, per mantenerla privata.';
+
+  @override
+  String get ai_readItAgain => 'Leggilo di nuovo';
+
+  @override
+  String get ai_possibleReadings => 'Possibili letture';
+
+  @override
+  String get ai_youCouldSay => 'Potresti dire';
+
+  @override
+  String get ai_safetyResources => 'Risorse di sicurezza';
+
+  @override
+  String get ai_trainedPerspective => 'Un punto di vista esterno qualificato';
+
+  @override
+  String get ai_shippedSafetyLine => 'Se qualcosa non ti sembra sicuro, questi contatti e queste risorse di pianificazione potrebbero esserti utili.';
+
+  @override
+  String get ai_boundaryLine => 'Un no è già completo così. Se vuoi capire di più, chiedi quando c\'è calma per tutti e due.';
+
+  @override
+  String get ai_seeSupportOptions => 'Vedi le opzioni di supporto';
+
+  @override
+  String get ai_partnerStruggling => 'Quando il tuo partner è in difficoltà';
+
+  @override
+  String get ai_supporterDraft => '[DRAFT] Se quella persona rischia di essere in pericolo in questo momento, chiama il tuo numero di emergenza locale oppure resta con lei e chiedi aiuto.';
+
+  @override
+  String get ai_writerDraft => '[DRAFT] Sembra che tu stia attraversando qualcosa di difficile. Non devi affrontarlo in solitudine.';
+
+  @override
+  String get ai_askAttune => 'Chiedi ad Attune';
+
+  @override
+  String get ai_askLoadError => 'Non è stato possibile caricare Chiedi ad Attune in questo momento.';
+
+  @override
+  String get ai_bothMustAgree => 'Entrambi i partner devono essere d\'accordo prima che uno dei due possa usare Chiedi ad Attune.';
+
+  @override
+  String get ai_reviewContinue => 'Rivedi e continua';
+
+  @override
+  String get ai_waitingPartnerConsent => 'In attesa del consenso del tuo partner';
+
+  @override
+  String get ai_getIdeasSubtitle => 'Crea suggerimenti che puoi vedere in anteprima e scegliere se condividere.';
+
+  @override
+  String get ai_possibleWaysSubtitle => 'Privato, solo per te. Attune non può sapere cosa intendesse il tuo partner.';
+
+  @override
+  String get ai_ideasSubtitle => 'Fai brainstorming su temi per le serate di coppia, attività, regali.';
+
+  @override
+  String get ai_nearbySubtitle => 'Trova luoghi reali intorno a una posizione che scegli.';
+
+  @override
+  String get ai_consentTitle => 'Assistenza IA';
+
+  @override
+  String get ai_consentLoadError => 'Non è stato possibile caricare le impostazioni dell\'assistenza IA in questo momento.';
+
+  @override
+  String get ai_consentRecordError => 'Non è stato possibile registrare il tuo consenso. Riprova.';
+
+  @override
+  String get ai_consentWithdrawError => 'Non è stato possibile revocare il consenso. Riprova.';
+
+  @override
+  String get ai_withdrawTitle => 'Revocare il consenso all\'assistenza IA?';
+
+  @override
+  String get ai_withdrawMessage => 'Né tu né il tuo partner potrete usare Chiedi ad Attune finché il consenso non verrà concesso di nuovo.';
+
+  @override
+  String get ai_withdraw => 'Revoca';
+
+  @override
+  String get ai_cancel => 'Annulla';
+
+  @override
+  String get ai_consentDisclosure => 'Chiedi ad Attune invia il testo del messaggio che scegli, e la tua risposta se ne invii una, a un fornitore di IA terzo, così che possa generare idee o una lettura privata di un messaggio. Questo testo non viene mai usato per addestrare i modelli del fornitore e non viene conservato dal fornitore oltre a quanto necessario per restituire il risultato. Entrambi i partner di questa relazione devono essere d\'accordo prima che uno dei due possa usare Chiedi ad Attune su qualsiasi messaggio.';
+
+  @override
+  String ai_policyVersion(String version) {
+    return 'Versione dell\'informativa $version';
+  }
+
+  @override
+  String get ai_decline => 'Rifiuta';
+
+  @override
+  String get ai_iUnderstand => 'Ho capito';
+
+  @override
+  String get ai_youGrantedConsent => 'Hai dato il tuo consenso.';
+
+  @override
+  String get ai_withdrawConsent => 'Revoca il consenso';
+
+  @override
+  String get ai_attuneSuggestion => 'Suggerimento di Attune';
+
+  @override
+  String get ai_placesByMapbox => 'Luoghi forniti da Mapbox';
+
+  @override
+  String get ai_addedToPlanning => 'Aggiunto a Pianificazione';
+
+  @override
+  String get ai_addEventToPlanning => 'Aggiungi l\'evento a Pianificazione';
+
+  @override
+  String get ai_addTaskToPlanning => 'Aggiungi l\'attività a Pianificazione';
+
+  @override
+  String get ai_errApprovalRequired => 'Approva il contesto prima di chiedere qualcosa.';
+
+  @override
+  String get ai_errBusy => 'Ci sto già lavorando: un attimo.';
+
+  @override
+  String get ai_errRequestConflict => 'Quella richiesta era già stata inviata con dettagli diversi.';
+
+  @override
+  String get ai_errLimitReached => 'Hai raggiunto il limite per ora: riprova più tardi.';
+
+  @override
+  String ai_errTryAgainIn(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Riprova tra $seconds secondi.',
+      one: 'Riprova tra 1 secondo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ai_errTryAgainLater => 'Riprova più tardi.';
+
+  @override
+  String get ai_errConsentWaiting => 'In attesa del consenso del tuo partner.';
+
+  @override
+  String get ai_errSessionGone => 'Questa sessione non è più disponibile.';
+
+  @override
+  String get ai_errContextTooLarge => 'Il contesto è troppo ampio: disattiva i messaggi recenti e riprova.';
+
+  @override
+  String get ai_errOverloaded => 'Attune è occupata: riprova tra poco.';
+
+  @override
+  String get ai_errLocationNeeded => 'Serve la posizione per i luoghi nelle vicinanze.';
+
+  @override
+  String get ai_errLocationStale => 'Quella rilevazione della posizione è obsoleta: riprova.';
+
+  @override
+  String get ai_errRequestFailed => 'Non è andata a buon fine: riprova.';
+
+  @override
+  String get ai_errProviderUnreachable => 'Attune non è riuscita a contattare il suo fornitore: riprova.';
+
+  @override
+  String get ai_errResultGone => 'Quel risultato non è più disponibile.';
+
+  @override
+  String get ai_errInvalid => 'Qualcosa in questa richiesta non era valido.';
+
+  @override
+  String get ai_errGeneric => 'Qualcosa è andato storto: riprova.';
+
+  @override
+  String get ai_errLocationRequired => 'La posizione è necessaria per i suggerimenti nelle vicinanze.';
+
+  @override
+  String get ai_errNothingNearby => 'Non ho trovato niente nelle vicinanze: riprova.';
+
+  @override
+  String get ai_errMessageGone => 'Questo messaggio non è più disponibile.';
+
+  @override
+  String get ai_errCannotHelp => 'Attune non può aiutarti con questa richiesta.';
+
+  @override
+  String get ai_errSignIn => 'Accedi e riprova.';
+
+  @override
+  String get ai_errResultGoneTryAgain => 'Questo risultato non è più disponibile: riprova.';
+
+  @override
+  String ai_instructionTooLong(int max) {
+    return 'Resta sotto i $max caratteri';
+  }
+
+  @override
+  String get chat_cameraDeniedStreak => 'Attune ha bisogno dell\'accesso alla fotocamera per registrare una streak.';
+
+  @override
+  String get chat_cameraDeniedStory => 'Attune ha bisogno dell\'accesso alla fotocamera per condividere una storia.';
+
+  @override
+  String get chat_cameraDeniedChat => 'Attune ha bisogno dell\'accesso alla fotocamera per scattare foto e registrare video.';
+
+  @override
+  String get chat_cameraNone => 'Nessuna fotocamera disponibile.';
+
+  @override
+  String get chat_cameraMicNeeded => 'Per il video serve l\'accesso al microfono.';
+
+  @override
+  String get chat_cameraMicNeededPhotoOrSettings => 'Per il video serve l\'accesso al microfono. Tocca per scattare una foto, oppure consenti il microfono in Impostazioni.';
+
+  @override
+  String get chat_cameraRecordStartFailed => 'Impossibile avviare la registrazione.';
+
+  @override
+  String get chat_cameraRecordSaveFailed => 'Impossibile salvare quella registrazione.';
+
+  @override
+  String get chat_cameraPhotoFailed => 'Impossibile scattare quella foto.';
+
+  @override
+  String get chat_streakSendFailed => 'Impossibile inviare quella streak.';
+
+  @override
+  String get chat_cameraPhotoSendFailed => 'Impossibile inviare quella foto.';
+
+  @override
+  String get chat_cameraCaptureFailed => 'Impossibile acquisire quel contenuto.';
+
+  @override
+  String get chat_cameraClose => 'Chiudi la fotocamera';
+
+  @override
+  String get chat_openSettings => 'Apri Impostazioni';
+
+  @override
+  String get chat_settings => 'Impostazioni';
+
+  @override
+  String get chat_cameraSwitch => 'Cambia fotocamera';
+
+  @override
+  String get chat_cameraShutterHint => 'Tocca per la foto · Tieni premuto per il video';
+
+  @override
+  String get chat_cameraShutterLabelPhotoVideo => 'Scatta una foto, tieni premuto per il video';
+
+  @override
+  String get chat_cameraShutterLabelVideo => 'Tieni premuto per registrare';
+
+  @override
+  String get chat_channelUnavailableTitle => 'Questa conversazione non è disponibile';
+
+  @override
+  String get chat_channelUnavailableBody => 'Potrebbe essere terminata, oppure non è raggiungibile in questo momento.';
+
+  @override
+  String get chat_goBack => 'Indietro';
+
+  @override
+  String get chat_inviteCreateFailed => 'Impossibile creare l\'invito.';
+
+  @override
+  String get chat_inviteUpdateFailed => 'Impossibile aggiornare il tuo invito.';
+
+  @override
+  String get chat_inviteLoadFailed => 'Impossibile caricare il tuo invito.';
+
+  @override
+  String get chat_invitesUnavailable => 'Gli inviti non sono disponibili in questo momento. Riprova più tardi.';
+
+  @override
+  String get chat_invitePartner => 'Invita il tuo partner';
+
+  @override
+  String get chat_invitePendingOverview => 'Quando il tuo partner accetta e completa il suo percorso iniziale, si aprirà una chat privata per voi due.';
+
+  @override
+  String get chat_inviteNoneOverview => 'Ti diamo il bentornato in Attune. Per iniziare a creare un legame con il tuo partner, invia un invito.';
+
+  @override
+  String get chat_invitePendingHeading => 'Il tuo invito\nè in attesa';
+
+  @override
+  String get chat_inviteHeading => 'Invita\nil tuo partner';
+
+  @override
+  String get chat_inviteSubheading => 'Uno spazio privato per costruire un legame più forte.';
+
+  @override
+  String get chat_personalReflectionsSubtitle => 'Uno spazio privato per il tuo lavoro di riflessione. Non invia mai messaggi a nessuno: solo riflessioni per guarire dopo una rottura o per mettere in ordine i pensieri.';
+
+  @override
+  String get chat_personalReflections => 'Riflessioni personali';
+
+  @override
+  String get chat_healingEntrySubtitle => 'Inizia un percorso di guarigione privato, anche se non è stato tracciato in Attune.';
+
+  @override
+  String get chat_healingEntryTitle => 'Stai guarendo da una rottura?';
+
+  @override
+  String get chat_couplesOnlySubtitle => 'Una chat condivisa si apre quando tu e il tuo partner siete entrambi collegati.';
+
+  @override
+  String get chat_couplesOnlyTitle => 'La chat è per le coppie';
+
+  @override
+  String get chat_tryAgain => 'Riprova';
+
+  @override
+  String get chat_signInToView => 'Accedi per vedere la chat della vostra relazione.';
+
+  @override
+  String get chat_importUnavailable => 'I dettagli dell\'importazione non sono disponibili in questo momento.';
+
+  @override
+  String get chat_importFileUnreadable => 'Impossibile leggere il file selezionato su questo dispositivo.';
+
+  @override
+  String get chat_importExportUnreadable => 'Non siamo riusciti a leggere questa esportazione di WhatsApp.';
+
+  @override
+  String get chat_importChooseSameExport => 'Scegli la stessa esportazione che entrambi avete approvato.';
+
+  @override
+  String get chat_importActionFailed => 'Impossibile completare quell\'azione di importazione. Riprova.';
+
+  @override
+  String get chat_importTitle => 'Importa la cronologia della chat';
+
+  @override
+  String get chat_importDeclinedTitle => 'Importazione non avviata';
+
+  @override
+  String get chat_importDeclinedBody => 'Il tuo partner ha scelto di non procedere. Il suo motivo resta privato. Dopo il periodo di attesa si potrà fare una nuova richiesta.';
+
+  @override
+  String get chat_importWaitingTitle => 'In attesa del tuo partner';
+
+  @override
+  String get chat_importWaitingBody => 'Può approvare o rifiutare in privato. Non esiste approvazione automatica.';
+
+  @override
+  String get chat_importApprovedTitle => 'Importazione approvata';
+
+  @override
+  String get chat_importApprovedBody => 'Il tuo partner ora può selezionare di nuovo l\'esportazione approvata e avviare l\'importazione.';
+
+  @override
+  String get chat_importHistory => 'Cronologia importata';
+
+  @override
+  String chat_importProgress(int imported, int expected) {
+    return '$imported di $expected messaggi';
+  }
+
+  @override
+  String get chat_importConsentTitle => 'Prima che uno di voi accetti';
+
+  @override
+  String get chat_importConsentBody => 'I messaggi verranno aggiunti con le loro date originali. Le parole di entrambi i partner saranno controllate dagli stessi sistemi di intelligenza relazionale e di sicurezza usati per i nuovi messaggi di Attune. Una corrispondenza storica di sicurezza può far comparire oggi una notifica generica con risorse utili. Le prove importate sono etichettate e ricevono un livello di affidabilità interpretativa ridotto. Ciascun partner può rifiutare in privato o eliminare in seguito la cronologia importata.';
+
+  @override
+  String get chat_importCompleteTitle => 'Importazione completata';
+
+  @override
+  String get chat_importInProgressTitle => 'Importazione in corso';
+
+  @override
+  String get chat_importSafetyPending => 'I messaggi sono stati importati. I controlli di sicurezza devono terminare prima del completamento.';
+
+  @override
+  String get chat_importCompleteBody => 'I messaggi importati ora fanno parte di questa chat di coppia.';
+
+  @override
+  String get chat_importProcessing => 'L\'importazione è in elaborazione in modo sicuro.';
+
+  @override
+  String get chat_importRevoke => 'Revoca il consenso e rimuovi i dati importati';
+
+  @override
+  String get chat_importDecisionTitle => 'La tua decisione';
+
+  @override
+  String get chat_importDecisionBody => 'Nessun contenuto dei messaggi viene mostrato prima che tu decida. Se rifiuti, non viene condiviso alcun motivo.';
+
+  @override
+  String get chat_importApprove => 'Approva l\'importazione';
+
+  @override
+  String get chat_importDecline => 'Rifiuta';
+
+  @override
+  String get chat_delete => 'Elimina';
+
+  @override
+  String get chat_importChooseExport => 'Scegli un\'esportazione di WhatsApp';
+
+  @override
+  String get chat_importRequestConsent => 'Chiedi il consenso del partner';
+
+  @override
+  String get chat_importConsentReceived => 'Consenso ricevuto';
+
+  @override
+  String get chat_importBegin => 'Avvia l\'importazione';
+
+  @override
+  String get chat_importSelectFile => 'Seleziona .txt o .zip';
+
+  @override
+  String get chat_importChooseDifferent => 'Scegli un\'altra esportazione';
+
+  @override
+  String chat_importTextMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messaggi di testo',
+      one: '1 messaggio di testo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_importWhoIs(String name) {
+    return '«$name» è';
+  }
+
+  @override
+  String get chat_importMe => 'Io';
+
+  @override
+  String chat_insightsTitle(String name) {
+    return 'Approfondimenti di $name';
+  }
+
+  @override
+  String get chat_insightsPlus => 'I nuovi approfondimenti fanno parte di Plus.';
+
+  @override
+  String get chat_insightsEmptyTitle => 'Non ci sono ancora approfondimenti sugli schemi condivisi.';
+
+  @override
+  String get chat_insightsEmptyBody => 'Man mano che si consolidano più dati sulla relazione, Attune mostrerà qui riflessioni private.';
+
+  @override
+  String get chat_insightsErrorTitle => 'Gli approfondimenti non sono disponibili in questo momento.';
+
+  @override
+  String get chat_insightsErrorBody => 'Riprova tra poco.';
+
+  @override
+  String get chat_insightTranslator => 'Schema del traduttore';
+
+  @override
+  String get chat_insightGeneric => 'Approfondimento sulla relazione';
+
+  @override
+  String get chat_mediaImages => 'Immagini';
+
+  @override
+  String get chat_mediaVideos => 'Video';
+
+  @override
+  String get chat_mediaAudio => 'Audio';
+
+  @override
+  String get chat_mediaLinks => 'Link';
+
+  @override
+  String get chat_mediaDocuments => 'Documenti';
+
+  @override
+  String get chat_mediaNoLinks => 'Ancora nessun link';
+
+  @override
+  String get chat_mediaNoDocuments => 'Ancora nessun documento';
+
+  @override
+  String get chat_mediaImagesLoadFailed => 'Impossibile caricare le immagini.';
+
+  @override
+  String get chat_mediaVideosLoadFailed => 'Impossibile caricare i video.';
+
+  @override
+  String get chat_mediaNoImages => 'Ancora nessuna immagine';
+
+  @override
+  String get chat_mediaNoVideos => 'Ancora nessun video';
+
+  @override
+  String get chat_mediaAudioLoadFailed => 'Impossibile caricare l\'audio.';
+
+  @override
+  String get chat_mediaNoAudio => 'Ancora nessun audio';
+
+  @override
+  String get chat_searchMessages => 'Cerca messaggi';
+
+  @override
+  String get chat_searchPrompt => 'Cerca messaggi in questa chat';
+
+  @override
+  String get chat_jumpTooFar => 'Quel messaggio è troppo indietro per andarci direttamente.';
+
+  @override
+  String get chat_jumpNotFound => 'Impossibile trovare quel messaggio.';
+
+  @override
+  String get chat_videoNotYetPhoto => 'Qui non si possono ancora inviare video. Tocca lo scatto per una foto.';
+
+  @override
+  String get chat_photoSaveFailed => 'Impossibile salvare quella foto.';
+
+  @override
+  String get chat_shareContact => 'Condividi un contatto';
+
+  @override
+  String get chat_send => 'Invia';
+
+  @override
+  String get chat_videoUnreadable => 'Impossibile leggere quel video. Provane un altro.';
+
+  @override
+  String get chat_photosAccessNeeded => 'Attune ha bisogno dell\'accesso alle tue foto. Puoi consentirlo in Impostazioni.';
+
+  @override
+  String get chat_photoOpenFailed => 'Impossibile aprire quella foto. Provane un\'altra.';
+
+  @override
+  String get chat_photosSkippedOne => 'Impossibile aprire una foto.';
+
+  @override
+  String chat_photosSkippedMany(int count) {
+    return 'Impossibile aprire $count foto.';
+  }
+
+  @override
+  String get chat_videoLeftOutOne => 'Qui non si possono ancora inviare video, quindi il video è stato escluso.';
+
+  @override
+  String get chat_videoLeftOutMany => 'Qui non si possono ancora inviare video, quindi i video sono stati esclusi.';
+
+  @override
+  String get chat_videoUnreadableOne => 'Impossibile leggere un video, quindi è stato escluso.';
+
+  @override
+  String chat_videoUnreadableMany(int count) {
+    return 'Impossibile leggere $count video, quindi sono stati esclusi.';
+  }
+
+  @override
+  String get chat_askAttune => 'Chiedi ad Attune';
+
+  @override
+  String get chat_askAttuneSubtitle => 'Parlane con Attune';
+
+  @override
+  String get chat_askSupport => 'Chiedi sostegno';
+
+  @override
+  String get chat_askSupportSubtitle => 'Fai sapere che ti serve il suo appoggio';
+
+  @override
+  String get chat_hardMoment => 'In un momento difficile';
+
+  @override
+  String get chat_hardMomentSubtitle => 'Rallentate le cose insieme';
+
+  @override
+  String get chat_quickActions => 'Azioni rapide';
+
+  @override
+  String get chat_quickActionsSubtitle => 'Aggiungi al calendario, una nota o una vittoria';
+
+  @override
+  String get chat_translatorUnavailable => 'Il traduttore non è disponibile in questo momento. La tua bozza è ancora qui.';
+
+  @override
+  String get chat_findingMessage => 'Cerco quel messaggio…';
+
+  @override
+  String get chat_readOnly => 'Questa conversazione è in sola lettura.';
+
+  @override
+  String get chat_bannerSyncFailed => 'Impossibile sincronizzare';
+
+  @override
+  String get chat_retry => 'Riprova';
+
+  @override
+  String get chat_bannerArchived => 'Conversazione archiviata';
+
+  @override
+  String get chat_bannerReadOnlyBody => 'Questa chat è in sola lettura.';
+
+  @override
+  String get chat_offline => 'Offline';
+
+  @override
+  String get chat_bannerOfflineBody => 'I messaggi restano in coda sul dispositivo finché non ti riconnetti.';
+
+  @override
+  String get chat_bannerReadOnlyTitle => 'Sola lettura';
+
+  @override
+  String get chat_syncing => 'Sincronizzazione';
+
+  @override
+  String get chat_partnerActive => '\nPresente in questa chat';
+
+  @override
+  String get chat_quickActionsHide => 'Nascondi le azioni rapide';
+
+  @override
+  String get chat_gameInviteSubtitle => 'Invita a giocare';
+
+  @override
+  String get chat_jarSaved => 'Salvato nel tuo barattolo';
+
+  @override
+  String get chat_jarRemoved => 'Rimosso dal tuo barattolo';
+
+  @override
+  String get chat_couldntTryAgain => 'Impossibile farlo. Riprova.';
+
+  @override
+  String get chat_noLongerAvailable => 'Questa conversazione non è più disponibile.';
+
+  @override
+  String get chat_copied => 'Copiato negli appunti';
+
+  @override
+  String get chat_linkCopied => 'Link copiato';
+
+  @override
+  String get chat_starFailed => 'Impossibile aggiungere il messaggio ai preferiti. Riprova.';
+
+  @override
+  String get chat_unstarFailed => 'Impossibile togliere il messaggio dai preferiti. Riprova.';
+
+  @override
+  String get chat_pinFailed => 'Impossibile fissare il messaggio. Forse hai già 3 messaggi fissati.';
+
+  @override
+  String get chat_unpinFailed => 'Impossibile togliere il messaggio dai fissati. Riprova.';
+
+  @override
+  String get chat_reactFailed => 'Impossibile aggiungere la tua reazione. Riprova.';
+
+  @override
+  String get chat_unreactFailed => 'Impossibile rimuovere la tua reazione. Riprova.';
+
+  @override
+  String get chat_winAsk => 'Qual è stata la parte più bella?';
+
+  @override
+  String get chat_deleteMessageTitle => 'Eliminare il messaggio?';
+
+  @override
+  String get chat_deleteMessageBody => 'Questa azione non si può annullare.';
+
+  @override
+  String get chat_cancel => 'Annulla';
+
+  @override
+  String get chat_deleteFailed => 'Impossibile eliminare il messaggio. Riprova.';
+
+  @override
+  String get chat_editMessage => 'Modifica il messaggio';
+
+  @override
+  String get chat_save => 'Salva';
+
+  @override
+  String get chat_editFailed => 'Impossibile salvare la tua modifica. Riprova.';
+
+  @override
+  String get chat_editHistoryFailed => 'Impossibile caricare la cronologia delle modifiche in questo momento.';
+
+  @override
+  String get chat_editHistory => 'Cronologia delle modifiche';
+
+  @override
+  String get chat_youDeletedMessage => 'Hai eliminato questo messaggio';
+
+  @override
+  String get chat_messageDeleted => 'Questo messaggio è stato eliminato';
+
+  @override
+  String get chat_replyingToYou => 'Stai rispondendo a un tuo messaggio';
+
+  @override
+  String chat_replyingTo(String name) {
+    return 'Rispondi a $name';
+  }
+
+  @override
+  String get chat_partnerFallback => 'Partner';
+
+  @override
+  String get chat_yourPartnerLower => 'il tuo partner';
+
+  @override
+  String get chat_syncedJustNow => 'Sincronizzata ora';
+
+  @override
+  String chat_syncedSecondsAgo(int count) {
+    return 'Sincronizzata $count s fa';
+  }
+
+  @override
+  String chat_syncedMinutesAgo(int count) {
+    return 'Sincronizzata $count min fa';
+  }
+
+  @override
+  String chat_syncedHoursAgo(int count) {
+    return 'Sincronizzata $count h fa';
+  }
+
+  @override
+  String chat_bannerOfflineQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messaggi in coda. Partiranno quando ti riconnetti.',
+      one: '1 messaggio in coda. Partirà quando ti riconnetti.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chat_noRelationshipChat => 'Non è ancora disponibile nessuna chat di coppia.';
+
+  @override
+  String get chat_reload => 'Ricarica la chat';
+
+  @override
+  String get chat_ephemeralCameraDenied => 'Per registrare serve l\'accesso alla fotocamera.';
+
+  @override
+  String get chat_ephemeralTooLong => 'Quella registrazione è troppo lunga.';
+
+  @override
+  String get chat_ephemeralPrepareFailed => 'Impossibile preparare quel video. Riprova.';
+
+  @override
+  String get chat_ephemeralTooShort => 'Quella clip è troppo corta.';
+
+  @override
+  String get chat_ephemeralUnavailable => 'Quel video non è più disponibile.';
+
+  @override
+  String get chat_alreadyViewed => 'Già visto';
+
+  @override
+  String get chat_videoPlayFailed => 'Impossibile riprodurre questo video';
+
+  @override
+  String get chat_tapToClose => 'Tocca per chiudere';
+
+  @override
+  String get chat_addCaption => 'Aggiungi una didascalia';
+
+  @override
+  String get chat_goToMessage => 'Vai al messaggio';
+
+  @override
+  String get chat_photoRetry => 'La foto non si è caricata. Tocca per riprovare';
+
+  @override
+  String get chat_videoRetry => 'Il video non si è caricato. Tocca per riprovare';
+
+  @override
+  String get chat_videoDownloading => 'Download del video in corso';
+
+  @override
+  String chat_positionOf(int index, int total) {
+    return '$index di $total';
+  }
+
+  @override
+  String get chat_removeDocument => 'Rimuovi questo documento';
+
+  @override
+  String get chat_removeVideo => 'Rimuovi questo video';
+
+  @override
+  String get chat_removePhoto => 'Rimuovi questa foto';
+
+  @override
+  String chat_videoCutLength(String sending, String total) {
+    return 'Verranno inviati $sending su $total';
+  }
+
+  @override
+  String get chat_trim => 'Ritaglia';
+
+  @override
+  String chat_videoMaxLength(int minutes) {
+    return 'I video possono durare fino a $minutes minuti, quindi viene inviato l\'inizio. Ritaglia per scegliere un\'altra parte.';
+  }
+
+  @override
+  String get chat_messageInfo => 'Info sul messaggio';
+
+  @override
+  String get chat_messageInfoNone => 'Ancora nessun dettaglio di consegna.';
+
+  @override
+  String get chat_infoDeleted => 'Eliminato';
+
+  @override
+  String get chat_infoSent => 'Inviato';
+
+  @override
+  String get chat_infoEdited => 'Modificato';
+
+  @override
+  String get chat_infoDelivered => 'Consegnato';
+
+  @override
+  String get chat_infoRead => 'Letto';
+
+  @override
+  String get chat_infoFailed => 'Invio non riuscito';
+
+  @override
+  String get chat_infoViewed => 'Visto';
+
+  @override
+  String get chat_infoYouViewed => 'Lo hai visto';
+
+  @override
+  String get chat_previousRelationships => 'Relazioni precedenti';
+
+  @override
+  String get chat_previousNone => 'Nessuna relazione precedente.';
+
+  @override
+  String get chat_planSearch => 'Cerca nei tuoi piani';
+
+  @override
+  String get chat_planLoadFailed => 'Impossibile caricare i tuoi piani. Controlla la connessione e riprova.';
+
+  @override
+  String get chat_planLoading => 'Caricamento dei piani';
+
+  @override
+  String get chat_starredMessages => 'Messaggi preferiti';
+
+  @override
+  String get chat_starredNone => 'Ancora nessun messaggio preferito.';
+
+  @override
+  String get chat_starredLoadFailed => 'Impossibile caricare i messaggi preferiti.';
+
+  @override
+  String get chat_streakLoadFailed => 'Impossibile caricare questa streak. Riprova tra un momento.';
+
+  @override
+  String get chat_streakGone => 'Questa streak non è più disponibile.';
+
+  @override
+  String get chat_trimVideo => 'Ritaglia il video';
+
+  @override
+  String get chat_useClip => 'Usa questa clip';
+
+  @override
+  String get chat_planNone => 'Non hai ancora nessun piano. I viaggi, gli obiettivi e le serate di coppia che crei in Pianificazione compaiono qui, pronti da condividere.';
+
+  @override
+  String chat_infoDateAtTime(String date, String time) {
+    return '$date alle $time';
+  }
+
+  @override
+  String get chat_signInToAccess => 'Accedi per usare la chat.';
+
+  @override
+  String get chat_backgroundPattern => 'Motivo Attune';
+
+  @override
+  String get chat_backgroundPatternSubtitle => 'Con motivi dedicati nei giorni speciali';
+
+  @override
+  String get chat_backgroundPlain => 'Tinta unita';
+
+  @override
+  String get chat_backgroundPlainSubtitle => 'Solo il colore di sfondo';
+
+  @override
+  String get chat_backgroundPhoto => 'La tua foto';
+
+  @override
+  String get chat_backgroundPhotoInUse => 'In uso. Resta su questo telefono.';
+
+  @override
+  String get chat_backgroundPhotoPick => 'Dalle tue foto. Resta su questo telefono.';
+
+  @override
+  String get chat_backgroundPrivate => 'Solo tu vedi il tuo sfondo. Il tuo partner tiene il suo.';
+
+  @override
+  String get chat_sampleDinner => 'Stasera cena da noi?';
+
+  @override
+  String get chat_sampleDessert => 'Sì! Porto il dolce';
+
+  @override
+  String get chat_backgroundDim => 'Oscura';
+
+  @override
+  String chat_percent(int value) {
+    return '$value percento';
+  }
+
+  @override
+  String get chat_backgroundShowPattern => 'Mostra il motivo';
+
+  @override
+  String get chat_backgroundShowPatternSubtitle => 'Sopra la tua foto; imposta l\'intensità qui sotto';
+
+  @override
+  String get chat_backgroundPatternOpacity => 'Opacità del motivo';
+
+  @override
+  String chat_backgroundPatternOpacityValue(int value) {
+    return 'Opacità del motivo $value percento';
+  }
+
+  @override
+  String get chat_backgroundChooseAnother => 'Scegli un\'altra foto';
+
+  @override
+  String get chat_happyBirthday => 'Buon compleanno';
+
+  @override
+  String chat_sampleGreeting(String greeting) {
+    return '$greeting, amore mio';
+  }
+
+  @override
+  String get chat_sampleGreetingReply => 'Anche a te! Stasera cena da noi?';
+
+  @override
+  String get chat_dayGarlandCaption => 'In Conversazioni e nella tua chat';
+
+  @override
+  String get chat_dayPlay => 'Rivivi il momento';
+
+  @override
+  String get chat_yourPartner => 'Il tuo partner';
+
+  @override
+  String get chat_dayNoteOff => 'Attivalo per vederlo nella tua chat in quel giorno.';
+
+  @override
+  String get chat_dayNoteContrast => 'Aumenta contrasto è attivo, quindi la tua chat resta semplice. La ghirlanda, il saluto e il momento arrivano comunque nel giorno.';
+
+  @override
+  String get chat_dayNotePhoto => 'La tua foto resta. La ghirlanda, il saluto e il momento arrivano comunque nel giorno; attiva Mostra il motivo per vedere anche il motivo sulla foto.';
+
+  @override
+  String get chat_dayNotePlain => 'La tua chat resta in tinta unita. La ghirlanda, il saluto e il momento arrivano comunque nel giorno; scegli il motivo Attune per vedere anche il motivo.';
+
+  @override
+  String get chat_messageHint => 'Messaggio';
+
+  @override
+  String get chat_tapToRetry => 'Tocca per riprovare';
+
+  @override
+  String get chat_sayHello => 'Saluta';
+
+  @override
+  String get chat_sayHelloTo => 'Saluta';
+
+  @override
+  String chat_sayHelloToName(String name) {
+    return 'Saluta $name';
+  }
+
+  @override
+  String get chat_emptyHint => 'Quando vuoi, ecco alcune cose che puoi fare in questa chat.';
+
+  @override
+  String get chat_contactGone => 'Questo contatto non è più disponibile';
+
+  @override
+  String get chat_contact => 'Contatto';
+
+  @override
+  String chat_contactCardLabel(String name) {
+    return 'Scheda del contatto di $name';
+  }
+
+  @override
+  String get chat_contactCardHint => 'Mostra come contattare questa persona';
+
+  @override
+  String get chat_fileOpensHint => 'Apre il file';
+
+  @override
+  String get chat_fileDownloadFailed => 'Impossibile scaricare quel file. Controlla la connessione.';
+
+  @override
+  String get chat_fileGone => 'Quel file non è più disponibile.';
+
+  @override
+  String get chat_stopSending => 'Interrompi l\'invio';
+
+  @override
+  String get chat_greetingOpensTogether => 'Apre il vostro tempo insieme';
+
+  @override
+  String get chat_planRemoved => 'Questo piano è stato rimosso';
+
+  @override
+  String chat_planIn(String category) {
+    return 'Piano in $category';
+  }
+
+  @override
+  String get chat_plan => 'Piano';
+
+  @override
+  String get chat_planOpensHint => 'Apre il piano';
+
+  @override
+  String get chat_quickActionsClose => 'Chiudi le azioni rapide';
+
+  @override
+  String get chat_detailsAboutSubtitle => 'Sulla vostra relazione';
+
+  @override
+  String get chat_detailsShareLocation => 'Condividi la mia posizione';
+
+  @override
+  String get chat_detailsShareLocationSubtitle => 'Condivide il tuo quartiere, mai il tuo indirizzo.';
+
+  @override
+  String get chat_detailsShareLocationFailed => 'Impossibile aggiornare la condivisione della posizione. Riprova.';
+
+  @override
+  String get chat_detailsEnd => 'Termina la relazione';
+
+  @override
+  String get chat_detailsEndSubtitle => 'La chat resta leggibile per 30 giorni, poi si chiude';
+
+  @override
+  String get chat_detailsSearch => 'Cerca';
+
+  @override
+  String get chat_detailsSearchSubtitle => 'Cerca un messaggio in questa chat';
+
+  @override
+  String get chat_detailsMedia => 'Media, documenti e link';
+
+  @override
+  String get chat_detailsMediaSubtitle => 'I media scambiati in questa chat';
+
+  @override
+  String get chat_detailsStarredSubtitle => 'I messaggi che hai messo tra i preferiti, solo per te';
+
+  @override
+  String get chat_detailsExport => 'Esporta la cronologia della chat';
+
+  @override
+  String get chat_detailsExportSubtitle => 'Esporta da Attune la chat in sola lettura';
+
+  @override
+  String get chat_detailsImportOff => 'Al momento non è possibile importare chat.';
+
+  @override
+  String get chat_detailsImportSubtitle => 'Porta qui una conversazione precedente da altre piattaforme come WhatsApp';
+
+  @override
+  String get chat_detailsBackground => 'Sfondo della chat';
+
+  @override
+  String get chat_detailsSeasons => 'Motivi stagionali';
+
+  @override
+  String get chat_detailsSeasonsSubtitle => 'Il vostro anniversario e le ricorrenze che celebrate';
+
+  @override
+  String get chat_detailsPreviousSubtitle => 'Cronologia delle chat in sola lettura delle relazioni passate';
+
+  @override
+  String get chat_detailsReplays => 'Consenti di rivedere le streak';
+
+  @override
+  String get chat_detailsReplaysSubtitle => 'Il tuo partner può rivedere le tue streak fino a 3 volte invece di una sola';
+
+  @override
+  String get chat_attachPhotosVideos => 'Foto e video';
+
+  @override
+  String get chat_attachCamera => 'Fotocamera';
+
+  @override
+  String get chat_attachPlans => 'Piani';
+
+  @override
+  String get chat_attachLocation => 'Posizione';
+
+  @override
+  String get chat_micAccessNeeded => 'Attune ha bisogno dell\'accesso al microfono per inviare messaggi vocali';
+
+  @override
+  String get chat_recordStartFailed => 'Impossibile avviare la registrazione. Riprova.';
+
+  @override
+  String get chat_recordSendFailed => 'Impossibile inviare quella registrazione. Riprova.';
+
+  @override
+  String get chat_recordHold => 'Tieni premuto per registrare un messaggio vocale';
+
+  @override
+  String get chat_leaveAttune => 'Esci da Attune';
+
+  @override
+  String get chat_helpMeSay => 'Aiutami a dirlo';
+
+  @override
+  String get chat_games => 'Giochi';
+
+  @override
+  String get chat_attachments => 'Allegati';
+
+  @override
+  String get chat_sendGameInvite => 'Invia l\'invito al gioco';
+
+  @override
+  String get chat_sendMessage => 'Invia il messaggio';
+
+  @override
+  String get chat_jarTitle => 'Il tuo barattolo dei ringraziamenti';
+
+  @override
+  String get chat_jarSubtitle => 'Le note che hai conservato';
+
+  @override
+  String get chat_journalSubtitle => 'Diario di riflessione';
+
+  @override
+  String get chat_planningStart => 'Iniziate a pianificare insieme';
+
+  @override
+  String get chat_togetherAddHint => 'Aggiungi da quando state insieme';
+
+  @override
+  String get chat_togetherOpenHint => 'Il vostro tempo insieme';
+
+  @override
+  String get chat_daysTop => 'giorni';
+
+  @override
+  String get chat_daysBottom => 'insieme';
+
+  @override
+  String get chat_seeAll => 'Vedi tutto';
+
+  @override
+  String get chat_calendar => 'Calendario';
+
+  @override
+  String get chat_loading => 'Caricamento della chat';
+
+  @override
+  String get chat_linkOpenFailed => 'Impossibile aprire quel link.';
+
+  @override
+  String chat_todayAtTime(String time) {
+    return 'Oggi alle $time';
+  }
+
+  @override
+  String get chat_reply => 'Rispondi';
+
+  @override
+  String get chat_copy => 'Copia';
+
+  @override
+  String get chat_copyLink => 'Copia il link';
+
+  @override
+  String get chat_unstar => 'Rimuovi dai preferiti';
+
+  @override
+  String get chat_star => 'Aggiungi ai preferiti';
+
+  @override
+  String get chat_unpin => 'Non fissare più';
+
+  @override
+  String get chat_pin => 'Fissa';
+
+  @override
+  String get chat_info => 'Info';
+
+  @override
+  String get chat_jarRemove => 'Rimuovi dal mio barattolo';
+
+  @override
+  String get chat_jarSave => 'Salva nel mio barattolo';
+
+  @override
+  String get chat_edit => 'Modifica';
+
+  @override
+  String chat_importDateRange(String from, String to) {
+    return 'dal $from al $to';
+  }
+
+  @override
+  String chat_photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto',
+      one: '1 foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_mediaPhotosAndVideos(int photos, int videos) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos foto',
+      one: '1 foto',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      videos,
+      locale: localeName,
+      other: '$videos video',
+      one: '1 video',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String chat_mediaGroupLabel(String summary, int index, int total) {
+    return '$summary. Elemento $index di $total. Scorri in orizzontale per sfogliare. Tocca due volte per aprire.';
+  }
+
+  @override
+  String get chat_dateToday => 'Oggi';
+
+  @override
+  String get chat_dateYesterday => 'Ieri';
+
+  @override
+  String get chat_seasonNewYear => 'Capodanno';
+
+  @override
+  String get chat_seasonValentines => 'San Valentino';
+
+  @override
+  String get chat_seasonChristmas => 'Natale';
+
+  @override
+  String get chat_seasonEaster => 'Pasqua';
+
+  @override
+  String get chat_seasonRamadan => 'Ramadan';
+
+  @override
+  String get chat_seasonEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get chat_seasonEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get chat_seasonNewYearWhen => 'Dal 31 dicembre al 2 gennaio';
+
+  @override
+  String get chat_seasonValentinesWhen => '14 febbraio';
+
+  @override
+  String get chat_seasonChristmasWhen => 'Dal 24 al 26 dicembre';
+
+  @override
+  String get chat_seasonEasterWhen => 'Dal Venerdì Santo al Lunedì dell\'Angelo';
+
+  @override
+  String get chat_seasonRamadanWhen => 'Tutto il mese';
+
+  @override
+  String get chat_seasonEidAlFitrWhen => 'I 3 giorni dopo il Ramadan';
+
+  @override
+  String get chat_seasonEidAlAdhaWhen => 'I 4 giorni dell\'Eid';
+
+  @override
+  String get chat_seasonsPhotoNote => 'Stai usando la tua foto. Nel giorno la ghirlanda, il saluto e il momento arrivano comunque; il motivo del giorno compare quando attivi Mostra il motivo per la tua foto.';
+
+  @override
+  String get chat_seasonsFooter => 'Solo tu vedi le tue scelte. Restano su questo telefono. Ramadan ed Eid seguono il calendario Umm al-Qura, quindi possono differire di un giorno dall\'avvistamento della luna nel tuo paese.';
+
+  @override
+  String get chat_previewAnniversary => 'Anteprima dell\'anniversario';
+
+  @override
+  String get chat_previewAnniversaryGreeting => 'Buon anniversario 💛';
+
+  @override
+  String get chat_previewMilestone => 'Anteprima della ricorrenza';
+
+  @override
+  String get chat_previewMilestoneGreeting => 'Giorno 1.000 insieme 💛';
+
+  @override
+  String get chat_previewBirthday => 'Anteprima del compleanno';
+
+  @override
+  String get chat_previewBirthdayGreeting => 'Compleanno di Ama 🎂';
+
+  @override
+  String get chat_seasonsAnniversary => 'Anniversario e traguardi';
+
+  @override
+  String get chat_seasonsAnniversarySubtitle => 'Il vostro anniversario, i compleanni che hai salvato, il giorno 90, i 6 mesi, il giorno 500, poi ogni 1.000 giorni';
+
+  @override
+  String get chat_preview => 'Anteprima';
+
+  @override
+  String chat_videoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count video',
+      one: '1 video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_overLimitPaste(String limit) {
+    return 'Era troppo lungo per incollarlo per intero. Abbiamo tenuto ciò che rientra nel limite di $limit caratteri.';
+  }
+
+  @override
+  String chat_messageTooLong(String limit) {
+    return 'Quel messaggio è troppo lungo. Il limite è di $limit caratteri. Accorcialo un po\' e riprova.';
+  }
+
+  @override
+  String chat_unreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messaggi non letti',
+      one: '1 messaggio non letto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_jumpToNewestCount(int count) {
+    return 'Vai al più recente, $count nuovi';
+  }
+
+  @override
+  String get chat_jumpToNewest => 'Vai al messaggio più recente';
+
+  @override
+  String chat_reactionMine(String emoji) {
+    return 'La tua reazione $emoji';
+  }
+
+  @override
+  String chat_reactionPartner(String emoji) {
+    return 'Reazione del partner $emoji';
+  }
+
+  @override
+  String get chat_statusQueued => 'In coda';
+
+  @override
+  String get chat_statusSending => 'Invio';
+
+  @override
+  String get chat_statusFailed => 'Non riuscito';
+
+  @override
+  String chat_messageStatus(String status) {
+    return 'Stato del messaggio: $status';
+  }
+
+  @override
+  String get chat_streakPlay => 'Riproduci';
+
+  @override
+  String chat_streakPlayCount(int count) {
+    return 'Riproduci ${count}x';
+  }
+
+  @override
+  String get chat_videoCancelling => 'Annullamento…';
+
+  @override
+  String get chat_videoPrepareHint => 'Con le clip più lunghe può volerci un momento.';
+
+  @override
+  String chat_voiceSpokenPosition(String position, String total) {
+    return '$position di $total';
+  }
+
+  @override
+  String chat_voiceSpokenSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count secondi',
+      one: '1 secondo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_voiceSpokenMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_voiceSpokenMinutesSeconds(int minutes, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minuti',
+      one: '1 minuto',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondi',
+      one: '1 secondo',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String chat_voiceSpeed(String speed) {
+    return 'Velocità di riproduzione $speed';
+  }
+
+  @override
+  String get chat_storyGone => 'La storia non è più disponibile';
+
+  @override
+  String get chat_importedFromWhatsApp => 'Importato da WhatsApp';
+
+  @override
+  String get chat_originalDeleted => 'Messaggio originale eliminato';
+
+  @override
+  String get chat_reactionsSearch => 'Cerca reazioni';
+
+  @override
+  String get chat_reactionsNone => 'Nessuna reazione trovata';
+
+  @override
+  String get chat_back => 'Indietro';
+
+  @override
+  String get chat_noticedNoteLabel => 'Una nota «Ho notato»';
+
+  @override
+  String get chat_winLabel => 'Una vittoria';
+
+  @override
+  String get chat_videoExpired => 'Video scaduto';
+
+  @override
+  String get chat_unsupportedMessage => 'Messaggio non supportato';
+
+  @override
+  String get chat_editedOpensHistory => 'Modificato. Mostra la cronologia delle modifiche';
+
+  @override
+  String get chat_moveUp => 'Sposta su';
+
+  @override
+  String get chat_moveDown => 'Sposta giù';
+
+  @override
+  String get chat_cancelReply => 'Annulla la risposta';
+
+  @override
+  String get chat_streakNotSentLabel => 'Streak non inviata';
+
+  @override
+  String get chat_notSentRetry => 'Non inviato. Tocca per riprovare';
+
+  @override
+  String get chat_notSent => 'Non inviata';
+
+  @override
+  String get chat_streakExpired => 'Streak scaduta';
+
+  @override
+  String get chat_streakLockHint => 'Scorri verso l\'alto per registrare senza tenere premuto';
+
+  @override
+  String get chat_videoPlayRetry => 'Impossibile riprodurre il video. Tocca per riprovare.';
+
+  @override
+  String get chat_videoPreparing => 'Preparazione del video';
+
+  @override
+  String get chat_voicePlayFailed => 'Impossibile riprodurre quel messaggio vocale';
+
+  @override
+  String get chat_voiceLoading => 'Caricamento del messaggio vocale';
+
+  @override
+  String get chat_voicePause => 'Metti in pausa il messaggio vocale';
+
+  @override
+  String get chat_voicePlay => 'Riproduci il messaggio vocale';
+
+  @override
+  String get chat_voicePosition => 'Posizione del messaggio vocale';
+
+  @override
+  String get chat_recordReleaseCancelLabel => 'Rilascia per annullare la registrazione';
+
+  @override
+  String chat_recordingSeconds(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondi',
+      one: '1 secondo',
+    );
+    return 'Registrazione del messaggio vocale, $_temp0';
+  }
+
+  @override
+  String get chat_recordDelete => 'Elimina la registrazione';
+
+  @override
+  String get chat_recordReleaseCancel => 'Rilascia per annullare';
+
+  @override
+  String get chat_recordSlideCancel => 'scorri per annullare';
+
+  @override
+  String get chat_recordResume => 'Riprendi la registrazione';
+
+  @override
+  String get chat_recordPause => 'Metti in pausa la registrazione';
+
+  @override
+  String get chat_recordSend => 'Invia il messaggio vocale';
+
+  @override
+  String get chat_editHistoryCurrent => 'Attuale';
+
+  @override
+  String get chat_homeJournals => 'Diari';
+
+  @override
+  String get chat_homeTogether => 'Insieme';
+
+  @override
+  String get chat_close => 'Chiudi';
+
+  @override
+  String get chat_loadingLabel => 'Caricamento';
+
+  @override
+  String get chat_fileOpening => 'Apertura';
+
+  @override
+  String get chat_share => 'Condividi';
+
+  @override
+  String get chat_starred => 'Tra i preferiti';
+
+  @override
+  String get chat_remove => 'Rimuovi';
+
+  @override
+  String get chat_previewNone => 'Ancora nessun messaggio';
+
+  @override
+  String chat_previewPlanNamed(String name) {
+    return 'Piano: $name';
+  }
+
+  @override
+  String get chat_previewDocument => 'Documento';
+
+  @override
+  String chat_previewDocumentNamed(String name) {
+    return 'Documento: $name';
+  }
+
+  @override
+  String get chat_previewAskedMine => 'Hai chiesto dove si trova';
+
+  @override
+  String get chat_previewAskedTheirs => 'Ti ha chiesto dove sei';
+
+  @override
+  String get chat_previewPhoto => 'Foto';
+
+  @override
+  String get chat_previewVideo => 'Video';
+
+  @override
+  String get chat_previewVoice => 'Messaggio vocale';
+
+  @override
+  String get chat_previewStreak => 'Streak';
+
+  @override
+  String get chat_previewGame => 'Gioco';
+
+  @override
+  String get chat_previewLocation => 'Posizione';
+
+  @override
+  String get chat_previewLiveLocation => 'Posizione in tempo reale';
+
+  @override
+  String get chat_previewWin => 'Vittoria';
+
+  @override
+  String chat_previewWithCaption(String label, String caption) {
+    return '$label: $caption';
+  }
+
+  @override
+  String get chat_seenReceiptsTitle => 'Mostra quando abbiamo visto qualcosa';
+
+  @override
+  String get chat_seenReceiptsAsk1Line => 'Le conferme di lettura all\'inizio sono disattivate. Attivatele insieme quando volete.';
+
+  @override
+  String get chat_seenReceiptsFailure => 'Impossibile aggiornare questa impostazione. Riprova.';
+
+  @override
+  String get chat_seenReceiptsOn => 'Attive per entrambi. Le spunte di lettura e i segni di visualizzazione delle storie sono visibili. Ognuno di voi due può disattivarle.';
+
+  @override
+  String get chat_seenReceiptsMineOn => 'Si attivano quando le avrete attivate entrambi.';
+
+  @override
+  String get chat_seenReceiptsOff => 'Disattivate. Le spunte di lettura e i segni di visualizzazione delle storie restano nascosti per entrambi. Attivatele insieme quando volete.';
+
+  @override
+  String get chat_archivedReason => 'Questa conversazione è stata archiviata e non è più disponibile.';
+
+  @override
+  String get chat_readOnlyReason => 'Questa chat di coppia è in sola lettura.';
+
+  @override
+  String get chat_jarOpensHint => 'Apre il barattolo';
+
+  @override
+  String get chat_couplesTitle => 'Couples';
+
+  @override
+  String get chat_streakSending => 'Invio…';
+
+  @override
+  String get chat_streakOpened => 'Aperta';
+
+  @override
+  String chat_secondsShort(int count) {
+    return '$count s';
+  }
+
+  @override
+  String get chat_fileFallbackName => 'File';
+
+  @override
+  String get chat_greetingNewYear => 'Buon anno nuovo';
+
+  @override
+  String get chat_greetingValentines => 'Buon San Valentino';
+
+  @override
+  String get chat_greetingChristmas => 'Buon Natale';
+
+  @override
+  String get chat_greetingEaster => 'Buona Pasqua';
+
+  @override
+  String get chat_greetingRamadan => 'Ramadan Mubarak';
+
+  @override
+  String get chat_greetingEid => 'Eid Mubarak';
+
+  @override
+  String get chat_greetingAnniversary => 'Buon anniversario 💛';
+
+  @override
+  String get chat_greetingSixMonths => '6 mesi insieme 💛';
+
+  @override
+  String chat_greetingDayCount(int days) {
+    final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String daysString = daysNumberFormat.format(days);
+
+    return 'Giorno $daysString insieme 💛';
+  }
+
+  @override
+  String chat_greetingBirthday(String title) {
+    return '$title 🎂';
+  }
+
+  @override
+  String get chat_errOffline => 'Sembra che tu sia offline. Il messaggio verrà inviato quando ti riconnetti.';
+
+  @override
+  String get chat_errNoAccess => 'Non hai più accesso a questa conversazione.';
+
+  @override
+  String get chat_errArchived => 'Questa conversazione è stata archiviata.';
+
+  @override
+  String get chat_errPayloadInvalid => 'Impossibile inviare questo messaggio.';
+
+  @override
+  String get chat_errVoiceTooLong => 'Quel messaggio vocale è troppo lungo per essere inviato.';
+
+  @override
+  String get chat_errVideoTooLarge => 'Quel video è troppo grande per essere inviato: prova con una clip più breve.';
+
+  @override
+  String get chat_errFileTooLarge => 'Quel file supera i 25 MB, quindi non può essere inviato.';
+
+  @override
+  String get chat_errPhotoTooLarge => 'Quella foto è troppo grande per essere inviata.';
+
+  @override
+  String get chat_errVoiceFailed => 'Impossibile inviare quel messaggio vocale. Prova a registrarlo di nuovo.';
+
+  @override
+  String get chat_errVideoFailed => 'Impossibile inviare quel video. Provane un altro.';
+
+  @override
+  String get chat_errFileFailed => 'Impossibile inviare quel file. Provane un altro.';
+
+  @override
+  String get chat_errImageFailed => 'Impossibile inviare quell\'immagine. Provane un\'altra.';
+
+  @override
+  String get chat_errRateLimited => 'Stai inviando troppo in fretta. Aspetta un momento e riprova.';
+
+  @override
+  String get chat_errUnavailable => 'La chat è temporaneamente non disponibile. Riprova tra poco.';
+
+  @override
+  String get chat_errNotSent => 'Messaggio non inviato. Tocca per riprovare.';
+
+  @override
+  String get chat_errLoadOffline => 'Sembra che tu sia offline. I tuoi messaggi si aggiorneranno quando ti riconnetti.';
+
+  @override
+  String get chat_errLoadFailed => 'Impossibile caricare i tuoi messaggi in questo momento. Riprova tra un momento.';
+
+  @override
+  String get chat_errConversationGone => 'Questa conversazione non è più disponibile.';
+
+  @override
+  String get chat_errConversationGoneAccount => 'Questa conversazione non è più disponibile per questo account.';
+
+  @override
+  String get chat_errImageGone => 'Quell\'immagine non è più disponibile.';
+
+  @override
+  String get chat_errVoiceGone => 'Quel messaggio vocale non è più disponibile.';
+
+  @override
+  String get chat_errFileGone => 'Quel file non è più disponibile.';
+
+  @override
+  String get chat_errStreakGone => 'Quella streak non è più disponibile.';
+
+  @override
+  String get chat_errVideoGone => 'Quel video non è più disponibile.';
+
+  @override
+  String get chat_errVideoTooLongSend => 'Quel video è troppo lungo per essere inviato.';
+
+  @override
+  String get chat_errImageType => 'Questo tipo di file non è supportato. Scegli un\'immagine JPG, PNG o WebP.';
+
+  @override
+  String get chat_errImageTooLarge => 'Quell\'immagine è troppo grande per essere inviata. Provane una più piccola.';
+
+  @override
+  String get chat_errImageUnreadable => 'Impossibile leggere quell\'immagine. Provane un\'altra.';
+
+  @override
+  String get chat_errVideoType => 'Questo tipo di file non è supportato. Scegli un video MP4 o MOV.';
+
+  @override
+  String get chat_errVideoOver500 => 'Quel video supera i 500 MB. Accorcialo o comprimilo prima di inviarlo.';
+
+  @override
+  String get chat_errVideoCompress => 'Non siamo riusciti a comprimere quel video abbastanza da poterlo inviare. Prova ad accorciarlo.';
+
+  @override
+  String get chat_errVideoOver3Min => 'Quel video è troppo lungo. Accorcialo a 3 minuti o meno.';
+
+  @override
+  String get chat_errClipTooShort => 'Quella clip è troppo corta per essere inviata.';
+
+  @override
+  String get chat_errVideoUnreadable => 'Impossibile leggere quel video. Provane un altro.';
+
+  @override
+  String get chat_errVideoPrepare => 'Impossibile preparare quel video. Riprova.';
+
+  @override
+  String get chat_errMediaPrepare => 'Impossibile preparare quel contenuto. Prova a sceglierlo di nuovo.';
+
+  @override
+  String get chat_errUnsentOne => 'Il tuo messaggio non inviato non può essere consegnato: questa chat ora è in sola lettura. Puoi rimuoverlo.';
+
+  @override
+  String chat_errUnsentMany(int count) {
+    return 'I tuoi $count messaggi non inviati non possono essere consegnati: questa chat ora è in sola lettura. Puoi rimuoverli.';
+  }
+
+  @override
+  String get chat_fileUnsupported => 'Qui non si può inviare questo tipo di file. Puoi inviare file PDF, Word, Excel, PowerPoint, di testo e CSV.';
+
+  @override
+  String get chat_fileTooLarge => 'Quel file supera i 25 MB, quindi non può essere inviato qui.';
+
+  @override
+  String get chat_fileUnreadable => 'Impossibile aprire quel file. Provane un altro.';
+
+  @override
+  String get chat_fileLeftOutOne => 'Impossibile inviare uno dei documenti, quindi è stato escluso. Puoi inviare file PDF, Word, Excel, PowerPoint, di testo e CSV fino a 25 MB.';
+
+  @override
+  String chat_fileLeftOutMany(int count) {
+    return 'Impossibile inviare $count dei documenti, quindi sono stati esclusi. Puoi inviare file PDF, Word, Excel, PowerPoint, di testo e CSV fino a 25 MB.';
+  }
+
+  @override
+  String get chat_importErrEmptyOrLarge => 'Questa esportazione è vuota o supera la dimensione di file consentita.';
+
+  @override
+  String get chat_importErrFileType => 'Scegli un\'esportazione di WhatsApp in formato .txt o .zip, senza media.';
+
+  @override
+  String get chat_importErrParticipants => 'Questa esportazione contiene più di due nomi di partecipanti.';
+
+  @override
+  String get chat_importErrTooManyMessages => 'Questa esportazione contiene più messaggi di quanti se ne possano importare in sicurezza.';
+
+  @override
+  String get chat_importErrNotTwoPerson => 'Non siamo riusciti a leggerla come un\'esportazione di WhatsApp tra due persone.';
+
+  @override
+  String get chat_importErrArchiveText => 'L\'archivio di WhatsApp deve contenere esattamente un\'esportazione di testo.';
+
+  @override
+  String get chat_importErrTextTooLarge => 'L\'esportazione di testo è troppo grande.';
+
+  @override
+  String get chat_importErrDate => 'Non siamo riusciti a leggere una delle date in questa esportazione di WhatsApp.';
+
+  @override
+  String get chat_nameEnter => 'Inserisci un nome per la vostra chat.';
+
+  @override
+  String get chat_nameTooLong => 'Usa meno di 30 caratteri.';
+
+  @override
+  String get chat_you => 'Tu';
+
+  @override
+  String get chat_streakExpiredShort => 'Scaduta';
+
+  @override
+  String get core_signInRequired => 'Accedi per eseguire questa azione';
+
+  @override
+  String get core_oneMoment => 'Un attimo…';
+
+  @override
+  String get core_errorShowDetails => 'Mostra i dettagli';
+
+  @override
+  String get core_errorHideDetails => 'Nascondi i dettagli';
+
+  @override
+  String get core_errorCustomTitle => 'Errore';
+
+  @override
+  String get core_errorCustomSubtitle => 'Si è verificato un errore.';
+
+  @override
+  String get core_messageActions => 'Azioni sul messaggio';
+
+  @override
+  String get core_moreReactions => 'Altre reazioni';
+
+  @override
+  String core_itemPosition(int position, int total) {
+    return '$position di $total';
+  }
+
+  @override
+  String get core_photoChooseFromLibrary => 'Scegli dalla libreria';
+
+  @override
+  String get core_photoRecordVideo => 'Registra un video';
+
+  @override
+  String get core_photoTakePhoto => 'Scatta una foto';
+
+  @override
+  String get core_pollChangeVoteTitle => 'Cambiare il tuo voto?';
+
+  @override
+  String core_pollChangeVoteMessage(String option) {
+    return 'Cambiare il tuo voto in \"$option\"?';
+  }
+
+  @override
+  String get core_pollChangeVoteConfirm => 'Cambia voto';
+
+  @override
+  String get core_pollVoteRestricted => 'Al tuo account è temporaneamente vietato votare.';
+
+  @override
+  String get core_pollVerifyPhone => 'Verifica il tuo numero di telefono per votare nei sondaggi.';
+
+  @override
+  String get core_pollVoteFailed => 'Non è stato possibile registrare il tuo voto. Riprova.';
+
+  @override
+  String core_pollVotesSummary(String votes) {
+    return '$votes · Tocca la tua scelta per annullarla';
+  }
+
+  @override
+  String get core_pollVoteToSee => 'Vota per vedere i risultati';
+
+  @override
+  String get core_pollResults => 'Risultati';
+
+  @override
+  String core_pollVoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voti',
+      one: '1 voto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get core_pollComposerTitle => 'Sondaggio';
+
+  @override
+  String get core_pollComposerNote => 'Le opzioni non si possono modificare dopo la pubblicazione.';
+
+  @override
+  String get core_pollRemove => 'Rimuovi';
+
+  @override
+  String core_pollOptionHint(int number) {
+    return 'Opzione $number';
+  }
+
+  @override
+  String core_pollRemoveOption(int number) {
+    return 'Rimuovi l\'opzione $number';
+  }
+
+  @override
+  String get core_pollAddOption => 'Aggiungi opzione';
+
+  @override
+  String get core_searchAndFilterHint => 'Cerca e filtra...';
+
+  @override
+  String get core_tagPickerNote => 'I tag aiutano a trovare post sullo stesso argomento. Scegli quelli che calzano meglio.';
+
+  @override
+  String get core_moderationProfileUnavailableTitle => 'Profilo non disponibile';
+
+  @override
+  String get core_moderationProfileUnavailableMessage => 'Questa persona ti ha bloccato oppure è stata bloccata.';
+
+  @override
+  String get core_moderationContentUnavailableTitle => 'Contenuto non disponibile';
+
+  @override
+  String get core_moderationContentUnavailableMessage => 'Questo contenuto non è più disponibile.';
+
+  @override
+  String get core_moderationChatUnavailableTitle => 'Chat non disponibile';
+
+  @override
+  String get core_moderationChatUnavailableMessage => 'Al momento non puoi chattare con questa persona.';
+
+  @override
+  String get core_moderationUnavailableTitle => 'Non disponibile';
+
+  @override
+  String get core_moderationUnavailableMessage => 'Questo contenuto non è disponibile.';
+
+  @override
+  String get core_next => 'Avanti';
+
+  @override
+  String get core_dismiss => 'Chiudi';
+
+  @override
+  String get core_loading => 'Caricamento...';
+
+  @override
+  String get core_chartTarget => 'Obiettivo';
+
+  @override
+  String get core_chartOther => 'Altro';
+
+  @override
+  String get core_notifMarkAllRead => 'Segna tutto come letto';
+
+  @override
+  String get core_notifInboxEmptyTitle => 'Ancora nessuna notifica';
+
+  @override
+  String get core_notifInboxEmptyMessage => 'Ti avviseremo quando arriva qualcosa';
+
+  @override
+  String get core_notifSaveFailed => 'Non è stato possibile salvare. Riprova.';
+
+  @override
+  String get core_notifLoadFailedTitle => 'Non è stato possibile caricare le tue impostazioni delle notifiche';
+
+  @override
+  String get core_notifLoadFailedMessage => 'Controlla la connessione e riprova.';
+
+  @override
+  String get core_notifThisPhone => 'Questo telefono';
+
+  @override
+  String get core_notifPhoneOn => 'Le notifiche sono attive';
+
+  @override
+  String get core_notifPhoneOff => 'Le notifiche sono disattivate';
+
+  @override
+  String get core_notifPhoneOnHint => 'Tocca per cambiarlo nelle impostazioni del telefono.';
+
+  @override
+  String get core_notifPhoneOffHint => 'Su questo telefono Attune non può avvisarti di nulla.';
+
+  @override
+  String get core_notifTurnOn => 'Attiva';
+
+  @override
+  String get core_notifChatTitle => 'Notifiche della chat';
+
+  @override
+  String get core_notifChatSubtitle => 'Messaggi e reazioni del tuo partner, e avvisi di sicurezza sulla tua chat.';
+
+  @override
+  String get core_notifPreviewsTitle => 'Mostra l\'anteprima dei messaggi';
+
+  @override
+  String get core_notifPreviewsSubtitle => 'Se è disattivata, la notifica dice solo che c\'è un nuovo messaggio.';
+
+  @override
+  String get core_contactNameMissing => 'Aggiungi un nome per questo contatto.';
+
+  @override
+  String core_contactNameTooLong(int max) {
+    return 'Un nome può contenere fino a $max caratteri.';
+  }
+
+  @override
+  String get core_contactNameBadChar => 'Il nome contiene un carattere che non può essere salvato.';
+
+  @override
+  String core_contactRoleTooLong(int max) {
+    return 'Un ruolo può contenere fino a $max caratteri.';
+  }
+
+  @override
+  String get core_contactRoleBadChar => 'Il ruolo contiene un carattere che non può essere salvato.';
+
+  @override
+  String get core_contactPhoneInvalid => 'Per un numero di telefono usa solo cifre, spazi e + ( ) . -';
+
+  @override
+  String get core_contactEmailInvalid => 'Non sembra un indirizzo email.';
+
+  @override
+  String get core_contactCallFailed => 'Da questo telefono non si possono fare chiamate.';
+
+  @override
+  String get core_contactTextFailed => 'Da questo telefono non si possono inviare SMS.';
+
+  @override
+  String get core_contactWhatsAppFailed => 'Non è stato possibile aprire WhatsApp.';
+
+  @override
+  String get core_contactEmailFailed => 'Non è stato possibile aprire nessuna app di posta.';
+
+  @override
+  String get core_contactNumberCopied => 'Il numero è stato copiato.';
+
+  @override
+  String get core_contactEmailCopied => 'L\'indirizzo email è stato copiato.';
+
+  @override
+  String get core_contactSaveFailed => 'Non è stato possibile preparare il contatto per il salvataggio. Riprova.';
+
+  @override
+  String get core_contactSheetTitle => 'Contatto';
+
+  @override
+  String core_contactCallTooltip(String number) {
+    return 'Chiama $number';
+  }
+
+  @override
+  String core_contactTextTooltip(String number) {
+    return 'Invia un SMS a $number';
+  }
+
+  @override
+  String core_contactWhatsAppTooltip(String number) {
+    return 'Scrivi a $number su WhatsApp';
+  }
+
+  @override
+  String core_contactCopyTooltip(String value) {
+    return 'Copia $value';
+  }
+
+  @override
+  String core_contactEmailTooltip(String address) {
+    return 'Scrivi un\'email a $address';
+  }
+
+  @override
+  String get core_contactSaveToPhone => 'Salva nei miei contatti';
+
+  @override
+  String get core_contactFormAddTitle => 'Aggiungi un contatto';
+
+  @override
+  String get core_contactFormPick => 'Scegli dai miei contatti';
+
+  @override
+  String get core_contactFormPickNote => 'Attune vede solo la persona che scegli, e prima di salvare puoi cambiare tutto.';
+
+  @override
+  String get core_contactFormWhoTitle => 'Chi';
+
+  @override
+  String get core_contactFormWhoHint => 'Aggiungi il nome con cui conosci questa persona e che cosa fa per te, se ti aiuta.';
+
+  @override
+  String get core_contactFormNameLabel => 'Nome';
+
+  @override
+  String get core_contactFormNameExample => 'Kofi Mensah';
+
+  @override
+  String get core_contactFormRoleLabel => 'Che cosa fa (facoltativo)';
+
+  @override
+  String get core_contactFormRoleExample => 'Catering, babysitter, l\'hotel…';
+
+  @override
+  String get core_contactFormPhonesTitle => 'Numeri di telefono';
+
+  @override
+  String core_contactFormPhonesHint(int max) {
+    return 'Aggiungi fino a $max numeri, con il prefisso internazionale se la persona è all\'estero.';
+  }
+
+  @override
+  String get core_contactFormReachHint => 'Aggiungi almeno un numero di telefono o un indirizzo email per poterla contattare.';
+
+  @override
+  String get core_contactFormPhoneLabel => 'Numero di telefono';
+
+  @override
+  String core_contactFormPhoneLabelN(int number) {
+    return 'Numero di telefono $number';
+  }
+
+  @override
+  String get core_contactFormRemovePhone => 'Rimuovi questo numero di telefono';
+
+  @override
+  String get core_contactFormAddPhone => 'Aggiungi un altro numero';
+
+  @override
+  String get core_contactFormEmailsTitle => 'Indirizzi email';
+
+  @override
+  String core_contactFormEmailsHint(int max) {
+    return 'Aggiungi fino a $max indirizzi email.';
+  }
+
+  @override
+  String get core_contactFormEmailLabel => 'Indirizzo email';
+
+  @override
+  String core_contactFormEmailLabelN(int number) {
+    return 'Indirizzo email $number';
+  }
+
+  @override
+  String get core_contactFormRemoveEmail => 'Rimuovi questo indirizzo email';
+
+  @override
+  String get core_contactFormAddEmail => 'Aggiungi un altro indirizzo email';
+
+  @override
+  String get core_searchNeedsConnection => 'La ricerca richiede una connessione.';
+
+  @override
+  String get core_searchNoMatches => 'Prova con un\'altra parola.';
+
+  @override
+  String get core_searchShowMore => 'Mostra altro';
+
+  @override
+  String get core_searching => 'Ricerca in corso';
+
+  @override
+  String core_introWelcome(String feature) {
+    return 'Ti diamo il benvenuto\nin $feature';
+  }
+
+  @override
+  String get app_personalJournalBrief => 'Il tuo diario è privato: il tuo partner non vede mai ciò che scrivi. Scrivi quando vuoi, tanto o poco quanto ti pare. Non ci sono serie da mantenere.';
+
+  @override
+  String get app_personalJournalOpen => 'Apri il mio diario';
+
+  @override
+  String get app_couplesJournalBrief => 'Un diario che vedete entrambi, per i vostri piani, appuntamenti e soldi. Ognuno di voi può aggiungere o cambiare qualsiasi cosa, e vedete entrambi ogni modifica. Per i pensieri solo tuoi, usa il tuo diario personale.';
+
+  @override
+  String get app_couplesJournalOpen => 'Apri il nostro diario';
+
+  @override
+  String get core_tagsTitle => 'Tag';
+
+  @override
+  String get manual_aboutAttuneTitle => 'Su Attune';
+
+  @override
+  String get manual_aboutAttuneSubtitle => 'Perché l\'abbiamo creata e cosa non faremo mai';
+
+  @override
+  String get manual_aboutTheBetTitle => 'L\'idea alla base di Attune';
+
+  @override
+  String get manual_aboutTheBetSubtitle => 'La vostra conversazione, trasformata in comprensione sincera';
+
+  @override
+  String get manual_aboutPatternBlindnessTitle => 'Quasi tutti ripetono gli stessi schemi, e non perché ci sia qualcosa che non va';
+
+  @override
+  String get manual_aboutPatternBlindnessContent => 'Nessuno ha uno sguardo oggettivo sulla propria relazione. La memoria trattiene i momenti peggiori, non le volte in cui le cose sono state riparate bene. I consigli sono generici: non parlano mai davvero di te. E un sostegno vero spesso costa, è difficile da trovare o è qualcosa che si fa fatica ad ammettere di avere bisogno.';
+
+  @override
+  String get manual_aboutTheBetItselfTitle => 'La nostra scommessa';
+
+  @override
+  String get manual_aboutTheBetItselfContent => 'La materia prima per conoscersi davvero esiste già: è la conversazione che tu e il tuo partner avete già. Attune la legge in silenzio, senza mai interrompere né giudicare, e col tempo fa emergere ciò che nessun amico e nessun quiz potrebbe mai: i tuoi schemi, con le tue parole.';
+
+  @override
+  String get manual_aboutBeyondCouplesTitle => 'Non finisce quando finisce una relazione';
+
+  @override
+  String get manual_aboutBeyondCouplesSubtitle => 'Per chi è single, per guarire e per ricominciare';
+
+  @override
+  String get manual_aboutLifecycleTitle => 'Una compagnia lungo tutto il percorso';
+
+  @override
+  String get manual_aboutLifecycleContent => 'Le relazioni finiscono, e per questo Attune non si ferma lì. Un percorso di guarigione privato ti aiuta a dare un senso a una fine, coi tuoi tempi. E quando sei davvero pronto o pronta (mai di fretta, mai per solitudine), la modalità Incontri può presentarti poche persone, in base a ciò che entrambe dichiarate di volere: non una foto, non uno swipe.';
+
+  @override
+  String get manual_aboutHelpScarceContent => 'Attune non è una terapia e non dice mai di esserlo. Ma dove un sostegno vero è davvero difficile da raggiungere, una comprensione sincera e curata con attenzione può comunque fare una differenza reale.';
+
+  @override
+  String get manual_aboutNeverDoTitle => 'Cosa Attune non farà mai';
+
+  @override
+  String get manual_aboutNeverDoSubtitle => 'Non sono promesse che possiamo ritirare in silenzio';
+
+  @override
+  String get manual_aboutNeverListBullet1 => 'Niente streak, badge o classifiche: mai, sotto nessun nome.';
+
+  @override
+  String get manual_aboutNeverListBullet2 => 'Niente notifiche pensate per farti tornare a tutti i costi.';
+
+  @override
+  String get manual_aboutNeverListBullet3 => 'Niente punteggi che ti mettano in classifica rispetto al tuo partner.';
+
+  @override
+  String get manual_aboutNeverListBullet4 => 'Niente swipe, code di «ti ha messo mi piace» o tattiche che mettono fretta negli incontri.';
+
+  @override
+  String get manual_aboutNeverListBullet5 => 'Niente vendita dei tuoi dati e mai nessun addestramento di modelli di IA sulle tue conversazioni private.';
+
+  @override
+  String get manual_aboutNeverListBullet6 => 'Mai dirti cosa decidere sulla tua relazione.';
+
+  @override
+  String get manual_aboutArchitectureNotMarketingContent => 'Queste regole non sono solo una politica: molte sono integrate direttamente nel modo in cui l\'app è progettata, così non possono cambiare di nascosto più avanti solo perché farlo converrebbe di più.';
+
+  @override
+  String get manual_aboutSoulTitle => 'L\'unica cosa da ricordare';
+
+  @override
+  String get manual_aboutSoulLineContent => 'Attune è pensata per valere la pena di tornarci, non per rendere doloroso andarsene.';
+
+  @override
+  String get manual_faqAboutTherapyQuestion => 'Attune sostituisce la terapia?';
+
+  @override
+  String get manual_faqAboutTherapyAnswer => 'No. Attune non è una terapia, un trattamento né un servizio clinico, e non dice mai di esserlo. È uno strumento per conoscersi e riflettere: quando ti serve un sostegno professionale vero, ti indicheremo sempre quella strada invece di far finta di sostituirla.';
+
+  @override
+  String get manual_faqAboutDataSoldQuestion => 'I miei dati vengono venduti o usati per addestrare modelli di IA?';
+
+  @override
+  String get manual_faqAboutDataSoldAnswer => 'No, mai. È una regola permanente, non una politica che potrebbe cambiare: le tue conversazioni private non vengono mai vendute e non vengono mai usate per addestrare modelli di IA.';
+
+  @override
+  String get manual_faqAboutGamificationQuestion => 'Perché Attune non ha streak o badge come altre app?';
+
+  @override
+  String get manual_faqAboutGamificationAnswer => 'È una scelta voluta, non una dimenticanza. Attune è fatta per valere la pena di tornarci per ciò che è, mai per farti sentire in colpa o in ansia se salti un giorno.';
+
+  @override
+  String get manual_faqAboutTellDecideQuestion => 'Attune mi dirà mai cosa fare riguardo alla mia relazione?';
+
+  @override
+  String get manual_faqAboutTellDecideAnswer => 'No. Attune può condividere osservazioni sincere e documentate, ma non ti dice mai se restare, se lasciare o cosa decidere sulla tua relazione. Questo spetta sempre a te.';
+
+  @override
+  String get manual_faqAboutDeleteAccountQuestion => 'Cosa succede ai miei dati se elimino il mio account?';
+
+  @override
+  String get manual_faqAboutDeleteAccountAnswer => 'Il tuo account, i messaggi, le foto, le risposte ai quiz, il diario, Guarigione e le intuizioni vengono eliminati, e le tue foto vengono rimosse dall\'archiviazione. Se fai parte di uno spazio condiviso, questo si chiude senza avvisare il tuo partner; i tuoi messaggi, le tue foto e le tue risposte ai giochi vengono rimossi da lì. La cronologia condivisa, come Pulse, resta nello spazio finché questo non viene eliminato, 12 mesi dopo la sua chiusura. I registri di sicurezza vengono conservati solo in forma anonimizzata, come richiede la legge.';
+
+  @override
+  String get manual_faqAboutDownloadDataQuestion => 'Posso scaricare i miei dati?';
+
+  @override
+  String get manual_faqAboutDownloadDataAnswer => 'Sì, in qualsiasi momento: Impostazioni → Scarica i miei dati. Ricevi un file con i tuoi messaggi e le foto che hai condiviso, i piani, il calendario, le tue storie, i check-in, il diario e le risposte ai quiz. Dopo la chiusura di uno spazio condiviso puoi comunque scaricarlo per un massimo di 30 giorni. Include le intuizioni e i riepiloghi che Attune ti ha mostrato, ma mai nulla che riguardi la sicurezza, mai gli elementi privati del tuo partner e mai l\'analisi dietro le quinte delle vostre chat. Un download grande arriva in più parti. Resta disponibile per 7 giorni.';
+
+  @override
+  String get manual_aboutUsTitle => 'Su di noi';
+
+  @override
+  String get manual_aboutUsSubtitle => 'Alcune risposte condivise sulla vostra relazione';
+
+  @override
+  String get manual_aboutUsWhatTitle => 'Cos\'è «Su di noi»';
+
+  @override
+  String get manual_aboutUsWhatSubtitle => 'Domande brevi, a cui si può sempre non rispondere';
+
+  @override
+  String get manual_aboutUsQuestionsTitle => 'Le domande';
+
+  @override
+  String get manual_aboutUsQuestionsBullet1 => 'La vostra relazione: ci frequentiamo, fidanzati, sposati o con parole tue.';
+
+  @override
+  String get manual_aboutUsQuestionsBullet2 => 'Quando vi siete messi insieme, come mese e anno, data completa o solo l\'anno.';
+
+  @override
+  String get manual_aboutUsQuestionsBullet3 => 'Se siete sposati, l\'anno della cerimonia (fino a due).';
+
+  @override
+  String get manual_aboutUsQuestionsBullet4 => 'Come vivete e se ci sono figli nella vostra vita insieme.';
+
+  @override
+  String get manual_aboutUsQuestionsBullet5 => 'Se ricordare il vostro anniversario.';
+
+  @override
+  String get manual_aboutUsNeverScoredContent => 'Ognuno di voi due può cambiare queste risposte. Non vengono mai usate per darvi un punteggio o per classificarvi.';
+
+  @override
+  String get manual_aboutUsWhereTitle => 'Dove trovarlo';
+
+  @override
+  String get manual_aboutUsWhereSubtitle => 'Prima e dopo l\'arrivo del tuo partner';
+
+  @override
+  String get manual_aboutUsBeforeTitle => 'Mentre il tuo invito è in attesa';
+
+  @override
+  String get manual_aboutUsBeforeContent => 'Le tue risposte sono una bozza che vedi solo tu. Quando il tuo partner si unisce, le tue risposte diventano il vostro «Su di noi» condiviso.';
+
+  @override
+  String get manual_aboutUsAfterTitle => 'Dopo l\'arrivo del tuo partner';
+
+  @override
+  String get manual_aboutUsAfterContent => 'In Impostazioni, apri La vostra relazione, poi Su di noi. Sotto ogni risposta puoi vedere chi l\'ha cambiata per ultimo e quando.';
+
+  @override
+  String get manual_aboutUsAnniversaryTitle => 'Il vostro anniversario';
+
+  @override
+  String get manual_aboutUsAnniversaryContent => 'Se scegli una data da ricordare, Insieme tiene un promemoria annuale per quella data. Puoi cambiarlo o disattivarlo in Su di noi.';
+
+  @override
+  String get manual_faqAboutUsToldQuestion => 'Il mio partner riceve una notifica quando cambio «Su di noi»?';
+
+  @override
+  String get manual_faqAboutUsToldAnswer => 'No. Non c\'è nessuna notifica e nessun feed. Il tuo partner vede la modifica, con il tuo nome, la prossima volta che apre «Su di noi».';
+
+  @override
+  String get manual_appreciationTitle => '«Ho notato…» e il vostro barattolo';
+
+  @override
+  String get manual_appreciationSubtitle => 'Piccoli ringraziamenti specifici e un posto privato dove conservare quelli che ricevi';
+
+  @override
+  String get manual_appreciationNoteTitle => 'Inviare una nota';
+
+  @override
+  String get manual_appreciationNoteSubtitle => 'Meglio il dettaglio che le frasi generiche';
+
+  @override
+  String get manual_appreciationWhereTitle => 'Dove trovarla';
+
+  @override
+  String get manual_appreciationWhereContent => 'In Chat, tocca il cuore in alto per aprire le Azioni rapide e scegli «Ho notato…». Puoi anche toccare + in Pianificazione → Calendario e scegliere «Ho notato…».';
+
+  @override
+  String get manual_appreciationFormTitle => 'Tu scrivi la parte centrale';
+
+  @override
+  String get manual_appreciationFormContent => 'La nota recita «Ho notato che … Grazie.»: tu completi con ciò che hai notato, per esempio «ti sei ricordato dell\'appuntamento di mamma». Arriva nella tua chat come un normale messaggio, con una piccola foglia.';
+
+  @override
+  String get manual_appreciationThankfulTitle => 'Un altro modo per dirlo';
+
+  @override
+  String get manual_appreciationThankfulContent => 'Se preferisci, attiva la formula «Grato di averti» in Impostazioni. Potrai scegliere anche «Grazie di esserci perché … .». Questa impostazione resta sul tuo telefono.';
+
+  @override
+  String get manual_appreciationTipContent => 'Indica una sola cosa piccola e vera. «Hai reso facile la mattina» arriva molto meglio di «Sei il migliore».';
+
+  @override
+  String get manual_appreciationJarTitle => 'Il tuo barattolo dei ringraziamenti';
+
+  @override
+  String get manual_appreciationJarSubtitle => 'Le note che hai scelto di tenere';
+
+  @override
+  String get manual_appreciationJarSaveTitle => 'Tieni quelle che contano';
+
+  @override
+  String get manual_appreciationJarSaveContent => 'Tieni premuta una nota che hai ricevuto e scegli «Salva nel mio barattolo». Apri «Il tuo barattolo dei ringraziamenti» nella home delle Conversazioni per rileggerle. Puoi togliere qualsiasi nota dal tuo barattolo.';
+
+  @override
+  String get manual_appreciationJarPrivateContent => 'Il barattolo è solo tuo. Il tuo partner non vede mai cosa hai conservato e nessuno conta quante note ciascuno di voi ha inviato o salvato.';
+
+  @override
+  String get manual_appreciationNeverTitle => 'Cosa non succede mai';
+
+  @override
+  String get manual_appreciationNeverSubtitle => 'Niente quote, niente promemoria';
+
+  @override
+  String get manual_appreciationNeverListBullet1 => 'Niente streak, conteggi o promemoria tipo «non hai ancora ringraziato».';
+
+  @override
+  String get manual_appreciationNeverListBullet2 => 'Le note non vengono mai lette dall\'IA di Attune e non influiscono mai su Pulse.';
+
+  @override
+  String get manual_appreciationNeverListBullet3 => 'Una nota non si può modificare dopo l\'invio, così dice sempre ciò che volevi dire. Puoi eliminarla come qualsiasi messaggio.';
+
+  @override
+  String get manual_faqAppreciationSavedQuestion => 'Il mio partner viene avvisato se salvo la sua nota?';
+
+  @override
+  String get manual_faqAppreciationSavedAnswer => 'No. Salvare nel barattolo è privato. Dalla sua parte non cambia nulla.';
+
+  @override
+  String get manual_faqAppreciationEndedQuestion => 'Cosa succede al mio barattolo se la nostra relazione finisce?';
+
+  @override
+  String get manual_faqAppreciationEndedAnswer => 'Puoi leggere il tuo barattolo finché la chat resta leggibile. «Scarica i miei dati» include le note che hai conservato.';
+
+  @override
+  String get manual_attachmentStyleQuizTitle => 'Quiz sullo stile di attaccamento';
+
+  @override
+  String get manual_attachmentStyleQuizSubtitle => 'Un\'istantanea di come tendi a essere nelle relazioni';
+
+  @override
+  String get manual_attachWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_attachWhatItIsSubtitle => 'Uno spettro, non un\'etichetta fissa';
+
+  @override
+  String get manual_attachIntroTitle => 'Basato su ricerche reali';
+
+  @override
+  String get manual_attachIntroContent => '25 domande, circa 5 minuti, che esplorano due dimensioni usate dagli psicologi per capire come le persone si legano: quanto ti preoccupi della disponibilità di un partner e quanto ti senti a tuo agio con la vicinanza e nel dipendere dagli altri.';
+
+  @override
+  String get manual_attachNotFixedContent => 'Il tuo risultato è un\'istantanea di come tendi a essere in questo momento, mai presentata come un\'identità permanente. Le tendenze di attaccamento cambiano davvero con il tempo, la crescita e l\'esperienza, e puoi rifare il quiz quando vuoi per vedere come sono cambiate le cose.';
+
+  @override
+  String get manual_attachResultTitle => 'Il tuo risultato';
+
+  @override
+  String get manual_attachResultSubtitle => 'Parole calde, dati reali sullo spettro';
+
+  @override
+  String get manual_attachResultShowsTitle => 'Cosa vedrai';
+
+  @override
+  String get manual_attachResultShowsContent => 'Il tuo risultato include un tipo con un nome (come «Sicuro» o «Ansioso-sicuro») con una descrizione calda e in parole semplici, più la ripartizione reale dello spettro che c\'è dietro: non solo un\'etichetta senza nulla sotto.';
+
+  @override
+  String get manual_attachNoBadWordsContent => 'Il tuo risultato non usa mai parole come «disturbo», «rotto» o «tossico»: anche gli schemi più impegnativi sono descritti con vero calore e presentati come qualcosa su cui puoi lavorare, non come qualcosa che non va in te.';
+
+  @override
+  String get manual_attachPrivacyTitle => 'Privacy e condivisione';
+
+  @override
+  String get manual_attachPrivacySubtitle => 'È tuo finché non decidi diversamente';
+
+  @override
+  String get manual_attachPrivateDefaultTitle => 'Privato per impostazione predefinita';
+
+  @override
+  String get manual_attachPrivateDefaultContent => 'Il tuo risultato è privato e lo resta, a meno che tu non scelga esplicitamente di condividerlo con il tuo partner. Niente viene condiviso in automatico, mai.';
+
+  @override
+  String get manual_faqAttachPermanentQuestion => 'Il mio stile di attaccamento è permanente?';
+
+  @override
+  String get manual_faqAttachPermanentAnswer => 'No: è presentato come il modo in cui tendi a essere in questo momento, non come un\'identità fissa. Le tendenze di attaccamento possono cambiare, e cambiano, con la crescita, la terapia e le esperienze di vita.';
+
+  @override
+  String get manual_faqAttachPartnerSeesQuestion => 'Il mio partner può vedere il mio risultato senza il mio permesso?';
+
+  @override
+  String get manual_faqAttachPartnerSeesAnswer => 'No: il tuo risultato è privato per impostazione predefinita. Il tuo partner lo vede solo se scegli esplicitamente di condividerlo.';
+
+  @override
+  String get manual_faqAttachRetakeQuestion => 'Posso rifare il quiz?';
+
+  @override
+  String get manual_faqAttachRetakeAnswer => 'Sì, quando vuoi. Il nuovo risultato sostituisce quello vecchio, e i risultati passati vengono conservati così puoi seguire come sei cambiato o cambiata nel tempo.';
+
+  @override
+  String get manual_faqAttachDiagnosisQuestion => 'È una diagnosi clinica?';
+
+  @override
+  String get manual_faqAttachDiagnosisAnswer => 'No. È uno strumento di autoriflessione basato su ricerche consolidate sull\'attaccamento, non una valutazione clinica né una diagnosi di alcun tipo.';
+
+  @override
+  String get manual_chatTitle => 'Chat';
+
+  @override
+  String get manual_chatSubtitle => 'Il tuo spazio privato per parlare con il tuo partner';
+
+  @override
+  String get manual_chatWhatItIsTitle => 'Cos\'è la chat';
+
+  @override
+  String get manual_chatWhatItIsSubtitle => 'Una conversazione privata, solo voi due';
+
+  @override
+  String get manual_chatPurposeTitle => 'Pensata per voi due';
+
+  @override
+  String get manual_chatPurposeContent => 'La chat è il posto dove tu e il tuo partner parlate, giorno per giorno. Funziona come le app di messaggistica che già conosci: invii un messaggio, vedi quando è consegnato e vedi quando è letto.';
+
+  @override
+  String get manual_chatNotPublicTitle => 'Non è uno spazio pubblico né di gruppo';
+
+  @override
+  String get manual_chatNotPublicContent => 'La chat è sempre e solo tra te e il tuo unico partner attivo. Qui non ci sono chat di gruppo, sconosciuti né feed pubblici: quelli stanno in altre parti dell\'app, come Opinioni.';
+
+  @override
+  String get manual_chatEncryptionNoteContent => 'La chat non è cifrata end-to-end come lo sono alcune app di messaggistica. I server di Attune possono accedere al contenuto dei messaggi, perché è proprio questo accesso a far funzionare funzioni come il riepilogo mensile, Pulse e le intuizioni sugli schemi: sempre con la tua piena consapevolezza, mai di nascosto. Puoi leggere esattamente cosa Attune fa e non fa con i tuoi messaggi in Impostazioni → Privacy.';
+
+  @override
+  String get manual_chatSendingTitle => 'Inviare messaggi';
+
+  @override
+  String get manual_chatSendingSubtitle => 'Cosa significano le spunte e gli stati';
+
+  @override
+  String get manual_chatStatusesTitle => 'Stati dei messaggi';
+
+  @override
+  String get manual_chatStatusesContent => 'Ogni messaggio che invii passa attraverso alcune fasi:';
+
+  @override
+  String get manual_chatStatusesBullet1 => '**Invio:** il messaggio sta partendo. Può succedere all\'istante oppure richiedere un momento se la connessione è debole.';
+
+  @override
+  String get manual_chatStatusesBullet2 => '**Inviato:** è arrivato ai server di Attune.';
+
+  @override
+  String get manual_chatStatusesBullet3 => '**Consegnato:** è arrivato sul dispositivo del tuo partner.';
+
+  @override
+  String get manual_chatStatusesBullet4 => '**Letto:** il tuo partner ha aperto la conversazione e l\'ha visto.';
+
+  @override
+  String get manual_chatOfflineTitle => 'Cosa succede se perdi la connessione';
+
+  @override
+  String get manual_chatOfflineContent => 'Se invii un messaggio senza connessione a internet, resta in coda sul tuo dispositivo e parte da solo appena torni online: non devi fare nulla né reinviarlo tu.';
+
+  @override
+  String get manual_chatFailedContent => 'Se un messaggio non può davvero essere inviato, per esempio perché il tuo account ha perso l\'accesso alla conversazione, vedi un chiaro segno di «non riuscito» con la possibilità di riprovare o rimuoverlo. Un messaggio risulta non riuscito solo quando ha davvero bisogno della tua attenzione, mai per un normale nuovo tentativo che avviene in silenzio in background.';
+
+  @override
+  String get manual_chatPhotosTitle => 'Condividere foto';
+
+  @override
+  String get manual_chatPhotosSubtitle => 'In arrivo nella chat';
+
+  @override
+  String get manual_chatPhotosIntroTitle => 'Condivisione privata di foto';
+
+  @override
+  String get manual_chatPhotosIntroContent => 'La chat permetterà di inviare una foto insieme al messaggio. Le foto sono conservate in privato: solo tu e il tuo partner potete vederle, tramite un link sicuro temporaneo generato ogni volta, mai un URL pubblico. La posizione e gli altri dati identificativi vengono rimossi automaticamente da ogni foto prima che venga salvata.';
+
+  @override
+  String get manual_chatTranslatorTitle => '«Aiutami a dirlo»';
+
+  @override
+  String get manual_chatTranslatorSubtitle => 'Un aiuto per formulare un messaggio difficile';
+
+  @override
+  String get manual_chatTranslatorWhatTitle => 'Cosa fa';
+
+  @override
+  String get manual_chatTranslatorWhatContent => 'Mentre scrivi un messaggio, puoi toccare «Aiutami a dirlo» per ricevere una riscrittura suggerita che dice ciò che intendi senza far salire la tensione in una conversazione difficile. È del tutto facoltativo e compare solo quando hai già scritto del testo.';
+
+  @override
+  String get manual_chatTranslatorControlTitle => 'Hai sempre il controllo';
+
+  @override
+  String get manual_chatTranslatorControlContent => 'Niente viene inviato in automatico. Puoi scegliere di:';
+
+  @override
+  String get manual_chatTranslatorControlBullet1 => 'Inviare il tuo messaggio originale così com\'è';
+
+  @override
+  String get manual_chatTranslatorControlBullet2 => 'Inviare invece la riscrittura suggerita';
+
+  @override
+  String get manual_chatTranslatorControlBullet3 => 'Modificare la riscrittura prima di inviarla';
+
+  @override
+  String get manual_chatTranslatorInvisibleContent => 'Il tuo partner vede solo il messaggio finale che hai scelto di inviare: non c\'è nessuna etichetta o indicazione che mostri che è stata usata una riscrittura. Ciò che scrivi come bozza prima di inviare resta privato, anche per il tuo partner.';
+
+  @override
+  String get manual_chatImportTitle => 'Portare qui le conversazioni passate';
+
+  @override
+  String get manual_chatImportSubtitle => 'Una funzione facoltativa che richiede entrambi';
+
+  @override
+  String get manual_chatImportWhatTitle => 'Cos\'è';
+
+  @override
+  String get manual_chatImportWhatContent => 'Se la vostra relazione esisteva prima di Attune, puoi scegliere di importare la cronologia di una conversazione precedente (a partire dalle esportazioni di WhatsApp), così l\'app ha più materiale su cui lavorare prima, invece di partire da zero.';
+
+  @override
+  String get manual_chatImportConsentTitle => 'Dovete essere d\'accordo entrambi, senza eccezioni';
+
+  @override
+  String get manual_chatImportConsentContent => 'Non è mai la decisione di una sola persona. Se richiedi un\'importazione, il tuo partner vede una spiegazione in parole semplici di cosa succederà esattamente e deve approvarla in modo indipendente prima che venga importato qualsiasi cosa. Al tuo partner non viene mai mostrato il contenuto dei messaggi mentre decide, solo ciò che l\'importazione comporterebbe. Se rifiuta, ti viene detto soltanto che ha scelto di non procedere; le sue ragioni, se ci sono, non vengono mai condivise con te.';
+
+  @override
+  String get manual_chatImportAnalyzedTitle => 'I messaggi importati sono trattati come messaggi veri';
+
+  @override
+  String get manual_chatImportAnalyzedContent => 'Quando siete d\'accordo entrambi, i messaggi importati entrano a far parte della cronologia della vostra chat di Attune, con la data in cui sono realmente avvenuti, e vengono letti dagli stessi sistemi che leggono i messaggi nuovi, controlli di sicurezza compresi. Lo diciamo chiaramente prima che uno di voi due accetti, così non ci sono sorprese più avanti.';
+
+  @override
+  String get manual_chatImportDeleteContent => 'Ciascuno di voi può eliminare la cronologia importata in qualsiasi momento, in modo indipendente: non serve il permesso del tuo partner per rimuoverla, solo per aggiungerla in primo luogo.';
+
+  @override
+  String get manual_chatRelationshipStatesTitle => 'Quando una relazione cambia';
+
+  @override
+  String get manual_chatRelationshipStatesSubtitle => 'Cosa succede alla cronologia della chat';
+
+  @override
+  String get manual_chatStatesListTitle => 'La chat segue lo stato della vostra relazione';
+
+  @override
+  String get manual_chatStatesListBullet1 => '**Attiva:** chat completa, puoi inviare e leggere liberamente.';
+
+  @override
+  String get manual_chatStatesListBullet2 => '**In pausa o conclusa:** puoi ancora leggere la cronologia, ma non puoi più inviare nuovi messaggi. Dopo una conclusione, questo dura 30 giorni.';
+
+  @override
+  String get manual_chatStatesListBullet3 => '**Archiviata:** la chat diventa inaccessibile e tutto ciò che era in cache sul tuo dispositivo viene cancellato. Di solito succede in automatico se uno di voi inizia in seguito una nuova relazione attiva su Attune.';
+
+  @override
+  String get manual_chatReflectionsSeparateContent => 'Le Riflessioni personali (il tuo diario privato) sono completamente separate dalla chat: nulla di ciò che scrivi lì viene mai inserito in una conversazione o mostrato al tuo partner.';
+
+  @override
+  String get manual_faqChatEncryptedQuestion => 'La mia chat è cifrata end-to-end?';
+
+  @override
+  String get manual_faqChatEncryptedAnswer => 'No, non come lo sono alcune app di messaggistica. I tuoi messaggi sono cifrati in transito e quando sono archiviati, ma i server di Attune possono elaborare il contenuto dei messaggi, perché è questo a far funzionare funzioni come Pulse, le intuizioni sugli schemi e il riepilogo mensile. Lo diciamo apertamente, mai di nascosto, e trovi tutti i dettagli in Impostazioni → Privacy.';
+
+  @override
+  String get manual_faqChatWhoSeesQuestion => 'Qualcuno oltre al mio partner può leggere i miei messaggi?';
+
+  @override
+  String get manual_faqChatWhoSeesAnswer => 'Nessun altro utente può farlo. Solo tu e il tuo attuale partner attivo potete leggere la vostra conversazione. I sistemi automatici di Attune possono elaborare i messaggi per le funzioni descritte in Impostazioni → Privacy, ma il contenuto dei messaggi non viene mai mostrato a un\'altra persona, non viene mai usato per addestrare modelli di IA e non compare mai nei log né nelle analisi.';
+
+  @override
+  String get manual_faqChatGroupQuestion => 'Posso chattare con più di una persona?';
+
+  @override
+  String get manual_faqChatGroupAnswer => 'La chat è uno a uno, solo tu e il tuo attuale partner. Nella funzione Chat di Attune non esistono chat di gruppo.';
+
+  @override
+  String get manual_faqChatLostInternetQuestion => 'Cosa succede se invio un messaggio senza internet?';
+
+  @override
+  String get manual_faqChatLostInternetAnswer => 'Viene salvato sul tuo dispositivo e inviato in automatico appena torni online. Non devi reinviarlo tu.';
+
+  @override
+  String get manual_faqChatTranslatorVisibleQuestion => 'Il mio partner saprà che ho usato «Aiutami a dirlo»?';
+
+  @override
+  String get manual_faqChatTranslatorVisibleAnswer => 'No. Il tuo partner vede solo il messaggio finale che scegli di inviare: non c\'è nessuna indicazione o etichetta che mostri che hai usato lo strumento di riscrittura.';
+
+  @override
+  String get manual_faqChatImportForceQuestion => 'Il mio partner può importare i nostri vecchi messaggi senza il mio consenso?';
+
+  @override
+  String get manual_faqChatImportForceAnswer => 'No. L\'importazione di una conversazione precedente richiede sempre che entrambi diate il consenso in modo indipendente e completo, dopo aver visto la stessa spiegazione in parole semplici. Nessuno dei due può approvarla al posto dell\'altro e non c\'è modo di importare con il consenso di una sola persona.';
+
+  @override
+  String get manual_faqChatEndedRelationshipQuestion => 'Posso ancora leggere i vecchi messaggi dopo la fine della nostra relazione?';
+
+  @override
+  String get manual_faqChatEndedRelationshipAnswer => 'Sì, per un po\'. Dopo che uno di voi due chiude il vostro spazio condiviso, la chat resta leggibile per entrambi per 30 giorni e nessuno dei due può inviare. Poi si chiude e viene eliminata 12 mesi dopo la chiusura.';
+
+  @override
+  String get manual_faqChatEndingNoticeQuestion => 'Il mio partner viene avvisato quando chiudo il nostro spazio condiviso?';
+
+  @override
+  String get manual_faqChatEndingNoticeAnswer => 'Il tuo partner non riceve né una notifica, né un SMS, né un\'email. Vede che è finito la prossima volta che apre Attune.';
+
+  @override
+  String get manual_faqChatSealQuestion => 'Posso chiudere la chat per me prima che passino i 30 giorni?';
+
+  @override
+  String get manual_faqChatSealAnswer => 'Sì. Tocca Sigilla subito la mia parte. La chat si chiude subito per te e non si può più riaprire; il tuo partner mantiene i suoi 30 giorni e non viene avvisato.';
+
+  @override
+  String get manual_faqChatPauseQuestion => 'Possiamo prenderci una pausa senza chiudere?';
+
+  @override
+  String get manual_faqChatPauseAnswer => 'Sì. In Impostazioni, tocca Metti in pausa il nostro spazio condiviso. La chat diventa di sola lettura per entrambi e non viene condiviso nulla di nuovo. Ciascuno di voi può riprendere o chiudere entro 30 giorni; se dopo 30 giorni non c\'è nessuna decisione, si chiude.';
+
+  @override
+  String get manual_faqChatReflectionsQuestion => 'Ciò che scrivo nelle Riflessioni personali viene condiviso in chat?';
+
+  @override
+  String get manual_faqChatReflectionsAnswer => 'Mai. Le Riflessioni personali sono uno spazio completamente separato e privato. Nulla di ciò che scrivi lì viene mai inserito in una conversazione né reso visibile al tuo partner.';
+
+  @override
+  String get manual_faqChatQuietHoursQuestion => 'Perché alcune notifiche arrivano alle 8 del mattino?';
+
+  @override
+  String get manual_faqChatQuietHoursAnswer => 'Attune trattiene le notifiche tra le 22 e le 8 nel tuo fuso orario e le invia invece alle 8: non si perde nulla. I messaggi arrivati durante la notte diventano una sola notifica per conversazione, e nessuna se li leggi prima. Le risorse di sicurezza, le sveglie impostate poco prima di un piano e le mosse in un gioco che stai giocando in quel momento non vengono mai trattenute.';
+
+  @override
+  String get manual_faqChatPatternQuestion => 'Posso cambiare lo sfondo della chat o usare una mia foto?';
+
+  @override
+  String get manual_faqChatPatternAnswer => 'Sì. Tocca il nome della chat per aprire i Dettagli della chat, poi Impostazioni → Sfondo della chat. Scegli il Motivo Attune, Tinta unita (solo il colore dello sfondo) o La tua foto. La tua foto viene usata appena la scegli, con uno strato scuro perché i messaggi restino facili da leggere; puoi cambiare quanto scuro nell\'anteprima, attivare Mostra il motivo per disegnare il motivo Attune sopra la tua foto e regolarne l\'intensità (diventa scuro su una foto chiara così si vede comunque), oppure scegliere lì un\'altra foto. La tua scelta e la tua foto restano solo sul tuo telefono: non viene caricato nulla e il tuo partner mantiene il suo sfondo. La foto viene rimossa dal tuo telefono se il vostro spazio condiviso si chiude o se esci dall\'account. Se sul tuo telefono è attivo Aumenta contrasto, il motivo parte disattivato.';
+
+  @override
+  String get manual_faqChatSeasonsQuestion => 'Il motivo della chat cambia nei giorni speciali?';
+
+  @override
+  String get manual_faqChatSeasonsAnswer => 'Nel giorno del vostro anniversario, nei compleanni che hai salvato in Insieme e nei giorni delle tappe (giorno 90, 6 mesi, giorno 500, poi ogni 1.000 giorni) la tua chat mostra un motivo per quel giorno. Compaiono anche le stagioni: Capodanno, San Valentino, Natale, Pasqua, Ramadan, Eid al-Fitr ed Eid al-Adha sono tutti attivi all\'inizio, e puoi disattivare quelli che non festeggi nelle impostazioni della chat, sotto Motivi stagionali. Tocca Anteprima sotto uno qualsiasi per vedere prima il suo motivo sul tuo sfondo della chat. Ramadan ed Eid seguono il calendario Umm al-Qura, quindi possono differire di un giorno dall\'avvistamento della luna nel tuo luogo. Queste scelte sono solo tue e restano sul tuo telefono. Qualunque sia il tuo sfondo (il motivo Attune, Tinta unita o la tua foto), un giorno speciale porta comunque la sua ghirlanda, il suo saluto e il suo momento, che parte la prima volta che apri la chat in ciascun giorno della ricorrenza. Solo il motivo del giorno richiede un motivo: con la tua foto compare sopra di essa quando Mostra il motivo è attivo per la tua foto, e con Tinta unita non compare. Nulla di festivo compare mentre il vostro spazio condiviso è in pausa o concluso, o mentre sei in un periodo di quiete.';
+
+  @override
+  String get manual_chessTitle => 'Scacchi';
+
+  @override
+  String get manual_chessSubtitle => 'Una vera partita a scacchi, coi tuoi tempi';
+
+  @override
+  String get manual_chessPlayingTitle => 'Giocare';
+
+  @override
+  String get manual_chessPlayingSubtitle => 'Una mossa alla volta, ogni volta che hai un minuto';
+
+  @override
+  String get manual_chessTurnsTitle => 'A turno';
+
+  @override
+  String get manual_chessTurnsContent => 'Tu e il tuo partner muovete un pezzo a turno, e il Bianco muove per primo. Tocca Gioca nella pagina di Scacchi per invitare il tuo partner, e nella chat compare una scheda per la partita. Finché il tuo partner non si unisce puoi annullare l\'invito, e quando è il tuo partner a invitarti puoi unirti alla partita o toccare Non ora.';
+
+  @override
+  String get manual_chessWhiteTitle => 'Chi gioca col Bianco';
+
+  @override
+  String get manual_chessWhiteContent => 'Chi accetta l\'invito gioca col Bianco e fa la prima mossa, come negli altri giochi. Quindi se vi invitate a turno, giocate col Bianco a turno. L\'invito dice chi gioca col Bianco e la scacchiera è sempre disegnata dal tuo lato.';
+
+  @override
+  String get manual_chessNoClockTitle => 'Non c\'è nessun orologio';
+
+  @override
+  String get manual_chessNoClockContent => 'Muovi quando hai un minuto. Una mossa che fai compare sulla scacchiera del tuo partner quando ha la partita aperta, e la sua mossa più recente viene riprodotta una volta sulla tua scacchiera quando apri la partita dopo che ha mosso. Un tocco sulla scacchiera interrompe quella riproduzione.';
+
+  @override
+  String get manual_chessNotificationsContent => 'Quando tocca a te, circa un minuto dopo arriva una notifica che dice «Tocca a te», a meno che nel frattempo tu non abbia giocato. Non nomina mai il gioco, il tuo partner né la mossa. L\'offerta di patta del tuo partner invia la stessa notifica, e la fine di una partita invia «Partita finita».';
+
+  @override
+  String get manual_chessLearningTitle => 'Imparare mentre giochi';
+
+  @override
+  String get manual_chessLearningSubtitle => 'La scacchiera ti mostra e ti dice perché';
+
+  @override
+  String get manual_chessTouchTitle => 'Tocca un pezzo';
+
+  @override
+  String get manual_chessTouchContent => 'Tocca uno dei tuoi pezzi per vedere tutte le caselle in cui può andare. Un punto è una casella libera e un anello è un pezzo che puoi catturare. Tocca una casella segnata per spostarti lì. Se un pezzo non ha dove andare, la scacchiera lo dice, e se tocchi un pezzo del tuo partner, dice di chi è.';
+
+  @override
+  String get manual_chessWhyTitle => 'Perché una mossa non è consentita';
+
+  @override
+  String get manual_chessWhyContent => 'Se tocchi una casella in cui il tuo pezzo non può andare, la riga sotto a «di chi è la mossa» spiega perché, per esempio che un altro pezzo è in mezzo, o che la mossa lascerebbe il tuo re sotto scacco.';
+
+  @override
+  String get manual_chessSwitchTitle => 'Mostra dove possono andare i pezzi';
+
+  @override
+  String get manual_chessSwitchContent => 'Questo interruttore si trova nelle impostazioni della partita, sotto l\'ingranaggio, ed è attivo all\'inizio. Se lo disattivi, la scacchiera non segna più le caselle, ma ti dice comunque perché una mossa non è consentita. L\'interruttore resta solo sul tuo telefono.';
+
+  @override
+  String get manual_chessPiecesTitle => 'Come si muovono i pezzi';
+
+  @override
+  String get manual_chessPiecesContent => 'Il pulsante rotondo con il cappello accanto al tuo nome apre Come si muovono i pezzi ogni volta che vuoi un promemoria. Mostra ciascuno dei sei pezzi con una frase e una piccola scacchiera, poi scacco, scacco matto, arrocco, presa en passant, promozione e patta.';
+
+  @override
+  String get manual_chessTutorialTitle => 'Il giro guidato della prima partita';
+
+  @override
+  String get manual_chessTutorialContent => 'La tua prima partita mostra una sola volta un breve giro guidato della scacchiera e dice con che colore giochi. Puoi rivederlo con Come si gioca nelle impostazioni della partita.';
+
+  @override
+  String get manual_chessSpecialTitle => 'Mosse speciali';
+
+  @override
+  String get manual_chessSpecialSubtitle => 'Arrocco, presa en passant e promozione';
+
+  @override
+  String get manual_chessCastlingTitle => 'Arrocco';
+
+  @override
+  String get manual_chessCastlingContent => 'Una volta per partita il tuo re può spostarsi di due caselle verso una torre, e la torre gli salta oltre. Nessuno dei due deve essersi mosso, le caselle tra loro devono essere libere e il re non deve essere sotto scacco né attraversare una casella attaccata. Per arroccare, tocca il tuo re e poi la casella due più in là.';
+
+  @override
+  String get manual_chessEnPassantTitle => 'Presa en passant';
+
+  @override
+  String get manual_chessEnPassantContent => 'Quando un pedone del tuo partner avanza di due caselle e finisce accanto al tuo pedone, puoi catturarlo alla mossa immediatamente successiva come se avesse avanzato di una. Quando tocchi il tuo pedone, la scacchiera cerchia la casella vuota in cui va, e il pedone accanto viene catturato.';
+
+  @override
+  String get manual_chessPromotionTitle => 'Promozione';
+
+  @override
+  String get manual_chessPromotionContent => 'Un pedone che raggiunge l\'ultima traversa diventa una donna, una torre, un alfiere o un cavallo, e scegli tu quale. Non viene inviato nulla finché non scegli, e se chiudi la scelta, il tuo pedone resta dov\'era.';
+
+  @override
+  String get manual_chessEndingTitle => 'Come finisce una partita';
+
+  @override
+  String get manual_chessEndingSubtitle => 'Scacco matto, abbandono, patta o una partita lasciata troppo a lungo';
+
+  @override
+  String get manual_chessCheckmateTitle => 'Scacco matto';
+
+  @override
+  String get manual_chessCheckmateContent => 'Quando un re è sotto attacco e nessuna mossa può salvarlo, è scacco matto e la partita è finita. Il risultato dice chi ha vinto e come, e mostra la posizione finale.';
+
+  @override
+  String get manual_chessResignTitle => 'Abbandonare';
+
+  @override
+  String get manual_chessResignContent => 'Dopo che avete fatto entrambi la prima mossa, Abbandona nelle impostazioni della partita chiede prima conferma, poi termina la partita e vince il tuo partner. È l\'unico modo per lasciare una partita in corso, oltre a una patta su cui siete d\'accordo.';
+
+  @override
+  String get manual_chessDrawsTitle => 'Le cinque patte';
+
+  @override
+  String get manual_chessDrawsContent => 'Una partita è patta quando chi deve muovere non ha nessuna mossa consentita e non è sotto scacco, cioè lo stallo. È patta anche appena la stessa posizione si presenta tre volte, quando passano 75 mosse per parte senza alcuna cattura e senza mosse di pedone, quando nessuno dei due ha abbastanza pezzi per dare scacco matto, o quando siete d\'accordo entrambi. Queste patte avvengono da sole, senza nulla da richiedere, e uno scacco matto nella stessa mossa vince comunque.';
+
+  @override
+  String get manual_chessLeftTitle => 'Una partita lasciata per 14 giorni';
+
+  @override
+  String get manual_chessLeftContent => 'Se nessuno muove per 14 giorni, la partita finisce senza vincitore. Poi dice che nessuno ha mosso per 14 giorni e quante mosse sono state giocate, e puoi iniziarne una nuova dalla pagina di Scacchi quando vuoi.';
+
+  @override
+  String get manual_chessBeforeBegunTitle => 'Terminare una partita prima che sia iniziata';
+
+  @override
+  String get manual_chessBeforeBegunContent => 'Un invito a cui nessuno risponde scade dopo 48 ore. Dopo che il tuo partner si è unito, e finché non avete fatto entrambi la prima mossa, Termina la partita nelle impostazioni della partita chiede prima conferma, poi termina la partita senza risultato, quindi non conta.';
+
+  @override
+  String get manual_chessPauseContent => 'Se il vostro spazio condiviso è in pausa o concluso, una partita a scacchi in corso finisce senza vincitore.';
+
+  @override
+  String get manual_chessDrawOfferTitle => 'Offrire una patta';
+
+  @override
+  String get manual_chessDrawOfferSubtitle => 'Siete d\'accordo entrambi e nessuno vince';
+
+  @override
+  String get manual_chessOfferTitle => 'Fare un\'offerta';
+
+  @override
+  String get manual_chessOfferContent => 'Tocca Offri patta in qualsiasi momento mentre la partita è in corso. Attune chiede prima conferma, perché se il tuo partner accetta, la partita finisce senza vincitore. Può essere aperta una sola offerta alla volta, e dopo un\'offerta puoi offrirne un\'altra quando avete fatto entrambi un\'altra mossa. Se il tuo partner continua a giocare invece di accettare, la scacchiera te lo dice, così sai che la partita prosegue.';
+
+  @override
+  String get manual_chessAnswerTitle => 'Rispondere a un\'offerta';
+
+  @override
+  String get manual_chessAnswerContent => 'Quando il tuo partner offre una patta, una riga sotto la scacchiera lo dice, sotto a «di chi è la mossa», e puoi toccare Accetta la patta o Continua a giocare. Se muovi invece di rispondere, l\'offerta viene rifiutata. Se muove chi ha offerto, l\'offerta resta aperta.';
+
+  @override
+  String get manual_chessOfferCrossedContent => 'Se il tuo partner muove mentre stai decidendo se offrire una patta, la tua offerta non viene inviata, così non è mai collegata a una posizione che non hai visto. Guarda la scacchiera e offri di nuovo se vuoi ancora farlo.';
+
+  @override
+  String get manual_chessHistoryTitle => 'Partite passate e lista delle mosse';
+
+  @override
+  String get manual_chessHistorySubtitle => 'Ogni mossa e ogni partita finita';
+
+  @override
+  String get manual_chessMovesTitle => 'Le mosse finora';
+
+  @override
+  String get manual_chessMovesContent => 'Vedi le mosse, sotto la scacchiera e nel risultato, elenca ogni mossa della partita in ordine, dice chi gioca col Bianco e segna la mossa più recente. Una riga sotto il titolo spiega le lettere abbreviate, come C per un cavallo e x per una cattura. Con uno screen reader ogni riga viene letta a parole, per esempio cavallo in f3.';
+
+  @override
+  String get manual_chessPastTitle => 'Partite passate';
+
+  @override
+  String get manual_chessPastContent => 'Nella pagina di Scacchi, Vedi l\'ultima partita apre l\'ultimo risultato e Partite passate elenca le tue partite finite, dalla più recente, ciascuna con come è finita, compreso il tipo di patta. Toccane una per vedere il suo risultato e le sue mosse. Gioca ancora su un risultato invita il tuo partner alla partita successiva, e lui o lei gioca col Bianco.';
+
+  @override
+  String get manual_faqChessTakeBackQuestion => 'Posso ritirare una mossa?';
+
+  @override
+  String get manual_faqChessTakeBackAnswer => 'No. Una mossa vale appena viene inviata. Se una mossa ti ha rovinato la partita, puoi offrire una patta al tuo partner, oppure continuare a giocare.';
+
+  @override
+  String get manual_faqChessWhyDrawQuestion => 'Perché la partita è finita in patta?';
+
+  @override
+  String get manual_faqChessWhyDrawAnswer => 'Il risultato dice di che patta si è trattato. Chi doveva muovere non aveva nessuna mossa e non era sotto scacco, oppure la stessa posizione si è presentata tre volte, oppure sono passate 75 mosse per parte senza catture né mosse di pedone, oppure nessuno dei due aveva abbastanza pezzi per dare scacco matto, oppure avete concordato una patta. Le prime quattro avvengono da sole.';
+
+  @override
+  String get manual_faqChessCastleQuestion => 'Perché non posso arroccare?';
+
+  @override
+  String get manual_faqChessCastleAnswer => 'Il tuo re non deve essersi mosso, e quella torre non deve essersi mossa né essere stata catturata. Le caselle tra loro devono essere libere, e il tuo re non può essere sotto scacco né passare o finire su una casella attaccata. Tocca il tuo re, poi la casella due più in là. Se quella casella è libera, la scacchiera ti dice quale di queste condizioni è di ostacolo. Se lì c\'è un tuo pezzo, la scacchiera prende invece quel pezzo, perché le caselle tra loro non sono ancora libere.';
+
+  @override
+  String get manual_communicationQuizTitle => 'Quiz sullo stile di comunicazione';
+
+  @override
+  String get manual_communicationQuizSubtitle => 'Come tendi a comunicare quando conta di più';
+
+  @override
+  String get manual_commWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_commWhatItIsSubtitle => 'Notare i tuoi schemi sotto pressione';
+
+  @override
+  String get manual_commIntroTitle => '20 domande, circa 4 minuti';
+
+  @override
+  String get manual_commIntroContent => 'Questo quiz ti aiuta a notare come dici di comunicare, soprattutto quando esprimi bisogni, affronti un disaccordo o senti pressione. Misura quattro tendenze note: assertiva, passiva, aggressiva e passivo-aggressiva.';
+
+  @override
+  String get manual_commSelfReportContent => 'È un\'istantanea basata su ciò che dici di te, non una diagnosi, un\'identità fissa o un giudizio morale. Riflette come ti vedi, e questo cambia naturalmente a seconda della relazione, del contesto e di quanto ti senti al sicuro.';
+
+  @override
+  String get manual_commResultTitle => 'Il tuo risultato';
+
+  @override
+  String get manual_commResultSubtitle => 'Tutte e quattro le tendenze, presentate con onestà';
+
+  @override
+  String get manual_commResultShapeTitle => 'Quattro punteggi indipendenti';
+
+  @override
+  String get manual_commResultShapeContent => 'Vedrai un punteggio per ciascuna delle quattro tendenze: non devono sommare 100%, perché è del tutto normale propendere per più di una a seconda della situazione. Le tue tendenze principale e secondaria sono evidenziate.';
+
+  @override
+  String get manual_commNoAccusationContent => 'Non vedrai mai il tuo risultato formulato come un\'accusa, tipo «sei passivo-aggressivo». Viene presentato con delicatezza: «le tue risposte suggeriscono che in molte situazioni potresti propendere per una comunicazione diretta».';
+
+  @override
+  String get manual_commWhereUsedTitle => 'Dove questo risultato viene usato (e dove no)';
+
+  @override
+  String get manual_commWhereUsedSubtitle => 'Solo dove aiuta davvero';
+
+  @override
+  String get manual_commTranslatorUseTitle => 'Un aiuto delicato per il traduttore dei conflitti';
+
+  @override
+  String get manual_commTranslatorUseContent => 'I suggerimenti del tuo traduttore dei conflitti possono appoggiarsi alla tua tendenza attuale come contesto leggero e facoltativo, mai come diagnosi, e lo strumento funziona benissimo anche se non hai mai fatto questo quiz.';
+
+  @override
+  String get manual_commNotUsedElsewhereContent => 'Questo risultato non viene mai usato per calcolare il tuo Punteggio di Pulse né per generare un verdetto di compatibilità di coppia: resta uno strumento personale di consapevolezza di sé.';
+
+  @override
+  String get manual_faqCommAddUpQuestion => 'I miei quattro punteggi devono sommare 100%?';
+
+  @override
+  String get manual_faqCommAddUpAnswer => 'No: ciascuna delle quattro tendenze ha un punteggio indipendente, perché è del tutto normale propendere per più di una a seconda della situazione.';
+
+  @override
+  String get manual_faqCommPulseQuestion => 'Questo risultato influisce sul mio Punteggio di Pulse?';
+
+  @override
+  String get manual_faqCommPulseAnswer => 'No: il risultato di questo quiz non viene mai usato nei calcoli del Punteggio di Pulse né in alcun riepilogo di compatibilità di coppia. È solo uno strumento personale di consapevolezza di sé.';
+
+  @override
+  String get manual_faqCommAccusationQuestion => 'Il mio risultato mi etichetterà come «aggressivo» o simili?';
+
+  @override
+  String get manual_faqCommAccusationAnswer => 'No. I testi del risultato sono sempre formulati con delicatezza e senza accuse, per esempio «le tue risposte suggeriscono che potresti propendere per una comunicazione diretta» invece di un\'etichetta brusca.';
+
+  @override
+  String get manual_faqCommTranslatorRequiredQuestion => 'Devo fare questo quiz perché il traduttore dei conflitti funzioni?';
+
+  @override
+  String get manual_faqCommTranslatorRequiredAnswer => 'No: il traduttore dei conflitti funziona benissimo anche senza. Questo quiz aggiunge solo una personalizzazione leggera e facoltativa, se lo hai fatto.';
+
+  @override
+  String get manual_communityQuestionsTitle => 'Domande della community';
+
+  @override
+  String get manual_communityQuestionsSubtitle => 'Prendi in prestito un\'ottima domanda per i giochi dalla community, o condividi la tua';
+
+  @override
+  String get manual_communityWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_communityWhatItIsSubtitle => 'Una raccolta condivisa di domande personalizzate per i giochi';
+
+  @override
+  String get manual_communityIntroTitle => 'Domande che altri utenti hanno scelto di condividere';
+
+  @override
+  String get manual_communityIntroContent => 'Quando scrivi una domanda personalizzata per Verità, Obbligo o Questo o quello, puoi scegliere di condividerla con la community più ampia di Attune invece di tenerla privata tra te e il tuo partner. Domande della community è il posto dove puoi sfogliare le domande condivise da tutti e salvare quelle che ti piacciono nella tua raccolta.';
+
+  @override
+  String get manual_communityOptionalContent => 'Condividere con la community è una scelta tutta tua: le domande personalizzate sono private per impostazione predefinita, e condividerle con tutta la community è un passo separato e deliberato, oltre a condividerle con il tuo partner.';
+
+  @override
+  String get manual_communityBrowsingTitle => 'Trovare una domanda';
+
+  @override
+  String get manual_communityBrowsingSubtitle => 'Cerca, filtra e salva';
+
+  @override
+  String get manual_communityFiltersTitle => 'Filtrare per tipo e tono';
+
+  @override
+  String get manual_communityFiltersContent => 'Puoi filtrare il feed della community per tipo di domanda (Verità, Obbligo o Questo o quello) e per tono, oppure cercare direttamente qualcosa di specifico.';
+
+  @override
+  String get manual_communitySaveTitle => 'Salvare una domanda';
+
+  @override
+  String get manual_communitySaveContent => 'Ogni domanda mostra quante volte è stata usata nella community. Tocca «Salva» per aggiungere una domanda che ti piace alla tua raccolta personale, pronta a comparire nei tuoi giochi.';
+
+  @override
+  String get manual_faqCommunityWhoWroteQuestion => 'Posso vedere chi ha scritto una domanda della community?';
+
+  @override
+  String get manual_faqCommunityWhoWroteAnswer => 'No: le domande condivise della community non mostrano chi le ha scritte, in coerenza con il funzionamento delle domande personalizzate ovunque nell\'app.';
+
+  @override
+  String get manual_faqCommunityShareDefaultQuestion => 'Le mie domande personalizzate vengono condivise con la community in automatico?';
+
+  @override
+  String get manual_faqCommunityShareDefaultAnswer => 'No. Le domande personalizzate nascono private, solo tue, e condividerle con la community più ampia è una scelta separata e deliberata, oltre a condividerle con il tuo partner.';
+
+  @override
+  String get manual_faqCommunitySaveEffectQuestion => 'Cosa succede quando salvo una domanda della community?';
+
+  @override
+  String get manual_faqCommunitySaveEffectAnswer => 'Viene aggiunta alla tua raccolta personale di domande, così può comparire nelle tue future sessioni di gioco, proprio come una domanda che hai scritto tu.';
+
+  @override
+  String get manual_faqCommunityReportQuestion => 'E se vedo una domanda inappropriata della community?';
+
+  @override
+  String get manual_faqCommunityReportAnswer => 'Puoi segnalarla nello stesso modo in cui segnaleresti qualsiasi domanda personalizzata altrove nell\'app: le domande segnalate vengono ritirate dalla circolazione per essere esaminate.';
+
+  @override
+  String get manual_conflictStyleQuizTitle => 'Quiz sullo stile nei conflitti';
+
+  @override
+  String get manual_conflictStyleQuizSubtitle => 'Come tendi ad affrontare un disaccordo';
+
+  @override
+  String get manual_conflictWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_conflictWhatItIsSubtitle => 'Nessun approccio è giusto in assoluto';
+
+  @override
+  String get manual_conflictIntroTitle => '18 domande, circa 4 minuti';
+
+  @override
+  String get manual_conflictIntroContent => 'Questo quiz riflette sugli approcci che puoi usare durante un disaccordo: collaborare, competere, evitare, accomodarsi e fare compromessi. Vedrai quanto propendi per ciascuno, non solo un\'etichetta.';
+
+  @override
+  String get manual_conflictNoGoodBadContent => 'Nessuno stile nei conflitti è buono o cattivo in assoluto. Contesto, sicurezza, potere e cultura influenzano tutti quale approccio abbia senso in un dato momento: evitare o accomodarsi può davvero essere la scelta giusta a volte, e il confronto diretto non è sempre sicuro o appropriato.';
+
+  @override
+  String get manual_conflictResultTitle => 'Il tuo risultato';
+
+  @override
+  String get manual_conflictResultSubtitle => 'Cinque tendenze indipendenti';
+
+  @override
+  String get manual_conflictFiveScoresContent => 'Vedrai un punteggio per tutte e cinque le tendenze, con i tuoi approcci principale e secondario evidenziati. La formulazione resta delicata dall\'inizio alla fine: «le tue risposte propendono per l\'evitamento nelle situazioni che hai considerato», mai «sei una persona evitante».';
+
+  @override
+  String get manual_conflictScopeTitle => 'Cosa non stabilisce';
+
+  @override
+  String get manual_conflictScopeSubtitle => 'Uno strumento di riflessione, non un voto';
+
+  @override
+  String get manual_conflictNotUsedContent => 'Questo risultato non influisce mai sul tuo Punteggio di Pulse, non entra in un verdetto di coppia e non valuta la tua abilità nel gestire i conflitti. Serve alla tua consapevolezza di te e resta privato, a meno che tu non scelga di condividerlo.';
+
+  @override
+  String get manual_faqConflictBadStyleQuestion => 'Esiste uno stile nei conflitti considerato il «migliore»?';
+
+  @override
+  String get manual_faqConflictBadStyleAnswer => 'No: nessuno stile è buono o cattivo in assoluto. Contesto, sicurezza e relazione influenzano tutti quale approccio abbia davvero senso in un dato momento.';
+
+  @override
+  String get manual_faqConflictPulseQuestion => 'Il mio risultato influisce sul mio Punteggio di Pulse?';
+
+  @override
+  String get manual_faqConflictPulseAnswer => 'No: il risultato di questo quiz non viene mai usato per calcolare il Punteggio di Pulse né alcuna metrica di relazione a livello di coppia.';
+
+  @override
+  String get manual_faqConflictTkiQuestion => 'È l\'ufficiale Thomas-Kilmann Conflict Mode Instrument?';
+
+  @override
+  String get manual_faqConflictTkiAnswer => 'No: è uno strumento di riflessione scritto da Attune, ispirato al quadro generale dei cinque modi di affrontare il conflitto, non il TKI proprietario, e non è una valutazione validata clinicamente.';
+
+  @override
+  String get manual_faqConflictPrivateQuestion => 'Il mio risultato è privato?';
+
+  @override
+  String get manual_faqConflictPrivateAnswer => 'Sì: privato per impostazione predefinita, condiviso con il tuo partner solo se scegli esplicitamente di farlo.';
+
+  @override
+  String get manual_conflictTranslatorTitle => 'Traduttore dei conflitti';
+
+  @override
+  String get manual_conflictTranslatorSubtitle => 'Un aiuto per trovare parole più chiare per un messaggio difficile';
+
+  @override
+  String get manual_ctWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_ctWhatItIsSubtitle => 'Uno strumento di riflessione privato, non un correttore automatico';
+
+  @override
+  String get manual_ctIntroTitle => 'Un aiuto per esprimere chiaramente un sentimento difficile';
+
+  @override
+  String get manual_ctIntroContent => 'Quando stai scrivendo un messaggio e prende un tono accusatorio o acceso, puoi toccare «Aiutami a dirlo» per vedere una formulazione alternativa: una che cerca di esprimere ciò di cui hai davvero bisogno, invece di ciò per cui sei frustrato o frustrata.';
+
+  @override
+  String get manual_ctPullOnlyContent => 'Questo strumento compare solo quando lo chiedi tu. Attune non lo mostra mai in automatico né ti suggerisce di riformulare qualcosa: il campo di scrittura resta silenzioso come sempre, a meno che non tocchi tu il pulsante.';
+
+  @override
+  String get manual_ctUsingTitle => 'Come si usa';
+
+  @override
+  String get manual_ctUsingSubtitle => 'Confronta, poi scegli';
+
+  @override
+  String get manual_ctSheetTitle => 'Affiancati';
+
+  @override
+  String get manual_ctSheetContent => 'Toccando «Aiutami a dirlo» si apre un foglio che mostra ciò che hai scritto accanto a una sola riscrittura suggerita: non più opzioni tra cui scegliere, solo un\'alternativa chiara. Sotto potresti vedere una breve nota sul bisogno di fondo del tuo messaggio, come «bisogno di fondo: essere ascoltati».';
+
+  @override
+  String get manual_ctChoicesTitle => 'Tre scelte, tutte tue';
+
+  @override
+  String get manual_ctChoicesBullet1 => '**Invia il mio:** invia il tuo messaggio originale, senza modifiche.';
+
+  @override
+  String get manual_ctChoicesBullet2 => '**Invia questo:** invia invece la riscrittura suggerita.';
+
+  @override
+  String get manual_ctChoicesBullet3 => '**Modifica questo:** prendi la riscrittura come punto di partenza e adattala tu prima di inviare.';
+
+  @override
+  String get manual_ctRegisterTitle => 'Gentile o semplice';
+
+  @override
+  String get manual_ctRegisterContent => 'In alto nel foglio, scegli «Gentile (CNV)» per una formulazione fatta di sentimenti e bisogni, oppure «Parole semplici» per mantenere il tuo modo di parlare. Attune ricorda la tua scelta su questo telefono, e cambiarla fa chiedere di nuovo.';
+
+  @override
+  String get manual_ctLowConfidenceTitle => 'Quando la riscrittura non è sicura';
+
+  @override
+  String get manual_ctLowConfidenceContent => 'Se il suggerimento non è particolarmente sicuro, vedrai una nota che lo dice: un promemoria a fidarti del tuo istinto più che del suggerimento quando non ti convince del tutto.';
+
+  @override
+  String get manual_ctPrivacyTitle => 'Privacy totale';
+
+  @override
+  String get manual_ctPrivacySubtitle => 'Il tuo partner non sa mai che l\'hai usato';
+
+  @override
+  String get manual_ctRecipientUnawareTitle => 'Nessuna traccia, nessuna etichetta';
+
+  @override
+  String get manual_ctRecipientUnawareContent => 'Qualunque messaggio finisca per inviare, originale, riscrittura o una tua modifica, arriva come un messaggio del tutto normale. Non c\'è nessuna etichetta, nessuna indicazione, nessun badge «rifinito con Attune». Il tuo partner non ha modo di capire che il traduttore sia stato usato.';
+
+  @override
+  String get manual_ctOnlyMessageTitle => 'Viene inviato solo il tuo messaggio';
+
+  @override
+  String get manual_ctOnlyMessageContent => 'Per suggerire una riscrittura, Attune invia solo il messaggio che stai scrivendo: non il tuo profilo, i risultati dei tuoi quiz né nulla del tuo partner.';
+
+  @override
+  String get manual_ctSupportInsteadContent => 'Se ciò che hai scritto fa pensare che tu possa stare male o non essere al sicuro, vedrai opzioni di sostegno invece di una riscrittura. La tua bozza resta nella casella del messaggio.';
+
+  @override
+  String get manual_ctNoRecordContent => 'La tua bozza e la riscrittura suggerita non vengono conservate come registro salvato una volta che hai scelto: lo strumento serve per quel solo momento in cui scrivi, non è un registro continuo.';
+
+  @override
+  String get manual_ctMeaningTitle => 'Non cambia ciò che intendi';
+
+  @override
+  String get manual_ctMeaningSubtitle => 'Più chiaro, non più morbido';
+
+  @override
+  String get manual_ctPreservesMeaningTitle => 'La tua preoccupazione resta intatta';
+
+  @override
+  String get manual_ctPreservesMeaningContent => 'La riscrittura è fatta per conservare ciò che stai davvero cercando di dire: non ridurrà una preoccupazione reale a nulla, né ti farà sembrare di scusarti per qualcosa per cui non hai deciso di essere dispiaciuto o dispiaciuta. Se ciò che hai scritto è già chiaro, la «riscrittura» può essere semplicemente il tuo stesso messaggio che ti torna indietro.';
+
+  @override
+  String get manual_faqCtPartnerKnowsQuestion => 'Il mio partner saprà che ho usato «Aiutami a dirlo»?';
+
+  @override
+  String get manual_faqCtPartnerKnowsAnswer => 'No, mai. Qualunque cosa scegli di inviare, l\'originale, la riscrittura o una tua modifica, arriva come un messaggio del tutto normale, senza etichetta né indicazione.';
+
+  @override
+  String get manual_faqCtAutomaticQuestion => 'L\'app suggerisce mai una riscrittura in automatico?';
+
+  @override
+  String get manual_faqCtAutomaticAnswer => 'No. Questo strumento compare solo quando tocchi esplicitamente «Aiutami a dirlo»: Attune non interrompe mai la tua scrittura per suggerire da sola una riformulazione.';
+
+  @override
+  String get manual_faqCtMultipleOptionsQuestion => 'Posso ricevere più di un\'opzione di riscrittura?';
+
+  @override
+  String get manual_faqCtMultipleOptionsAnswer => 'No: vedrai una riscrittura suggerita alla volta. Se non ti sembra giusta, puoi modificarla tu oppure inviare semplicemente il tuo messaggio originale.';
+
+  @override
+  String get manual_faqCtSoftenConcernQuestion => 'Ammorbidirà una preoccupazione vera che ho?';
+
+  @override
+  String get manual_faqCtSoftenConcernAnswer => 'È fatto per non farlo. La riscrittura punta a conservare il tuo vero significato e non dovrebbe ridurre una preoccupazione legittima a nulla, né aggiungere un calore falso che non è davvero tuo.';
+
+  @override
+  String get manual_faqCtLimitQuestion => 'C\'è un limite a quante volte posso usarlo?';
+
+  @override
+  String get manual_faqCtLimitAnswer => 'Sì: fino a 30 riscritture al giorno. Passare da Gentile a Parole semplici (e viceversa) conta come una nuova riscrittura. Se raggiungi il limite, il foglio te lo dice e puoi riprovare domani; puoi sempre inviare il tuo messaggio.';
+
+  @override
+  String get manual_faqCtSavedQuestion => 'La mia bozza o la riscrittura vengono salvate da qualche parte?';
+
+  @override
+  String get manual_faqCtSavedAnswer => 'No: una volta che hai scelto e inviato (o chiuso il foglio), la bozza e la riscrittura suggerita non vengono conservate come registro salvato. Attune annota soltanto, senza alcuna parola, che lo strumento è stato usato e quale bisogno ha individuato.';
+
+  @override
+  String get manual_contactsTitle => 'Contatti';
+
+  @override
+  String get manual_contactsSubtitle => 'Tieni le persone di cui hanno bisogno i vostri piani, come il catering o l\'hotel, dove potete raggiungerle entrambi';
+
+  @override
+  String get manual_contactsChatTitle => 'Condividere un contatto in chat';
+
+  @override
+  String get manual_contactsChatSubtitle => 'Un nome e un numero che il tuo partner può usare subito';
+
+  @override
+  String get manual_contactsChatSendTitle => 'Inviare un contatto';
+
+  @override
+  String get manual_contactsChatSendContent => 'Nella chat, tocca il pulsante degli allegati accanto a dove scrivi e scegli Contatto. Puoi scrivere tu il nome e il numero, oppure toccare Scegli dai miei contatti per compilarli dal tuo telefono, e poi toccare Invia.';
+
+  @override
+  String get manual_contactsChatCardTitle => 'Cosa vede il tuo partner';
+
+  @override
+  String get manual_contactsChatCardContent => 'Il tuo partner vede una scheda con il nome, cosa fa la persona se l\'hai aggiunto, e il primo numero. Quando uno di voi tocca la scheda, potete chiamare, mandare un SMS, scrivere su WhatsApp, inviare un\'email, copiare un numero o salvare la persona nei contatti del telefono. WhatsApp è disponibile per un numero scritto con il prefisso internazionale, come +233 24 123 4567.';
+
+  @override
+  String get manual_contactsChatEditContent => 'Un contatto che hai inviato non si può modificare, quindi se un numero era sbagliato, elimina il messaggio e invia di nuovo il contatto.';
+
+  @override
+  String get manual_contactsBlockTitle => 'Il blocco Contatti in un piano';
+
+  @override
+  String get manual_contactsBlockSubtitle => 'Tutte le persone di cui un piano ha bisogno, a un tocco di distanza';
+
+  @override
+  String get manual_contactsBlockAddTitle => 'Aggiungere un blocco Contatti';
+
+  @override
+  String get manual_contactsBlockAddContent => 'In un piano, tocca Inserisci nella barra in basso e scegli Contatti. I nuovi piani di Eventi, Viaggi, Bebè, Famiglia e Casa e bollette ne hanno già uno, chiamato Suppliers, Trip contacts, Midwife & hospital, Who to call e Useful numbers.';
+
+  @override
+  String get manual_contactsBlockPeopleTitle => 'Aggiungere le persone';
+
+  @override
+  String get manual_contactsBlockPeopleContent => 'Tocca Aggiungi un contatto, poi scrivi un nome, cosa fa la persona (per esempio Catering) e fino a tre numeri e due indirizzi email, oppure tocca Scegli dai miei contatti per compilarli dal tuo telefono.';
+
+  @override
+  String get manual_contactsBlockUseTitle => 'Chiamare, scrivere o condividere';
+
+  @override
+  String get manual_contactsBlockUseContentOn => 'Un contatto con un numero ha i pulsanti Chiama e SMS sulla sua riga. Tocca la riga per tutto il resto, compreso Invia in chat, che manda il contatto alla tua chat, e Modifica il contatto.';
+
+  @override
+  String get manual_contactsBlockUseContentOff => 'Un contatto con un numero ha i pulsanti Chiama e SMS sulla sua riga. Tocca la riga per tutto il resto, compreso Modifica il contatto.';
+
+  @override
+  String get manual_contactsBlockRemoveTitle => 'Rimuovere un contatto';
+
+  @override
+  String get manual_contactsBlockRemoveContent => 'Scorri un contatto verso destra, oppure toccalo e scegli Rimuovi da questo piano, e tocca subito Annulla se cambi idea.';
+
+  @override
+  String get manual_contactsTablesTodosTitle => 'Contatti nelle tabelle e nelle cose da fare';
+
+  @override
+  String get manual_contactsTablesTodosSubtitle => 'La persona giusta accanto alla cosa giusta';
+
+  @override
+  String get manual_contactsTableColumnTitle => 'Una colonna Contatto';
+
+  @override
+  String get manual_contactsTableColumnContent => 'In una tabella, tocca Modifica le colonne, poi Aggiungi colonna, e scegli Contatto. Ogni riga ha allora un posto per una persona, come il fornitore di ciascuna prenotazione, e tocchi il nome per chiamare, scrivere o modificare. Una tabella può avere fino a 3 colonne Contatto.';
+
+  @override
+  String get manual_contactsTodoTitle => 'Un contatto su una cosa da fare';
+
+  @override
+  String get manual_contactsTodoContent => 'Apri una voce di una checklist o una cosa da fare, scegli Modifica i dettagli e aggiungi un contatto sotto Contatto. Se il contatto ha un numero, sulla cosa da fare compare un pulsante di chiamata finché non viene spuntata.';
+
+  @override
+  String get manual_contactsPrivacyTitle => 'I tuoi contatti restano privati';
+
+  @override
+  String get manual_contactsPrivacySubtitle => 'Solo la persona che scegli, e solo per voi due';
+
+  @override
+  String get manual_contactsPrivacyPointsTitle => 'Cosa fa e cosa non fa Attune';
+
+  @override
+  String get manual_contactsPrivacyPointsBullet1 => 'Attune non chiede mai di leggere i contatti del tuo telefono. Quando tocchi Scegli dai miei contatti, il tuo telefono apre la propria lista e Attune riceve solo la persona che scegli.';
+
+  @override
+  String get manual_contactsPrivacyPointsBullet2 => 'Un contatto viene condiviso solo con il tuo partner, nella vostra chat o nei vostri piani.';
+
+  @override
+  String get manual_contactsPrivacyPointsBullet3 => 'I numeri e gli indirizzi email non compaiono mai nelle notifiche, che dicono soltanto che è stato condiviso un contatto.';
+
+  @override
+  String get manual_contactsPrivacyPointsBullet4 => 'La ricerca guarda solo il nome di un contatto e cosa fa, mai un numero o un indirizzo email.';
+
+  @override
+  String get manual_contactsPrivacyPointsBullet5 => 'I contatti fanno parte di «Scarica i miei dati» e vengono eliminati insieme al piano, al messaggio o al tuo account.';
+
+  @override
+  String get manual_faqContactsPermissionQuestion => 'Perché Attune non chiede l\'accesso ai miei contatti?';
+
+  @override
+  String get manual_faqContactsPermissionAnswer => 'Non ne ha bisogno, perché il tuo telefono mostra la propria lista e passa ad Attune solo la persona che scegli, quindi nient\'altro nei tuoi contatti viene mai letto.';
+
+  @override
+  String get manual_faqContactsExistingPlanQuestion => 'Perché il mio piano più vecchio non ha un blocco Contatti?';
+
+  @override
+  String get manual_faqContactsExistingPlanAnswer => 'Solo i piani nuovi partono con uno, quindi in un piano che hai già, tocca Inserisci e scegli Contatti per aggiungerlo.';
+
+  @override
+  String get manual_faqContactsPartnerQuestion => 'Il mio partner può cambiare un contatto che ho aggiunto a un piano?';
+
+  @override
+  String get manual_faqContactsPartnerAnswer => 'Sì, i piani sono condivisi, quindi ciascuno di voi può aggiungere, modificare o rimuovere un contatto.';
+
+  @override
+  String get manual_coupleMapTitle => 'La vostra mappa';
+
+  @override
+  String get manual_coupleMapSubtitle => 'Quanto siete distanti e le storie che avete scelto di fissare, mai il vostro indirizzo';
+
+  @override
+  String get manual_mapAreaTitle => 'Condividere la tua zona';
+
+  @override
+  String get manual_mapAreaSubtitle => 'Il tuo quartiere, mai il tuo indirizzo';
+
+  @override
+  String get manual_mapAreaHowTitle => 'Scegliete entrambi';
+
+  @override
+  String get manual_mapAreaHowContent => 'Tocca la scheda in alto a sinistra sulla mappa e attiva «Condividi la mia zona approssimativa». Vi vedete a vicenda solo quando l\'avete attivata tutti e due.';
+
+  @override
+  String get manual_mapAreaRoughTitle => 'Volutamente approssimativa';
+
+  @override
+  String get manual_mapAreaRoughBullet1 => 'La tua zona appare come un cerchio sfumato largo circa un chilometro o più: mai un punto né una strada.';
+
+  @override
+  String get manual_mapAreaRoughBullet2 => 'Si aggiorna solo quando apri Attune. Niente ti segue in background.';
+
+  @override
+  String get manual_mapAreaRoughBullet3 => 'Dopo alcune ore sbiadisce; dopo 8 ore scompare finché non riapri l\'app.';
+
+  @override
+  String get manual_mapAreaDistanceTitle => 'Quanto siete distanti';
+
+  @override
+  String get manual_mapAreaDistanceContent => 'Una scheda mostra più o meno quanto siete distanti, l\'ora di dove si trova l\'altra persona e i giorni che mancano a quando sarete insieme, se l\'avete pianificato. Quando siete vicini dice semplicemente «Insieme».';
+
+  @override
+  String get manual_mapPauseTitle => 'Mettere in pausa e fermare';
+
+  @override
+  String get manual_mapPauseSubtitle => 'In silenzio, e per entrambi';
+
+  @override
+  String get manual_mapPauseHowTitle => 'Pausa per un po\'';
+
+  @override
+  String get manual_mapPauseHowContent => 'Metti in pausa per 1 ora, 8 ore o finché non riprendi. Mentre uno di voi due è in pausa, nessuno dei due vede l\'altro.';
+
+  @override
+  String get manual_mapPauseSilentContent => 'Nessuno viene avvisato. Quando uno di voi mette in pausa o si ferma, l\'altro vede solo «Al momento sulla mappa ci sei solo tu», come quando una zona è semplicemente non aggiornata.';
+
+  @override
+  String get manual_mapPinsTitle => 'Storie fissate';
+
+  @override
+  String get manual_mapPinsSubtitle => 'Solo i luoghi che scegli';
+
+  @override
+  String get manual_mapPinsHowTitle => 'Fissa una storia quando la pubblichi';
+
+  @override
+  String get manual_mapPinsHowContent => 'Attiva «Fissa sulla nostra mappa» nella fotocamera prima di pubblicare. All\'inizio è disattivato, poi ricorda la tua ultima scelta. Le storie più vecchie non vengono mai fissate per te.';
+
+  @override
+  String get manual_mapPinsRemoveTitle => 'Rimuovi un pin quando vuoi';
+
+  @override
+  String get manual_mapPinsRemoveContent => 'Apri la tua storia e tocca «Rimuovi dalla mappa»: la storia resta, il suo luogo sparisce per sempre. Oppure usa «Rimuovi tutti i miei luoghi» nel foglio di condivisione.';
+
+  @override
+  String get manual_mapPinsHomeTitle => 'Avvisami vicino a casa';
+
+  @override
+  String get manual_mapPinsHomeContent => 'Imposta la tua zona di casa e i pin vicini partono disattivati, così non fissi per sbaglio la porta di casa. La tua zona di casa resta solo su questo telefono.';
+
+  @override
+  String get manual_mapWidgetTitle => 'Nella tua schermata Home';
+
+  @override
+  String get manual_mapWidgetSubtitle => 'La distanza, con discrezione';
+
+  @override
+  String get manual_mapWidgetHowTitle => 'Un widget facoltativo';
+
+  @override
+  String get manual_mapWidgetHowContent => 'Attiva «Mostra la distanza nella mia schermata Home» nel foglio di condivisione, poi aggiungi il widget di Attune dalla lista dei widget del tuo telefono. Mostra più o meno quanto siete distanti, senza nomi né luoghi, e l\'uscita rapida lo cancella.';
+
+  @override
+  String get manual_faqMapHistoryQuestion => 'Il mio partner può vedere dove sono stato o stata?';
+
+  @override
+  String get manual_faqMapHistoryAnswer => 'No. Viene conservata solo la tua zona approssimativa attuale, e viene sostituita ogni volta che apri l\'app. Non c\'è nessuna cronologia, nessun «ultimo accesso» e nessun avviso di arrivo o partenza.';
+
+  @override
+  String get manual_faqMapEndQuestion => 'Cosa succede alla mappa se la nostra relazione finisce?';
+
+  @override
+  String get manual_faqMapEndAnswer => 'Entrambe le zone e ogni storia fissata vengono rimosse dalla mappa condivisa.';
+
+  @override
+  String get manual_couplesJournalTitle => 'Diario di coppia';
+
+  @override
+  String get manual_couplesJournalSubtitle => 'Perché averne uno insieme e come sfruttarlo al meglio';
+
+  @override
+  String get manual_couplesJournalWhyTitle => 'Perché un diario di coppia';
+
+  @override
+  String get manual_couplesJournalWhySubtitle => 'Un posto condiviso, così nulla vive in una testa sola';
+
+  @override
+  String get manual_couplesJournalSharedTitle => 'Condiviso di proposito';
+
+  @override
+  String get manual_couplesJournalSharedContent => 'I piani di solito finiscono sparsi tra chat, screenshot e la memoria di una sola persona. Il diario di coppia li tiene in un posto solo, che è di tutti e due: ciascuno di voi può aggiungere, cambiare o eliminare qualsiasi cosa, e vedete entrambi ogni modifica.';
+
+  @override
+  String get manual_couplesJournalLoadTitle => 'Un peso più leggero';
+
+  @override
+  String get manual_couplesJournalLoadContent => 'Quando le liste, le date e i soldi sono scritti dove potete vederli entrambi, nessuno dei due deve essere quello che ricorda tutto.';
+
+  @override
+  String get manual_couplesJournalNameTitle => 'Porta il vostro nome';
+
+  @override
+  String get manual_couplesJournalNameContent => 'Usa il nome che avete scelto per la vostra chat, per esempio «Il diario degli Harold». Finché non ne scegliete uno, si chiama semplicemente «Diario di coppia».';
+
+  @override
+  String get manual_couplesJournalPrivateContent => 'I piani qui sono condivisi con il tuo partner. Per i pensieri che solo tu devi vedere, usa il tuo **Diario di riflessione**.';
+
+  @override
+  String get manual_couplesJournalInsideTitle => 'Cosa c\'è dentro';
+
+  @override
+  String get manual_couplesJournalInsideSubtitle => 'Tre schede, un solo diario';
+
+  @override
+  String get manual_couplesJournalTabsTitle => 'Pianificazione, Calendario e Mappa';
+
+  @override
+  String get manual_couplesJournalTabsBullet1 => '**Pianificazione:** categorie come Viaggi, Spesa e Obiettivi, ciascuna con i vostri piani.';
+
+  @override
+  String get manual_couplesJournalTabsBullet2 => '**Calendario:** date, rituali e piani, e ciò che aspetta una tua risposta.';
+
+  @override
+  String get manual_couplesJournalTabsBullet3 => '**Mappa:** più o meno quanto siete distanti e le storie che avete fissato (quando disponibile).';
+
+  @override
+  String get manual_couplesJournalDotTitle => 'Il punto';
+
+  @override
+  String get manual_couplesJournalDotContent => 'Un punto su un piano significa che il tuo partner l\'ha aggiunto o cambiato dall\'ultima volta che l\'hai aperto. Anche la sua categoria mostra un punto, e lo mostra anche il diario in Conversazioni. Apri il piano e i punti spariscono.';
+
+  @override
+  String get manual_couplesJournalSearchTitle => 'Cercare nei tuoi piani';
+
+  @override
+  String get manual_couplesJournalSearchContent => 'Per trovare un piano, tocca il cerchio di ricerca in alto a destra, accanto all\'aiuto: la barra in alto diventa il campo di ricerca e i piani che corrispondono riempiono la pagina, dal più recente. Cerca nei titoli, nelle note e nelle voci delle liste, e richiede una connessione. Un regalo che il tuo partner ha prenotato o un\'idea privata non vengono mai cercati. Aprire un piano e tornare indietro mantiene la ricerca; Annulla, o tornare indietro, la chiude.';
+
+  @override
+  String get manual_couplesJournalWaysTitle => 'Modi di usarlo';
+
+  @override
+  String get manual_couplesJournalWaysSubtitle => 'Comunque sia la vostra vita insieme';
+
+  @override
+  String get manual_couplesJournalLivingTitle => 'Vivere insieme';
+
+  @override
+  String get manual_couplesJournalLivingContent => 'Casa e bollette parte con le vostre solite bollette: aggiungi l\'importo e la scadenza di ciascuna, spuntala quando è pagata, e il budget le somma. Spesa è una checklist condivisa, e «Pareggiare i conti?» vi aiuta a pareggiare. Una cosa da fare che nessuno ha preso compare a entrambi sotto «Tocca a te» in Calendario.';
+
+  @override
+  String get manual_couplesJournalDistanceTitle => 'A distanza';
+
+  @override
+  String get manual_couplesJournalDistanceContent => 'Aggiungi un Conto alla rovescia alla prossima visita e un Doppio orologio per sapere sempre che ora è dove si trova l\'altra persona. Quando l\'avete attivata entrambi, la Mappa mostra più o meno quanto siete distanti.';
+
+  @override
+  String get manual_couplesJournalTripTitle => 'Un viaggio o un grande giorno';
+
+  @override
+  String get manual_couplesJournalTripContent => 'Parti da Viaggi: ogni nuovo viaggio include un sondaggio sulla data per accordarvi sulle date, un conto alla rovescia, un budget, le spese condivise e una lista Packing.';
+
+  @override
+  String get manual_couplesJournalDatingTitle => 'Ci frequentiamo, ma non conviviamo';
+
+  @override
+  String get manual_couplesJournalDatingContent => 'Pianificate la prossima in Serate di coppia e annota ciò che ti è piaciuto dopo. Un rituale settimanale sul Calendario tiene il tempo per voi due senza che nessuno debba chiederlo.';
+
+  @override
+  String get manual_couplesJournalGoalsTitle => 'Lavorare verso qualcosa';
+
+  @override
+  String get manual_couplesJournalGoalsContent => 'In Obiettivi, ogni obiettivo ha una data da raggiungere e un conto alla rovescia, un posto per dire perché è importante per te e i suoi passi. La barra dei progressi riempie un segmento per ogni passo che spunti, e dice se siete in linea con la data, e cosa servirebbe in una settimana se siete un po\' indietro.';
+
+  @override
+  String get manual_couplesJournalTenseTitle => 'Quando c\'è tensione';
+
+  @override
+  String get manual_couplesJournalTenseContent => 'Se un piano è diventato un tasto dolente, scegli «Metti da parte con calma» nel suo menu: viene archiviato senza avvisare nessuno, e Riapri lo riporta indietro quando siete pronti.';
+
+  @override
+  String get manual_couplesJournalNotForArgumentsContent => 'Il diario serve per fare le cose insieme, non per tenere il conto né per risolvere discussioni. Nulla al suo interno stabilisce chi ha fatto di più.';
+
+  @override
+  String get manual_couplesJournalHabitsTitle => 'Buone abitudini';
+
+  @override
+  String get manual_couplesJournalHabitsSubtitle => 'Piccole cose che lo fanno funzionare';
+
+  @override
+  String get manual_couplesJournalOwnerTitle => 'Dai un responsabile alle cose da fare';
+
+  @override
+  String get manual_couplesJournalOwnerContent => 'Una voce di una checklist con il nome di qualcuno non cade tra voi due.';
+
+  @override
+  String get manual_couplesJournalSuggestTitle => 'Proponi, non decidere';
+
+  @override
+  String get manual_couplesJournalSuggestContent => 'Sul Calendario, un piano che coinvolge il tuo partner è una proposta: il tuo partner sceglie un orario o rifiuta.';
+
+  @override
+  String get manual_couplesJournalTemplatesTitle => 'Usa i modelli';
+
+  @override
+  String get manual_couplesJournalTemplatesContent => 'Dai un modello a una categoria, e ogni nuovo piano al suo interno parte con i blocchi che usate sempre.';
+
+  @override
+  String get manual_couplesJournalMoreTitle => 'Leggi di più';
+
+  @override
+  String get manual_couplesJournalMoreSubtitle => 'Ogni parte ha la sua guida';
+
+  @override
+  String get manual_couplesJournalLinkPlanningContent => 'Categorie, blocchi, sondaggi, soldi e mettere da parte un piano';
+
+  @override
+  String get manual_couplesJournalLinkTogetherContent => 'Date, rituali, proposte e link del calendario';
+
+  @override
+  String get manual_couplesJournalLinkMapContent => 'Distanza, zone approssimative e storie fissate';
+
+  @override
+  String get manual_couplesJournalLinkReflectionContent => 'Il tuo diario privato, per i pensieri solo tuoi';
+
+  @override
+  String get manual_couplesJournalLinkLifecycleContent => 'Cosa succede al vostro spazio condiviso se lo mettete in pausa o lo chiudete';
+
+  @override
+  String get manual_faqCouplesJournalSeeQuestion => 'Il mio partner può vedere tutto quello che c\'è dentro?';
+
+  @override
+  String get manual_faqCouplesJournalSeeAnswer => 'I piani, le liste e i soldi nel diario di coppia sono condivisi con il tuo partner. Nel Calendario puoi aggiungere un evento privato o a sorpresa che vedi solo tu. Per i pensieri privati, usa il tuo Diario di riflessione.';
+
+  @override
+  String get manual_faqCouplesJournalReflectionQuestion => 'È lo stesso del mio Diario di riflessione?';
+
+  @override
+  String get manual_faqCouplesJournalReflectionAnswer => 'No. Il diario di coppia è condiviso con il tuo partner; il tuo Diario di riflessione è privato e solo tu puoi vederlo.';
+
+  @override
+  String get manual_faqCouplesJournalDotQuestion => 'Perché c\'è un punto su un piano o su una categoria?';
+
+  @override
+  String get manual_faqCouplesJournalDotAnswer => 'Il tuo partner ha aggiunto o cambiato un piano dall\'ultima volta che l\'hai aperto. Il punto compare sul piano, in Recenti e sulla sua categoria; apri il piano e spariscono. Un piano messo da parte con calma non ne mostra mai uno.';
+
+  @override
+  String get manual_faqCouplesJournalEitherQuestion => 'Possiamo cambiare o eliminare le cose entrambi?';
+
+  @override
+  String get manual_faqCouplesJournalEitherAnswer => 'Sì. Ciascuno di voi può aggiungere, cambiare o eliminare qualsiasi cosa al suo interno, e vedete entrambi ogni modifica. Nulla al suo interno stabilisce chi ha fatto di più.';
+
+  @override
+  String get manual_faqCouplesJournalSetAsideQuestion => 'Un piano è diventato un tasto dolente. Possiamo metterlo da parte?';
+
+  @override
+  String get manual_faqCouplesJournalSetAsideAnswer => 'Sì. Scegli «Metti da parte con calma» nel menu del piano: viene archiviato senza avvisare nessuno, e Riapri lo riporta indietro quando siete pronti.';
+
+  @override
+  String get manual_datingModeTitle => 'Incontri';
+
+  @override
+  String get manual_datingModeSubtitle => 'Fino a 3 presentazioni al giorno, mai un mazzo da scorrere';
+
+  @override
+  String get manual_datingWhatItIsTitle => 'Cosa sono gli Incontri';
+
+  @override
+  String get manual_datingWhatItIsSubtitle => 'Poche presentazioni, scelte con cura';
+
+  @override
+  String get manual_datingIntroTitle => 'Fino a 3 presentazioni al giorno';
+
+  @override
+  String get manual_datingIntroContent => 'Incontri ti presenta fino a 3 persone al giorno, in Oggi, all\'ora che scegli. Ogni presentazione dice perché siete state presentate voi due, in base a ciò che entrambe dichiarate di volere e può mostrare, e che Attune non può prevedere l\'intesa. Una presentazione ti aspetta per sette giorni, senza conto alla rovescia. Se nessuna persona è adatta, Oggi lo dice: Attune non allenta mai ciò che hai chiesto per riempire un giorno, e puoi allargare tu stesso o stessa chi incontrare. Non c\'è nessun mazzo da scorrere, nessuna navigazione, nessun contatore e nessuna streak. Se attivi la nota giornaliera, Attune invia «Hai una novità in Attune.» all\'ora che scegli, solo quando c\'è qualcosa di nuovo.';
+
+  @override
+  String get manual_datingNotPredictionContent => 'Attune non può prevedere l\'intesa; incontrarsi è il modo per scoprirla.';
+
+  @override
+  String get manual_datingWhoTitle => 'Chi può usarlo';
+
+  @override
+  String get manual_datingWhoContent => 'Incontri è per persone adulte con un account in regola, che non sono sposate né in una relazione, in un paese dove Attune ha aperto gli Incontri. Guarigione non decide mai quando puoi iniziare a frequentare qualcuno. Se la tua relazione è finita su Attune, gli Incontri si aprono per te quando il vostro spazio condiviso si chiude, 30 giorni dopo la fine, o prima se lo chiudete entrambi.';
+
+  @override
+  String get manual_datingInputsContent => 'Niente del tuo diario, dei quiz o di Guarigione viene usato per presentarti qualcuno. Le tue risposte non vengono mai usate per la pubblicità, mai vendute e mai lette dall\'IA.';
+
+  @override
+  String get manual_datingSetupTitle => 'La configurazione';
+
+  @override
+  String get manual_datingSetupSubtitle => 'Una domanda per schermata';
+
+  @override
+  String get manual_datingSetupStepsTitle => 'Dodici brevi passaggi';
+
+  @override
+  String get manual_datingSetupStepsContent => 'Scegli cosa cerchi, dove ti trovi, come ti descrivi, chi vorresti incontrare, i figli e, se vuoi, la fede. Poi aggiungi da 2 a 6 foto e rispondi a 2 brevi spunti. Puoi fermarti a qualsiasi passaggio e riprendere più tardi.';
+
+  @override
+  String get manual_datingSetupPrivateTitle => 'Cosa resta privato';
+
+  @override
+  String get manual_datingSetupPrivateContent => 'Nessuno vede mai chi vorresti incontrare, la tua posizione esatta o la tua data di nascita. Il tuo genere, la tua fede e il tuo passato matrimoniale compaiono nel tuo profilo solo se lo scegli.';
+
+  @override
+  String get manual_datingSetupPhotosTitle => 'Le tue foto';
+
+  @override
+  String get manual_datingSetupPhotosContent => 'Ogni foto viene controllata prima che qualcuno la veda. Le foto con bambini non possono essere usate. Dal 30º giorno del tuo account puoi scegliere di mostrare le tue foto solo dopo che vi siete interessati entrambi.';
+
+  @override
+  String get manual_datingSetupVerifyTitle => 'Verificare che sei tu';
+
+  @override
+  String get manual_datingSetupVerifyContent => 'Prima della tua prima presentazione, un breve video selfie verifica che sei una persona reale e che le tue foto sono tue, e può confermare che hai più di 18 anni. Il video viene eliminato subito e Attune conserva solo l\'esito della verifica. La verifica video fa lampeggiare dei colori sullo schermo; se le luci lampeggianti ti danno problemi, puoi verificare in un altro modo. Se il video non riesce a confermare la tua età, verifichi con il tuo documento d\'identità. Se verifichi prima con il documento, un breve video o due foto veloci controllano poi che le tue foto siano tue. Se la data di nascita sul tuo documento non corrisponde a quella che ci hai dato, puoi correggere la data di nascita e verificare di nuovo. Se la verifica del documento non riesce, gli Incontri non sono disponibili sul tuo account; se pensi che sia un errore, contatta l\'assistenza. Se la verifica video non funziona per te, una persona può guardare due foto veloci per controllare che sei tu. Questo verifica che sei tu, non la tua età.';
+
+  @override
+  String get manual_datingInterestTitle => 'Interesse e match';
+
+  @override
+  String get manual_datingInterestSubtitle => 'Entrambi, oppure niente';
+
+  @override
+  String get manual_datingDoubleOptInTitle => 'Un match richiede entrambi';
+
+  @override
+  String get manual_datingDoubleOptInContent => 'Rispondi a ogni presentazione con «Mi interessa» o «Non fa per me», e puoi annullare «Non fa per me» per qualche secondo. Nessuno viene avvisato che hai scartato o che sei interessato o interessata. Un match compare solo quando vi interessate a vicenda: ciascuno di voi vede una sola volta «Tu e (nome della persona) vi interessate a vicenda», in Oggi. Alcune foto restano nascoste finché non vi interessate entrambi; le vedi quando c\'è il match. Sotto «Altro», «Blocca» chiude una presentazione per entrambi: l\'altra persona non viene avvisata e non ti viene mai più presentata, anche se crea un nuovo account con lo stesso numero.';
+
+  @override
+  String get manual_datingFormerPartnerTitle => 'Gli ex partner non vengono mai presentati';
+
+  @override
+  String get manual_datingFormerPartnerContent => 'Un ex partner di Attune non ti viene mai presentato, anche se uno di voi crea in seguito un nuovo account.';
+
+  @override
+  String get manual_datingNeverIntroduceTitle => 'Non presentarmi mai a questi numeri';
+
+  @override
+  String get manual_datingNeverIntroduceContent => 'Nelle impostazioni degli Incontri puoi aggiungere fino a 50 numeri di telefono, con un nome che vedi solo tu. Attune non ti presenterà mai la persona che usa uno di quei numeri, né ora né in futuro, e non le verrà mai detto. Attune conserva un codice ricavato da ciascun numero, non il numero. Aggiungere un numero dice sempre «Aggiunto.», a chiunque appartenga. Una presentazione già fatta viene ritirata; una conversazione già in corso viene chiusa con Blocca.';
+
+  @override
+  String get manual_datingOtherCountriesTitle => 'Altri paesi';
+
+  @override
+  String get manual_datingOtherCountriesContent => 'Le presentazioni restano nel tuo paese, a meno che tu non ne scelga un altro nelle impostazioni degli Incontri, una volta verificato o verificata e quando il tuo account ha 14 giorni. Ti vengono presentate persone di un altro paese solo se sono verificate, hanno un account di almeno 14 giorni e hanno scelto anche il tuo paese. Le truffe spesso iniziano con qualcuno all\'estero: non mandare mai soldi a qualcuno che non hai incontrato.';
+
+  @override
+  String get manual_datingChatTitle => 'Conversazioni';
+
+  @override
+  String get manual_datingChatContent => 'Quando c\'è un match, potete scrivervi in Conversazioni: solo testo, fino a 1.000 caratteri. Numeri di telefono, email, nomi utente e link compaiono come «•••» finché non toccate entrambi Scambiate i recapiti, che puoi proporre a partire da tre giorni dopo il match; una volta che avete scambiato entrambi, non si può annullare. Non ci sono conferme di lettura e nessuno può vedere quando sei online o stai scrivendo. Lo scudo in alto in una conversazione ti permette di segnalare, bloccare, annullare il match, chiudere con gentilezza, organizzare un incontro, dire che vi siete incontrati o trovare risorse di sicurezza. Annullare il match chiude la conversazione per entrambi e non vi verrete presentati di nuovo.';
+
+  @override
+  String get manual_datingMeetTitle => 'Conoscersi e incontrarsi';
+
+  @override
+  String get manual_datingMeetContent => 'Una nuova conversazione può iniziare con alcune domande a cui rispondete entrambi; vedete la risposta dell\'altro quando avete risposto tutti e due, e puoi saltarne qualsiasi. Dopo una settimana, e di nuovo dopo tre settimane, Attune chiede con delicatezza come sta andando. Se vuoi smettere, Chiudi con gentilezza invia un breve messaggio gentile e chiude la conversazione per entrambi. Prima di incontrarvi, Organizza un incontro ha una breve checklist di sicurezza. Condividi il mio piano invia l\'ora e il luogo a una persona di cui ti fidi; non include mai il nome o la foto dell\'altra persona. Attune non salva mai dove vi incontrate: il tuo piano resta solo sul tuo telefono finché Attune è aperta, e l\'uscita rapida lo dimentica. Viene conservata solo l\'ora del check-in che chiedi, così Attune può inviarlo. Controllate come sto ti invia una semplice notifica, «Un breve check-in da Attune.», tre ore dopo l\'incontro; richiede le notifiche attive per Attune, e Attune ti avvisa se sono disattivate. Chiedi aiuto chiede prima conferma, poi mostra i numeri di emergenza del tuo paese e propone un testo che invii tu a una persona di cui ti fidi. Tocca Ci siamo incontrati quando è successo; Attune smette allora di chiedere come sta andando.';
+
+  @override
+  String get manual_datingMoneyContent => 'Non mandare mai soldi, dati del conto o denaro mobile a qualcuno che non hai incontrato di persona, qualunque sia la storia. Se qualcuno lo chiede, segnalalo dallo scudo in alto nella conversazione.';
+
+  @override
+  String get manual_datingReportTitle => 'Segnalare, e se il tuo account viene limitato';
+
+  @override
+  String get manual_datingReportContent => 'Segnala qualcuno dallo scudo in una conversazione, da una scheda di sicurezza, da una scheda in Oggi o da una conversazione chiusa negli ultimi 30 giorni. Scegli cosa è successo e, se vuoi, raccontaci di più. Una persona esamina ogni segnalazione. All\'altra persona non viene mai detto chi l\'ha segnalata né cosa hai scritto. Una segnalazione non blocca mai nessuno da sola: per le segnalazioni più gravi, un profilo viene messo in pausa subito solo quando segnalazioni separate, o una segnalazione e un altro segnale di sicurezza, vanno nella stessa direzione, e poi una persona se ne occupa. Se il tuo account di Incontri viene limitato, Incontri mostra perché. Se il tuo account di Incontri viene sospeso, puoi fare ricorso una volta; una persona diversa da quella che ha preso la decisione esamina il tuo ricorso, di solito entro 7 giorni. Una pausa mentre esaminiamo una segnalazione non ha ricorso, a meno che non sia stata riportata da un account precedente: finisce con una decisione. Anche un controllo dell\'età non ha ricorso: finisce quando verifichi la tua età con l\'assistenza. Il resto di Attune funziona come al solito.';
+
+  @override
+  String get manual_datingPrivacyOnPhoneTitle => 'Sul tuo telefono';
+
+  @override
+  String get manual_datingPrivacyOnPhoneSubtitle => 'Discreto per progetto';
+
+  @override
+  String get manual_datingNotificationsTitle => 'Notifiche semplici';
+
+  @override
+  String get manual_datingNotificationsContent => 'Le notifiche degli Incontri non nominano mai gli Incontri. Mostrano solo «Attune» e una breve riga: «Hai una novità in Attune.», «Un breve check-in da Attune.» per un check-in che hai chiesto o, per qualcosa di cui hai chiesto di essere avvisato o avvisata, «Qualcosa che hai chiesto è pronto in Attune.». Toccarne una apre Io; un check-in apre «Com\'è andata?», dopo il tuo PIN di sicurezza se gli Incontri sono bloccati.';
+
+  @override
+  String get manual_datingLockTitle => 'Il blocco degli Incontri';
+
+  @override
+  String get manual_datingLockContent => 'Se qualcun altro usa il tuo telefono, puoi bloccare gli Incontri con il tuo PIN di sicurezza nelle impostazioni degli Incontri e chiedere il PIN ogni volta che Attune si apre.';
+
+  @override
+  String get manual_datingNewPhoneTitle => 'Un telefono nuovo';
+
+  @override
+  String get manual_datingNewPhoneContent => 'Su un telefono nuovo, un telefono ripristinato da un backup o dopo un problema con il telefono o con l\'app, Incontri ti chiede di verificare che sei tu prima di mostrare qualsiasi cosa: un breve controllo video, oppure una persona guarda due foto veloci. Non ti chiede mai più il documento d\'identità. Incontri continua a funzionare su un massimo di tre dei tuoi telefoni, e un telefono che non usi per gli Incontri da 180 giorni richiede di nuovo la verifica. Se hai iniziato a configurare gli Incontri su un altro telefono e non avevi ancora superato la verifica, ricominci da capo su questo, così le tue risposte restano private. Ricominciare mantiene il tuo elenco «Non presentarmi mai», e puoi comunque eliminarlo da Lascia gli Incontri ed elimina i miei dati. Le persone rimaste nel tuo elenco da prima restano protette ma non vengono mostrate, e non si possono rimuovere una alla volta: per rimuoverle, lascia gli Incontri ed elimina i tuoi dati. Se Attune non riesce proprio a controllare il tuo telefono, chiudi Attune e riaprila; se continua a succedere, contatta l\'assistenza.';
+
+  @override
+  String get manual_datingScreenTitle => 'Screenshot e uscita rapida';
+
+  @override
+  String get manual_datingScreenContent => 'Su Android, uno screenshot o una registrazione dello schermo delle pagine degli Incontri esce vuoto. Un iPhone o un iPad non può bloccare uno screenshot, quindi Attune nasconde il suo schermo nel selettore delle app e sfoca le pagine degli Incontri mentre lo schermo viene registrato o condiviso. Le foto degli Incontri non vengono mai salvate sul tuo telefono né nella tua galleria. L\'uscita rapida dimentica tutto ciò che gli Incontri stavano mostrando; il tuo blocco degli Incontri e il tuo PIN di sicurezza restano come sono.';
+
+  @override
+  String get manual_datingAppIconTitle => 'Un\'icona dell\'app neutra';
+
+  @override
+  String get manual_datingAppIconContent => 'Icona dell\'app, in Impostazioni o nelle impostazioni degli Incontri, cambia l\'icona di Attune sulla tua schermata Home con una semplice; il nome resta lo stesso. Un iPhone o un iPad mostra un messaggio quando cambia; su Android il telefono può chiudere Attune mentre cambia, e l\'icona può spostarsi o sparire dalla schermata Home (resta nella lista delle app). L\'uscita rapida e la disconnessione non la rimettono mai com\'era: solo tu puoi farlo, in Icona dell\'app.';
+
+  @override
+  String get manual_datingAwayTitle => 'Quando viaggi';
+
+  @override
+  String get manual_datingAwayContent => 'Se ti trovi in un paese dove gli Incontri non sono aperti, o dove alcune presentazioni non sono consentite, Attune nasconde gli Incontri, o quelle presentazioni, su questo telefono finché sei lì e non ne fa di nuove. Le tue conversazioni sono al sicuro e tornano quando te ne vai. Io mostra solo una breve riga e «Cosa significa»: la nota e le sue scelte (tenerlo nascosto, mostrarlo comunque su questo telefono, mettere in pausa gli Incontri, impostare un PIN) sono in una pagina a parte, dietro il tuo blocco degli Incontri se è attivo. Non arriva mai come notifica.';
+
+  @override
+  String get manual_datingControlTitle => 'Mettere in pausa e andarsene';
+
+  @override
+  String get manual_datingControlSubtitle => 'Quando vuoi';
+
+  @override
+  String get manual_datingPauseTitle => 'Metti in pausa gli Incontri';
+
+  @override
+  String get manual_datingPauseContent => 'Mettere in pausa significa che nessuna persona nuova ti vede, e le tue conversazioni restano aperte. Nessuno viene avvisato.';
+
+  @override
+  String get manual_datingLeaveTitle => 'Lascia gli Incontri ed elimina i miei dati';
+
+  @override
+  String get manual_datingLeaveContent => 'Lasciare elimina subito il tuo profilo degli Incontri, le foto, gli spunti, chi vorresti incontrare, le tue risposte su genere e fede, le tue impostazioni e le tue note private. Le tue conversazioni vengono conservate per 30 giorni così che ciascuno di voi possa ancora segnalare un problema, poi eliminate. Solo se il tuo account è limitato o hai bloccato qualcuno, un codice ricavato dal tuo numero di telefono, mai il numero stesso, viene conservato per sicurezza fino a 2 anni. Viene conservata una registrazione di quando hai accettato i termini degli Incontri e di quando te ne sei andato o andata. Il tuo elenco «Non presentarmi mai» viene conservato solo se spunti la casella per tenerlo nel caso tu torni; contiene codici, non numeri.';
+
+  @override
+  String get manual_datingNotAutoRelationshipContent => 'Un match non crea mai una relazione su Attune da solo. Diventare una coppia su Attune è un passaggio separato che scegliete entrambi.';
+
+  @override
+  String get manual_faqDatingWhenAvailableQuestion => 'Quando posso usare gli Incontri?';
+
+  @override
+  String get manual_faqDatingWhenAvailableAnswer => 'Quando lo scegli, come persona adulta con un account in regola, che non è sposata né in una relazione, in un paese dove gli Incontri sono aperti. Guarigione non lo decide mai. Se la tua relazione è finita su Attune, gli Incontri si aprono per te quando il vostro spazio condiviso si chiude, 30 giorni dopo la fine, o prima se lo chiudete entrambi; nel frattempo puoi configurare gli Incontri.';
+
+  @override
+  String get manual_faqDatingSwipeQuestion => 'Gli Incontri sono un\'app in cui si scorre?';
+
+  @override
+  String get manual_faqDatingSwipeAnswer => 'No. Non c\'è nessun mazzo da scorrere, nessuna navigazione e nessun contatore. Ricevi fino a 3 presentazioni al giorno, ciascuna con i motivi per cui siete state presentate voi due.';
+
+  @override
+  String get manual_faqDatingNotOpenQuestion => 'Perché gli Incontri non sono aperti dove vivo?';
+
+  @override
+  String get manual_faqDatingNotOpenAnswer => 'Attune apre gli Incontri un paese alla volta, per poterli mantenere sicuri e ben curati. Puoi chiedere di essere avvisato o avvisata quando apriranno dove ti trovi.';
+
+  @override
+  String get manual_faqDatingRejectionVisibleQuestion => 'Qualcuno saprà se ho detto «Non fa per me»?';
+
+  @override
+  String get manual_faqDatingRejectionVisibleAnswer => 'No. A nessuno viene detto che hai scartato. Un match compare solo quando vi interessate a vicenda.';
+
+  @override
+  String get manual_faqDatingWhoSeesQuestion => 'Chi vede le mie risposte?';
+
+  @override
+  String get manual_faqDatingWhoSeesAnswer => 'Nessuno vede chi vorresti incontrare, la tua posizione esatta o la tua data di nascita. Il tuo genere, la tua fede e il tuo passato matrimoniale compaiono nel tuo profilo solo se li attivi.';
+
+  @override
+  String get manual_faqDatingMoneyRequestQuestion => 'Un match mi chiede soldi. È normale?';
+
+  @override
+  String get manual_faqDatingMoneyRequestAnswer => 'No. Non mandare mai soldi, dati del conto o denaro mobile a qualcuno che non hai incontrato di persona, qualunque sia il motivo. Segnalalo dalla conversazione.';
+
+  @override
+  String get manual_faqDatingLeaveQuestion => 'Cosa succede ai miei dati se me ne vado?';
+
+  @override
+  String get manual_faqDatingLeaveAnswer => 'Il tuo profilo degli Incontri, le foto e le risposte vengono eliminati subito. Le conversazioni vengono conservate per 30 giorni così che ciascuno di voi possa segnalare un problema, poi eliminate. Solo se il tuo account è limitato o hai bloccato qualcuno, un codice ricavato dal tuo numero di telefono, mai il numero stesso, viene conservato per sicurezza fino a 2 anni. Viene conservata una registrazione di quando hai accettato i termini degli Incontri e di quando te ne sei andato o andata. Il tuo elenco «Non presentarmi mai» viene conservato solo se scegli di tenerlo quando te ne vai.';
+
+  @override
+  String get manual_gamesTitle => 'Giochi';
+
+  @override
+  String get manual_gamesSubtitle => 'Modi divertenti per entrare in sintonia con il tuo partner';
+
+  @override
+  String get manual_gamesOverviewTitle => 'A cosa servono i Giochi';
+
+  @override
+  String get manual_gamesOverviewSubtitle => 'Connessione, non competizione';
+
+  @override
+  String get manual_gamesPurposeTitle => 'Giocate insieme, scoprite qualcosa l\'uno dell\'altra';
+
+  @override
+  String get manual_gamesPurposeContent => 'I Giochi di Attune sono brevi attività strutturate che tu e il tuo partner fate insieme: rispondere alle stesse domande, confrontare le scelte e vedere dove coincidete. Sono pensati per far nascere una vera conversazione, non per dare punteggi né classifiche.';
+
+  @override
+  String get manual_gamesListTitle => 'Sette giochi';
+
+  @override
+  String get manual_gamesListBullet1 => '**Questo o quello:** scelte veloci, risultati rivelati insieme.';
+
+  @override
+  String get manual_gamesListBullet2 => '**Verità o Obbligo:** spunti giocosi per due.';
+
+  @override
+  String get manual_gamesListBullet3 => '**36 domande:** un modo lento e guidato per sentirsi più vicini.';
+
+  @override
+  String get manual_gamesListBullet4 => '**Caccia alla parola:** una parola nascosta. Trovala a modo tuo.';
+
+  @override
+  String get manual_gamesListBullet5 => '**Serpenti e scale:** niente domande, solo un dado.';
+
+  @override
+  String get manual_gamesListBullet6 => '**Scacchi:** una vera partita a scacchi, coi tuoi tempi.';
+
+  @override
+  String get manual_gamesListBullet7 => '**Biliardo:** palla 8, un tiro alla volta.';
+
+  @override
+  String get manual_gamesComingSoonContent => 'Gli altri giochi in Giochi sono segnati In arrivo. Non si possono ancora avviare.';
+
+  @override
+  String get manual_gamesHubTitle => 'Trovare un gioco';
+
+  @override
+  String get manual_gamesHubSubtitle => 'Giochi, e una pagina per ogni gioco';
+
+  @override
+  String get manual_gamesOpenHubTitle => 'Giochi e In corso';
+
+  @override
+  String get manual_gamesOpenHubContent => 'Il pulsante dei giochi nella tua chat apre Giochi. In corso elenca i giochi che tu e il tuo partner avete avviato. Dove l\'app sa di chi è la mossa, una riga dice Tocca a te, oppure In attesa di seguito dal nome del tuo partner (In attesa del tuo partner quando il nome non è noto); dove non lo sa, la riga nomina solo il gioco.';
+
+  @override
+  String get manual_gamesPageTitle => 'Una pagina per ogni gioco';
+
+  @override
+  String get manual_gamesPageContent => 'Ogni gioco ha la sua pagina con un solo pulsante che dice cosa puoi fare ora: Gioca, Unisciti, Tocca a te, In attesa di seguito dal nome del tuo partner (In attesa del tuo partner quando il nome non è noto), oppure Gioca ancora. Quando l\'app non sa di chi è la mossa, il pulsante dice Apri il gioco. Sotto ci sono le righe del gioco, come i suoi toni, le tue domande e Partite passate, e «?» spiega come si gioca.';
+
+  @override
+  String get manual_gamesPlayInvitesTitle => 'Gioca invia l\'invito';
+
+  @override
+  String get manual_gamesPlayInvitesContent => 'Gioca crea l\'invito, e nella tua chat compare una scheda per il gioco. Toccando la scheda si apre quel gioco.';
+
+  @override
+  String get manual_gamesSettingsTitle => 'L\'ingranaggio';
+
+  @override
+  String get manual_gamesSettingsContent => 'L\'ingranaggio nelle schermate di un gioco contiene Effetti sonori e Vibrazione. Restano su questo telefono e valgono per tutti i giochi.';
+
+  @override
+  String get manual_gamesLeavingTitle => 'Lasciare un gioco';
+
+  @override
+  String get manual_gamesLeavingSubtitle => 'Cosa fa dipende dal gioco';
+
+  @override
+  String get manual_gamesLeaveByGameTitle => 'L\'uscita, gioco per gioco';
+
+  @override
+  String get manual_gamesLeaveByGameContent => 'Cosa fa l\'uscita dipende dal gioco, e l\'argomento di ciascun gioco ne dice di più. Nelle impostazioni dell\'ingranaggio:';
+
+  @override
+  String get manual_gamesLeaveByGameBullet1 => '**Questo o quello:** nelle impostazioni non c\'è nessuna riga Lascia. Il gioco ti aspetta, con qualsiasi scelta tu abbia fatto salvata.';
+
+  @override
+  String get manual_gamesLeaveByGameBullet2 => '**Verità o Obbligo:** Lascia il gioco chiede prima conferma, poi termina il gioco per te e per il tuo partner.';
+
+  @override
+  String get manual_gamesLeaveByGameBullet3 => '**36 domande:** Termina il percorso chiede prima conferma, poi termina il percorso per te e per il tuo partner.';
+
+  @override
+  String get manual_gamesLeaveByGameBullet4 => '**Caccia alla parola:** durante la tua caccia, Smetti di cercare termina solo la tua ricerca. Prima che qualcuno abbia iniziato, Termina questa caccia chiede prima conferma, poi termina la caccia per te e per il tuo partner.';
+
+  @override
+  String get manual_gamesLeaveByGameBullet5 => '**Serpenti e scale:** Termina questa partita chiede prima conferma, poi termina la partita per te e per il tuo partner.';
+
+  @override
+  String get manual_gamesLeaveByGameBullet6 => '**Scacchi:** finché non avete fatto entrambi la prima mossa, Termina la partita chiede prima conferma, poi termina la partita senza risultato. Dopo, Abbandona chiede prima conferma, poi termina la partita e vince il tuo partner.';
+
+  @override
+  String get manual_gamesLeaveByGameBullet7 => '**Biliardo:** finché non sono stati fatti due tiri, Termina la partita chiede prima conferma, poi termina la partita senza risultato. Dopo, Abbandona chiede prima conferma, poi termina la partita e vince il tuo partner.';
+
+  @override
+  String get manual_gamesPausingTitle => 'Tornare a un gioco';
+
+  @override
+  String get manual_gamesPausingSubtitle => 'La vita capita: il tuo gioco ti aspetta';
+
+  @override
+  String get manual_gamesResumeTitle => 'A che punto è adesso';
+
+  @override
+  String get manual_gamesResumeContent => 'Se chiudi l\'app a metà partita, riaprendo il gioco viene letto di nuovo e mostra a che punto è adesso, compresa qualsiasi mossa che il tuo partner ha fatto nel frattempo.';
+
+  @override
+  String get manual_gamesHistoryTitle => 'Guardare indietro';
+
+  @override
+  String get manual_gamesHistoryContent => 'I giochi finiti sono elencati sotto Partite passate nelle pagine di Questo o quello, Verità o Obbligo, Caccia alla parola, Serpenti e scale, Scacchi e Biliardo. In 36 domande, Il tuo percorso e le risposte di ogni capitolo conservano ciò che hai scritto.';
+
+  @override
+  String get manual_gamesNotificationsTitle => 'Notifiche';
+
+  @override
+  String get manual_gamesNotificationsSubtitle => 'Una breve nota quando un gioco ha bisogno di te';
+
+  @override
+  String get manual_gamesPushWhenTitle => 'Quando ricevi notizie da un gioco';
+
+  @override
+  String get manual_gamesPushWhenContent => 'Attune ti invia una notifica:';
+
+  @override
+  String get manual_gamesPushWhenBullet1 => 'Quando tocca a te: «Tocca a te» e «Un gioco ti aspetta.»';
+
+  @override
+  String get manual_gamesPushWhenBullet2 => 'Quando il tuo partner ti invita: «Un gioco ti aspetta».';
+
+  @override
+  String get manual_gamesPushWhenBullet3 => 'Quando il tuo partner si unisce a un gioco che hai avviato: «Partita iniziata» e «Il tuo partner si è unito.» In Serpenti e scale chi si unisce lancia per primo, quindi senti «Tocca a te» dopo il suo lancio.';
+
+  @override
+  String get manual_gamesPushWhenBullet4 => 'Quando il tuo partner finisce un gioco: «Partita finita».';
+
+  @override
+  String get manual_gamesPushWhenBullet5 => 'In Questo o quello, quando il tuo partner ti manda un promemoria: «Tocca a te» e «Un gioco ti aspetta.»';
+
+  @override
+  String get manual_gamesPushTimingTitle => 'Circa un minuto dopo';
+
+  @override
+  String get manual_gamesPushTimingContent => 'La notifica di una mossa arriva circa un minuto dopo la mossa, e non arriva affatto se nel frattempo hai giocato. Quella di un gioco finito non viene inviata se hai già visto come è finito. Nessuna viene inviata quando un gioco viene lasciato, rifiutato o scade. Tra le 22 e le 8 nel tuo fuso orario, la notifica di un gioco aspetta fino alle 8, a meno che il gioco non si stia giocando proprio in quel momento.';
+
+  @override
+  String get manual_gamesPushPrivateContent => 'La notifica di un gioco non nomina mai il gioco, così chi vede la tua schermata di blocco non può capire a cosa stai giocando. Dice una sola breve riga: che un gioco è in attesa, che tocca a te, che il tuo partner si è unito o che il gioco è finito. Non dice mai cosa qualcuno ha risposto, scelto o tirato. Dentro Attune il nome del gioco compare come al solito.';
+
+  @override
+  String get manual_gamesPushTapTitle => 'Toccare una notifica';
+
+  @override
+  String get manual_gamesPushTapContent => 'Toccare la notifica di un gioco apre quel gioco, anche se Attune era chiusa. Se quel gioco non può essere aperto, si apre invece Giochi.';
+
+  @override
+  String get manual_gamesPushOffContent => 'Per fermarle, disattiva Attiva le notifiche push in Impostazioni → Notifiche. Questo ferma ogni notifica push di Attune, non solo quelle dei giochi.';
+
+  @override
+  String get manual_faqGamesScoreQuestion => 'I Giochi tengono il punteggio o ci mettono in classifica?';
+
+  @override
+  String get manual_faqGamesScoreAnswer => 'No. I Giochi riguardano la connessione, non la competizione né dare punteggi a te rispetto ad altre coppie. I match sono solo un modo divertente per accorgersi di dove vi allineate: non c\'è nessuna classifica né voto.';
+
+  @override
+  String get manual_faqGamesComingSoonQuestion => 'Perché non posso avviare alcuni dei giochi?';
+
+  @override
+  String get manual_faqGamesComingSoonAnswer => 'Quelli sono segnati In arrivo. Per ora puoi giocare a Questo o quello, Verità o Obbligo, 36 domande, Caccia alla parola, Serpenti e scale, Scacchi e Biliardo.';
+
+  @override
+  String get manual_faqGamesSeePartnerFirstQuestion => 'Posso vedere la risposta del mio partner prima di inviare la mia?';
+
+  @override
+  String get manual_faqGamesSeePartnerFirstAnswer => 'No. In Questo o quello e in 36 domande, le risposte restano nascoste l\'una all\'altra finché non avete risposto entrambi. È voluto, così la tua risposta è davvero tua e non influenzata dall\'aver visto prima la sua.';
+
+  @override
+  String get manual_faqGamesLeftMidGameQuestion => 'Cosa succede se chiudo l\'app a metà di un gioco?';
+
+  @override
+  String get manual_faqGamesLeftMidGameAnswer => 'Il tuo gioco viene conservato. Riaprendolo mostra a che punto è adesso, compresa qualsiasi mossa che il tuo partner ha fatto nel frattempo.';
+
+  @override
+  String get manual_faqGamesPushDelayQuestion => 'Perché una notifica «Tocca a te» arriva un minuto dopo la mossa?';
+
+  @override
+  String get manual_faqGamesPushDelayAnswer => 'Attune aspetta circa un minuto, e non invia nulla se nel frattempo hai giocato, così non ricevi notifiche per un gioco in cui stai già giocando.';
+
+  @override
+  String get manual_faqGamesPushLockScreenQuestion => 'Qualcuno che vede la mia schermata di blocco può leggere il nostro gioco?';
+
+  @override
+  String get manual_faqGamesPushLockScreenAnswer => 'No. La notifica di un gioco dice solo il nome del gioco e che tocca a te, che il tuo partner si è unito o che il gioco è finito. Non mostra mai cosa qualcuno ha risposto, scelto o tirato, né il tono del gioco.';
+
+  @override
+  String get manual_hardMomentTitle => 'In un momento difficile';
+
+  @override
+  String get manual_hardMomentSubtitle => 'Una pausa, una riparazione, delle scuse o un inizio più gentile, con parole tue';
+
+  @override
+  String get manual_hardMomentWhatTitle => 'Cos\'è';
+
+  @override
+  String get manual_hardMomentWhatSubtitle => 'Quattro piccoli strumenti per quando le cose si scaldano';
+
+  @override
+  String get manual_hardMomentWhereTitle => 'Dove trovarlo';
+
+  @override
+  String get manual_hardMomentWhereContent => 'In Chat, tocca il cuore in alto e scegli «In un momento difficile». Ottieni quattro strumenti: Fai una pausa, Riparazione, Aiutami a chiedere scusa e Inizia una conversazione. Puoi anche tenere premuto il pulsante di invio per aprire subito Riparazione.';
+
+  @override
+  String get manual_hardMomentNeverSendsContent => 'Qui nulla viene inviato da solo. Gli strumenti di riparazione, scuse e conversazione compilano soltanto la tua casella del messaggio: puoi cambiare ogni parola, oppure non inviare affatto. Fai una pausa invia un solo messaggio fisso, e solo quando tocchi Invia.';
+
+  @override
+  String get manual_hardMomentPauseTitle => 'Fai una pausa';
+
+  @override
+  String get manual_hardMomentPauseSubtitle => 'Fai un passo indietro, con un orario per tornare';
+
+  @override
+  String get manual_hardMomentPauseHowTitle => 'Un messaggio che indica quando torni';
+
+  @override
+  String get manual_hardMomentPauseHowContent => 'Scegli uno di tre brevi messaggi e tocca Invia. Ognuno dice che stai facendo un passo indietro per un tempo stabilito e che tornerai, per esempio: «Mi sta travolgendo tutto. Faccio un passo indietro per 30 minuti, non da te. Poi torno.» Arriva come un normale messaggio.';
+
+  @override
+  String get manual_hardMomentPauseTimerTitle => 'Un timer che vedi solo tu';
+
+  @override
+  String get manual_hardMomentPauseTimerContent => 'Una piccola scheda sopra la casella del messaggio conta alla rovescia la tua pausa, con un promemoria per fare qualcosa di calmante. Quando il tempo è finito dice «È ora di riprendere il contatto» e propone Inizia una conversazione. Il tuo partner non vede mai un timer.';
+
+  @override
+  String get manual_hardMomentPauseReplyTitle => 'Una risposta facoltativa';
+
+  @override
+  String get manual_hardMomentPauseReplyContent => 'Il tuo partner può vedere una risposta con un tocco sotto la tua pausa: «Va bene. Io ci sono.» Viene proposta una sola volta, per al massimo un\'ora, e solo finché non scrive qualcos\'altro. Non è mai obbligato a usarla.';
+
+  @override
+  String get manual_hardMomentPauseResearchContent => 'Una pausa di venti minuti o più, con un ritorno dichiarato, permette al corpo di calmarsi dopo un momento acceso. Dire quando tornerai è ciò che evita che una pausa sembri un andarsene.';
+
+  @override
+  String get manual_hardMomentRepairTitle => 'Riparazione';
+
+  @override
+  String get manual_hardMomentRepairSubtitle => 'Una frase breve per addolcire le cose';
+
+  @override
+  String get manual_hardMomentRepairListTitle => 'Sei frasi da cui partire';
+
+  @override
+  String get manual_hardMomentRepairListContent => 'Toccane una e viene aggiunta al tuo messaggio:';
+
+  @override
+  String get manual_hardMomentRepairListBullet1 => 'Possiamo ricominciare?';
+
+  @override
+  String get manual_hardMomentRepairListBullet2 => 'Vedo la mia parte in tutto questo.';
+
+  @override
+  String get manual_hardMomentRepairListBullet3 => 'Mi è uscito male.';
+
+  @override
+  String get manual_hardMomentRepairListBullet4 => 'Sto dalla tua parte, anche adesso.';
+
+  @override
+  String get manual_hardMomentRepairListBullet5 => 'Possiamo rallentare?';
+
+  @override
+  String get manual_hardMomentRepairListBullet6 => 'Mi serve un minuto, poi torno.';
+
+  @override
+  String get manual_hardMomentApologyTitle => 'Aiutami a chiedere scusa';
+
+  @override
+  String get manual_hardMomentApologySubtitle => 'Con parole tue';
+
+  @override
+  String get manual_hardMomentApologyFieldsTitle => 'Quattro brevi spunti';
+
+  @override
+  String get manual_hardMomentApologyFieldsContent => 'Compila quanti vuoi; il primo è l\'unico che serve:';
+
+  @override
+  String get manual_hardMomentApologyFieldsBullet1 => '**Cosa ho fatto**';
+
+  @override
+  String get manual_hardMomentApologyFieldsBullet2 => '**Cosa ti è costato**';
+
+  @override
+  String get manual_hardMomentApologyFieldsBullet3 => '**Cosa farò per rimediare**';
+
+  @override
+  String get manual_hardMomentApologyFieldsBullet4 => '**Una cosa che farò diversamente**';
+
+  @override
+  String get manual_hardMomentApologyActionContent => 'Una promessa non è una riparazione; un\'azione sì. Le scuse non chiedono mai il perdono, e al tuo partner non viene mai chiesto di accettarle: non c\'è nessun pulsante «perdonato» e nessuna registrazione del fatto che ti sei scusato o scusata.';
+
+  @override
+  String get manual_hardMomentStartTitle => 'Inizia una conversazione';
+
+  @override
+  String get manual_hardMomentStartSubtitle => 'Cosa è successo, come ti ha fatto sentire, di cosa hai bisogno';
+
+  @override
+  String get manual_hardMomentStartHowTitle => 'Una prima frase più gentile';
+
+  @override
+  String get manual_hardMomentStartHowContent => 'Scrivi cosa è successo («Quando…») e come ti ha fatto sentire («Mi sento…»). Poi, se vuoi, scegli un bisogno e di\' cosa stai chiedendo. L\'app li unisce in una sola frase per la tua casella del messaggio.';
+
+  @override
+  String get manual_hardMomentStartTipContent => 'Descrivi cosa è successo, non chi è l\'altra persona. «Quando i programmi cambiano all\'ultimo minuto, mi sento in ansia» apre una conversazione; «Rovini sempre i programmi» la chiude.';
+
+  @override
+  String get manual_hardMomentNeverTitle => 'Cosa non succede mai';
+
+  @override
+  String get manual_hardMomentNeverSubtitle => 'Niente conteggi, niente registri, niente classifiche';
+
+  @override
+  String get manual_hardMomentNeverListBullet1 => 'Nulla conta quante volte uno di voi ha fatto una pausa, una riparazione o delle scuse.';
+
+  @override
+  String get manual_hardMomentNeverListBullet2 => 'Al tuo partner non viene mai detto quale strumento hai usato.';
+
+  @override
+  String get manual_hardMomentNeverListBullet3 => 'Una pausa e la sua risposta non vengono mai lette dall\'IA di Attune e non influiscono mai su Pulse.';
+
+  @override
+  String get manual_hardMomentNeverListBullet4 => 'Nessuno strumento compare da solo né ti spinge a usarlo.';
+
+  @override
+  String get manual_hardMomentOutsideContent => 'Se un disaccordo continua a ripresentarsi, o ti senti in pericolo, il menu (⋮) di ogni strumento apre «Un punto di vista esterno qualificato», e da lì «Trova supporto» elenca le linee di aiuto vicino a te. Anche Risorse di sicurezza è in Impostazioni, in qualsiasi momento.';
+
+  @override
+  String get manual_faqHardMomentWhatQuestion => 'Cosa conta come momento difficile?';
+
+  @override
+  String get manual_faqHardMomentWhatAnswer => 'Qualsiasi momento in cui una conversazione tra voi inizia a far più male che bene. Potresti accorgerti di scrivere più in fretta, di leggere il suo messaggio cercando cosa c\'è che non va, di voler vincere invece di capire, o di zittirti perché qualsiasi cosa dirai uscirà tagliente. Può essere un grande disaccordo o uno piccolo che è capitato male in una giornata lunga.\n\nOgni coppia ha questi momenti. Non sono il segno che c\'è qualcosa che non va in te o nella vostra relazione. Ciò che conta di più è cosa fai dopo, e questi strumenti servono ad aiutarti con quel passo successivo.\n\nSono fatti per i normali disaccordi tra due persone che si sentono entrambe al sicuro. Se hai mai paura del tuo partner, vedi «E se mi sento in pericolo?» più sotto.';
+
+  @override
+  String get manual_faqHardMomentPauseWhenQuestion => 'Quando è il momento di fare una pausa?';
+
+  @override
+  String get manual_faqHardMomentPauseWhenAnswer => 'Quando senti di essere troppo scosso o scossa per ascoltare. Il cuore batte forte, i pensieri corrono avanti, o stai per inviare qualcosa che non diresti se fossi calmo o calma. Spesso si chiama sentirsi travolti, e nessuno riesce ad ascoltare bene finché dura.\n\nPer esempio: una conversazione sui soldi si sta trasformando in un botta e risposta veloce, e ti accorgi di rileggere il suo ultimo messaggio per trovare la prossima cosa a cui rispondere. Potresti inviare:\n\n«Mi sta travolgendo tutto. Faccio un passo indietro per 30 minuti, non da te. Poi torno.»\n\nPoi fai qualcosa che ti calma, invece di ripassare la discussione nella testa. Quando il timer finisce, torna, anche solo per dire che sei pronto o pronta a parlare di nuovo. Tornare quando hai detto che l\'avresti fatto è ciò che rende una pausa sicura per il tuo partner invece di sembrare un essere lasciati.';
+
+  @override
+  String get manual_faqHardMomentRepairUseQuestion => 'Come posso usare le frasi di riparazione?';
+
+  @override
+  String get manual_faqHardMomentRepairUseAnswer => 'Una riparazione è una piccola mossa che riporta una conversazione l\'uno verso l\'altra. Funziona meglio presto e breve, e puoi aggiungere parole tue dopo. Alcuni esempi:\n\n• Hai risposto male per i piatti ed è suonato più duro di quanto volessi: «Mi è uscito male.» Poi di\' cosa intendevi davvero.\n• State ripetendo gli stessi punti senza arrivare da nessuna parte: «Possiamo ricominciare?»\n• Ti rendi conto che ha ragione: «Vedo la mia parte in tutto questo.» Poi nomina quella parte, in una frase.\n• Dopo che avete discusso, il tuo partner sembra stare male o ha smesso di parlare: «Sto dalla tua parte, anche adesso.»\n• I messaggi volano più veloci di quanto uno di voi riesca a pensare: «Possiamo rallentare?»\n• Ti serve un momento, ma non una pausa vera e propria: «Mi serve un minuto, poi torno.»\n\nUna riparazione non arriva sempre al primo tentativo, e va bene così. Riprovare un po\' più tardi conta comunque.';
+
+  @override
+  String get manual_faqHardMomentApologyExampleQuestion => 'Come suonano delle buone scuse?';
+
+  @override
+  String get manual_faqHardMomentApologyExampleAnswer => 'Dicono cosa hai fatto, mostrano che capisci cosa gli è costato e dicono cosa farai davvero. Non giustificano il dolore e non chiedono nulla in cambio.\n\nPer esempio, hai dimenticato di andare a prendere il tuo partner alla stazione. In Aiutami a chiedere scusa potresti scrivere che hai dimenticato di andare a prendere il tuo partner, che ha aspettato al freddo e ha avuto la sensazione di non contare, cosa farai per rimediare e cosa farai diversamente. La tua casella del messaggio direbbe allora:\n\n«Mi dispiace di aver dimenticato di venirti a prendere alla stazione. So che hai aspettato al freddo per quaranta minuti e ti è sembrato di essere l\'ultimo dei miei pensieri. Per sistemare le cose, metterò un promemoria ogni giovedì. La prossima volta, controllerò il calendario prima di dire sì a qualsiasi altra cosa.»\n\nCerca di non usare «ma» e «se hai avuto la sensazione», che tendono ad annullare delle scuse. E dai tempo al tuo partner: potrebbe servire un po\' di tempo prima che possa rispondere.';
+
+  @override
+  String get manual_faqHardMomentStartExampleQuestion => 'Come tiro fuori un argomento senza far partire una lite?';
+
+  @override
+  String get manual_faqHardMomentStartExampleAnswer => 'Parti da cosa è successo e da come ti ha fatto sentire, invece che da ciò che non va in lui o in lei. La prima frase spesso dà il tono a tutta la conversazione.\n\nPer esempio, i programmi per il weekend vengono presi prima che ne abbiate parlato. In Inizia una conversazione potresti scrivere cosa succede, come ti senti, scegliere un bisogno e dire cosa stai chiedendo. La tua casella del messaggio direbbe allora:\n\n«Quando i programmi per il weekend vengono decisi prima che ne abbiamo parlato, ho la sensazione che la mia opinione non conti. Ho bisogno di equità. Ti andrebbe di chiedermelo prima di dire di sì?»\n\nConfrontala con «Non mi chiedi mai niente.» Parlano della stessa cosa, ma la prima invita il tuo partner a entrare, mentre la seconda gli chiede di difendersi. Aiuta anche scegliere un momento in cui siete entrambi calmi, invece di farlo nel pieno del momento.';
+
+  @override
+  String get manual_faqHardMomentNotLandingQuestion => 'E se il mio partner non risponde come speravo?';
+
+  @override
+  String get manual_faqHardMomentNotLandingAnswer => 'Questi strumenti possono aiutarti a dire le cose con più gentilezza, ma non possono decidere cosa prova o come risponde il tuo partner. Potrebbe aver bisogno di tempo, potrebbe essere ancora turbato, o potrebbe vedere le cose in modo diverso, e niente di questo significa che hai usato male gli strumenti.\n\nPuoi dargli spazio, fare tu una pausa o tornarci più tardi. Se lo stesso disaccordo continua a ripresentarsi comunque tu lo affronti, parlare con qualcuno formato per aiutare le coppie può fare una vera differenza. Trovi «Un punto di vista esterno qualificato» nel menu (⋮) di ogni strumento.';
+
+  @override
+  String get manual_faqHardMomentUnsafeQuestion => 'E se mi sento in pericolo?';
+
+  @override
+  String get manual_faqHardMomentUnsafeAnswer => 'Questi strumenti sono per i disaccordi in cui vi sentite entrambi al sicuro. Se hai paura del tuo partner, o se una conversazione riguarda minacce, controllo o qualcuno che viene ferito, ti prego di non usarli per sistemare le cose. Non è mai compito tuo riparare un danno che qualcun altro ti sta facendo.\n\nLa tua sicurezza viene prima. Apri il menu (⋮) in uno qualsiasi degli strumenti, scegli «Un punto di vista esterno qualificato», poi «Trova supporto» per le linee di aiuto vicino a te. Anche Risorse di sicurezza è in Impostazioni, in qualsiasi momento. Se sei in pericolo adesso, chiama il numero di emergenza locale.';
+
+  @override
+  String get manual_faqHardMomentPartnerQuestion => 'Il mio partner vede che ho usato uno di questi strumenti?';
+
+  @override
+  String get manual_faqHardMomentPartnerAnswer => 'Solo ciò che scegli di inviare. Una pausa arriva come un normale messaggio; qualsiasi cosa da Riparazione, Aiutami a chiedere scusa o Inizia una conversazione è solo testo nel tuo messaggio, che puoi modificare o eliminare prima di inviare. Nessuna etichetta, conteggio o notifica dice che è stato usato uno strumento.';
+
+  @override
+  String get manual_faqHardMomentReplyMissingQuestion => 'Perché non vedo «Va bene. Io ci sono.» sotto la pausa del mio partner?';
+
+  @override
+  String get manual_faqHardMomentReplyMissingAnswer => 'La risposta viene proposta per un\'ora dopo la pausa, e solo finché non scrivi qualcos\'altro. Dopo, sparisce: puoi sempre rispondere con parole tue.';
+
+  @override
+  String get manual_faqHardMomentTimerQuestion => 'Posso terminare la mia pausa in anticipo?';
+
+  @override
+  String get manual_faqHardMomentTimerAnswer => 'Sì. Tocca «Termina ora» sulla scheda sopra la casella del messaggio. Il timer vive solo sul tuo telefono, quindi nessun altro lo vede partire o fermarsi.';
+
+  @override
+  String get manual_faqHardMomentEditQuestion => 'Posso modificare una pausa dopo averla inviata?';
+
+  @override
+  String get manual_faqHardMomentEditAnswer => 'No: i messaggi di pausa e la loro risposta non si possono modificare, così dicono sempre esattamente ciò che è stato scelto. Puoi eliminarne uno, come qualsiasi messaggio.';
+
+  @override
+  String get manual_healingTitle => 'Modalità Guarigione';
+
+  @override
+  String get manual_healingSubtitle => 'Un percorso privato, coi tuoi tempi, dopo la fine di una relazione';
+
+  @override
+  String get manual_healingWhatItIsTitle => 'Cos\'è la modalità Guarigione';
+
+  @override
+  String get manual_healingWhatItIsSubtitle => 'Non è una terapia: un modo privato per dare un senso alle cose';
+
+  @override
+  String get manual_healingPurposeTitle => 'Un percorso privato, coi tuoi tempi';
+
+  @override
+  String get manual_healingPurposeContent => 'La modalità Guarigione ti aiuta a dare un senso a una relazione finita: notare i tuoi schemi, riflettere con onestà e decidere tu se e quando ti senti pronto o pronta a frequentare di nuovo qualcuno. È del tutto privata: il tuo ex partner non riceve mai nessun avviso che l\'hai iniziata, di a che punto sei o di cosa hai scritto.';
+
+  @override
+  String get manual_healingNotTherapyContent => 'La modalità Guarigione non è una terapia, un trattamento né una diagnosi clinica. Non ti dice chi aveva ragione, non assegna colpe e non tira a indovinare cosa pensasse o provasse il tuo ex partner.';
+
+  @override
+  String get manual_healingWhoTitle => 'Disponibile anche senza una relazione passata su Attune';
+
+  @override
+  String get manual_healingWhoContent => 'Se stai elaborando una rottura recente che non è avvenuta su Attune, puoi comunque iniziare un percorso con una data indicata da te. E se non stai uscendo da nessuna relazione, puoi fare invece un percorso più breve, solo di verifica della prontezza: non viene mai etichettato come «guarigione» e salta tutto ciò che presuppone una relazione passata.';
+
+  @override
+  String get manual_healingStagesTitle => 'Le cinque fasi';
+
+  @override
+  String get manual_healingStagesSubtitle => 'In sequenza, ma sempre coi tuoi tempi';
+
+  @override
+  String get manual_healingStageListBullet1 => '**1. Riflessione:** tre spunti facoltativi per il diario privato: nulla è obbligatorio e puoi lasciarne in bianco qualsiasi.';
+
+  @override
+  String get manual_healingStageListBullet2 => '**2. Riflessione sulla relazione:** un\'osservazione concreta e senza colpe, tratta dalle tue stesse risposte, mostrata solo quando c\'è davvero abbastanza per dire qualcosa di significativo.';
+
+  @override
+  String get manual_healingStageListBullet3 => '**3. Consapevolezza degli schemi:** uno sguardo alle tue tendenze basate sui quiz, chiaramente indicate come autovalutazione e mai presentate come una diagnosi fissa.';
+
+  @override
+  String get manual_healingStageListBullet4 => '**4. Ritratto dei tuoi schemi personali:** una breve sintesi provvisoria incentrata interamente su di te, mai sul tuo ex partner.';
+
+  @override
+  String get manual_healingStageListBullet5 => '**5. Check-in sulla prontezza:** un breve insieme di domande di autovalutazione che riflettono come ti senti oggi, non un test che si può superare o fallire.';
+
+  @override
+  String get manual_healingPauseContent => 'Puoi mettere in pausa e tornare a qualsiasi fase quando sei pronto o pronta: non c\'è nessuna penalità né pressione di tempo per prenderti una pausa.';
+
+  @override
+  String get manual_healingPrivacyTitle => 'Cosa resta privato';
+
+  @override
+  String get manual_healingPrivacySubtitle => 'Confini rigidi, per progetto';
+
+  @override
+  String get manual_healingBoundariesTitle => 'Solo i tuoi dati, sempre';
+
+  @override
+  String get manual_healingBoundariesContent => 'La modalità Guarigione si basa sempre e solo su cose che ti appartengono: le tue riflessioni, i risultati dei tuoi quiz e schemi neutri e privi di identificazione, mai i messaggi privati, le voci di diario o il profilo del tuo ex partner. Nulla qui rende mai possibile un contatto con un ex partner, e una chat conclusa resta di sola lettura esattamente com\'era.';
+
+  @override
+  String get manual_healingSafetyResourcesContent => 'Le risorse di sicurezza e il gesto di uscita rapida restano disponibili in ogni schermata della modalità Guarigione, esattamente come in tutto il resto dell\'app.';
+
+  @override
+  String get manual_healingSupportFirstTitle => 'Quando una riflessione sembra molto pesante';
+
+  @override
+  String get manual_healingSupportFirstContent => 'Se ciò che scrivi nella tua riflessione fa pensare che tu stia attraversando qualcosa di molto difficile, Attune non ne ricava una riflessione sulla relazione né un ritratto. Ti mostra invece un modo per raggiungere un sostegno. Lo vedi solo tu e non ne viene conservato nulla. «Hai bisogno di supporto adesso?» è sempre in fondo alla tua riflessione.';
+
+  @override
+  String get manual_healingAndDatingTitle => 'Guarigione e Incontri';
+
+  @override
+  String get manual_healingAndDatingSubtitle => 'Guarigione è lì per te; non decide mai quando puoi frequentare qualcuno';
+
+  @override
+  String get manual_healingNeverDecidesTitle => 'Guarigione non decide mai quando puoi frequentare qualcuno';
+
+  @override
+  String get manual_healingNeverDecidesContent => 'Guarigione è lì per aiutarti, coi tuoi tempi, e non è mai obbligatoria. Finire il percorso, o il tuo check-in sulla prontezza, non decide quando puoi frequentare qualcuno, e nulla di Guarigione viene usato per presentarti a qualcuno.';
+
+  @override
+  String get manual_healingScoreNotVerdictContent => 'Il tuo punteggio di prontezza riflette come hai risposto oggi: non è un verdetto permanente su di te e può cambiare insieme a te.';
+
+  @override
+  String get manual_faqHealingPartnerNotifiedQuestion => 'Il mio ex partner saprà che sto usando la modalità Guarigione?';
+
+  @override
+  String get manual_faqHealingPartnerNotifiedAnswer => 'No, mai. Al tuo ex partner non viene mai detto che hai iniziato un percorso, a che punto sei, cosa hai scritto o qual è il tuo punteggio di prontezza.';
+
+  @override
+  String get manual_faqHealingNoAttuneRelationshipQuestion => 'Posso usare la modalità Guarigione per una rottura che non è avvenuta su Attune?';
+
+  @override
+  String get manual_faqHealingNoAttuneRelationshipAnswer => 'Sì. Puoi indicare tu la data di una rottura recente e iniziare un percorso: alcune fasi si baseranno sulla tua riflessione invece che su elementi di coppia, perché non ci sono dati di una relazione su Attune a cui attingere.';
+
+  @override
+  String get manual_faqHealingNeverPartneredQuestion => 'Non ho mai avuto una relazione su Attune: posso usarla comunque?';
+
+  @override
+  String get manual_faqHealingNeverPartneredAnswer => 'Sì, con il percorso solo di prontezza. È una strada più breve che salta tutto ciò che presuppone una relazione passata, e non viene mai etichettata come «guarigione», perché non c\'è nulla da cui guarire.';
+
+  @override
+  String get manual_faqHealingDiagnosisQuestion => 'La modalità Guarigione fa una diagnosi su di me o sulla mia relazione?';
+
+  @override
+  String get manual_faqHealingDiagnosisAnswer => 'No. Non usa mai etichette cliniche, non assegna mai colpe e non dice mai di sapere cosa pensasse o provasse il tuo ex partner. Offre osservazioni provvisorie e fondate su evidenze che riguardano te, sempre lasciandoti spazio per non essere d\'accordo.';
+
+  @override
+  String get manual_faqHealingSkipQuestion => 'E se non voglio rispondere ad alcuni spunti?';
+
+  @override
+  String get manual_faqHealingSkipAnswer => 'Va benissimo. Gli spunti di riflessione sono facoltativi, e puoi completare una fase con risposte vuote dopo aver confermato. Nulla è obbligatorio per andare avanti.';
+
+  @override
+  String get manual_faqHealingAndDatingQuestion => 'Finire il percorso decide quando posso frequentare qualcuno?';
+
+  @override
+  String get manual_faqHealingAndDatingAnswer => 'No. Guarigione non lo decide mai e nulla di ciò che contiene viene usato per presentarti a qualcuno. Gli Incontri hanno i loro passaggi e il loro consenso, e non succede nulla in automatico.';
+
+  @override
+  String get manual_howYouUseAttuneTitle => 'Come usi Attune';
+
+  @override
+  String get manual_howYouUseAttuneSubtitle => 'Con il tuo partner, per conoscere qualcuno o solo per te, e come cambiarlo';
+
+  @override
+  String get manual_howPathsTitle => 'Tre modi di usare Attune';
+
+  @override
+  String get manual_howPathsSubtitle => 'Scegline uno; cambialo quando vuoi';
+
+  @override
+  String get manual_howPathsListTitle => 'I tre modi';
+
+  @override
+  String get manual_howPathsListBullet1 => 'Con il mio partner: uno spazio privato per voi due. La tua seconda scheda è Chat.';
+
+  @override
+  String get manual_howPathsListBullet2 => 'Per conoscere qualcuno: poche presentazioni al giorno, solo quando c\'è reciprocità. La tua seconda scheda è Io, con Incontri in alto.';
+
+  @override
+  String get manual_howPathsListBullet3 => 'Solo per me: un diario privato, quiz e Guarigione, che tu sia single o no. La tua seconda scheda è Io.';
+
+  @override
+  String get manual_howPathsYoursContent => 'Il tuo diario, i quiz e Guarigione restano tuoi qualunque modo tu scelga.';
+
+  @override
+  String get manual_howChangeTitle => 'Cambiare come usi Attune';
+
+  @override
+  String get manual_howChangeSubtitle => 'Impostazioni → Come usi Attune';
+
+  @override
+  String get manual_howChangeWhereTitle => 'Dove cambiarlo';
+
+  @override
+  String get manual_howChangeWhereContent => 'Vai in Impostazioni → Come usi Attune e scegli un altro modo. Nessuno viene avvisato quando lo cambi.';
+
+  @override
+  String get manual_howChangeSharedTitle => 'Se condividi uno spazio con un partner';
+
+  @override
+  String get manual_howChangeSharedContent => 'Per usare Attune in un altro modo, metti prima in pausa o chiudi il vostro spazio condiviso. La pausa lo conserva, in sola lettura, fino a 30 giorni.';
+
+  @override
+  String get manual_howChangeInviteTitle => 'Se il tuo invito è ancora in attesa';
+
+  @override
+  String get manual_howChangeInviteContent => 'Passare a un altro modo annulla il tuo invito: il codice smette di funzionare e nessuno viene avvisato.';
+
+  @override
+  String get manual_howChangeDatingTitle => 'Incontri e un partner';
+
+  @override
+  String get manual_howChangeDatingContent => 'Invitare un partner mette in pausa gli Incontri: le tue presentazioni si fermano e il tuo profilo degli Incontri viene nascosto. Nessuno viene avvisato.';
+
+  @override
+  String get manual_howReminderTitle => 'Un promemoria per scrivere';
+
+  @override
+  String get manual_howReminderSubtitle => 'Solo se ne imposti uno';
+
+  @override
+  String get manual_howReminderSetTitle => 'Impostarlo';
+
+  @override
+  String get manual_howReminderSetContent => 'In Il tuo spazio, o in Impostazioni → Notifiche, tocca «Ricordami di scrivere», attiva «Ricordamelo» e scegli uno o più giorni e un orario dalle 8:00 alle 21:59. Ogni modifica viene salvata appena la fai. La notifica dice semplicemente «Qualche minuto di calma per te, se ti va.»';
+
+  @override
+  String get manual_faqHowToldQuestion => 'Qualcuno viene avvisato quando cambio come uso Attune?';
+
+  @override
+  String get manual_faqHowToldAnswer => 'No. Nessuno viene avvisato: né un partner, né un match, né chi ti ha invitato.';
+
+  @override
+  String get manual_loveLanguageQuizTitle => 'Che cosa fa sentire amore';
+
+  @override
+  String get manual_loveLanguageQuizSubtitle => 'Cosa ti fa sentire amore in questo momento';
+
+  @override
+  String get manual_loveLangWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_loveLangWhatItIsSubtitle => 'Consapevolezza di sé, non un test di compatibilità';
+
+  @override
+  String get manual_loveLangIntroTitle => 'Cinque valutazioni, meno di un minuto';
+
+  @override
+  String get manual_loveLangIntroContent => 'Valuta cinque modi di sentirsi amati (parole, tempo insieme, aiuto, contatto e piccoli regali) come per niente, un po\' o molto. Puoi aggiungere i momenti in cui contano di più, come quando sei sotto stress o stai festeggiando.';
+
+  @override
+  String get manual_loveLangFrameworkContent => 'Basato su un modello popolare, non su una scienza. Non c\'è nessun tipo e nessun «il tuo linguaggio dell\'amore è»: ciò che ti fa sentire amore cambia con la settimana che stai vivendo.';
+
+  @override
+  String get manual_loveLangNotCompatibilityContent => 'Non viene mai usato per calcolare la compatibilità né nel tuo riepilogo mensile. La ricerca non ha trovato che la «corrispondenza» predica qualcosa su una relazione, quindi Attune non la tratta mai in quel modo.';
+
+  @override
+  String get manual_faqLoveLangMatchingQuestion => 'Importa se i nostri sono diversi?';
+
+  @override
+  String get manual_faqLoveLangMatchingAnswer => 'No. Le risposte diverse sono solo utili da sapere; Attune non suggerisce mai che una differenza sia un problema.';
+
+  @override
+  String get manual_faqLoveLangCompatibilityQuestion => 'Viene usato da qualche parte come punteggio di compatibilità?';
+
+  @override
+  String get manual_faqLoveLangCompatibilityAnswer => 'No, mai. È per te, e non viene letto dal riepilogo mensile né da alcun abbinamento.';
+
+  @override
+  String get manual_faqLoveLangRetakeQuestion => 'Posso cambiare le mie risposte?';
+
+  @override
+  String get manual_faqLoveLangRetakeAnswer => 'Sì, quando vuoi. Se le hai condivise, il tuo partner vede la versione più recente.';
+
+  @override
+  String get manual_faqLoveLangShareQuestion => 'Viene condiviso in automatico con il mio partner?';
+
+  @override
+  String get manual_faqLoveLangShareAnswer => 'No. È privato, a meno che tu non scelga di condividerlo.';
+
+  @override
+  String get manual_opinionsTitle => 'Opinioni';
+
+  @override
+  String get manual_opinionsSubtitle => 'Pensieri anonimi e sinceri di persone alle prese con le stesse cose';
+
+  @override
+  String get manual_opinionsWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_opinionsWhatItIsSubtitle => 'Un feed pubblico, solo testo e del tutto anonimo';
+
+  @override
+  String get manual_opinionsIntroTitle => 'Di\' ciò che pensi davvero, in modo anonimo';
+
+  @override
+  String get manual_opinionsIntroContent => 'Opinioni è un feed pubblico di solo testo dove puoi condividere pensieri sinceri su relazioni, incontri e tutto ciò che sta in mezzo, in modo del tutto anonimo. Nessun nome, nessuna foto e nessun nome utente compare da nessuna parte.';
+
+  @override
+  String get manual_opinionsStatusOnlyTitle => 'L\'unica identità mostrata';
+
+  @override
+  String get manual_opinionsStatusOnlyContent => 'Ogni post mostra solo il tuo stato di relazione (come «Single» o «In coppia») e quanto tempo fa è stato pubblicato: nient\'altro che possa identificarti. Se più tardi cambi il tuo stato, i tuoi vecchi post mostrano comunque lo stato che avevi quando li hai scritti.';
+
+  @override
+  String get manual_opinionsInternalOnlyContent => 'Il tuo account resta comunque collegato ai tuoi post internamente, solo per la moderazione e per prevenire lo spam, ma questo collegamento non viene mai esposto agli altri utenti, in nessuna schermata e in nessun modo.';
+
+  @override
+  String get manual_opinionsFeedTitle => 'Il feed';
+
+  @override
+  String get manual_opinionsFeedSubtitle => 'Seguiti e Scopri';
+
+  @override
+  String get manual_opinionsFollowingTabTitle => 'Seguiti';
+
+  @override
+  String get manual_opinionsFollowingTabContent => 'Mostra i post degli account anonimi che hai scelto di seguire, dal più recente. Per i nuovi utenti parte vuoto: vai su Scopri per trovare voci in cui ti riconosci.';
+
+  @override
+  String get manual_opinionsDiscoverTabTitle => 'Scopri';
+
+  @override
+  String get manual_opinionsDiscoverTabContent => 'Mostra i post di tutti, con i post di chi condivide il tuo stato di relazione un po\' più in alto, e per il resto ordinati in base all\'interazione reale, non a un qualche targeting nascosto dell\'IA. Non c\'è nessun algoritmo che cerca di tenerti a scorrere: è un semplice ordinamento basato su regole.';
+
+  @override
+  String get manual_opinionsPostingTitle => 'Pubblicare e interagire';
+
+  @override
+  String get manual_opinionsPostingSubtitle => 'Solo testo, fino a 5.000 caratteri';
+
+  @override
+  String get manual_opinionsPostRulesTitle => 'Scrivere un post';
+
+  @override
+  String get manual_opinionsPostRulesContent => 'I post sono solo testo, senza immagini, video o anteprime di link, fino a 5.000 caratteri. Ti verrà sempre chiesto di confermare prima che sia pubblicato.';
+
+  @override
+  String get manual_opinionsEditDeleteTitle => 'Modificare ed eliminare';
+
+  @override
+  String get manual_opinionsEditDeleteContent => 'Puoi modificare un post entro 15 minuti dalla pubblicazione; dopo, resta fisso per sempre. Puoi eliminare qualsiasi tuo post in qualsiasi momento, senza limiti di tempo.';
+
+  @override
+  String get manual_opinionsReactionsTitle => 'Mi piace, non mi piace e commenti';
+
+  @override
+  String get manual_opinionsReactionsContent => 'Puoi mettere mi piace o non mi piace a un post (mai entrambi insieme) e lasciare commenti fino a 5.000 caratteri. I commenti non si possono modificare dopo la pubblicazione, solo eliminare.';
+
+  @override
+  String get manual_opinionsNoOwnLikeContent => 'Non puoi mettere mi piace o non mi piace ai tuoi post: è voluto, non un errore.';
+
+  @override
+  String get manual_opinionsSafetyTitle => 'Mantenere sicure le Opinioni';
+
+  @override
+  String get manual_opinionsSafetyContent => 'Post, commenti e modifiche non possono contenere numeri di telefono, email, link o nomi utente, parole che attaccano le persone per ciò che sono o contenuti sessuali. Se qualcosa viene trattenuto, vedrai perché, e le tue parole restano lì perché tu possa cambiarle. «Hai bisogno di supporto adesso?» è nella schermata di scrittura e nel menu di ogni post e commento. Se sei preoccupato o preoccupata per qualcuno, segnalalo con «Qualcuno potrebbe essere in pericolo»: una persona del nostro team lo esamina, e non nasconde mai il post o il commento.';
+
+  @override
+  String get manual_opinionsFollowingProfilesTitle => 'Seguire e profili';
+
+  @override
+  String get manual_opinionsFollowingProfilesSubtitle => 'Da anonimo ad anonimo';
+
+  @override
+  String get manual_opinionsFollowTitle => 'Seguire qualcuno';
+
+  @override
+  String get manual_opinionsFollowContent => 'Puoi seguire qualsiasi account anonimo dal suo post: così segui semplicemente la sua identità anonima, mai quella reale. Tocca un punto qualsiasi di una scheda di un post per aprire il suo profilo anonimo, che mostra solo lo stato, il numero di follower e i suoi post: nulla che possa rivelare chi è davvero.';
+
+  @override
+  String get manual_faqOpinionsWhoSeesNameQuestion => 'Qualcuno può vedere il mio nome o la mia foto su Opinioni?';
+
+  @override
+  String get manual_faqOpinionsWhoSeesNameAnswer => 'No, mai. Opinioni è del tutto anonimo: nessun nome, foto o nome utente compare nel feed, nei commenti o nei profili.';
+
+  @override
+  String get manual_faqOpinionsIdentifiableQuestion => 'C\'è un modo in cui qualcuno potrebbe capire chi sono dai miei post?';
+
+  @override
+  String get manual_faqOpinionsIdentifiableAnswer => 'I tuoi post mostrano solo il tuo stato di relazione e l\'orario di pubblicazione, nient\'altro. Il tuo account è collegato internamente solo per scopi di moderazione e non viene mai esposto agli altri utenti.';
+
+  @override
+  String get manual_faqOpinionsEditWindowQuestion => 'Posso modificare un post dopo averlo condiviso?';
+
+  @override
+  String get manual_faqOpinionsEditWindowAnswer => 'Sì, entro 15 minuti dalla pubblicazione. Dopo quel periodo il post resta fisso per sempre, anche se puoi sempre eliminarlo del tutto, senza limiti di tempo.';
+
+  @override
+  String get manual_faqOpinionsStatusChangeQuestion => 'Se cambio il mio stato di relazione, si aggiornano anche i miei vecchi post?';
+
+  @override
+  String get manual_faqOpinionsStatusChangeAnswer => 'No: ogni post mantiene lo stato che avevi nel momento in cui lo hai pubblicato, così la tua cronologia resta fedele a com\'erano le cose allora.';
+
+  @override
+  String get manual_faqOpinionsAlgorithmQuestion => 'Scopri usa l\'IA per scegliere cosa vedo?';
+
+  @override
+  String get manual_faqOpinionsAlgorithmAnswer => 'No. Scopri usa un semplice ordinamento basato su regole, che favorisce i post di chi condivide il tuo stato di relazione e l\'interazione reale, mai un targeting guidato dall\'IA né una personalizzazione nascosta.';
+
+  @override
+  String get manual_paintBallTitle => 'Paint Ball';
+
+  @override
+  String get manual_paintBallSubtitle => 'Un gioco di indovinelli divertente per leggere il tuo partner';
+
+  @override
+  String get manual_paintballWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_paintballWhatItIsSubtitle => 'Veloce, leggero e un po\' pieno di suspense';
+
+  @override
+  String get manual_paintballIntroTitle => 'Una partita veloce a turni';
+
+  @override
+  String get manual_paintballIntroContent => 'Paint Ball è un gioco di previsione divertente. Ciascuno di voi parte con 3 vite. A ogni turno scegli dove nasconderti e dove pensi che si sia nascosto il tuo partner, poi il server rivela se l\'hai letto correttamente. È asincrono, quindi non serve essere online nello stesso momento.';
+
+  @override
+  String get manual_paintballToneTitle => 'Un gioco giocoso per impostazione predefinita';
+
+  @override
+  String get manual_paintballToneContent => 'Paint Ball parte con «Giocose», con «Che avvicina» e «Romantiche» disponibili per uno spunto finale più caldo. «Piccanti» e «Intime» qui non sono previsti.';
+
+  @override
+  String get manual_paintballPlayingTitle => 'Come si gioca';
+
+  @override
+  String get manual_paintballPlayingSubtitle => 'Nasconditi, prevedi e scopri il suo schema';
+
+  @override
+  String get manual_paintballFiringTitle => 'Scegli due posizioni';
+
+  @override
+  String get manual_paintballFiringContent => 'Al tuo turno, scegli uno dei tre ripari dietro cui nasconderti e uno dei tre ripari del tuo partner da colpire. Entrambe le scelte vengono inviate insieme. Il tuo colpo va a segno solo se corrisponde al posto che il tuo partner ha scelto nel suo turno precedente.';
+
+  @override
+  String get manual_paintballLivesTitle => 'Mossa d\'apertura e vite';
+
+  @override
+  String get manual_paintballLivesContent => 'Il primo colpo è un\'apertura gratuita perché il tuo partner non si è ancora nascosto. Dopo, un colpo a segno toglie una vita e un colpo mancato non ne toglie nessuna. La rivelazione ti dice dov\'era davvero il tuo partner, dandoti un indizio per il tuo prossimo tentativo.';
+
+  @override
+  String get manual_paintballPenaltyTitle => 'La penitenza';
+
+  @override
+  String get manual_paintballPenaltySubtitle => 'Una conseguenza divertente, mai imposta';
+
+  @override
+  String get manual_paintballPenaltyWhatTitle => 'Uno spunto di Verità o Obbligo';
+
+  @override
+  String get manual_paintballPenaltyWhatContent => 'Chi resta senza vite riceve uno spunto di Verità o Obbligo, preso dal sistema di spunti già esistente di Attune, con lo stesso tono e le stesse regole di moderazione usati ovunque nell\'app.';
+
+  @override
+  String get manual_paintballDeclinableContent => 'Puoi sempre rifiutare la penitenza senza alcuna conseguenza: non c\'è nessuna punizione, nessuna nota e nulla viene registrato a tuo carico per averla saltata. Serve per divertirsi, mai come pressione.';
+
+  @override
+  String get manual_faqPaintballOnlineQuestion => 'Dobbiamo essere online entrambi nello stesso momento per giocare?';
+
+  @override
+  String get manual_faqPaintballOnlineAnswer => 'No: Paint Ball è asincrono. Giocate a turno quando vi fa comodo, e vedrai il risultato la prossima volta che controlli il gioco, che il tuo partner sia online o no.';
+
+  @override
+  String get manual_faqPaintballDeclinePenaltyQuestion => 'Cosa succede se rifiuto lo spunto della penitenza?';
+
+  @override
+  String get manual_faqPaintballDeclinePenaltyAnswer => 'Niente di male: rifiutare è sempre un\'opzione, senza alcuna conseguenza. La penitenza è pensata per essere un momento divertente, non qualcosa a cui sei costretto o costretta.';
+
+  @override
+  String get manual_faqPaintballIntimateToneQuestion => 'Possiamo giocare a Paint Ball con «Piccanti» o «Intime»?';
+
+  @override
+  String get manual_faqPaintballIntimateToneAnswer => 'No. Paint Ball offre «Giocose», «Che avvicina» e «Romantiche». Il suo spunto finale è sempre facoltativo, ma «Piccanti» e «Intime» restano comunque fuori da questo gioco.';
+
+  @override
+  String get manual_faqPaintballLoseProgressQuestion => 'Cosa succede se chiudo l\'app a metà partita?';
+
+  @override
+  String get manual_faqPaintballLoseProgressAnswer => 'I tuoi progressi sono al sicuro: vite e turni sono tracciati sul server, quindi riaprendo l\'app vedi esattamente a che punto è la partita.';
+
+  @override
+  String get manual_planningTitle => 'Pianificazione';
+
+  @override
+  String get manual_planningSubtitle => 'Un unico posto condiviso per viaggi, liste, soldi e tutto ciò che state pianificando';
+
+  @override
+  String get manual_planningWhatTitle => 'Cos\'è Pianificazione';
+
+  @override
+  String get manual_planningWhatSubtitle => 'Condivisa tra voi due';
+
+  @override
+  String get manual_planningSharedTitle => 'Il diario della vostra coppia';
+
+  @override
+  String get manual_planningSharedContent => 'Pianificazione è condivisa: ciascuno di voi può aggiungere, cambiare o eliminare qualsiasi cosa al suo interno. Porta il nome che hai scelto per la vostra chat.';
+
+  @override
+  String get manual_planningTabsTitle => 'Tre schede';
+
+  @override
+  String get manual_planningTabsBullet1 => '**Pianificazione:** le tue cose da fare, poi le tue categorie e i tuoi piani, con ciò su cui hai lavorato di recente.';
+
+  @override
+  String get manual_planningTabsBullet2 => '**Calendario:** il vostro calendario di Insieme: date, rituali, piani e ricordi.';
+
+  @override
+  String get manual_planningTabsBullet3 => '**Mappa:** dove vi trovate più o meno entrambi e le storie che avete fissato (quando disponibile).';
+
+  @override
+  String get manual_planningPlansTitle => 'Categorie e piani';
+
+  @override
+  String get manual_planningPlansSubtitle => 'Parti da zero o da un\'idea';
+
+  @override
+  String get manual_planningCategoriesTitle => 'Categorie';
+
+  @override
+  String get manual_planningCategoriesContent => 'Raggruppa i tuoi piani in categorie come Viaggi o Casa. Creane una da zero o parti da un\'idea, poi riordinala, nascondila o rinominala dal suo menu.';
+
+  @override
+  String get manual_planningEntriesTitle => 'Piani';
+
+  @override
+  String get manual_planningEntriesContent => 'Dentro una categoria, scorri un piano verso destra per eliminarlo (con Annulla) o verso sinistra per fissarlo. Nel menu di un piano puoi segnarlo come fatto, riaprirlo o iniziare il prossimo.';
+
+  @override
+  String get manual_planningNewDotTitle => 'Novità dal tuo partner';
+
+  @override
+  String get manual_planningNewDotContent => 'Un punto su un piano significa che il tuo partner l\'ha cambiato dall\'ultima volta che l\'hai aperto; ne mostrano uno anche la sua categoria e Recenti. Aprire il piano li cancella.';
+
+  @override
+  String get manual_planningPutAwayTitle => 'Metti da parte con calma';
+
+  @override
+  String get manual_planningPutAwayContent => 'Per un piano che non vuoi più davanti agli occhi, scegli «Metti da parte con calma» nel suo menu. Passa in Fatti e archiviati senza far rumore: nessun avviso a nessuno, i suoi promemoria del conto alla rovescia si fermano ed esce da Recenti e dal calendario. Riaprilo quando vuoi.';
+
+  @override
+  String get manual_planningTemplateContent => 'Ogni categoria può avere un modello, così ogni nuovo piano al suo interno parte con gli stessi blocchi.';
+
+  @override
+  String get manual_planningTemplateQuestionContent => 'Alcuni modelli fanno una domanda quando inizi un piano: Obiettivi chiede cosa stai cercando di raggiungere, Viaggi e Prossima visita le vostre date, Eventi cosa state festeggiando e quando, Bebè la data prevista del parto, Alimentazione quanto spesso cucinerete a casa, e Spesa, Lista dei desideri e Casa e bollette il vostro budget. La tua risposta compila il piano così è pronto all\'uso. Tocca Salta per partire dal modello così com\'è.';
+
+  @override
+  String get manual_planningBlocksTitle => 'Costruire un piano';
+
+  @override
+  String get manual_planningBlocksSubtitle => 'Aggiungi i blocchi che ti servono';
+
+  @override
+  String get manual_planningBlocksListTitle => 'Blocchi';
+
+  @override
+  String get manual_planningBlocksListContent => 'Un piano è fatto di blocchi che aggiungi e disponi:';
+
+  @override
+  String get manual_planningBlocksListBullet1 => 'Testo, Checklist, Tabella, Foto, Link e Luogo.';
+
+  @override
+  String get manual_planningBlocksListBullet2 => 'Data, Sondaggio sulla data, Conto alla rovescia e Doppio orologio.';
+
+  @override
+  String get manual_planningBlocksListBullet3 => 'Spese, Budget e Progressi.';
+
+  @override
+  String get manual_planningTodosTitle => 'Cose da fare che nessuno ha preso';
+
+  @override
+  String get manual_planningTodosContent => 'Una voce di una checklist senza responsabile, in scadenza entro una settimana, compare a ciascuno di voi sotto «Tocca a te» in Calendario finché qualcuno non se ne occupa.';
+
+  @override
+  String get manual_planningPollsTitle => 'Sondaggi sulla data';
+
+  @override
+  String get manual_planningPollsContent => 'Proponete alcune date e scegliete ciascuno quelle che vanno bene. Finché non voti, il sondaggio ti aspetta sotto «Tocca a te».';
+
+  @override
+  String get manual_planningLinksContent => 'Un conto alla rovescia conta fino a una data e una barra dei progressi segue una checklist, da completare entro una data. Ognuno dice quale («Conta fino a», «Monitora», «Entro»); se ce n\'è più di uno tra cui scegliere, toccalo per sceglierne un altro. Aggiungere o spostare blocchi non lo cambia mai.';
+
+  @override
+  String get manual_planningMoneyTitle => 'Soldi, senza classifiche';
+
+  @override
+  String get manual_planningMoneyContent => 'Le spese si possono dividere e «Pareggiare i conti?» vi aiuta a pareggiare, ma Attune non stabilisce mai chi ha pagato di più.';
+
+  @override
+  String get manual_planningBudgetTitle => 'Budget';
+
+  @override
+  String get manual_planningBudgetContent => 'Un budget conta tutte le spese del piano, oppure solo un blocco Spese o una tabella: tocca «Conteggia» per scegliere. Un nuovo budget segue da solo l\'unica tabella di spese o di soldi del piano, così un piano può avere un budget per i voli e un altro per il cibo. La sua scheda Ripartizione mostra ciò che conta come grafico: pagato, non ancora pagato e ciò che resta.';
+
+  @override
+  String get manual_planningBillsTitle => 'Bollette';
+
+  @override
+  String get manual_planningBillsContentOn => 'Dai a una spesa una scadenza e compare sul Calendario in quel giorno, segnata come bolletta. In Casa e bollette una bolletta si ripete ogni mese da sola: segnala come pagata e passa al mese successivo.';
+
+  @override
+  String get manual_planningBillsContentOff => 'Dai a una spesa una scadenza e compare sul Calendario in quel giorno, segnata come bolletta. «Inizia il prossimo» porta le tue bollette in un nuovo piano, non pagate, con le scadenze passate spostate al mese successivo.';
+
+  @override
+  String get manual_planningTableTotalContent => 'Una tabella con una colonna di soldi mostra il suo totale in una riga sotto. Con due o più colonne di soldi segue un totale di tutte.';
+
+  @override
+  String get manual_planningDictationTitle => 'Parla invece di scrivere';
+
+  @override
+  String get manual_planningDictationContent => 'Tocca il microfono nel titolo di un piano, in una voce di una checklist, in una cella di una tabella, in una spesa o in una nota, oppure nella barra sopra la tastiera mentre scrivi, e di\' cosa vuoi scrivere. Le tue parole compaiono più chiare mentre parli, poi si fissano dove c\'è il cursore. Tocca di nuovo il microfono, tocca Fatto o fai una pausa, e si ferma. Nulla viene salvato finché il piano non lo salva, proprio come quando scrivi.';
+
+  @override
+  String get manual_planningDictationPrivacyContent => 'Attune non registra né conserva nulla di ciò che dici. Il riconoscimento vocale del tuo telefono lo trasforma in testo, sul telefono stesso quando può; quando non può, il tuo telefono può usare il servizio vocale di Apple o di Google, come fa la dettatura della tastiera.';
+
+  @override
+  String get manual_planningTodosRemindersTitle => 'Cose da fare e promemoria';
+
+  @override
+  String get manual_planningTodosRemindersSubtitle => 'Ciò che è tuo e un promemoria nel giorno giusto';
+
+  @override
+  String get manual_planningTodosViewTitle => 'Cose da fare';
+
+  @override
+  String get manual_planningTodosViewContent => 'Ogni voce di una checklist con un responsabile o una scadenza, da ogni piano, in un\'unica lista in cima a Pianificazione. Mostra le tue, tutto ciò che c\'è nel tuo diario o ciò che è in ritardo, e spunta le cose proprio lì. Anche le bollette con una scadenza in Casa e bollette sono elencate; toccane una per aprire il suo piano.';
+
+  @override
+  String get manual_planningTodoRemindersTitle => 'Un promemoria nel giorno giusto';
+
+  @override
+  String get manual_planningTodoRemindersContent => 'La mattina in cui scade una cosa da fare, il suo responsabile riceve un promemoria; senza responsabile, lo ricevete entrambi. In Casa e bollette arriva il giorno prima. Più promemoria nello stesso giorno arrivano come uno solo. Una cosa da fare che supera il suo giorno riceve un altro promemoria entro la settimana.';
+
+  @override
+  String get manual_planningGoalNudgesTitle => 'Spunti sugli obiettivi';
+
+  @override
+  String get manual_planningGoalNudgesContent => 'Attiva Spunti sugli obiettivi in Impostazioni → Notifiche per sapere, al massimo una volta a settimana, di un obiettivo che è in ritardo sul suo ritmo.';
+
+  @override
+  String get manual_planningTodosTurnsTitle => 'A turno';
+
+  @override
+  String get manual_planningTodosTurnsContent => 'Dai a una cosa da fare ricorrente un responsabile e attiva A turno nei suoi dettagli. Ogni volta che viene fatta passa all\'altro di voi, e il suo promemoria la segue. Annulla la rimette a posto. Scegli la vostra coppia come responsabile per smettere di alternarvi.';
+
+  @override
+  String get manual_planningTodosTodayUpcomingTitle => 'Oggi e In arrivo';
+
+  @override
+  String get manual_planningTodosTodayUpcomingContent => 'Oggi mostra tutto ciò che scade oggi, tuo e del tuo partner, bollette comprese. In arrivo mostra cosa viene dopo, raggruppato per giorno. La scheda con il nome della vostra coppia mostra tutto.';
+
+  @override
+  String get manual_planningRemindersQuietContent => 'I promemoria arrivano nella tua mattina e si fermano mentre sei in un periodo di quiete. Disattivali quando vuoi in Impostazioni → Notifiche.';
+
+  @override
+  String get manual_planningStartersTitle => 'Categorie iniziali';
+
+  @override
+  String get manual_planningStartersSubtitle => 'Adattate a ciò che hai condiviso in Su di noi';
+
+  @override
+  String get manual_planningStartersFitTitle => 'Adattate a Su di noi';
+
+  @override
+  String get manual_planningStartersFitContent => 'Pianificazione aggiunge categorie quando corrispondono a ciò che hai condiviso in Su di noi: la vostra relazione, come vivete e se ci sono figli nella vostra vita insieme. Ogni coppia riceve Eventi, le coppie in attesa ricevono Bebè, le coppie a distanza ricevono Prossima visita e le coppie con figli ricevono Famiglia. Casa e bollette, Spesa e Alimentazione vengono aggiunte a meno che tu non abbia detto che vivete separati, e i diari che le hanno le tengono. Una categoria non viene aggiunta se il tuo diario ne ha già una simile.';
+
+  @override
+  String get manual_planningStartersTodosTitle => 'Cose da fare';
+
+  @override
+  String get manual_planningStartersTodosContent => 'Il tuo diario riceve una categoria Cose da fare. Il suo modello, Questa settimana, parte con da tre a cinque cose da fare scelte in base a dove siete, come il budget di un matrimonio, la prossima visita o i controlli dei bambini. Tutto ciò che è aperto in un piano di Cose da fare compare nella lista Cose da fare in cima a Pianificazione, anche senza un responsabile o una data.';
+
+  @override
+  String get manual_planningStartersEventsTitle => 'Eventi';
+
+  @override
+  String get manual_planningStartersEventsContent => 'Eventi raccoglie i vostri grandi giorni: un matrimonio, un compleanno, un anniversario, un fidanzamento, un baby shower, una laurea, una festa o altro. Quando ne inizi uno, scegli cosa state festeggiando e, se lo sai, il giorno. Il piano si apre su una copertina nel colore di quell\'evento, con un conto alla rovescia, un budget, i costi abituali per quel tipo di giorno pronti per i tuoi importi e una lista di cose da prenotare. La lista di un matrimonio include i riti consueti per le coppie fidanzate. Tocca il nome sulla copertina per rinominarlo, o il tipo sotto per cambiarlo.';
+
+  @override
+  String get manual_planningStartersChangesTitle => 'Quando le tue risposte cambiano';
+
+  @override
+  String get manual_planningStartersChangesContent => 'Una categoria che ora corrisponde compare la prossima volta che apri Pianificazione. Nulla viene mai rimosso, nascosto o spostato per te. Se la vita cambia, Eventi, Bebè, Famiglia e Prossima visita possono essere eliminate, e non torneranno. Un modello che nessuno ha modificato si aggiorna per adattarsi; uno che hai modificato resta come l\'hai lasciato.';
+
+  @override
+  String get manual_planningStartersIdeasContent => 'Sotto Nuova categoria, le idee adatte a te sono elencate per prime, sotto Consigliate per te. Le idee già presenti nel tuo diario non vengono mostrate di nuovo.';
+
+  @override
+  String get manual_planningItemDetailsTitle => 'Dettagli di una voce';
+
+  @override
+  String get manual_planningItemDetailsSubtitle => 'Chi, quando, quanto spesso e un piccolo promemoria';
+
+  @override
+  String get manual_planningDetailsEditTitle => 'Modifica i dettagli';
+
+  @override
+  String get manual_planningDetailsEditContent => 'Apri una voce di una checklist o una cosa da fare e scegli Modifica i dettagli. Aggiungi una quantità e un\'unità, contrassegnala come Importante (va in cima alla sua sezione), scegli la sua sezione e di\' di chi è: tua, del tuo partner o di voi due. Dalle una scadenza, una ripetizione (ogni giorno, settimana, mese o giorni scelti), alcuni passaggi (fino a 20) e delle note. I dettagli sono in gruppi (La voce, Dove va, Di chi è, Quando, Passaggi e Note), ciascuno con una riga che spiega come funziona.';
+
+  @override
+  String get manual_planningDetailsSeenTitle => 'Cosa mostra una riga';
+
+  @override
+  String get manual_planningDetailsSeenContent => 'Una riga mostra chi l\'ha spuntata e quando, quanti passaggi sono fatti (1/3) e piccoli segni per note e ripetizioni.';
+
+  @override
+  String get manual_planningAskTitle => 'Chiedi al tuo partner';
+
+  @override
+  String get manual_planningAskContent => 'Scegli Chiedi su una voce per passarla al tuo partner. Può accettarla o, se vuole, restituirla con una nota.';
+
+  @override
+  String get manual_planningHeartsTitle => 'Invia un cuore';
+
+  @override
+  String get manual_planningHeartsContent => 'Quando il tuo partner spunta qualcosa, invia un cuore. È solo un piccolo grazie; nulla viene contato.';
+
+  @override
+  String get manual_planningItemRemindersTitle => 'Promemoria';
+
+  @override
+  String get manual_planningItemRemindersContent => 'Scegli la mattina del giorno, un orario nel giorno o un orario il giorno prima, oppure nessun promemoria. Quando arriva un promemoria, toccalo per ricevere un altro promemoria tra un\'ora o domani mattina.';
+
+  @override
+  String get manual_planningActivitySwitchTitle => 'Sapere quando il tuo partner cambia un piano';
+
+  @override
+  String get manual_planningActivitySwitchContent => 'Nel menu di un piano, attiva «Avvisami quando il tuo partner modifica questo piano». Lo saprai al massimo una volta ogni tre ore, con le modifiche raccolte insieme.';
+
+  @override
+  String get manual_planningReorderTitle => 'Mettere le cose in ordine';
+
+  @override
+  String get manual_planningReorderContent => 'Tieni premuto e trascina una voce per spostarla. Con uno screen reader, usa Sposta su e Sposta giù.';
+
+  @override
+  String get manual_planningOfflineConflictTitle => 'Se avete cambiato entrambi la stessa voce';
+
+  @override
+  String get manual_planningOfflineConflictContent => 'Le modifiche, le eliminazioni, gli spostamenti e le righe di spesa che fai offline vengono conservati e inviati dopo. Se nel frattempo il tuo partner ha cambiato la stessa voce, scegli Tieni la mia o Usa la sua.';
+
+  @override
+  String get manual_planningWishlistTitle => 'Lista dei desideri e regali';
+
+  @override
+  String get manual_planningWishlistSubtitle => 'Ciò che ameresti e le sorprese che pianifichi';
+
+  @override
+  String get manual_planningWishAddTitle => 'Aggiungi i tuoi desideri';
+
+  @override
+  String get manual_planningWishAddContent => 'In una Lista dei desideri, scegli Aggiungi un desiderio. Dagli un nome e, se vuoi, un link, un prezzo, una taglia o un colore, e una stella per Il più desiderato. Un link mostra una piccola immagine dell\'articolo. Le cose che avete elencato insieme stanno sotto Nostri: da sistemare finché uno di voi non le sposta tra i propri desideri o quelli del tuo partner.';
+
+  @override
+  String get manual_planningWishSecretTitle => 'Fare un regalo resta una sorpresa';
+
+  @override
+  String get manual_planningWishSecretContent => 'Sui desideri del tuo partner, scegli Lo prendo io. Non vede mai chi prende cosa, né che qualcuno lo sta facendo. Quando l\'hai regalato, scegli Segna come regalato e a lui o lei risulta come ricevuto. Se rimuove un desiderio che stavi per prendere, passa nelle tue Idee e ricevi una breve nota.';
+
+  @override
+  String get manual_planningWishIdeasTitle => 'Le tue idee private';
+
+  @override
+  String get manual_planningWishIdeasContent => 'Le idee per il tuo partner sono solo per te: non le vede mai. Un budget può seguire una Lista dei desideri; allora conta solo i tuoi regali e le tue idee, così ciascuno di voi vede i propri.';
+
+  @override
+  String get manual_planningWishGotTitle => 'Quando te lo prendi da solo o da sola';
+
+  @override
+  String get manual_planningWishGotContent => 'Hai comprato uno dei tuoi desideri? Scegli Ce l\'ho. Scende in fondo come Preso, e il tuo partner vede che ce l\'hai, così nessuno lo compra due volte. Se lo stava per prendere, solo lui o lei viene avvisato, con una breve nota. Hai cambiato idea? Scegli Non ancora nel menu del desiderio. Sulle cose che avete elencato insieme, ciascuno di voi può scegliere Lo abbiamo preso.';
+
+  @override
+  String get manual_planningGroceriesTitle => 'Spesa';
+
+  @override
+  String get manual_planningGroceriesSubtitle => 'Un\'unica lista della spesa condivisa, ordinata per reparto';
+
+  @override
+  String get manual_planningGroceriesPricesTitle => 'Prezzi e il Totale stimato';
+
+  @override
+  String get manual_planningGroceriesPricesContent => 'Tocca una voce per aggiungere quanti ne servono e un prezzo ciascuno (o al chilo, a confezione). La lista mostra un Totale stimato di ciò che resta da comprare. Un budget può seguire la lista e contare quella stima.';
+
+  @override
+  String get manual_planningGroceriesAislesTitle => 'I reparti si ordinano da soli';
+
+  @override
+  String get manual_planningGroceriesAislesContent => 'Le nuove voci vanno sotto il reparto a cui appartengono, come Produce o Dairy. Se una finisce nel reparto sbagliato, spostala o scegli il suo reparto nei dettagli della voce. Il piano se lo ricorda, così la prossima volta va dove l\'hai messa.';
+
+  @override
+  String get manual_planningGroceriesAgainTitle => 'Comprato prima';
+
+  @override
+  String get manual_planningGroceriesAgainContent => 'Le voci spuntate si raccolgono sotto Comprato prima. Scegli Aggiungi di nuovo per rimetterne una nella lista, con la sua quantità e il suo prezzo.';
+
+  @override
+  String get manual_planningGroceriesShopTitle => 'Sono al negozio';
+
+  @override
+  String get manual_planningGroceriesShopContent => 'Scegli Sono al negozio quando ci arrivi. Il tuo partner riceve una sola nota che chiede se c\'è qualcosa da aggiungere, e ciò che aggiunge compare subito sul tuo schermo, segnato Nuovo. La vista del negozio ha righe grandi, ordinate per reparto; spunta mentre vai e tocca di nuovo per togliere la spunta.';
+
+  @override
+  String get manual_planningGroceriesDoneTitle => 'Spesa finita';
+
+  @override
+  String get manual_planningGroceriesDoneContent => 'Quando hai finito, scrivi quanto è venuta. Puoi registrarla come spesa condivisa: va in Casa e bollette se hai quel piano, oppure nelle spese di questo piano.';
+
+  @override
+  String get manual_planningGoalsTitle => 'Obiettivi';
+
+  @override
+  String get manual_planningGoalsSubtitle => 'Raggiungere un numero, completare dei passaggi o costruire un\'abitudine';
+
+  @override
+  String get manual_planningGoalsKindsTitle => 'Tipi di obiettivo';
+
+  @override
+  String get manual_planningGoalsKindsContent => 'Quando aggiungi un blocco Progressi, scegli di che tipo è l\'obiettivo: raggiungere una somma di denaro, raggiungere un numero, completare i passaggi di una checklist o costruire un\'abitudine. Cambia tipo nel menu del blocco lo cambia in seguito; una volta aggiunto qualcosa, gli obiettivi in denaro e quelli contati non possono scambiarsi tra loro.';
+
+  @override
+  String get manual_planningGoalsHabitsTitle => 'Abitudini';
+
+  @override
+  String get manual_planningGoalsHabitsContent => 'Un\'abitudine conta i giorni: scegli quante volte a settimana, da 1 a 7, e tocca Fatto oggi. Un segno al giorno per la vostra coppia, chiunque lo tocchi, e Un altro giorno ti permette di aggiungerne uno dell\'ultima settimana. La settimana riparte ogni lunedì. Cook at home di Alimentazione è un\'abitudine.';
+
+  @override
+  String get manual_planningGoalsWhoWhenTitle => 'Chi e quando';
+
+  @override
+  String get manual_planningGoalsWhoWhenContent => 'Ogni contributo dice chi l\'ha aggiunto e quando, così puoi vedere come si è costruito. Nulla viene sommato per persona.';
+
+  @override
+  String get manual_planningGoalsChartTitle => 'Progressi nel tempo';
+
+  @override
+  String get manual_planningGoalsChartContent => 'Sotto la barra, un grafico mostra come si è mosso l\'obiettivo da quando è iniziato. Un\'abitudine mostra le sue ultime settimane come barre.';
+
+  @override
+  String get manual_planningGoalsCheckinTitle => 'Un check-in settimanale';
+
+  @override
+  String get manual_planningGoalsCheckinContent => 'Attiva Check-in settimanale nel menu di un obiettivo, e ciascuno di voi può aggiungere una riga e un sentimento sulla settimana. Vengono conservati come la storia dell\'obiettivo sotto Com\'è andata finora. È disattivato finché non lo attivi, nulla viene contato e non ci sono promemoria.';
+
+  @override
+  String get manual_planningGoalsReachedTitle => 'Raggiungere un obiettivo';
+
+  @override
+  String get manual_planningGoalsReachedContent => 'Quando un obiettivo viene raggiunto, ciascuno di voi lo vede festeggiato una volta, sul proprio telefono. Da lì puoi scegliere Condividi una vittoria.';
+
+  @override
+  String get manual_planningMoneyBigDaysTitle => 'Soldi e grandi giorni';
+
+  @override
+  String get manual_planningMoneyBigDaysSubtitle => 'Bollette che si ripetono, divisioni eque, ospiti e nomi';
+
+  @override
+  String get manual_planningBillsRepeatTitle => 'Bollette che si ripetono';
+
+  @override
+  String get manual_planningBillsRepeatContent => 'In Casa e bollette, una bolletta con una scadenza si ripete ogni mese. Segnala come pagata e quel mese viene conservato, e la bolletta passa allo stesso giorno del mese successivo. Ricevi un promemoria il giorno prima della scadenza. Pagata per errore? Annulla la ripristina per qualche minuto. «Si ripete ogni mese» nella bolletta lo attiva o disattiva, in qualsiasi piano.';
+
+  @override
+  String get manual_planningSplitPercentTitle => 'Dividere una bolletta';
+
+  @override
+  String get manual_planningSplitPercentContent => 'Con la divisione attiva, ogni spesa può essere condivisa in parti uguali, per importo o in percentuale: di\' quale quota deve l\'altra persona e vedi a quanto corrisponde.';
+
+  @override
+  String get manual_planningGuestListTitle => 'La lista degli ospiti';
+
+  @override
+  String get manual_planningGuestListContent => 'La lista degli ospiti di un evento contiene fino a 500 ospiti, ciascuno con una risposta all\'invito e un pasto. Le risposte sono contate sopra la lista: toccane una per vedere solo quegli ospiti, e toccala di nuovo per vedere tutti. Con una lista lunga puoi anche cercare. Qualsiasi tabella può avere una colonna a scelta come queste.';
+
+  @override
+  String get manual_planningPrivateHeartsTitle => 'Cuori privati';
+
+  @override
+  String get manual_planningPrivateHeartsContent => 'In una lista di nomi (o di idee), ciascuno di voi può mettere un cuore a quelli che gli piacciono. I tuoi cuori sono privati: nulla in Attune mostra il tuo cuore al tuo partner. Compare solo un nome a cui avete messo un cuore entrambi, sotto «Vi piace molto a entrambi». Un cuore non invia nessuna notifica. I tuoi cuori sono inclusi in «Scarica i miei dati».';
+
+  @override
+  String get manual_planningRestTitle => 'Serate di coppia, viaggi e visite';
+
+  @override
+  String get manual_planningRestSubtitle => 'Idee da condividere, giorni da riempire, date da scegliere';
+
+  @override
+  String get manual_planningDateIdeasTitle => 'Idee per gli appuntamenti';
+
+  @override
+  String get manual_planningDateIdeasBullet1 => '**Idee:** Serate di coppia parte con qualche idea di tutti i giorni, più quelle che hai scelto quando hai configurato Pianificazione. Ciascuno di voi può aggiungerle, cambiarle o rimuoverle. Sfoglia le idee apre la lista, e Sorprendici ne sceglie una per te.';
+
+  @override
+  String get manual_planningDateIdeasBullet2 => '**Per tipo:** sotto «Vi piace a entrambi», le tue idee e più di cento altre stanno nei loro tipi: all\'aperto, attività, giochi, a casa, creatività, cibo, cultura, relax e uscite (prima le tue parole, come Le vostre idee). Mostra tutti apre ogni idea di un tipo. Filtra per Gratis, A casa, Di giorno, Di sera o Giorno di pioggia, oppure cerca con la lente in alto. Toccane una per vedere cos\'è e cosa fare; mettile un mi piace o aggiungila e entra tra le tue idee.';
+
+  @override
+  String get manual_planningDateIdeasBullet3 => '**I mi piace sono privati:** nulla in Attune mostra il tuo mi piace al tuo partner. Compare solo un\'idea che piace a entrambi, come «Vi piace a entrambi». Un mi piace non invia nessuna notifica, e i tuoi mi piace sono in «Scarica i miei dati».';
+
+  @override
+  String get manual_planningDateIdeasBullet4 => '**Un link su un\'idea:** aggiungi un link (un post, la pagina di un locale) e mostra un\'anteprima, come fa un desiderio.';
+
+  @override
+  String get manual_planningDateIdeasBullet5 => '**Sorprendici:** sceglie un\'idea per un appuntamento a caso tra tutti i tipi, quelle della libreria e le tue, solo sul tuo telefono. Se è una che vi piace a entrambi, lo dice. Esclude le idee che hai pianificato negli ultimi 30 giorni. Un\'altra sceglie di nuovo, senza ripetere finché non le ha mostrate tutte.';
+
+  @override
+  String get manual_planningDateIdeasBullet6 => '**Pianifica questo appuntamento:** chiede «Quando è l\'appuntamento?» (o Non ancora), poi crea un piano che vedete entrambi, con la nota dell\'idea sotto «The plan» e il suo indirizzo in Idea link. Un nuovo piano di Serate di coppia chiede lo stesso.';
+
+  @override
+  String get manual_planningDateIdeasBullet7 => '**Nuovo piano (+):** mentre scrivi il titolo, compaiono le idee della libreria che corrispondono. Sceglierne una porta cos\'è e cose da provare dentro The plan. Non sei sicuro o sicura? Tocca «Ti serve un\'idea? Sfoglia le idee» per guardarle prima.';
+
+  @override
+  String get manual_planningDateIdeasBullet8 => '**L\'ultima volta:** un\'idea che avete fatto mostra il mese in cui l\'avete fatta l\'ultima volta. Nessun conteggio.';
+
+  @override
+  String get manual_planningDateIdeasBullet9 => '**Ogni piano:** un conto alla rovescia fino alla data, When, Where, The plan, un Idea link, un Budget con le sue Spese (Food, Drinks e Transport per iniziare), What we loved e Memories (foto e video che avete fatto insieme, o il link se li avete già pubblicati; video fino a 3 minuti).';
+
+  @override
+  String get manual_planningDateIdeasBullet10 => '**Nel tuo calendario e sulla mappa:** una serata di coppia compare nel suo giorno sul calendario, e sulla mappa nel suo Where con un pin a forma di cuore. Un viaggio compare nei suoi giorni una volta che ha le date (date all\'inizio, o fissate con Scegli le date), e nella sua Destination con un pin a forma di aereo. Toccane uno qualsiasi per aprire il piano.';
+
+  @override
+  String get manual_planningDateIdeasBullet11 => '**La pagina di un appuntamento:** si apre sull\'icona dell\'idea nel suo colore, con il nome dell\'appuntamento sotto. Tocca il nome per rinominarlo. Quando l\'appuntamento è passato, la prima foto in Memories prende il posto dell\'icona.';
+
+  @override
+  String get manual_planningDateIdeasBullet12 => '**Appuntamenti passati:** le serate di coppia che avete fatto, dalla più recente, con dove siete andati, cosa vi è piaciuto e la prima foto dei ricordi. Toccane una per aprirla.';
+
+  @override
+  String get manual_planningDateIdeasBullet13 => '**What we loved:** per qualche giorno dopo un appuntamento, Serate di coppia chiede «Com\'è stato?» finché non scrivi cosa ti è piaciuto. Non ora lo nasconde sul tuo telefono. Non invia mai una notifica.';
+
+  @override
+  String get manual_planningTripDaysTitle => 'Un viaggio, giorno per giorno';
+
+  @override
+  String get manual_planningTripDaysContent => 'L\'itinerario di un viaggio raggruppa i suoi piani per giorno. Quando il viaggio ha le sue date, ogni giorno compare, anche quelli vuoti, così puoi riempirli: Aggiungi a questo giorno inizia una riga in quel giorno. I piani senza ancora un giorno stanno in fondo. «Raggruppa per giorno» in Modifica le colonne lo attiva o disattiva per qualsiasi tabella con una colonna di date.';
+
+  @override
+  String get manual_planningPickYourDatesTitle => 'Scegliete le date';
+
+  @override
+  String get manual_planningPickYourDatesContent => 'Prima che le date siano fissate, il conto alla rovescia di una visita vi aiuta a sceglierle: proponete alcune date nel sondaggio, segnate quelle che vanno bene a te e, quando avete scelto le stesse date, Conferma. Poi conta alla rovescia. Durante la visita mostra il giorno a cui siete, e dopo quanto tempo fa è stata.';
+
+  @override
+  String get manual_planningBillsSpentTitle => 'Bollette e cosa hai speso';
+
+  @override
+  String get manual_planningBillsSpentSubtitle => 'Cosa scade, ricariche e dove sono andati i soldi';
+
+  @override
+  String get manual_planningBillsDueTitle => 'Cosa scade per primo';
+
+  @override
+  String get manual_planningBillsDueContent => 'In un blocco con delle bollette, ciò che è in ritardo viene per primo, poi ciò che scade prima, poi il resto. Una bolletta in scadenza entro una settimana lo dice: In ritardo, Scade oggi o Scade tra pochi giorni. Un altro ordine è nel menu del blocco.';
+
+  @override
+  String get manual_planningBillsKindsTitle => 'Bollette, ricariche e una tantum';
+
+  @override
+  String get manual_planningBillsKindsBullet1 => '**Bolletta:** si ripete ogni mese, ogni 3 mesi o ogni anno. Quando la segni come pagata, ti viene chiesto quanto era questa volta; quell\'importo viene conservato e la volta successiva parte da lì.';
+
+  @override
+  String get manual_planningBillsKindsBullet2 => '**Ricarica:** per elettricità, dati e simili prepagati. Non ha una scadenza. Scorrila e tocca Ricarica per dire quanto e chi ha pagato; la riga mostra la tua ultima ricarica.';
+
+  @override
+  String get manual_planningBillsKindsBullet3 => '**Una tantum:** pagata una volta, poi barrata.';
+
+  @override
+  String get manual_planningBillsSpentTabTitle => 'Cosa hai speso';
+
+  @override
+  String get manual_planningBillsSpentTabContent => 'Speso mostra a quanto sono ammontate le tue bollette e ricariche questo mese, questo trimestre o quest\'anno, e Precedente va più indietro. Vedi il totale, ogni bolletta dalla più alla meno cara e come si confronta con il periodo prima. Con la divisione attiva, mostra chi ha pagato cosa.';
+
+  @override
+  String get manual_faqPlanningPartnerEditQuestion => 'Il mio partner può cambiare un piano che ho fatto io?';
+
+  @override
+  String get manual_faqPlanningPartnerEditAnswer => 'Sì. Pianificazione è condivisa, quindi ciascuno di voi può aggiungere, modificare o eliminare qualsiasi cosa al suo interno.';
+
+  @override
+  String get manual_faqPlanningOfflineQuestion => 'E se modifico mentre sono offline?';
+
+  @override
+  String get manual_faqPlanningOfflineAnswer => 'Le tue modifiche vengono conservate e inviate quando torni online. Un piano mostra quando una modifica è ancora in attesa, con un modo per riprovare.';
+
+  @override
+  String get manual_plansTitle => 'Piani';
+
+  @override
+  String get manual_plansSubtitle => 'Cosa è gratuito, cosa aggiunge Plus e come funziona un piano';
+
+  @override
+  String get manual_plansWhatTitle => 'Cosa è gratuito e cosa aggiunge Plus';
+
+  @override
+  String get manual_plansWhatSubtitle => 'L\'app di tutti i giorni è gratuita';
+
+  @override
+  String get manual_plansFreeTitle => 'Gratuito, sempre';
+
+  @override
+  String get manual_plansFreeContent => 'La chat e tutto ciò che contiene, il check-in settimanale e il punteggio di Pulse di questa settimana, Pianificazione e il calendario, scrivere nel tuo diario e cercarci dentro, e i giochi con i toni «Che avvicina», «Romantiche» e «Giocose», più Caccia alla parola, Serpenti e scale, Scacchi e Biliardo.';
+
+  @override
+  String get manual_plansCouplesTitle => 'Couples';
+
+  @override
+  String get manual_plansCouplesContent => 'Aggiunge nuovi percorsi di 36 domande, i toni di gioco «Piccanti» e «Intime», intuizioni e sessioni di IA (Chiedi ad Attune, idee per una serata libera, Compila su un evento), la cronologia di Pulse, i modelli dei piani e la galleria dei piani, e i extra di Casa e bollette. Accanto a ciascuno compare un segno Plus.';
+
+  @override
+  String get manual_plansSoloTitle => 'Solo';
+
+  @override
+  String get manual_plansSoloContent => 'Aggiunge cose solo per te: riflessioni del diario e Schemi, e Le tue settimane, il tuo Pulse settimana per settimana. Nulla in Solo è condiviso o riguarda il tuo partner.';
+
+  @override
+  String get manual_plansSafetyContent => 'L\'aiuto quando le cose sono difficili non fa mai parte di un piano: l\'uscita rapida, il tuo PIN di sicurezza, le risorse di supporto, il controllo di sicurezza e il traduttore dei conflitti restano gratuiti per tutti.';
+
+  @override
+  String get manual_plansHowTitle => 'Come funziona un piano';
+
+  @override
+  String get manual_plansHowSubtitle => 'Un piano per voi due';
+
+  @override
+  String get manual_plansCoverTitle => 'Un piano Couples copre te e il tuo partner';
+
+  @override
+  String get manual_plansCoverContent => 'Un piano Couples copre te e il tuo partner. Se il tuo partner ne ha già uno, sei coperto o coperta anche tu, e Impostazioni > Piano lo dice.';
+
+  @override
+  String get manual_plansTrialTitle => 'Un mese gratuito';
+
+  @override
+  String get manual_plansTrialContent => 'Quando vi collegate con il tuo partner ottieni un mese gratuito di Couples. Non serve nessuna carta e nulla si rinnova da solo. Abbonarti durante quel mese fa partire il tuo piano quel giorno.';
+
+  @override
+  String get manual_plansMadeStaysTitle => 'Ciò che hai creato resta tuo';
+
+  @override
+  String get manual_plansMadeStaysContent => 'Se un piano termina, tutto ciò che hai già creato resta tuo: percorsi e capitoli in corso, piani creati da modelli, bollette, riflessioni e intuizioni. Solo iniziare qualcosa di nuovo richiede un piano. Accettare l\'invito del tuo partner è sempre gratuito.';
+
+  @override
+  String get manual_plansManageTitle => 'Ripristinare e gestire';
+
+  @override
+  String get manual_plansManageContent => 'Su un telefono nuovo, apri Impostazioni > Piano e tocca Ripristina acquisti. Per cambiare o annullare, apri Impostazioni > Piano; le modifiche si fanno nell\'account App Store o Google Play con cui hai pagato.';
+
+  @override
+  String get manual_plansNotesTitle => 'Promemoria e note';
+
+  @override
+  String get manual_plansNotesSubtitle => 'Discreti, e solo sul tuo piano';
+
+  @override
+  String get manual_plansRemindersTitle => 'Il tuo mese gratuito';
+
+  @override
+  String get manual_plansRemindersContent => 'Ricevi due promemoria sul tuo mese gratuito: uno qualche giorno prima che finisca e uno nell\'ultimo giorno, come notifica e come nota in Impostazioni > Piano. Dicono cosa hai usato, solo per nome. Le cose che hai aperto solo tu, come Chiedi ad Attune o la cronologia di Pulse, non vengono mai nominate al tuo partner. Nulla cambia da solo quando il mese finisce.';
+
+  @override
+  String get manual_plansRelationshipEndsTitle => 'Se la vostra relazione finisce';
+
+  @override
+  String get manual_plansRelationshipEndsContent => 'Se la vostra relazione finisce mentre un piano Couples ti copre, gli extra condivisi si fermano per te e per il tuo partner, e tutto ciò che hai creato resta. Se era il piano del tuo partner, una nota in Impostazioni > Piano lo spiega, e Solo c\'è se vuoi i tuoi extra. Se era il tuo piano, mantiene attivi i tuoi extra fino alla sua fine, e puoi passare a Solo o annullare nelle impostazioni dello store.';
+
+  @override
+  String get manual_plansLapsedTitle => 'Se il tuo piano termina';
+
+  @override
+  String get manual_plansLapsedContent => 'Se il tuo piano termina o un problema di pagamento lo ferma, Impostazioni > Piano dice cosa è terminato e quando. Non ci sono pop-up in merito.';
+
+  @override
+  String get manual_faqPlansPartnerPaysQuestion => 'Il mio partner paga. Mi serve anche un piano?';
+
+  @override
+  String get manual_faqPlansPartnerPaysAnswer => 'No. Un piano Couples copre te e il tuo partner. Solo serve solo per gli extra che sono solo per te.';
+
+  @override
+  String get manual_faqPlansEndedQuestion => 'Cosa succede quando un piano termina?';
+
+  @override
+  String get manual_faqPlansEndedAnswer => 'Nulla di ciò che hai creato sparisce. Puoi finire ciò che avevi iniziato e leggere tutto ciò che hai; solo le nuove cose Plus richiedono di nuovo un piano.';
+
+  @override
+  String get manual_poolTitle => 'Biliardo';
+
+  @override
+  String get manual_poolSubtitle => 'Palla 8, un tiro alla volta';
+
+  @override
+  String get manual_poolPlayingTitle => 'Giocare';
+
+  @override
+  String get manual_poolPlayingSubtitle => 'Un tiro alla volta, ogni volta che hai un minuto';
+
+  @override
+  String get manual_poolTurnsTitle => 'A turno';
+
+  @override
+  String get manual_poolTurnsContent => 'Biliardo è una partita a palla 8 per voi due. Tocca Gioca nella pagina di Biliardo per invitare il tuo partner, e nella chat compare una scheda per la partita. Finché il tuo partner non si unisce puoi annullare l\'invito, e quando è il tuo partner a invitarti puoi unirti alla partita o toccare Non ora.';
+
+  @override
+  String get manual_poolBreakerTitle => 'Chi spacca';
+
+  @override
+  String get manual_poolBreakerContent => 'Chi accetta l\'invito fa il primo tiro, la spaccata, come negli altri giochi. Quindi se vi invitate a turno, spaccate a turno. L\'invito dice chi spacca.';
+
+  @override
+  String get manual_poolNoClockTitle => 'Non c\'è nessun orologio';
+
+  @override
+  String get manual_poolNoClockContent => 'Non c\'è nessun orologio. Tira quando hai un minuto, e il tuo partner viene avvisato quando tocca a lui o a lei.';
+
+  @override
+  String get manual_poolNotificationsContent => 'Quando il turno passa a te, circa un minuto dopo una notifica dice «Tocca a te». Una serie di tiri del tuo partner invia una sola notifica, non una per ogni tiro, e non nomina mai il gioco, il tuo partner né una palla. La fine di una partita invia «Partita finita».';
+
+  @override
+  String get manual_poolShotTitle => 'Fare un tiro';
+
+  @override
+  String get manual_poolShotSubtitle => 'Mira, tira indietro la stecca e lascia andare';
+
+  @override
+  String get manual_poolAimTitle => 'Mirare';
+
+  @override
+  String get manual_poolAimContent => 'Trascina ovunque sul tavolo per mirare, e usa il righello sotto il tavolo per girare la mira un poco alla volta. La linea di mira mostra un anello dove sarà la palla bianca quando tocca la prima palla, dove andrà quella palla e dove va la palla bianca dopo. Se la prima palla in linea è una che non puoi colpire per prima, il suo anello è barrato in rosso. Su un telefono piccolo, una lente mostra l\'anello da vicino mentre miri.';
+
+  @override
+  String get manual_poolPullTitle => 'Tirare la stecca';
+
+  @override
+  String get manual_poolPullContent => 'Tira la stecca verso destra per scegliere quanto forte colpire e lascia andare per tirare. Rimettila all\'inizio per annullare. Il tiro si svolge subito sul tuo telefono e viene inviato mentre le palle rotolano.';
+
+  @override
+  String get manual_poolSpinTitle => 'Effetto';
+
+  @override
+  String get manual_poolSpinContent => 'Tocca il pulsante della palla bianca per scegliere dove la stecca colpisce la palla bianca, il che le dà effetto. Colpirla in basso fa tornare indietro la palla bianca dopo l\'urto, colpirla in alto la fa seguire, e colpirla di lato la fa uscire da una sponda più larga o più stretta. L\'effetto torna al centro dopo ogni tiro.';
+
+  @override
+  String get manual_poolInHandTitle => 'La palla bianca in mano';
+
+  @override
+  String get manual_poolInHandContent => 'Quando hai la palla bianca in mano, parte da dove può andare in buca e puoi trascinarla ovunque sul tavolo, tranne sopra un\'altra palla o in una buca. Alla spaccata deve stare dietro la linea. Puoi tirare senza spostarla.';
+
+  @override
+  String get manual_poolHowToPlayTitle => 'Come si gioca, in cinque righe';
+
+  @override
+  String get manual_poolHowToPlayBullet1 => 'Trascina ovunque sul tavolo per mirare, e usa il righello sotto il tavolo per girare la mira un poco alla volta.';
+
+  @override
+  String get manual_poolHowToPlayBullet2 => 'Tira la stecca verso destra per scegliere quanto forte colpire e lascia andare per tirare. Rimettila all\'inizio per annullare.';
+
+  @override
+  String get manual_poolHowToPlayBullet3 => 'Tocca il pulsante della palla bianca per scegliere dove la stecca colpisce la palla bianca, il che le dà effetto.';
+
+  @override
+  String get manual_poolHowToPlayBullet4 => 'Tu e il tuo partner giocate a turno. Imbuca tutte le tue palle, a tinta unita o a righe, poi indica una buca e metti lì la palla 8 per vincere.';
+
+  @override
+  String get manual_poolHowToPlayBullet5 => 'Non c\'è nessun orologio. Tira quando hai un minuto, e il tuo partner viene avvisato quando tocca a lui o a lei.';
+
+  @override
+  String get manual_poolSettingsTitle => 'Le impostazioni del gioco';
+
+  @override
+  String get manual_poolSettingsContent => 'L\'ingranaggio contiene due interruttori che restano solo sul tuo telefono. Mostra la linea di mira è attivo all\'inizio, e se lo disattivi nasconde le linee che il tavolo disegna prima di un tiro. Controlli a passi è disattivato all\'inizio, e se lo attivi mette dei pulsanti al posto del trascinamento, così puoi mirare con Mira a…, scegliere quanto forte colpire tra cinque livelli, impostare l\'effetto e tirare solo con dei tocchi, il che va bene anche per uno screen reader. Come si gioca nell\'ingranaggio mostra di nuovo il giro guidato della prima partita.';
+
+  @override
+  String get manual_poolRulesTitle => 'Le regole';
+
+  @override
+  String get manual_poolRulesSubtitle => 'La spaccata, le palle a tinta unita e a righe, e la palla 8';
+
+  @override
+  String get manual_poolBreakTitle => 'La spaccata';
+
+  @override
+  String get manual_poolBreakContent => 'La partita inizia con la spaccata. Metti la palla bianca ovunque dietro la linea e tira contro il triangolo. Una palla deve finire in buca, oppure quattro palle devono raggiungere una sponda, altrimenti la spaccata è un fallo. Se la palla 8 va in buca alla spaccata, viene rimessa sul suo punto.';
+
+  @override
+  String get manual_poolGroupsTitle => 'A tinta unita e a righe';
+
+  @override
+  String get manual_poolGroupsContent => 'Dopo la spaccata il tavolo è aperto, quindi nessuno ha ancora le palle a tinta unita o a righe, e puoi mirare a qualsiasi palla tranne la palla 8. La prima palla imbucata in un tiro senza fallo decide i gruppi. Se è a tinta unita, numerata da 1 a 7, chi l\'ha tirata ha quelle a tinta unita, e l\'altra persona ha quelle a righe, numerate da 9 a 15. Entrambi i telefoni dicono chi ha quale.';
+
+  @override
+  String get manual_poolGoodShotTitle => 'Un buon tiro';
+
+  @override
+  String get manual_poolGoodShotContent => 'La palla bianca deve toccare per prima una delle tue palle. Poi una palla deve finire in buca, oppure una palla deve raggiungere una sponda. Se una delle tue palle va in buca, tiri di nuovo, altrimenti il turno passa al tuo partner.';
+
+  @override
+  String get manual_poolEightTitle => 'La palla 8 e la sua buca';
+
+  @override
+  String get manual_poolEightContent => 'Quando le tue palle sono finite, sei sulla palla 8. Tocca la buca in cui la metterai, poi tira. La palla bianca deve toccare per prima la palla 8. Indichi una buca solo per la palla 8, quindi qualsiasi altra palla che va in buca conta, ovunque cada.';
+
+  @override
+  String get manual_poolRulesSheetContent => 'Le regole sono anche nel gioco. Perché? sotto un fallo le apre alla regola che quel fallo ha infranto.';
+
+  @override
+  String get manual_poolFoulsTitle => 'Falli';
+
+  @override
+  String get manual_poolFoulsSubtitle => 'Cos\'è un fallo e cosa ne segue';
+
+  @override
+  String get manual_poolFoulListTitle => 'I falli, come li dice il gioco';
+
+  @override
+  String get manual_poolFoulListBullet1 => 'La palla bianca non ha toccato nessuna palla.';
+
+  @override
+  String get manual_poolFoulListBullet2 => 'Finché il tavolo è aperto, la palla bianca non può toccare per prima la palla 8.';
+
+  @override
+  String get manual_poolFoulListBullet3 => 'La palla bianca deve toccare per prima una delle tue palle.';
+
+  @override
+  String get manual_poolFoulListBullet4 => 'Sei sulla palla 8, quindi la palla bianca deve toccarla per prima.';
+
+  @override
+  String get manual_poolFoulListBullet5 => 'Dopo che la palla bianca ha toccato una palla, nessuna palla è finita in buca né ha raggiunto una sponda.';
+
+  @override
+  String get manual_poolFoulListBullet6 => 'La palla bianca è finita in buca.';
+
+  @override
+  String get manual_poolFoulListBullet7 => 'Alla spaccata, una palla deve finire in buca oppure quattro palle devono raggiungere una sponda.';
+
+  @override
+  String get manual_poolFoulAfterTitle => 'Palla in mano';
+
+  @override
+  String get manual_poolFoulAfterContent => 'Dopo ogni fallo, spaccata compresa, il turno passa e l\'altra persona ha la palla bianca in mano, così può metterla ovunque sul tavolo. Una palla finita in buca su un fallo resta giù, di chiunque fosse, ma non decide le palle a tinta unita e a righe.';
+
+  @override
+  String get manual_poolFoulWhyTitle => 'Perché un tiro era un fallo';
+
+  @override
+  String get manual_poolFoulWhyContent => 'La riga sotto il tavolo dice cos\'è successo in una frase, poi cosa ne segue. Tocca Perché? accanto per aprire le regole a quella che il tiro ha infranto.';
+
+  @override
+  String get manual_poolEndingTitle => 'Come finisce una partita';
+
+  @override
+  String get manual_poolEndingSubtitle => 'La palla 8, l\'abbandono, 200 tiri o una partita lasciata troppo a lungo';
+
+  @override
+  String get manual_poolWinLoseTitle => 'Vincere e perdere';
+
+  @override
+  String get manual_poolWinLoseContent => 'Vinci imbucando la palla 8 nella buca che hai indicato. Perdi se la imbuchi prima che le tue palle siano finite, in una buca che non hai indicato, o su un fallo. Il risultato dice chi ha vinto e come, e mostra il tavolo com\'è stato lasciato.';
+
+  @override
+  String get manual_poolDrawTitle => 'Una patta dopo 200 tiri';
+
+  @override
+  String get manual_poolDrawContent => 'Se nessuno ha vinto dopo 200 tiri fra voi due, la partita è patta.';
+
+  @override
+  String get manual_poolResignTitle => 'Abbandonare';
+
+  @override
+  String get manual_poolResignContent => 'Dopo che sono stati fatti due tiri, Abbandona nelle impostazioni della partita chiede prima conferma, poi termina la partita e vince il tuo partner. È l\'unico modo per lasciare una partita in corso.';
+
+  @override
+  String get manual_poolLeftTitle => 'Una partita lasciata per 14 giorni';
+
+  @override
+  String get manual_poolLeftContent => 'Se nessuno tira per 14 giorni, la partita finisce senza vincitore. Poi dice che nessuno ha tirato per 14 giorni e quanti tiri sono stati fatti, e puoi iniziarne una nuova dalla pagina di Biliardo quando vuoi.';
+
+  @override
+  String get manual_poolBeforeBegunTitle => 'Terminare una partita prima che sia iniziata';
+
+  @override
+  String get manual_poolBeforeBegunContent => 'Un invito a cui nessuno risponde scade dopo 48 ore. Dopo che il tuo partner si è unito, e finché non sono stati fatti due tiri, Termina la partita nelle impostazioni della partita chiede prima conferma, poi termina la partita senza risultato, quindi non conta.';
+
+  @override
+  String get manual_poolPauseContent => 'Se il vostro spazio condiviso è in pausa o concluso, una partita a biliardo in corso finisce senza vincitore.';
+
+  @override
+  String get manual_poolHistoryTitle => 'I tiri del tuo partner e le partite passate';
+
+  @override
+  String get manual_poolHistorySubtitle => 'Ogni tiro riprodotto e ogni partita finita';
+
+  @override
+  String get manual_poolReplayTitle => 'I tiri del tuo partner';
+
+  @override
+  String get manual_poolReplayContent => 'Quando apri la partita dopo che il tuo partner ha tirato, ciascuno dei suoi tiri viene riprodotto sul tuo tavolo in ordine, con una breve pausa tra l\'uno e l\'altro, e la riga sotto il tavolo dice cosa ha fatto ciascuno. In alto nella schermata vengono contati. Salta ti porta direttamente al tavolo com\'è adesso. Ogni tiro viene riprodotto una sola volta sul tuo telefono, quindi riaprendo la partita non si riproduce nulla.';
+
+  @override
+  String get manual_poolPastTitle => 'Partite passate';
+
+  @override
+  String get manual_poolPastContent => 'Nella pagina di Biliardo, Vedi l\'ultima partita apre l\'ultimo risultato e Partite passate elenca le tue partite finite, dalla più recente, ciascuna con come è finita. Toccane una per vedere il suo risultato e il tavolo com\'è stato lasciato. Gioca ancora su un risultato invita il tuo partner alla partita successiva, e lui o lei spacca.';
+
+  @override
+  String get manual_faqPoolTakeBackQuestion => 'Posso ritirare un tiro?';
+
+  @override
+  String get manual_faqPoolTakeBackAnswer => 'No. Un tiro vale appena viene inviato. Prima di lasciare andare, puoi rimettere la stecca all\'inizio per annullarlo.';
+
+  @override
+  String get manual_faqPoolNotSentQuestion => 'E se il mio tiro non si invia?';
+
+  @override
+  String get manual_faqPoolNotSentAnswer => 'Il tiro si svolge fino alla fine, poi le palle tornano dov\'erano e il gioco dice che il tuo tiro non è stato inviato. Controlla la connessione e tocca Invia di nuovo, che invia quello stesso tiro, così le palle non hanno un secondo tentativo. Se il gioco non ha potuto controllare un tiro, dice che il tiro non è valido e puoi rifarlo.';
+
+  @override
+  String get manual_faqPoolCallQuestion => 'Perché devo indicare una buca?';
+
+  @override
+  String get manual_faqPoolCallAnswer => 'Solo la palla 8 richiede una buca indicata, così una partita non si vince mai per caso. Ogni altra palla conta ovunque vada. Quando sei sulla palla 8, tocca la buca in cui la metterai prima di tirare.';
+
+  @override
+  String get manual_privacyDataTitle => 'La tua privacy e i tuoi dati';
+
+  @override
+  String get manual_privacyDataSubtitle => 'Cosa può vedere il tuo partner, cosa resta tuo e come portarlo con te';
+
+  @override
+  String get manual_privacySeenTitle => 'Spunte di lettura e «vista»';
+
+  @override
+  String get manual_privacySeenSubtitle => 'Solo quando siete d\'accordo entrambi';
+
+  @override
+  String get manual_privacySeenSettingTitle => 'Un\'impostazione, per tutti e due';
+
+  @override
+  String get manual_privacySeenSettingContent => '«Mostra quando abbiamo visto qualcosa», nella scheda Pulse della tua chat, controlla le spunte di lettura e i segni di «vista» delle storie. Compaiono solo quando l\'avete attivato entrambi. Ciascuno di voi può disattivarlo in qualsiasi momento, e l\'altro non viene avvisato.';
+
+  @override
+  String get manual_privacySeenTicksTitle => 'Cosa significano le spunte';
+
+  @override
+  String get manual_privacySeenTicksBullet1 => '**Una spunta:** inviato.';
+
+  @override
+  String get manual_privacySeenTicksBullet2 => '**Due spunte grigie:** consegnato al suo telefono.';
+
+  @override
+  String get manual_privacySeenTicksBullet3 => '**Due spunte colorate:** letto, solo mentre l\'impostazione è attiva per entrambi.';
+
+  @override
+  String get manual_privacySeenNeverLaterContent => 'Tutto ciò che viene letto mentre l\'impostazione è disattivata non viene mai rivelato in seguito, anche se la riattivate entrambi.';
+
+  @override
+  String get manual_privacyYoursTitle => 'Cosa resta tuo';
+
+  @override
+  String get manual_privacyYoursSubtitle => 'Privato per impostazione predefinita';
+
+  @override
+  String get manual_privacyYoursListBullet1 => 'Le risposte del tuo check-in settimanale e il tuo punteggio di sicurezza emotiva («La tua settimana» in Pulse): li vedi solo tu.';
+
+  @override
+  String get manual_privacyYoursListBullet2 => 'Il tuo diario, il tuo barattolo dei ringraziamenti e tutto ciò che segni come silenzioso.';
+
+  @override
+  String get manual_privacyYoursListBullet3 => 'Le tue risposte su linguaggi dell\'amore e quiz, a meno che tu non scelga di condividere un risultato.';
+
+  @override
+  String get manual_privacyHidePeriodTitle => 'Nascondi un periodo';
+
+  @override
+  String get manual_privacyHidePeriodSubtitle => 'Date che non tornano mai come ricordi';
+
+  @override
+  String get manual_privacyHidePeriodHowTitle => 'Per date che preferiresti non rivisitare';
+
+  @override
+  String get manual_privacyHidePeriodHowContent => 'Vai in Impostazioni → Nascondi un periodo e scegli le date. Nulla di quelle date torna in «In questo giorno» o negli spunti dei ricordi per te. Nulla viene eliminato e il tuo partner non viene avvisato.';
+
+  @override
+  String get manual_privacyDevicesTitle => 'Dove hai effettuato l\'accesso';
+
+  @override
+  String get manual_privacyDevicesSubtitle => 'Vedi e disconnetti altri telefoni';
+
+  @override
+  String get manual_privacyDevicesHowTitle => 'I tuoi telefoni, a colpo d\'occhio';
+
+  @override
+  String get manual_privacyDevicesHowContent => 'Impostazioni → «Dove hai effettuato l\'accesso» elenca ogni telefono sul tuo account, quando ha effettuato l\'accesso e quando è stato attivo l\'ultima volta. «Disconnetti tutti gli altri dispositivi» disconnette ogni telefono tranne questo; un altro telefono può impiegare fino a un\'ora per accorgersene.';
+
+  @override
+  String get manual_privacyDevicesNoticeContent => 'Se un nuovo dispositivo accede al tuo account, Attune mostra un avviso la prossima volta che lo apri, con un link per controllare i tuoi dispositivi.';
+
+  @override
+  String get manual_privacyExportTitle => 'Scarica i miei dati';
+
+  @override
+  String get manual_privacyExportSubtitle => 'Una copia di ciò che è tuo';
+
+  @override
+  String get manual_privacyExportHowTitle => 'Chiedi, poi scarica';
+
+  @override
+  String get manual_privacyExportHowContent => 'Vai in Impostazioni → Scarica i miei dati e tocca «Prepara il mio download». Puoi lasciare la schermata mentre viene preparato. Quando è pronto, scaricalo come uno o più file ZIP entro 7 giorni.';
+
+  @override
+  String get manual_privacyExportIncludesTitle => 'Cosa è incluso';
+
+  @override
+  String get manual_privacyExportIncludesBullet1 => 'I tuoi messaggi e le foto che hai condiviso, i piani, il calendario, i promemoria e i momenti.';
+
+  @override
+  String get manual_privacyExportIncludesBullet2 => 'Le tue storie, i check-in, il diario e le risposte ai quiz.';
+
+  @override
+  String get manual_privacyExportIncludesBullet3 => 'Le intuizioni e i riepiloghi mensili che Attune ti ha mostrato, e le tue impostazioni.';
+
+  @override
+  String get manual_privacyExportNeverContent => 'Non include mai nulla che riguardi la sicurezza, l\'analisi dietro le quinte delle vostre chat o i dati privati del tuo partner.';
+
+  @override
+  String get manual_privacyExportLimitsTitle => 'Quanto spesso';
+
+  @override
+  String get manual_privacyExportLimitsContent => 'Viene preparato un solo download alla volta, e puoi chiederne uno nuovo 24 ore dopo che l\'ultimo era pronto. Se hai impostato un PIN di sicurezza, Attune lo chiede prima di preparare o scaricare.';
+
+  @override
+  String get manual_privacyExportPastStoriesTitle => 'Le tue storie dei capitoli passati';
+
+  @override
+  String get manual_privacyExportPastStoriesContent => 'Se uno spazio condiviso è in pausa o è concluso, le storie che hai pubblicato lì compaiono in «Scarica i miei dati», sotto «Le tue storie dei capitoli passati», per data e tipo, solo per te. Eliminale una a una o tutte insieme.';
+
+  @override
+  String get manual_faqPrivacySeenDefaultQuestion => 'Perché non vedo le spunte di lettura?';
+
+  @override
+  String get manual_faqPrivacySeenDefaultAnswer => 'Le spunte di lettura compaiono solo quando avete attivato entrambi «Mostra quando abbiamo visto qualcosa». Per le coppie nuove parte disattivato. Attivatelo insieme quando volete.';
+
+  @override
+  String get manual_faqPrivacyExportEndedQuestion => 'Posso scaricare la nostra chat dopo che è finita?';
+
+  @override
+  String get manual_faqPrivacyExportEndedAnswer => 'Sì, per i 30 giorni in cui la chat resta leggibile, a meno che tu non abbia sigillato la tua parte. Dopo non compare più in un download.';
+
+  @override
+  String get manual_faqPrivacyDeleteAccountQuestion => 'Cosa succede se elimino il mio account?';
+
+  @override
+  String get manual_faqPrivacyDeleteAccountAnswer => 'Il tuo account e i tuoi dati personali vengono eliminati. Uno spazio condiviso di cui facevi parte si chiude senza una notifica, e il tuo partner mantiene i suoi 30 giorni per leggerlo.';
+
+  @override
+  String get manual_pulseTitle => 'Pulse';
+
+  @override
+  String get manual_pulseSubtitle => 'Il quadro settimanale della salute della vostra relazione, costruito da momenti reali';
+
+  @override
+  String get manual_pulseScoreWhatTitle => 'Cos\'è il Punteggio di Pulse';
+
+  @override
+  String get manual_pulseScoreWhatSubtitle => 'Quattro dimensioni condivise, un quadro settimanale';
+
+  @override
+  String get manual_pulseIntroTitle => 'Un quadro costruito da dati reali';
+
+  @override
+  String get manual_pulseIntroContent => 'Il tuo Punteggio di Pulse è un\'istantanea settimanale della vostra relazione, costruita da cose successe davvero insieme: i momenti che avete registrato entrambi, come vanno le vostre conversazioni e i giochi a cui giocate. Il tuo check-in settimanale privato non lo alimenta mai. Viene ricalcolato ogni settimana, quindi riflette come stanno le cose adesso, non un voto permanente.';
+
+  @override
+  String get manual_pulseDimensionsTitle => 'Le quattro dimensioni condivise';
+
+  @override
+  String get manual_pulseDimensionsBullet1 => '**Comunicazione (27% del punteggio condiviso):** quanto chiaramente e con gentilezza vi esprimete e vi rispondete.';
+
+  @override
+  String get manual_pulseDimensionsBullet2 => '**Connessione (27%):** vicinanza emotiva e investimento attivo nella relazione.';
+
+  @override
+  String get manual_pulseDimensionsBullet3 => '**Salute dei conflitti (24%):** non se avete disaccordi, ma quanto bene vengono gestiti.';
+
+  @override
+  String get manual_pulseDimensionsBullet4 => '**Sintonia (22%):** se sentite di andare nella stessa direzione.';
+
+  @override
+  String get manual_pulseEmotionalSafetyPrivateTitle => 'La sicurezza emotiva è solo tua';
+
+  @override
+  String get manual_pulseEmotionalSafetyPrivateContent => 'La sicurezza emotiva non fa parte del punteggio condiviso. Ciascuno di voi ha la propria, in La tua settimana nella schermata Pulse, costruita dal tuo check-in e dai momenti che avete registrato entrambi. Il tuo partner non la vede mai, e tu non vedi mai la sua.';
+
+  @override
+  String get manual_pulsePlusTitle => 'Con un piano';
+
+  @override
+  String get manual_pulsePlusContent => 'Il punteggio di questa settimana e il check-in sono gratuiti. Couples aggiunge la cronologia di Pulse, l\'andamento delle settimane passate. Solo aggiunge Le tue settimane, la tua sicurezza emotiva settimana per settimana, sotto La tua settimana.';
+
+  @override
+  String get manual_pulseConfidenceContent => 'All\'inizio, alcune dimensioni mostrano una fiducia più bassa semplicemente perché ci sono ancora pochi dati: è onestà, non un brutto punteggio. La fiducia cresce naturalmente man mano che usi di più l\'app.';
+
+  @override
+  String get manual_timelineWhatTitle => 'La Cronologia';
+
+  @override
+  String get manual_timelineWhatSubtitle => 'La storia condivisa della vostra relazione';
+
+  @override
+  String get manual_timelineIntroTitle => 'Un registro condiviso e visibile';
+
+  @override
+  String get manual_timelineIntroContent => 'La Cronologia è dove tu e il tuo partner registrate i momenti: traguardi, momenti speciali, conflitti che avete superato, prime volte, anniversari. Ogni momento che uno di voi registra è visibile a entrambi subito; qui non ci sono momenti privati.';
+
+  @override
+  String get manual_timelineTypesTitle => 'Tipi di momenti';
+
+  @override
+  String get manual_timelineTypesBullet1 => '**Traguardo:** un passo avanti importante insieme';
+
+  @override
+  String get manual_timelineTypesBullet2 => '**Momento speciale:** un momento che vale la pena ricordare';
+
+  @override
+  String get manual_timelineTypesBullet3 => '**Conflitto:** un disaccordo, soprattutto uno che avete superato';
+
+  @override
+  String get manual_timelineTypesBullet4 => '**Prima volta:** la prima volta che è successo qualcosa';
+
+  @override
+  String get manual_timelineTypesBullet5 => '**Anniversario:** una data che vale la pena segnare';
+
+  @override
+  String get manual_timelineEditContent => 'Solo chi ha registrato un momento può modificarlo o eliminarlo. L\'eliminazione è definitiva e chiede sempre prima una conferma.';
+
+  @override
+  String get manual_pulseCheckinTitle => 'Il check-in settimanale';
+
+  @override
+  String get manual_pulseCheckinSubtitle => 'Un modo rapido e sincero di sentire il polso';
+
+  @override
+  String get manual_checkinWhatTitle => 'Pochi minuti, una volta a settimana';
+
+  @override
+  String get manual_checkinWhatContent => 'Un breve check-in settimanale che puoi vedere solo tu. Le tue risposte non alimentano mai il punteggio condiviso né lo spostano, quindi nulla di ciò che dici si può ricavare da un numero che vede il tuo partner. Compaiono in La tua settimana, con la tua sicurezza emotiva privata.';
+
+  @override
+  String get manual_checkinReminderTitle => 'Un promemoria della domenica';
+
+  @override
+  String get manual_checkinReminderContent => 'Se in quella settimana non hai fatto il check-in, Attune invia un delicato promemoria la domenica sera, verso le 18 nel tuo fuso orario: «Un minuto per guardare indietro alla tua settimana.» Non nomina nessuno e si ferma mentre il vostro spazio è in pausa o concluso.';
+
+  @override
+  String get manual_checkinOptionalContent => 'Il check-in è del tutto facoltativo. Saltarlo non cambia nulla nel punteggio condiviso e non viene mostrato al tuo partner.';
+
+  @override
+  String get manual_faqPulseLowScoreQuestion => 'Cosa significa un Punteggio di Pulse basso?';
+
+  @override
+  String get manual_faqPulseLowScoreAnswer => 'È il riflesso dei dati di una settimana specifica, non un giudizio permanente sulla vostra relazione. I punteggi si muovono naturalmente di settimana in settimana: una settimana più bassa non cancella quelle prima, e una settimana difficile registrata con onestà (compresi i conflitti superati) è esattamente ciò che il punteggio vuole cogliere.';
+
+  @override
+  String get manual_faqPulsePartnerEditQuestion => 'Il mio partner può modificare o eliminare un momento che ho registrato?';
+
+  @override
+  String get manual_faqPulsePartnerEditAnswer => 'No: solo chi ha registrato un momento può modificarlo o eliminarlo. Il tuo partner può vederlo, ma la voce resta sotto il tuo controllo.';
+
+  @override
+  String get manual_faqPulsePrivateMomentQuestion => 'Posso registrare un momento in privato, solo per me?';
+
+  @override
+  String get manual_faqPulsePrivateMomentAnswer => 'No: tutto ciò che è nella Cronologia è condiviso e visibile subito a entrambi. Se vuoi qualcosa di privato, il posto giusto è invece il Diario di riflessione.';
+
+  @override
+  String get manual_faqPulseWhenComputedQuestion => 'Quando viene aggiornato il mio Punteggio di Pulse?';
+
+  @override
+  String get manual_faqPulseWhenComputedAnswer => 'Viene ricalcolato ogni settimana. Puoi anche toccare aggiorna per ricalcolarlo su richiesta, una volta ogni 24 ore ciascuno: se hai aggiornato di recente, l\'app ti dice quando puoi farlo di nuovo.';
+
+  @override
+  String get manual_faqPulseNoDataQuestion => 'Perché non vedo ancora un Punteggio di Pulse?';
+
+  @override
+  String get manual_faqPulseNoDataAnswer => 'Ti serve almeno una settimana di attività e un check-in completato prima che compaia il tuo primo punteggio. Così il punteggio riflette qualcosa di reale invece di tirare a indovinare dal nulla.';
+
+  @override
+  String get manual_faqPulseConfidenceLowQuestion => 'Perché una dimensione mostra «fiducia bassa»?';
+
+  @override
+  String get manual_faqPulseConfidenceLowAnswer => 'Alcune dimensioni si basano su fonti di dati, come l\'analisi continua della chat, che si accumulano gradualmente man mano che usi l\'app. Fiducia bassa significa solo che ci sono ancora poche prove, non che qualcosa non vada.';
+
+  @override
+  String get manual_quietStatesTitle => 'Un po\' di quiete';
+
+  @override
+  String get manual_quietStatesSubtitle => 'Quando i festeggiamenti sembrano troppi, Attune può farsi silenziosa per te';
+
+  @override
+  String get manual_quietWhatTitle => 'Cosa fa';
+
+  @override
+  String get manual_quietWhatSubtitle => 'Meno festeggiamenti, solo per te';
+
+  @override
+  String get manual_quietWhereTitle => 'Attivarlo';
+
+  @override
+  String get manual_quietWhereContent => 'Vai in Impostazioni → Un po\' di quiete e scegli «Un momento difficile» o «Una perdita». Finisce da solo dopo 14 giorni, oppure tocca «Termina ora» quando vuoi.';
+
+  @override
+  String get manual_quietEffectsTitle => 'Cosa si fa silenzioso';
+
+  @override
+  String get manual_quietEffectsBullet1 => 'Niente scintille né festeggiamenti per gli obiettivi raggiunti.';
+
+  @override
+  String get manual_quietEffectsBullet2 => 'Un riepilogo giornaliero più sobrio.';
+
+  @override
+  String get manual_quietEffectsBullet3 => 'Niente ricordi «In questo giorno» né spunti sui ricordi.';
+
+  @override
+  String get manual_quietEffectsBullet4 => 'Niente schede di festeggiamento per le vittorie.';
+
+  @override
+  String get manual_quietEffectsBullet5 => 'Domande della Mappa dell\'amore e idee per gli appuntamenti più delicate.';
+
+  @override
+  String get manual_quietPrivateContent => 'Solo tu puoi vedere che è attivo. L\'app del tuo partner non cambia, e a lui o a lei non viene detto nulla.';
+
+  @override
+  String get manual_quietLineTitle => 'Se vuoi dirglielo';
+
+  @override
+  String get manual_quietLineContent => 'Quando lo attivi, Attune ti offre un messaggio facoltativo che puoi inviare: «Sto attraversando un periodo pesante. Potrei essere più silenzioso; non riguarda te.» Puoi inviarlo o no: viene proposto una sola volta.';
+
+  @override
+  String get manual_quietSupportTitle => 'Chiedere sostegno';
+
+  @override
+  String get manual_quietSupportSubtitle => 'Di\' cosa ti aiuterebbe, senza dover trovare le parole';
+
+  @override
+  String get manual_quietSupportHowTitle => 'Alcune frasi pronte';
+
+  @override
+  String get manual_quietSupportHowContent => 'In Chat, tocca il cuore in alto per aprire le Azioni rapide e scegli «Chiedi sostegno». Scegli cosa ti aiuterebbe, per esempio «Ho bisogno di sfogarmi. Puoi solo ascoltarmi per un po\'?», e viene aggiunto al tuo messaggio perché tu lo modifichi o lo invii.';
+
+  @override
+  String get manual_faqQuietPartnerQuestion => 'Il mio partner noterà qualcosa?';
+
+  @override
+  String get manual_faqQuietPartnerAnswer => 'Nulla nella sua app cambia, e a lui o a lei non viene mai detto nulla. L\'unico modo in cui lo sa è se invii il messaggio facoltativo o glielo dici tu.';
+
+  @override
+  String get manual_faqQuietLongerQuestion => 'Posso tenerlo attivo per più di 14 giorni?';
+
+  @override
+  String get manual_faqQuietLongerAnswer => 'Riattivalo quando finisce. Si ferma da solo così che l\'app non resti mai silenziosa senza che tu l\'abbia scelto.';
+
+  @override
+  String get manual_reflectionJournalTitle => 'Diario di riflessione';
+
+  @override
+  String get manual_reflectionJournalSubtitle => 'Uno spazio privato in cui scrivere, sempre disponibile';
+
+  @override
+  String get manual_journalWhyItExistsTitle => 'Perché esiste';
+
+  @override
+  String get manual_journalWhyItExistsSubtitle => 'Non un premio di consolazione: un posto per tutti';
+
+  @override
+  String get manual_journalWhyGapTitle => 'Un posto dove scrivere, qualunque sia lo stato della relazione';
+
+  @override
+  String get manual_journalWhyGapContent => 'Prima che esistesse, chiunque non facesse parte di una coppia attiva veniva indirizzato per impostazione predefinita verso la modalità Guarigione, un percorso costruito apposta per elaborare una rottura. Non aveva senso per chi è single per scelta, aspetta che un partner si unisca o vuole semplicemente riflettere su una giornata qualsiasi. Il Diario di riflessione colma quel vuoto: un vero spazio di scrittura per chi usa la modalità personale, non una schermata di ripiego.';
+
+  @override
+  String get manual_journalWhyNotDownloadOneTitle => 'Perché usare questo invece di un\'app di journaling dedicata?';
+
+  @override
+  String get manual_journalWhyHonestyContent => 'Ogni affermazione che fa l\'IA è ricondotta alle tue stesse parole, la fiducia è sempre espressa con cautela e non ci sono streak né meccanismi di coinvolgimento che ti spingano a scrivere. Questa sobrietà è voluta: la maggior parte delle app di journaling compete sulle funzioni o sulla gamification; questa compete sull\'affidabilità.';
+
+  @override
+  String get manual_journalWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_journalWhatItIsSubtitle => 'Sempre disponibile, chiunque tu sia';
+
+  @override
+  String get manual_journalIntroTitle => 'Un diario privato, non legato a una relazione';
+
+  @override
+  String get manual_journalIntroContent => 'Il Diario di riflessione è il tuo spazio privato in cui scrivere, disponibile per chiunque usi Attune, che tu sia single, tra una relazione e l\'altra, in attesa dell\'invito di un partner o in una relazione attiva. Non ha niente a che fare con il tuo stato di relazione.';
+
+  @override
+  String get manual_journalNeverSharedContent => 'Nulla di ciò che scrivi qui viene mai mostrato a un partner, usato come prova o combinato in una qualsiasi vista di coppia. Resta tuo.';
+
+  @override
+  String get manual_journalVsHealingTitle => 'In cosa si differenzia dalla modalità Guarigione';
+
+  @override
+  String get manual_journalVsHealingContent => 'La modalità Guarigione è un percorso strutturato, in più fasi, pensato apposta per elaborare una rottura. Il Diario di riflessione è più semplice e sempre disponibile: un posto dove scrivere liberamente di qualsiasi cosa, ogni giorno, senza fasi né requisiti di idoneità.';
+
+  @override
+  String get manual_journalWritingTitle => 'Scrivere una voce';
+
+  @override
+  String get manual_journalWritingSubtitle => 'A mano libera, con uno spunto facoltativo';
+
+  @override
+  String get manual_journalFreeformTitle => 'Scrivi ciò che hai in mente';
+
+  @override
+  String get manual_journalFreeformContent => 'Non c\'è nessun formato né lunghezza obbligatori. Ogni volta che ti siedi a scrivere, vedi uno spunto giornaliero facoltativo per ispirarti: puoi scrivere partendo da lì, ignorarlo o chiuderlo del tutto. Non è mai obbligatorio.';
+
+  @override
+  String get manual_journalSavedImmediatelyContent => 'Appena salvi, la tua voce compare subito. Una riflessione delicata può seguire poco dopo: non serve aspettarla per andare avanti.';
+
+  @override
+  String get manual_journalHowToUseWellTitle => 'Sfruttarlo al meglio';
+
+  @override
+  String get manual_journalHowToUseWellContent => 'Scrivi come se nessuno leggesse, perché nessuno lo fa. Le riflessioni e gli schemi diventano più utili quanto più onestamente e regolarmente scrivi, ma «regolarmente» è il ritmo che ti va bene: non c\'è nessun programma da seguire. Poche frasi vere su ciò che è successo davvero valgono sempre più di un paragrafo curato; l\'analisi parte dai dettagli, non dai riassunti.';
+
+  @override
+  String get manual_journalDictationTitle => 'Parla invece di scrivere';
+
+  @override
+  String get manual_journalDictationContent => 'Tocca il microfono nel titolo della tua voce, o nella barra sopra la tastiera mentre scrivi, e dillo a voce. Le tue parole compaiono mentre parli e si fissano dove c\'è il cursore. Restano private, come tutto ciò che scrivi qui.';
+
+  @override
+  String get manual_journalDictationPrivacyContent => 'Attune non registra né conserva nulla di ciò che dici. Il riconoscimento vocale del tuo telefono lo trasforma in testo, sul telefono stesso quando può; quando non può, il tuo telefono può usare il servizio vocale di Apple o di Google, come fa la dettatura della tastiera.';
+
+  @override
+  String get manual_journalSavingSearchTitle => 'Salvataggio e ricerca';
+
+  @override
+  String get manual_journalSavingSearchContent => 'Ciò che scrivi resta su questo telefono, protetto, finché non raggiunge il tuo diario. Se sei offline, in alto compare «Non ancora salvata»; si salva da sola quando torni online. Se hai cambiato la stessa parte su un altro dispositivo, ti verrà chiesto quale tenere la prossima volta che apri la voce. Per cercare nelle tue voci, tocca il cerchio di ricerca in alto a destra, accanto all\'aiuto: la barra in alto diventa il campo di ricerca e i risultati riempiono la pagina (serve una connessione). Aprire un risultato e tornare indietro mantiene la ricerca. Annulla, o tornare indietro, la chiude. Nulla di ciò che scrivi viene mai condiviso.';
+
+  @override
+  String get manual_journalReflectionsTitle => 'Cosa sono le riflessioni';
+
+  @override
+  String get manual_journalReflectionsSubtitle => 'Basate sulle tue parole, mai un verdetto';
+
+  @override
+  String get manual_journalAiScopeTitle => 'Tratte solo da ciò che hai scritto';
+
+  @override
+  String get manual_journalAiScopeContent => 'Dopo una voce con abbastanza contenuto, potresti vedere una breve e calda riflessione che nota un tono o un sentimento emerso dalle tue stesse parole. Non ti diagnostica mai, non ti dice mai cosa fare e non usa mai etichette cliniche.';
+
+  @override
+  String get manual_journalShortEntriesContent => 'Le voci molto brevi non ricevono una riflessione: semplicemente non c\'è abbastanza per dire qualcosa di significativo, quindi nulla viene forzato.';
+
+  @override
+  String get manual_journalPatternsTitle => 'Schemi tra le voci';
+
+  @override
+  String get manual_journalPatternsContent => 'Quando hai scritto una manciata di voci, diventa disponibile una vista Schemi, che fa notare con delicatezza i temi comparsi più di una volta nei tuoi scritti, sempre ricondotti a voci specifiche, mai inventati.';
+
+  @override
+  String get manual_journalPlusTitle => 'Con un piano';
+
+  @override
+  String get manual_journalPlusContent => 'Scrivere e cercare sono gratuiti. Riflessioni e Schemi fanno parte di Solo; qualsiasi riflessione che hai già resta.';
+
+  @override
+  String get manual_journalSupportFirstTitle => 'Quando una voce sembra molto pesante';
+
+  @override
+  String get manual_journalSupportFirstContent => 'Se una voce fa pensare che tu stia attraversando qualcosa di molto difficile, Attune non scrive una riflessione. Ti mostra invece un modo per raggiungere un sostegno. Lo vedi solo tu e non ne viene conservato nulla.';
+
+  @override
+  String get manual_journalControlTitle => 'Hai sempre il controllo';
+
+  @override
+  String get manual_journalControlSubtitle => 'Modifica, elimina, e nient\'altro';
+
+  @override
+  String get manual_journalEditTitle => 'Modificare una voce';
+
+  @override
+  String get manual_journalEditContent => 'Puoi modificare qualsiasi voce in qualsiasi momento. Modificarla rigenera la sua riflessione perché corrisponda al nuovo contenuto: la vecchia riflessione non resta mai appesa a un testo che hai cambiato.';
+
+  @override
+  String get manual_journalDeleteTitle => 'Eliminare una voce';
+
+  @override
+  String get manual_journalDeleteContent => 'L\'eliminazione è definitiva: ti verrà chiesto di confermare prima, e non c\'è modo di annullarla dopo. Una volta confermata, la voce e la sua riflessione spariscono entrambe.';
+
+  @override
+  String get manual_journalNoGamificationContentOn => 'Non ci sono streak né badge. Nessun promemoria, a meno che tu non ne imposti uno. Scrivere qui è del tutto alle tue condizioni.';
+
+  @override
+  String get manual_journalNoGamificationContentOff => 'Non ci sono streak, né badge, né promemoria che ti assillano per farti scrivere. Scrivere qui è del tutto alle tue condizioni.';
+
+  @override
+  String get manual_faqJournalWhoCanUseQuestion => 'Chi può usare il Diario di riflessione?';
+
+  @override
+  String get manual_faqJournalWhoCanUseAnswer => 'Chiunque. Non è legato allo stato di relazione: che tu sia single, in attesa dell\'invito di un partner o in una relazione attiva, il diario è sempre disponibile per te.';
+
+  @override
+  String get manual_faqJournalWhyNeededQuestion => 'Perché Attune ha un diario?';
+
+  @override
+  String get manual_faqJournalWhyNeededAnswer => 'Prima che esistesse, chiunque fosse fuori da una coppia attiva veniva indirizzato per impostazione predefinita verso la modalità Guarigione, un percorso costruito apposta per le rotture. Questo non lasciava nessun vero spazio di scrittura a chi è single per scelta, aspetta un partner o vuole semplicemente riflettere su una giornata qualsiasi. Il Diario di riflessione colma quel vuoto.';
+
+  @override
+  String get manual_faqJournalVsOtherAppsQuestion => 'Perché usare questo invece di un\'app di journaling dell\'App Store o del Play Store?';
+
+  @override
+  String get manual_faqJournalPartnerSeesQuestion => 'Il mio partner può vedere cosa scrivo?';
+
+  @override
+  String get manual_faqJournalPartnerSeesAnswer => 'No, mai. Le voci sono completamente private e non vengono mai mostrate a un partner, usate come prova o combinate in una vista condivisa.';
+
+  @override
+  String get manual_faqJournalNoReflectionQuestion => 'Perché non ho ricevuto una riflessione sulla mia voce?';
+
+  @override
+  String get manual_faqJournalNoReflectionAnswer => 'Le voci molto brevi non ne ricevono una: semplicemente non c\'è scritto abbastanza per dire qualcosa di significativo. Scrivi un po\' di più e una riflessione ha più probabilità di comparire.';
+
+  @override
+  String get manual_faqJournalEditReflectionQuestion => 'Cosa succede alla riflessione se modifico la mia voce?';
+
+  @override
+  String get manual_faqJournalEditReflectionAnswer => 'Modificare rigenera la riflessione perché corrisponda al tuo contenuto aggiornato, così non resta mai legata a un testo che hai cambiato.';
+
+  @override
+  String get manual_faqJournalDeleteUndoQuestion => 'Posso annullare l\'eliminazione di una voce?';
+
+  @override
+  String get manual_faqJournalDeleteUndoAnswer => 'No: l\'eliminazione è definitiva una volta confermata. Ti verrà sempre chiesto di confermare prima, proprio perché non c\'è modo di riportarla indietro dopo.';
+
+  @override
+  String get manual_faqJournalVsHealingQuestion => 'Che differenza c\'è tra questo e la modalità Guarigione?';
+
+  @override
+  String get manual_faqJournalVsHealingAnswer => 'La modalità Guarigione è un percorso strutturato, in più fasi, pensato apposta per elaborare una rottura. Il Diario di riflessione è più semplice, sempre disponibile qualunque sia lo stato di relazione, e non ha fasi né requisiti di idoneità.';
+
+  @override
+  String get manual_faqJournalStreaksQuestion => 'Il diario tiene traccia di streak o mi ricorda di scrivere ogni giorno?';
+
+  @override
+  String get manual_faqJournalStreaksAnswerOn => 'Niente streak né badge, e nessun promemoria a meno che tu non ne imposti uno (Il tuo spazio → Ricordami di scrivere). Scrivere qui è del tutto facoltativo e secondo i tuoi tempi.';
+
+  @override
+  String get manual_faqJournalStreaksAnswerOff => 'No. Non ci sono streak, badge né promemoria assillanti: scrivere qui è del tutto facoltativo e secondo i tuoi tempi.';
+
+  @override
+  String get manual_relationshipLifecycleTitle => 'Pausa, fine e il vostro spazio';
+
+  @override
+  String get manual_relationshipLifecycleSubtitle => 'Cosa succede al vostro spazio condiviso se lo mettete in pausa o lo chiudete';
+
+  @override
+  String get manual_lifecyclePauseTitle => 'Mettere in pausa';
+
+  @override
+  String get manual_lifecyclePauseSubtitle => 'Una pausa, senza chiudere nulla';
+
+  @override
+  String get manual_lifecyclePauseHowTitle => 'Uno dei due può mettere in pausa';
+
+  @override
+  String get manual_lifecyclePauseHowContent => 'Vai in Impostazioni → «Metti in pausa il nostro spazio condiviso». Il tuo partner non riceverà una notifica.';
+
+  @override
+  String get manual_lifecyclePauseWhatTitle => 'Cosa fa una pausa';
+
+  @override
+  String get manual_lifecyclePauseWhatBullet1 => 'La chat diventa di sola lettura per entrambi: potete leggere, non inviare.';
+
+  @override
+  String get manual_lifecyclePauseWhatBullet2 => 'Le storie e il calendario delle storie sono nascosti per entrambi finché non riprendete.';
+
+  @override
+  String get manual_lifecyclePauseWhatBullet3 => 'Non viene condiviso nulla di nuovo: niente reazioni, luoghi, spunte o segnali «qui adesso».';
+
+  @override
+  String get manual_lifecyclePauseWhatBullet4 => 'Le notifiche e i promemoria in sospeso per il vostro spazio si fermano.';
+
+  @override
+  String get manual_lifecyclePauseWhatBullet5 => 'I link del calendario continuano a funzionare finché lo spazio non finisce.';
+
+  @override
+  String get manual_lifecyclePauseWhatBullet6 => 'Paint Ball, Caccia alla parola, Serpenti e scale, Scacchi e Biliardo finiscono; gli altri giochi aspettano.';
+
+  @override
+  String get manual_lifecyclePauseDecideTitle => '30 giorni per decidere';
+
+  @override
+  String get manual_lifecyclePauseDecideContent => 'Ciascuno di voi può riprendere o chiudere entro 30 giorni. La schermata Chat mostra quanti giorni restano. Se nessuno dei due decide, lo spazio finisce da solo dopo 30 giorni.';
+
+  @override
+  String get manual_lifecycleEndTitle => 'Concludere';
+
+  @override
+  String get manual_lifecycleEndSubtitle => 'In silenzio, e con il tempo per leggere';
+
+  @override
+  String get manual_lifecycleEndHowTitle => 'Uno dei due può concluderlo, da solo';
+
+  @override
+  String get manual_lifecycleEndHowContent => 'Vai in Impostazioni → «Concludi la relazione». Il tuo partner non riceverà una notifica. La prossima volta che apre Attune, vede una breve nota che dice che lo spazio condiviso è finito, senza motivo e senza modo di rispondere.';
+
+  @override
+  String get manual_lifecycleEndWindowTitle => '30 giorni per leggere';
+
+  @override
+  String get manual_lifecycleEndWindowContent => 'Dopo una conclusione, potete entrambi leggere ancora la vostra chat per 30 giorni. In quel periodo puoi scaricare ciò che avete condiviso (Impostazioni → Scarica i miei dati).';
+
+  @override
+  String get manual_lifecycleEndStoriesTitle => 'Le tue storie';
+
+  @override
+  String get manual_lifecycleEndStoriesContent => 'Le storie si chiudono per entrambi quando lo spazio finisce. In quei 30 giorni puoi scaricare le tue storie da Impostazioni → Scarica i miei dati, ed eliminarle lì in qualsiasi momento. Sigillare la tua parte lo chiude subito: le tue storie escono dal tuo download e non possono più essere recuperate, quindi scarica prima se vuoi una copia.';
+
+  @override
+  String get manual_lifecycleEndSealTitle => 'Sigilla subito la tua parte';
+
+  @override
+  String get manual_lifecycleEndSealContent => 'Se non vuoi i 30 giorni, scegli «Sigilla subito la mia parte». La tua chat si chiude subito per te e non può più essere riaperta. Si chiude solo per te: il tuo partner mantiene i suoi 30 giorni, a meno che non sigilli anche lui o lei. Scarica prima se vuoi una copia.';
+
+  @override
+  String get manual_lifecycleEndHealingContent => 'Dopo una conclusione, Guarigione è lì per aiutarti a dare un senso a quanto è successo, in privato e coi tuoi tempi.';
+
+  @override
+  String get manual_lifecycleAfterTitle => 'Dopo i 30 giorni';
+
+  @override
+  String get manual_lifecycleAfterSubtitle => 'Chiuso, poi eliminato';
+
+  @override
+  String get manual_lifecycleAfterListTitle => 'Quando uno spazio si chiude';
+
+  @override
+  String get manual_lifecycleAfterListBullet1 => '30 giorni dopo una conclusione, oppure quando avete sigillato entrambi.';
+
+  @override
+  String get manual_lifecycleAfterListBullet2 => 'Subito, se uno di voi inizia una nuova relazione su Attune.';
+
+  @override
+  String get manual_lifecycleAfterDeleteTitle => 'Eliminato dopo 12 mesi';
+
+  @override
+  String get manual_lifecycleAfterDeleteContent => 'Uno spazio chiuso viene eliminato 12 mesi dopo la sua chiusura, foto comprese. Ciò che resta è solo tuo: il tuo diario, i check-in, le intuizioni e Guarigione.';
+
+  @override
+  String get manual_lifecycleAfterNewContent => 'Per iniziare una nuova relazione su Attune, prima concludi quella attuale. Aprire l\'invito di qualcun altro mentre sei in uno spazio attivo o in pausa non lo accetta.';
+
+  @override
+  String get manual_faqLifecycleNotifyQuestion => 'Il mio partner viene avvisato se metto in pausa o concludo?';
+
+  @override
+  String get manual_faqLifecycleNotifyAnswer => 'No. Né una pausa né una conclusione inviano una notifica, un SMS o un\'email. Lo scopre la prossima volta che apre Attune.';
+
+  @override
+  String get manual_faqLifecycleSealedQuestion => 'Il mio partner sa se ho sigillato la mia parte?';
+
+  @override
+  String get manual_faqLifecycleSealedAnswer => 'No. Sigillare chiude la chat solo per te, e nulla gli dice che l\'hai fatto.';
+
+  @override
+  String get manual_faqLifecycleResumeQuestion => 'Possiamo annullare una conclusione?';
+
+  @override
+  String get manual_faqLifecycleResumeAnswer => 'Una conclusione non si può annullare. Una pausa può essere ripresa da uno qualsiasi di voi entro i suoi 30 giorni.';
+
+  @override
+  String get manual_faqLifecyclePreviousQuestion => 'Dove trovo una chat finita?';
+
+  @override
+  String get manual_faqLifecyclePreviousAnswer => 'Durante i suoi 30 giorni si trova sotto Relazioni precedenti, in sola lettura. Una volta chiusa, non viene più mostrata.';
+
+  @override
+  String get manual_safetyCheckTitle => 'Check-in privato sulla sicurezza';
+
+  @override
+  String get manual_safetyCheckSubtitle => 'Quattro domande su quanto ti senti al sicuro: solo tu lo vedi';
+
+  @override
+  String get manual_safetyCheckWhatTitle => 'Cos\'è';
+
+  @override
+  String get manual_safetyCheckWhatSubtitle => 'Un breve check-in privato';
+
+  @override
+  String get manual_safetyCheckQuestionsTitle => 'Quattro domande, tre risposte';
+
+  @override
+  String get manual_safetyCheckQuestionsContent => 'Quattro brevi domande su quanto ti senti al sicuro nella tua relazione. A ciascuna si può rispondere Sì, No o Preferisco non dirlo. Richiede meno di un minuto.';
+
+  @override
+  String get manual_safetyCheckWhereTitle => 'Dove lo trovi';
+
+  @override
+  String get manual_safetyCheckWhereBullet1 => 'In Risorse di sicurezza, in qualsiasi momento.';
+
+  @override
+  String get manual_safetyCheckWhereBullet2 => 'In Pulse, proposto ogni 90 giorni.';
+
+  @override
+  String get manual_safetyCheckWhereBullet3 => 'Una volta, alla fine del secondo gruppo di domande per conoscervi.';
+
+  @override
+  String get manual_safetyCheckSkipContent => 'Puoi saltarlo ogni volta che viene proposto. Saltarlo non cambia nulla.';
+
+  @override
+  String get manual_safetyCheckPrivateTitle => 'Completamente privato';
+
+  @override
+  String get manual_safetyCheckPrivateSubtitle => 'Non il tuo partner, non un punteggio, non conservato';
+
+  @override
+  String get manual_safetyCheckPrivateListBullet1 => 'Le tue risposte non vengono mai conservate: non dal tuo partner, non da Attune.';
+
+  @override
+  String get manual_safetyCheckPrivateListBullet2 => 'Al tuo partner non viene mai detto che l\'hai fatto, né cosa hai risposto.';
+
+  @override
+  String get manual_safetyCheckPrivateListBullet3 => 'Non fa mai parte di Pulse, del riepilogo mensile né di alcun punteggio.';
+
+  @override
+  String get manual_safetyCheckPrivateListBullet4 => 'La riga che lo propone ha lo stesso aspetto qualunque cosa tu abbia risposto.';
+
+  @override
+  String get manual_safetyCheckAfterTitle => 'Cosa succede dopo';
+
+  @override
+  String get manual_safetyCheckAfterContent => 'Se una qualsiasi risposta è Sì, vedrai subito le opzioni di sostegno, una volta. Se hai scelto Preferisco non dirlo per tutte e quattro, vedrai un semplice link al supporto. Altrimenti vedi solo un ringraziamento.';
+
+  @override
+  String get manual_safetyCheckEmergencyContent => 'Questo check-in non è un servizio di emergenza. Se sei in pericolo adesso, chiama il numero di emergenza locale.';
+
+  @override
+  String get manual_safetyCheckOutsideTitle => 'Uno sguardo esterno qualificato';
+
+  @override
+  String get manual_safetyCheckOutsideSubtitle => 'Cos\'è la consulenza di coppia e come trovarla';
+
+  @override
+  String get manual_safetyCheckOutsideWhatTitle => 'Una risorsa, mai una raccomandazione';
+
+  @override
+  String get manual_safetyCheckOutsideWhatContent => 'Una breve pagina su cos\'è la consulenza di coppia, cosa cercare in una persona e come trovare sostegno dove vivi. Si raggiunge da Pulse, da Impostazioni, dalla funzione Capire e dagli strumenti «In un momento difficile». Attune non ti dice mai che la vostra relazione ne ha «bisogno».';
+
+  @override
+  String get manual_faqSafetyCheckPartnerQuestion => 'Il mio partner può scoprire che ho fatto il check-in?';
+
+  @override
+  String get manual_faqSafetyCheckPartnerAnswer => 'No. Nulla sul suo telefono cambia, e nulla che possa aprire mostra se l\'hai fatto o cosa hai risposto. Le tue risposte stesse non vengono mai salvate da nessuna parte.';
+
+  @override
+  String get manual_faqSafetyCheckAgainQuestion => 'Posso rifarlo?';
+
+  @override
+  String get manual_faqSafetyCheckAgainAnswer => 'Sì, quando vuoi, da Risorse di sicurezza. Pulse lo ripropone ogni 90 giorni.';
+
+  @override
+  String get manual_faqSafetyCheckPausedQuestion => 'Posso farlo mentre la nostra relazione è in pausa?';
+
+  @override
+  String get manual_faqSafetyCheckPausedAnswer => 'Sì. Il check-in riguarda te, quindi è disponibile mentre una relazione è attiva o in pausa.';
+
+  @override
+  String get manual_safetyTitle => 'Risorse di sicurezza e supporto';
+
+  @override
+  String get manual_safetySubtitle => 'Un sostegno discreto e privato: sempre disponibile, mai messo in mostra';
+
+  @override
+  String get manual_safetyWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_safetyWhatItIsSubtitle => 'Un indirizzamento discreto verso un aiuto reale, con limiti onesti';
+
+  @override
+  String get manual_safetyIntroTitle => 'Risorse di supporto, non monitoraggio';
+
+  @override
+  String get manual_safetyIntroContent => 'Attune include una rete di sicurezza discreta: se in un messaggio che ricevi compare un linguaggio preoccupante, le risorse di supporto possono diventare disponibili per te in silenzio, senza alcuna accusa e senza alcuna azione contro il tuo partner.';
+
+  @override
+  String get manual_safetyHonestLimitsContent => 'È una funzione di indirizzamento verso le risorse, fatta al meglio delle possibilità: non è un monitoraggio umano, una valutazione clinica né un servizio di emergenza. Non può promettere di cogliere tutto e non può contattare aiuto al posto tuo: sei sempre tu a controllare cosa succede dopo.';
+
+  @override
+  String get manual_safetyRecipientOnlyTitle => 'Indirizzato sempre e solo a te';
+
+  @override
+  String get manual_safetyRecipientOnlyContent => 'Se questo sistema mostra mai delle risorse, è sempre alla persona che riceve un messaggio, mai a chi lo invia. Al tuo partner non viene mai detto che c\'è stata una corrispondenza, non riceve nessuna notifica, e nulla nella consegna di quel messaggio gli appare diverso.';
+
+  @override
+  String get manual_safetyNoPunishmentTitle => 'Cosa non succede mai';
+
+  @override
+  String get manual_safetyNoPunishmentSubtitle => 'Nessuna accusa, nessuna penalità, mai';
+
+  @override
+  String get manual_safetyNoActionListBullet1 => 'Nessun messaggio viene mai bloccato, ritardato o modificato.';
+
+  @override
+  String get manual_safetyNoActionListBullet2 => 'Nessun account viene bloccato, limitato o segnalato automaticamente.';
+
+  @override
+  String get manual_safetyNoActionListBullet3 => 'Il testo che vedi non dice mai che un partner è violento o pericoloso.';
+
+  @override
+  String get manual_safetyNoActionListBullet4 => 'Chiudere una schermata di risorse non indebolisce mai la protezione futura per te.';
+
+  @override
+  String get manual_safetyNoActionListBullet5 => 'Nulla qui viene mai usato per addestrare un modello di IA.';
+
+  @override
+  String get manual_safetyFreeAccessContent => 'Le risorse di supporto e l\'Uscita rapida sono sempre gratuite: mai dietro un abbonamento, mai subordinate allo stato di relazione.';
+
+  @override
+  String get manual_safetyResourcesScreenTitle => 'La schermata delle risorse di supporto';
+
+  @override
+  String get manual_safetyResourcesScreenSubtitle => 'Disponibile in qualsiasi momento, con o senza un segnale';
+
+  @override
+  String get manual_safetyManualAccessTitle => 'Puoi aprirla quando vuoi';
+
+  @override
+  String get manual_safetyManualAccessContent => 'Questa schermata non è raggiungibile solo quando qualcosa la fa comparire: puoi aprirla a mano in qualsiasi momento da Impostazioni, senza dover spiegare nulla e senza che nulla venga registrato come insolito.';
+
+  @override
+  String get manual_safetyCallingConfirmTitle => 'Confermato prima che succeda qualsiasi cosa';
+
+  @override
+  String get manual_safetyCallingConfirmContent => 'L\'app non compone mai in automatico un numero né apre un sito web al posto tuo: ti viene sempre chiesto di confermare prima. Ti ricorda anche con delicatezza che le chiamate o la cronologia di navigazione possono essere visibili se usi un dispositivo condiviso o monitorato.';
+
+  @override
+  String get manual_safetyResourcesByCountryTitle => 'Aiuto per dove ti trovi';
+
+  @override
+  String get manual_safetyResourcesByCountryContent => 'Risorse di supporto mostra linee di aiuto verificate per il tuo paese, con i numeri di emergenza per primi. A parte i numeri di emergenza, l\'aiuto che non è la polizia è segnato «Non la polizia». Se non abbiamo ancora un elenco verificato per il tuo paese, «Trova una linea di aiuto» apre un elenco internazionale. Puoi cambiare il paese; la tua scelta non viene salvata sul telefono. Funziona anche offline.';
+
+  @override
+  String get manual_safetyNoEraseClaimContent => 'Attune non può promettere di cancellare le tracce della tua attività su internet o delle chiamate su un dispositivo: tienilo presente se un dispositivo che usi non è del tutto privato per te.';
+
+  @override
+  String get manual_safetyQuickExitTitle => 'Uscita rapida';
+
+  @override
+  String get manual_safetyQuickExitSubtitle => 'Esci subito dall\'app, da qualsiasi punto';
+
+  @override
+  String get manual_safetyQuickExitHowTitle => 'Come attivarla';
+
+  @override
+  String get manual_safetyQuickExitHowContent => 'Da qualsiasi schermata dell\'app, tocca tre volte il centro in alto dello schermo entro circa due secondi per uscire subito. Attune mostra una schermata neutra, senza marchio, e su Android si chiude anche. Funziona anche offline.';
+
+  @override
+  String get manual_safetyQuickExitButtonContent => 'C\'è anche un pulsante chiaramente etichettato «Uscita rapida» sulla stessa schermata delle risorse di supporto, per chi preferisce un pulsante visibile al gesto.';
+
+  @override
+  String get manual_safetyPinTitle => 'Tornare nell\'app dopo';
+
+  @override
+  String get manual_safetyPinContent => 'Puoi impostare un PIN di sicurezza in Impostazioni → PIN di sicurezza, o dalle Risorse di supporto. Dopo un\'uscita rapida, Attune lo chiede prima di riaprirsi, e puoi scegliere di farlo chiedere ogni volta che Attune si apre. Se lo dimentichi, esci e rientra con il tuo numero di telefono. Nulla viene cancellato. Senza un PIN, un\'uscita rapida ti disconnette invece.';
+
+  @override
+  String get manual_safetyQuickExitClearsContent => 'L\'uscita rapida svuota anche le schede di Attune sulla schermata Home e sulla schermata di blocco e cancella dal telefono le immagini salvate della mappa e la tua zona di casa.';
+
+  @override
+  String get manual_safetyAppSwitcherTitle => 'Privacy nel selettore delle app';
+
+  @override
+  String get manual_safetyAppSwitcherContent => 'Separatamente dall\'Uscita rapida, Attune copre i contenuti sensibili con un\'immagine neutra ogni volta che passi a un\'altra app, così uno sguardo al selettore delle app non rivela cosa stavi guardando.';
+
+  @override
+  String get manual_safetyAppIconTitle => 'Un\'icona dell\'app neutra';
+
+  @override
+  String get manual_safetyAppIconContent => 'Impostazioni → Icona dell\'app cambia l\'icona di Attune sulla tua schermata Home con una semplice; il nome resta lo stesso. Un iPhone o un iPad mostra un messaggio quando cambia. Su Android il telefono può chiudere Attune mentre cambia, e l\'icona può spostarsi o sparire dalla schermata Home; resta nella lista delle app. L\'uscita rapida e la disconnessione non la rimettono mai com\'era: solo tu puoi farlo, in Icona dell\'app.';
+
+  @override
+  String get manual_faqSafetyPartnerNotifiedQuestion => 'Se compaiono delle risorse per me, il mio partner viene informato di qualcosa?';
+
+  @override
+  String get manual_faqSafetyPartnerNotifiedAnswer => 'No, mai. Il tuo partner non riceve mai nessuna notifica, e nulla nel modo in cui il suo messaggio è stato consegnato cambia in modo che lui o lei possa notare.';
+
+  @override
+  String get manual_faqSafetyActionTakenQuestion => 'Succede qualcosa all\'account del mio partner se questo si attiva?';
+
+  @override
+  String get manual_faqSafetyActionTakenAnswer => 'No. Nessun messaggio viene bloccato, nessun account viene bloccato o segnalato, e nessuna azione automatica viene presa contro nessuno. Questa funzione indirizza soltanto, in silenzio, delle risorse di supporto verso di te.';
+
+  @override
+  String get manual_faqSafetyGuaranteeQuestion => 'Posso contare sul fatto che colga sempre un messaggio pericoloso?';
+
+  @override
+  String get manual_faqSafetyGuaranteeAnswer => 'No, ti prego di non considerarla così. È una funzione fatta al meglio delle possibilità, con limiti reali, non un monitoraggio completo, una valutazione clinica né un servizio di emergenza. Se sei in pericolo immediato, contatta direttamente i servizi di emergenza locali.';
+
+  @override
+  String get manual_faqSafetyAccessAnytimeQuestion => 'Posso aprire la schermata delle risorse senza che qualcosa la faccia comparire?';
+
+  @override
+  String get manual_faqSafetyAccessAnytimeAnswer => 'Sì: è sempre disponibile a mano da Impostazioni, in qualsiasi momento e per qualsiasi motivo. Non ti serve un segnale per usarla.';
+
+  @override
+  String get manual_faqSafetyDismissEffectQuestion => 'Se chiudo la schermata delle risorse, si disattiva la protezione futura?';
+
+  @override
+  String get manual_faqSafetyDismissEffectAnswer => 'No. Chiuderla chiude solo quella schermata: non disattiva mai il rilevamento né indebolisce la protezione per te da quel momento in poi.';
+
+  @override
+  String get manual_faqSafetyQuickExitPinQuestion => 'A cosa serve il PIN di sicurezza?';
+
+  @override
+  String get manual_faqSafetyQuickExitPinAnswer => 'Impedisce a chi prende in mano il tuo telefono dopo un\'uscita rapida di aprire Attune. È separato dal blocco del tuo telefono, dall\'impronta o dal volto. Impostalo in Impostazioni → PIN di sicurezza. Troppi tentativi sbagliati fanno attendere Attune prima del successivo. Se lo dimentichi, esci e rientra con il tuo numero di telefono.';
+
+  @override
+  String get manual_faqSafetyEraseHistoryQuestion => 'Attune può cancellare la mia cronologia di navigazione o delle chiamate?';
+
+  @override
+  String get manual_faqSafetyEraseHistoryAnswer => 'No: Attune non può fare affermazioni sulla cancellazione delle tracce dell\'attività sul tuo dispositivo. Se ti preoccupa un dispositivo condiviso o monitorato, tieni presente questo limite.';
+
+  @override
+  String get manual_faqSafetySignedInQuestion => 'Posso vedere dove il mio account ha effettuato l\'accesso?';
+
+  @override
+  String get manual_faqSafetySignedInAnswer => 'Sì. Impostazioni → Dove hai effettuato l\'accesso elenca ogni telefono che ha effettuato l\'accesso al tuo account. Puoi disconnettere tutti gli altri in una volta; un altro telefono può impiegare fino a un\'ora per accorgersene.';
+
+  @override
+  String get manual_shareAWinTitle => 'Condividi un traguardo';
+
+  @override
+  String get manual_shareAWinSubtitle => 'Una buona notizia, grande o piccola, e uno spunto perché il tuo partner te ne chieda';
+
+  @override
+  String get manual_winHowTitle => 'Condividere una buona notizia';
+
+  @override
+  String get manual_winHowSubtitle => 'Un momento che vale la pena festeggiare';
+
+  @override
+  String get manual_winWhereTitle => 'Dove trovarlo';
+
+  @override
+  String get manual_winWhereContent => 'In Chat, tocca il cuore in alto, poi Azioni rapide, e scegli «Condividi un traguardo»; oppure tocca + in Pianificazione → Calendario e scegli «Condividi un traguardo». Scrivi cos\'è successo in poche parole e, se vuoi, aggiungi una nota.';
+
+  @override
+  String get manual_winPartnerTitle => 'Cosa vede il tuo partner';
+
+  @override
+  String get manual_winPartnerContent => 'Il traguardo compare anche nella vostra chat con un piccolo trofeo, e sotto il tuo partner può toccare «Qual è stata la parte più bella?» per iniziare una risposta che può modificare. Per tre giorni vede anche una scheda nella sua schermata Insieme che dice che hai condiviso un traguardo. Non c\'è nessuna notifica push.';
+
+  @override
+  String get manual_winMomentTitle => 'Conservato con i tuoi momenti';
+
+  @override
+  String get manual_winMomentContent => 'Il traguardo viene salvato come uno dei vostri momenti condivisi, così resta parte della vostra storia insieme.';
+
+  @override
+  String get manual_winTipContent => 'Il modo in cui un partner risponde a una buona notizia conta quanto il modo in cui risponde a una cattiva. Chiedere «qual è stata la parte più bella?» è lo scopo stesso della scheda.';
+
+  @override
+  String get manual_faqWinQuietQuestion => 'Perché non vedo la scheda del traguardo del mio partner?';
+
+  @override
+  String get manual_faqWinQuietAnswer => 'Le schede compaiono per tre giorni. Se hai attivato Un po\' di quiete, le schede di festeggiamento restano nascoste finché non finisce.';
+
+  @override
+  String get manual_snakesAndLaddersTitle => 'Serpenti e scale';
+
+  @override
+  String get manual_snakesAndLaddersSubtitle => 'Niente domande, solo un dado';
+
+  @override
+  String get manual_snlBoardTitle => 'Il tabellone';
+
+  @override
+  String get manual_snlBoardSubtitle => 'Cento caselle, scale e serpenti';
+
+  @override
+  String get manual_snlIntroTitle => 'Tirate a turno un solo dado';
+
+  @override
+  String get manual_snlIntroContent => 'Tu e il tuo partner tirate a turno un solo dado, e la tua pedina avanza di quel numero di caselle su un tabellone da 100. Se atterri ai piedi di una scala, sali fino in cima; se atterri sulla testa di un serpente, scivoli fino alla coda.';
+
+  @override
+  String get manual_snlTokensTitle => 'La tua pedina e quella del tuo partner';
+
+  @override
+  String get manual_snlTokensContent => 'Tu sei un disco giallo e il tuo partner un rombo blu. Sotto dove si trova ciascuna pedina, una riga dice cosa ha fatto l\'ultimo tiro e una dice di chi è il tiro.';
+
+  @override
+  String get manual_snlNoClockContent => 'Non c\'è nessun orologio. Tira quando vuoi.';
+
+  @override
+  String get manual_snlPlayingTitle => 'Giocare una partita';
+
+  @override
+  String get manual_snlPlayingSubtitle => 'Dall\'invito al 100';
+
+  @override
+  String get manual_snlInviteTitle => 'Iniziare una partita';
+
+  @override
+  String get manual_snlInviteContent => 'Tocca Gioca nella pagina di Serpenti e scale per invitare il tuo partner; nella chat compare una scheda per la partita. Chi si unisce fa il primo tiro. Finché il tuo partner non si unisce puoi annullare l\'invito. Quando è il tuo partner a invitarti, puoi unirti alla partita o toccare Non ora.';
+
+  @override
+  String get manual_snlRollTitle => 'Un tiro';
+
+  @override
+  String get manual_snlRollContent => 'Al tuo turno, tira giù il dado e lascia andare. Più tiri, più rotola prima di fermarsi. Il numero in cui si ferma resta puro caso. Poi la tua pedina cammina casella per casella, e sale una scala o scivola giù da un serpente.';
+
+  @override
+  String get manual_snlReplayTitle => 'La mossa del tuo partner';
+
+  @override
+  String get manual_snlReplayContent => 'La mossa del tuo partner si svolge sul tuo telefono quando arriva, e ancora una volta quando apri la partita dopo che ha tirato. Un tocco interrompe la riproduzione. Il tuo ultimo tiro non viene mai riprodotto.';
+
+  @override
+  String get manual_snlExactTitle => 'Il numero esatto per arrivare a 100';
+
+  @override
+  String get manual_snlExactContent => 'Ti serve il numero esatto per atterrare sul 100. Se tiri di più, la tua pedina torna indietro dal 100. Dalla casella 94 in poi, la riga che dice di chi è il tiro ti dà il numero esatto che ti serve.';
+
+  @override
+  String get manual_snlResultTitle => 'Arrivare a 100';
+
+  @override
+  String get manual_snlResultSubtitle => 'Detto allo stesso modo a entrambi';
+
+  @override
+  String get manual_snlResultWhatTitle => 'Il risultato';
+
+  @override
+  String get manual_snlResultWhatContent => 'La partita finisce quando uno di voi arriva a 100. Il risultato dice «Hai raggiunto 100» oppure nomina il tuo partner, uguale per ciascuno di voi tranne che per il nome. Mostra anche cosa ha fatto l\'ultimo tiro, quanti tiri ha richiesto la partita e il tabellone finale.';
+
+  @override
+  String get manual_snlResultAgainTitle => 'Gioca ancora e Partite passate';
+
+  @override
+  String get manual_snlResultAgainContent => 'Gioca ancora avvia una nuova partita; se il tuo partner ha già avviato la successiva, apre quella. Nella pagina di Serpenti e scale, Vedi l\'ultima partita apre l\'ultimo risultato e Partite passate elenca le tue partite finite.';
+
+  @override
+  String get manual_snlLeavingTitle => 'Terminare una partita';
+
+  @override
+  String get manual_snlLeavingSubtitle => 'Finisce per te e per il tuo partner';
+
+  @override
+  String get manual_snlEndGameTitle => 'Termina questa partita';
+
+  @override
+  String get manual_snlEndGameContent => 'Mentre una partita è in corso, Termina questa partita nelle impostazioni (l\'ingranaggio) chiede prima conferma, poi termina la partita per te e per il tuo partner. Nessuno arriva a 100, e la partita mostra fin dove è arrivato ciascuno di voi.';
+
+  @override
+  String get manual_faqSnlScoreQuestion => 'Il gioco tiene il punteggio?';
+
+  @override
+  String get manual_faqSnlScoreAnswer => 'No. Il risultato dice chi ha raggiunto 100, e si legge allo stesso modo per entrambi tranne che per il nome.';
+
+  @override
+  String get manual_faqSnlFirstRollQuestion => 'Chi tira per primo?';
+
+  @override
+  String get manual_faqSnlFirstRollAnswer => 'Chi si unisce alla partita fa il primo tiro.';
+
+  @override
+  String get manual_faqSnlMissedMoveQuestion => 'Non stavo guardando quando il mio partner ha tirato. Posso vederlo?';
+
+  @override
+  String get manual_faqSnlMissedMoveAnswer => 'Sì. La sua mossa si svolge ancora una volta quando apri la partita dopo che ha tirato. Un tocco interrompe la riproduzione.';
+
+  @override
+  String get manual_streaksTitle => 'Streak';
+
+  @override
+  String get manual_streaksSubtitle => 'Rapidi momenti dalla fotocamera che il tuo partner vede una volta e poi spariscono';
+
+  @override
+  String get manual_streakSendTitle => 'Inviare una streak';
+
+  @override
+  String get manual_streakSendSubtitle => 'Tieni premuto, registra, invia';
+
+  @override
+  String get manual_streakWhereTitle => 'Dove trovarla';
+
+  @override
+  String get manual_streakWhereContent => 'In Chat, con la casella del messaggio vuota, tocca la fotocamera accanto. Tocca per scattare una foto, oppure tieni premuto per registrare un video. I video lunghi vengono divisi in parti fino a 60 secondi.';
+
+  @override
+  String get manual_streakReviewTitle => 'Guarda prima di inviare';
+
+  @override
+  String get manual_streakReviewContent => 'Vedi ciò che hai registrato prima che parta. Inviala, oppure annulla e non viene inviato nulla.';
+
+  @override
+  String get manual_streakNotSentTitle => 'Se non si invia';
+
+  @override
+  String get manual_streakNotSentContent => 'Con una connessione debole la streak continua a provare. Se non riesce a partire, mostra «Non inviata» con Riprova, così sai sempre che non è arrivata al tuo partner.';
+
+  @override
+  String get manual_streakViewTitle => 'Vista una volta, poi sparisce';
+
+  @override
+  String get manual_streakViewSubtitle => 'Cosa riceve il tuo partner';
+
+  @override
+  String get manual_streakOnceTitle => 'Una sola visione per impostazione predefinita';
+
+  @override
+  String get manual_streakOnceContent => 'Il tuo partner può guardare una streak una sola volta. Una visione conta solo quando la foto o il video è davvero sul suo schermo, così una connessione lenta non la consuma mai.';
+
+  @override
+  String get manual_streakReplaysTitle => 'Rivedere, se lo permetti';
+
+  @override
+  String get manual_streakReplaysContent => 'Attiva Consenti di rivedere le streak nelle impostazioni della chat e il tuo partner può guardare ogni streak che invii fino a 3 volte.';
+
+  @override
+  String get manual_streakWindowTitle => 'Una finestra di 30 minuti';
+
+  @override
+  String get manual_streakWindowContent => 'Una volta che il tuo partner apre una streak, le visioni rimaste possono essere usate nei 30 minuti successivi. Dopo, dice «Aperta» e non può più essere riprodotta.';
+
+  @override
+  String get manual_streakGoneTitle => 'Non conservata';
+
+  @override
+  String get manual_streakGoneContent => 'Quando una streak è stata guardata o il suo tempo è scaduto, la foto o il video viene eliminato da Attune. Le streak non fanno parte di «Scarica i miei dati».';
+
+  @override
+  String get manual_streakTipContent => 'Una streak è per il momento stesso. Per qualcosa che volete tenere entrambi, invia invece una foto o un video.';
+
+  @override
+  String get manual_faqStreakExpiredQuestion => 'Perché una streak dice «Scaduta»?';
+
+  @override
+  String get manual_faqStreakExpiredAnswer => 'È stata aperta ma mai mostrata, per esempio con una brutta connessione, e i suoi 30 minuti sono finiti. Nessuno l\'ha vista e non può più essere riprodotta.';
+
+  @override
+  String get manual_faqStreakRewatchQuestion => 'Posso guardare una streak che ho inviato?';
+
+  @override
+  String get manual_faqStreakRewatchAnswer => 'Sì, finché il tuo partner non la apre. Dopo è sua da guardare, entro gli stessi limiti.';
+
+  @override
+  String get manual_thirtySixQuestionsTitle => '36 domande';
+
+  @override
+  String get manual_thirtySixQuestionsSubtitle => 'Un percorso guidato verso la vicinanza, un capitolo alla volta';
+
+  @override
+  String get manual_tsqWhatItIsTitle => 'Cos\'è';
+
+  @override
+  String get manual_tsqWhatItIsSubtitle => 'Basato su un noto studio sulla vicinanza';
+
+  @override
+  String get manual_tsqIntroTitle => 'Tre capitoli, trentasei domande';
+
+  @override
+  String get manual_tsqIntroContent => 'Questo percorso adatta un noto studio di psicologia del 1997 pensato per creare vicinanza attraverso una conversazione strutturata. È organizzato in 3 capitoli di 12 domande ciascuno, che passano gradualmente da leggere e facili a davvero vulnerabili.';
+
+  @override
+  String get manual_tsqChaptersTitle => 'I tre capitoli';
+
+  @override
+  String get manual_tsqChaptersBullet1 => '**Capitolo 1, Riscaldamento:** domande leggere e facili: preferenze, ricordi, vicinanza di ogni giorno.';
+
+  @override
+  String get manual_tsqChaptersBullet2 => '**Capitolo 2, Più in profondità:** valori, famiglia, bisogni emotivi, speranze e ciò che ti fa sentire visto o vista.';
+
+  @override
+  String get manual_tsqChaptersBullet3 => '**Capitolo 3, Vulnerabilità:** paura, perdita, guarigione, futuro, fiducia e il sentirsi davvero conosciuti.';
+
+  @override
+  String get manual_tsqBoundariesContent => 'Questo percorso non ti chiede mai di rivelare traumi o abusi passati, di elencare ciò che non ti piace del tuo partner o di prendere una decisione di impegno. È fatto per approfondire la comprensione, non per estrarre confessioni.';
+
+  @override
+  String get manual_tsqPlayingTitle => 'Come funziona un capitolo';
+
+  @override
+  String get manual_tsqPlayingSubtitle => 'Rispondi, poi rivelate insieme';
+
+  @override
+  String get manual_tsqAnsweringTitle => 'Scrivere le tue risposte';
+
+  @override
+  String get manual_tsqAnsweringContent => 'Ogni domanda riceve una risposta scritta: una frase o due bastano, fino a 400 caratteri. Il tuo partner vede la tua risposta solo quando avete inviato entrambi per quella domanda.';
+
+  @override
+  String get manual_tsqWaitingTitle => 'L\'attesa e la rivelazione';
+
+  @override
+  String get manual_tsqWaitingContent => 'Rispondi coi tuoi tempi: dopo una risposta, Domanda successiva ti porta avanti subito, senza aspettare il tuo partner. Le risposte di ogni domanda si aprono appena avete risposto entrambi, mai prima. Le risposte che si sono aperte mentre eri a una domanda successiva vengono mostrate per prime, una alla volta, la prossima volta che giochi.';
+
+  @override
+  String get manual_tsqSkipTitle => 'Saltare una domanda';
+
+  @override
+  String get manual_tsqSkipContent => 'Ogni capitolo ha due salti, condivisi tra te e il tuo partner. Una domanda non si può saltare una volta che il tuo partner ha risposto.';
+
+  @override
+  String get manual_tsqCeremonyTitle => 'Finire un capitolo';
+
+  @override
+  String get manual_tsqCeremonyContent => 'Completare tutte e 12 le domande di un capitolo mostra un breve momento di completamento, a volte con una delicata osservazione su un tema emerso nelle vostre risposte: sempre calda, mai un verdetto sulla vostra relazione.';
+
+  @override
+  String get manual_tsqOptInTitle => 'Andare più a fondo è sempre una scelta';
+
+  @override
+  String get manual_tsqOptInSubtitle => 'Decidete entrambi, ogni volta';
+
+  @override
+  String get manual_tsqMutualOptinTitle => 'Un consenso nuovo per ogni capitolo';
+
+  @override
+  String get manual_tsqMutualOptinContent => 'Finire un capitolo non vi porta mai da solo nel successivo. Per proseguire, uno di voi invita l\'altro al capitolo successivo (l\'app chiede prima conferma) e il capitolo inizia quando il tuo partner si unisce.';
+
+  @override
+  String get manual_tsqOrderContent => 'I capitoli si sbloccano in ordine: non puoi saltare alle domande vulnerabili del Capitolo 3 senza aver davvero completato prima i Capitoli 1 e 2. Il ritmo graduale fa parte di come è pensato questo percorso.';
+
+  @override
+  String get manual_tsqReflectionTitle => 'La riflessione sul percorso';
+
+  @override
+  String get manual_tsqReflectionSubtitle => 'Un riepilogo delicato, solo quando c\'è abbastanza da dire';
+
+  @override
+  String get manual_tsqReflectionWhatTitle => 'Un filo tra le vostre risposte';
+
+  @override
+  String get manual_tsqReflectionWhatContent => 'Dopo aver completato tutti e tre i capitoli, potresti vedere una breve riflessione che indica un tema comparso nelle vostre risposte: scritta con calore, basata su ciò che avete davvero scritto entrambi, mai una diagnosi della vostra relazione.';
+
+  @override
+  String get manual_tsqReflectionOptionalContent => 'Questa riflessione compare solo quando c\'è davvero abbastanza materiale per dire qualcosa di significativo e specifico. Se non c\'è, potresti non vederne nessuna: è voluto, così non viene detto nulla che non sia davvero basato su ciò che avete scritto.';
+
+  @override
+  String get manual_tsqJourneyTitle => 'Il vostro percorso';
+
+  @override
+  String get manual_tsqJourneySubtitle => 'I capitoli, le vostre risposte e come concluderlo';
+
+  @override
+  String get manual_tsqLandingRowsTitle => 'I capitoli a che punto sono';
+
+  @override
+  String get manual_tsqLandingRowsContent => 'La pagina di 36 domande mostra i tre capitoli a che punto sono, Inizia da qui, In corso, Completato o Prossimo, e Il vostro percorso una volta che avete iniziato. Il suo pulsante dice Gioca, Unisciti, Tocca a te, oppure In attesa di seguito dal nome del tuo partner (In attesa del tuo partner quando il nome non è noto).';
+
+  @override
+  String get manual_tsqYourJourneyTitle => 'Il vostro percorso e le risposte dei capitoli';
+
+  @override
+  String get manual_tsqYourJourneyContent => 'Il vostro percorso elenca i tre capitoli con ciò che offre ciascuno. Le risposte di un capitolo si possono leggere durante e dopo: la risposta del tuo partner compare solo quando avete risposto entrambi, e puoi rimuovere la tua risposta dopo una conferma.';
+
+  @override
+  String get manual_tsqEndJourneyContent => 'Termina il percorso, nelle impostazioni di un capitolo in corso e in Il vostro percorso, chiede prima conferma. Termina il percorso per te e per il tuo partner, e con esso il capitolo in corso. Un nuovo percorso riparte dal Capitolo 1.';
+
+  @override
+  String get manual_faqTsqLengthQuestion => 'Quanto dura questo percorso?';
+
+  @override
+  String get manual_faqTsqLengthAnswer => 'Ogni capitolo dura circa 20 minuti, e i capitoli sono 3. Non c\'è nessuna pressione di tempo tra un capitolo e l\'altro: puoi fare una pausa di un giorno, una settimana o più, e riprendere esattamente da dove avevi lasciato quando siete pronti entrambi.';
+
+  @override
+  String get manual_faqTsqSkipPenaltyQuestion => 'Cosa succede se salto una domanda?';
+
+  @override
+  String get manual_faqTsqSkipPenaltyAnswer => 'Una nuova domanda prende il suo posto, senza penalità né note. Un capitolo ha due salti, condivisi tra te e il tuo partner, e una domanda a cui il tuo partner ha già risposto non si può saltare.';
+
+  @override
+  String get manual_faqTsqOneJourneyQuestion => 'Possiamo iniziare un secondo percorso mentre uno è in corso?';
+
+  @override
+  String get manual_faqTsqOneJourneyAnswer => 'No: una relazione può avere un solo percorso di 36 domande in corso alla volta. Dovrai finire o terminare quello attuale prima di iniziarne un altro.';
+
+  @override
+  String get manual_faqTsqTraumaQuestion => 'Questo percorso chiederà di traumi o abusi passati?';
+
+  @override
+  String get manual_faqTsqTraumaAnswer => 'No. Le domande che spingono a rivelare traumi, a elencare rancori sul tuo partner o a prendere una decisione di impegno sono esplicitamente escluse da ogni capitolo, per progetto.';
+
+  @override
+  String get manual_faqTsqReflectionMissingQuestion => 'Perché non abbiamo ricevuto una riflessione sul percorso alla fine?';
+
+  @override
+  String get manual_faqTsqReflectionMissingAnswer => 'Una riflessione compare solo quando, tra le vostre risposte, c\'è abbastanza materiale utilizzabile per dire qualcosa di davvero fondato e specifico. Se diverse risposte sono state saltate o rimosse, la riflessione può non comparire: è voluto, non un errore.';
+
+  @override
+  String get manual_faqTsqAdvanceAutomaticQuestion => 'Il capitolo successivo parte in automatico quando ne finiamo uno?';
+
+  @override
+  String get manual_faqTsqAdvanceAutomaticAnswer => 'No. Ogni capitolo richiede che entrambi scegliate esplicitamente di continuare: nulla avanza da solo. Siete sempre liberi di fermarvi dopo qualsiasi capitolo.';
+
+  @override
+  String get manual_thisOrThatTitle => 'Questo o quello';
+
+  @override
+  String get manual_thisOrThatSubtitle => 'Scelte binarie veloci e divertenti: vedete quanto coincidete';
+
+  @override
+  String get manual_totHowItWorksTitle => 'Come funziona';
+
+  @override
+  String get manual_totHowItWorksSubtitle => 'Dieci domande veloci, nessuna risposta sbagliata';
+
+  @override
+  String get manual_totIntroTitle => 'Rispondi a tutte e dieci, poi vedete se coincidete';
+
+  @override
+  String get manual_totIntroContent => 'Una partita è fatta di dieci semplici domande a scelta tra due, come «Pizza o pasta?» Ciascuno risponde a tutte e dieci sul proprio telefono, coi propri tempi, poi blocca le risposte. Nessuno dei due vede le scelte dell\'altro finché non avete bloccato entrambi. Poi la rivelazione gira ogni risposta, una domanda alla volta, e mostra dove coincidete.';
+
+  @override
+  String get manual_totLengthTitle => 'Veloce per progetto';
+
+  @override
+  String get manual_totLengthContent => 'Una partita completa è di 10 domande, di solito circa 5 minuti: abbastanza breve da giocare durante una pausa caffè, senza nessuna pressione di dare la risposta «giusta». Qui non ci sono risposte sbagliate.';
+
+  @override
+  String get manual_totChangeAnswerContent => 'Prima di bloccare, puoi cambiare qualsiasi risposta: la revisione le elenca tutte e dieci, e toccandone una torni a quella. Una volta bloccate, le tue risposte restano come sono.';
+
+  @override
+  String get manual_totLandingTitle => 'Iniziare una partita';
+
+  @override
+  String get manual_totLandingSubtitle => 'La pagina di Questo o quello';
+
+  @override
+  String get manual_totTonesTitle => 'Cinque toni';
+
+  @override
+  String get manual_totTonesContent => 'Nella pagina di Questo o quello, scegli un tono per iniziare una partita:';
+
+  @override
+  String get manual_totTonesBullet1 => '**Che avvicina:** domande facili che vi avvicinano.';
+
+  @override
+  String get manual_totTonesBullet2 => '**Romantiche:** dolci, affettuose e un po\' sognanti.';
+
+  @override
+  String get manual_totTonesBullet3 => '**Giocose:** scelte buffe e dibattiti sorprendenti.';
+
+  @override
+  String get manual_totTonesBullet4 => '**Piccanti:** scelte maliziose con più calore.';
+
+  @override
+  String get manual_totTonesBullet5 => '**Intime:** domande più profonde da adulti, con consenso.';
+
+  @override
+  String get manual_totIntimateContent => 'Intime prima chiede di sceglierlo insieme: il tono include domande per adulti pensate per coppie impegnate, e anche al tuo partner verrà chiesto prima che la partita inizi.';
+
+  @override
+  String get manual_totLandingRowsTitle => 'Le tue domande e Partite passate';
+
+  @override
+  String get manual_totLandingRowsContent => 'Le tue domande contiene le domande che scrivi tu. Partite passate elenca le tue partite finite.';
+
+  @override
+  String get manual_totChoosingSourceTitle => 'Le tue domande in una partita';
+
+  @override
+  String get manual_totChoosingSourceSubtitle => 'Le domande condivise si uniscono alle dieci';
+
+  @override
+  String get manual_totSourceTurnTitle => 'Come vengono scelte le dieci';
+
+  @override
+  String get manual_totSourceTurnContent => 'Quando il tuo partner accetta una partita, le dieci domande vengono distribuite per il tono che hai scelto. Fino a tre possono essere domande che uno di voi ha scritto e condiviso per quel tono; le altre vengono dal mazzo predefinito.';
+
+  @override
+  String get manual_totCustomQuestionsTitle => 'Scrivere le tue domande';
+
+  @override
+  String get manual_totCustomQuestionsSubtitle => 'Rendi il gioco personale';
+
+  @override
+  String get manual_totCustomWhatTitle => 'Due opzioni, a modo tuo';
+
+  @override
+  String get manual_totCustomWhatContent => 'Puoi creare una tua domanda binaria con due opzioni personalizzate (e una emoji facoltativa per ciascuna) per rendere il gioco personale per la vostra relazione: battute interne, ricordi condivisi, tutto ciò che vuoi.';
+
+  @override
+  String get manual_totCustomSharingTitle => 'Condivisione e privacy';
+
+  @override
+  String get manual_totCustomSharingContent => 'Per impostazione predefinita, una domanda personalizzata che crei viene condivisa con il tuo partner così può comparire durante il gioco. Puoi scegliere di renderne una privata, tenendola solo come tuo riferimento.';
+
+  @override
+  String get manual_totEndingTitle => 'Finire una sessione';
+
+  @override
+  String get manual_totEndingSubtitle => 'Il conteggio delle vostre coincidenze e un momento da ricordare';
+
+  @override
+  String get manual_totEndScreenTitle => 'La schermata finale';
+
+  @override
+  String get manual_totEndScreenContent => 'Dopo la rivelazione, vedrai quante volte coincidete, più una «scelta più interessante»: di solito la domanda in cui le vostre risposte sono state più diverse, o una particolarmente memorabile. Da lì puoi giocare ancora o provare un altro gioco.';
+
+  @override
+  String get manual_totOneActiveContent => 'Puoi avere una sola partita di Questo o quello con il tuo partner alla volta. Mentre è in corso, la pagina di Questo o quello nasconde i toni, e il suo pulsante apre la partita in corso.';
+
+  @override
+  String get manual_totReminderTitle => 'Invia un promemoria';
+
+  @override
+  String get manual_totReminderSubtitle => 'Un delicato sollecito, solo in Questo o quello';
+
+  @override
+  String get manual_totReminderWhenTitle => 'Quando puoi inviarne uno';
+
+  @override
+  String get manual_totReminderWhenContent => 'Questo o quello è l\'unico gioco con un promemoria. Quando hai bloccato le tue risposte e il tuo partner no, Invia un promemoria compare nella pagina di Questo o quello due ore dopo che hai bloccato; la schermata di attesa offre lo stesso sollecito. Una volta inviato uno, non viene riproposto per quattro ore.';
+
+  @override
+  String get manual_totReminderWordsContent => 'Il promemoria viene inviato al tuo partner come una notifica che dice solo «Tocca a te» e «Un gioco ti aspetta.»: non il gioco, non il tuo nome, non la domanda, non la tua scelta.';
+
+  @override
+  String get manual_faqTotSeePartnerFirstQuestion => 'Posso vedere la risposta del mio partner prima di scegliere la mia?';
+
+  @override
+  String get manual_faqTotSeePartnerFirstAnswer => 'No: rispondete a tutte e dieci ciascuno per conto proprio, e le risposte del tuo partner restano nascoste finché non avete bloccato entrambi. Così le tue scelte restano davvero tue.';
+
+  @override
+  String get manual_faqTotChangeMindQuestion => 'Posso cambiare la mia risposta dopo averla scelta?';
+
+  @override
+  String get manual_faqTotChangeMindAnswer => 'Sì, finché non blocchi. La revisione elenca tutte e dieci le risposte; tocca una per cambiarla. Una volta bloccate, le tue risposte restano come sono.';
+
+  @override
+  String get manual_faqTotLowMatchQuestion => 'E se non coincidiamo molto spesso?';
+
+  @override
+  String get manual_faqTotLowMatchAnswer => 'È del tutto normale, e non c\'è nessuna penalità. Questo o quello non serve a fare un punteggio alto: le risposte diverse sono spesso gli spunti di conversazione più interessanti.';
+
+  @override
+  String get manual_faqTotCustomDefaultQuestion => 'Le mie domande personalizzate vengono condivise con il mio partner in automatico?';
+
+  @override
+  String get manual_faqTotCustomDefaultAnswer => 'Per impostazione predefinita, sì: le domande personalizzate sono condivise così possono comparire durante il gioco. Puoi segnarne una come privata se preferisci tenerla per te.';
+
+  @override
+  String get manual_faqTotSecondGameQuestion => 'Possiamo giocare una seconda partita mentre una è già in corso?';
+
+  @override
+  String get manual_faqTotSecondGameAnswer => 'Non per Questo o quello: può essere in corso una sola partita alla volta con il tuo partner. Mentre lo è, la pagina di Questo o quello nasconde i toni, e il suo pulsante apre la partita in corso.';
+
+  @override
+  String get manual_togetherTitle => 'Calendario di Insieme';
+
+  @override
+  String get manual_togetherSubtitle => 'Le vostre date, i vostri rituali e i vostri piani: proposti, mai imposti';
+
+  @override
+  String get manual_togetherWhatTitle => 'Cosa vedrai';
+
+  @override
+  String get manual_togetherWhatSubtitle => 'Pianificazione → Calendario';
+
+  @override
+  String get manual_togetherSectionsTitle => 'Da oggi alla vostra storia';
+
+  @override
+  String get manual_togetherSectionsBullet1 => '**Tocca a te:** proposte che aspettano una tua risposta, cose da fare che nessuno ha preso, sondaggi su cui votare.';
+
+  @override
+  String get manual_togetherSectionsBullet2 => '**Oggi e Questa settimana:** cosa è in programma e quando siete liberi entrambi.';
+
+  @override
+  String get manual_togetherSectionsBullet3 => '**Rituali:** le cose regolari su cui vi siete accordati, come una serata di coppia settimanale.';
+
+  @override
+  String get manual_togetherSectionsBullet4 => '**In arrivo:** compleanni, anniversari e piani futuri.';
+
+  @override
+  String get manual_togetherSectionsBullet5 => '**La nostra storia:** momenti recenti e «In questo giorno» degli anni passati.';
+
+  @override
+  String get manual_togetherSwitchTitle => 'Agenda o Mese';
+
+  @override
+  String get manual_togetherSwitchContent => 'Passa da una lista continua a una vista del mese in alto.';
+
+  @override
+  String get manual_togetherSuggestTitle => 'Proporre, non decidere';
+
+  @override
+  String get manual_togetherSuggestSubtitle => 'Tutto ciò che coinvolge il tuo partner è una proposta';
+
+  @override
+  String get manual_togetherProposalsTitle => 'Proposte';
+
+  @override
+  String get manual_togetherProposalsContent => 'Proponi un piano con fino a tre orari; il tuo partner ne sceglie uno o rifiuta. Una proposta a cui nessuno risponde scade in silenzio dopo 7 giorni.';
+
+  @override
+  String get manual_togetherRitualsTitle => 'Rituali';
+
+  @override
+  String get manual_togetherRitualsContent => 'Accordatevi una volta su un rituale settimanale o quindicinale e si riempie da solo in anticipo. Ciascuno di voi può saltare una settimana, spostarlo, metterlo in pausa o concluderlo.';
+
+  @override
+  String get manual_togetherNoScoresContent => 'Niente streak, badge o conteggi: saltare un rituale non viene mai usato contro nessuno.';
+
+  @override
+  String get manual_togetherSettingsTitle => 'Preferenze del calendario';
+
+  @override
+  String get manual_togetherSettingsSubtitle => 'Tutto è disattivato finché non lo attivi';
+
+  @override
+  String get manual_togetherSettingsListTitle => 'Le tue scelte';
+
+  @override
+  String get manual_togetherSettingsListBullet1 => '**Riepilogo del mattino:** una nota alle 8 quando qualcosa ti riguarda.';
+
+  @override
+  String get manual_togetherSettingsListBullet2 => '**Tempo libero insieme:** mostra quando siete liberi entrambi. Dal tuo telefono esce solo il fatto che sei occupato, mai titoli, luoghi o persone.';
+
+  @override
+  String get manual_togetherSettingsListBullet3 => '**Schermata Home e schermata di blocco:** mostrano con discrezione il tuo prossimo piano. Chiunque veda il tuo telefono può vederlo; l\'uscita rapida lo cancella.';
+
+  @override
+  String get manual_togetherSettingsListBullet4 => '**Il calendario del tuo telefono o un link del calendario:** aggiungi i tuoi piani a Google, Apple o Outlook. Titoli e luoghi restano nascosti a meno che tu non li attivi.';
+
+  @override
+  String get manual_togetherLinkPrivateContent => 'Chiunque abbia il link del tuo calendario può vedere il tuo calendario di Insieme, quindi tienilo per te. Puoi ottenere un nuovo link o disattivarlo in qualsiasi momento; concludere una relazione disattiva entrambi i link.';
+
+  @override
+  String get manual_faqTogetherPrivateEventQuestion => 'Posso aggiungere qualcosa che il mio partner non può vedere?';
+
+  @override
+  String get manual_faqTogetherPrivateEventAnswer => 'Sì. Un evento privato o a sorpresa viene mostrato solo a te, nell\'app, nel link del calendario e nel «tempo libero», finché non scegli diversamente.';
+
+  @override
+  String get manual_faqTogetherFreeOffQuestion => 'Cosa succede quando disattivo Tempo libero insieme?';
+
+  @override
+  String get manual_faqTogetherFreeOffAnswer => 'I tuoi orari occupati vengono eliminati subito, e il tuo partner non viene avvisato.';
+
+  @override
+  String get manual_truthOrDareTitle => 'Verità o Obbligo';
+
+  @override
+  String get manual_truthOrDareSubtitle => 'Un classico, reinventato per due persone';
+
+  @override
+  String get manual_todHowItWorksTitle => 'Come funziona';
+
+  @override
+  String get manual_todHowItWorksSubtitle => 'Scegli la busta';
+
+  @override
+  String get manual_todIntroTitle => 'Scegli una busta';
+
+  @override
+  String get manual_todIntroContent => 'Al tuo turno vedi due buste, Verità e Obbligo, e ne scegli una. Si apre sulla tua domanda o sul tuo obbligo, e il tuo partner la vede aprirsi sul suo telefono nello stesso momento.';
+
+  @override
+  String get manual_todTurnsTitle => 'A turno';
+
+  @override
+  String get manual_todTurnsContent => 'Chi ha accettato l\'invito parte per primo, poi andate a turno. Dieci round formano una partita completa, che dura circa 15 minuti.';
+
+  @override
+  String get manual_todTruthTitle => 'Se ti esce una Verità';
+
+  @override
+  String get manual_todTruthContent => 'Vedrai una domanda e una casella di testo. Scrivi la tua risposta (fino a 200 caratteri) e inviala: il tuo partner vedrà ciò che hai scritto una volta inviata.';
+
+  @override
+  String get manual_todDareTitle => 'Se ti esce un Obbligo';
+
+  @override
+  String get manual_todDareContent => 'Vedrai qualcosa da fare nella vita reale. Quando l\'hai fatto, tocca Fatto, e il tuo partner lo conferma con Sì, è fatto, oppure Non ancora. Un obbligo che il tuo partner non ha confermato resta aperto, e puoi toccare di nuovo Fatto quando l\'hai fatto.';
+
+  @override
+  String get manual_todReadingTitle => 'Uno risponde, l\'altro legge';
+
+  @override
+  String get manual_todReadingContent => 'Solo chi è di turno risponde a una verità. L\'altro legge la risposta e tocca Round successivo, e fino ad allora chi ha risposto vede che il suo partner la sta leggendo.';
+
+  @override
+  String get manual_todResultTitle => 'Il risultato e la fine';
+
+  @override
+  String get manual_todResultContent => 'Il risultato di ogni round nomina chi ha risposto. La partita finisce su una schermata condivisa, dove Gioca ancora avvia una nuova partita con lo stesso tono.';
+
+  @override
+  String get manual_todLandingTitle => 'Iniziare una partita';
+
+  @override
+  String get manual_todLandingSubtitle => 'La pagina di Verità o Obbligo';
+
+  @override
+  String get manual_todTonesTitle => 'Cinque toni';
+
+  @override
+  String get manual_todTonesContent => 'Nella pagina di Verità o Obbligo, scegli un tono per iniziare una partita. Il tono dà forma alle verità e agli obblighi che ricevi:';
+
+  @override
+  String get manual_todTonesBullet1 => '**Che avvicina:** domande calde e obblighi gentili.';
+
+  @override
+  String get manual_todTonesBullet2 => '**Romantiche:** dolci, vicine e affettuose.';
+
+  @override
+  String get manual_todTonesBullet3 => '**Giocose:** verità buffe e obblighi ancora più buffi.';
+
+  @override
+  String get manual_todTonesBullet4 => '**Piccanti:** maliziose, con più calore.';
+
+  @override
+  String get manual_todTonesBullet5 => '**Intime:** spunti per adulti, e a ciascuno di voi viene chiesto prima.';
+
+  @override
+  String get manual_todIntimateContent => 'Intime chiede di confermare prima che la partita venga creata, e il tuo partner dovrà confermare prima che la partita inizi.';
+
+  @override
+  String get manual_todLandingRowsTitle => 'I tuoi spunti e Partite passate';
+
+  @override
+  String get manual_todLandingRowsContent => 'I tuoi spunti contiene le verità e gli obblighi che scrivi tu. Partite passate elenca le tue partite finite.';
+
+  @override
+  String get manual_todCustomTitle => 'Scrivere i tuoi';
+
+  @override
+  String get manual_todCustomSubtitle => 'Verità e Obblighi personalizzati, privati per impostazione predefinita';
+
+  @override
+  String get manual_todCustomCreateTitle => 'Crea le tue domande';
+
+  @override
+  String get manual_todCustomCreateContent => 'Puoi scrivere le tue Verità o i tuoi Obblighi (fino a 200 caratteri) e scegliere un tono per loro. Quando ne crei uno, parte privato, solo tuo: il tuo partner non lo vedrà a meno che tu non scelga esplicitamente di condividerlo.';
+
+  @override
+  String get manual_todCustomReportTitle => 'Segnalare una domanda';
+
+  @override
+  String get manual_todCustomReportContent => 'Se il tuo partner condivide una domanda personalizzata che preferiresti non rivedere, puoi segnalarla. Dato che solo voi due la vedete, una sola segnalazione basta per toglierla subito dalla rotazione: chi l\'ha creata riceve un avviso generico, non i dettagli del perché.';
+
+  @override
+  String get manual_todSafetyPrivacyTitle => 'Sicurezza e cronologia';
+
+  @override
+  String get manual_todSafetyPrivacySubtitle => 'Cosa viene conservato e cosa veglia su di te';
+
+  @override
+  String get manual_todSafetyCheckTitle => 'Un leggero controllo di sicurezza sulle risposte alle Verità';
+
+  @override
+  String get manual_todSafetyCheckContent => 'Le risposte alle Verità passano per lo stesso controllo di sicurezza usato altrove in Attune. Se emerge qualcosa di preoccupante, il gioco non ti interrompe né te lo segnala, ma a chi legge possono essere mostrate in silenzio delle risorse di sostegno. È una rete di sicurezza leggera, non una moderazione delle tue risposte.';
+
+  @override
+  String get manual_todHistoryTitle => 'Cosa mostra la cronologia delle tue sessioni';
+
+  @override
+  String get manual_todHistoryContent => 'La cronologia dei Giochi per Verità o Obbligo mostra solo la forma di una sessione passata, cioè data, tono e quante Verità e quanti Obblighi, non le risposte complete. Subito dopo una sessione puoi ancora rivedere i dettagli dei round prima di andare avanti.';
+
+  @override
+  String get manual_todDisclosureContent => 'Prima di inviare la risposta a una Verità, la schermata ti dice chiaramente che viene conservata nella cronologia dei tuoi giochi e che il tuo partner la vedrà: nessuna sorpresa su dove vanno le tue parole.';
+
+  @override
+  String get manual_todLeavingTitle => 'Lasciare un gioco';
+
+  @override
+  String get manual_todLeavingSubtitle => 'Finisce per te e per il tuo partner';
+
+  @override
+  String get manual_todLeaveGameTitle => 'Lascia il gioco';
+
+  @override
+  String get manual_todLeaveGameContent => 'Lascia il gioco, nelle impostazioni (l\'ingranaggio) di una partita in corso, chiede prima conferma, poi termina la partita per te e per il tuo partner.';
+
+  @override
+  String get manual_faqTodChooseTypeQuestion => 'Posso scegliere io Verità o Obbligo?';
+
+  @override
+  String get manual_faqTodChooseTypeAnswer => 'Sì. Al tuo turno scegli la busta Verità o la busta Obbligo, e si apre su una domanda o un obbligo nel tono della partita.';
+
+  @override
+  String get manual_faqTodDareConfirmQuestion => 'Cosa succede dopo che tocco Fatto su un obbligo?';
+
+  @override
+  String get manual_faqTodDareConfirmAnswer => 'Al tuo partner viene chiesto se l\'hai fatto. Se tocca Sì, è fatto, la partita passa al suo turno. Se tocca Non ancora, l\'obbligo resta aperto finché non tocchi di nuovo Fatto.';
+
+  @override
+  String get manual_faqTodNextRoundQuestion => 'Chi tocca Round successivo?';
+
+  @override
+  String get manual_faqTodNextRoundAnswer => 'Il partner che sta leggendo. Chi ha risposto vede che il suo partner la sta leggendo fino ad allora.';
+
+  @override
+  String get manual_faqTodCustomPrivateQuestion => 'Le mie domande personalizzate sono visibili al mio partner in automatico?';
+
+  @override
+  String get manual_faqTodCustomPrivateAnswer => 'No. Ogni Verità o Obbligo personalizzato che scrivi parte privato, solo tuo. Il tuo partner lo vede solo se scegli esplicitamente di condividerlo.';
+
+  @override
+  String get manual_faqTodDareProofQuestion => 'Devo inviare una prova di aver completato un Obbligo?';
+
+  @override
+  String get manual_faqTodDareProofAnswer => 'No. Tocchi Fatto quando l\'hai fatto nella vita reale, e il tuo partner, che c\'era, lo conferma. Non serve nessuna foto o video.';
+
+  @override
+  String get manual_faqTodHistoryFullQuestion => 'Posso tornare a rileggere più tardi le vecchie risposte alle Verità?';
+
+  @override
+  String get manual_faqTodHistoryFullAnswer => 'La cronologia salvata delle tue sessioni mostra solo conteggi e tono, non le risposte complete. Puoi rivedere i dettagli completi dei round subito dopo aver finito una sessione, ma la lista della cronologia conserva solo i metadati, non il contenuto.';
+
+  @override
+  String get manual_verdictTitle => 'Riepilogo mensile';
+
+  @override
+  String get manual_verdictSubtitle => 'Un riepilogo mensile e documentato della vostra relazione, mai un giudizio';
+
+  @override
+  String get manual_verdictWhatItIsTitle => 'Cos\'è il riepilogo mensile';
+
+  @override
+  String get manual_verdictWhatItIsSubtitle => 'Un riepilogo, non un voto';
+
+  @override
+  String get manual_verdictIntroTitle => 'Cosa mostrano davvero i tuoi dati';
+
+  @override
+  String get manual_verdictIntroContent => 'Una volta al mese, il riepilogo mensile raccoglie tutto ciò che già si sa sulla vostra relazione, cioè la cronologia di Pulse, gli schemi condivisi e l\'attività recente, in un breve riepilogo documentato. Ti dice cosa mostrano i dati, offre uno spunto di conversazione e si ferma lì.';
+
+  @override
+  String get manual_verdictNotJudgmentContent => 'Il riepilogo mensile non giudica, non diagnostica, non dà punteggi né classifica mai la vostra relazione. Non ti dice mai se restare insieme, e non viene mai confrontato con altre coppie.';
+
+  @override
+  String get manual_verdictSharedTitle => 'Condiviso, e solo sulla relazione';
+
+  @override
+  String get manual_verdictSharedContent => 'Lo stesso riepilogo lo vedete entrambi. Descrive solo schemi a livello di relazione, mai chi di voi ha fatto cosa in particolare. Se cita uno schema come inseguire e ritirarsi, non dirà chi faceva quale.';
+
+  @override
+  String get manual_verdictContentsTitle => 'Cosa c\'è in un riepilogo mensile';
+
+  @override
+  String get manual_verdictContentsSubtitle => 'Titolo, punti di forza, una cosa da tenere d\'occhio';
+
+  @override
+  String get manual_verdictStructureBullet1 => '**Un titolo:** una breve osservazione concreta sul mese.';
+
+  @override
+  String get manual_verdictStructureBullet2 => '**Punti di forza:** da una a tre cose andate bene, ciascuna sostenuta da prove specifiche.';
+
+  @override
+  String get manual_verdictStructureBullet3 => '**Aree da tenere d\'occhio:** da una a tre cose su cui vale la pena prestare attenzione, anch\'esse sostenute da prove.';
+
+  @override
+  String get manual_verdictStructureBullet4 => '**Un\'azione:** un solo spunto di conversazione facoltativo, formulato come un invito, mai come un\'istruzione.';
+
+  @override
+  String get manual_verdictSourcesContent => 'Ogni affermazione di un riepilogo mensile rimanda a qualcosa di specifico: un andamento del punteggio di Pulse, uno schema comparso nelle sessioni condivise o un evento registrato. Puoi sempre toccare per vedere esattamente su cosa si basa un\'affermazione.';
+
+  @override
+  String get manual_verdictConfidenceTitle => 'Come funziona la fiducia';
+
+  @override
+  String get manual_verdictConfidenceSubtitle => 'Sempre indicata, mai nascosta';
+
+  @override
+  String get manual_verdictConfidenceVisibleTitle => 'La fiducia è sempre mostrata';
+
+  @override
+  String get manual_verdictConfidenceVisibleContent => 'Ogni riepilogo mostra su quanti dati si basa, per esempio «Basato su 9 settimane di dati». Non è mai nascosto, così sai sempre quanto peso dare al riepilogo di un dato mese.';
+
+  @override
+  String get manual_verdictHedgingTitle => 'Il linguaggio corrisponde alle prove';
+
+  @override
+  String get manual_verdictHedgingContent => 'Le affermazioni più forti vengono dette direttamente solo quando ci sono prove davvero solide. Le prove più deboli ricevono un linguaggio cauto, come «alcuni schemi suggeriscono»: il riepilogo mensile è sempre onesto su quanto è davvero sicuro.';
+
+  @override
+  String get manual_verdictEligibilityTitle => 'Quando lo riceverai';
+
+  @override
+  String get manual_verdictEligibilitySubtitle => 'Solo quando ci sono abbastanza dati reali';
+
+  @override
+  String get manual_verdictEligibilityExplainTitle => 'Un vero minimo, non una stima';
+
+  @override
+  String get manual_verdictEligibilityExplainContent => 'Un riepilogo mensile viene generato solo quando la vostra relazione ha accumulato abbastanza storia: diverse settimane di punteggi di Pulse e una manciata di sessioni analizzate. Sotto quella soglia, vedrai uno stato vuoto onesto invece di un riepilogo mensile tirato per le lunghe con troppo pochi dati.';
+
+  @override
+  String get manual_verdictOncePerMonthContent => 'Viene generato un riepilogo per mese di calendario, all\'inizio del mese successivo. Non puoi rigenerare né creare più versioni del riepilogo dello stesso mese.';
+
+  @override
+  String get manual_verdictNoSafetyContent => 'Il riepilogo mensile non include mai nulla che riguardi rilevamenti di sicurezza o risorse per le crisi: quello è gestito del tutto separatamente, e raggiungibile in modo indipendente ogni volta che ti serve.';
+
+  @override
+  String get manual_faqVerdictGradeQuestion => 'Il riepilogo mensile è un punteggio o un voto per la nostra relazione?';
+
+  @override
+  String get manual_faqVerdictGradeAnswer => 'No. Non c\'è nessun punteggio complessivo, classifica o voto: il riepilogo mensile descrive schemi specifici e documentati tratti dai vostri dati e si ferma lì. Non dà mai un punteggio al valore o alla salute della vostra relazione.';
+
+  @override
+  String get manual_faqVerdictWhoDidWhatQuestion => 'Il riepilogo mensile dice quale di noi ha fatto qualcosa di specifico?';
+
+  @override
+  String get manual_faqVerdictWhoDidWhatAnswer => 'No. Descrive solo schemi a livello di relazione, senza mai attribuire per nome un comportamento specifico a uno dei partner. Quel tipo di dettaglio personale resta nelle tue intuizioni private, mai nel riepilogo condiviso.';
+
+  @override
+  String get manual_faqVerdictNoVerdictQuestion => 'Perché non abbiamo ancora ricevuto un riepilogo mensile?';
+
+  @override
+  String get manual_faqVerdictNoVerdictAnswer => 'Un riepilogo mensile richiede una quantità minima di storia della relazione: diverse settimane di punteggi di Pulse e di sessioni analizzate. Finché non si raggiunge quella soglia, vedrai uno stato vuoto onesto invece di un riepilogo scarso e poco affidabile.';
+
+  @override
+  String get manual_faqVerdictRegenerateQuestion => 'Possiamo rigenerare il riepilogo di questo mese?';
+
+  @override
+  String get manual_faqVerdictRegenerateAnswer => 'No: esiste un riepilogo per mese di calendario, generato una sola volta. Riflette un\'istantanea fissa dei vostri dati di quel periodo e non si può rigenerare su richiesta.';
+
+  @override
+  String get manual_faqVerdictEvidenceQuestion => 'Posso vedere su cosa si basa davvero un\'affermazione del riepilogo mensile?';
+
+  @override
+  String get manual_faqVerdictEvidenceAnswer => 'Sì: ogni affermazione rimanda a prove specifiche, e puoi toccarla per vedere la fonte, il periodo e quanti dati la sostengono.';
+
+  @override
+  String get manual_faqVerdictTellsDecideQuestion => 'Il riepilogo mensile ci dirà se restare insieme?';
+
+  @override
+  String get manual_faqVerdictTellsDecideAnswer => 'No, mai. Il riepilogo mensile descrive ciò che mostrano i dati e offre uno spunto di conversazione facoltativo: non ti dice mai cosa decidere sulla tua relazione.';
+
+  @override
+  String get manual_wordHuntTitle => 'Caccia alla parola';
+
+  @override
+  String get manual_wordHuntSubtitle => 'Una parola nascosta. Trovala a modo tuo.';
+
+  @override
+  String get manual_whWhatItIsTitle => 'Cos\'è una caccia';
+
+  @override
+  String get manual_whWhatItIsSubtitle => 'Una parola, una griglia, due cacciatori';
+
+  @override
+  String get manual_whIntroTitle => 'Una parola nascosta';
+
+  @override
+  String get manual_whIntroContent => 'Una parola è nascosta in una griglia di lettere. Può andare in qualsiasi direzione, anche all\'indietro e in diagonale. Per segnarla, trascina sulle sue lettere.';
+
+  @override
+  String get manual_whAloneTitle => 'Ciascuno di voi caccia da solo';
+
+  @override
+  String get manual_whAloneContent => 'Tu e il tuo partner cercate la stessa parola nella stessa griglia, ciascuno per conto proprio e quando vuole. Il tuo orologio parte quando tocchi Inizia, e avete 10 minuti ciascuno. Non vedi nulla della caccia del tuo partner finché non avete finito entrambi.';
+
+  @override
+  String get manual_whNoScoreContent => 'Non si dà nessun punteggio in nessun caso, e una risposta sbagliata non costa nulla.';
+
+  @override
+  String get manual_whPlayingTitle => 'Giocare una caccia';
+
+  @override
+  String get manual_whPlayingSubtitle => 'Dall\'invito al risultato';
+
+  @override
+  String get manual_whInviteTitle => 'Iniziare una caccia';
+
+  @override
+  String get manual_whInviteContent => 'Tocca Gioca nella pagina di Caccia alla parola per invitare il tuo partner; nella chat compare una scheda per la caccia. Il tuo partner può unirsi alla caccia o toccare Non ora, e finché non si unisce puoi annullare l\'invito.';
+
+  @override
+  String get manual_whStartTitle => 'Inizia';
+
+  @override
+  String get manual_whStartContent => 'Una volta che la caccia ha un partecipante in più, il passaggio Inizia ti dice quanto è lunga la parola. Nulla viene cronometrato finché non tocchi Inizia, così puoi cominciare quando sei pronto o pronta.';
+
+  @override
+  String get manual_whClockTitle => 'L\'orologio';
+
+  @override
+  String get manual_whClockContent => 'Nell\'ultimo minuto l\'orologio conta alla rovescia. A zero la griglia si blocca e compare «Tempo scaduto.»';
+
+  @override
+  String get manual_whWaitTitle => 'In attesa del tuo partner';
+
+  @override
+  String get manual_whWaitContent => 'Quando trovi la parola, o il tuo tempo finisce, aspetti il tuo partner. L\'attesa non mostra nulla di suo, e diventa da sola il risultato quando ha finito.';
+
+  @override
+  String get manual_whResultTitle => 'Il risultato';
+
+  @override
+  String get manual_whResultSubtitle => 'Condiviso, mai in classifica';
+
+  @override
+  String get manual_whResultWhatTitle => 'Cosa mostra il risultato';
+
+  @override
+  String get manual_whResultWhatContent => 'Quando avete finito entrambi, si apre il risultato: la parola, i vostri due tempi affiancati e dove si trovava la parola sulla griglia, anche per chi non l\'ha trovata.';
+
+  @override
+  String get manual_whResultAgainTitle => 'Gioca ancora e Partite passate';
+
+  @override
+  String get manual_whResultAgainContent => 'Gioca ancora avvia una nuova caccia. Nella pagina di Caccia alla parola, Vedi l\'ultima caccia apre l\'ultimo risultato e Partite passate elenca le tue cacce finite.';
+
+  @override
+  String get manual_whLeavingTitle => 'Lasciare una caccia';
+
+  @override
+  String get manual_whLeavingSubtitle => 'Cosa termina ciascuna via d\'uscita';
+
+  @override
+  String get manual_whStopLookingTitle => 'Smetti di cercare';
+
+  @override
+  String get manual_whStopLookingContent => 'Durante la tua caccia, Smetti di cercare nelle impostazioni (l\'ingranaggio) chiede prima conferma, poi termina solo la tua ricerca. Indietro, mentre il tuo orologio corre, fa la stessa domanda. Vedi dov\'era la parola quando ha finito anche il tuo partner.';
+
+  @override
+  String get manual_whEndHuntTitle => 'Termina questa caccia';
+
+  @override
+  String get manual_whEndHuntContent => 'Al passaggio Inizia, finché nessuno ha cominciato a cercare, Termina questa caccia nelle impostazioni chiede prima conferma, poi termina la caccia per te e per il tuo partner.';
+
+  @override
+  String get manual_whEndRefusedContent => 'Se il tuo partner ha già cominciato, la caccia non si può più terminare, e vedi «Non è stato possibile terminare questa caccia. Potrebbe essere già iniziata.»';
+
+  @override
+  String get manual_faqWhTogetherQuestion => 'Dobbiamo giocare nello stesso momento?';
+
+  @override
+  String get manual_faqWhTogetherAnswer => 'No. Ciascuno caccia per conto proprio, quando vuole. Il tuo orologio parte solo quando tocchi Inizia.';
+
+  @override
+  String get manual_faqWhPartnerProgressQuestion => 'Posso vedere come sta andando il mio partner?';
+
+  @override
+  String get manual_faqWhPartnerProgressAnswer => 'No. L\'attesa non mostra nulla della caccia del tuo partner. Vedi entrambi i tempi, e dov\'era la parola, quando avete finito entrambi.';
+
+  @override
+  String get manual_faqWhStopQuestion => 'Smetti di cercare termina la caccia per il mio partner?';
+
+  @override
+  String get manual_faqWhStopAnswer => 'No. Smetti di cercare termina solo la tua ricerca. Il tuo partner può ancora finire la sua, e il risultato si apre quando ha finito.';
+
+  @override
+  String get manual_faqWhEndedUnplayedQuestion => 'Cosa significa «Questa caccia è finita prima di essere giocata.»?';
+
+  @override
+  String get manual_faqWhEndedUnplayedAnswer => 'L\'invito è stato annullato, rifiutato o è scaduto prima che la caccia fosse giocata. Puoi iniziarne una nuova da Caccia alla parola quando vuoi.';
+
+  @override
+  String get manual_journalWhyNotDownloadOneContentOn => 'Un\'app di diario autonoma di solito batte Attune sulle funzioni pure di journaling: tag, esportazioni, temi. Ciò che non può offrire è il collegamento con il resto del tuo quadro relazionale. Le tue voci qui vengono lette per il tono e gli schemi di comunicazione con la stessa prospettiva ispirata alla comunicazione nonviolenta (CNV) che Attune applica altrove, così ciò che scrivi diventa parte della comprensione di come ti relazioni con gli altri nel tempo: mai inviato altrove, mai visto da nessun altro, ma neppure scritto nel vuoto.';
+
+  @override
+  String get manual_journalWhyNotDownloadOneContentOff => 'Un\'app di diario autonoma di solito batte Attune sulle funzioni pure di journaling: tag, ricerca, esportazioni, temi. Ciò che non può offrire è il collegamento con il resto del tuo quadro relazionale. Le tue voci qui vengono lette per il tono e gli schemi di comunicazione con la stessa prospettiva ispirata alla comunicazione nonviolenta (CNV) che Attune applica altrove, così ciò che scrivi diventa parte della comprensione di come ti relazioni con gli altri nel tempo: mai inviato altrove, mai visto da nessun altro, ma neppure scritto nel vuoto.';
+
+  @override
+  String get manual_faqJournalVsOtherAppsAnswerOn => 'Un\'app di journaling dedicata di solito ha più funzioni: tag, esportazioni, temi. Ciò che non avrà è il collegamento con il resto del tuo quadro relazionale: le tue voci qui vengono lette per il tono e gli schemi di comunicazione con la stessa prospettiva che Attune applica altrove, così ciò che scrivi diventa parte della comprensione di come ti relazioni con gli altri nel tempo, senza mai uscire dal tuo account. Se vuoi solo un diario autonomo ricco di funzioni, un\'app dedicata può servirti meglio: il diario di Attune riguarda quel collegamento, non il superarle in funzioni.';
+
+  @override
+  String get manual_faqJournalVsOtherAppsAnswerOff => 'Un\'app di journaling dedicata di solito ha più funzioni: tag, ricerca, esportazioni, temi. Ciò che non avrà è il collegamento con il resto del tuo quadro relazionale: le tue voci qui vengono lette per il tono e gli schemi di comunicazione con la stessa prospettiva che Attune applica altrove, così ciò che scrivi diventa parte della comprensione di come ti relazioni con gli altri nel tempo, senza mai uscire dal tuo account. Se vuoi solo un diario autonomo ricco di funzioni, un\'app dedicata può servirti meglio: il diario di Attune riguarda quel collegamento, non il superarle in funzioni.';
+
+  @override
+  String get manual_faqCategoryContacts => 'Contatti';
+
+  @override
+  String get manual_faqCategoryPlans => 'Piani';
+
+  @override
+  String get manual_faqCategoryGoodThings => 'Cose belle';
+
+  @override
+  String get manual_faqCategorySafety => 'Sicurezza';
+
+  @override
+  String get manual_faqCategoryQuiet => 'Quiete';
+
+  @override
+  String get manual_faqCategoryAttachmentQuiz => 'Quiz sull\'attaccamento';
+
+  @override
+  String get manual_faqCategory36Questions => '36 domande';
+
+  @override
+  String get manual_faqCategoryYourSpace => 'Il tuo spazio';
+
+  @override
+  String get manual_faqCategoryGames => 'Giochi';
+
+  @override
+  String get manual_faqCategoryThisOrThat => 'Questo o quello';
+
+  @override
+  String get manual_faqCategoryTogether => 'Insieme';
+
+  @override
+  String get manual_faqCategoryMonthlyReadout => 'Riepilogo mensile';
+
+  @override
+  String get manual_faqCategoryChess => 'Scacchi';
+
+  @override
+  String get manual_faqCategoryHardMoments => 'Momenti difficili';
+
+  @override
+  String get manual_faqCategoryCouplesJournal => 'Diario di coppia';
+
+  @override
+  String get manual_faqCategoryPrivacy => 'Privacy';
+
+  @override
+  String get manual_faqCategoryYourData => 'I tuoi dati';
+
+  @override
+  String get manual_faqCategoryPool => 'Biliardo';
+
+  @override
+  String get manual_faqCategoryConflictTranslator => 'Traduttore dei conflitti';
+
+  @override
+  String get manual_faqCategoryAboutUs => 'Su di noi';
+
+  @override
+  String get manual_faqCategoryHealingMode => 'Modalità Guarigione';
+
+  @override
+  String get manual_faqCategoryMap => 'Mappa';
+
+  @override
+  String get manual_faqCategoryReflectionJournal => 'Diario di riflessione';
+
+  @override
+  String get manual_faqCategoryPulse => 'Pulse';
+
+  @override
+  String get manual_faqCategoryOpinions => 'Opinioni';
+
+  @override
+  String get manual_faqCategoryWordHunt => 'Caccia alla parola';
+
+  @override
+  String get manual_faqCategoryWhatFeelsLoving => 'Che cosa fa sentire amore';
+
+  @override
+  String get manual_faqCategoryAboutAttune => 'Su Attune';
+
+  @override
+  String get manual_faqCategoryHowYouUseAttune => 'Come usi Attune';
+
+  @override
+  String get manual_faqCategorySnakesAndLadders => 'Serpenti e scale';
+
+  @override
+  String get manual_faqCategoryDating => 'Incontri';
+
+  @override
+  String get manual_faqCategoryCommunityQuestions => 'Domande della community';
+
+  @override
+  String get manual_faqCategoryChat => 'Chat';
+
+  @override
+  String get manual_faqCategoryPaintBall => 'Paint Ball';
+
+  @override
+  String get manual_faqCategoryCommunicationQuiz => 'Quiz sulla comunicazione';
+
+  @override
+  String get manual_faqCategoryInTheMoment => 'Sul momento';
+
+  @override
+  String get manual_faqCategoryPlanning => 'Pianificazione';
+
+  @override
+  String get manual_faqCategoryConflictStyleQuiz => 'Quiz sullo stile nei conflitti';
+
+  @override
+  String get manual_faqCategoryTruthOrDare => 'Verità o Obbligo';
+
+  @override
+  String get manual_faqCategoryGeneral => 'Generale';
+
+  @override
+  String get manual_groupStartHere => 'Per iniziare con Attune';
+
+  @override
+  String get manual_groupTalking => 'Parlarvi come coppia';
+
+  @override
+  String get manual_groupUnderstanding => 'Capirvi come coppia';
+
+  @override
+  String get manual_groupTogether => 'Fare le cose insieme';
+
+  @override
+  String get manual_groupDating => 'Conoscere qualcuno';
+
+  @override
+  String get manual_groupHealing => 'Solo per te (Guarigione)';
+
+  @override
+  String get manual_groupRelationship => 'Il percorso della vostra relazione';
+
+  @override
+  String get manual_searchHint => 'Cerca nelle guide';
+
+  @override
+  String manual_noMatch(String query) {
+    return 'Nessuna guida corrisponde a «$query».';
+  }
+
+  @override
+  String get manual_calloutWarning => 'Attenzione';
+
+  @override
+  String get manual_calloutTip => 'Consiglio';
+
+  @override
+  String get manual_calloutImportant => 'Importante';
+
+  @override
+  String get manual_tabGuide => 'Guida';
+
+  @override
+  String get manual_tabFaqs => 'Domande frequenti';
+
+  @override
+  String get manual_tabRelated => 'Correlati';
+
+  @override
+  String get manual_legalAgree => 'Accetto';
+
+  @override
+  String get manual_legalDecline => 'Rifiuto';
+
+  @override
+  String get manual_legalReadMore => 'Leggi di più';
 }

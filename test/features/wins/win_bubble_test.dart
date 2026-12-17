@@ -48,7 +48,10 @@ void main() {
       relationshipStatus: 'active',
       lastMessage: _win(mine: false),
     );
-    expect(conversationPreviewText(c), 'Win: Got the grant!');
+    expect(
+      conversationPreviewText(lookupAppLocalizations(const Locale('en')), c),
+      'Win: Got the grant!',
+    );
   });
 
   testWidgets('the bubble: a trophy over the title, read as a win', (t) async {

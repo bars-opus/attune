@@ -22,9 +22,11 @@ const doneAreas = <String>[
   'features/account',
   'features/data_export',
   'features/quiet_states',
-];
-const doneAreas = <String>['features/together', 'features/reminders', 'features/appreciation', 'features/wins'];
-const doneAreas = <String>['features/planning'];
+  'features/together',
+  'features/reminders',
+  'features/appreciation',
+  'features/wins',
+  'features/planning',
   'features/healing',
   'features/pulse',
   'features/quiz',
@@ -61,17 +63,13 @@ const doneAreas = <String>['features/planning'];
   'features/verdict',
   'features/ai_assistant',
   'features/currency',
-];
-const doneAreas = <String>['features/chat'];
-  // Wave 10: core, home and the app theme and info screens. Not listed:
-  // lib/app/routing (app_router.dart waits for the final merge), the
-  // documentations (Wave 11), and the staff console and lib/dev (English).
+  'features/chat',
   'core',
   'home',
   'app/app_info',
   'app/theme',
+  'app/documentations',
 ];
-const doneAreas = <String>['app/documentations'];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
 const allowed = <String, List<String>>{
