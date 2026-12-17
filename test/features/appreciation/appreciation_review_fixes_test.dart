@@ -1,4 +1,5 @@
 // Spec 7 final review M-8, M-9, M-11.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
 import 'package:attune/features/appreciation/presentation/appreciation_jar_screen.dart';
@@ -33,7 +34,7 @@ Widget _app(Widget home, _Fake fake) => ProviderScope(
     appreciationServiceProvider.overrideWithValue(fake),
     appreciationEnabledProvider.overrideWith((ref) async => true),
   ],
-  child: ScreenUtilInit(designSize: const Size(390, 844), builder: (_, __) => MaterialApp(home: home)),
+  child: ScreenUtilInit(designSize: const Size(390, 844), builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home)),
 );
 
 final _note = JarNote(messageId: 'm1', relationshipId: 'r1', content: 'I noticed you made tea. Thank you.', sentAt: DateTime.utc(2026, 10, 1));

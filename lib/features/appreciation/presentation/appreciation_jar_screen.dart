@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -15,11 +16,12 @@ class AppreciationJarScreen extends ConsumerWidget {
   Future<void> _remove(BuildContext context, WidgetRef ref, JarNote n) async {
     final service = ref.read(appreciationServiceProvider);
     final messenger = ScaffoldMessenger.of(context);
+    final l = AppLocalizations.of(context)!;
     try {
       await service.remove(n.messageId);
     } catch (_) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't remove it. Try again.")),
+        SnackBar(content: Text(l.appreciation_removeFailed)),
       );
       return;
     }
@@ -27,9 +29,9 @@ class AppreciationJarScreen extends ConsumerWidget {
     ref.invalidate(appreciationJarIdsProvider);
     messenger.showSnackBar(
       SnackBar(
-        content: const Text('Removed from your jar'),
+        content: Text(l.appreciation_removed),
         action: SnackBarAction(
-          label: 'Undo',
+          label: l.appreciation_undo,
           onPressed: () async {
             try {
               await service.save(n.messageId);
@@ -46,29 +48,30 @@ class AppreciationJarScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     // Guards itself as well as its entry tile (sync audit 2026-10-18).
     if (ref.watch(appreciationEnabledProvider).valueOrNull == false) {
       return Scaffold(
-        appBar: CircleAppBar(title: const Text('Your appreciation jar')),
-        body: const Center(
+        appBar: CircleAppBar(title: Text(l.appreciation_jarTitle)),
+        body: Center(
           child: EmptyStateWidget(
             type: EmptyStateType.custom,
             icon: Icons.hourglass_empty_rounded,
-            title: 'Coming soon',
+            title: l.appreciation_comingSoon,
           ),
         ),
       );
     }
     final notes = ref.watch(appreciationJarProvider);
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Your appreciation jar')),
+      appBar: CircleAppBar(title: Text(l.appreciation_jarTitle)),
       body: notes.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error:
             (_, __) => Center(
               child: ErrorStateWidget(
-                title: "Couldn't open it.",
+                title: l.appreciation_openFailed,
                 subtitle: '',
                 onPrimaryAction: () => ref.invalidate(appreciationJarProvider),
               ),
@@ -76,11 +79,11 @@ class AppreciationJarScreen extends ConsumerWidget {
         data:
             (list) =>
                 list.isEmpty
-                    ? const Center(
+                    ? Center(
                       child: EmptyStateWidget(
                         type: EmptyStateType.custom,
                         icon: Icons.eco_outlined,
-                        title: 'Notes you keep will be here.',
+                        title: l.appreciation_empty,
                       ),
                     )
                     : ListView(
@@ -97,7 +100,7 @@ class AppreciationJarScreen extends ConsumerWidget {
                               MyDateFormat.toDate(n.sentAt.toLocal()),
                             ),
                             trailing: IconButton(
-                              tooltip: 'Remove from my jar',
+                              tooltip: l.appreciation_remove,
                               icon: const Icon(Icons.close),
                               onPressed: () => _remove(context, ref, n),
                             ),

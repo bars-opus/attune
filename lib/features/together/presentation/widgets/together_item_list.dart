@@ -1,6 +1,7 @@
 // Together items as the Agenda shows them (owner 2026-12-08): the same
 // rows on the same card, wherever a calendar lists them — the Month tab
 // under the calendar, and the sheet a tapped day opens.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/providers/run_write.dart';
@@ -34,6 +35,7 @@ class TogetherItemSection extends ConsumerWidget {
     required this.items,
     required this.relationshipId,
     this.lead,
+    this.today,
     this.closeFirst = false,
     this.extras = const [],
     this.newestFirst = false,
@@ -45,6 +47,9 @@ class TogetherItemSection extends ConsumerWidget {
 
   /// A leading phrase for each row's subtitle ("Tomorrow", "Fri 12 Dec").
   final String? Function(TogetherItem)? lead;
+
+  /// Whether an item is today's, for its row's Today pill.
+  final bool Function(TogetherItem)? today;
 
   /// In a sheet (a tapped day): it closes before an item opens, so what
   /// opens isn't left under it. A moment's Edit/Delete menu opens over it.
@@ -60,7 +65,8 @@ class TogetherItemSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(togetherMeProvider);
     final partner =
-        ref.watch(quiz.partnerNameProvider).valueOrNull ?? 'Your partner';
+        ref.watch(quiz.partnerNameProvider).valueOrNull ??
+        AppLocalizations.of(context)!.together_yourPartner;
     final coupleName =
         ref.watch(coupleNameProvider(relationshipId)).valueOrNull;
     // Items keep their order; an extra goes first on its day.
@@ -91,6 +97,7 @@ class TogetherItemSection extends ConsumerWidget {
                       coupleName: coupleName,
                       last: last,
                       lead: lead?.call(item),
+                      today: today?.call(item) ?? false,
                       onTap: () => _open(row, ref, item, me),
                     ),
               ),
@@ -148,14 +155,19 @@ Future<void> showMomentActions(
 ) async {
   final box = row.findRenderObject() as RenderBox?;
   if (box == null || !box.hasSize) return;
+  final l = AppLocalizations.of(row)!;
   final choice = await showGlassMenu<String>(
     context: row,
     anchorRect: box.localToGlobal(Offset.zero) & box.size,
-    items: const [
-      GlassMenuItem(value: 'edit', label: 'Edit', icon: Icons.edit_outlined),
+    items: [
+      GlassMenuItem(
+        value: 'edit',
+        label: l.together_edit,
+        icon: Icons.edit_outlined,
+      ),
       GlassMenuItem(
         value: 'delete',
-        label: 'Delete',
+        label: l.together_delete,
         icon: Icons.delete_outline_rounded,
         destructive: true,
       ),
@@ -201,12 +213,13 @@ Future<bool> deleteMoment(
   String eventId, {
   VoidCallback? onStart,
 }) async {
+  final l = AppLocalizations.of(context)!;
   final ok = await ConfirmationDialog.show(
     context: context,
     type: ConfirmationType.destructive,
-    title: 'Delete this moment?',
-    message: 'This cannot be undone.',
-    confirmText: 'Delete',
+    title: l.together_deleteMomentTitle,
+    message: l.together_deleteMomentMessage,
+    confirmText: l.together_delete,
   );
   if (!ok || !context.mounted) return false;
   onStart?.call();
@@ -214,13 +227,11 @@ Future<bool> deleteMoment(
   try {
     await runWrite(ref, deleteTimelineEventProvider(eventId));
     ref.invalidate(togetherRangeProvider);
-    messenger.showSnackBar(const SnackBar(content: Text('Moment deleted')));
+    messenger.showSnackBar(SnackBar(content: Text(l.together_momentDeleted)));
     return true;
   } catch (_) {
     messenger.showSnackBar(
-      const SnackBar(
-        content: Text("Couldn't delete that moment. Please try again."),
-      ),
+      SnackBar(content: Text(l.together_momentDeleteFailed)),
     );
     return false;
   }

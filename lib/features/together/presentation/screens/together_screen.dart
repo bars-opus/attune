@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
@@ -197,35 +198,35 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     bool last = false,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     final (icon, subtitle) = switch (n.kind) {
       TogetherNeedKind.proposal => (
         Icons.how_to_vote_outlined,
-        '$partnerName suggested · pick a time',
+        l.together_needProposalSubtitle(partnerName),
       ),
       TogetherNeedKind.ritualProposal => (
         Icons.event_repeat_rounded,
-        '$partnerName suggested a ritual',
+        l.together_needRitualProposalSubtitle(partnerName),
       ),
       TogetherNeedKind.sentProposal => (
         Icons.hourglass_empty_rounded,
-        'No reply yet',
+        l.together_needSentProposalSubtitle,
       ),
       TogetherNeedKind.handoff => (
         Icons.front_hand_outlined,
-        '$partnerName asked you to take this on',
+        l.together_needHandoffSubtitle(partnerName),
       ),
       TogetherNeedKind.unownedTodo => (
         Icons.check_box_outline_blank_rounded,
         n.dueDate == null
-            ? 'Nobody has this yet'
-            : MyDateFormat.join([
-              'Nobody has this yet',
-              'due ${DateFormat.MMMEd().format(n.dueDate!)}',
-            ]),
+            ? l.together_needUnownedTodo
+            : l.together_needUnownedTodoDue(
+              DateFormat.MMMEd().format(n.dueDate!),
+            ),
       ),
       TogetherNeedKind.poll => (
         Icons.date_range_outlined,
-        'Pick the dates that work for you',
+        l.together_needPollSubtitle,
       ),
     };
     return InfoRowWidget(
@@ -236,7 +237,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       icon: icon,
       iconColor: colorScheme.primary,
       backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
-      title: n.title.isEmpty ? 'Untitled' : n.title,
+      title: n.title.isEmpty ? l.together_untitled : n.title,
       subtitle: subtitle,
       titleMaxLines: 1,
       subTitleMaxLines: 1,
@@ -309,7 +310,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       icon: Icons.edit_note_rounded,
       iconColor: colorScheme.primary,
       backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
-      title: memoryPromptQuestion(p, now),
+      title: memoryPromptQuestion(AppLocalizations.of(context)!, p, now),
       subtitle: p.title,
       titleMaxLines: 2,
       subTitleMaxLines: 1,
@@ -329,7 +330,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
             // Best effort: it is hidden for this visit either way.
           }
         },
-        child: const Text('Not now'),
+        child: Text(AppLocalizations.of(context)!.together_notNow),
       ),
       onTap:
           () => showAddMemorySheet(context, eventId: p.eventId, title: p.title),
@@ -343,7 +344,10 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     ),
     icon: Icons.history_rounded,
     title: i.title,
-    subtitle: MyDateFormat.join(['On this day', i.lead]),
+    subtitle: MyDateFormat.join([
+      AppLocalizations.of(context)!.together_onThisDay,
+      AppLocalizations.of(context)!.together_yearsAgo(i.yearsAgo),
+    ]),
     titleMaxLines: 1,
     subTitleMaxLines: 1,
     showDivider: true,
@@ -365,6 +369,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     bool today = false,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     final time =
         '${DateFormat.jm().format(w.start)}–${DateFormat.jm().format(w.end)}';
     return InfoRowWidget(
@@ -377,12 +382,16 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
       title:
           today
-              ? 'Both free $time'
+              ? l.together_bothFree(time)
               : MyDateFormat.join([DateFormat.MMMEd().format(w.start), time]),
       subtitle:
           w.partnerDiffers
-              ? "That's ${w.partnerFrom}–${w.partnerTo} for $partnerName"
-              : 'Tap to suggest something',
+              ? l.together_partnerWindow(
+                w.partnerFrom,
+                w.partnerTo,
+                partnerName,
+              )
+              : l.together_tapToSuggest,
       titleMaxLines: 1,
       subTitleMaxLines: 1,
       showDivider: true,
@@ -401,6 +410,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
   Widget _careRow(CareCard c, String partnerName) {
     final colorScheme = Theme.of(context).colorScheme;
     final before = c.phase == CarePhase.before;
+    final l = AppLocalizations.of(context)!;
     return InfoRowWidget(
       padding: const EdgeInsets.symmetric(
         horizontal: Spacing.md,
@@ -411,14 +421,17 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
       title:
           before
-              ? "$partnerName's big day: ${c.item.title}"
-              : 'How did ${c.item.title} go?',
-      subtitle: before ? 'Send a word of luck' : 'Ask $partnerName how it went',
+              ? l.together_careBeforeTitle(partnerName, c.item.title)
+              : l.together_careAfterTitle(c.item.title),
+      subtitle:
+          before
+              ? l.together_careBeforeSubtitle
+              : l.together_careAfterSubtitle(partnerName),
       titleMaxLines: 1,
       subTitleMaxLines: 1,
       showDivider: true,
       disableTrailing: true,
-      onTap: () => _openChatWith(careDraft(c), c.item),
+      onTap: () => _openChatWith(careDraft(l, c), c.item),
     );
   }
 
@@ -440,7 +453,9 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
             ? null
             : togetherConversationFor(conversations, relationshipId);
     if (chat == null) {
-      context.showErrorSnackbar('Chat isn’t available right now.');
+      context.showErrorSnackbar(
+        AppLocalizations.of(context)!.together_chatUnavailable,
+      );
       return false;
     }
     context.pushNamed(
@@ -460,14 +475,20 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
   ) {
     final colorScheme = Theme.of(context).colorScheme;
     final next = r.nextStartsAt;
+    final l = AppLocalizations.of(context)!;
     final subtitle = switch (r.status) {
       RitualStatus.proposed =>
-        r.createdBy == me ? 'Waiting for $partnerName' : r.when,
-      RitualStatus.paused => 'Paused',
+        r.createdBy == me ? l.together_ritualWaitingFor(partnerName) : r.whenText(l),
+      RitualStatus.paused => l.together_paused,
       RitualStatus.active =>
         next == null
-            ? r.when
-            : 'Next: ${MyDateFormat.join([DateFormat.MMMEd().format(next), DateFormat.jm().format(next)])}',
+            ? r.whenText(l)
+            : l.together_ritualNext(
+              MyDateFormat.join([
+                DateFormat.MMMEd().format(next),
+                DateFormat.jm().format(next),
+              ]),
+            ),
     };
     return InfoRowWidget(
       padding: const EdgeInsets.symmetric(
@@ -495,7 +516,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
 
   String _dayLabel(DateTime day, DateTime today) {
     final diff = day.difference(today).inDays;
-    if (diff == 1) return 'Tomorrow';
+    if (diff == 1) return AppLocalizations.of(context)!.together_tomorrow;
     return DateFormat('EEEE d MMM').format(day);
   }
 
@@ -586,26 +607,28 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       icon: Icons.emoji_events_outlined,
       iconColor: colorScheme.primary,
       backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
-      title: '$partnerName shared a win: ${w.title}',
-      subtitle: 'Ask $partnerName about it — what was the best part?',
+      title: AppLocalizations.of(context)!.together_winTitle(partnerName, w.title),
+      subtitle: AppLocalizations.of(context)!.together_winSubtitle(partnerName),
       titleMaxLines: togetherRowLines(context).title,
       subTitleMaxLines: togetherRowLines(context).subtitle,
       showDivider: true,
       trailing: IconButton(
-        tooltip: 'Not now',
+        tooltip: AppLocalizations.of(context)!.together_notNow,
         icon: const Icon(Icons.close),
         onPressed: putAside,
       ),
       onTap: () async {
-        if (await _openChatWith(winDraft(w.title))) putAside();
+        if (await _openChatWith(winDraft(w.title, AppLocalizations.of(context)!))) putAside();
       },
     );
   }
 
   Widget _agenda(String relationshipId) {
+    final l = AppLocalizations.of(context)!;
     final me = ref.watch(togetherMeProvider);
     final partnerName =
-        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ?? 'Partner';
+        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
+        l.together_partnerFallback;
     final now = ref.watch(togetherClockProvider)();
     final today = DateTime(now.year, now.month, now.day);
     final needs =
@@ -716,14 +739,14 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
         .when(
           skipLoadingOnReload: true,
           loading:
-              () => const PlanningEntriesSkeleton(label: 'Loading your plans'),
+              () => PlanningEntriesSkeleton(label: l.together_loadingPlans),
           error:
               (e, _) => Center(
                 child: ScrollWhenScaledUp(
                   child: ErrorStateWidget(
-                  title: 'Could not load your plans',
-                  subtitle: 'Check your connection and try again.',
-                  primaryActionLabel: 'Try again',
+                  title: l.together_loadPlansFailedTitle,
+                  subtitle: l.together_loadPlansFailedSubtitle,
+                  primaryActionLabel: l.together_tryAgain,
                   onPrimaryAction: () => _reload(relationshipId),
                 ),
                 ),
@@ -769,7 +792,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               NoteSection(
                                 key: const ValueKey('agenda-needs'),
                                 animated: true,
-                                title: 'Needs you',
+                                title: l.together_sectionNeedsYou,
                                 children: [
                                   for (
                                     var i = 0;
@@ -790,7 +813,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                   if (needs.length > 3)
                                     InfoRowWidget(
                                       key: const ValueKey('needs-more'),
-                                      title: 'More',
+                                      title: l.together_more,
                                       subtitle: '',
                                       icon: Icons.expand_more_rounded,
                                       showAvatar: false,
@@ -808,7 +831,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                             NoteSection(
                               key: const ValueKey('agenda-today'),
                               animated: true,
-                              title: 'Today',
+                              title: l.together_today,
                               children: [
                                 for (final (i, w) in winCards.indexed)
                                   _k('win-$i', _winRow(w, partnerName)),
@@ -841,7 +864,15 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                       vertical: Spacing.xs,
                                     ),
                                     child: Text(
-                                      '$partnerName is busy ${partnerStripsToday.map((s) => '${DateFormat.jm().format(s.start)}–${DateFormat.jm().format(s.end)}').join(', ')}',
+                                      l.together_partnerBusy(
+                                        partnerName,
+                                        partnerStripsToday
+                                            .map(
+                                              (s) =>
+                                                  '${DateFormat.jm().format(s.start)}–${DateFormat.jm().format(s.end)}',
+                                            )
+                                            .join(', '),
+                                      ),
                                       style: Theme.of(
                                         context,
                                       ).textTheme.bodySmall?.copyWith(
@@ -861,7 +892,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                     key: const ValueKey('nothing-today'),
                                     padding: const EdgeInsets.all(Spacing.md),
                                     child: Text(
-                                      'Nothing planned today.',
+                                      l.together_nothingToday,
                                       style: Theme.of(
                                         context,
                                       ).textTheme.bodyMedium?.copyWith(
@@ -884,7 +915,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               NoteSection(
                                 key: const ValueKey('agenda-week'),
                                 animated: true,
-                                title: 'This week',
+                                title: l.together_sectionThisWeek,
                                 children: [
                                   // One run of rows across the days, so dividers
                                   // sit between every row, not just within a day.
@@ -901,7 +932,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               NoteSection(
                                 key: const ValueKey('agenda-free'),
                                 animated: true,
-                                title: 'Free together',
+                                title: l.together_sectionFreeTogether,
                                 children: [
                                   for (final w in laterWindows)
                                     _k(
@@ -917,7 +948,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                             NoteSection(
                               key: const ValueKey('agenda-rituals'),
                               animated: true,
-                              title: 'Rituals',
+                              title: l.together_sectionRituals,
                               children: [
                                 for (final r in rituals)
                                   _k(
@@ -931,10 +962,10 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                   ),
                                 InfoRowWidget(
                                   key: const ValueKey('add-ritual'),
-                                  title: 'Add a ritual',
+                                  title: l.together_addRitual,
                                   subtitle:
                                       rituals.isEmpty
-                                          ? 'Date night, a weekly check-in…'
+                                          ? l.together_addRitualHint
                                           : '',
                                   icon: Icons.add_rounded,
                                   showAvatar: false,
@@ -952,15 +983,16 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               NoteSection(
                                 key: const ValueKey('agenda-coming'),
                                 animated: true,
-                                title: 'Coming up',
+                                title: l.together_sectionComingUp,
                                 children: _rows(
                                   agenda.comingUp,
                                   relationshipId,
                                   me,
                                   partnerName,
                                   lead:
-                                      (i) =>
-                                          'In ${i.day.difference(today).inDays} days',
+                                      (i) => l.together_inDays(
+                                        i.day.difference(today).inDays,
+                                      ),
                                 ),
                               ),
                             if (agenda.recentMoments.isNotEmpty ||
@@ -968,7 +1000,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               NoteSection(
                                 key: const ValueKey('agenda-story'),
                                 animated: true,
-                                title: 'Our story',
+                                title: l.together_sectionOurStory,
                                 children: [
                                   for (final (n, i) in onThisDay.indexed)
                                     _k('on-this-day-$n', _onThisDayRow(i)),
@@ -982,7 +1014,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                   ),
                                   InfoRowWidget(
                                     key: const ValueKey('all-memories'),
-                                    title: 'All memories',
+                                    title: l.together_allMemories,
                                     subtitle: '',
                                     icon: Icons.photo_album_outlined,
                                     showAvatar: false,
@@ -1068,6 +1100,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       },
     );
     // Room above and below the Agenda/Month tabs (owner 2026-12-08).
+    final l = AppLocalizations.of(context)!;
     final toggle = Padding(
       padding: EdgeInsets.fromLTRB(
         Spacing.md.w,
@@ -1080,16 +1113,16 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
           Expanded(
             child: SegmentedButton<_View>(
               showSelectedIcon: false,
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: _View.agenda,
-                  label: Text('Agenda'),
-                  icon: Icon(Icons.view_agenda_outlined),
+                  label: Text(l.together_viewAgenda),
+                  icon: const Icon(Icons.view_agenda_outlined),
                 ),
                 ButtonSegment(
                   value: _View.month,
-                  label: Text('Month'),
-                  icon: Icon(Icons.calendar_month_outlined),
+                  label: Text(l.together_viewMonth),
+                  icon: const Icon(Icons.calendar_month_outlined),
                 ),
               ],
               selected: {_view},
@@ -1121,11 +1154,11 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                 Expanded(
                   child:
                       relationshipAsync.isLoading
-                          ? const PlanningEntriesSkeleton(
-                            label: 'Loading your plans',
+                          ? PlanningEntriesSkeleton(
+                            label: l.together_loadingPlans,
                           )
-                          : const Center(
-                            child: Text('No active relationship found'),
+                          : Center(
+                            child: Text(l.together_noRelationship),
                           ),
                 ),
               ],
@@ -1223,10 +1256,6 @@ class _Tuckable extends StatelessWidget {
   }
 }
 
-/// The line under "Together" in its header.
-const togetherTagline =
-    'Your plans, rituals and moments, side by side. A journey through time.';
-
 /// "Together" with its line of welcome on the left; settings at the far
 /// end, on the right. Sits above the Agenda/Month tabs.
 class _TogetherHeader extends StatelessWidget {
@@ -1239,6 +1268,7 @@ class _TogetherHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.fromLTRB(Spacing.md.w, Spacing.sm, Spacing.sm.w, 0),
       child: Row(
@@ -1251,7 +1281,7 @@ class _TogetherHeader extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'A journey together',
+                    l.together_headerTitle,
                     style: textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -1259,7 +1289,7 @@ class _TogetherHeader extends StatelessWidget {
                   ),
                   const Gap(2),
                   Text(
-                    togetherTagline,
+                    l.together_tagline,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -1271,7 +1301,7 @@ class _TogetherHeader extends StatelessWidget {
           const Gap(Spacing.md), // room between the words and the icons
           AppIconButton(
             icon: Icons.tune_rounded,
-            tooltip: 'Calendar preferences',
+            tooltip: l.together_calendarPreferences,
             onPressed: onSettings,
           ),
         ],
@@ -1290,21 +1320,22 @@ class _EmptyTogether extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Column(
       children: [
         Gap(Spacing.xl),
-        const EmptyStateWidget(
+        EmptyStateWidget(
           type: EmptyStateType.custom,
           icon: Icons.favorite_outline_rounded,
-          title: 'Your life together starts here',
-          subtitle: 'Add the dates that matter, then plan something.',
+          title: l.together_emptyTitle,
+          subtitle: l.together_emptySubtitle,
           compact: false,
         ),
         NoteSection(
-          title: 'Start with',
+          title: l.together_emptyStartWith,
           children: [
             InfoRowWidget(
-              title: 'Add your anniversary',
+              title: l.together_addAnniversary,
               subtitle: '',
               icon: Icons.favorite_border_rounded,
               showAvatar: false,
@@ -1320,7 +1351,7 @@ class _EmptyTogether extends StatelessWidget {
             ),
             if (aboutUs != null)
               InfoRowWidget(
-                title: AppLocalizations.of(context)!.aboutUs_title,
+                title: l.aboutUs_title,
                 subtitle: '',
                 icon: Icons.people_alt_outlined,
                 showAvatar: false,
@@ -1331,7 +1362,7 @@ class _EmptyTogether extends StatelessWidget {
                     ),
               ),
             InfoRowWidget(
-              title: 'Add a birthday',
+              title: l.together_addBirthday,
               subtitle: '',
               icon: Icons.cake_outlined,
               showAvatar: false,
@@ -1339,7 +1370,7 @@ class _EmptyTogether extends StatelessWidget {
               onTap: () => showReminderSheet(context),
             ),
             InfoRowWidget(
-              title: 'Set up a ritual',
+              title: l.together_setUpRitual,
               subtitle: '',
               icon: Icons.event_repeat_rounded,
               showAvatar: false,

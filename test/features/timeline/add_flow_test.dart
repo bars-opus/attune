@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/timeline/presentation/widgets/add_moment_or_reminder_sheet.dart';
 import 'package:attune/core/ui/glass/liquid_glass.dart';
@@ -49,7 +50,7 @@ void main() {
         child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Builder(
                 builder:
                     (context) => TextButton(
@@ -128,7 +129,7 @@ void main() {
         child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Builder(
                 builder:
                     (context) => TextButton(

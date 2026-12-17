@@ -1,5 +1,9 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'dart:ui' show Locale;
 import 'package:attune/features/together/domain/together_ritual.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   test('a ritual row maps and reads naturally', () {
@@ -19,7 +23,7 @@ void main() {
       'next_starts_at': '2026-11-06T19:00:00+00:00',
     });
     expect(r.status, RitualStatus.active);
-    expect(r.when, 'Fridays at 19:00');
+    expect(r.whenText(_l), 'Fridays at 19:00');
     expect(r.nextStartsAt, DateTime.utc(2026, 11, 6, 19).toLocal());
     final f = TogetherRitual.fromRow({
       ...{
@@ -38,7 +42,7 @@ void main() {
         'next_starts_at': null,
       },
     });
-    expect(f.when, 'Every other Sunday at 18:00');
+    expect(f.whenText(_l), 'Every other Sunday at 18:00');
     expect(f.status, RitualStatus.paused);
   });
 
@@ -92,14 +96,14 @@ void main() {
       'status': 'proposed',
     });
     expect(
-      at('Europe/London').whenFor('America/Toronto'),
+      at('Europe/London').whenFor(_l, 'America/Toronto'),
       'Sundays at 19:00 (London time)',
     );
     expect(
-      at('America/New_York').whenFor('Africa/Accra'),
+      at('America/New_York').whenFor(_l, 'Africa/Accra'),
       'Sundays at 19:00 (New York time)',
     );
-    expect(at('Europe/London').whenFor('Europe/London'), 'Sundays at 19:00');
-    expect(at('Europe/London').whenFor(null), 'Sundays at 19:00');
+    expect(at('Europe/London').whenFor(_l, 'Europe/London'), 'Sundays at 19:00');
+    expect(at('Europe/London').whenFor(_l, null), 'Sundays at 19:00');
   });
 }

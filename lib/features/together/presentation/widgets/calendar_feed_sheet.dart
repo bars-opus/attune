@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -21,11 +22,12 @@ class _CalendarFeedLinkSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
-          const BottomSheetHeader(title: 'Your calendar link'),
+          BottomSheetHeader(title: l.together_feedSheetTitle),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
             child: SelectableText(
@@ -36,23 +38,23 @@ class _CalendarFeedLinkSheet extends StatelessWidget {
           ),
           Gap(Spacing.sm),
           InfoRowWidget(
-            title: 'Copy link',
-            subtitle: 'Google Calendar: Other calendars → From URL',
+            title: l.together_feedCopyLink,
+            subtitle: l.together_feedCopyHint,
             icon: Icons.copy_rounded,
             showAvatar: false,
             showDivider: false,
             disableTrailing: true,
             onTap: () async {
               await Clipboard.setData(ClipboardData(text: links.https));
-              if (context.mounted) context.showSuccessSnackbar('Link copied.');
+              if (context.mounted) context.showSuccessSnackbar(l.together_feedCopied);
             },
           ),
           // Only Apple Calendar answers webcal:// (Android has no handler).
           if (defaultTargetPlatform == TargetPlatform.iOS) ...[
             AppDivider(),
             InfoRowWidget(
-              title: 'Open in Calendar',
-              subtitle: 'Apple Calendar subscribes straight away',
+              title: l.together_feedOpenInCalendar,
+              subtitle: l.together_feedOpenHint,
               icon: Icons.event_available_rounded,
               showAvatar: false,
               showDivider: false,
@@ -63,7 +65,7 @@ class _CalendarFeedLinkSheet extends StatelessWidget {
                   ok = await launchUrl(Uri.parse(links.webcal));
                 } catch (_) {}
                 if (!ok && context.mounted) {
-                  context.showErrorSnackbar('No calendar app could open it.');
+                  context.showErrorSnackbar(l.together_feedNoCalendarApp);
                 }
               },
             ),
@@ -71,11 +73,8 @@ class _CalendarFeedLinkSheet extends StatelessWidget {
           Padding(
             padding: EdgeInsets.all(Spacing.md.w),
             child: SemanticContainerWidget(
-              title: 'Keep this link to yourself',
-              content:
-                  'Anyone with this link can see your Together calendar. It is '
-                  'shown only this once, so add it to your calendar now. You '
-                  'can turn it off or get a new link in Calendar preferences.',
+              title: l.together_feedPrivacyTitle,
+              content: l.together_feedPrivacyBody,
               icon: Icons.warning_amber_rounded,
               backgroundColor: colorScheme.warning.withValues(alpha: 0.1),
               borderColor: colorScheme.warning,
@@ -86,8 +85,7 @@ class _CalendarFeedLinkSheet extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
             child: Text(
-              'Google refreshes subscribed calendars every 12–24 hours; Apple '
-              'lets you choose how often.',
+              l.together_feedRefreshNote,
               style: text.bodySmall,
             ),
           ),

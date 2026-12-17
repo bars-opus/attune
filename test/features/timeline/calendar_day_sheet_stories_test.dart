@@ -1,6 +1,7 @@
 // 04 #4/#5: the day sheet counts the whole day, opens each author's own
 // stories, says when it could not load them (with Retry), and shows a
 // placeholder while loading.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/auth/providers/auth_provider.dart';
@@ -43,7 +44,7 @@ Future<void> _openSheet(WidgetTester tester, RingGateway gateway) async {
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Scaffold(
           body: Builder(
             builder:

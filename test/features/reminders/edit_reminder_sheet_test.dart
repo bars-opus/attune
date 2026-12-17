@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/data/repositories/reminders_repository.dart';
@@ -95,7 +96,7 @@ Future<void> _open(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Builder(
                 builder:
                     (context) => TextButton(
@@ -177,7 +178,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: Builder(
                     builder:
@@ -393,7 +394,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: Builder(
                     builder:
@@ -432,7 +433,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: Builder(
                     builder:
@@ -571,7 +572,7 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(375, 812),
             builder:
-                (_, __) => MaterialApp(
+                (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                   home: Scaffold(
                     body: Builder(
                       builder:

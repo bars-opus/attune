@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'together_item.dart';
 
 /// A care card's moment: before a partner's big day, or after it.
@@ -50,7 +51,7 @@ List<CareCard> togetherCareCards(
 }
 
 /// The message chat opens with: fixed, warm, and the partner can edit it.
-String careDraft(CareCard c) =>
+String careDraft(AppLocalizations l, CareCard c) =>
     c.phase == CarePhase.before
-        ? 'Good luck with ${c.item.title}. You’ve got this!'
-        : 'How did ${c.item.title} go?';
+        ? l.together_careDraftBefore(c.item.title)
+        : l.together_careDraftAfter(c.item.title);

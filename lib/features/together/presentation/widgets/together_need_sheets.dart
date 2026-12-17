@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -45,6 +46,7 @@ Future<void> _decide(
   Future<void> Function(TogetherRepository) action,
   String done,
 ) async {
+  final l = AppLocalizations.of(context)!;
   try {
     await action(ref.read(togetherRepositoryProvider));
     ref.invalidate(togetherNeedsProvider);
@@ -54,12 +56,12 @@ Future<void> _decide(
     if (!context.mounted) return;
     context.showErrorSnackbar(
       e.code == 'expired'
-          ? 'This suggestion has expired.'
-          : 'Could not do that. Please try again.',
+          ? l.together_suggestionExpired
+          : l.together_actionFailed,
     );
   } catch (_) {
     if (context.mounted) {
-      context.showErrorSnackbar('Could not do that. Please try again.');
+      context.showErrorSnackbar(l.together_actionFailed);
     }
   }
 }
@@ -94,24 +96,25 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'Your partner';
+        l.together_yourPartner;
     final need = widget.need;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
           BottomSheetHeader(
-            title: '$partner suggested',
-            actionLabel: 'Accept',
+            title: l.together_proposalSheetTitle(partner),
+            actionLabel: l.together_accept,
             onPressed:
                 _busy
                     ? null
                     : () {
                       final id = _chosen;
                       if (id == null) {
-                        context.showErrorSnackbar('Pick a time first');
+                        context.showErrorSnackbar(l.together_pickTimeFirst);
                         return;
                       }
                       _run(
@@ -120,7 +123,7 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
                           optionId: id,
                           accept: true,
                         ),
-                        'Added to Together.',
+                        l.together_addedToTogether,
                       );
                     },
           ),
@@ -144,11 +147,11 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
           AppDivider(),
           AppTextFormField(
             controller: _note,
-            label: 'Add a note (optional)',
+            label: l.together_addNoteOptional,
             maxLength: 200,
           ),
           InfoRowWidget(
-            title: "Can't make these",
+            title: l.together_cantMakeThese,
             subtitle: '',
             icon: Icons.event_busy_outlined,
             showAvatar: false,
@@ -166,7 +169,7 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
                                 ? null
                                 : _note.text.trim(),
                       ),
-                      'Sent.',
+                      l.together_sent,
                     ),
           ),
           Gap(Spacing.xl),
@@ -182,17 +185,18 @@ class _SentProposalSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'your partner';
+        l.together_yourPartnerLower;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
           BottomSheetHeader(title: need.title),
           InfoRowWidget(
-            title: 'No reply yet',
-            subtitle: 'Waiting for $partner',
+            title: l.together_needSentProposalSubtitle,
+            subtitle: l.together_waitingFor(partner),
             icon: Icons.hourglass_empty_rounded,
             showAvatar: false,
             showDivider: false,
@@ -200,7 +204,7 @@ class _SentProposalSheet extends ConsumerWidget {
           ),
           AppDivider(),
           InfoRowWidget(
-            title: 'Withdraw',
+            title: l.together_withdraw,
             subtitle: '',
             icon: Icons.undo_rounded,
             showAvatar: false,
@@ -211,7 +215,7 @@ class _SentProposalSheet extends ConsumerWidget {
                   context,
                   ref,
                   (r) => r.deleteEvent(need.itemId),
-                  'Withdrawn.',
+                  l.together_withdrawn,
                 ),
           ),
           Gap(Spacing.xl),
@@ -227,14 +231,15 @@ class _HandoffSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'Your partner';
+        l.together_yourPartner;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
-          BottomSheetHeader(title: '$partner asked you to take this on'),
+          BottomSheetHeader(title: l.together_handoffTitle(partner)),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
             child: Text(
@@ -245,7 +250,7 @@ class _HandoffSheet extends ConsumerWidget {
           Gap(Spacing.md),
           AppDivider(),
           InfoRowWidget(
-            title: "I'll take it",
+            title: l.together_takeIt,
             subtitle: '',
             icon: Icons.check_circle_outline_rounded,
             showAvatar: false,
@@ -256,12 +261,12 @@ class _HandoffSheet extends ConsumerWidget {
                   context,
                   ref,
                   (r) => r.decideHandoff(need.itemId, accept: true),
-                  "It's yours.",
+                  l.together_itsYours,
                 ),
           ),
           AppDivider(),
           InfoRowWidget(
-            title: 'Not now',
+            title: l.together_notNow,
             subtitle: '',
             icon: Icons.close_rounded,
             showAvatar: false,
@@ -272,7 +277,7 @@ class _HandoffSheet extends ConsumerWidget {
                   context,
                   ref,
                   (r) => r.decideHandoff(need.itemId, accept: false),
-                  'Sent.',
+                  l.together_sent,
                 ),
           ),
           Gap(Spacing.xl),

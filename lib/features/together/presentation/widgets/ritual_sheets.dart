@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/core/ui/selection_haptic.dart';
@@ -18,8 +19,17 @@ import '../../domain/together_ritual.dart';
 import '../../domain/together_story.dart';
 import '../together_providers.dart';
 
-const _lengths = {20: '20 min', 45: '45 min', 60: '1 hour', 120: '2 hours'};
-const _short = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/// The ritual lengths to choose from, in minutes.
+const _lengths = [20, 45, 60, 120];
+
+String _lengthLabel(AppLocalizations l, int minutes) =>
+    minutes == 60 || minutes == 120
+        ? l.together_lengthHours(minutes ~/ 60)
+        : l.together_lengthMinutes(minutes);
+
+/// Short weekday name; 2024-01-01 was a Monday.
+String _shortDay(int weekday) =>
+    DateFormat.E().format(DateTime(2024, 1, weekday));
 
 Future<void> _sheet(
   BuildContext context,
@@ -55,7 +65,9 @@ Future<void> _run(
     if (context.mounted) Navigator.of(context).pop(done);
   } catch (_) {
     if (context.mounted) {
-      context.showErrorSnackbar('Could not do that. Please try again.');
+      context.showErrorSnackbar(
+        AppLocalizations.of(context)!.together_ritualCouldNot,
+      );
     }
   }
 }
@@ -113,13 +125,14 @@ Future<void> showSentRitualSheet(BuildContext context, TogetherRitual ritual) =>
 /// "Skip this week?" — one light check so a mis-tap doesn't drop a date
 /// (a skipped week can't be brought back). True when confirmed.
 Future<bool> confirmRitualSkip(BuildContext context) async {
+  final l = AppLocalizations.of(context)!;
   final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Skip this week?',
-      message: 'No problem — it’ll be back the week after.',
-      confirmText: 'Skip it',
-      cancelText: 'Keep it',
+      title: l.together_skipTitle,
+      message: l.together_skipMessage,
+      confirmText: l.together_skipIt,
+      cancelText: l.together_keepIt,
     );
   return ok == true;
 }
@@ -152,15 +165,28 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
     super.initState();
     final r = widget.ritual;
     final t = widget.template ?? ritualTemplates.last;
-    _title = TextEditingController(
-      text: r?.title ?? (t.id == 'custom' ? '' : t.title),
-    );
+    _title = TextEditingController(text: r?.title);
     _cadence = r?.cadence ?? t.cadence;
     _weekday = r?.weekday ?? t.weekday;
     _hour = r?.hour ?? t.hour;
     _minute = r?.minute ?? t.minute;
     _length = r?.durationMin ?? t.durationMin;
     _templateId = r?.template ?? t.id;
+  }
+
+  bool _titleFilled = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The kind's name, in this language, until they name it themselves.
+    if (!_titleFilled) {
+      _titleFilled = true;
+      final t = widget.template ?? ritualTemplates.last;
+      if (widget.ritual == null && t.id != 'custom') {
+        _title.text = t.titleOf(AppLocalizations.of(context)!);
+      }
+    }
   }
 
   @override
@@ -170,9 +196,10 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
   }
 
   Future<void> _save(String partner) async {
+    final l = AppLocalizations.of(context)!;
     if (_busy) return;
     if (_title.text.trim().isEmpty) {
-      context.showErrorSnackbar('Give it a name');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.together_giveName);
       return;
     }
     setState(() => _busy = true);
@@ -199,7 +226,7 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
       } else {
         await repo.updateRitual(widget.ritual!.id, draft);
       }
-    }, widget.ritual == null ? 'Sent to $partner.' : 'Saved.');
+    }, widget.ritual == null ? l.together_sentTo(partner) : l.together_saved);
     if (mounted) setState(() => _busy = false);
   }
 
@@ -211,10 +238,11 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
   /// Another kind: its day, time and length fill in, and its name too
   /// unless they've named it themselves.
   void _applyTemplate(RitualTemplate t) {
+    final l = AppLocalizations.of(context)!;
     final named = _title.text.trim();
     setState(() {
-      if (named.isEmpty || named == _template.title) {
-        _title.text = t.id == 'custom' ? '' : t.title;
+      if (named.isEmpty || named == _template.titleOf(l)) {
+        _title.text = t.id == 'custom' ? '' : t.titleOf(l);
       }
       _templateId = t.id;
       _cadence = t.cadence;
@@ -230,6 +258,7 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
     final box = row.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize) return;
     FocusScope.of(context).unfocus();
+    final l = AppLocalizations.of(context)!;
     final id = await showGlassMenu<String>(
       context: row,
       anchorRect: box.localToGlobal(Offset.zero) & box.size,
@@ -240,8 +269,8 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
         for (final t in ritualTemplates)
           GlassMenuItem(
             value: t.id,
-            label: t.title,
-            subtitle: t.blurb,
+            label: t.titleOf(l),
+            subtitle: t.blurbOf(l),
             icon: t.icon,
           ),
       ],
@@ -252,9 +281,10 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'your partner';
+        l.together_yourPartnerLower;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final labelColor = scheme.onSurface.withValues(alpha: 0.6);
@@ -270,8 +300,8 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BottomSheetHeader(
-              title: isNew ? 'New ritual' : 'Change ritual',
-              actionLabel: isNew ? 'Send to $partner' : 'Save',
+              title: isNew ? l.together_newRitual : l.together_changeRitual,
+              actionLabel: isNew ? l.together_sendTo(partner) : l.together_save,
               onPressed: _busy ? null : () => _save(partner),
             ),
             Expanded(
@@ -288,9 +318,8 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                     FormSectionCard(
                       key: const ValueKey('ritual-kind-card'),
                       headingBelow: true,
-                      title: 'Kind',
-                      hint:
-                          'A ritual is something small you do together on a set day, like a weekly date night or a Sunday check-in. Tap above to change the type of ritual you\'re creating.',
+                      title: l.together_kind,
+                      hint: l.together_kindHint,
                       children: [
                         Builder(
                           builder:
@@ -302,8 +331,8 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                                 iconSize: 20.h,
                                 iconColor: scheme.primary,
                                 showAvatar: false,
-                                title: template.title,
-                                subtitle: template.blurb,
+                                title: template.titleOf(l),
+                                subtitle: template.blurbOf(l),
                                 padding: const EdgeInsets.symmetric(
                                   vertical: Spacing.xs,
                                 ),
@@ -322,34 +351,33 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'Name',
-                      hint: "What you'll both call it on the calendar.",
+                      title: l.together_nameHeading,
+                      hint: l.together_nameHint,
                       children: [
                         AppTextFormField(
                           controller: _title,
-                          label: 'Name',
+                          label: l.together_nameHeading,
                           labelColor: labelColor,
-                          hintText: 'Sunday walk, Pancake morning...',
+                          hintText: l.together_namePlaceholder,
                           textCapitalization: TextCapitalization.sentences,
                         ),
                       ],
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'When',
-                      hint:
-                          'It comes back on this day and time. Every 2 weeks works if weekly feels like a lot.',
+                      title: l.together_whenHeading,
+                      hint: l.together_whenHint,
                       children: [
                         SegmentedButton<RitualCadence>(
                           showSelectedIcon: false,
-                          segments: const [
+                          segments: [
                             ButtonSegment(
                               value: RitualCadence.weekly,
-                              label: Text('Every week'),
+                              label: Text(l.together_everyWeek),
                             ),
                             ButtonSegment(
                               value: RitualCadence.fortnightly,
-                              label: Text('Every 2 weeks'),
+                              label: Text(l.together_every2Weeks),
                             ),
                           ],
                           selected: {_cadence},
@@ -362,7 +390,7 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                           children: [
                             for (var d = 1; d <= 7; d++)
                               ChoiceChip(
-                                label: Text(_short[d - 1]),
+                                label: Text(_shortDay(d)),
                                 selected: _weekday == d,
                                 onSelected: withSelectionHaptic(
                                   (_) => setState(() => _weekday = d),
@@ -389,7 +417,7 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                                 ),
                               ),
                           title: time,
-                          subtitle: 'Time',
+                          subtitle: l.together_time,
                           icon: Icons.schedule_rounded,
                           // Centred on the row, not nudged down to the title.
                           padAvatarTop: false,
@@ -424,19 +452,18 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'How long',
-                      hint:
-                          'Long enough to enjoy, short enough to keep doing every time.',
+                      title: l.together_howLong,
+                      hint: l.together_howLongHint,
                       children: [
                         Wrap(
                           spacing: Spacing.xs,
                           children: [
-                            for (final e in _lengths.entries)
+                            for (final minutes in _lengths)
                               ChoiceChip(
-                                label: Text(e.value),
-                                selected: _length == e.key,
+                                label: Text(_lengthLabel(l, minutes)),
+                                selected: _length == minutes,
                                 onSelected: withSelectionHaptic(
-                                  (_) => setState(() => _length = e.key),
+                                  (_) => setState(() => _length = minutes),
                                 ),
                               ),
                           ],
@@ -449,12 +476,14 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                       SemanticContainerWidget(
                         key: const ValueKey('ritual-intro'),
                         icon: Icons.info_outline_rounded,
-                        title:
-                            'A ritual for ${coupleInSentence(ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull)}',
-                        content:
-                            'It gives you both something to look forward to, and keeps '
-                            'you close when life gets busy. $partner gets it to say yes '
-                            'to first.',
+                        title: l.together_ritualIntroTitle(
+                          coupleInSentence(
+                            ref
+                                .watch(coupleNameProvider(widget.relationshipId))
+                                .valueOrNull,
+                          ),
+                        ),
+                        content: l.together_ritualIntroBody(partner),
                         backgroundColor: info.withValues(alpha: 0.1),
                         borderColor: info,
                         iconColor: info,
@@ -478,6 +507,7 @@ class _RitualSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final repo = ref.read(togetherRepositoryProvider);
     final next = ritual.nextStartsAt;
     final paused = ritual.status == RitualStatus.paused;
@@ -491,13 +521,15 @@ class _RitualSheet extends ConsumerWidget {
         children: [
           BottomSheetHeader(title: ritual.title),
           InfoRowWidget(
-            title: ritual.whenFor(deviceTz),
+            title: ritual.whenFor(l, deviceTz),
             subtitle:
                 paused
-                    ? 'Paused'
+                    ? l.together_paused
                     : (next == null
                         ? ''
-                        : 'Next: ${DateFormat.MMMEd().format(next)}'),
+                        : l.together_ritualNext(
+                          DateFormat.MMMEd().format(next),
+                        )),
             icon: Icons.event_repeat_rounded,
             showAvatar: false,
             showDivider: false,
@@ -506,8 +538,8 @@ class _RitualSheet extends ConsumerWidget {
           if (!paused && ritual.nextEventId != null) ...[
             AppDivider(),
             InfoRowWidget(
-              title: 'Skip ${DateFormat.MMMEd().format(next!)}',
-              subtitle: 'No problem — it’ll be back the week after',
+              title: l.together_skipDate(DateFormat.MMMEd().format(next!)),
+              subtitle: l.together_skipSubtitle,
               icon: Icons.redo_rounded,
               showAvatar: false,
               showDivider: false,
@@ -518,7 +550,7 @@ class _RitualSheet extends ConsumerWidget {
                     context,
                     ref,
                     () => repo.skipRitualOccurrence(ritual.nextEventId!),
-                    'Skipped this week.',
+                    l.together_skippedWeek,
                   );
                 }
               },
@@ -526,7 +558,7 @@ class _RitualSheet extends ConsumerWidget {
           ],
           AppDivider(),
           InfoRowWidget(
-            title: 'Change time',
+            title: l.together_changeTime,
             subtitle: '',
             icon: Icons.schedule_rounded,
             showAvatar: false,
@@ -541,7 +573,7 @@ class _RitualSheet extends ConsumerWidget {
           ),
           AppDivider(),
           InfoRowWidget(
-            title: paused ? 'Resume' : 'Pause',
+            title: paused ? l.together_resume : l.together_pause,
             subtitle: '',
             icon: paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
             showAvatar: false,
@@ -555,12 +587,12 @@ class _RitualSheet extends ConsumerWidget {
                     ritual.id,
                     paused ? 'active' : 'paused',
                   ),
-                  paused ? 'Back on.' : 'Paused.',
+                  paused ? l.together_backOn : l.together_pausedDone,
                 ),
           ),
           AppDivider(),
           InfoRowWidget(
-            title: 'End this ritual',
+            title: l.together_endRitual,
             subtitle: '',
             icon: Icons.close_rounded,
             iconColor: Theme.of(context).colorScheme.error,
@@ -571,17 +603,17 @@ class _RitualSheet extends ConsumerWidget {
               final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'End this ritual?',
-      message: 'Its future weeks come off both calendars.',
-      confirmText: 'End it',
-      cancelText: 'Keep it',
+      title: l.together_endRitualTitle,
+      message: l.together_endRitualMessage,
+      confirmText: l.together_endIt,
+      cancelText: l.together_keepIt,
     );
               if (ok == true && context.mounted) {
                 await _run(
                   context,
                   ref,
                   () => repo.setRitualStatus(ritual.id, 'ended'),
-                  'Ended.',
+                  l.together_ended,
                 );
               }
             },
@@ -596,7 +628,7 @@ class _RitualSheet extends ConsumerWidget {
               Spacing.xs,
             ),
             child: Text(
-              'Memories',
+              l.together_memories,
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
@@ -604,7 +636,7 @@ class _RitualSheet extends ConsumerWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
               child: Text(
-                'After a week, add a line about it from Together.',
+                l.together_memoriesEmpty,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -631,9 +663,10 @@ class _RitualProposalSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'Your partner';
+        l.together_yourPartner;
     final d = need.detail;
     final ritual = TogetherRitual.fromRow({
       'ritual_id': need.itemId,
@@ -652,7 +685,7 @@ class _RitualProposalSheet extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
-          BottomSheetHeader(title: '$partner suggested a ritual'),
+          BottomSheetHeader(title: l.together_ritualProposalTitle(partner)),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
             child: Text(
@@ -661,9 +694,8 @@ class _RitualProposalSheet extends ConsumerWidget {
             ),
           ),
           InfoRowWidget(
-            title: ritual.whenFor(deviceTz),
-            subtitle:
-                _lengths[ritual.durationMin] ?? '${ritual.durationMin} min',
+            title: ritual.whenFor(l, deviceTz),
+            subtitle: _lengthLabel(l, ritual.durationMin),
             icon: Icons.event_repeat_rounded,
             showAvatar: false,
             showDivider: false,
@@ -671,8 +703,8 @@ class _RitualProposalSheet extends ConsumerWidget {
           ),
           AppDivider(),
           InfoRowWidget(
-            title: "We're in",
-            subtitle: 'It goes on both calendars every week',
+            title: l.together_weAreIn,
+            subtitle: l.together_weAreInHint,
             icon: Icons.check_circle_outline_rounded,
             showAvatar: false,
             showDivider: false,
@@ -682,12 +714,12 @@ class _RitualProposalSheet extends ConsumerWidget {
                   context,
                   ref,
                   () => repo.decideRitual(need.itemId, accept: true),
-                  'On your calendars.',
+                  l.together_onYourCalendars,
                 ),
           ),
           AppDivider(),
           InfoRowWidget(
-            title: 'Not now',
+            title: l.together_notNow,
             subtitle: '',
             icon: Icons.close_rounded,
             showAvatar: false,
@@ -698,7 +730,7 @@ class _RitualProposalSheet extends ConsumerWidget {
                   context,
                   ref,
                   () => repo.decideRitual(need.itemId, accept: false),
-                  'Sent.',
+                  l.together_sent,
                 ),
           ),
           Gap(Spacing.xl),
@@ -762,17 +794,18 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
       () => ref
           .read(togetherRepositoryProvider)
           .setRitualStatus(widget.ritual.id, 'ended'),
-      'Withdrawn.',
+      AppLocalizations.of(context)!.together_withdrawn,
     );
     if (mounted) setState(() => _busy = false);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final ritual = widget.ritual;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-        'your partner';
+        l.together_yourPartnerLower;
     final deviceTz = ref.watch(togetherDeviceTimezoneProvider).valueOrNull;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -788,12 +821,17 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
       DateTime(2000, 1, 1, ritual.hour, ritual.minute),
     );
     final often =
-        ritual.cadence == RitualCadence.weekly ? 'Every week' : 'Every 2 weeks';
+        ritual.cadence == RitualCadence.weekly
+            ? l.together_everyWeek
+            : l.together_every2Weeks;
     // Whose 19:00, when they live apart.
-    final zone =
+    final cadenceLine =
         deviceTz == null || deviceTz == ritual.tz
-            ? ''
-            : ' · ${ritual.tz.split('/').last.replaceAll('_', ' ')} time';
+            ? often
+            : l.together_cadenceInZone(
+              often,
+              ritual.tz.split('/').last.replaceAll('_', ' '),
+            );
 
     Widget fact(String value, String label) => Expanded(
       child: Column(
@@ -919,7 +957,7 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
                     // A long name ends in … rather than spilling out.
                     Flexible(
                       child: Text(
-                        'Waiting for $partner',
+                        l.together_waitingFor(partner),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.labelLarge?.copyWith(
@@ -948,14 +986,13 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
                   IntrinsicHeight(
                     child: Row(
                       children: [
-                        fact(_short[ritual.weekday - 1], 'Day'),
+                        fact(_shortDay(ritual.weekday), l.together_day),
                         const VerticalDivider(width: 1),
-                        fact(time, 'Time'),
+                        fact(time, l.together_time),
                         const VerticalDivider(width: 1),
                         fact(
-                          _lengths[ritual.durationMin] ??
-                              '${ritual.durationMin} min',
-                          'How long',
+                          _lengthLabel(l, ritual.durationMin),
+                          l.together_howLong,
                         ),
                       ],
                     ),
@@ -974,7 +1011,7 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
                       Gap(Spacing.xs),
                       Flexible(
                         child: Text(
-                          '$often$zone',
+                          cadenceLine,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
@@ -990,9 +1027,8 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
             SemanticContainerWidget(
               key: const ValueKey('sent-ritual-info'),
               icon: Icons.info_outline_rounded,
-              title: 'What happens next',
-              content:
-                  '$partner sees it under Needs you. Once they say yes, it goes on both your calendars.',
+              title: l.together_whatNext,
+              content: l.together_whatNextBody(partner),
               backgroundColor: scheme.info.withValues(alpha: 0.1),
               borderColor: scheme.info,
               iconColor: scheme.info,
@@ -1000,7 +1036,7 @@ class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
             ),
             Gap(Spacing.lg),
             AppButton(
-              label: 'Withdraw',
+              label: l.together_withdraw,
               variant: ButtonVariant.outline,
               width: double.infinity,
               isLoading: _busy,

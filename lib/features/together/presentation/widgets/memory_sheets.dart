@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -7,16 +8,19 @@ import '../../domain/together_story.dart';
 import '../together_providers.dart';
 
 /// "Add a line about Saturday?" (spec §6.3).
-String memoryPromptQuestion(MemoryPrompt p, DateTime now) {
+String memoryPromptQuestion(
+  AppLocalizations l,
+  MemoryPrompt p,
+  DateTime now,
+) {
   final today = DateTime(now.year, now.month, now.day);
   final ago = today.difference(p.day).inDays;
-  final when = switch (ago) {
-    <= 0 => 'today',
-    1 => 'yesterday',
-    < 7 => DateFormat.EEEE().format(p.day),
-    _ => DateFormat.MMMd().format(p.day),
+  return switch (ago) {
+    <= 0 => l.together_memoryPromptToday,
+    1 => l.together_memoryPromptYesterday,
+    < 7 => l.together_memoryPromptDay(DateFormat.EEEE().format(p.day)),
+    _ => l.together_memoryPromptDay(DateFormat.MMMd().format(p.day)),
   };
-  return 'Add a line about $when?';
 }
 
 /// A confirmed, shared event of both of ours that I'm in, once it has
@@ -69,7 +73,7 @@ class _AddMemorySheetState extends ConsumerState<_AddMemorySheet> {
   Future<void> _save() async {
     final line = _line.text.trim();
     if (line.isEmpty) {
-      context.showErrorSnackbar('Write a line first');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.together_writeLineFirst);
       return;
     }
     if (_busy) return;
@@ -81,10 +85,14 @@ class _AddMemorySheetState extends ConsumerState<_AddMemorySheet> {
       ref.invalidate(togetherMemoryPromptsProvider);
       ref.invalidate(togetherOnThisDayProvider);
       ref.invalidate(togetherRangeProvider);
-      if (mounted) Navigator.of(context).pop('Added to your story.');
+      if (mounted) Navigator.of(context).pop(
+          AppLocalizations.of(context)!.together_memoryAdded,
+        );
     } catch (_) {
       if (mounted) {
-        context.showErrorSnackbar('Could not save that. Please try again.');
+        context.showErrorSnackbar(
+          AppLocalizations.of(context)!.together_saveFailed,
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -98,8 +106,8 @@ class _AddMemorySheetState extends ConsumerState<_AddMemorySheet> {
       body: ListView(
         children: [
           BottomSheetHeader(
-            title: 'Add a memory',
-            actionLabel: 'Save',
+            title: AppLocalizations.of(context)!.together_addMemory,
+            actionLabel: AppLocalizations.of(context)!.together_save,
             onPressed: _busy ? null : _save,
           ),
           Padding(
@@ -112,7 +120,7 @@ class _AddMemorySheetState extends ConsumerState<_AddMemorySheet> {
           Gap(Spacing.sm),
           AppTextFormField(
             controller: _line,
-            label: 'A line to remember it by',
+            label: AppLocalizations.of(context)!.together_memoryLineLabel,
             maxLines: 3,
             maxLength: 300,
           ),

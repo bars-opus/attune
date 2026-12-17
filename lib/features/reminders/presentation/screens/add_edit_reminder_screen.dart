@@ -1,4 +1,5 @@
 // lib/features/reminders/presentation/screens/add_edit_reminder_screen.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/providers/run_write.dart';
@@ -122,11 +123,11 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
   /// When the couple hears, in days before the date (0 = on the day).
   Set<int> _daysBefore = {0, 3};
 
-  static const _leadTimes = {
-    0: 'On the day',
-    1: '1 day before',
-    3: '3 days before',
-    7: '1 week before',
+  Map<int, String> _leadTimes(AppLocalizations l) => {
+    0: l.reminders_leadOnTheDay,
+    1: l.reminders_leadOneDay,
+    3: l.reminders_leadThreeDays,
+    7: l.reminders_leadOneWeek,
   };
 
   // _remindAt always holds a real DateTime (defaults to now), so it alone
@@ -197,28 +198,27 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
   }
 
   Future<void> _save() async {
+    final l = AppLocalizations.of(context)!;
     // A second tap before the button rebuilds would save it twice.
     if (_isSaving) return;
     if (_locked) return _saveTimes();
     if (_titleController.text.trim().isEmpty) {
-      context.showErrorSnackbar('Please add a title.');
+      context.showErrorSnackbar(l.reminders_errTitle);
       return;
     }
     if (_reminderType == null) {
-      context.showErrorSnackbar('Choose what it’s for.');
+      context.showErrorSnackbar(l.reminders_errType);
       return;
     }
     if (!_dateSelected) {
-      context.showErrorSnackbar('Pick a date.');
+      context.showErrorSnackbar(l.reminders_errDate);
       return;
     }
     final now = DateTime.now();
     if (!_isYearly &&
         DateUtils.dateOnly(_remindAt).isBefore(DateUtils.dateOnly(now))) {
       // A one-off only goes off on its day, so a past one never would.
-      context.showErrorSnackbar(
-        'Pick today or a later date for a one-off reminder.',
-      );
+      context.showErrorSnackbar(l.reminders_errPastOneOff);
       return;
     }
     setState(() => _isSaving = true);
@@ -240,7 +240,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
           )),
         );
         if (!mounted) return;
-        Navigator.of(context).pop('Saved.');
+        Navigator.of(context).pop(l.reminders_saved);
         return;
       }
       final reminder = await runWrite(
@@ -259,19 +259,19 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
       );
       // The reminder is saved: from here the sheet closes whatever happens,
       // so a failed Timeline copy can't lead to saving the reminder twice.
-      var message = 'Reminder added.';
+      var message = l.reminders_added;
       try {
         await _offerTimelineLink(reminder.id);
       } catch (e, st) {
         // Logged so a failure here can be traced (owner 2026-12-08).
         debugPrint('Reminder → Timeline failed: $e\n$st');
-        message = "Reminder added. It couldn't be added to your Timeline.";
+        message = l.reminders_addedTimelineFailed;
       }
       if (!mounted) return;
       Navigator.of(context).pop(message);
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar('Could not save that. Please try again.');
+      context.showErrorSnackbar(l.reminders_saveFailed);
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -280,6 +280,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
   /// The locked form's save (W5 final review I-2): the lead times and the
   /// note only.
   Future<void> _saveTimes() async {
+    final l = AppLocalizations.of(context)!;
     setState(() => _isSaving = true);
     try {
       final note = _noteController.text.trim();
@@ -292,23 +293,24 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
         )),
       );
       if (!mounted) return;
-      Navigator.of(context).pop('Saved.');
+      Navigator.of(context).pop(l.reminders_saved);
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar('Could not save that. Please try again.');
+      context.showErrorSnackbar(l.reminders_saveFailed);
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
   }
 
   Future<void> _delete() async {
+    final l = AppLocalizations.of(context)!;
     final confirmed = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Delete this reminder?',
-      message: 'It will be removed for both of you.',
-      confirmText: 'Delete',
-      cancelText: 'Cancel',
+      title: l.reminders_deleteTitle,
+      message: l.reminders_deleteMessage,
+      confirmText: l.reminders_delete,
+      cancelText: l.reminders_cancel,
     );
     if (confirmed != true || !mounted) return;
     try {
@@ -318,24 +320,25 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
       // couple's, not the reminder's.
       Navigator.of(context).pop(
         widget.reminder!.linkedTimelineEventId == null
-            ? 'Reminder deleted.'
-            : 'Reminder deleted. The memory stays on your Timeline.',
+            ? l.reminders_deleted
+            : l.reminders_deletedMemoryStays,
       );
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar('Could not delete that. Please try again.');
+      context.showErrorSnackbar(l.reminders_deleteFailed);
     }
   }
 
   Future<void> _offerTimelineLink(String reminderId) async {
     if (_reminderType != 'anniversary') return;
+    final l = AppLocalizations.of(context)!;
     final shouldLink = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Add to your Timeline too?',
-      message: 'This will also log it as a memory you can look back on.',
-      confirmText: 'Add it',
-      cancelText: 'Not now',
+      title: l.reminders_timelineTitle,
+      message: l.reminders_timelineMessage,
+      confirmText: l.reminders_timelineConfirm,
+      cancelText: l.reminders_timelineDecline,
     );
     if (shouldLink != true || !mounted) return;
 
@@ -366,6 +369,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final labelColor = colorScheme.onSurface.withValues(alpha: 0.6);
 
@@ -381,9 +385,9 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
             // which would throw away what was typed; Save says what's
             // missing instead. Stays put while the cards scroll.
             BottomSheetHeader(
-              title: _isEditing ? 'Edit reminder' : 'Add reminder',
+              title: _isEditing ? l.reminders_editTitle : l.reminders_addTitle,
               icon: Icons.notifications_none_rounded,
-              actionLabel: 'Save',
+              actionLabel: l.reminders_save,
               onPressed: _isSaving ? () {} : _save,
             ),
             Expanded(
@@ -399,7 +403,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: Spacing.md),
                       child: Text(
-                        AppLocalizations.of(context)!.aboutUs_reminderLocked,
+                        l.aboutUs_reminderLocked,
                         style: Theme.of(context).textTheme.bodyMedium
                             ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
@@ -408,35 +412,34 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                   // it works under its fields, no icon (owner 2026-12-08).
                   FormSectionCard(
                     headingBelow: true,
-                    title: 'The reminder',
-                    hint:
-                        'Give it a name you\'ll both recognise. Birthdays and anniversaries come back every year on their own.',
+                    title: l.reminders_sectionReminder,
+                    hint: l.reminders_sectionReminderHint,
                     children: [
                       AppTextFormField(
                         controller: _titleController,
-                        label: 'Title',
+                        label: l.reminders_titleLabel,
                         labelColor: labelColor,
-                        hintText: 'Our anniversary, Emma\'s birthday...',
+                        hintText: l.reminders_titlePlaceholder,
                         autofocus: !_locked,
                         readOnly: _locked,
                         maxLength: 80, // the database's limit
                       ),
                       const Gap(Spacing.xs),
-                      _typePicker(),
+                      _typePicker(l),
                       const Gap(Spacing.sm),
                     ],
                   ),
                   FormSectionCard(
                     headingBelow: true,
-                    title: 'When',
+                    title: l.reminders_sectionWhen,
                     hint:
                         _locked
-                            ? 'This date comes from About us, so change it there.'
-                            : 'Pick the day. Turn off Repeats if it only happens once.',
+                            ? l.reminders_whenLockedHint
+                            : l.reminders_whenHint,
                     children: [
                       InfoRowWidget(
                         key: const Key('healingSelfReportDateRow'),
-                        subtitle: 'Date',
+                        subtitle: l.reminders_dateLabel,
                         title: MyDateFormat.toDate(_remindAt),
                         icon: Icons.calendar_month,
                         iconSize: 20.h,
@@ -454,7 +457,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                       ),
                       if (!_locked)
                         InfoRowWidget(
-                          title: 'Repeats every year',
+                          title: l.reminders_repeatsYearly,
                           subtitle: '',
                           icon: FontAwesomeIcons.repeat,
                           iconSize: 18.h,
@@ -476,9 +479,8 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                   ),
                   FormSectionCard(
                     headingBelow: true,
-                    title: 'Remind us',
-                    hint:
-                        'Choose when you\'ll both get a notification. Pick as many as you like; at least one stays on.',
+                    title: l.reminders_sectionRemindUs,
+                    hint: l.reminders_remindUsHint,
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(bottom: Spacing.sm),
@@ -486,7 +488,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                           spacing: Spacing.xs,
                           runSpacing: Spacing.xs,
                           children: [
-                            for (final entry in _leadTimes.entries)
+                            for (final entry in _leadTimes(l).entries)
                               FilterChip(
                                 label: Text(entry.value),
                                 selected: _daysBefore.contains(entry.key),
@@ -508,13 +510,12 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                   ),
                   FormSectionCard(
                     headingBelow: true,
-                    title: 'Note',
-                    hint:
-                        'Add anything that helps, like a gift idea or a place to go.',
+                    title: l.reminders_sectionNote,
+                    hint: l.reminders_noteHint,
                     children: [
                       AppTextFormField(
                         controller: _noteController,
-                        label: 'Note (optional)',
+                        label: l.reminders_noteLabel,
                         labelColor: labelColor,
                         maxLines: 3,
                         maxLength: 300,
@@ -527,7 +528,7 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
                     // Planning's item sheet).
                     AppButton(
                       key: const ValueKey('reminder-delete'),
-                      label: 'Delete reminder',
+                      label: l.reminders_deleteReminder,
                       variant: ButtonVariant.outline,
                       prefixIcon: Icons.delete_outline_rounded,
                       prefixIconColor: colorScheme.error,
@@ -547,21 +548,33 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
   }
 
   /// What it's for: Anniversary, Birthday or Other.
-  Widget _typePicker() => SegmentedButton<String>(
+  Widget _typePicker(AppLocalizations l) => SegmentedButton<String>(
     showSelectedIcon: false,
-    segments: const [
+    segments: [
       // One line each, however narrow the screen.
       ButtonSegment(
         value: 'anniversary',
-        label: Text('Anniversary', maxLines: 1, overflow: TextOverflow.ellipsis),
+        label: Text(
+          l.reminders_occasionAnniversary,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       ButtonSegment(
         value: 'birthday',
-        label: Text('Birthday', maxLines: 1, overflow: TextOverflow.ellipsis),
+        label: Text(
+          l.reminders_occasionBirthday,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       ButtonSegment(
         value: 'custom',
-        label: Text('Other', maxLines: 1, overflow: TextOverflow.ellipsis),
+        label: Text(
+          l.reminders_occasionOther,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     ],
     emptySelectionAllowed: true,

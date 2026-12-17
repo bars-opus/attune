@@ -1,6 +1,7 @@
 // Share a win as a chat bubble (owner 2026-12-16): the server posts a 'win'
 // message; the bubble shows a trophy over the title; under the partner's,
 // "What was the best part?" fills the reply; the list reads "Win: …".
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
@@ -53,7 +54,7 @@ void main() {
   testWidgets('the bubble: a trophy over the title, read as a win', (t) async {
     await t.pumpWidget(
       withScreenUtil(
-        MaterialApp(home: Scaffold(body: MessageBubble(message: _win(mine: false)))),
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: _win(mine: false)))),
       ),
     );
     expect(find.text('Got the grant!'), findsOneWidget);

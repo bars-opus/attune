@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart';
@@ -45,7 +46,7 @@ Future<List<String?>> _pumpForm(
           return TimelineEventModel.fromJson(_row(type: type));
         }),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
@@ -128,7 +129,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: MomentCard(
                     event: TimelineEventModel.fromJson(

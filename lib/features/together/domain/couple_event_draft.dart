@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'together_item.dart';
 
 enum TogetherRepeat { none, daily, weekly, monthly, yearly }
@@ -132,13 +133,13 @@ class CoupleEventDraft {
   }
 
   /// Plain-language problem with the draft, or null when it can be saved.
-  String? validate() {
+  String? validate(AppLocalizations l) {
     final t = title.trim();
-    if (t.isEmpty) return 'Give it a title';
-    if (t.length > 120) return 'Keep the title under 120 characters';
+    if (t.isEmpty) return l.together_errTitleEmpty;
+    if (t.length > 120) return l.together_errTitleLong;
     final e = end;
-    if (e != null && e.isBefore(start)) return "It can't end before it starts";
-    if (participantIds.isEmpty) return "Choose who it's for";
+    if (e != null && e.isBefore(start)) return l.together_errEndBeforeStart;
+    if (participantIds.isEmpty) return l.together_errChooseWho;
     final until = repeatUntil;
     if (repeat != TogetherRepeat.none &&
         until != null &&
@@ -147,10 +148,10 @@ class CoupleEventDraft {
           until.month,
           until.day,
         ).isBefore(DateTime(start.year, start.month, start.day))) {
-      return 'Repeat until must be after the start';
+      return l.together_errRepeatUntil;
     }
     if (repeat != TogetherRepeat.none && _spansDays) {
-      return 'Repeating events last one day';
+      return l.together_errRepeatOneDay;
     }
     return null;
   }

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz;
 import 'package:attune/features/together/data/together_repository.dart';
@@ -64,7 +65,7 @@ Future<FakeTogetherGateway> _host(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: Builder(
                   builder:
@@ -86,7 +87,7 @@ Future<FakeTogetherGateway> _host(
 void main() {
   testWidgets('accepting needs a chosen time, then confirms it', (t) async {
     final g = await _host(t, (c) => showProposalSheet(c, _proposal));
-    expect(find.text('Kofi suggested'), findsOneWidget);
+    expect(find.text('Kofi made a suggestion'), findsOneWidget);
     await t.tap(find.text('Accept'));
     await t.pumpAndSettle();
     expect(g.calls, isEmpty, reason: 'nothing chosen yet');

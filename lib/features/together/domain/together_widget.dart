@@ -131,7 +131,7 @@ List<WidgetLine> togetherWidgetLines({
     if (_day(w.start) != today || !w.end.isAfter(now)) continue;
     out.add(
       WidgetLine(
-        title: 'Free',
+        title: 'Free', // i18n-ignore: native widget text, see morning notes
         label: '${_jm(w.start, locale)}–${_jm(w.end, locale)}',
         startMs: w.start.millisecondsSinceEpoch,
         endMs: w.end.millisecondsSinceEpoch,

@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart' show planningTone;
 import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart' show planningDateLook;
@@ -7,6 +9,8 @@ import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 TogetherItem _event({
   List<String> who = const ['ama', 'kofi'],
@@ -30,7 +34,7 @@ TogetherItem _event({
 Future<void> _pump(WidgetTester t, Widget w) => t.pumpWidget(
   ScreenUtilInit(
     designSize: const Size(375, 812),
-    builder: (_, __) => MaterialApp(home: Scaffold(body: w)),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: w)),
   ),
 );
 
@@ -161,11 +165,11 @@ void main() {
   });
 
   test('who labels', () {
-    expect(togetherWhoLabel(TogetherWho.me, 'Kofi'), 'You');
-    expect(togetherWhoLabel(TogetherWho.partner, 'Kofi'), 'Kofi');
-    expect(togetherWhoLabel(TogetherWho.us, 'Kofi', coupleName: 'The Harolds'), 'The Harolds');
+    expect(togetherWhoLabel(_l, TogetherWho.me, 'Kofi'), 'You');
+    expect(togetherWhoLabel(_l, TogetherWho.partner, 'Kofi'), 'Kofi');
+    expect(togetherWhoLabel(_l, TogetherWho.us, 'Kofi', coupleName: 'The Harolds'), 'The Harolds');
     // No name chosen yet: the placeholder.
-    expect(togetherWhoLabel(TogetherWho.us, 'Kofi'), 'Couples');
+    expect(togetherWhoLabel(_l, TogetherWho.us, 'Kofi'), 'Couples');
   });
 
   testWidgets(
@@ -329,16 +333,17 @@ void main() {
   });
 
   group('today (owner 2026-12-12)', () {
-    Widget row(String? lead) => TogetherItemRow(
+    Widget row(String? lead, {bool today = false}) => TogetherItemRow(
       item: _event(),
       me: 'ama',
       partnerName: 'Kofi',
       coupleName: 'The Harolds',
       lead: lead,
+      today: today,
     );
 
     testWidgets('today: a faint primary Today pill starts the second line', (t) async {
-      await _pump(t, row('Today'));
+      await _pump(t, row('Today', today: true));
       final pill = find.byKey(const ValueKey('together-today-pill'));
       expect(pill, findsOneWidget);
       expect(find.descendant(of: pill, matching: find.text('Today')), findsOneWidget);
@@ -350,6 +355,13 @@ void main() {
       expect(find.textContaining('7:00'), findsOneWidget);
       // Under the title.
       expect(t.getTopLeft(pill).dy, greaterThan(t.getBottomLeft(find.text('Dinner')).dy));
+    });
+
+    testWidgets('the pill goes by the flag, not the lead\'s words', (t) async {
+      // A lead in another language still gives way to the pill.
+      await _pump(t, row('Heute', today: true));
+      expect(find.byKey(const ValueKey('together-today-pill')), findsOneWidget);
+      expect(find.textContaining('Heute'), findsNothing);
     });
 
     testWidgets('any other day: no pill, the countdown stays words', (t) async {

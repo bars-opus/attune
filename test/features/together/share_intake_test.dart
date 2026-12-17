@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/together/data/share_intake.dart';
@@ -44,7 +45,7 @@ Future<(ProviderContainer, List<int>)> _pump(
   await t.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: ShareIntakeListener(
           onShare: () => opened.add(1),
           child: const Text('app'),

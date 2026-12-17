@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
@@ -86,7 +87,9 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
       if (mounted) {
         setState(() => _sending = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't send it. Try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.appreciation_sendFailed),
+          ),
         );
       }
     }
@@ -94,6 +97,7 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final preview = _text;
@@ -108,12 +112,12 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
               children: [
                 Icon(Icons.eco_outlined, color: scheme.primary),
                 Gap(Spacing.sm.w),
-                Flexible(child: Text('I noticed…', style: text.titleMedium)),
+                Flexible(child: Text(l.appreciation_sheetTitle, style: text.titleMedium)),
               ],
             ),
             Gap(Spacing.xs.h),
             Text(
-              'Specific beats sweeping.',
+              l.appreciation_sheetHint,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             if (widget.offerThankful) ...[
@@ -122,12 +126,13 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
                 spacing: Spacing.sm.w,
                 children: [
                   ChoiceChip(
-                    label: const Text('I noticed you…'),
+                    // The fixed English form the server checks (see morning notes).
+                    label: const Text('I noticed you…'), // i18n-ignore
                     selected: !_thankful,
                     onSelected: withSelectionHaptic((_) => setState(() => _thankful = false)),
                   ),
                   ChoiceChip(
-                    label: const Text('Thankful for you because…'),
+                    label: const Text('Thankful for you because…'), // i18n-ignore
                     selected: _thankful,
                     onSelected: withSelectionHaptic((_) => setState(() => _thankful = true)),
                   ),
@@ -142,17 +147,19 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
               textInputAction: TextInputAction.done,
               onChanged: (_) => setState(() {}),
               // Read out with the fixed frame (final review M-8).
-              label: 'What you noticed',
-              semanticsLabel: 'What you noticed',
+              label: l.appreciation_whatYouNoticed,
+              semanticsLabel: l.appreciation_whatYouNoticed,
+              // The fixed English frame the server checks, and examples that
+              // read on from it, so they stay English (see morning notes).
               prefixText:
-                  _thankful ? 'Thankful for you because ' : 'I noticed you ',
+                  _thankful ? 'Thankful for you because ' : 'I noticed you ', // i18n-ignore
               hintText:
                   _thankful
-                      ? 'you made the morning easy'
-                      : "remembered Mum's appointment",
+                      ? 'you made the morning easy' // i18n-ignore
+                      : "remembered Mum's appointment", // i18n-ignore
               helperText:
                   _controller.text.trim().isNotEmpty && preview == null
-                      ? 'A little shorter, please.'
+                      ? l.appreciation_tooLong
                       : null,
             ),
             if (preview != null) ...[
@@ -162,7 +169,7 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
             Gap(Spacing.md.h),
             FilledButton(
               onPressed: _sending || preview == null ? null : _send,
-              child: const Text('Send'),
+              child: Text(l.appreciation_send),
             ),
           ],
         ),

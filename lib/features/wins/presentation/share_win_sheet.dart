@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     show partnerNameProvider;
@@ -70,7 +71,9 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
       if (mounted) {
         setState(() => _sending = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't share it. Try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.wins_shareFailed),
+          ),
         );
       }
     }
@@ -78,6 +81,7 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final ready = _title.text.trim().isNotEmpty;
@@ -92,22 +96,23 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
               children: [
                 Icon(Icons.emoji_events_outlined, color: scheme.primary),
                 Gap(Spacing.sm.w),
-                Flexible(child: Text('Share a win', style: text.titleMedium)),
+                Flexible(child: Text(l.wins_shareTitle, style: text.titleMedium)),
               ],
             ),
             Gap(Spacing.xs.h),
             Text(
               // The calendar, and the partner by name (owner 2026-12-16).
-              'It goes on your calendar, and '
-              '${ref.watch(partnerNameProvider).valueOrNull ?? 'your partner'} '
-              'can ask you about it.',
+              l.wins_shareIntro(
+                ref.watch(partnerNameProvider).valueOrNull ??
+                    l.together_yourPartnerLower,
+              ),
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Gap(Spacing.md.h),
             AppTextFormField(
               key: const ValueKey('win-title'),
-              label: 'What happened?',
-              semanticsLabel: 'What happened?',
+              label: l.wins_whatHappened,
+              semanticsLabel: l.wins_whatHappened,
               fitContent: true,
               textInputAction: TextInputAction.done,
               controller: _title,
@@ -117,8 +122,8 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
             ),
             AppTextFormField(
               key: const ValueKey('win-note'),
-              label: 'Anything to add? (optional)',
-              semanticsLabel: 'Anything to add? (optional)',
+              label: l.wins_anythingToAdd,
+              semanticsLabel: l.wins_anythingToAdd,
               keyboardType: TextInputType.multiline,
               textInputAction: TextInputAction.newline,
               controller: _note,
@@ -129,7 +134,7 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
             Gap(Spacing.md.h),
             FilledButton(
               onPressed: _sending || !ready ? null : _share,
-              child: const Text('Share'),
+              child: Text(l.wins_share),
             ),
           ],
         ),

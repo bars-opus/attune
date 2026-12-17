@@ -276,6 +276,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                 extras: w.stories,
                 relationshipId: relationshipId,
                 lead: (i) => dayLead(i.day),
+                today: (i) => i.day.difference(today).inDays == 0,
               ),
             if (shown.isEmpty)
               Padding(

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart'
     show planningChangeSignalProvider;
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -71,7 +72,7 @@ Future<(FakeTogetherGateway, FakeAiGateway)> _open(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: Builder(
                   builder:

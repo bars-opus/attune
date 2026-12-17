@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -7,6 +8,7 @@ import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz_providers;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../data/together_repository.dart';
 import '../../domain/calendar_export.dart';
@@ -56,28 +58,30 @@ enum _Who { both, me, partner }
 /// Which repeats an edit or delete of one occurrence is for.
 enum _Scope { one, all }
 
-const _remindChoices = <int?, String>{
-  null: 'No reminder',
-  0: 'At the time',
-  60: '1 hour before',
-  1440: '1 day before',
+Map<int?, String> _remindChoices(AppLocalizations l) => {
+  null: l.together_remindNone,
+  0: l.together_remindAtTime,
+  60: l.together_remind1Hour,
+  1440: l.together_remind1Day,
 };
 
-const _repeatLabels = {
-  TogetherRepeat.none: 'Does not repeat',
-  TogetherRepeat.daily: 'Every day',
-  TogetherRepeat.weekly: 'Every week',
-  TogetherRepeat.monthly: 'Every month',
-  TogetherRepeat.yearly: 'Every year',
+Map<TogetherRepeat, String> _repeatLabels(AppLocalizations l) => {
+  TogetherRepeat.none: l.together_repeatNone,
+  TogetherRepeat.daily: l.together_repeatDaily,
+  TogetherRepeat.weekly: l.together_everyWeek,
+  TogetherRepeat.monthly: l.together_repeatMonthly,
+  TogetherRepeat.yearly: l.together_repeatYearly,
 };
 
-const _weekdayShort = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/// Short weekday name; 2024-01-01 was a Monday.
+String _weekdayShort(int weekday) =>
+    DateFormat.E().format(DateTime(2024, 1, weekday));
 
-String _errorCopy(String code) => switch (code) {
-  'not_found' => 'This is no longer on your calendar.',
-  'owner_handoff' => 'Ask your partner to take it on instead.',
-  'forbidden' => 'Only the person who made it can change who sees it.',
-  _ => 'Could not save that. Please try again.',
+String _errorCopy(AppLocalizations l, String code) => switch (code) {
+  'not_found' => l.together_errNotFound,
+  'owner_handoff' => l.together_errOwnerHandoff,
+  'forbidden' => l.together_errForbidden,
+  _ => l.together_saveFailed,
 };
 
 class _CoupleEventSheet extends ConsumerStatefulWidget {
@@ -351,6 +355,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
   }
 
   Future<void> _saveNow() async {
+    final l = AppLocalizations.of(context)!;
     final me = ref.read(togetherMeProvider);
     final String? partner;
     final String tz;
@@ -362,7 +367,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       ref.invalidate(togetherPartnerIdProvider);
       ref.invalidate(togetherDeviceTimezoneProvider);
       if (mounted) {
-        context.showErrorSnackbar('Could not save that. Please try again.');
+        context.showErrorSnackbar(l.together_saveFailed);
       }
       return;
     }
@@ -418,7 +423,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
     final occurrence = _editing && _occurrence && !_proposing;
     final problem =
         (occurrence ? draftFor(start: _start, end: _end, oneOff: true) : draft)
-            .validate();
+            .validate(l);
     if (problem != null) {
       context.showErrorSnackbar(problem);
       return;
@@ -427,8 +432,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
     _Scope? scope;
     if (occurrence) {
       scope = await _askScope(
-        'Change this one or all repeats?',
-        'This one is ${MyDateFormat.toDate(widget.item!.date)}.',
+        l.together_scopeChangeTitle,
+        l.together_scopeThisOne(MyDateFormat.toDate(widget.item!.date)),
       );
       if (scope == null || !mounted) return;
     }
@@ -457,7 +462,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
         end: _end == null ? null : _shift(moved.start, from: _start, to: _end!),
         weekdays: {for (final d in _weekdays) (d - 1 + days) % 7 + 1},
       );
-      final seriesProblem = allDraft.validate();
+      final seriesProblem = allDraft.validate(l);
       if (seriesProblem != null) {
         context.showErrorSnackbar(seriesProblem);
         return;
@@ -467,14 +472,14 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
     try {
       final partnerName =
           ref.read(quiz_providers.partnerNameProvider).valueOrNull ??
-          'your partner';
+          l.together_yourPartnerLower;
       if (_proposing) {
         await repo.proposeEvent(widget.relationshipId, draft, [
           for (final t in _times) ProposalTime(start: t.start, end: t.end),
         ]);
         ref.invalidate(togetherNeedsProvider);
         if (!mounted) return;
-        Navigator.of(context).pop('Sent to $partnerName.');
+        Navigator.of(context).pop(l.together_sentTo(partnerName));
         return;
       }
       final String id;
@@ -511,16 +516,19 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       ref.invalidate(togetherRangeProvider);
       ref.invalidate(togetherNeedsProvider);
       if (!mounted) return;
-      final done = _editing ? 'Saved' : 'Added';
-      Navigator.of(
-        context,
-      ).pop(asked ? '$done.' : "$done, but couldn't ask $partnerName.");
+      Navigator.of(context).pop(
+        asked
+            ? (_editing ? l.together_saved : l.together_added)
+            : (_editing
+                ? l.together_savedCouldntAsk(partnerName)
+                : l.together_addedCouldntAsk(partnerName)),
+      );
     } on TogetherException catch (e) {
       if (!mounted) return;
-      context.showErrorSnackbar(_errorCopy(e.code));
+      context.showErrorSnackbar(_errorCopy(l, e.code));
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar('Could not save that. Please try again.');
+      context.showErrorSnackbar(l.together_saveFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -528,7 +536,9 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
 
   /// "This one or all repeats?" for an edit or delete; null when they
   /// changed their mind.
-  Future<_Scope?> _askScope(String title, String body) => showDialog<_Scope>(
+  Future<_Scope?> _askScope(String title, String body) {
+    final l = AppLocalizations.of(context)!;
+    return showDialog<_Scope>(
     context: context,
     builder:
         (c) => AlertDialog(
@@ -537,19 +547,20 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(c).pop(),
-              child: const Text('Cancel'),
+              child: Text(l.together_cancel),
             ),
             TextButton(
               onPressed: () => Navigator.of(c).pop(_Scope.all),
-              child: const Text('All repeats'),
+              child: Text(l.together_allRepeats),
             ),
             TextButton(
               onPressed: () => Navigator.of(c).pop(_Scope.one),
-              child: const Text('This one only'),
+              child: Text(l.together_thisOneOnly),
             ),
           ],
         ),
   );
+  }
 
   /// [base] moved the way [from] became [to]: the same number of days and
   /// the same minutes on the clock, not an absolute duration, so moving
@@ -625,39 +636,41 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
   }
 
   Future<void> _delete() async {
+    final l = AppLocalizations.of(context)!;
     // About the event as saved, not edits still in the form.
     final saved = CoupleEventDraft.fromItem(widget.item!);
     final both = saved.visibility == TogetherVisibility.shared;
     if (_occurrence) {
       final scope = await _askScope(
-        'Delete this one or all repeats?',
-        'This one is ${MyDateFormat.toDate(widget.item!.date)}.'
-            '${both ? ' It will be removed for both of you.' : ''}',
+        l.together_scopeDeleteTitle,
+        both
+            ? l.together_scopeThisOneBoth(
+              MyDateFormat.toDate(widget.item!.date),
+            )
+            : l.together_scopeThisOne(MyDateFormat.toDate(widget.item!.date)),
       );
       if (scope == null || !mounted) return;
       final repo = ref.read(togetherRepositoryProvider);
       await (scope == _Scope.one
           ? _run(
             () => repo.skipOccurrence(widget.item!.id, widget.item!.date),
-            'Deleted this one.',
+            l.together_deletedThisOne,
           )
-          : _run(() => repo.deleteEvent(widget.item!.id), 'Deleted.'));
+          : _run(() => repo.deleteEvent(widget.item!.id), l.together_deleted));
       return;
     }
     final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Delete this from your calendar?',
-      message: both
-                  ? 'It will be removed for both of you.'
-                  : 'It will be deleted.',
-      confirmText: 'Delete',
-      cancelText: 'Cancel',
+      title: l.together_deleteEventTitle,
+      message: both ? l.together_deleteBoth : l.together_deleteOnlyYou,
+      confirmText: l.together_delete,
+      cancelText: l.together_cancel,
     );
     if (ok != true || !mounted) return;
     await _run(
       () => ref.read(togetherRepositoryProvider).deleteEvent(widget.item!.id),
-      'Deleted.',
+      l.together_deleted,
     );
   }
 
@@ -667,13 +680,13 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       () => ref
           .read(togetherRepositoryProvider)
           .skipRitualOccurrence(widget.item!.id),
-      'Skipped this week.',
+      AppLocalizations.of(context)!.together_skippedWeek,
     );
   }
 
   Future<void> _leave() => _run(
     () => ref.read(togetherRepositoryProvider).leaveEvent(widget.item!.id),
-    'You left it.',
+    AppLocalizations.of(context)!.together_youLeft,
   );
 
   Future<void> _run(Future<void> Function() action, String done) async {
@@ -686,10 +699,10 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       Navigator.of(context).pop(done);
     } on TogetherException catch (e) {
       if (!mounted) return;
-      context.showErrorSnackbar(_errorCopy(e.code));
+      context.showErrorSnackbar(_errorCopy(AppLocalizations.of(context)!, e.code));
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar('Could not do that. Please try again.');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.together_actionFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -701,6 +714,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
           : MyDateFormat.join([MyDateFormat.toDate(d), MyDateFormat.toTime(d)]);
 
   Future<void> _fillIn() async {
+    final l = AppLocalizations.of(context)!;
     final text = _describe.text.trim();
     if (text.isEmpty || _reading) return;
     // Subscriptions phase 3: AI fill-in needs Couples.
@@ -725,7 +739,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
         if (d.location != null) _location.text = d.location!;
         if (d.note != null) _note.text = d.note!;
       });
-      context.showSuccessSnackbar('Filled in. Check it, then save.');
+      context.showSuccessSnackbar(l.together_filledIn);
     } on TogetherAiException catch (e) {
       if (!mounted) return;
       if (e.code == 'PREMIUM_REQUIRED') {
@@ -737,16 +751,15 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       }
       context.showErrorSnackbar(switch (e.code) {
         'CONSENT_REQUIRED' ||
-        'FEATURE_DISABLED' => "AI help isn't available for you two right now.",
-        'RATE_LIMITED' =>
-          "You've used today's AI help. Try again in ${((e.retryAfterSeconds ?? 3600) / 3600).ceil()} hours.",
-        _ => "Couldn't read that. Try again, or fill it in yourself.",
+        'FEATURE_DISABLED' => l.together_aiOff,
+        'RATE_LIMITED' => l.together_aiRateLimitedHours(
+          ((e.retryAfterSeconds ?? 3600) / 3600).ceil(),
+        ),
+        _ => l.together_aiReadFailed,
       });
     } catch (_) {
       if (mounted) {
-        context.showErrorSnackbar(
-          "Couldn't read that. Try again, or fill it in yourself.",
-        );
+        context.showErrorSnackbar(l.together_aiReadFailed);
       }
     } finally {
       if (mounted) setState(() => _reading = false);
@@ -755,6 +768,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final me = ref.watch(togetherMeProvider);
     final aiAsync = ref.watch(
@@ -779,7 +793,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       });
     }
     final partnerName =
-        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ?? 'Partner';
+        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
+        l.together_partnerFallback;
     final coupleName = coupleLabel(
       ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull,
     );
@@ -827,9 +842,9 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
             // Stays put while the cards scroll. Not "event" (owner
             // 2026-12-08): Planning has an Events category of its own.
             BottomSheetHeader(
-              title: _editing ? 'Edit' : 'Add to the calendar',
+              title: _editing ? l.together_edit : l.together_addToCalendar,
               icon: Icons.event_rounded,
-              actionLabel: 'Save',
+              actionLabel: l.together_save,
               onPressed: _busy ? null : _save,
             ),
             Expanded(
@@ -847,14 +862,13 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                     if (aiOn)
                       FormSectionCard(
                         headingBelow: true,
-                        title: 'Describe it',
-                        hint:
-                            'Type it the way you\'d say it, then tap Fill in and check what it filled.',
+                        title: l.together_describeIt,
+                        hint: l.together_describeHint,
                         children: [
                           AppTextFormField(
                             controller: _describe,
-                            label: 'Describe it',
-                            hintText: 'e.g. dinner with Kofi Sat 7pm',
+                            label: l.together_describeIt,
+                            hintText: l.together_describePlaceholder,
                             maxLength: 300,
                           ),
                           // Full-width field above, the action under it: at
@@ -879,12 +893,12 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                                         Icons.auto_awesome_rounded,
                                         size: 18,
                                       ),
-                                      label: const Row(
+                                      label: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Text('Fill in'),
-                                          SizedBox(width: Spacing.xs),
-                                          PlusMark(feature: 'Fill in'),
+                                          Text(l.together_fillIn),
+                                          const SizedBox(width: Spacing.xs),
+                                          PlusMark(feature: l.together_fillIn),
                                         ],
                                       ),
                                     ),
@@ -893,33 +907,33 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                       ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'What',
-                      hint: 'Give it a name you\'ll both recognise, and a place if it has one.',
+                      title: l.together_what,
+                      hint: l.together_whatHint,
                       children: [
                         AppTextFormField(
                           controller: _title,
-                          label: 'Title',
-                          hintText: 'Dinner, a trip, the dentist…',
+                          label: l.together_titleLabel,
+                          hintText: l.together_titlePlaceholder,
                           autofocus: !_editing,
                           textCapitalization: TextCapitalization.sentences,
                         ),
                         AppTextFormField(
                           controller: _location,
-                          label: 'Where (optional)',
+                          label: l.together_whereOptional,
                           maxLength: 120,
                         ),
                       ],
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'When',
+                      title: l.together_whenHeading,
                       hint:
                           _proposing
-                              ? 'You\'ll offer the times below for $partnerName to choose from.'
-                              : 'Set when it starts. Turn on All day for a trip or a day off.',
+                              ? l.together_whenProposeHint(partnerName)
+                              : l.together_whenHintDefault,
                       children: [
                         InfoRowWidget(
-                          title: 'All day',
+                          title: l.together_allDay,
                           subtitle: '',
                           icon: Icons.wb_sunny_outlined,
                           iconColor: rowIconColor,
@@ -951,7 +965,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                         if (!_proposing) ...[
                           InfoRowWidget(
                             title: _format(_start),
-                            subtitle: 'Starts',
+                            subtitle: l.together_starts,
                             icon: Icons.schedule_rounded,
                             iconColor: rowIconColor,
                             padding: rowPadding,
@@ -961,8 +975,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                             onTap: () => _pick(end: false),
                           ),
                           InfoRowWidget(
-                            title: _end == null ? 'Add an end' : _format(_end!),
-                            subtitle: 'Ends',
+                            title: _end == null ? l.together_addEnd : _format(_end!),
+                            subtitle: l.together_ends,
                             icon: Icons.schedule_outlined,
                             iconColor: rowIconColor,
                             padding: rowPadding,
@@ -973,8 +987,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                           ),
                         ],
                         InfoRowWidget(
-                          title: _repeatLabels[_repeat]!,
-                          subtitle: 'Repeats',
+                          title: _repeatLabels(l)[_repeat]!,
+                          subtitle: l.together_repeats,
                           icon: Icons.repeat_rounded,
                           iconColor: rowIconColor,
                           padding: rowPadding,
@@ -986,8 +1000,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                                   ? null
                                   : () async {
                                     final r = await _choose(
-                                      'Repeats',
-                                      _repeatLabels,
+                                      l.together_repeats,
+                                      _repeatLabels(l),
                                     );
                                     if (r != null) {
                                       setState(() {
@@ -1009,7 +1023,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                               children: [
                                 for (var d = 1; d <= 7; d++)
                                   FilterChip(
-                                    label: Text(_weekdayShort[d - 1]),
+                                    label: Text(_weekdayShort(d)),
                                     selected: _weekdays.contains(d),
                                     // The last day stays: a weekly repeat
                                     // needs one.
@@ -1029,13 +1043,13 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'Who it’s for',
+                      title: l.together_whoFor,
                       hint:
                           widget.item == null && shared && _who != _Who.me
-                              ? 'Choose who it\'s for. Not sure of the time? Ask $partnerName to pick from up to three.'
-                              : 'Choose who it\'s for.',
+                              ? l.together_whoForHintAsk(partnerName)
+                              : l.together_whoForHint,
                       children: [
-                        label('Who it’s for'),
+                        label(l.together_whoFor),
                         SegmentedButton<_Who>(
                           showSelectedIcon: false,
                           segments: [
@@ -1049,9 +1063,9 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            const ButtonSegment(
+                            ButtonSegment(
                               value: _Who.me,
-                              label: Text('Me'),
+                              label: Text(l.together_me),
                             ),
                             ButtonSegment(
                               value: _Who.partner,
@@ -1067,9 +1081,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                         if (shared && _who == _Who.me && !_proposing) ...[
                           const Gap(Spacing.sm),
                           InfoRowWidget(
-                            title: 'A big day for me',
-                            subtitle:
-                                '$partnerName will be reminded to wish you luck',
+                            title: l.together_bigDayForMe,
+                            subtitle: l.together_bigDayForMeHint(partnerName),
                             icon: Icons.star_outline_rounded,
                             iconColor: rowIconColor,
                             padding: rowPadding,
@@ -1088,8 +1101,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                             _who != _Who.me) ...[
                           const Gap(Spacing.sm),
                           InfoRowWidget(
-                            title: 'Ask $partnerName to pick',
-                            subtitle: 'Offer up to three times',
+                            title: l.together_askToPick(partnerName),
+                            subtitle: l.together_askToPickHint,
                             icon: Icons.how_to_vote_outlined,
                             iconColor: rowIconColor,
                             padding: rowPadding,
@@ -1112,7 +1125,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                             for (var i = 0; i < _times.length; i++)
                               InfoRowWidget(
                                 title: _format(_times[i].start),
-                                subtitle: 'Option ${i + 1}',
+                                subtitle: l.together_option(i + 1),
                                 icon: Icons.schedule_rounded,
                                 iconColor: rowIconColor,
                                 padding: rowPadding,
@@ -1123,7 +1136,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                               ),
                             if (_times.length < 3)
                               InfoRowWidget(
-                                title: 'Add another time',
+                                title: l.together_addAnotherTime,
                                 subtitle: '',
                                 icon: Icons.add_rounded,
                                 iconColor: rowIconColor,
@@ -1153,27 +1166,27 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'Who can see it',
+                      title: l.together_whoCanSee,
                       hint:
                           shared
-                              ? 'Busy only shows $partnerName you\'re busy, without the details. Whoever holds it makes sure it happens.'
-                              : 'Busy only shows $partnerName you\'re busy, without the details. Just me keeps it to yourself.',
+                              ? l.together_whoCanSeeHintShared(partnerName)
+                              : l.together_whoCanSeeHintPrivate(partnerName),
                       children: [
-                        label('Who can see it'),
+                        label(l.together_whoCanSee),
                         SegmentedButton<TogetherVisibility>(
                           showSelectedIcon: false,
-                          segments: const [
+                          segments: [
                             ButtonSegment(
                               value: TogetherVisibility.shared,
-                              label: Text('Both'),
+                              label: Text(l.together_visBoth),
                             ),
                             ButtonSegment(
                               value: TogetherVisibility.busyOnly,
-                              label: Text('Busy only'),
+                              label: Text(l.together_visBusyOnly),
                             ),
                             ButtonSegment(
                               value: TogetherVisibility.private,
-                              label: Text('Just me'),
+                              label: Text(l.together_visJustMe),
                             ),
                           ],
                           selected: {_visibility},
@@ -1183,18 +1196,18 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                                   : null,
                         ),
                         if (shared) ...[
-                          label("Who's holding it"),
+                          label(l.together_whoHolding),
                           SegmentedButton<String>(
                             key: const Key('owner-picker'),
                             showSelectedIcon: false,
                             segments: [
-                              const ButtonSegment(
+                              ButtonSegment(
                                 value: 'nobody',
-                                label: Text('Nobody'),
+                                label: Text(l.together_holderNobody),
                               ),
-                              const ButtonSegment(
+                              ButtonSegment(
                                 value: 'me',
-                                label: Text('Me'),
+                                label: Text(l.together_me),
                               ),
                               ButtonSegment(
                                 value: 'partner',
@@ -1210,12 +1223,14 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'Remind',
-                      hint: 'Get a notification before it starts.',
+                      title: l.together_remindHeading,
+                      hint: l.together_remindHint,
                       children: [
                         InfoRowWidget(
-                          title: _remindChoices[_remind] ?? 'No reminder',
-                          subtitle: 'Remind',
+                          title:
+                              _remindChoices(l)[_remind] ??
+                              l.together_remindNone,
+                          subtitle: l.together_remindHeading,
                           icon: Icons.notifications_none_rounded,
                           iconColor: rowIconColor,
                           padding: rowPadding,
@@ -1223,8 +1238,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                           showDivider: true,
                           disableTrailing: true,
                           onTap: () async {
-                            final picked = await _choose('Remind', {
-                              for (final e in _remindChoices.entries)
+                            final picked = await _choose(l.together_remindHeading, {
+                              for (final e in _remindChoices(l).entries)
                                 (e.key ?? -1): e.value,
                             });
                             if (picked != null) {
@@ -1238,12 +1253,12 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                     ),
                     FormSectionCard(
                       headingBelow: true,
-                      title: 'Note',
-                      hint: 'Add anything that helps, like what to bring.',
+                      title: l.together_noteHeading,
+                      hint: l.together_noteHint,
                       children: [
                         AppTextFormField(
                           controller: _note,
-                          label: 'Note (optional)',
+                          label: l.together_noteOptional,
                           maxLines: 3,
                           maxLength: 500,
                         ),
@@ -1252,12 +1267,12 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                     if (hasActions)
                       FormSectionCard(
                         headingBelow: true,
-                        title: 'More',
+                        title: l.together_more,
                         children: [
                           if (canLeave)
                             InfoRowWidget(
-                              title: 'I can’t make it',
-                              subtitle: 'Takes you off it',
+                              title: l.together_cantMakeIt,
+                              subtitle: l.together_cantMakeItHint,
                               icon: Icons.logout_rounded,
                               iconColor: rowIconColor,
                               padding: rowPadding,
@@ -1268,11 +1283,11 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                             ),
                           if (export != null)
                             InfoRowWidget(
-                              title: 'Save to my phone’s calendar',
+                              title: l.together_saveToPhone,
                               subtitle:
                                   export.onlyThisTime
-                                      ? 'This time only: your calendar can’t repeat it the same way'
-                                      : 'Opens your calendar app, ready to save',
+                                      ? l.together_saveToPhoneOnlyThis
+                                      : l.together_saveToPhoneHint,
                               icon: Icons.event_available_rounded,
                               iconColor: rowIconColor,
                               padding: rowPadding,
@@ -1287,7 +1302,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                                 } catch (_) {
                                   if (context.mounted) {
                                     context.showErrorSnackbar(
-                                      'Your calendar app could not be opened.',
+                                      l.together_calendarAppFailed,
                                     );
                                   }
                                 }
@@ -1295,8 +1310,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                             ),
                           if (memorable)
                             InfoRowWidget(
-                              title: 'Add a memory',
-                              subtitle: 'A line about how it went',
+                              title: l.together_addMemory,
+                              subtitle: l.together_addMemoryHint,
                               icon: Icons.edit_note_rounded,
                               iconColor: rowIconColor,
                               padding: rowPadding,
@@ -1319,9 +1334,8 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                             ),
                           if (ritualWeek)
                             InfoRowWidget(
-                              title: 'Skip this week',
-                              subtitle:
-                                  'No problem — it’ll be back the week after',
+                              title: l.together_skipWeek,
+                              subtitle: l.together_skipSubtitle,
                               icon: Icons.redo_rounded,
                               iconColor: rowIconColor,
                               padding: rowPadding,
@@ -1338,7 +1352,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                       // the reminder sheet).
                       AppButton(
                         key: const ValueKey('event-delete'),
-                        label: 'Delete',
+                        label: l.together_delete,
                         variant: ButtonVariant.outline,
                         prefixIcon: Icons.delete_outline_rounded,
                         prefixIconColor: colorScheme.error,

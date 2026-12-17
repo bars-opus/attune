@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -64,13 +65,18 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
       if (off) {
         ref.invalidate(togetherAiAvailableProvider(widget.relationshipId));
       }
+      final l = AppLocalizations.of(context)!;
       context.showErrorSnackbar(switch (e.code) {
-        _ when off => "AI help isn't available for you two right now.",
-        'RATE_LIMITED' => "You've used today's AI help. Try again later.",
-        _ => "Couldn't get ideas just now. Try again.",
+        _ when off => l.together_aiOff,
+        'RATE_LIMITED' => l.together_aiRateLimited,
+        _ => l.together_aiIdeasFailed,
       });
     } catch (_) {
-      if (mounted) context.showErrorSnackbar("Couldn't get ideas just now.");
+      if (mounted) {
+        context.showErrorSnackbar(
+          AppLocalizations.of(context)!.together_aiIdeasFailedShort,
+        );
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -91,6 +97,7 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final w = widget.window;
     final ai =
         ref
@@ -106,21 +113,26 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
       body: ListView(
         children: [
           BottomSheetHeader(
-            title:
-                'Both free ${DateFormat.MMMEd().format(w.start)}, '
-                '${DateFormat.jm().format(w.start)}–${DateFormat.jm().format(w.end)}',
+            title: l.together_freeSheetTitle(
+              DateFormat.MMMEd().format(w.start),
+              '${DateFormat.jm().format(w.start)}–${DateFormat.jm().format(w.end)}',
+            ),
           ),
           if (w.partnerDiffers)
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
               child: Text(
-                "That's ${w.partnerFrom}–${w.partnerTo} for ${widget.partnerName}",
+                l.together_partnerWindow(
+                  w.partnerFrom,
+                  w.partnerTo,
+                  widget.partnerName,
+                ),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
           InfoRowWidget(
-            title: 'Suggest something for this time',
-            subtitle: '${widget.partnerName} picks yes or no',
+            title: l.together_freeSuggest,
+            subtitle: l.together_freeSuggestHint(widget.partnerName),
             icon: Icons.event_available_rounded,
             showAvatar: false,
             showDivider: false,
@@ -130,15 +142,15 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
           if (ai && ideas == null) ...[
             AppDivider(),
             InfoRowWidget(
-              title: 'Get 3 ideas',
-              subtitle: 'Suggestions only; nothing is sent until you choose',
+              title: l.together_getIdeas,
+              subtitle: l.together_getIdeasHint,
               icon: Icons.auto_awesome_rounded,
               showAvatar: false,
               showDivider: false,
               // Subscriptions phase 3: the Plus mark, only while locked.
               disableTrailing: !marked,
               trailing:
-                  marked ? const PlusMark(feature: 'Get 3 ideas') : null,
+                  marked ? PlusMark(feature: l.together_getIdeas) : null,
               onTap: _loading ? null : _getIdeas,
             ),
             if (_loading)

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
@@ -28,7 +29,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(
                   body: MomentCard(
                     event: event,
@@ -62,7 +63,7 @@ void main() {
           child: ScreenUtilInit(
             designSize: const Size(375, 812),
             builder:
-                (_, __) => MaterialApp(
+                (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                   home: Scaffold(
                     body: MomentCard(event: event, currentUserId: 'ama', currentMonth: DateTime(2026, 10), partnerName: 'Kofi'),
                   ),

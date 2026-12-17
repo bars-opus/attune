@@ -2,6 +2,7 @@
 // truncating to one line; targets stay labelled and at least 44 dp. The
 // games hub's cards are checked in games_hub_test. Reduced motion is
 // honoured (I7).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/core/ui/motion/stagger.dart';
@@ -33,7 +34,7 @@ Future<void> _pump(WidgetTester t, Widget w, {double scale = 2.0}) async {
   await t.pumpWidget(const SizedBox());
   await t.pumpWidget(ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       home: MediaQuery(
         data: MediaQueryData(size: const Size(390, 844), textScaler: TextScaler.linear(scale)),
         child: Scaffold(body: SingleChildScrollView(child: w)),
@@ -84,7 +85,7 @@ void main() {
   });
 
   testWidgets('Stagger renders at rest under reduced motion (I7)', (t) async {
-    await t.pumpWidget(MaterialApp(
+    await t.pumpWidget(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       home: MediaQuery(
         data: const MediaQueryData(disableAnimations: true),
         child: Scaffold(body: Stagger(children: const [Text('a', key: ValueKey('a')), Text('b', key: ValueKey('b'))])),

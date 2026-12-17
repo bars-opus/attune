@@ -1,6 +1,10 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'dart:ui' show Locale;
 import 'package:attune/features/together/domain/together_care.dart';
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 TogetherItem _big({
   String createdBy = 'kofi',
@@ -146,13 +150,13 @@ void main() {
           me: 'ama',
           now: DateTime(2026, 11, 9, 20),
         ).single;
-    expect(careDraft(before), 'Good luck with Interview. You’ve got this!');
+    expect(careDraft(_l, before), 'Good luck with Interview. You’ve got this!');
     final after =
         togetherCareCards(
           [_big()],
           me: 'ama',
           now: DateTime(2026, 11, 10, 12),
         ).single;
-    expect(careDraft(after), 'How did Interview go?');
+    expect(careDraft(_l, after), 'How did Interview go?');
   });
 }

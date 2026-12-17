@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/core/widgets/buttons/app_button.dart';
@@ -14,6 +16,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'together_repository_test.dart' show FakeTogetherGateway;
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 final _ritual = TogetherRitual.fromRow({
   'ritual_id': 'rit-1',
@@ -66,7 +70,7 @@ Future<FakeTogetherGateway> _host(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: Builder(
                   builder:
@@ -126,7 +130,7 @@ void main() {
     await t.pumpAndSettle();
     // Every kind, in the glass menu.
     for (final k in ritualTemplates) {
-      expect(find.text(k.title), findsWidgets);
+      expect(find.text(k.titleOf(_l)), findsWidgets);
     }
     await t.tap(find.text('After-bedtime check-in').last);
     await t.pumpAndSettle();

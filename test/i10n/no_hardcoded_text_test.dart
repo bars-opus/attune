@@ -23,6 +23,7 @@ const doneAreas = <String>[
   'features/data_export',
   'features/quiet_states',
 ];
+const doneAreas = <String>['features/together', 'features/reminders', 'features/appreciation', 'features/wins'];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
 const allowed = <String, List<String>>{};
