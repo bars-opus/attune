@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// One more thing a place can do with a contact, below the shared actions
 /// (Planning's "Send in chat", later phases). [onTap] runs after the sheet
@@ -65,8 +67,23 @@ abstract final class ContactLinks {
 
   /// What a failed launch says, the same wherever a contact is (the sheet,
   /// a Planning row's quick buttons).
-  static const callFailed = 'Calls can\'t be made from this phone.';
-  static const textFailed = 'Texts can\'t be sent from this phone.';
+  static const callFailed = ContactFailure.call;
+  static const textFailed = ContactFailure.text;
+}
+
+/// Which launch failed; the snackbar words come from the language files.
+enum ContactFailure {
+  call,
+  text,
+  whatsApp,
+  email;
+
+  String message(AppLocalizations l) => switch (this) {
+    ContactFailure.call => l.core_contactCallFailed,
+    ContactFailure.text => l.core_contactTextFailed,
+    ContactFailure.whatsApp => l.core_contactWhatsAppFailed,
+    ContactFailure.email => l.core_contactEmailFailed,
+  };
 }
 
 /// Opens [uri] (a call, a text, WhatsApp, an email) in the app that takes
@@ -75,7 +92,7 @@ abstract final class ContactLinks {
 Future<void> openContactLink(
   BuildContext context,
   Uri uri,
-  String failure,
+  ContactFailure failure,
 ) async {
   var opened = false;
   try {
@@ -83,7 +100,9 @@ Future<void> openContactLink(
   } catch (_) {
     opened = false;
   }
-  if (!opened && context.mounted) _say(context, failure);
+  if (!opened && context.mounted) {
+    _say(context, failure.message(l10nOf(context)));
+  }
 }
 
 /// Opens what can be done with [card] (Contacts design 2026-12-11): call,
@@ -129,7 +148,7 @@ class ContactActionsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const BottomSheetHeader(title: 'Contact', close: true),
+        BottomSheetHeader(title: l10nOf(context).core_contactSheetTitle, close: true),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.xl),
@@ -172,7 +191,7 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-call-$i'),
                       icon: Icons.call_outlined,
-                      tooltip: 'Call ${card.phones[i]}',
+                      tooltip: l10nOf(context).core_contactCallTooltip(card.phones[i]),
                       onPressed:
                           () => _open(
                             context,
@@ -183,7 +202,7 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-text-$i'),
                       icon: Icons.sms_outlined,
-                      tooltip: 'Send a text to ${card.phones[i]}',
+                      tooltip: l10nOf(context).core_contactTextTooltip(card.phones[i]),
                       onPressed:
                           () => _open(
                             context,
@@ -196,23 +215,23 @@ class ContactActionsView extends StatelessWidget {
                       _RowAction(
                         key: ValueKey('contact-whatsapp-$i'),
                         icon: Icons.chat_outlined,
-                        tooltip: 'Message ${card.phones[i]} on WhatsApp',
+                        tooltip: l10nOf(context).core_contactWhatsAppTooltip(card.phones[i]),
                         onPressed:
                             () => _open(
                               context,
                               wa,
-                              'WhatsApp couldn\'t be opened.',
+                              ContactFailure.whatsApp,
                             ),
                       ),
                     _RowAction(
                       key: ValueKey('contact-copy-phone-$i'),
                       icon: Icons.copy_rounded,
-                      tooltip: 'Copy ${card.phones[i]}',
+                      tooltip: l10nOf(context).core_contactCopyTooltip(card.phones[i]),
                       onPressed:
                           () => _copy(
                             context,
                             card.phones[i],
-                            'The number is copied.',
+                            l10nOf(context).core_contactNumberCopied,
                           ),
                     ),
                   ],
@@ -226,23 +245,23 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-send-email-$i'),
                       icon: Icons.send_outlined,
-                      tooltip: 'Email ${card.emails[i]}',
+                      tooltip: l10nOf(context).core_contactEmailTooltip(card.emails[i]),
                       onPressed:
                           () => _open(
                             context,
                             ContactLinks.email(card.emails[i]),
-                            'No email app could be opened.',
+                            ContactFailure.email,
                           ),
                     ),
                     _RowAction(
                       key: ValueKey('contact-copy-email-$i'),
                       icon: Icons.copy_rounded,
-                      tooltip: 'Copy ${card.emails[i]}',
+                      tooltip: l10nOf(context).core_contactCopyTooltip(card.emails[i]),
                       onPressed:
                           () => _copy(
                             context,
                             card.emails[i],
-                            'The email address is copied.',
+                            l10nOf(context).core_contactEmailCopied,
                           ),
                     ),
                   ],
@@ -250,7 +269,7 @@ class ContactActionsView extends StatelessWidget {
               _ActionRow(
                 key: const ValueKey('contact-save'),
                 icon: Icons.person_add_alt_outlined,
-                label: 'Save to my contacts',
+                label: l10nOf(context).core_contactSaveToPhone,
                 onTap: () => saveContactToPhone(context, card),
               ),
               for (final extra in extraActions)
@@ -267,7 +286,11 @@ class ContactActionsView extends StatelessWidget {
     );
   }
 
-  static Future<void> _open(BuildContext context, Uri uri, String failure) =>
+  static Future<void> _open(
+    BuildContext context,
+    Uri uri,
+    ContactFailure failure,
+  ) =>
       openContactLink(context, uri, failure);
 
   static Future<void> _copy(
@@ -306,7 +329,7 @@ Future<void> saveContactToPhone(BuildContext context, ContactCard card) async {
     );
   } catch (_) {
     if (context.mounted) {
-      _say(context, 'The contact couldn\'t be prepared to save. Try again.');
+      _say(context, l10nOf(context).core_contactSaveFailed);
     }
   }
 }

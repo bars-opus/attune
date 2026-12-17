@@ -1,5 +1,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// A small fact as a soft, fully rounded pill (owner 2026-12-06, after the
 /// "Coffee catch up" reference): the card colour on the page, no hard
@@ -15,7 +17,7 @@ class InfoPill extends StatelessWidget {
     this.leading,
     this.error = false,
     this.onDismiss,
-    this.dismissTooltip = 'Dismiss',
+    this.dismissTooltip,
     this.onTap,
     this.tapHint,
   });
@@ -27,7 +29,7 @@ class InfoPill extends StatelessWidget {
   final Widget? leading;
   final bool error;
   final VoidCallback? onDismiss;
-  final String dismissTooltip;
+  final String? dismissTooltip;
   final VoidCallback? onTap;
   final String? tapHint;
 
@@ -53,7 +55,7 @@ class InfoPill extends StatelessWidget {
         ),
         if (onDismiss != null)
           IconButton(
-            tooltip: dismissTooltip,
+            tooltip: dismissTooltip ?? l10nOf(context).core_dismiss,
             onPressed: onDismiss,
             visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,

@@ -10,6 +10,8 @@ import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// Opens the contact form (Contacts design 2026-12-11): a name, a role,
 /// up to three phone numbers and two email addresses. Empty for a contact
@@ -23,8 +25,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 Future<ContactCard?> showContactFormSheet(
   BuildContext context, {
   ContactCard? initial,
-  String title = 'Add a contact',
-  String saveLabel = 'Save',
+  String? title,
+  String? saveLabel,
   bool offerPicker = true,
 }) {
   return BottomSheetUtils.showDocumentationBottomSheet<ContactCard>(
@@ -45,14 +47,14 @@ class ContactFormSheet extends ConsumerStatefulWidget {
   const ContactFormSheet({
     super.key,
     this.initial,
-    this.title = 'Add a contact',
-    this.saveLabel = 'Save',
+    this.title,
+    this.saveLabel,
     this.offerPicker = true,
   });
 
   final ContactCard? initial;
-  final String title;
-  final String saveLabel;
+  final String? title;
+  final String? saveLabel;
   final bool offerPicker;
 
   @override
@@ -172,23 +174,24 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final card = _card;
     final valid = card.isValid;
     final nameError =
         _nameTouched || _name.text.isNotEmpty
-            ? ContactCard.nameProblem(_name.text)
+            ? ContactCard.nameProblem(_name.text, l)
             : null;
-    final roleError = ContactCard.roleProblem(_role.text);
+    final roleError = ContactCard.roleProblem(_role.text, l);
     final hasReach = card.phones.isNotEmpty || card.emails.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         BottomSheetHeader(
-          title: widget.title,
-          actionLabel: widget.saveLabel,
+          title: widget.title ?? l.core_contactFormAddTitle,
+          actionLabel: widget.saveLabel ?? l.commonSave,
           actionEnabled: valid,
           onPressed: _save,
         ),
@@ -212,14 +215,14 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Choose from my contacts',
+                                l.core_contactFormPick,
                                 style: theme.textTheme.bodyLarge?.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Attune only sees the one person you pick, and you can change anything before you save.',
+                                l.core_contactFormPickNote,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),
@@ -243,9 +246,8 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                   ),
                 FormSectionCard(
                   headingBelow: true,
-                  title: 'Who',
-                  hint:
-                      'Add the name you know them by, and what they do for you if that helps.',
+                  title: l.core_contactFormWhoTitle,
+                  hint: l.core_contactFormWhoHint,
                   children: [
                     Focus(
                       onFocusChange: (has) {
@@ -256,8 +258,8 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                       child: AppTextFormField(
                         key: const ValueKey('contact-form-name'),
                         controller: _name,
-                        label: 'Name',
-                        hintText: 'Kofi Mensah',
+                        label: l.core_contactFormNameLabel,
+                        hintText: l.core_contactFormNameExample,
                         maxLength: ContactCard.maxNameLength,
                         textCapitalization: TextCapitalization.words,
                         autofillHints: const [AutofillHints.name],
@@ -267,8 +269,8 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                     AppTextFormField(
                       key: const ValueKey('contact-form-role'),
                       controller: _role,
-                      label: 'What they do (optional)',
-                      hintText: 'Caterer, babysitter, the hotel…',
+                      label: l.core_contactFormRoleLabel,
+                      hintText: l.core_contactFormRoleExample,
                       maxLength: ContactCard.maxRoleLength,
                       textCapitalization: TextCapitalization.sentences,
                       errorText: roleError,
@@ -277,11 +279,11 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                 ),
                 FormSectionCard(
                   headingBelow: true,
-                  title: 'Phone numbers',
+                  title: l.core_contactFormPhonesTitle,
                   hint:
                       hasReach
-                          ? 'Add up to ${ContactCard.maxPhones} numbers, with the country code if they are abroad.'
-                          : 'Add at least one phone number or one email address so you can reach them.',
+                          ? l.core_contactFormPhonesHint(ContactCard.maxPhones)
+                          : l.core_contactFormReachHint,
                   children: [
                     for (var i = 0; i < _phones.length; i++)
                       _row(
@@ -290,9 +292,9 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                           controller: _phones[i],
                           label:
                               _phones.length == 1
-                                  ? 'Phone number'
-                                  : 'Phone number ${i + 1}',
-                          hintText: '+233 24 123 4567',
+                                  ? l.core_contactFormPhoneLabel
+                                  : l.core_contactFormPhoneLabelN(i + 1),
+                          hintText: '+233 24 123 4567', // i18n-ignore
                           keyboardType: TextInputType.phone,
                           inputFormatters: [_phoneFormatter],
                           maxLength: ContactCard.maxPhoneLength,
@@ -302,10 +304,11 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                                   ? null
                                   : ContactCard.phoneProblem(
                                     _phones[i].text.trim(),
+                                    l,
                                   ),
                         ),
                         rowKey: ObjectKey(_phones[i]),
-                        removeLabel: 'Remove this phone number',
+                        removeLabel: l.core_contactFormRemovePhone,
                         removeKey: ValueKey('contact-form-remove-phone-$i'),
                         onRemove:
                             _phones.length > 1 ||
@@ -316,15 +319,15 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                     if (_phones.length < ContactCard.maxPhones)
                       _addButton(
                         key: const ValueKey('contact-form-add-phone'),
-                        label: 'Add another number',
+                        label: l.core_contactFormAddPhone,
                         onPressed: () => _add(_phones),
                       ),
                   ],
                 ),
                 FormSectionCard(
                   headingBelow: true,
-                  title: 'Email addresses',
-                  hint: 'Add up to ${ContactCard.maxEmails} email addresses.',
+                  title: l.core_contactFormEmailsTitle,
+                  hint: l.core_contactFormEmailsHint(ContactCard.maxEmails),
                   children: [
                     for (var i = 0; i < _emails.length; i++)
                       _row(
@@ -333,9 +336,9 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                           controller: _emails[i],
                           label:
                               _emails.length == 1
-                                  ? 'Email address'
-                                  : 'Email address ${i + 1}',
-                          hintText: 'kofi@example.com',
+                                  ? l.core_contactFormEmailLabel
+                                  : l.core_contactFormEmailLabelN(i + 1),
+                          hintText: 'kofi@example.com', // i18n-ignore
                           keyboardType: TextInputType.emailAddress,
                           maxLength: ContactCard.maxEmailLength,
                           autocorrect: false,
@@ -346,10 +349,11 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                                   ? null
                                   : ContactCard.emailProblem(
                                     _emails[i].text.trim(),
+                                    l,
                                   ),
                         ),
                         rowKey: ObjectKey(_emails[i]),
-                        removeLabel: 'Remove this email address',
+                        removeLabel: l.core_contactFormRemoveEmail,
                         removeKey: ValueKey('contact-form-remove-email-$i'),
                         onRemove:
                             _emails.length > 1 ||
@@ -360,7 +364,7 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
                     if (_emails.length < ContactCard.maxEmails)
                       _addButton(
                         key: const ValueKey('contact-form-add-email'),
-                        label: 'Add another email address',
+                        label: l.core_contactFormAddEmail,
                         onPressed: () => _add(_emails),
                       ),
                   ],

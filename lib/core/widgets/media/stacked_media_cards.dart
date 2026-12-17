@@ -1,5 +1,7 @@
 import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// The app's stacked-photos look, shared by chat albums and Planning photo
 /// blocks: the front card swipes between items, up to three tilted cards sit
@@ -204,9 +206,9 @@ class _StackedMediaCardsState extends State<StackedMediaCards>
     final n = widget.itemCount;
     final depth = (n - 1).clamp(1, 3);
     return Semantics(
-      value: '${_frontIndex + 1} of $n',
-      increasedValue: '${_wrap(_frontIndex + 1) + 1} of $n',
-      decreasedValue: '${_wrap(_frontIndex - 1) + 1} of $n',
+      value: l10nOf(context).core_itemPosition(_frontIndex + 1, n),
+      increasedValue: l10nOf(context).core_itemPosition(_wrap(_frontIndex + 1) + 1, n),
+      decreasedValue: l10nOf(context).core_itemPosition(_wrap(_frontIndex - 1) + 1, n),
       onIncrease: () => _settle(-1),
       onDecrease: () => _settle(1),
       child: GestureDetector(

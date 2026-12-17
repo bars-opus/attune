@@ -3,22 +3,24 @@ import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// A note page on its way (owner 2026-12-06): a title, its date line, a few
 /// lines of writing and a block card, where the real page will appear. One
 /// look for both journals' entries (a Planning plan with its flights, goals
 /// or lists; a personal journal entry), never a spinner.
 class NoteEntrySkeleton extends StatelessWidget {
-  const NoteEntrySkeleton({super.key, this.label = 'Loading'});
+  const NoteEntrySkeleton({super.key, this.label});
 
   /// What screen readers hear, once: e.g. "Loading plan".
-  final String label;
+  final String? label;
 
   static const _gap = SizedBox(height: Spacing.sm);
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: label,
+    label: label ?? l10nOf(context).core_loading,
     liveRegion: true,
     child: ExcludeSemantics(
       child: ListView(

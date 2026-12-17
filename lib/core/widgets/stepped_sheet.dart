@@ -29,6 +29,8 @@ import 'package:attune/core/widgets/rolling_titles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// One step of a [SteppedSheet].
 class SheetStep {
@@ -681,7 +683,7 @@ class _SteppedSheetState extends ConsumerState<SteppedSheet>
     const pill = 26.0;
     final total = _steps.length;
     return Semantics(
-      label: 'Step ${_index + 1} of $total',
+      label: l10nOf(context).dating_stepOf(_index + 1, total),
       child: ExcludeSemantics(
         child: SizedBox(
           height: 14,
