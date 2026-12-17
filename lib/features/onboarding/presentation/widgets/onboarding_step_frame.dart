@@ -15,7 +15,19 @@ class OnboardingStepFrame extends StatelessWidget {
     this.icon = Icons.people,
     this.progressValue = 0,
     this.totalSegments = 0,
+    this.trailing,
+    this.subtitleFontSize = 12,
+    this.iconHeroTag,
   });
+
+  /// At the far right of the header row (the quiz's "1/18" count).
+  final Widget? trailing;
+
+  /// The quiz's two-line explanation reads larger than a step subtitle.
+  final double subtitleFontSize;
+
+  /// The header icon flies in from the screen before (a quiz's intro).
+  final Object? iconHeroTag;
 
   final String title;
   final String subtitle;
@@ -40,6 +52,9 @@ class OnboardingStepFrame extends StatelessWidget {
       stepIndex: scope.cardKey,
       accent: scope.accent,
       enableDeck: scope.enableDeck,
+      trailing: trailing,
+      subtitleFontSize: subtitleFontSize,
+      iconHeroTag: iconHeroTag,
       child: child,
     );
   }

@@ -68,8 +68,9 @@ class AttachmentScoringService {
       avoidanceScore,
     );
 
-    // Step 8: Get the display name sent to the server; the screens show the
-    // person's-language name and copy from attachment_copy.dart.
+    // Step 8: Get poetic description and practice bullets
+    final String poeticDescription = _getPoeticDescription(resultType);
+    final List<String> practiceBullets = _getPracticeBullets(resultType);
     final String displayName = _getDisplayName(resultType);
 
     return AttachmentResult(
@@ -77,6 +78,8 @@ class AttachmentScoringService {
       avoidanceScore: avoidanceScore,
       resultType: resultType,
       displayName: displayName,
+      poeticDescription: poeticDescription,
+      practiceBullets: practiceBullets,
       securePercentage: displayPercentages['secure'] ?? 0,
       anxiousPercentage: displayPercentages['anxious'] ?? 0,
       avoidantPercentage: displayPercentages['avoidant'] ?? 0,
@@ -162,16 +165,19 @@ class AttachmentScoringService {
         return 'Avoidant';
       case 'fearful':
         return 'Fearful-avoidant';
+      // A middle-range score is one of the four recognised styles with a
+      // lean, never a blended name (owner 2026-12-17: "Secure-avoidant"
+      // read like a pairing). The saved type keys stay as they are.
       case 'anxious_secure':
-        return 'Anxious-secure';
+        return 'Secure, leaning anxious';
       case 'secure_avoidant':
-        return 'Secure-avoidant';
+        return 'Secure, leaning avoidant';
       case 'anxious_avoidant':
-        return 'Anxious-avoidant';
+        return 'Anxious, leaning fearful-avoidant';
       case 'avoidant_anxious':
-        return 'Avoidant-anxious';
+        return 'Avoidant, leaning fearful-avoidant';
       case 'fearful_secure':
-        return 'Cautiously secure';
+        return 'Between all four styles';
       default:
         return 'Secure';
     }
@@ -191,6 +197,8 @@ class AttachmentScoringService {
       avoidanceScore: avoidanceScore,
       resultType: type,
       displayName: _getDisplayName(type),
+      poeticDescription: _getPoeticDescription(type),
+      practiceBullets: _getPracticeBullets(type),
       securePercentage: percentages['secure'] ?? 0,
       anxiousPercentage: percentages['anxious'] ?? 0,
       avoidantPercentage: percentages['avoidant'] ?? 0,
@@ -199,4 +207,99 @@ class AttachmentScoringService {
   }
 
   static String getDisplayNameFromType(String type) => _getDisplayName(type);
+
+  static String getPoeticDescriptionFromType(String type) =>
+      _getPoeticDescription(type);
+
+  static List<String> getPracticeBulletsFromType(String type) =>
+      _getPracticeBullets(type);
+
+  static String _getPoeticDescription(String type) {
+    switch (type) {
+      case 'secure':
+        return 'You approach relationships from a place of groundedness. You can be close without losing yourself, and give space without fear. You trust that people who care about you will stay — and that trust makes you easy to love.';
+      case 'anxious':
+        return 'You feel everything deeply in relationships — the warmth, the connection, and the uncertainty. Your sensitivity is real and it makes you attentive and caring. In moments of distance, your mind can race toward the worst. That is your nervous system, not the truth of the situation.';
+      case 'avoidant':
+        return 'You value your independence and you have learned to rely on yourself. Closeness can feel complicated — not because you do not care, but because you care in ways that are hard to show. Your self-sufficiency is a strength, and so is learning when to let someone in.';
+      case 'fearful':
+        return 'You want closeness and find it frightening at the same time. This is one of the most human experiences there is — wanting connection while also protecting yourself from it. You are not broken. You are someone who has learned caution, and who can learn trust.';
+      case 'anxious_secure':
+        return 'You are mostly grounded in your relationships but you feel things more intensely than others in moments of uncertainty. Your warmth and attentiveness are genuine strengths. When stress rises, reassurance helps you return to your steady self.';
+      case 'secure_avoidant':
+        return 'You are mostly comfortable in relationships but you guard your independence carefully. You can connect deeply when you choose to and you need space to feel like yourself. Your self-awareness about what you need is one of your greatest relational assets.';
+      case 'anxious_avoidant':
+        return 'You experience both the pull toward connection and the discomfort of closeness. This creates a push-pull dynamic in your relationships that can be exhausting for you. Understanding this pattern is the first step toward something more settled.';
+      case 'avoidant_anxious':
+        return 'You tend to keep distance in relationships but when something threatens the bond you do care about, anxiety surfaces quickly. Your independence is real and so is your capacity for connection — they just need the right conditions to coexist.';
+      case 'fearful_secure':
+        return 'You sit in the middle of the attachment landscape — neither strongly secure nor strongly insecure. You can connect and you have some uncertainty about it. This balance means you are open to growth in either direction.';
+      default:
+        return '';
+    }
+  }
+
+  static List<String> _getPracticeBullets(String type) {
+    switch (type) {
+      case 'secure':
+        return [
+          'You can ask for what you need without excessive worry about the response',
+          'You give your partner space without reading it as rejection',
+          'You repair conflict relatively well because you trust the relationship can survive disagreement',
+        ];
+      case 'anxious':
+        return [
+          'You may check in more than you intend to when things feel uncertain',
+          'Small signals from your partner can carry a lot of weight for you emotionally',
+          'Explicit reassurance helps you — asking for it directly is more effective than hoping it appears',
+        ];
+      case 'avoidant':
+        return [
+          'Deep conversations or emotional intensity can feel draining rather than connecting',
+          'You may withdraw when a partner needs more closeness than feels comfortable',
+          'The best relationships for you have clear space and do not require constant emotional availability',
+        ];
+      case 'fearful':
+        return [
+          'You may find yourself wanting closeness and then pulling away when it arrives',
+          'Trust builds very slowly for you and that is valid — it needs to be earned over time',
+          // Softened to what the research supports (owner 2026-12-17; sources
+          // §5.2, §5.4, §5.5).
+          'A steady, caring relationship and support such as therapy can both help trust grow over time',
+        ];
+      case 'anxious_secure':
+        return [
+          'You are mostly settled but benefit from occasional check-ins where your partner explicitly affirms the connection',
+          'You notice distance more quickly than your partner probably realises',
+          'Your instinct to reach out in uncertainty is healthy — watch that it does not tip into over-reassurance-seeking',
+        ];
+      case 'secure_avoidant':
+        return [
+          'You thrive when relationships have clear boundaries around time and space',
+          'You express care more through actions than words — make sure your partner knows how to read that',
+          'You are more emotionally available than you seem — letting people see that occasionally goes a long way',
+        ];
+      case 'anxious_avoidant':
+        return [
+          'You may find yourself frustrated by wanting more while also feeling overwhelmed when you get it',
+          'Naming this dynamic out loud to a partner can reduce a lot of confusion between you',
+          // Softened (owner 2026-12-17; sources §5.1, §5.4).
+          'Be patient and kind with yourself — patterns like this can ease over time, especially with a partner who responds with care',
+        ];
+      case 'avoidant_anxious':
+        return [
+          'You tend to be fine until something specific triggers concern — then anxiety comes quickly',
+          'Understanding your specific triggers is more useful than addressing avoidance or anxiety in general',
+          'Partners who respect your need for space while being consistent tend to work well for you',
+        ];
+      case 'fearful_secure':
+        return [
+          'You have flexibility in how you relate — use it',
+          'You are not locked into one pattern which means you can move toward security with intentional practice',
+          'Notice what conditions bring out your more secure versus less secure side',
+        ];
+      default:
+        return [];
+    }
+  }
 }

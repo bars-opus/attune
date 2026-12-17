@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<void> _pump(WidgetTester tester, String type) async {
   tester.view.physicalSize = const Size(1170, 2532);
@@ -17,7 +16,7 @@ Future<void> _pump(WidgetTester tester, String type) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
+      child: MaterialApp(
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (_, __) => QuizEntryScreen(quizType: type),
@@ -56,8 +55,10 @@ void main() {
     expect(find.text('Docs'), findsNothing);
     expect(find.text('FAQs'), findsNothing);
     // The button sits under the page, at the bottom.
-    final button = find.widgetWithText(AppButton, 'Start quiz →');
+    // No arrow on the button (owner 2026-12-16).
+    final button = find.widgetWithText(AppButton, 'Start quiz');
     expect(button, findsOneWidget);
+    expect(find.textContaining('→'), findsNothing);
     expect(
       tester.getTopLeft(button).dy,
       greaterThan(tester.getBottomLeft(find.text('Attachment style')).dy),

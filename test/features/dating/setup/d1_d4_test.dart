@@ -187,6 +187,14 @@ Future<void> _answerD2(WidgetTester t) async {
   await t.pump();
 }
 
+/// D1 is the shared feature intro, whose circle breathes until reduce
+/// motion holds it still (owner 2026-12-16): tests that settle on D1 hold it.
+void _still(WidgetTester t) {
+  t.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
 void main() {
   // Owner 2026-11-27: legal links open the website; these tests read the
   // in-app sheet, which is what opens when the website cannot.
@@ -194,10 +202,12 @@ void main() {
   setUp(() => legalPageOpener = (_) async => false);
   tearDown(() => legalPageOpener = realLegalOpener);
 
+  // Owner 2026-12-16: D1 is the shared feature intro (as the journals'):
+  // the brief with what changes by place and time, Docs, FAQs, then setup.
   group('D1', () {
-    testWidgets('eight lines, the open list built and the first drop dated', (
-      t,
-    ) async {
+    testWidgets('the intro: the brief carries the open list, the first drop '
+        'and the data use', (t) async {
+      _still(t);
       await _open(
         t,
         (nav) => DatingHowStep(nav: nav),
@@ -206,135 +216,62 @@ void main() {
           firstDropAt: DateTime.utc(2026, 11, 12, 19),
         ),
       );
-      expect(find.text('How Dating works'), findsOneWidget);
-      expect(
-        find.text('Up to 3 introductions a day, at a time you choose.'),
-        findsOneWidget,
+      expect(find.text('Welcome\nTo Dating'), findsOneWidget);
+      expect(find.text('How Dating works'), findsNothing);
+      final brief = find.textContaining(
+        'Up to 3 introductions a day, at a time you choose.',
       );
+      expect(brief, findsOneWidget);
+      final text = t.widget<Text>(brief).data!;
+      expect(text, contains('Your first introductions can arrive from '));
       expect(
-        find.textContaining('Your first introductions can arrive from '),
-        findsOneWidget,
-      );
-      expect(
-        find.text(
+        text,
+        contains(
           'Dating is open in the United Kingdom and Ghana (Greater Accra and Ashanti).',
         ),
-        findsOneWidget,
       );
       expect(
-        find.text(
+        text,
+        contains(
           'Setting up uses about 15 MB of data, mostly for the video check.',
         ),
-        findsOneWidget,
       );
     });
 
-    testWidgets('Set up Dating, Set up later', (t) async {
+    testWidgets('Docs, FAQs, then Set up Dating opens the first question', (
+      t,
+    ) async {
+      _still(t);
       final r = await _open(t, (nav) => DatingHowStep(nav: nav));
+      await tapInReach(t, find.text('Continue'));
+      await t.pumpAndSettle();
+      expect(find.text('Docs'), findsOneWidget);
+      await tapInReach(t, find.text('Continue'));
+      await t.pumpAndSettle();
+      expect(find.text('FAQs'), findsOneWidget);
       await tapInReach(t, find.text('Set up Dating'));
       await t.pump();
-      await tapInReach(t, find.text('Set up later'));
-      expect(r.steps, ['looking-for', '<me>']);
+      expect(r.steps, ['looking-for']);
     });
 
-    testWidgets('Not ready? switches in one tap, with Undo', (t) async {
+    testWidgets('Skip intro opens the first question', (t) async {
+      _still(t);
       final r = await _open(t, (nav) => DatingHowStep(nav: nav));
-      await tapInReach(t, find.text('Not ready? Use Attune just for me'));
-      await t.pumpAndSettle();
-      expect(r.spec1.count('set_my_path'), 1);
-      expect(find.text("You're on 'Just for me'."), findsOneWidget);
-      // Fix 1 (M-8): the W10 tap helper.
-      await tapInReach(t, find.text('Undo'));
-      await t.pumpAndSettle();
-      expect(r.spec1.count('set_my_path'), 2);
-      // Fix 1 (M-1): undone, D1 stays.
-      await t.pump(const Duration(seconds: 6));
-      await t.pumpAndSettle();
-      expect(r.steps, isEmpty);
-    });
-
-    // Spec 2 W8a round 3 (sweep): the bar sits in the app's own messenger,
-    // so it would ride onto quick exit's decoy; it goes at once, and the
-    // closing never sends the person to Me.
-    testWidgets('the "Just for me" bar goes at once once quick exit or '
-        'sign-out runs', (t) async {
-      addTearDown(DatingSurface.reset);
-      final r = await _open(t, (nav) => DatingHowStep(nav: nav));
-      await tapInReach(t, find.text('Not ready? Use Attune just for me'));
-      await t.pumpAndSettle();
-      expect(find.text("You're on 'Just for me'."), findsOneWidget);
-      await DatingSurface.hide();
+      await tapInReach(t, find.text('Skip intro'));
       await t.pump();
-      expect(
-        find.text("You're on 'Just for me'.", skipOffstage: false),
-        findsNothing,
-      );
-      await t.pumpAndSettle();
-      expect(r.steps, isEmpty);
+      expect(r.steps, ['looking-for']);
     });
 
-    testWidgets('Not ready? without Undo: Me once the snackbar closes, and '
-        'D1 takes no other tap meanwhile (fix 1, M-1)', (t) async {
+    testWidgets('Close is Set up later: back to Me', (t) async {
+      _still(t);
       final r = await _open(t, (nav) => DatingHowStep(nav: nav));
-      await tapInReach(t, find.text('Not ready? Use Attune just for me'));
-      await t.pumpAndSettle();
-      await tapInReach(t, find.text('Set up Dating'));
+      await tapInReach(t, find.byIcon(Icons.close));
       await t.pump();
-      // (The snackbar can cover "Not ready?" at large text: read it.)
-      expect(
-        t
-            .widget<FlowSecondaryButton>(find.byType(FlowSecondaryButton))
-            .onPressed,
-        isNull,
-      );
-      expect(r.steps, isEmpty);
-      expect(r.spec1.count('set_my_path'), 1);
-      await t.pump(const Duration(seconds: 5));
-      await t.pumpAndSettle();
       expect(r.steps, ['<me>']);
     });
 
-    testWidgets('with a screen reader, Undo stays up for 20 s (fix 1, M-1)', (
-      t,
-    ) async {
-      t.platformDispatcher.accessibilityFeaturesTestValue =
-          const FakeAccessibilityFeatures(accessibleNavigation: true);
-      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
-      await _open(t, (nav) => DatingHowStep(nav: nav));
-      await tapInReach(t, find.text('Not ready? Use Attune just for me'));
-      await t.pumpAndSettle();
-      expect(
-        t.widget<SnackBar>(find.byType(SnackBar)).duration,
-        const Duration(seconds: 20),
-      );
-    });
-
-    testWidgets('the snackbar never outlives D1 (fix 1, M-1)', (t) async {
-      final r = await _open(t, (nav) => DatingHowStep(nav: nav));
-      await tapInReach(t, find.text('Not ready? Use Attune just for me'));
-      await t.pumpAndSettle();
-      expect(find.byType(SnackBar), findsOneWidget);
-      r.harness.router.go('/elsewhere');
-      await t.pumpAndSettle();
-      expect(find.byType(DatingHowStep), findsNothing);
-      expect(find.byType(SnackBar), findsNothing);
-    });
-
-    testWidgets('each item is read with its number (fix 1, M-5)', (t) async {
-      final semantics = t.ensureSemantics();
-      await _open(t, (nav) => DatingHowStep(nav: nav));
-      expect(
-        t
-            .getSemantics(
-              find.text('Up to 3 introductions a day, at a time you choose.'),
-            )
-            .label,
-        startsWith('1.'),
-      );
-      semantics.dispose();
-    });
-
     testWidgets('a closed country: §3.10 instead', (t) async {
+      _still(t);
       await _open(
         t,
         (nav) => DatingHowStep(nav: nav),
@@ -346,7 +283,7 @@ void main() {
       );
       // Fix 1 (M-6): §3.10's own page (never animated), not D1's.
       expect(find.text('at /dating/not-open?country=NG'), findsOneWidget);
-      expect(find.text('How Dating works'), findsNothing);
+      expect(find.text('Welcome\nTo Dating'), findsNothing);
     });
   });
 
@@ -1198,6 +1135,7 @@ void main() {
   testWidgets('a step moves on once, however fast the taps (fix 1, M-2)', (
     t,
   ) async {
+    _still(t);
     final s = await pumpDatingShell(
       t,
       initial: DatingPaths.step('how'),
@@ -1208,8 +1146,9 @@ void main() {
         ),
       ],
     );
-    await tapInReach(t, find.text('Set up Dating'));
-    await t.tap(find.text('Set up Dating'));
+    // D1 is the intro now: Skip intro is its quickest way on.
+    await tapInReach(t, find.text('Skip intro'));
+    await t.tap(find.text('Skip intro'));
     await t.pumpAndSettle();
     expect(find.byType(DatingLookingForStep), findsOneWidget);
     s.router.pop();
@@ -1217,7 +1156,7 @@ void main() {
     expect(find.byType(DatingHowStep), findsOneWidget);
     expect(find.byType(DatingLookingForStep), findsNothing);
     // Back on D1, it moves on again.
-    await tapInReach(t, find.text('Set up Dating'));
+    await tapInReach(t, find.text('Skip intro'));
     await t.pumpAndSettle();
     expect(find.byType(DatingLookingForStep), findsOneWidget);
   });
@@ -1227,10 +1166,18 @@ void main() {
   testWidgets('D1-D4 in the dark theme: tokens only, contrast holds', (
     t,
   ) async {
+    _still(t);
     final semantics = t.ensureSemantics();
     final dark = AppTheme.darkTheme;
-    for (final screen in <Widget Function(DatingStepNav)>[
+    // D1 is the shared feature intro (its own neutral background).
+    await _open(
+      t,
       (nav) => DatingHowStep(nav: nav),
+      device: (sim: 'GH', region: null),
+      theme: dark,
+    );
+    await expectFlowGuidelines(t);
+    for (final screen in <Widget Function(DatingStepNav)>[
       (nav) => DatingLookingForStep(nav: nav),
       (nav) => DatingWhereStep(nav: nav),
       (nav) => DatingPrivacyStep(nav: nav),
@@ -1269,6 +1216,7 @@ void main() {
   testWidgets('D1-D4 open at their step paths, behind the Dating lock', (
     t,
   ) async {
+    _still(t);
     final s = await pumpDatingShell(
       t,
       initial: DatingPaths.step('where'),
@@ -1299,6 +1247,7 @@ void main() {
   });
 
   testWidgets('guidelines on every screen', (t) async {
+    _still(t);
     final semantics = t.ensureSemantics();
     for (final screen in <Widget Function(DatingStepNav)>[
       (nav) => DatingHowStep(nav: nav),
@@ -1319,6 +1268,7 @@ void main() {
     ('d4_privacy', (nav) => DatingPrivacyStep(nav: nav)),
   ]) {
     testWidgets('$name goldens', (t) async {
+      _still(t);
       final nav = DatingStepNav(next: (_) {}, back: () {}, toMe: () {});
       await expectFlowGoldens(
         t,

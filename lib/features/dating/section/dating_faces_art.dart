@@ -40,8 +40,8 @@ class DatingFacesArt extends StatefulWidget {
 
   /// Its height on a phone and on iPad; narrower than its shape allows, it
   /// shrinks to the width and keeps its proportions.
-  // Smaller (owner 2026-12-16, later): was 148.
-  static const double maxHeight = 124;
+  // Smaller (owner 2026-12-17): was 124, and 148 before that.
+  static const double maxHeight = 104;
 
   /// The whole entrance (Material's long4, the app's ceiling for one calm
   /// celebration).

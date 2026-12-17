@@ -6,7 +6,7 @@ import 'package:attune/features/onboarding/domain/onboarding_models.dart';
 /// three open questions that follow don't feel like an unexplained detour
 /// after the attachment quiz.
 ///
-/// The copy branches on [mode] the same way AttachmentQuizDocs does: a
+/// The copy branches on [mode]: a
 /// single user answers about themselves and their own history, a couples
 /// user answers about their partner and the relationship.
 class AnchorsDocs implements DocumentationModule {

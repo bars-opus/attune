@@ -254,22 +254,8 @@ async function _computePulseScore(
     return null
   }
 
-  // 3. Attachment quiz completion status
-  const { data: userAProfile } = await supabase
-    .from('psych_profiles')
-    .select('attachment_style')
-    .eq('user_id', relationship.user_a)
-    .maybeSingle()
-
-  const { data: userBProfile } = await supabase
-    .from('psych_profiles')
-    .select('attachment_style')
-    .eq('user_id', relationship.user_b)
-    .maybeSingle()
-
-  // != null: a missing profile row used to read as "completed" (undefined !== null).
-  const bothCompletedAttachment =
-    userAProfile?.attachment_style != null && userBProfile?.attachment_style != null
+  // 3. (removed 2026-12-16) Quiz results are self-facing: whether a
+  // partner took one no longer moves the shared Alignment score.
 
   // 4. Previous WEEK's score for deltas. A forced recompute of the current
   // week must diff against last week, never against its own earlier run
@@ -339,9 +325,6 @@ async function _computePulseScore(
 
   // ALIGNMENT
   let alignment = 50
-  if (bothCompletedAttachment) {
-    alignment = clamp(alignment + 20, 0, 100)
-  }
 
   // Chat adjustments (coverage-ramped). applyChatSignals also carries the
   // Emotional-safety penalties; here only the two shared outputs are used.
@@ -380,7 +363,6 @@ async function _computePulseScore(
   const conflictHealthConfidence = confidenceFrom(conflictHealthPoints, hasChatSignal)
 
   const alignmentPoints =
-    (bothCompletedAttachment ? 3 : 0) +
     (gameSignals.slidingScalePairs >= 4 ? 2 : 0)
   const alignmentConfidence = confidenceFrom(alignmentPoints, hasChatSignal)
 

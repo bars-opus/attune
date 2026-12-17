@@ -24,10 +24,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('A closer look'), findsOneWidget);
-    expect(find.text('Relationship reflection quiz'), findsNothing);
+    expect(find.textContaining('Three short questions'), findsOneWidget);
+    expect(find.textContaining('quiz'), findsNothing);
   });
 
-  testWidgets('tapping Continue on the intro advances to the quiz', (tester) async {
+  // Owner 2026-12-16: Ask 2 is the three anchors; the attachment quiz is
+  // Know yourself's, offered at the end.
+  testWidgets('tapping Continue on the intro opens the anchors, no quiz', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -45,6 +50,7 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Relationship reflection quiz'), findsOneWidget);
+    expect(find.text('Relationship anchors'), findsOneWidget);
+    expect(find.text('Relationship reflection quiz'), findsNothing);
   });
 }

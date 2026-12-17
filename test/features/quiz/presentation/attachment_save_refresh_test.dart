@@ -51,6 +51,8 @@ final _result = AttachmentResult(
   avoidanceScore: 20,
   resultType: 'secure',
   displayName: 'Secure',
+  poeticDescription: 'Steady.',
+  practiceBullets: const [],
   securePercentage: 70,
   anxiousPercentage: 10,
   avoidantPercentage: 10,

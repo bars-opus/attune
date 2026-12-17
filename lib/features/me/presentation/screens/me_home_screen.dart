@@ -1,12 +1,14 @@
+import 'dart:async';
+
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
-import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/presentation/widgets/dating_slot.dart';
 import 'package:attune/features/me/presentation/widgets/first_action_card.dart';
+import 'package:attune/features/me/presentation/widgets/know_yourself_card.dart';
 import 'package:attune/features/me/presentation/widgets/journal_reminder_row.dart';
 import 'package:attune/features/me/presentation/widgets/me_home_skeleton.dart';
 import 'package:attune/features/me/presentation/widgets/more_ways_sheet.dart';
@@ -54,7 +56,13 @@ class MeHomeScreen extends StatelessWidget {
         body: SafeArea(
           // The screen's own shape until Dating's first read lands (owner
           // 2026-12-16), so the page arrives at once, not card by card.
-          child: Consumer(
+          // On a restart the first frame comes from the cache, which never
+          // says Dating (safety), so until the live answer the path is
+          // unknown: the skeleton then too, not the grid at the top (owner
+          // 2026-12-16). Capped, so offline the page still comes.
+          child: _PathWait(
+            waiting: home.server == null,
+            child: Consumer(
             builder: (context, ref, list) =>
                 home.path == AppPath.dating && datingSlotLoading(ref)
                     ? const MeHomeSkeleton()
@@ -71,30 +79,66 @@ class MeHomeScreen extends StatelessWidget {
               const PlanNotesSlot(),
               if (home.path == AppPath.dating) DatingSlot(home: home),
               const FirstActionCard(),
-              // Journal is in the Personal journal card while that shows
-              // (owner 2026-12-15); once it goes, back in the grid, so the
-              // journal is always a tap away.
-              Consumer(
-                builder: (context, ref, _) {
-                  final first = ref.watch(firstActionInputsProvider);
-                  final cardShown =
-                      first.hasNote == false && first.hasQuiz == false;
-                  return YourSpaceSection(
-                    showJournal: !cardShown,
-                    extraRows: [
-                      // W3c: J3, then J4.
-                      const JournalReminderRow(),
-                      MoreWaysRow(home: home),
-                    ],
-                  );
-                },
+              // The quizzes, in their own card (owner 2026-12-17).
+              const KnowYourselfCard(),
+              // Journal is in the Personal journal card and the quizzes in
+              // Know yourself (owner 2026-12-17), so neither is in the
+              // grid; Healing spans its top.
+              YourSpaceSection(
+                showJournal: false,
+                showQuizzes: false,
+                extraRows: [
+                  // W3c: J3, then J4.
+                  const JournalReminderRow(),
+                  MoreWaysRow(home: home),
+                ],
               ),
               const SizedBox(height: Spacing.xxl * 2),
             ],
+          ),
           ),
           ),
         ),
       ),
     );
   }
+}
+
+/// [MeHomeSkeleton] while [waiting], for at most [cap]; then [child].
+class _PathWait extends StatefulWidget {
+  const _PathWait({required this.waiting, required this.child});
+
+  final bool waiting;
+  final Widget child;
+
+  /// Long enough for a slow answer; offline, the page comes after it.
+  static const cap = Duration(seconds: 4);
+
+  @override
+  State<_PathWait> createState() => _PathWaitState();
+}
+
+class _PathWaitState extends State<_PathWait> {
+  Timer? _timer;
+  bool _timedOut = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.waiting) {
+      _timer = Timer(_PathWait.cap, () {
+        if (mounted) setState(() => _timedOut = true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.waiting && !_timedOut ? const MeHomeSkeleton() : widget.child;
 }

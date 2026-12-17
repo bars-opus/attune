@@ -26,6 +26,8 @@ class AppChoiceCard extends StatelessWidget {
     this.leading,
     this.pill = false,
     this.indicator = true,
+    this.trailing,
+    this.helperStyle,
   });
 
   final String label;
@@ -60,6 +62,13 @@ class AppChoiceCard extends StatelessWidget {
   /// 2026-12-16): a tap moves straight on, so there is nothing to show
   /// as chosen. Read as a plain button.
   final bool indicator;
+
+  /// After the words, where the radio would be (e.g. a forward arrow on a
+  /// card that opens something, owner 2026-12-16). Null: none, as before.
+  final Widget? trailing;
+
+  /// The helper line's style; null is the card's own (bodyMedium).
+  final TextStyle? helperStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +150,9 @@ class AppChoiceCard extends StatelessWidget {
                                   centered
                                       ? TextAlign.center
                                       : TextAlign.start,
-                              style: theme.textTheme.bodyMedium?.copyWith(
+                              style: (helperStyle ??
+                                      theme.textTheme.bodyMedium)
+                                  ?.copyWith(
                                 color:
                                     selected
                                         ? ink
@@ -153,6 +164,10 @@ class AppChoiceCard extends StatelessWidget {
                       ),
                       ),
                     ),
+                    if (trailing != null) ...[
+                      const SizedBox(width: Spacing.smMd),
+                      trailing!,
+                    ],
                     if (indicator) const SizedBox(width: Spacing.sm),
                     if (!indicator)
                       const SizedBox.shrink()

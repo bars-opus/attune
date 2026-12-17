@@ -5,8 +5,9 @@ import 'package:attune/features/auth/sign_up/data/sign_up_coordinator.dart'
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// A new account's screens: Welcome, name, birth date, notifications (when
-/// the phone can still be asked, owner 2026-11-28), phone, code, terms.
+/// A new account's screens: Welcome, name, birth date, phone, code, terms,
+/// then notifications (when the phone can still be asked, owner
+/// 2026-11-28; after the terms since 2026-12-16).
 int flowProgressTotal({required bool asksNotifications}) =>
     asksNotifications ? 7 : 6;
 
@@ -16,14 +17,13 @@ const int kFlowProgressWelcome = 1;
 /// A step's place among [flowProgressTotal]; null for the screens outside
 /// the straight way through (account checks, holds, welcome back).
 int? flowProgressStep(SignUpStepId step, {required bool asksNotifications}) {
-  final after = asksNotifications ? 1 : 0;
   return switch (step) {
     SignUpStepId.name => 2,
     SignUpStepId.birthDate => 3,
-    SignUpStepId.notifications => 4,
-    SignUpStepId.phone => 4 + after,
-    SignUpStepId.code => 5 + after,
-    SignUpStepId.consent || SignUpStepId.guestConsent => 6 + after,
+    SignUpStepId.phone => 4,
+    SignUpStepId.code => 5,
+    SignUpStepId.consent || SignUpStepId.guestConsent => 6,
+    SignUpStepId.notifications => 7,
     _ => null,
   };
 }

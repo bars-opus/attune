@@ -1,7 +1,9 @@
-// Owner 2026-11-28 (amending Spec 1 §2.4): after A2, a new account's phone
-// that can still be asked sees why Attune would like to send notifications
-// and what kinds, for the path chosen on Welcome; Continue shows the system
-// dialog, "Not now" moves on without it; either way A3 follows.
+// Owner 2026-11-28 (amending Spec 1 §2.4): a new account's phone that can
+// still be asked sees why Attune would like to send notifications and what
+// kinds, for the path chosen on Welcome; Continue shows the system dialog,
+// "Not now" moves on without it. Owner 2026-12-16: it comes after the terms
+// (the account made), no longer before the number; either way "You're in"
+// follows.
 
 import 'dart:async';
 
@@ -13,7 +15,6 @@ import 'package:attune/features/auth/sign_up/data/sign_up_gateways.dart';
 import 'package:attune/features/auth/sign_up/data/sms_code_listener.dart';
 import 'package:attune/features/auth/sign_up/domain/sign_up_draft.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/sign_up_flow.dart';
-import 'package:attune/features/auth/sign_up/presentation/steps/name_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/notifications_step.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:flutter/material.dart';
@@ -83,6 +84,41 @@ Future<void> _toA2Done(WidgetTester tester, _Ask ask, {AppPath? path}) async {
   await tester.pumpAndSettle();
 }
 
+/// Name, date of birth, number, code: the terms.
+Future<FlowHarness> _toTerms(
+  WidgetTester tester,
+  _Ask ask, {
+  AppPath? path,
+}) async {
+  final h = await pumpFlowScreen(
+    tester,
+    () => SignUpFlow(entry: SignUpEntry.newAccount, path: path),
+    overrides: _deps(ask),
+  );
+  await tester.enterText(find.widgetWithText(TextField, 'Your name'), 'Ama');
+  await tester.pump();
+  await tester.tap(find.text('Continue'));
+  await tester.pumpAndSettle();
+  await useDobFields(tester);
+  await tester.enterText(dobField('Day'), '27');
+  await tester.enterText(dobField('Month'), '3');
+  await tester.enterText(dobField('Year'), '1996');
+  await tester.pump();
+  await tester.tap(find.text('Continue'));
+  await tester.pumpAndSettle();
+  await tester.enterText(phoneField(), '0244123456');
+  await tester.pump();
+  await tester.ensureVisible(find.text('Text me a code').last);
+  await tester.tap(find.text('Text me a code').last);
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextField), '123456');
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pumpAndSettle();
+  expect(find.text('Before you start'), findsOneWidget);
+  return h;
+}
+
 void main() {
   for (final (path, title, kind) in [
     (
@@ -113,55 +149,58 @@ void main() {
     });
   }
 
-  testWidgets('after A2: Continue asks once, then A3; it shows 4/7', (
+  testWidgets('after A2 the number comes next, never this screen', (
     tester,
   ) async {
     final ask = _Ask();
     await _toA2Done(tester, ask, path: AppPath.relationship);
+    expect(find.byType(NotificationsStep), findsNothing);
+    expect(find.text("What's your phone number?"), findsWidgets);
+    // Still counted in a new account's seven, at the end now.
+    expect(find.bySemanticsLabel('Step 4 of 7'), findsOneWidget);
+  });
+
+  testWidgets('after the terms: Continue asks once, then You\'re in; 7/7', (
+    tester,
+  ) async {
+    final ask = _Ask();
+    final h = await _toTerms(tester, ask, path: AppPath.relationship);
+    expect(find.bySemanticsLabel('Step 6 of 7'), findsOneWidget);
+    await tester.tap(find.text('Agree and continue'));
+    await tester.pumpAndSettle();
     expect(find.byType(NotificationsStep), findsOneWidget);
-    expect(
-      find.bySemanticsLabel('Step 4 of 7'),
-      findsOneWidget,
-      reason: 'one more screen in a new account\'s count',
-    );
+    expect(find.bySemanticsLabel('Step 7 of 7'), findsOneWidget);
+    // Signed in by now: no way back to the terms.
+    expect(find.byTooltip('Back'), findsNothing);
+    expect(ask.asked, 0);
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(ask.asked, 1);
-    expect(find.text("What's your phone number?"), findsWidgets);
-
-    // Back from A3 goes to A2: the screen isn't shown twice.
-    await tester.tap(find.byTooltip('Back'));
-    await tester.pumpAndSettle();
-    expect(find.byType(NotificationsStep), findsNothing);
-    expect(find.bySemanticsLabel(RegExp(r', \d+ yrs$')), findsOneWidget);
+    expect(h.location, startsWith('/youre-in'));
   });
 
-  testWidgets('Not now: on to A3 with no system dialog', (tester) async {
+  testWidgets('Not now: on to You\'re in with no system dialog', (
+    tester,
+  ) async {
     final ask = _Ask();
-    await _toA2Done(tester, ask);
+    final h = await _toTerms(tester, ask);
+    await tester.tap(find.text('Agree and continue'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Not now'));
     await tester.pumpAndSettle();
     expect(ask.asked, 0);
-    expect(find.byType(NotificationsStep), findsNothing);
-    expect(find.text("What's your phone number?"), findsWidgets);
+    expect(h.location, startsWith('/youre-in'));
   });
 
-  testWidgets('Back from it returns to A2', (tester) async {
-    await _toA2Done(tester, _Ask());
-    await tester.tap(find.byTooltip('Back'));
+  testWidgets('a phone that cannot be asked goes from the terms to You\'re '
+      'in', (tester) async {
+    final ask = _Ask(can: false);
+    final h = await _toTerms(tester, ask);
+    expect(find.bySemanticsLabel('Step 6 of 6'), findsOneWidget);
+    await tester.tap(find.text('Agree and continue'));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationsStep), findsNothing);
-    expect(find.bySemanticsLabel(RegExp(r', \d+ yrs$')), findsOneWidget);
-  });
-
-  testWidgets('a phone that cannot be asked goes straight from A2 to A3', (
-    tester,
-  ) async {
-    final ask = _Ask(can: false);
-    await _toA2Done(tester, ask);
-    expect(find.byType(NotificationsStep), findsNothing);
-    expect(find.text("What's your phone number?"), findsWidgets);
-    expect(find.bySemanticsLabel('Step 4 of 6'), findsOneWidget);
+    expect(h.location, startsWith('/youre-in'));
   });
 
   testWidgets('the partner\'s messages arrive first; the others drop in '
@@ -239,38 +278,4 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Back while the phone is still being asked stays on A1 '
-      '(review B2)', (tester) async {
-    final answer = Completer<bool>();
-    await pumpFlowScreen(
-      tester,
-      () => const SignUpFlow(entry: SignUpEntry.newAccount),
-      overrides: [
-        ..._deps(_Ask()),
-        // Still unanswered when A2 is submitted (a slow SDK).
-        signUpPushAskNeededProvider.overrideWith((ref) => answer.future),
-      ],
-    );
-    await tester.enterText(find.widgetWithText(TextField, 'Your name'), 'Ama');
-    await tester.pump();
-    await tester.tap(find.text('Continue'));
-    await tester.pumpAndSettle();
-    await useDobFields(tester);
-    await tester.enterText(dobField('Day'), '27');
-    await tester.enterText(dobField('Month'), '3');
-    await tester.enterText(dobField('Year'), '1996');
-    await tester.pump();
-    await tester.tap(find.text('Continue'));
-    // A2 is saved; the phone is still being asked about notifications.
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byType(NotificationsStep), findsNothing);
-    // The person goes back meanwhile, by the system's back (the step's
-    // own button waits for its Continue).
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    answer.complete(true);
-    await tester.pumpAndSettle();
-    expect(find.byType(NotificationsStep), findsNothing);
-    expect(find.byType(NameStep), findsOneWidget);
-  });
 }

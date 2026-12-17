@@ -72,9 +72,26 @@ void main() {
     await _pump(tester, homeJson(path: 'just_me', datingEnabled: true));
     // No title at the top (owner 2026-12-15).
     expect(find.text('Your space'), findsNothing);
-    for (final row in ['Journal', 'Quizzes', 'Healing']) {
-      expect(find.text(row, skipOffstage: false), findsOneWidget);
-    }
+    expect(find.text('Healing', skipOffstage: false), findsOneWidget);
+    // Owner 2026-12-17: the quizzes moved into the Know yourself card, so
+    // the grid has no Quizzes tile and Healing spans its top.
+    expect(find.text('Quizzes', skipOffstage: false), findsNothing);
+    expect(find.text('Know yourself', skipOffstage: false), findsOneWidget);
+    final grid = tester.getRect(
+      find.byType(YourSpaceSection, skipOffstage: false),
+    );
+    final healing = tester.getRect(
+      find.ancestor(
+        of: find.text('Healing', skipOffstage: false),
+        matching: find.byType(CardInkWell),
+      ),
+    );
+    expect(healing.width, moreOrLessEquals(grid.width, epsilon: 1));
+    expect(healing.top, moreOrLessEquals(grid.top, epsilon: 1));
+    // The journal is in the Personal journal card, which always shows
+    // (owner 2026-12-17), so the grid has no Journal row.
+    expect(find.text('Journal', skipOffstage: false), findsNothing);
+    expect(find.text('Personal journal', skipOffstage: false), findsOneWidget);
     expect(
       find.text('After a breakup or a loss', skipOffstage: false),
       findsOneWidget,
@@ -107,11 +124,19 @@ void main() {
         matching: find.byType(CardInkWell),
       ),
     );
-    // The same room above it as below it (owner 2026-12-16).
-    final below = tester.getRect(
+    // The same room above it as below it (owner 2026-12-16), and the same
+    // again between Know yourself and the grid (owner 2026-12-17).
+    final know = tester.getRect(
+      find.ancestor(
+        of: find.text('Know yourself', skipOffstage: false),
+        matching: find.byType(CardInkWell),
+      ),
+    );
+    final grid = tester.getRect(
       find.byType(YourSpaceSection, skipOffstage: false),
     );
-    expect(card.top - dating.bottom, moreOrLessEquals(below.top - card.bottom));
+    expect(card.top - dating.bottom, moreOrLessEquals(know.top - card.bottom));
+    expect(grid.top - know.bottom, moreOrLessEquals(know.top - card.bottom));
   });
 
   testWidgets('J1: "Start here" before any note or quiz', (tester) async {
@@ -122,8 +147,21 @@ void main() {
     );
     expect(find.text('Personal journal'), findsOneWidget);
     expect(find.text('Write your first note'), findsOneWidget);
+    // Owner 2026-12-17: the quiz row is in Know yourself now, not in the
+    // Personal journal card.
+    final journal = find.ancestor(
+      of: find.text('Personal journal'),
+      matching: find.byType(CardInkWell),
+    );
     expect(
-      find.text('Take a 3-minute look at how you connect'),
+      find.descendant(
+        of: journal.first,
+        matching: find.text('Take a 3-minute look at how you connect'),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.text('Take a 3-minute look at how you connect', skipOffstage: false),
       findsOneWidget,
     );
     expect(h.prefs.getString('attune.flow.$_uid.first_action'), 'started');
@@ -148,7 +186,21 @@ void main() {
       prefsValues: {'attune.flow.$_uid.first_action': 'celebrated'},
     );
     expect(find.text('Saved, just for you.'), findsNothing);
-    expect(find.text('Personal journal'), findsNothing);
+    // The card stays (owner 2026-12-17).
+    expect(find.text('Personal journal'), findsOneWidget);
+  });
+
+  testWidgets('the Personal journal card stays after the attachment quiz '
+      '(owner 2026-12-17)', (tester) async {
+    await _pump(
+      tester,
+      homeJson(path: 'dating', datingEnabled: true),
+      first: (hasNote: false, hasQuiz: true),
+      prefsValues: {'attune.flow.$_uid.first_action': 'celebrated'},
+    );
+    expect(find.text('Personal journal', skipOffstage: false), findsOneWidget);
+    expect(find.text('Write your first note', skipOffstage: false), findsOneWidget);
+    expect(find.text('Journal', skipOffstage: false), findsNothing);
   });
 
   // Owner 2026-12-16: one screen for this, Settings' How you use Attune,

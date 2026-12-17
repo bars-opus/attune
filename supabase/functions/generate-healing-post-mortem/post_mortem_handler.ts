@@ -222,7 +222,7 @@ async function maybeGenerateWithGemini(model: HealingModel, evidence: any, promp
 function buildFallback(evidence: any) {
   const profile = evidence.profile ?? {};
   const profileParts = [
-    profile.attachment_style?.primary,
+    profile.attachment_style?.type,
     profile.communication_style?.primary_style ?? profile.communication_style?.primary,
     profile.conflict_style?.primary,
   ].filter(Boolean);

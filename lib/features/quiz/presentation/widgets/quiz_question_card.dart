@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
-import 'package:attune/core/widgets/buttons/pill_text_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/quiz/presentation/widgets/number_badge.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_likert_scale.dart';
 
@@ -30,8 +30,8 @@ class QuizQuestionCard extends StatefulWidget {
     required this.onChanged,
     this.description,
     this.points = 5,
-    this.lowLabel,
-    this.highLabel,
+    this.lowLabel = 'No, not really',
+    this.highLabel = 'Yes, definitely',
     this.collapsedDescriptionLines = 2,
     this.heroTag,
     this.footer,
@@ -50,9 +50,8 @@ class QuizQuestionCard extends StatefulWidget {
   final ValueChanged<int> onChanged;
 
   final int points;
-  /// Null reads as the default no / yes wording.
-  final String? lowLabel;
-  final String? highLabel;
+  final String lowLabel;
+  final String highLabel;
   final int collapsedDescriptionLines;
 
   /// Distinct per question so consecutive cards don't share a flight. Defaults
@@ -87,8 +86,14 @@ class _QuizQuestionCardState extends State<QuizQuestionCard> {
 
   @override
   Widget build(BuildContext context) {
+    // The deck gives this column at least the card's height, so spaceBetween
+    // pins the footer (Next) to the foot of the card instead of leaving
+    // empty card under it. Taller content still scrolls.
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        Column(
+          children: [
         NumberBadge(number: widget.questionNumber, tag: widget._tag),
         Gap(Spacing.md.h),
         const AppDivider(),
@@ -109,7 +114,7 @@ class _QuizQuestionCardState extends State<QuizQuestionCard> {
                 ),
                 Gap(Spacing.xs.h),
                 Text(
-                  AppLocalizations.of(context)!.quiz_readMore,
+                  'Read more',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w700,
@@ -131,8 +136,13 @@ class _QuizQuestionCardState extends State<QuizQuestionCard> {
           lowLabel: widget.lowLabel,
           highLabel: widget.highLabel,
         ),
+          ],
+        ),
         if (widget.footer != null)
-          IgnorePointer(ignoring: _detailBusy, child: widget.footer!),
+          Padding(
+            padding: EdgeInsets.only(bottom: Spacing.md.h),
+            child: IgnorePointer(ignoring: _detailBusy, child: widget.footer!),
+          ),
       ],
     );
   }
@@ -153,9 +163,16 @@ class _QuizQuestionCardState extends State<QuizQuestionCard> {
               ? Duration.zero
               : const Duration(milliseconds: 260),
       pageBuilder: (_, animation, __) {
+        // Grows from 96% as it fades in, so it lifts out of the deck rather
+        // than appearing (owner 2026-12-16). Reduce motion: zero duration.
         return FadeTransition(
           opacity: animation,
-          child: _QuizQuestionDetail(
+          child: ScaleTransition(
+            key: const ValueKey('read-more-grow'),
+            scale: Tween<double>(begin: 0.96, end: 1).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            ),
+            child: _QuizQuestionDetail(
             tag: widget._tag,
             questionNumber: widget.questionNumber,
             prompt: widget.prompt,
@@ -165,6 +182,7 @@ class _QuizQuestionCardState extends State<QuizQuestionCard> {
             points: widget.points,
             lowLabel: widget.lowLabel,
             highLabel: widget.highLabel,
+          ),
           ),
         );
       },
@@ -209,9 +227,8 @@ class _QuizQuestionDetail extends StatefulWidget {
   final int? value;
   final ValueChanged<int> onChanged;
   final int points;
-  /// Null reads as the default no / yes wording.
-  final String? lowLabel;
-  final String? highLabel;
+  final String lowLabel;
+  final String highLabel;
 
   @override
   State<_QuizQuestionDetail> createState() => _QuizQuestionDetailState();
@@ -237,12 +254,14 @@ class _QuizQuestionDetailState extends State<_QuizQuestionDetail> {
               Expanded(
                 child: CardInkWell(
                   margin: EdgeInsets.only(bottom: 0),
+                  // Neutral, like the app's sheets (owner 2026-12-16).
+                  color: colorScheme.neutral,
                   child: SingleChildScrollView(
                     padding: EdgeInsets.all(Spacing.lg.w),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        PillTextButton(
+                        CircleCloseButton(
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                         Gap(Spacing.lg.h),
@@ -309,11 +328,7 @@ class _QuizQuestionDetailState extends State<_QuizQuestionDetail> {
   /// so this reads naturally as the answer to whatever was just asked without
   /// needing to restate or rephrase the prompt itself.
   String _answerHint() {
-    final loc = AppLocalizations.of(context)!;
-    return loc.quiz_answerHint(
-      widget.highLabel ?? loc.quiz_scaleHigh,
-      widget.lowLabel ?? loc.quiz_scaleLow,
-    );
+    return 'If that\'s a clear yes, pick "${widget.highLabel}". If it\'s a clear no, pick "${widget.lowLabel}". Anywhere in between is fine too — go with whatever\'s closest.';
   }
 }
 
@@ -338,7 +353,7 @@ class _Prompt extends StatelessWidget {
           color: Colors.transparent,
           child: Text(
             prompt,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface,
             ),
@@ -349,7 +364,7 @@ class _Prompt extends StatelessWidget {
         color: Colors.transparent,
         child: Text(
           prompt,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
             color: colorScheme.onSurface,
           ),
@@ -389,7 +404,7 @@ class _DescriptionText extends StatelessWidget {
           color: Colors.transparent,
           child: Text(
             description,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurfaceVariant,
               height: 1.5,
             ),
@@ -401,8 +416,8 @@ class _DescriptionText extends StatelessWidget {
         child: Text(
           description,
           style: (maxLines != null
-                  ? Theme.of(context).textTheme.bodySmall
-                  : Theme.of(context).textTheme.bodyMedium)
+                  ? Theme.of(context).textTheme.bodyMedium
+                  : Theme.of(context).textTheme.bodyLarge)
               ?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.5),
           maxLines: maxLines,
           overflow: maxLines != null ? TextOverflow.ellipsis : null,

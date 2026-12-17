@@ -6,67 +6,79 @@
 // `instrument_version: 2`; a v1 (15-question, percentage) result is read
 // through [LoveLanguageResult.fromJson] and its typology dropped.
 
-import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 
 enum LovingWay {
-  words('words'),
-  time('time'),
-  help('help'),
-  touch('touch'),
-  gifts('gifts');
+  words(
+    'words',
+    'Words',
+    'Hearing "thank you", "I\'m proud of you" or "I missed you".',
+  ),
+  time(
+    'time',
+    'Time together',
+    'Full attention: a walk, a meal, phones put away.',
+  ),
+  help(
+    'help',
+    'Help',
+    'Someone taking a task off your plate without being asked.',
+  ),
+  touch('touch', 'Touch', 'A hug, holding hands, sitting close.'),
+  gifts(
+    'gifts',
+    'Small gifts',
+    'Something small that says "I thought of you", like your favourite snack.',
+  );
 
-  const LovingWay(this.key);
+  const LovingWay(this.key, this.label, this.example);
   final String key;
+  final String label;
 
-  String labelFor(AppLocalizations loc) => switch (this) {
-    words => loc.quiz_lovingWayWords,
-    time => loc.quiz_lovingWayTime,
-    help => loc.quiz_lovingWayHelp,
-    touch => loc.quiz_lovingWayTouch,
-    gifts => loc.quiz_lovingWayGifts,
-  };
-
-  /// The lower-case form, for use inside a list or sentence.
-  String inlineLabelFor(AppLocalizations loc) => switch (this) {
-    words => loc.quiz_lovingWayInlineWords,
-    time => loc.quiz_lovingWayInlineTime,
-    help => loc.quiz_lovingWayInlineHelp,
-    touch => loc.quiz_lovingWayInlineTouch,
-    gifts => loc.quiz_lovingWayInlineGifts,
-  };
+  /// A short example under the way in the editor, so each one means the
+  /// same thing to everyone (owner 2026-12-17).
+  final String example;
 }
 
 enum LovingRating {
-  notReally('not_really'),
-  aLittle('a_little'),
-  aLot('a_lot');
+  notReally('not_really', 'Not really'),
+  aLittle('a_little', 'A little'),
+  aLot('a_lot', 'A lot');
 
-  const LovingRating(this.key);
+  const LovingRating(this.key, this.label);
   final String key;
-
-  String labelFor(AppLocalizations loc) => switch (this) {
-    notReally => loc.quiz_lovingRatingNotReally,
-    aLittle => loc.quiz_lovingRatingALittle,
-    aLot => loc.quiz_lovingRatingALot,
-  };
+  final String label;
 }
 
 enum LovingMoment {
-  stressed('stressed'),
-  sad('sad'),
-  celebrating('celebrating'),
-  everyday('everyday');
+  stressed('stressed', 'When stressed'),
+  sad('sad', 'When sad'),
+  celebrating('celebrating', 'When celebrating'),
+  everyday('everyday', 'Everyday');
 
-  const LovingMoment(this.key);
+  const LovingMoment(this.key, this.label);
   final String key;
+  final String label;
+}
 
-  String labelFor(AppLocalizations loc) => switch (this) {
-    stressed => loc.quiz_lovingMomentStressed,
-    sad => loc.quiz_lovingMomentSad,
-    celebrating => loc.quiz_lovingMomentCelebrating,
-    everyday => loc.quiz_lovingMomentEveryday,
-  };
+/// The chosen moments as one sentence, in the editor's order: "Especially
+/// when stressed, when celebrating and every day." (owner 2026-12-17).
+String lovingMomentsSentence(Set<LovingMoment> moments) {
+  final parts = [
+    for (final m in LovingMoment.values)
+      if (moments.contains(m))
+        switch (m) {
+          LovingMoment.stressed => 'when stressed',
+          LovingMoment.sad => 'when sad',
+          LovingMoment.celebrating => 'when celebrating',
+          LovingMoment.everyday => 'every day',
+        },
+  ];
+  if (parts.isEmpty) return '';
+  final list = parts.length == 1
+      ? parts.single
+      : '${parts.sublist(0, parts.length - 1).join(', ')} and ${parts.last}';
+  return 'Especially $list.';
 }
 
 class LoveLanguageResult extends Equatable {
@@ -78,6 +90,8 @@ class LoveLanguageResult extends Equatable {
   });
 
   static const int instrumentVersion = 2;
+  static const String frameworkNote =
+      'Based on a popular framework, not a science.';
 
   final Map<LovingWay, LovingRating> ratings;
   final Set<LovingMoment> moments;
@@ -151,20 +165,16 @@ class LoveLanguageResult extends Equatable {
   ];
 
   /// One line for a list row: what helps a lot (never a type).
-  String summaryFor(AppLocalizations loc) {
+  String get summary {
     final lot = rated(LovingRating.aLot);
     if (lot.isNotEmpty) {
-      return loc.quiz_lovingSummaryALot(
-        lot.map((w) => w.inlineLabelFor(loc)).join(', '),
-      );
+      return 'A lot: ${lot.map((w) => w.label.toLowerCase()).join(', ')}';
     }
     final little = rated(LovingRating.aLittle);
     if (little.isNotEmpty) {
-      return loc.quiz_lovingSummaryALittle(
-        little.map((w) => w.inlineLabelFor(loc)).join(', '),
-      );
+      return 'A little: ${little.map((w) => w.label.toLowerCase()).join(', ')}';
     }
-    return loc.quiz_lovingSummaryNone;
+    return 'Not set yet';
   }
 
   @override

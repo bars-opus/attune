@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Writes the quiz + anchors gathered during Ask 2 (ATTUNE_MASTER_SPEC.md
+/// Writes the three anchors gathered during Ask 2 (owner 2026-12-16: its
+/// unscored quiz is gone; attachment_answers is no longer written) (ATTUNE_MASTER_SPEC.md
 /// decision 29). Deliberately separate from OnboardingSubmissionService,
 /// which writes Ask-1 identity fields (users/profiles/mode) this flow must
 /// never touch — Ask 1 already completed those when the couple linked.
@@ -23,10 +24,7 @@ class Ask2SubmissionService {
     }
   }
 
-  Future<void> submit({
-    required List<int> attachmentAnswers,
-    required List<String> anchors,
-  }) async {
+  Future<void> submit({required List<String> anchors}) async {
     final client = _safeClient;
     final user = client?.auth.currentUser;
     if (client == null || user == null) return;
@@ -37,7 +35,6 @@ class Ask2SubmissionService {
       await client
           .from('onboarding_profiles')
           .update({
-            'attachment_answers': attachmentAnswers,
             'anchors': anchors,
             'ask2_completed_at': now,
           })

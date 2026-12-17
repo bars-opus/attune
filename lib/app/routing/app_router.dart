@@ -1,3 +1,4 @@
+import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:attune/app/routing/journal_intro_gates.dart';
 import 'package:attune/features/subscriptions/presentation/plan_screen.dart';
 import 'package:attune/features/help/presentation/feedback_screen.dart';
@@ -156,6 +157,7 @@ import 'package:attune/home/home_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/features/quiz/presentation/quiz_result_route.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:attune/features/chat/presentation/screens/streak_camera_screen.dart';
 
@@ -961,16 +963,29 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.attachmentQuizResult,
         name: 'attachmentQuizResult',
-        builder: (context, state) {
-          final args =
-              routeExtra<({AttachmentResult result, String quizType})>(state);
-          if (args == null) {
-            return const Scaffold(
-              body: Center(child: Text('Result unavailable.')),
-            );
-          }
-          return QuizResultScreen(result: args.result, quizType: args.quizType);
-        },
+        // Just after its quiz: fades in over the analysing screen
+        // (owner 2026-12-17).
+        pageBuilder: (context, state) => quizResultPage(
+          key: state.pageKey,
+          name: state.name,
+          reveal: state.uri.queryParameters['reveal'] == '1',
+          child: Builder(
+            builder: (context) {
+                final args =
+                    routeExtra<({AttachmentResult result, String quizType})>(state);
+                if (args == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('Result unavailable.')),
+                  );
+                }
+                return QuizResultScreen(
+                  result: args.result,
+                  quizType: args.quizType,
+                  reveal: quizRevealOf(state),
+                );
+            },
+          ),
+        ),
       ),
       GoRoute(
         path: RouteNames.conflictStyleQuiz,
@@ -1008,17 +1023,29 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.conflictStyleResult,
         name: 'conflictStyleResult',
-        builder: (context, state) {
-          final result = routeExtra<ConflictStyleResult>(state);
-          if (result == null) {
-            return const Scaffold(
-              body: Center(child: Text('Result unavailable.')),
-            );
-          }
-          return ClinicalQuizGate(
-            child: ConflictStyleResultScreen(result: result),
-          );
-        },
+        // Just after its quiz: fades in over the analysing screen
+        // (owner 2026-12-17).
+        pageBuilder: (context, state) => quizResultPage(
+          key: state.pageKey,
+          name: state.name,
+          reveal: state.uri.queryParameters['reveal'] == '1',
+          child: Builder(
+            builder: (context) {
+                final result = routeExtra<ConflictStyleResult>(state);
+                if (result == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('Result unavailable.')),
+                  );
+                }
+                return ClinicalQuizGate(
+                  child: ConflictStyleResultScreen(
+                    result: result,
+                    reveal: quizRevealOf(state),
+                  ),
+                );
+            },
+          ),
+        ),
       ),
       GoRoute(
         path: RouteNames.loveLanguageQuiz,
@@ -1032,15 +1059,27 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.loveLanguageResult,
         name: 'loveLanguageResult',
-        builder: (context, state) {
-          final result = routeExtra<LoveLanguageResult>(state);
-          if (result == null) {
-            return const Scaffold(
-              body: Center(child: Text('Result unavailable.')),
-            );
-          }
-          return LoveLanguageResultScreen(result: result);
-        },
+        // Just after its quiz: fades in over the analysing screen
+        // (owner 2026-12-17).
+        pageBuilder: (context, state) => quizResultPage(
+          key: state.pageKey,
+          name: state.name,
+          reveal: state.uri.queryParameters['reveal'] == '1',
+          child: Builder(
+            builder: (context) {
+                final result = routeExtra<LoveLanguageResult>(state);
+                if (result == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('Result unavailable.')),
+                  );
+                }
+                return LoveLanguageResultScreen(
+                  result: result,
+                  reveal: quizRevealOf(state),
+                );
+            },
+          ),
+        ),
       ),
       GoRoute(
         path: RouteNames.communicationStyleQuiz,
@@ -1078,17 +1117,29 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.communicationStyleResult,
         name: 'communicationStyleResult',
-        builder: (context, state) {
-          final result = routeExtra<CommunicationStyleResult>(state);
-          if (result == null) {
-            return const Scaffold(
-              body: Center(child: Text('Result unavailable.')),
-            );
-          }
-          return ClinicalQuizGate(
-            child: CommunicationStyleResultScreen(result: result),
-          );
-        },
+        // Just after its quiz: fades in over the analysing screen
+        // (owner 2026-12-17).
+        pageBuilder: (context, state) => quizResultPage(
+          key: state.pageKey,
+          name: state.name,
+          reveal: state.uri.queryParameters['reveal'] == '1',
+          child: Builder(
+            builder: (context) {
+                final result = routeExtra<CommunicationStyleResult>(state);
+                if (result == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('Result unavailable.')),
+                  );
+                }
+                return ClinicalQuizGate(
+                  child: CommunicationStyleResultScreen(
+                    result: result,
+                    reveal: quizRevealOf(state),
+                  ),
+                );
+            },
+          ),
+        ),
       ),
       GoRoute(
         path: RouteNames.partnerQuizResult,

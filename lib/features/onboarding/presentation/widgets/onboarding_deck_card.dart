@@ -36,11 +36,23 @@ class OnboardingDeckCard extends StatefulWidget {
     this.enableDeck = false,
     this.progressValue = 0,
     this.totalSegments = 0,
+    this.trailing,
+    this.subtitleFontSize = 12,
+    this.iconHeroTag,
   });
 
   final String title;
   final String subtitle;
   final Widget child;
+
+  /// At the far right of the header row (the quiz's "1/18" count).
+  final Widget? trailing;
+
+  /// The quiz's two-line explanation reads larger than a step subtitle.
+  final double subtitleFontSize;
+
+  /// The header icon flies in from the screen before (a quiz's intro).
+  final Object? iconHeroTag;
   final double progressValue;
   final int totalSegments;
 
@@ -61,7 +73,7 @@ class OnboardingDeckCard extends StatefulWidget {
 }
 
 class _OnboardingDeckCardState extends State<OnboardingDeckCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   // --- stack geometry (tune to taste) ---
   static const int _maxPeekCount = 3; // cards showing behind the front one
   static const double _peekSliver =
@@ -106,6 +118,17 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
     duration: _advanceDuration,
   );
 
+  // --- entrance (owner 2026-12-16) ---
+  // When the deck first shows, the cards rise from the bottom one after
+  // another — the back card first, the question card last — the reverse of
+  // the drop on Next. Plays once; reduce motion skips it.
+  static const Duration _entranceDuration = Duration(milliseconds: 600);
+  late final AnimationController _entrance = AnimationController(
+    vsync: this,
+    duration: _entranceDuration,
+  );
+  bool _entranceDecided = false;
+
   /// The card leaving the front slot, kept so it can animate away while the new
   /// one arrives. Null except during a transition.
   Widget? _outgoing;
@@ -146,6 +169,14 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _reduceMotion = reduceMotionOf(context);
+    if (!_entranceDecided) {
+      _entranceDecided = true;
+      if (widget.enableDeck && !_reduceMotion) {
+        _entrance.forward(from: 0);
+      } else {
+        _entrance.value = 1;
+      }
+    }
   }
 
   @override
@@ -154,6 +185,8 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
     if (widget.enableDeck &&
         widget.stepIndex != oldWidget.stepIndex &&
         !_reduceMotion) {
+      // A Next or Back during the entrance: the stack settles at once.
+      _entrance.value = 1;
       _reverse = widget.stepIndex < oldWidget.stepIndex;
       _outgoing = oldWidget.child;
       _peekCountBefore = _peekCountFor(oldWidget);
@@ -185,6 +218,7 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
   @override
   void dispose() {
     _controller.dispose();
+    _entrance.dispose();
     super.dispose();
   }
 
@@ -217,7 +251,10 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
             iconSize: 40.h,
             avatarRadius: 25.h,
             onTap: () {},
-            disableTrailing: true,
+            trailing: widget.trailing,
+            subTitleFontSize: widget.subtitleFontSize,
+            iconHeroTag: widget.iconHeroTag,
+            disableTrailing: widget.trailing == null,
             showAvatar: false,
             showDivider: false,
             showTrailingArrow: false,
@@ -264,8 +301,16 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
       builder: (context, constraints) {
         final frontHeight = constraints.maxHeight;
         return AnimatedBuilder(
-          animation: _controller,
+          animation: Listenable.merge([_controller, _entrance]),
           builder: (context, _) {
+            if (_entrance.value < 1) {
+              return _entranceStack(
+                colorScheme: colorScheme,
+                accentColor: accentColor,
+                frontHeight: frontHeight,
+                fallDistance: fallDistance,
+              );
+            }
             // t: 0 at rest / start of advance, 1 when settled.
             final t = reduceMotion ? 1.0 : _controller.value;
 
@@ -282,6 +327,7 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
                     colorScheme: colorScheme,
                     frontHeight: frontHeight,
                     effectiveDepth: depth.toDouble(),
+                    slot: depth,
                   ),
                 );
               }
@@ -291,7 +337,6 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
                   frontHeight: frontHeight,
                   effectiveDepth: 0,
                   child: _cardSurface(colorScheme, accentColor, widget.child),
-                  forceOpaque: true,
                 ),
               );
             } else if (!_reverse) {
@@ -323,6 +368,14 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
                     colorScheme: colorScheme,
                     frontHeight: frontHeight,
                     effectiveDepth: depth - fwd,
+                    slot: depth,
+                    // Solid while it is part of the stack; a card that
+                    // joins at the back (or leaves it) fades across its move.
+                    opacity: _crossFade(
+                      depth <= beforeCount,
+                      depth - 1 <= restCount,
+                      fwd,
+                    ),
                   ),
                 );
               }
@@ -335,7 +388,6 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
                   frontHeight: frontHeight,
                   effectiveDepth: 1 - _settleCurve.transform(incomingLocal),
                   child: _cardSurface(colorScheme, accentColor, widget.child),
-                  forceOpaque: true,
                 ),
               );
 
@@ -373,6 +425,12 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
                     colorScheme: colorScheme,
                     frontHeight: frontHeight,
                     effectiveDepth: depth + fwd,
+                    slot: depth,
+                    opacity: _crossFade(
+                      depth <= beforeCount,
+                      depth + 1 <= restCount,
+                      fwd,
+                    ),
                   ),
                 );
               }
@@ -396,7 +454,6 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
                     enabled: false,
                     child: _cardSurface(colorScheme, accentColor, _outgoing!),
                   ),
-                  forceOpaque: true,
                 ),
               );
 
@@ -421,6 +478,46 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
     );
   }
 
+  /// The opening rise: each card comes up from below the screen into its
+  /// place, deepest first and the question card last (a back-to-front
+  /// ripple, as on Next, but upward).
+  Widget _entranceStack({
+    required ColorScheme colorScheme,
+    required Color accentColor,
+    required double frontHeight,
+    required double fallDistance,
+  }) {
+    final t = _entrance.value;
+    final count = _peekCountFor(widget);
+    final waves = count + 1;
+    double rise(int depth) {
+      // depth `count` (deepest) is wavePos 0; the front (depth 0) is 1.
+      final wavePos = waves == 1 ? 1.0 : (count - depth) / count;
+      final local = _staggered(t, wavePos);
+      return (1 - _settleCurve.transform(local)) * fallDistance;
+    }
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        for (int depth = count; depth >= 1; depth--)
+          _positionedCard(
+            frontHeight: frontHeight,
+            effectiveDepth: depth.toDouble(),
+            child: _peekSurface(colorScheme, depth),
+            dy: rise(depth),
+          ),
+        _positionedCard(
+          key: _frontSlotKey,
+          frontHeight: frontHeight,
+          effectiveDepth: 0,
+          child: _cardSurface(colorScheme, accentColor, widget.child),
+          dy: rise(0),
+        ),
+      ],
+    );
+  }
+
   /// Back-to-front ripple. Maps the global animation time [t] to a per-card
   /// local 0->1, delayed by the card's [wavePos] (0 = deepest, moves first;
   /// 1 = front/falling card, moves last). Windows overlap heavily so the push
@@ -433,44 +530,57 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
     return ((t - start) / windowWidth).clamp(0.0, 1.0);
   }
 
-  /// An empty decoration card positioned at a (fractional) depth. depth grows
-  /// => smaller, higher, dimmer — unless [forceOpaque], used to keep cards
-  /// fully visible while they're still travelling into place.
+  /// An empty back card positioned at a (fractional) depth: deeper => smaller
+  /// and higher. Solid (owner 2026-12-16: the stack reads through each card's
+  /// own shadow, not a fade); [opacity] only drops for a card joining or
+  /// leaving the back of the stack. [slot] is the card's starting depth, which
+  /// fixes its shade for the whole move.
   Widget _positionedPeek({
     required ColorScheme colorScheme,
     required double frontHeight,
     required double effectiveDepth,
-    bool forceOpaque = false,
+    required int slot,
+    double opacity = 1,
   }) {
     return _positionedCard(
       frontHeight: frontHeight,
       effectiveDepth: effectiveDepth,
-      child: _peekSurface(colorScheme),
-      forceOpaque: forceOpaque,
+      child: _peekSurface(colorScheme, slot),
+      opacity: opacity,
     );
   }
 
+  /// 1 while a back card is visible at both ends of a move, 0 while hidden at
+  /// both; a straight fade across [t] when it appears or disappears.
+  double _crossFade(bool visibleBefore, bool visibleAfter, double t) {
+    final from = visibleBefore ? 1.0 : 0.0;
+    final to = visibleAfter ? 1.0 : 0.0;
+    return (from + (to - from) * t).clamp(0.0, 1.0);
+  }
+
   /// Positions any card at a (possibly fractional) depth: depth 0 = full front
-  /// slot; larger = inset (smaller), raised (sliver), and — unless [forceOpaque]
-  /// — dimmer.
+  /// slot; larger = inset (smaller) and raised (sliver).
   Widget _positionedCard({
     required double frontHeight,
     required double effectiveDepth,
     required Widget child,
-    required bool forceOpaque,
+    double opacity = 1,
     Key? key,
+    double dy = 0,
   }) {
     // Wide enough to cover a card animating past the max peek depth (e.g. a
     // peek fading out because fewer questions remain) without clipping it.
     final d = effectiveDepth.clamp(0.0, (_maxPeekCount + 4).toDouble());
-    final opacity = forceOpaque ? 1.0 : (1.0 - 0.22 * d).clamp(0.0, 1.0);
     return Positioned(
       key: key,
       top: -_peekSliver * d,
       left: _peekInset * d,
       right: _peekInset * d,
       height: frontHeight,
-      child: Opacity(opacity: opacity, child: child),
+      child: Transform.translate(
+        offset: Offset(0, dy),
+        child: Opacity(opacity: opacity, child: child),
+      ),
     );
   }
 
@@ -522,20 +632,29 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
     );
   }
 
-  /// A back-of-stack card: rounded surface only, no content.
-  Widget _peekSurface(ColorScheme colorScheme) {
+  /// Shadow each card casts UP onto the strip of the card behind it — the only
+  /// part of that card you can see, so this is what makes the stack read.
+  static final _castShadow = BoxShadow(
+    color: Colors.black.withValues(alpha: 0.10),
+    blurRadius: 10,
+    offset: const Offset(0, -3),
+  );
+
+  /// A back-of-stack card: rounded surface only, no content. Solid, a shade
+  /// greyer per step back, casting its own shadow onto the card behind.
+  Widget _peekSurface(ColorScheme colorScheme, int depth) {
+    final shade = (0.22 * depth).clamp(0.0, 1.0);
     return DecoratedBox(
+      key: ValueKey<String>('deck-peek-$depth'),
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: Color.lerp(
+          colorScheme.surface,
+          colorScheme.surfaceContainerHighest,
+          shade,
+        ),
         borderRadius: BorderRadius.circular(BorderRadiusTokens.lg.r),
-        border: Border.all(color: colorScheme.outline.withValues(alpha: 0.12)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: Border.all(color: colorScheme.outline.withValues(alpha: 0.10)),
+        boxShadow: [_castShadow],
       ),
     );
   }
@@ -562,9 +681,19 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
     // Inner padding is deliberately smaller than the frame's outer padding —
     // stacking two full-size paddings squeezed the content area enough to
     // overflow steps that rely on a Spacer.
-    return CardInkWell(
-      elevation: ElevationTokens.xl,
-    
+    // Default raised-card elevation (card elevation rule): the xl shadow
+    // pooled into a heavy dark band under the card. No margin: the card fills
+    // its slot, so the back cards (12 px higher per step) stay hidden behind
+    // its bottom edge. The DecoratedBox adds the shadow cast onto the first
+    // back card.
+    return DecoratedBox(
+      key: const ValueKey('deck-front-shadow'),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadiusTokens.lgAll,
+        boxShadow: [_castShadow],
+      ),
+      child: CardInkWell(
+      margin: EdgeInsets.zero,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
         // Step content pins its action button to the bottom with a Spacer, which
@@ -573,6 +702,7 @@ class _OnboardingDeckCardState extends State<OnboardingDeckCard>
         // card height gives both: Spacer still works (the child is given a
         // tight-enough box), and anything taller scrolls instead of overflowing.
         child: scrollable,
+      ),
       ),
     );
   }

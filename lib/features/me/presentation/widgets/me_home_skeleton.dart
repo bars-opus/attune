@@ -27,9 +27,10 @@ class MeHomeSkeleton extends StatelessWidget {
         ),
         children: const [
           _DatingCardSkeleton(),
+          // Healing across the top, then two (owner 2026-12-17).
           SpaceGrid(
+            wideFirst: true,
             children: [
-              SpaceTileSkeleton(),
               SpaceTileSkeleton(),
               SpaceTileSkeleton(),
               SpaceTileSkeleton(),
@@ -59,10 +60,10 @@ class _DatingCardSkeleton extends StatelessWidget {
         SizedBox(height: Spacing.lg),
         _FacesSkeleton(),
         SizedBox(height: Spacing.md),
-        // "Ready to / meet someone?" at 34.
-        _Centred(0.45, 30),
+        // "Ready to / meet someone?" at 26 (about 29 a line).
+        _Centred(0.4, 22),
         SizedBox(height: 7),
-        _Centred(0.7, 30),
+        _Centred(0.62, 22),
         SizedBox(height: Spacing.sm),
         // Its line, about four lines long, then Read more.
         _Centred(0.92, 12),

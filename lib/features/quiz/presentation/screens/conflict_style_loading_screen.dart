@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/conflict_style_loading_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_save_failed_dialog.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
 import '../../../../core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -65,44 +66,22 @@ class _ConflictStyleLoadingScreenState
       if (mounted) {
         widget.onComplete(savedResult);
       }
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
-        await showDialog<void>(
-          context: context,
-          barrierDismissible: false,
-          builder:
-              (context) => AlertDialog(
-                title: Text(AppLocalizations.of(context)!.quiz_saveFailedTitle),
-                content: Text(AppLocalizations.of(context)!.quiz_saveFailedBody),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
-                    },
-                    child: Text(AppLocalizations.of(context)!.quiz_back),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      _saveResult();
-                    },
-                    child: Text(AppLocalizations.of(context)!.quiz_tryAgain),
-                  ),
-                ],
-              ),
+        await showQuizSaveFailedDialog(
+          context,
+          error: e,
+          onBack: () => Navigator.pop(context),
+          onRetry: _saveResult,
         );
       }
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    return QuizProcessingView(
-      caption: loc.quiz_loadingConflict,
-      semanticsLabel: loc.quiz_loadingConflictSemantics,
-    );
-  }
+  Widget build(BuildContext context) => const QuizProcessingView(
+    caption: 'Understanding how you respond to conflict',
+    semanticsLabel: 'Saving your conflict style result',
+  );
 }

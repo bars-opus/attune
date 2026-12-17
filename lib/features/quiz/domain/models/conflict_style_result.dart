@@ -1,6 +1,5 @@
 // lib/features/quiz/domain/models/conflict_style_result.dart
 
-import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 
 class ConflictStyleResult extends Equatable {
@@ -90,11 +89,19 @@ class ConflictStyleResult extends Equatable {
 
   List<Map<String, dynamic>> get spectrumData {
     return [
-      {'value': collaborating, 'key': 'collaborating'},
-      {'value': competing, 'key': 'competing'},
-      {'value': avoiding, 'key': 'avoiding'},
-      {'value': accommodating, 'key': 'accommodating'},
-      {'value': compromising, 'key': 'compromising'},
+      {
+        'label': 'Collaborating',
+        'value': collaborating,
+        'key': 'collaborating',
+      },
+      {'label': 'Competing', 'value': competing, 'key': 'competing'},
+      {'label': 'Avoiding', 'value': avoiding, 'key': 'avoiding'},
+      {
+        'label': 'Accommodating',
+        'value': accommodating,
+        'key': 'accommodating',
+      },
+      {'label': 'Compromising', 'value': compromising, 'key': 'compromising'},
     ]..sort((a, b) {
       final scoreOrder = (b['value'] as int).compareTo(a['value'] as int);
       if (scoreOrder != 0) return scoreOrder;
@@ -105,58 +112,60 @@ class ConflictStyleResult extends Equatable {
   bool get isMixed => separation > 0 && separation < 10;
   bool get isTied => separation == 0;
 
-  String getPrimaryDisplay(AppLocalizations loc) {
-    return displayNameOf(loc, primary);
+  String getPrimaryDisplay() {
+    return _getDisplayName(primary);
   }
 
-  String getSecondaryDisplay(AppLocalizations loc) {
-    return displayNameOf(loc, secondary);
+  String getSecondaryDisplay() {
+    return _getDisplayName(secondary);
   }
 
-  String getMixedDisplay(AppLocalizations loc) {
-    final p = getPrimaryDisplay(loc);
-    final s = getSecondaryDisplay(loc);
-    return isTied ? loc.quiz_conflictTied(p, s) : loc.quiz_conflictMixed(p, s);
+  String getMixedDisplay() {
+    if (isTied) {
+      return 'Tied: ${getPrimaryDisplay()} + ${getSecondaryDisplay()}';
+    }
+    return 'Mixed: ${getPrimaryDisplay()} + ${getSecondaryDisplay()}';
   }
 
-  /// The style's name in the person's language, by its key.
-  static String displayNameOf(AppLocalizations loc, String key) {
+  String _getDisplayName(String key) {
     switch (key) {
       case 'collaborating':
-        return loc.quiz_conflictNameCollaborating;
+        return 'Collaborating';
       case 'competing':
-        return loc.quiz_conflictNameCompeting;
+        return 'Competing';
       case 'avoiding':
-        return loc.quiz_conflictNameAvoiding;
+        return 'Avoiding';
       case 'accommodating':
-        return loc.quiz_conflictNameAccommodating;
+        return 'Accommodating';
       case 'compromising':
-        return loc.quiz_conflictNameCompromising;
+        return 'Compromising';
       default:
         return key;
     }
   }
 
-  String getSummary(AppLocalizations loc) {
-    final p = getPrimaryDisplay(loc);
-    final s = getSecondaryDisplay(loc);
-    if (isTied) return loc.quiz_conflictSummaryTie(p, s);
-    if (isMixed) return loc.quiz_conflictSummaryMixed(p, s);
-    return loc.quiz_conflictSummaryLean(p, s);
+  String getSummary() {
+    if (isTied) {
+      return 'Your answers place ${getPrimaryDisplay()} and ${getSecondaryDisplay()} tied at the top.';
+    }
+    if (isMixed) {
+      return 'Your answers show a mixed pattern, with ${getPrimaryDisplay()} and ${getSecondaryDisplay()} close together.';
+    }
+    return 'Your answers lean most toward ${getPrimaryDisplay()}, with ${getSecondaryDisplay()} also present.';
   }
 
-  String getDescription(AppLocalizations loc) {
+  String getDescription() {
     switch (primary) {
       case 'collaborating':
-        return loc.quiz_conflictDescCollaborating;
+        return 'Your answers suggest you often try to understand the concerns involved and work toward a solution that addresses important needs on each side.';
       case 'competing':
-        return loc.quiz_conflictDescCompeting;
+        return 'Your answers suggest you may press firmly for your preferred outcome, especially when the issue, timing, or principle feels important.';
       case 'avoiding':
-        return loc.quiz_conflictDescAvoiding;
+        return 'Your answers suggest you may sometimes step back, postpone, or leave a disagreement alone. Context and safety can shape when this feels available or protective.';
       case 'accommodating':
-        return loc.quiz_conflictDescAccommodating;
+        return 'Your answers suggest you may sometimes set aside your preference to support harmony or the other person\'s concerns.';
       case 'compromising':
-        return loc.quiz_conflictDescCompromising;
+        return 'Your answers suggest you often look for a workable middle ground in which each person adjusts something.';
       default:
         return '';
     }

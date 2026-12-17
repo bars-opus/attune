@@ -17,7 +17,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_journal.dart';
 import 'support/onboarding_journal_app.dart';
-import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 const _cardTitle = "Where you're starting";
 const _notEnough = 'Not enough entries yet';
@@ -82,7 +81,7 @@ Map<String, QuizCompletionStatus> _statuses({
       loving || lovingResult != null
           ? QuizCompletionStatus(
             completed: true,
-            displayName: (lovingResult ?? _loving).summaryFor(AppLocalizationsEn()),
+            displayName: (lovingResult ?? _loving).summary,
             loveLanguageResult: lovingResult ?? _loving,
           )
           : QuizCompletionStatus(completed: false),
@@ -282,10 +281,32 @@ void main() {
     expect(find.text(_notEnough), findsOneWidget);
   });
 
-  testWidgets('with enough entries for patterns, no card', (t) async {
+  // Owner 2026-12-17: the card stays for everyone, whatever the patterns
+  // say, so the results are always reachable here.
+  testWidgets('with enough entries, the card stays above the patterns', (
+    t,
+  ) async {
     await _patterns(t, status: 'completed');
+    expect(find.text(_cardTitle), findsOneWidget);
+    final summary = find.text('A summary of your entries.');
+    expect(summary, findsOneWidget);
+    expect(
+      t.getTopLeft(find.text(_cardTitle)).dy,
+      lessThan(t.getTopLeft(summary).dy),
+    );
+  });
+
+  for (final status in ['premium', 'paused']) {
+    testWidgets('patterns $status: the card stays too', (t) async {
+      await _patterns(t, status: status);
+      expect(find.text(_cardTitle), findsOneWidget);
+    });
+  }
+
+  // Safety: after a crisis reading, the support card stands alone.
+  testWidgets('support offered: only the support card', (t) async {
+    await _patterns(t, status: 'support_offered');
     expect(find.text(_cardTitle), findsNothing);
-    expect(find.text('A summary of your entries.'), findsOneWidget);
   });
 
   testWidgets('fits 200% text and meets the guidelines', (t) async {

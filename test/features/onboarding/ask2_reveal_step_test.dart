@@ -26,6 +26,7 @@ Future<List<String>> _pump(WidgetTester t, List<String> anchors) async {
               onDone: () => taps.add('done'),
               onLoveMap: () => taps.add('love_map'),
               onThisOrThat: () => taps.add('this_or_that'),
+              onAttachmentQuiz: () => taps.add('attachment_quiz'),
             ),
           ),
         ),
@@ -61,5 +62,15 @@ void main() {
     await t.ensureVisible(find.text('Done'));
     await t.tap(find.text('Done'));
     expect(taps, ['love_map', 'this_or_that', 'done']);
+  });
+
+  // Owner 2026-12-16: the attachment quiz lives in Know yourself; Ask 2
+  // ends by offering it, just for you.
+  testWidgets('offers the attachment quiz, just for you', (t) async {
+    final taps = await _pump(t, ['Their patience', 'More time', 'Less sulking']);
+    expect(find.text('Just for you'), findsOneWidget);
+    await t.ensureVisible(find.text('Take the attachment quiz'));
+    await t.tap(find.text('Take the attachment quiz'));
+    expect(taps, ['attachment_quiz']);
   });
 }

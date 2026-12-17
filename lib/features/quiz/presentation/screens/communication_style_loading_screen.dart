@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/communication_style_loading_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_save_failed_dialog.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,42 +55,21 @@ class _CommunicationStyleLoadingScreenState
       if (mounted) {
         widget.onComplete(savedResult);
       }
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
-        await showDialog<void>(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => AlertDialog(
-            title: Text(AppLocalizations.of(context)!.quiz_saveFailedTitle),
-            content: Text(AppLocalizations.of(context)!.quiz_saveFailedBody),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                },
-                child: Text(AppLocalizations.of(context)!.quiz_back),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _saveResult();
-                },
-                child: Text(AppLocalizations.of(context)!.quiz_tryAgain),
-              ),
-            ],
-          ),
+        await showQuizSaveFailedDialog(
+          context,
+          error: e,
+          onBack: () => Navigator.pop(context),
+          onRetry: _saveResult,
         );
       }
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    return QuizProcessingView(
-      caption: loc.quiz_loadingCommunication,
-      semanticsLabel: loc.quiz_loadingCommunicationSemantics,
-    );
-  }
+  Widget build(BuildContext context) => const QuizProcessingView(
+    caption: 'Understanding how you communicate',
+    semanticsLabel: 'Saving your communication style result',
+  );
 }

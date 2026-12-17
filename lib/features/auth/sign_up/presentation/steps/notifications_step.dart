@@ -12,7 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// A2b · Notifications (owner 2026-11-28, amending Spec 1 §2.4): after the
-/// date of birth, why Attune would like to send notifications and what
+/// terms, once the account is made (owner 2026-12-16; it was after the date
+/// of birth), why Attune would like to send notifications and what
 /// kinds, for the path chosen on Welcome. Continue shows the system dialog
 /// ([onAsk]); either answer moves on. "Not now" moves on without it, so
 /// the one-time dialog waits until the person is ready (the contextual

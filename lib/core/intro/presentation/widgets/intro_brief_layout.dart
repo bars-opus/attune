@@ -3,6 +3,7 @@
 // by a feature's intro (FeatureIntroBriefPage) and by a quiz's start page.
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/animated_circle.dart';
+import 'package:attune/core/widgets/icon_hero.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -16,7 +17,12 @@ class IntroBriefLayout extends StatelessWidget {
     required this.paragraph,
     this.subtitleColor,
     this.footer = const [],
+    this.iconHeroTag,
   });
+
+  /// Set when the next screen shows the same icon (a quiz header): the icon
+  /// flies there. Null: no flight.
+  final Object? iconHeroTag;
 
   final IconData icon;
 
@@ -50,7 +56,15 @@ class IntroBriefLayout extends StatelessWidget {
             firstColor: Colors.transparent,
             secondColor: Colors.transparent,
           ),
-          Icon(icon, size: 80.h, color: colorScheme.primary),
+          if (iconHeroTag == null)
+            Icon(icon, size: 80.h, color: colorScheme.primary)
+          else
+            IconHero(
+              tag: iconHeroTag!,
+              icon: icon,
+              color: colorScheme.primary,
+              child: Icon(icon, size: 80.h, color: colorScheme.primary),
+            ),
           Gap(Spacing.lg.h),
           Text(
             title,

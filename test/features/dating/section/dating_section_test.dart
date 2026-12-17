@@ -254,10 +254,20 @@ void main() {
       find.textContaining('say yes.\nRead more', findRichText: true),
       findsOneWidget,
     );
-    // The heading at 34, on two lines (owner 2026-12-16).
+    // "Not ready?" with no outline (owner 2026-12-17).
+    final notReadyButton = find.ancestor(
+      of: find.text('Not ready? Use Attune just for me'),
+      matching: find.byType(OutlinedButton),
+    );
+    expect(
+      t.widget<OutlinedButton>(notReadyButton).style?.side?.resolve({}),
+      BorderSide.none,
+    );
+    // The heading at 26, on two lines (owner 2026-12-17; was 30, and 34
+    // before that).
     expect(
       t.widget<Text>(find.text('Ready to\nmeet someone?')).style?.fontSize,
-      34,
+      26,
     );
     expect(
       t.widget<Text>(find.text('Ready to\nmeet someone?')).style?.fontWeight,

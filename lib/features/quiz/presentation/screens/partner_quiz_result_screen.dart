@@ -40,7 +40,7 @@ class PartnerQuizResultScreen extends ConsumerWidget {
         body: Padding(
           padding: EdgeInsets.all(Spacing.lg.w),
           child: Text(
-            AppLocalizations.of(context)!.quiz_partnerAttachmentStays,
+            'Attachment results stay with the person who took them.',
             style: Theme.of(context).textTheme.bodyLarge,
           ),
         ),
@@ -55,10 +55,10 @@ class PartnerQuizResultScreen extends ConsumerWidget {
     return Scaffold(
       appBar: CircleAppBar(
         title: Text(switch (quizType) {
-          'love_language' => AppLocalizations.of(context)!.quiz_partnerLoveTitle,
-          'communication' => AppLocalizations.of(context)!.quiz_partnerCommTitle,
-          'conflict' => AppLocalizations.of(context)!.quiz_partnerConflictTitle,
-          _ => AppLocalizations.of(context)!.quiz_partnerDefaultTitle,
+          'love_language' => 'What feels loving to them',
+          'communication' => 'Partner\'s communication style',
+          'conflict' => 'Partner\'s conflict style',
+          _ => 'Partner\'s quiz result',
         }, style: textTheme.titleMedium),
       ),
       body: partnerResultAsync.when(
@@ -75,11 +75,11 @@ class PartnerQuizResultScreen extends ConsumerWidget {
             ),
         data: (result) {
           if (result == null) {
-            return Center(
+            return const Center(
               child: EmptyStateWidget(
                 type: EmptyStateType.custom,
                 icon: Icons.insights_outlined,
-                title: AppLocalizations.of(context)!.quiz_partnerNotAvailable,
+                title: 'Result not available',
               ),
             );
           }
@@ -108,14 +108,12 @@ class PartnerQuizResultScreen extends ConsumerWidget {
         );
       case 'communication':
         return _buildCommunicationContent(
-          context,
           result.communicationStyleResult!,
           colorScheme,
           textTheme,
         );
       case 'conflict':
         return _buildConflictContent(
-          context,
           result.conflictStyleResult!,
           colorScheme,
           textTheme,
@@ -135,20 +133,20 @@ class PartnerQuizResultScreen extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          AppLocalizations.of(context)!.quiz_frameworkNote,
+          LoveLanguageResult.frameworkNote,
           style: textTheme.bodySmall,
         ),
         Gap(Spacing.lg.h),
         ...LovingWayGroups(result: result).build(context),
         if (result.moments.isNotEmpty) ...[
-          Text(AppLocalizations.of(context)!.quiz_especially, style: textTheme.titleMedium),
+          Text('Especially', style: textTheme.titleMedium),
           Gap(Spacing.sm.h),
           Wrap(
             spacing: Spacing.sm.w,
             runSpacing: Spacing.sm.h,
             children: [
               for (final m in LovingMoment.values)
-                if (result.moments.contains(m)) Chip(label: Text(m.labelFor(AppLocalizations.of(context)!))),
+                if (result.moments.contains(m)) Chip(label: Text(m.label)),
             ],
           ),
         ],
@@ -157,7 +155,6 @@ class PartnerQuizResultScreen extends ConsumerWidget {
   }
 
   Widget _buildCommunicationContent(
-    BuildContext context,
     CommunicationStyleResult result,
     ColorScheme colorScheme,
     TextTheme textTheme,
@@ -166,17 +163,17 @@ class PartnerQuizResultScreen extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          result.getPrimaryDisplay(AppLocalizations.of(context)!),
+          result.getPrimaryDisplay(),
           style: textTheme.displaySmall?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.primary,
           ),
         ),
         Gap(Spacing.md.h),
-        Text(result.getSummary(AppLocalizations.of(context)!), style: textTheme.bodyLarge),
+        Text(result.getSummary(), style: textTheme.bodyLarge),
         Gap(Spacing.xl.h),
         Text(
-          AppLocalizations.of(context)!.quiz_theirSpectrum,
+          'Their spectrum',
           style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         Gap(Spacing.md.h),
@@ -184,10 +181,7 @@ class PartnerQuizResultScreen extends ConsumerWidget {
           (item) => Padding(
             padding: EdgeInsets.only(bottom: Spacing.sm.h),
             child: SpectrumBar(
-              label: CommunicationStyleResult.displayNameOf(
-                AppLocalizations.of(context)!,
-                item['key'] as String,
-              ),
+              label: item['label'] as String,
               percentage: item['value'] as int,
               color: colorScheme.primary.withValues(
                 alpha: item['key'] == result.primary ? 1 : 0.45,
@@ -198,23 +192,22 @@ class PartnerQuizResultScreen extends ConsumerWidget {
         ),
         Gap(Spacing.xl.h),
         Text(
-          AppLocalizations.of(context)!.quiz_whatThisMeans,
+          'What this means',
           style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         Gap(Spacing.md.h),
-        Text(result.getDescription(AppLocalizations.of(context)!), style: textTheme.bodyMedium),
+        Text(result.getDescription(), style: textTheme.bodyMedium),
         Gap(Spacing.xl.h),
         _buildDisclaimer(
           colorScheme,
           textTheme,
-          AppLocalizations.of(context)!.quiz_partnerCommNote,
+          'Your partner shared this with you. This reflects how they answered that day and can change with context, safety, culture, and relationship dynamics.',
         ),
       ],
     );
   }
 
   Widget _buildConflictContent(
-    BuildContext context,
     ConflictStyleResult result,
     ColorScheme colorScheme,
     TextTheme textTheme,
@@ -224,18 +217,18 @@ class PartnerQuizResultScreen extends ConsumerWidget {
       children: [
         Text(
           result.isTied || result.isMixed
-              ? result.getMixedDisplay(AppLocalizations.of(context)!)
-              : result.getPrimaryDisplay(AppLocalizations.of(context)!),
+              ? result.getMixedDisplay()
+              : result.getPrimaryDisplay(),
           style: textTheme.displaySmall?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.primary,
           ),
         ),
         Gap(Spacing.md.h),
-        Text(result.getSummary(AppLocalizations.of(context)!), style: textTheme.bodyLarge),
+        Text(result.getSummary(), style: textTheme.bodyLarge),
         Gap(Spacing.xl.h),
         Text(
-          AppLocalizations.of(context)!.quiz_theirSpectrum,
+          'Their spectrum',
           style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         Gap(Spacing.md.h),
@@ -243,10 +236,7 @@ class PartnerQuizResultScreen extends ConsumerWidget {
           (item) => Padding(
             padding: EdgeInsets.only(bottom: Spacing.sm.h),
             child: SpectrumBar(
-              label: ConflictStyleResult.displayNameOf(
-                AppLocalizations.of(context)!,
-                item['key'] as String,
-              ),
+              label: item['label'] as String,
               percentage: item['value'] as int,
               color: colorScheme.primary.withValues(
                 alpha: item['key'] == result.primary ? 1 : 0.45,
@@ -257,16 +247,16 @@ class PartnerQuizResultScreen extends ConsumerWidget {
         ),
         Gap(Spacing.xl.h),
         Text(
-          AppLocalizations.of(context)!.quiz_whatThisMeans,
+          'What this means',
           style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         Gap(Spacing.md.h),
-        Text(result.getDescription(AppLocalizations.of(context)!), style: textTheme.bodyMedium),
+        Text(result.getDescription(), style: textTheme.bodyMedium),
         Gap(Spacing.xl.h),
         _buildDisclaimer(
           colorScheme,
           textTheme,
-          AppLocalizations.of(context)!.quiz_partnerConflictNote,
+          'Your partner shared this with you. This reflects how they answered that day. Conflict responses can change with context, power, safety, culture, and relationship dynamics.',
         ),
       ],
     );

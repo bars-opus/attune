@@ -1,6 +1,5 @@
 // lib/features/quiz/domain/models/communication_style_result.dart
 
-import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 
 class CommunicationStyleResult extends Equatable {
@@ -95,10 +94,10 @@ class CommunicationStyleResult extends Equatable {
 
   List<Map<String, dynamic>> get spectrumData {
     return [
-      {'value': assertive, 'key': 'assertive'},
-      {'value': passive, 'key': 'passive'},
-      {'value': aggressive, 'key': 'aggressive'},
-      {'value': passiveAggressive, 'key': 'passive_aggressive'},
+      {'label': 'Assertive', 'value': assertive, 'key': 'assertive'},
+      {'label': 'Passive', 'value': passive, 'key': 'passive'},
+      {'label': 'Aggressive', 'value': aggressive, 'key': 'aggressive'},
+      {'label': 'Passive-Aggressive', 'value': passiveAggressive, 'key': 'passive_aggressive'},
     ]..sort((a, b) {
       final valueCompare = (b['value'] as int).compareTo(a['value'] as int);
       if (valueCompare != 0) {
@@ -112,47 +111,48 @@ class CommunicationStyleResult extends Equatable {
   bool get isMixed => separation < 10;
   bool get isTie => separation == 0;
 
-  String getPrimaryDisplay(AppLocalizations loc) {
-    return displayNameOf(loc, primary);
+  String getPrimaryDisplay() {
+    return _getDisplayName(primary);
   }
 
-  String getSecondaryDisplay(AppLocalizations loc) {
-    return displayNameOf(loc, secondary);
+  String getSecondaryDisplay() {
+    return _getDisplayName(secondary);
   }
 
-  String getMixedDisplay(AppLocalizations loc) {
-    return loc.quiz_commMixed(getPrimaryDisplay(loc), getSecondaryDisplay(loc));
+  String getMixedDisplay() {
+    return 'Mixed: ${getPrimaryDisplay()} + ${getSecondaryDisplay()}';
   }
 
-  /// The style's name in the person's language, by its key.
-  static String displayNameOf(AppLocalizations loc, String key) {
+  String _getDisplayName(String key) {
     switch (key) {
-      case 'assertive': return loc.quiz_commNameAssertive;
-      case 'passive': return loc.quiz_commNamePassive;
-      case 'aggressive': return loc.quiz_commNameAggressive;
-      case 'passive_aggressive': return loc.quiz_commNamePassiveAggressive;
+      case 'assertive': return 'Assertive';
+      case 'passive': return 'Passive';
+      case 'aggressive': return 'Aggressive';
+      case 'passive_aggressive': return 'Passive-Aggressive';
       default: return key;
     }
   }
 
-  String getSummary(AppLocalizations loc) {
-    final p = getPrimaryDisplay(loc);
-    final s = getSecondaryDisplay(loc);
-    if (isTie) return loc.quiz_commSummaryTie(p, s);
-    if (isMixed) return loc.quiz_commSummaryMixed(p, s);
-    return loc.quiz_commSummaryLean(p, s);
+  String getSummary() {
+    if (isTie) {
+      return 'Your answers show a mixed pattern, with ${getPrimaryDisplay()} and ${getSecondaryDisplay()} tied.';
+    }
+    if (isMixed) {
+      return 'Your answers show a mixed pattern, with ${getPrimaryDisplay()} and ${getSecondaryDisplay()} close together.';
+    }
+    return 'Your answers lean most toward ${getPrimaryDisplay()}, with ${getSecondaryDisplay()} also present.';
   }
 
-  String getDescription(AppLocalizations loc) {
+  String getDescription() {
     switch (primary) {
       case 'assertive':
-        return loc.quiz_commDescAssertive;
+        return 'Your answers suggest you often try to express needs directly while making room for the other person\'s perspective.';
       case 'passive':
-        return loc.quiz_commDescPassive;
+        return 'Your answers suggest you may sometimes hold back needs or disagreement, especially when speaking up feels difficult.';
       case 'aggressive':
-        return loc.quiz_commDescAggressive;
+        return 'Your answers suggest that strong feelings may sometimes come through as interruption, accusation, or forceful language. This is a pattern to notice, not a judgment about you.';
       case 'passive_aggressive':
-        return loc.quiz_commDescPassiveAggressive;
+        return 'Your answers suggest that frustration may sometimes come out indirectly rather than being named openly. This is a pattern to notice, not a fixed label.';
       default:
         return '';
     }

@@ -283,9 +283,14 @@ class FlowSecondaryButton extends StatefulWidget {
     required this.onPressed,
     this.busy = false,
     this.textStyle,
+    this.outlined = true,
   });
 
   final String label;
+
+  /// False: no border, the label alone (owner 2026-12-17: Dating's "Not
+  /// ready?"). Every other use keeps its outline.
+  final bool outlined;
 
   /// The label's style; null keeps the theme's (owner 2026-12-15: Dating's
   /// "Not ready?" is a size smaller).
@@ -357,7 +362,7 @@ class _FlowSecondaryButtonState extends State<FlowSecondaryButton> {
           foregroundColor: accent,
           // Busy is not disabled: the button keeps its look while it waits.
           disabledForegroundColor: busy ? accent : null,
-          side: BorderSide(color: accent),
+          side: widget.outlined ? BorderSide(color: accent) : BorderSide.none,
           textStyle: widget.textStyle,
           minimumSize: const Size.fromHeight(48),
           padding: EdgeInsets.symmetric(

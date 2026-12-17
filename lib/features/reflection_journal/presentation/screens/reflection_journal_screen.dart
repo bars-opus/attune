@@ -132,12 +132,11 @@ class _ReflectionJournalScreenState
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final docs = ReflectionJournalDocs();
-    final loc = AppLocalizations.of(context)!;
 
     final tabs = [
-      AppTabItem(label: loc.reflectionJournal_tabEntries, icon: Icons.edit, content: _EntriesTab()),
+      AppTabItem(label: 'Entries', icon: Icons.edit, content: _EntriesTab()),
       AppTabItem(
-        label: loc.reflectionJournal_tabPatterns,
+        label: 'Patterns',
         icon: Icons.pattern,
         content: _PatternsTab(),
       ),
@@ -176,7 +175,7 @@ class _ReflectionJournalScreenState
             : FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            loc.reflectionJournal_title,
+            'Personal reflection journal',
             style: textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface.withOpacity(0.8),
@@ -189,12 +188,12 @@ class _ReflectionJournalScreenState
           if (searchOn)
             CircleIconButton(
               icon: Icons.search_rounded,
-              tooltip: loc.reflectionJournal_searchTooltip,
+              tooltip: 'Search entries',
               onPressed: _openSearch,
             ),
           CircleIconButton(
             icon: Icons.notes_rounded,
-            tooltip: loc.reflectionJournal_helpTooltip,
+            tooltip: 'Journal help',
             onPressed: () {
               BottomSheetUtils.showDocumentationBottomSheet(
                 context: context,
@@ -238,7 +237,7 @@ class _ReflectionJournalScreenState
       // Fix round 1 (M-2): no new entry until it is known whether the
       // first-run question comes first. Not while searching.
       floatingActionButton: firstRun == null || searching ? null : Tooltip(
-        message: loc.reflectionJournal_newEntry,
+        message: 'New entry',
         child: AppFab(
           icon: Icons.edit_outlined,
           heroTag: 'journal-new',
@@ -287,7 +286,7 @@ Future<void> openNewJournalEntry(BuildContext context, WidgetRef ref) async {
     await context.pushNamed('journalEntry', extra: JournalEntryArgs(entryId: d.entry.id, isNew: true, prompt: prompt));
     await ref.read(journalListProvider.notifier).refresh();
   } catch (_) {
-    if (context.mounted) context.showErrorSnackbar(AppLocalizations.of(context)!.reflectionJournal_startEntryFailed);
+    if (context.mounted) context.showErrorSnackbar("Couldn't start a new entry. Please try again.");
   }
 }
 
@@ -307,19 +306,18 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(journalListProvider);
-    final loc = AppLocalizations.of(context)!;
     return async.when(
       // Spec 1 W9c (D8, batch-8 re-review N-1): a reload is an account
       // change (the list watches the account); the last account's list is
       // never shown while the new one's loads. Same-account refreshes are
       // `isRefreshing` and still keep the list on screen.
       skipLoadingOnReload: false,
-      loading: () => PlanningEntriesSkeleton(label: loc.reflectionJournal_loadingEntries),
+      loading: () => const PlanningEntriesSkeleton(label: 'Loading entries'),
       error: (error, _) => Center(
         child: ErrorStateWidget(
-          title: loc.reflectionJournal_somethingWrong,
-          subtitle: loc.reflectionJournal_entriesLoadFailed,
-          primaryActionLabel: loc.reflectionJournal_tryAgain,
+          title: 'Something went wrong',
+          subtitle: "We couldn't load your entries right now.",
+          primaryActionLabel: 'Try again',
           onPrimaryAction: () => ref.invalidate(journalListProvider),
         ),
       ),
@@ -328,10 +326,10 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
         Widget emptyState() => EmptyStateWidget(
               key: const ValueKey('journal-empty'),
               icon: Icons.book_outlined,
-              title: loc.reflectionJournal_emptyTitle,
+              title: 'Your journal is empty',
               // What stays private is the card above's to say (owner 2026-12-04).
-              subtitle: loc.reflectionJournal_emptyBody,
-              actionLabel: loc.reflectionJournal_writeEntry,
+              subtitle: "Write your first entry whenever you're ready.",
+              actionLabel: 'Write an entry',
               onAction: () => openNewJournalEntry(context, ref),
             );
         // Owner 2026-12-04: the journal's promise, below the entries until
@@ -355,7 +353,7 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
           // Journal onboarding Spec 3: while it isn't known whether the
           // first-run question comes first, the empty state waits.
           if (ref.watch(journalFirstRunProvider) == null) {
-            return PlanningEntriesSkeleton(label: loc.reflectionJournal_loadingEntries);
+            return const PlanningEntriesSkeleton(label: 'Loading entries');
           }
           // Scrolls, so large text never runs the two off the screen.
           return CustomScrollView(
@@ -430,7 +428,7 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
                               const SizedBox(width: Spacing.sm),
                               Expanded(
                                 child: Text(
-                                  loc.reflectionJournal_offlineNote,
+                                  "You're offline. Entries written on this phone are shown.",
                                   style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                                 ),
                               ),
@@ -451,7 +449,7 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
                       // (its first entry pinned, its last deleted).
                       NoteSectionsSliver(
                         sections: [
-                          if (s.pinned.isNotEmpty) section(loc.reflectionJournal_pinned, s.pinned),
+                          if (s.pinned.isNotEmpty) section('Pinned', s.pinned),
                           for (final g in noteDateSections(s.entries, (e) => e.createdAt, now)) section(g.title, g.items),
                         ],
                       ),
@@ -493,46 +491,55 @@ class _PatternsTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final patternsAsync = ref.watch(journalPatternsProvider);
     final textTheme = Theme.of(context).textTheme;
-    final loc = AppLocalizations.of(context)!;
     return patternsAsync.when(
-      loading: () => Padding(
+      loading: () => const Padding(
         padding: Spacing.allMd,
         child: Align(
           alignment: Alignment.topCenter,
-          child: PlanningRowsCardSkeleton(rows: const [0.7, 0.5, 0.6], label: loc.reflectionJournal_loadingPatterns),
+          child: PlanningRowsCardSkeleton(rows: [0.7, 0.5, 0.6], label: 'Loading patterns'),
         ),
       ),
       error: (error, stack) {
         debugPrint('reflection_journal error: $error');
-        return Center(
+        return const Center(
           child: ErrorStateWidget(
-            title: loc.reflectionJournal_somethingWrong,
-            subtitle: loc.reflectionJournal_patternsLoadFailed,
+            title: 'Something went wrong',
+            subtitle:
+                'We couldn\'t load your patterns right now. Please try again in a moment.',
           ),
         );
       },
       data: (patterns) {
-        if (patterns.status == 'insufficient_evidence') {
-          final empty = EmptyStateWidget(
-            icon: Icons.pattern,
-            title: loc.reflectionJournal_patternsNotEnoughTitle,
-            subtitle: loc.reflectionJournal_patternsNotEnoughBody,
-          );
-          // Journal onboarding Spec 3: "Where you're starting" above it.
-          if (!ref.watch(journalOnboardingOnProvider)) return empty;
+        // Journal onboarding Spec 3: "Where you're starting" above what
+        // Patterns shows. For everyone, whatever the patterns say (owner
+        // 2026-12-17), so the quiz results are always reachable here.
+        Widget withStart(Widget body) {
+          if (!ref.watch(journalOnboardingOnProvider)) return body;
           return ListView(
             // Room for the new-entry button, as the Entries list has.
             padding: AppContentWidth.padded(
               context,
               EdgeInsets.fromLTRB(Spacing.md.w, Spacing.md.w, Spacing.md.w, 96),
             ),
-            children: [const JournalStartingPointCard(), empty],
+            children: [const JournalStartingPointCard(), body],
+          );
+        }
+
+        if (patterns.status == 'insufficient_evidence') {
+          return withStart(
+            EmptyStateWidget(
+              icon: Icons.pattern,
+              title: 'Not enough entries yet',
+              subtitle:
+                  'Once you\'ve written a few entries, patterns across them will show up here.',
+            ),
           );
         }
         // Spec 1 W9c: the newest entry read as a crisis: support, no
         // summary. "Not now" keeps it away for this run (PF-C6).
         if (patterns.status == 'support_offered') {
           if (ref.watch(journalPatternsSupportDismissedProvider)) {
+            final loc = AppLocalizations.of(context)!;
             return AllowLargeText(
               child: EmptyStateWidget(
                 icon: Icons.pattern,
@@ -552,26 +559,42 @@ class _PatternsTab extends ConsumerWidget {
         // say so rather than showing a blank page.
         // Subscriptions phase 3: patterns are new AI output and need Solo.
         if (patterns.status == 'premium') {
+          if (ref.watch(journalOnboardingOnProvider)) {
+            return withStart(
+              const PremiumNotice(
+                message: 'Patterns are part of Solo.',
+                need: PremiumNeed.solo,
+              ),
+            );
+          }
           return SingleChildScrollView(
             padding: EdgeInsets.all(Spacing.md.w),
-            child: PremiumNotice(
-              message: loc.reflectionJournal_patternsSolo,
+            child: const PremiumNotice(
+              message: 'Patterns are part of Solo.',
               need: PremiumNeed.solo,
             ),
           );
         }
         if (patterns.status == 'paused') {
-          return EmptyStateWidget(
-            icon: Icons.pattern,
-            title: loc.reflectionJournal_patternsPausedTitle,
-            subtitle: loc.reflectionJournal_patternsPausedBody,
+          return withStart(
+            EmptyStateWidget(
+              icon: Icons.pattern,
+              title: 'Patterns are paused for now',
+              subtitle: 'Your entries are saved and stay private to you.',
+            ),
           );
         }
 
-        return Padding(
-          padding: EdgeInsets.all(Spacing.md.w),
-          child: Text(patterns.summary ?? '', style: textTheme.bodyMedium),
+        final summary = Text(
+          patterns.summary ?? '',
+          style: textTheme.bodyMedium,
         );
+        if (ref.watch(journalOnboardingOnProvider)) {
+          return withStart(
+            Padding(padding: EdgeInsets.only(top: Spacing.md.h), child: summary),
+          );
+        }
+        return Padding(padding: EdgeInsets.all(Spacing.md.w), child: summary);
       },
     );
   }

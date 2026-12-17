@@ -10,6 +10,8 @@ import 'package:attune/features/me/presentation/widgets/me_home_skeleton.dart';
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/data/journal_reminder_service.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
+import 'package:attune/features/onboarding/domain/home_state.dart';
+import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
 import 'package:attune/features/relationships/presentation/relationship_lifecycle_providers.dart';
 import 'package:attune/features/safety/data/dating_lock_store.dart';
 import 'package:attune/home/home_seams.dart';
@@ -88,14 +90,63 @@ void main() {
     expect(find.byType(MeHomeSkeleton), findsOneWidget);
     expect(find.bySemanticsLabel('Loading'), findsOneWidget);
     // Nothing of the real screen under it: it lands all at once.
-    expect(find.text('Quizzes'), findsNothing);
+    expect(find.text('Healing'), findsNothing);
     gateway.hold!.complete(
       const DatingHome(state: DatingHomeState.notStarted),
     );
     await t.pumpAndSettle();
     expect(find.byType(MeHomeSkeleton), findsNothing);
     expect(find.text('Set up Dating'), findsOneWidget);
-    expect(find.text('Quizzes'), findsOneWidget);
+    // Below the Personal journal card, which always shows (owner
+    // 2026-12-17).
+    await t.scrollUntilVisible(
+      find.text('Healing'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Healing'), findsOneWidget);
+  });
+
+  // Owner 2026-12-16: on a restart the first frame comes from the cache,
+  // which never says Dating (safety). The path is unknown until the live
+  // answer, so Me shows its skeleton then too, not the grid at the top.
+  testWidgets('path not known yet: the skeleton, not the grid', (t) async {
+    await t.pumpWidget(const SizedBox());
+    FlutterSecureStorage.setMockInitialValues({});
+    await pumpFlowScreen(
+      t,
+      () => const MeHomeScreen(home: HomeSnapshot(tab: AppTab.me)),
+      overrides: _overrides(),
+    );
+    expect(find.byType(MeHomeSkeleton), findsOneWidget);
+    expect(find.text('Healing'), findsNothing);
+  });
+
+  testWidgets('path never known (offline): the page after 4 s', (t) async {
+    await t.pumpWidget(const SizedBox());
+    FlutterSecureStorage.setMockInitialValues({});
+    await pumpFlowScreen(
+      t,
+      () => const MeHomeScreen(home: HomeSnapshot(tab: AppTab.me)),
+      overrides: _overrides(),
+    );
+    expect(find.byType(MeHomeSkeleton), findsOneWidget);
+    await t.pump(const Duration(seconds: 4));
+    await t.pump();
+    expect(find.byType(MeHomeSkeleton), findsNothing);
+    expect(find.text('Healing'), findsOneWidget);
+  });
+
+  testWidgets('Just for me: no skeleton once the path is known', (t) async {
+    await t.pumpWidget(const SizedBox());
+    FlutterSecureStorage.setMockInitialValues({});
+    await pumpFlowScreen(
+      t,
+      () => MeHomeScreen(home: snapshotOf(homeJson(path: 'just_me'))),
+      overrides: _overrides(),
+    );
+    expect(find.byType(MeHomeSkeleton), findsNothing);
+    expect(find.text('Healing'), findsOneWidget);
   });
 
   testWidgets('locked: no skeleton, the lock row needs no read', (t) async {

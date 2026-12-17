@@ -132,7 +132,7 @@ class JournalStartingPointCard extends ConsumerWidget {
             ),
           ),
         );
-      } else if (lovingWays(loc, loving) case final ways?) {
+      } else if (lovingWays(loving) case final ways?) {
         // Nothing rated as helping: no line for it (fix round 1, M-4).
         insights++;
         rows.add(
@@ -162,7 +162,7 @@ class JournalStartingPointCard extends ConsumerWidget {
             ),
           ),
         );
-      } else if (attachmentSentence(loc, attachment.resultType) case final sentence
+      } else if (attachmentSentence(attachment.resultType) case final sentence
           when sentence.isNotEmpty) {
         // A type with no words of its own: no line (fix round 1, M-5).
         insights++;

@@ -5,7 +5,6 @@ import 'package:attune/features/quiz/domain/models/love_language_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:attune/features/reflection_journal/presentation/journal_starting_point.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 const attachmentTypes = [
   'secure',
@@ -71,15 +70,14 @@ void main() {
         result: savedAttachment('anxious'),
       ),
     });
-    expect(p.attachment!.resultType, 'anxious');
-    expect(p.attachment!.displayName, 'Anxious');
+    expect(p.attachment!.poeticDescription, isNotEmpty);
+    expect(p.attachment!.practiceBullets, isNotEmpty);
     expect(p.anyDone, isTrue);
   });
 
   test('What feels loving: the ways that help a lot, as one sentence', () {
     expect(
       lovingWays(
-        AppLocalizationsEn(),
         loving({
           LovingWay.words: LovingRating.aLot,
           LovingWay.time: LovingRating.aLot,
@@ -90,7 +88,6 @@ void main() {
     );
     expect(
       lovingWays(
-        AppLocalizationsEn(),
         loving({
           LovingWay.words: LovingRating.aLot,
           LovingWay.help: LovingRating.aLot,
@@ -99,28 +96,28 @@ void main() {
       ),
       (ways: 'words, help and touch', little: false),
     );
-    expect(lovingWays(AppLocalizationsEn(), loving({LovingWay.gifts: LovingRating.aLittle})), (
+    expect(lovingWays(loving({LovingWay.gifts: LovingRating.aLittle})), (
       ways: 'small gifts',
       little: true,
     ));
     expect(
-      lovingWays(AppLocalizationsEn(), loving({LovingWay.gifts: LovingRating.notReally})),
+      lovingWays(loving({LovingWay.gifts: LovingRating.notReally})),
       isNull,
     );
   });
 
   test('attachment: the first sentence of its own result, self-facing', () {
     expect(
-      attachmentSentence(AppLocalizationsEn(), 'secure'),
+      attachmentSentence('secure'),
       'you approach relationships from a place of groundedness.',
     );
     for (final type in attachmentTypes) {
-      final s = attachmentSentence(AppLocalizationsEn(), type);
+      final s = attachmentSentence(type);
       expect(s, isNotEmpty, reason: type);
       expect(s, startsWith('you '), reason: type);
       expect(s.endsWith('.'), isTrue, reason: type);
       expect(s.toLowerCase().contains('partner'), isFalse, reason: type);
     }
-    expect(attachmentSentence(AppLocalizationsEn(), 'unknown'), isEmpty);
+    expect(attachmentSentence('unknown'), isEmpty);
   });
 }

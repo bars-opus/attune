@@ -222,8 +222,7 @@ async function analyzeSegment(
     segment.map((message) => String(message.id)),
   );
 
-  const [profiles, conflictSessions30d, existingPatterns, translatorNeedCounts, totalSessions] = await Promise.all([
-    loadRelationshipProfiles(supabase, relationship),
+  const [conflictSessions30d, existingPatterns, translatorNeedCounts, totalSessions] = await Promise.all([
     loadConflictSessionCount(supabase, relationship.id),
     loadExistingPatterns(supabase, relationship.id),
     loadTranslatorNeedCounts(supabase, relationship.id),
@@ -239,7 +238,6 @@ async function analyzeSegment(
       messageCount: fullMessageCount,
       oneSidedSession: oneSided,
       conflictSessions30d,
-      profiles,
     }),
     maxOutputTokens: 500,
     runtimeProhibitedPatterns: partnerNamePatterns([
@@ -384,8 +382,7 @@ export async function retryExistingSession(
   )];
   const retrySourceType = String(sessionRow.source_type ?? "native");
 
-  const [profiles, conflictSessions30d, existingPatterns, translatorNeedCounts, totalSessions] = await Promise.all([
-    loadRelationshipProfiles(supabase, relationship),
+  const [conflictSessions30d, existingPatterns, translatorNeedCounts, totalSessions] = await Promise.all([
     loadConflictSessionCount(supabase, relationship.id),
     loadExistingPatterns(supabase, relationship.id),
     loadTranslatorNeedCounts(supabase, relationship.id),
@@ -401,7 +398,6 @@ export async function retryExistingSession(
       messageCount: Number(sessionRow.message_count ?? transcriptMessages.length),
       oneSidedSession: sessionRow.one_sided_session === true,
       conflictSessions30d,
-      profiles,
     }),
     maxOutputTokens: 500,
     runtimeProhibitedPatterns: partnerNamePatterns([
@@ -554,27 +550,6 @@ async function consumeMessagesIntoSession(
   if (error) throw error;
 }
 
-async function loadRelationshipProfiles(
-  supabase: ReturnType<typeof serviceRoleClient>,
-  relationship: RelationshipContext,
-) {
-  const { data, error } = await supabase
-    .from("psych_profiles")
-    .select("user_id, attachment_style")
-    .in("user_id", [relationship.userA.id, relationship.userB.id].filter(Boolean));
-  if (error) throw error;
-
-  const byUser = new Map((data ?? []).map((row: { user_id: string; attachment_style: unknown }) => [
-    row.user_id,
-    row.attachment_style ?? {},
-  ]));
-
-  return {
-    userAAttachment: byUser.get(relationship.userA.id) ?? {},
-    userBAttachment: byUser.get(relationship.userB.id) ?? {},
-  };
-}
-
 async function loadConflictSessionCount(
   supabase: ReturnType<typeof serviceRoleClient>,
   relationshipId: string,
@@ -660,10 +635,6 @@ function buildLayerTwoPrompt(input: {
   messageCount: number;
   oneSidedSession: boolean;
   conflictSessions30d: number;
-  profiles: {
-    userAAttachment: unknown;
-    userBAttachment: unknown;
-  };
 }) {
   return `
 You are a relationship intelligence system. Analyse this conversation session.
@@ -672,8 +643,6 @@ FULL SESSION (${input.messageCount} messages):
 ${JSON.stringify(input.transcriptMessages)}
 
 RELATIONSHIP CONTEXT:
-- User A attachment: ${JSON.stringify(input.profiles.userAAttachment)}
-- User B attachment: ${JSON.stringify(input.profiles.userBAttachment)}
 - Conflict sessions last 30 days: ${input.conflictSessions30d}
 - One-sided session: ${input.oneSidedSession}
 

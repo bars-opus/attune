@@ -25,8 +25,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/fake_journal.dart';
-import 'package:attune/features/quiz/domain/attachment_copy.dart';
-import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 /// Who is signed in; tests change it to switch accounts.
 final testAccountProvider = StateProvider<String?>((_) => fakeJournalUser);
@@ -114,7 +112,7 @@ Future<OnboardingJournal> pumpOnboardingJournal(
         builder:
             (_, s) => _Stub(
               'Loving result screen: '
-              '${(s.extra! as LoveLanguageResult).summaryFor(AppLocalizationsEn())}',
+              '${(s.extra! as LoveLanguageResult).summary}',
             ),
       ),
       GoRoute(
@@ -129,7 +127,7 @@ Future<OnboardingJournal> pumpOnboardingJournal(
           final args = s.extra! as ({AttachmentResult result, String quizType});
           return _Stub(
             'Attachment result screen: ${args.result.displayName}, '
-            '${args.quizType}, ${attachmentPoeticDescription(AppLocalizationsEn(), args.result.resultType).length}',
+            '${args.quizType}, ${args.result.poeticDescription.length}',
           );
         },
       ),
