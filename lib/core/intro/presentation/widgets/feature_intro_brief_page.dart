@@ -3,6 +3,7 @@
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart';
 import 'package:attune/core/intro/presentation/widgets/intro_brief_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Page 1 of FeatureIntroFlowScreen: icon, title, subtitle from the
 /// module plus one feature-specific brief paragraph (the shared
@@ -20,7 +21,9 @@ class FeatureIntroBriefPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IntroBriefLayout(
     icon: module.icon,
-    title: 'Welcome\nTo ${module.getTitle(context)}',
+    title: AppLocalizations.of(
+      context,
+    )!.core_introWelcome(module.getTitle(context)),
     subtitle: module.getSubtitle(context),
     paragraph: briefParagraph,
   );

@@ -26,6 +26,7 @@ import 'package:attune/home/widgets/home_tab.dart';
 import 'package:attune/home/widgets/home_widget_responsive.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Bumped whenever code outside HomeScreen's own subtree needs to force an
 /// immediate relationship-mode resync — currently only
@@ -303,7 +304,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         // Never surfaced: this is a background reconciliation with no
         // user-visible failure path (the catch below swallows it and the
         // next launch/resume retries). Required by the helper's signature.
-        userMessage: 'Could not check your relationship status.',
+        userMessage: 'Could not check your relationship status.', // i18n-ignore
       );
 
       // The store was captured before the await above, but auth can change
@@ -548,7 +549,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final tabs = [
       HomeTab(
         id: 'opinions',
-        label: 'Opinions',
+        label: loc.support_childReportOpinions,
         icon: Icons.forum_outlined,
         activeIcon: Icons.forum,
         screen: ref.watch(homeOpinionsTabProvider),

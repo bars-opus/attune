@@ -7,6 +7,7 @@ import 'package:attune/core/polls/data/models/poll_model.dart';
 import 'package:attune/core/polls/presentation/providers/poll_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Renders a poll attached to an opinion or a forum topic (§8.11).
 ///
@@ -73,7 +74,7 @@ class _PollBodyState extends ConsumerState<_PollBody> {
     // — vote/retract are authenticated-only RPCs, so a guest tap should
     // explain why rather than surface a raw error from deep in the call.
     if (Supabase.instance.client.auth.currentUser == null) {
-      context.showErrorSnackbar('Sign in to perform this action');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.core_signInRequired);
       return;
     }
 
@@ -105,7 +106,7 @@ class _PollBodyState extends ConsumerState<_PollBody> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(_voteErrorMessage(error))));
+      ).showSnackBar(SnackBar(content: Text(_voteErrorMessage(context, error))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -126,9 +127,9 @@ class _PollBodyState extends ConsumerState<_PollBody> {
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.warning,
-        title: 'Change your vote?',
-        message: 'Switch your vote to "${option.label}"?',
-        confirmText: 'Change vote',
+        title: AppLocalizations.of(context)!.core_pollChangeVoteTitle,
+        message: AppLocalizations.of(context)!.core_pollChangeVoteMessage(option.label),
+        confirmText: AppLocalizations.of(context)!.core_pollChangeVoteConfirm,
         onConfirm: () => completer.complete(true),
         onCancel: () => completer.complete(false),
       ),
@@ -139,15 +140,15 @@ class _PollBodyState extends ConsumerState<_PollBody> {
   }
 
   /// Maps the RPC's stable error codes to something a person can act on.
-  String _voteErrorMessage(Object error) {
+  String _voteErrorMessage(BuildContext context, Object error) {
     final text = error.toString();
     if (text.contains('posting_banned')) {
-      return 'Your account is temporarily restricted from voting.';
+      return AppLocalizations.of(context)!.core_pollVoteRestricted;
     }
     if (text.contains('not_authenticated')) {
-      return 'Verify your phone number to vote in polls.';
+      return AppLocalizations.of(context)!.core_pollVerifyPhone;
     }
-    return 'Could not register your vote. Try again.';
+    return AppLocalizations.of(context)!.core_pollVoteFailed;
   }
 
   @override
@@ -177,8 +178,10 @@ class _PollBodyState extends ConsumerState<_PollBody> {
           padding: const EdgeInsets.only(top: Spacing.xs),
           child: Text(
             poll.hasVoted
-                ? '${_voteLabel(poll.totalVotes)} · Tap your choice to undo'
-                : 'Vote to see results',
+                ? AppLocalizations.of(context)!.core_pollVotesSummary(
+                  _voteLabel(context, poll.totalVotes),
+                )
+                : AppLocalizations.of(context)!.core_pollVoteToSee,
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -189,9 +192,9 @@ class _PollBodyState extends ConsumerState<_PollBody> {
     );
   }
 
-  String _voteLabel(int? total) {
-    if (total == null) return 'Results';
-    return total == 1 ? '1 vote' : '$total votes';
+  String _voteLabel(BuildContext context, int? total) {
+    if (total == null) return AppLocalizations.of(context)!.core_pollResults;
+    return AppLocalizations.of(context)!.core_pollVoteCount(total);
   }
 }
 

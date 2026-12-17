@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 enum ErrorStateType {
   networkError,
@@ -233,9 +234,9 @@ class ErrorStateWidget extends StatelessWidget {
       case ErrorStateType.custom:
         return (
           Icons.error_outline_outlined,
-          'Error',
-          'An error occurred.',
-          'Retry',
+          AppLocalizations.of(context)!.core_errorCustomTitle,
+          AppLocalizations.of(context)!.core_errorCustomSubtitle,
+          AppLocalizations.of(context)!.commonRetry,
         );
     }
   }
@@ -269,7 +270,9 @@ class _ErrorDetailsState extends State<_ErrorDetails> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                _expanded ? 'Hide details' : 'Show details',
+                _expanded
+                    ? AppLocalizations.of(context)!.core_errorHideDetails
+                    : AppLocalizations.of(context)!.core_errorShowDetails,
                 style: TextStyle(
                   color: widget.colorScheme.primary,
                   fontSize: widget.compact ? 12.sp : 14.sp,

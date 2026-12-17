@@ -129,7 +129,7 @@ class AppPieChartState extends State<AppPieChart> with SingleTickerProviderState
                   color: s.color,
                   radius: size / 2,
                   showTitle: total > 0 && s.value / total >= labelShare,
-                  title: '${s.valueLabel}\n${s.label}',
+                  title: '${s.valueLabel}\n${s.label}', // i18n-ignore
                   titlePositionPercentageOffset: 0.62,
                   titleStyle: theme.textTheme.labelMedium?.copyWith(
                     color: s.textColor,

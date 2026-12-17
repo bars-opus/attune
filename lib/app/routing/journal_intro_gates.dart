@@ -6,33 +6,34 @@ import 'package:attune/app/documentations/user_manual/data/reflection_journal_do
 import 'package:attune/core/intro/data/seen_feature_intro_store.dart';
 import 'package:attune/core/intro/presentation/widgets/feature_intro_flow_gate.dart';
 import 'package:flutter/widgets.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The personal (Reflection) journal.
 Widget personalJournalIntroGate({
   required Widget Function() buildFeature,
   SeenFeatureIntroStore? storeOverride,
-}) => FeatureIntroFlowGate(
-  module: ReflectionJournalDocs(),
-  briefParagraph:
-      'Your journal is private: your partner never sees what you write. '
-      'Write when you want, as much or as little as you like. There are no '
-      'streaks to keep.',
-  launchLabel: 'Open my journal',
-  buildFeature: buildFeature,
-  storeOverride: storeOverride,
+}) => Builder(
+  builder:
+      (context) => FeatureIntroFlowGate(
+        module: ReflectionJournalDocs(),
+        briefParagraph: AppLocalizations.of(context)!.app_personalJournalBrief,
+        launchLabel: AppLocalizations.of(context)!.app_personalJournalOpen,
+        buildFeature: buildFeature,
+        storeOverride: storeOverride,
+      ),
 );
 
 /// The couples journal (Planning, Calendar, Map).
 Widget couplesJournalIntroGate({
   required Widget Function() buildFeature,
   SeenFeatureIntroStore? storeOverride,
-}) => FeatureIntroFlowGate(
-  module: CouplesJournalDocs(),
-  briefParagraph:
-      'One journal you both see, for your plans, dates and money. Either of '
-      'you can add or change anything, and you both see every change. For '
-      'thoughts just for you, use your personal journal.',
-  launchLabel: 'Open our journal',
-  buildFeature: buildFeature,
-  storeOverride: storeOverride,
+}) => Builder(
+  builder:
+      (context) => FeatureIntroFlowGate(
+        module: CouplesJournalDocs(),
+        briefParagraph: AppLocalizations.of(context)!.app_couplesJournalBrief,
+        launchLabel: AppLocalizations.of(context)!.app_couplesJournalOpen,
+        buildFeature: buildFeature,
+        storeOverride: storeOverride,
+      ),
 );

@@ -1,6 +1,7 @@
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// "Take a photo" or "Choose from library": the app's one photo source
 /// picker (owner 2026-11-30). Null when put away. [video] words it for a
@@ -25,12 +26,15 @@ Future<ImageSource?> showPhotoSourceSheet(
     items: [
       GlassMenuItem(
         value: ImageSource.gallery,
-        label: libraryLabel ?? 'Choose from library',
+        label: libraryLabel ?? AppLocalizations.of(context)!.core_photoChooseFromLibrary,
         icon: Icons.photo_library_outlined,
       ),
       GlassMenuItem(
         value: ImageSource.camera,
-        label: cameraLabel ?? (video ? 'Record a video' : 'Take a photo'),
+        label: cameraLabel ??
+            (video
+                ? AppLocalizations.of(context)!.core_photoRecordVideo
+                : AppLocalizations.of(context)!.core_photoTakePhoto),
         icon: video ? Icons.videocam_outlined : Icons.photo_camera_outlined,
       ),
     ],

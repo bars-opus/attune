@@ -4,6 +4,7 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/opinions/presentation/providers/opinion_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Tappable summary row for the tag picker (ATTUNE_MASTER_SPEC.md §8.11
 /// "Tags", FORUM.md §7), opened via
@@ -103,7 +104,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           children: [
             Expanded(
               child: InfoRowWidget(
-                title: 'Tags',
+                title: AppLocalizations.of(context)!.core_tagsTitle,
                 subtitle: '${_selected.length}/${TagPickerRow.maxTags}',
                 iconColor: colorScheme.onBackground,
                 icon: Icons.close,
@@ -154,8 +155,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
         Gap(Spacing.xl.h),
         // Shared by the Opinion and Forum composers, so it names neither.
         SemanticContainerWidget(
-          content:
-              'Tags help people find posts about the same thing. Pick the ones that fit best.',
+          content: AppLocalizations.of(context)!.core_tagPickerNote,
           icon: Icons.sell_outlined,
           title: '',
           backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),

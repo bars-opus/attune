@@ -1,13 +1,14 @@
 // lib/core/widgets/search_form_field.dart
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter/services.dart' show TextInputFormatter;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Universal search field with FormField benefits (validation, form integration)
 class SearchFormField extends FormField<String> {
   SearchFormField({
     super.key,
     TextEditingController? controller,
-    String hintText = 'Search...',
+    String? hintText,
     bool autofocus = false,
     bool showClearButton = true,
     bool showSearchIcon = true,
@@ -33,7 +34,7 @@ class SearchFormField extends FormField<String> {
     TextInputAction textInputAction = TextInputAction.search,
     int? maxLines = 1,
     // Localise via callsite: pass AppLocalizations.of(context).cancel
-    String cancelLabel = 'Cancel',
+    String? cancelLabel,
     // A keyboard that never learns or suggests (Dating's rule, W3 M-12).
     bool privateKeyboard = false,
     List<TextInputFormatter>? inputFormatters,
@@ -55,7 +56,9 @@ class SearchFormField extends FormField<String> {
              externalController: controller,
              initialValue: field.value ?? '',
              onFormFieldChanged: field.didChange,
-             hintText: hintText,
+             hintText:
+                 hintText ??
+                 AppLocalizations.of(field.context)!.searchAppBarSearchHint,
              autofocus: autofocus,
              showClearButton: showClearButton,
              showSearchIcon: showSearchIcon,
@@ -79,7 +82,8 @@ class SearchFormField extends FormField<String> {
              hasError: field.hasError,
              errorText: field.errorText,
              decoration: decoration,
-             cancelLabel: cancelLabel,
+             cancelLabel:
+                 cancelLabel ?? AppLocalizations.of(field.context)!.commonCancel,
              privateKeyboard: privateKeyboard,
              inputFormatters: inputFormatters,
            );
@@ -147,7 +151,7 @@ class _SearchFormFieldContent extends StatefulWidget {
     this.hasError = false,
     this.errorText,
     this.decoration,
-    this.cancelLabel = 'Cancel',
+    required this.cancelLabel,
     this.privateKeyboard = false,
     this.inputFormatters,
   });
@@ -397,7 +401,7 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
 
 class FilterableSearchFormField extends StatelessWidget {
   final TextEditingController? controller;
-  final String hintText;
+  final String? hintText;
   final List<String> filterChips;
   final List<String> selectedFilters;
   final ValueChanged<List<String>> onFiltersChanged;
@@ -413,12 +417,12 @@ class FilterableSearchFormField extends StatelessWidget {
   final bool autofocus;
   final FocusNode? focusNode;
   final bool isLoading;
-  final String cancelLabel;
+  final String? cancelLabel;
 
   const FilterableSearchFormField({
     super.key,
     this.controller,
-    this.hintText = 'Search and filter...',
+    this.hintText,
     required this.filterChips,
     required this.selectedFilters,
     required this.onFiltersChanged,
@@ -434,7 +438,7 @@ class FilterableSearchFormField extends StatelessWidget {
     this.autofocus = false,
     this.filterIcons,
     this.isLoading = false,
-    this.cancelLabel = 'Cancel',
+    this.cancelLabel,
   });
 
   @override
@@ -445,7 +449,8 @@ class FilterableSearchFormField extends StatelessWidget {
         SearchFormField(
           controller: controller,
           onCancelPressed: onCancelPressed,
-          hintText: hintText,
+          hintText:
+              hintText ?? AppLocalizations.of(context)!.core_searchAndFilterHint,
           onChanged: onSearchChanged,
           onFieldSubmitted: onSearchSubmitted,
           onSaved: onSaved,

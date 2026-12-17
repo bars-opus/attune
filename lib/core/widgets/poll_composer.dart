@@ -2,6 +2,7 @@
 
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter/services.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Tappable icon button that opens [PollComposer], via
 /// [BottomSheetUtils.showDocumentationBottomSheet] — the same modal-sheet
@@ -82,7 +83,7 @@ class _PollComposerSheetState extends State<_PollComposerSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        BottomSheetHeader(title: 'Poll'),
+        BottomSheetHeader(title: AppLocalizations.of(context)!.core_pollComposerTitle),
 
         Gap(Spacing.md.h),
         PollComposer(
@@ -92,7 +93,7 @@ class _PollComposerSheetState extends State<_PollComposerSheet> {
         Gap(Spacing.lg.h),
 
         SemanticContainerWidget(
-          content: 'Options can\'t be edited after posting.',
+          content: AppLocalizations.of(context)!.core_pollComposerNote,
           icon: Icons.info_outline,
           title: '',
           backgroundColor: Colors.grey.withOpacity(0.1),
@@ -265,13 +266,13 @@ class _PollComposerState extends State<PollComposer> {
         Row(
           children: [
             Text(
-              'Poll',
+              AppLocalizations.of(context)!.core_pollComposerTitle,
               style: textTheme.titleSmall?.copyWith(
                 color: colorScheme.onSurface,
               ),
             ),
             const Spacer(),
-            TextButton(onPressed: _remove, child: const Text('Remove')),
+            TextButton(onPressed: _remove, child: Text(AppLocalizations.of(context)!.core_pollRemove)),
           ],
         ),
         const Gap(Spacing.xs),
@@ -297,7 +298,7 @@ class _PollComposerState extends State<PollComposer> {
                         PollComposer.maxOptionLength,
                       ),
                     ],
-                    hintText: 'Option ${i + 1}',
+                    hintText: AppLocalizations.of(context)!.core_pollOptionHint(i + 1),
                   ),
                 ),
                 // Only removable down to the 2-option minimum.
@@ -305,7 +306,7 @@ class _PollComposerState extends State<PollComposer> {
                   IconButton(
                     onPressed: () => _removeOptionField(i),
                     icon: const Icon(Icons.close, size: 18),
-                    tooltip: 'Remove option ${i + 1}',
+                    tooltip: AppLocalizations.of(context)!.core_pollRemoveOption(i + 1),
                   ),
               ],
             ),
@@ -316,7 +317,7 @@ class _PollComposerState extends State<PollComposer> {
             child: TextButton.icon(
               onPressed: _addOptionField,
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add option'),
+              label: Text(AppLocalizations.of(context)!.core_pollAddOption),
             ),
           ),
       ],

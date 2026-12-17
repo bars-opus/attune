@@ -111,7 +111,7 @@ class _AppState extends ConsumerState<App> {
     return ScreenUtilConfig.builder(
       builder: (context) {
         return MaterialApp.router(
-          title: 'Attune',
+          title: 'Attune', // i18n-ignore
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,

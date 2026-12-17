@@ -15,6 +15,7 @@ import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The search field, in the app bar in place of the title while a notes
 /// screen is in search: focused, with clear, the keyboard's Search key and
@@ -188,7 +189,7 @@ class _NoteSearchResultsState<T> extends State<NoteSearchResults<T>> {
         _hasMore = page.hasMore;
       });
     } catch (_) {
-      if (mounted) context.showErrorSnackbar('Search needs a connection.');
+      if (mounted) context.showErrorSnackbar(AppLocalizations.of(context)!.core_searchNeedsConnection);
     } finally {
       if (mounted) setState(() => _loadingMore = false);
     }
@@ -203,15 +204,15 @@ class _NoteSearchResultsState<T> extends State<NoteSearchResults<T>> {
     if (_failed) {
       return _centred(EmptyStateWidget(
         type: EmptyStateType.noInternet,
-        title: 'Search needs a connection.',
+        title: AppLocalizations.of(context)!.core_searchNeedsConnection,
         subtitle: widget.failedSubtitle,
-        actionLabel: 'Try again',
+        actionLabel: AppLocalizations.of(context)!.errorRetry,
         onAction: _run,
       ));
     }
     if (_hits.isEmpty) {
       return _centred(Column(mainAxisSize: MainAxisSize.min, children: [
-        const EmptyStateWidget(type: EmptyStateType.noResults, title: 'No matches', subtitle: 'Try a different word.'),
+        EmptyStateWidget(type: EmptyStateType.noResults, title: AppLocalizations.of(context)!.emptyStateNoResultsTitle, subtitle: AppLocalizations.of(context)!.core_searchNoMatches),
         if (note != null) note,
       ]));
     }
@@ -222,7 +223,7 @@ class _NoteSearchResultsState<T> extends State<NoteSearchResults<T>> {
         // A new search over the last one's hits: a thin line, not a spinner.
         SizedBox(
           height: 2,
-          child: _loading ? const LinearProgressIndicator(semanticsLabel: 'Searching') : null,
+          child: _loading ? LinearProgressIndicator(semanticsLabel: AppLocalizations.of(context)!.core_searching) : null,
         ),
         if (note != null) note,
         AnimatedKeyedColumn(children: [
@@ -236,7 +237,7 @@ class _NoteSearchResultsState<T> extends State<NoteSearchResults<T>> {
           Padding(
             padding: const EdgeInsets.all(Spacing.md),
             child: Center(
-              child: AppButton(label: 'Show more', variant: ButtonVariant.outline, onPressed: _loadingMore ? null : _more),
+              child: AppButton(label: AppLocalizations.of(context)!.core_searchShowMore, variant: ButtonVariant.outline, onPressed: _loadingMore ? null : _more),
             ),
           ),
       ],
@@ -263,7 +264,7 @@ class NoteSearchSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final divider = Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5);
     return Semantics(
-      label: 'Searching',
+      label: AppLocalizations.of(context)!.core_searching,
       liveRegion: true,
       child: ExcludeSemantics(
         child: ListView(

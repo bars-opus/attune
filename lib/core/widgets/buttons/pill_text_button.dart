@@ -1,6 +1,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const double _minTarget = 44;
 
@@ -10,12 +11,12 @@ const double _minTarget = 44;
 class PillTextButton extends StatelessWidget {
   const PillTextButton({
     super.key,
-    this.label = 'Done',
+    this.label,
     this.onPressed,
     this.enabled = true,
   });
 
-  final String label;
+  final String? label;
   final VoidCallback? onPressed;
 
   /// False greys the word and ignores taps (a Save with nothing valid to
@@ -64,7 +65,7 @@ class PillTextButton extends StatelessWidget {
               child: Center(
                 widthFactor: 1,
                 child: Text(
-                  label,
+                  label ?? AppLocalizations.of(context)!.commonDone,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color:
                         enabled

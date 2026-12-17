@@ -11742,6 +11742,672 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Snackbar shown when someone who isn't signed in taps a button that needs an account (create button, poll vote).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to perform this action'**
+  String get core_signInRequired;
+
+  /// Spoken announcement (screen reader) while a confirmation sheet's action is running.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment…'**
+  String get core_oneMoment;
+
+  /// Link in an error panel that opens the technical details.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get core_errorShowDetails;
+
+  /// Link in an error panel that closes the technical details.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details'**
+  String get core_errorHideDetails;
+
+  /// Title of an error panel when the caller gave no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get core_errorCustomTitle;
+
+  /// Message of an error panel when the caller gave no message.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred.'**
+  String get core_errorCustomSubtitle;
+
+  /// Screen reader label for the menu that opens when a message is long-pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Message actions'**
+  String get core_messageActions;
+
+  /// Screen reader label of the plus button that opens the full emoji reaction picker.
+  ///
+  /// In en, this message translates to:
+  /// **'More reactions'**
+  String get core_moreReactions;
+
+  /// Screen reader value of the swipeable card stack: which card is showing, for example 2 of 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {total}'**
+  String core_itemPosition(int position, int total);
+
+  /// Menu item that picks a photo or video from the phone's library.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get core_photoChooseFromLibrary;
+
+  /// Menu item that records a new video with the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a video'**
+  String get core_photoRecordVideo;
+
+  /// Menu item that takes a new photo with the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get core_photoTakePhoto;
+
+  /// Title of the confirmation sheet when someone taps another poll option after voting.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your vote?'**
+  String get core_pollChangeVoteTitle;
+
+  /// Body of the change-vote confirmation; the option is the poll answer they tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch your vote to \"{option}\"?'**
+  String core_pollChangeVoteMessage(String option);
+
+  /// Confirm button of the change-vote sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Change vote'**
+  String get core_pollChangeVoteConfirm;
+
+  /// Snackbar when the server refuses a poll vote because the account is restricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is temporarily restricted from voting.'**
+  String get core_pollVoteRestricted;
+
+  /// Snackbar when a poll vote needs a verified phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone number to vote in polls.'**
+  String get core_pollVerifyPhone;
+
+  /// Snackbar when a poll vote fails for any other reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not register your vote. Try again.'**
+  String get core_pollVoteFailed;
+
+  /// Line under a poll after the person voted: the vote count, then a hint that tapping their own choice removes the vote.
+  ///
+  /// In en, this message translates to:
+  /// **'{votes} · Tap your choice to undo'**
+  String core_pollVotesSummary(String votes);
+
+  /// Line under a poll before the person voted.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote to see results'**
+  String get core_pollVoteToSee;
+
+  /// Vote count shown as a word when the number of votes is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get core_pollResults;
+
+  /// Number of votes on a poll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vote} other{{count} votes}}'**
+  String core_pollVoteCount(int count);
+
+  /// Title of the poll composer sheet and of its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Poll'**
+  String get core_pollComposerTitle;
+
+  /// Info note in the poll composer: poll options are fixed once posted.
+  ///
+  /// In en, this message translates to:
+  /// **'Options can\'t be edited after posting.'**
+  String get core_pollComposerNote;
+
+  /// Button that removes the poll from the post being written.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get core_pollRemove;
+
+  /// Hint inside each poll option field.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {number}'**
+  String core_pollOptionHint(int number);
+
+  /// Tooltip of the button that removes one poll option.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove option {number}'**
+  String core_pollRemoveOption(int number);
+
+  /// Button that adds one more poll option.
+  ///
+  /// In en, this message translates to:
+  /// **'Add option'**
+  String get core_pollAddOption;
+
+  /// Default hint in a search field that also has filter chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and filter...'**
+  String get core_searchAndFilterHint;
+
+  /// Info note under the tag picker in the Opinion and Forum composers.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags help people find posts about the same thing. Pick the ones that fit best.'**
+  String get core_tagPickerNote;
+
+  /// Title shown in place of a profile when one of the two people blocked the other.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile unavailable'**
+  String get core_moderationProfileUnavailableTitle;
+
+  /// Message under the profile-unavailable title.
+  ///
+  /// In en, this message translates to:
+  /// **'This user has blocked you or been blocked.'**
+  String get core_moderationProfileUnavailableMessage;
+
+  /// Title shown in place of content that was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Content unavailable'**
+  String get core_moderationContentUnavailableTitle;
+
+  /// Message under the content-unavailable title.
+  ///
+  /// In en, this message translates to:
+  /// **'This content is no longer available.'**
+  String get core_moderationContentUnavailableMessage;
+
+  /// Title shown when a chat with a blocked person can't open.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat unavailable'**
+  String get core_moderationChatUnavailableTitle;
+
+  /// Message under the chat-unavailable title.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t chat with this user at this time.'**
+  String get core_moderationChatUnavailableMessage;
+
+  /// Title shown in place of anything unavailable when no more specific reason applies.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get core_moderationUnavailableTitle;
+
+  /// Message under the generic unavailable title.
+  ///
+  /// In en, this message translates to:
+  /// **'This content is not available.'**
+  String get core_moderationUnavailableMessage;
+
+  /// Default label of the forward button on each step of a stepped sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get core_next;
+
+  /// Default tooltip of the small button that closes an info pill.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get core_dismiss;
+
+  /// Default screen reader label of a loading skeleton for a note.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get core_loading;
+
+  /// Default label of the target line on a line chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get core_chartTarget;
+
+  /// Label of the slice that groups all the smaller slices of a pie chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get core_chartOther;
+
+  /// Button in the notification inbox's app bar that marks every notification as read.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get core_notifMarkAllRead;
+
+  /// Title of the empty notification inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get core_notifInboxEmptyTitle;
+
+  /// Message under the empty-inbox title.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll notify you when something arrives'**
+  String get core_notifInboxEmptyMessage;
+
+  /// Snackbar when a notification setting could not be saved and the switch went back.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that. Please try again.'**
+  String get core_notifSaveFailed;
+
+  /// Title of the error shown when the notification settings screen can't load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your notification settings'**
+  String get core_notifLoadFailedTitle;
+
+  /// Message under the load-failed title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get core_notifLoadFailedMessage;
+
+  /// Section title for the phone's own notification permission on the notification settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get core_notifThisPhone;
+
+  /// Row title when the phone allows Attune to send notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are on'**
+  String get core_notifPhoneOn;
+
+  /// Row title when the phone does not allow notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get core_notifPhoneOff;
+
+  /// Row subtitle when notifications are on; a tap opens the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change this in your phone\'s settings.'**
+  String get core_notifPhoneOnHint;
+
+  /// Row subtitle when notifications are off on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune can\'t tell you anything on this phone.'**
+  String get core_notifPhoneOffHint;
+
+  /// Button that asks the phone for notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get core_notifTurnOn;
+
+  /// Title of the switch for chat notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat notifications'**
+  String get core_notifChatTitle;
+
+  /// Subtitle of the chat notifications switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages and reactions from your partner, and safety notices about your chat.'**
+  String get core_notifChatSubtitle;
+
+  /// Title of the switch that shows message text in notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Show message previews'**
+  String get core_notifPreviewsTitle;
+
+  /// Subtitle of the message previews switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Off, a notification says only that there is a new message.'**
+  String get core_notifPreviewsSubtitle;
+
+  /// Error under the name field of a contact form when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name for this contact.'**
+  String get core_contactNameMissing;
+
+  /// Error under the name field when the name is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'A name can be up to {max} characters long.'**
+  String core_contactNameTooLong(int max);
+
+  /// Error under the name field when it holds a control character.
+  ///
+  /// In en, this message translates to:
+  /// **'The name has a character that cannot be saved.'**
+  String get core_contactNameBadChar;
+
+  /// Error under the role field when the role is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'A role can be up to {max} characters long.'**
+  String core_contactRoleTooLong(int max);
+
+  /// Error under the role field when it holds a control character.
+  ///
+  /// In en, this message translates to:
+  /// **'The role has a character that cannot be saved.'**
+  String get core_contactRoleBadChar;
+
+  /// Error under a phone number field of a contact form.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only digits, spaces and + ( ) . - for a phone number.'**
+  String get core_contactPhoneInvalid;
+
+  /// Error under an email field of a contact form.
+  ///
+  /// In en, this message translates to:
+  /// **'That does not look like an email address.'**
+  String get core_contactEmailInvalid;
+
+  /// Snackbar when the phone can't start a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls can\'t be made from this phone.'**
+  String get core_contactCallFailed;
+
+  /// Snackbar when the phone can't start a text message.
+  ///
+  /// In en, this message translates to:
+  /// **'Texts can\'t be sent from this phone.'**
+  String get core_contactTextFailed;
+
+  /// Snackbar when WhatsApp can't be opened for a contact's number.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp couldn\'t be opened.'**
+  String get core_contactWhatsAppFailed;
+
+  /// Snackbar when no email app opens for a contact's address.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app could be opened.'**
+  String get core_contactEmailFailed;
+
+  /// Snackbar after a contact's phone number is copied.
+  ///
+  /// In en, this message translates to:
+  /// **'The number is copied.'**
+  String get core_contactNumberCopied;
+
+  /// Snackbar after a contact's email address is copied.
+  ///
+  /// In en, this message translates to:
+  /// **'The email address is copied.'**
+  String get core_contactEmailCopied;
+
+  /// Snackbar when the contact file for the phone's Contacts app couldn't be made.
+  ///
+  /// In en, this message translates to:
+  /// **'The contact couldn\'t be prepared to save. Try again.'**
+  String get core_contactSaveFailed;
+
+  /// Title of the sheet that lists what can be done with a contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get core_contactSheetTitle;
+
+  /// Tooltip of the button that calls a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {number}'**
+  String core_contactCallTooltip(String number);
+
+  /// Tooltip of the button that texts a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a text to {number}'**
+  String core_contactTextTooltip(String number);
+
+  /// Tooltip of the button that opens WhatsApp for a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {number} on WhatsApp'**
+  String core_contactWhatsAppTooltip(String number);
+
+  /// Tooltip of the button that copies a phone number or email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {value}'**
+  String core_contactCopyTooltip(String value);
+
+  /// Tooltip of the button that writes an email to an address.
+  ///
+  /// In en, this message translates to:
+  /// **'Email {address}'**
+  String core_contactEmailTooltip(String address);
+
+  /// Row that saves the contact into the phone's Contacts app.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my contacts'**
+  String get core_contactSaveToPhone;
+
+  /// Default title of the contact form sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact'**
+  String get core_contactFormAddTitle;
+
+  /// Button in the contact form that fills it from the phone's own contact picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from my contacts'**
+  String get core_contactFormPick;
+
+  /// Note under the pick-from-contacts button about what Attune can see.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune only sees the one person you pick, and you can change anything before you save.'**
+  String get core_contactFormPickNote;
+
+  /// Heading of the section with the name and role in the contact form.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get core_contactFormWhoTitle;
+
+  /// Hint under the Who heading in the contact form.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the name you know them by, and what they do for you if that helps.'**
+  String get core_contactFormWhoHint;
+
+  /// Label of the contact's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get core_contactFormNameLabel;
+
+  /// Example name shown as the hint inside the contact's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Kofi Mensah'**
+  String get core_contactFormNameExample;
+
+  /// Label of the contact's role field.
+  ///
+  /// In en, this message translates to:
+  /// **'What they do (optional)'**
+  String get core_contactFormRoleLabel;
+
+  /// Example shown as the hint inside the contact's role field.
+  ///
+  /// In en, this message translates to:
+  /// **'Caterer, babysitter, the hotel…'**
+  String get core_contactFormRoleExample;
+
+  /// Heading of the section with phone numbers in the contact form.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers'**
+  String get core_contactFormPhonesTitle;
+
+  /// Hint under the phone numbers heading once the contact has a way to be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up to {max} numbers, with the country code if they are abroad.'**
+  String core_contactFormPhonesHint(int max);
+
+  /// Hint under the phone numbers heading while the contact has no number or email yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one phone number or one email address so you can reach them.'**
+  String get core_contactFormReachHint;
+
+  /// Label of the only phone number field.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get core_contactFormPhoneLabel;
+
+  /// Label of one of several phone number fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number {number}'**
+  String core_contactFormPhoneLabelN(int number);
+
+  /// Tooltip of the button that removes a phone number field.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this phone number'**
+  String get core_contactFormRemovePhone;
+
+  /// Button that adds another phone number field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another number'**
+  String get core_contactFormAddPhone;
+
+  /// Heading of the section with email addresses in the contact form.
+  ///
+  /// In en, this message translates to:
+  /// **'Email addresses'**
+  String get core_contactFormEmailsTitle;
+
+  /// Hint under the email addresses heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up to {max} email addresses.'**
+  String core_contactFormEmailsHint(int max);
+
+  /// Label of the only email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get core_contactFormEmailLabel;
+
+  /// Label of one of several email fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address {number}'**
+  String core_contactFormEmailLabelN(int number);
+
+  /// Tooltip of the button that removes an email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this email address'**
+  String get core_contactFormRemoveEmail;
+
+  /// Button that adds another email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another email address'**
+  String get core_contactFormAddEmail;
+
+  /// Snackbar and empty-state title when a search can't reach the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Search needs a connection.'**
+  String get core_searchNeedsConnection;
+
+  /// Message under No matches when a note search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different word.'**
+  String get core_searchNoMatches;
+
+  /// Button at the end of search results that loads the next page.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get core_searchShowMore;
+
+  /// Screen reader label while search results are loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get core_searching;
+
+  /// Big title of the first page of a feature's intro: a line break after Welcome, then the feature name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome\nTo {feature}'**
+  String core_introWelcome(String feature);
+
+  /// First-time intro paragraph of the personal (Reflection) journal. Privacy promise: the partner never sees it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal is private: your partner never sees what you write. Write when you want, as much or as little as you like. There are no streaks to keep.'**
+  String get app_personalJournalBrief;
+
+  /// Button that ends the personal journal's intro and opens the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my journal'**
+  String get app_personalJournalOpen;
+
+  /// First-time intro paragraph of the couples journal (Planning, Calendar, Map).
+  ///
+  /// In en, this message translates to:
+  /// **'One journal you both see, for your plans, dates and money. Either of you can add or change anything, and you both see every change. For thoughts just for you, use your personal journal.'**
+  String get app_couplesJournalBrief;
+
+  /// Button that ends the couples journal's intro and opens the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open our journal'**
+  String get app_couplesJournalOpen;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

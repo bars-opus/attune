@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 
 /// A person's contact card, the one shape used everywhere (Contacts design
@@ -106,68 +107,84 @@ class ContactCard {
 
   // ---- validation (mirrors public.contact_card_ok) ----
 
+  /// Why the name cannot be saved, in words, or null when it is fine.
+  static String? nameProblem(String value, AppLocalizations l) =>
+      nameCheck(value)?.message(l);
+
   /// Why the name cannot be saved, or null when it is fine.
-  static String? nameProblem(String value) {
+  static ContactProblem? nameCheck(String value) {
     final trimmed = value.trim();
-    if (trimmed.isEmpty) return 'Add a name for this contact.';
+    if (trimmed.isEmpty) return ContactProblem.nameMissing;
     if (trimmed.runes.length > maxNameLength) {
-      return 'A name can be up to $maxNameLength characters long.';
+      return ContactProblem.nameTooLong;
     }
     // The raw value: the server trims spaces only, so a stray tab or new
     // line at either end is still refused (send [normalized] cards).
     if (_control.hasMatch(value)) {
-      return 'The name has a character that cannot be saved.';
+      return ContactProblem.nameBadChar;
     }
     return null;
   }
 
   /// Why the role cannot be saved, or null when it is fine (an empty role
   /// is fine: it is left out).
-  static String? roleProblem(String? value) {
+  static String? roleProblem(String? value, AppLocalizations l) =>
+      roleCheck(value)?.message(l);
+
+  /// Why the role cannot be saved, or null when it is fine.
+  static ContactProblem? roleCheck(String? value) {
     final trimmed = value?.trim() ?? '';
     if (trimmed.isEmpty) return null;
     if (trimmed.runes.length > maxRoleLength) {
-      return 'A role can be up to $maxRoleLength characters long.';
+      return ContactProblem.roleTooLong;
     }
     if (_control.hasMatch(value!)) {
-      return 'The role has a character that cannot be saved.';
+      return ContactProblem.roleBadChar;
     }
     return null;
   }
 
   /// Why one phone number cannot be saved, or null when it is fine.
-  static String? phoneProblem(String value) {
+  static String? phoneProblem(String value, AppLocalizations l) =>
+      phoneCheck(value)?.message(l);
+
+  /// Why one phone number cannot be saved, or null when it is fine.
+  static ContactProblem? phoneCheck(String value) {
     final length = value.runes.length;
     if (length < minPhoneLength ||
         length > maxPhoneLength ||
         !_phoneChars.hasMatch(value) ||
         value.replaceAll(_nonDigit, '').length < minPhoneDigits) {
-      return 'Use only digits, spaces and + ( ) . - for a phone number.';
+      return ContactProblem.phoneInvalid;
     }
     return null;
   }
 
   /// Why one email address cannot be saved, or null when it is fine.
-  static String? emailProblem(String value) {
+  static String? emailProblem(String value, AppLocalizations l) =>
+      emailCheck(value)?.message(l);
+
+  /// Why one email address cannot be saved, or null when it is fine.
+  static ContactProblem? emailCheck(String value) {
     final length = value.runes.length;
     if (length < minEmailLength ||
         length > maxEmailLength ||
         _space.hasMatch(value) ||
         _control.hasMatch(value) ||
         !_emailShape.hasMatch(value)) {
-      return 'That does not look like an email address.';
+      return ContactProblem.emailInvalid;
     }
     return null;
   }
 
   /// True when the server's `contact_card_ok` would accept [toJson].
   bool get isValid {
-    if (nameProblem(name) != null) return false;
+    if (nameCheck(name) != null) return false;
     // A blank role is fine: toJson leaves it out.
-    if (roleProblem(role) != null) return false;
+    if (roleCheck(role) != null) return false;
     if (phones.length > maxPhones || emails.length > maxEmails) return false;
-    if (phones.any((p) => phoneProblem(p) != null)) return false;
-    if (emails.any((e) => emailProblem(e) != null)) return false;
+    if (phones.any((p) => phoneCheck(p) != null)) return false;
+    if (emails.any((e) => emailCheck(e) != null)) return false;
     return phones.isNotEmpty || emails.isNotEmpty;
   }
 
@@ -281,4 +298,30 @@ class ContactCard {
 
   @override
   String toString() => 'ContactCard($name)';
+}
+
+/// Why a contact's field cannot be saved; the words come from the language
+/// files.
+enum ContactProblem {
+  nameMissing,
+  nameTooLong,
+  nameBadChar,
+  roleTooLong,
+  roleBadChar,
+  phoneInvalid,
+  emailInvalid;
+
+  String message(AppLocalizations l) => switch (this) {
+    ContactProblem.nameMissing => l.core_contactNameMissing,
+    ContactProblem.nameTooLong => l.core_contactNameTooLong(
+      ContactCard.maxNameLength,
+    ),
+    ContactProblem.nameBadChar => l.core_contactNameBadChar,
+    ContactProblem.roleTooLong => l.core_contactRoleTooLong(
+      ContactCard.maxRoleLength,
+    ),
+    ContactProblem.roleBadChar => l.core_contactRoleBadChar,
+    ContactProblem.phoneInvalid => l.core_contactPhoneInvalid,
+    ContactProblem.emailInvalid => l.core_contactEmailInvalid,
+  };
 }

@@ -10,10 +10,50 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Folders under lib/ whose wave is finished.
-const doneAreas = <String>[];
+const doneAreas = <String>[
+  // Wave 10: core, home and the app theme and info screens. Not listed:
+  // lib/app/routing (app_router.dart waits for the final merge), the
+  // documentations (Wave 11), and the staff console and lib/dev (English).
+  'core',
+  'home',
+  'app/app_info',
+  'app/theme',
+];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
-const allowed = <String, List<String>>{};
+const allowed = <String, List<String>>{
+  // The glass kit's preview gallery: a developer screen, English only.
+  'lib/core/ui/glass/preview/glass_gallery.dart': [
+    'Voice memo',
+    'Open camera',
+    'Photo library',
+    'Delete',
+    'M',
+    'Magma',
+    'Video call',
+    'Call',
+    'Liquid Glass',
+    'Add',
+    'Draw',
+    'Text style',
+    'Go deeper',
+    'Next',
+    'More',
+    'Select chats',
+    'Read all',
+    'Status privacy',
+  ],
+  // Context-free code, listed in the morning notes.
+  'lib/core/notifications/config/notification_config.dart': [
+    'Relationship Updates',
+    'Feature Announcements',
+  ],
+  'lib/core/notifications/domain/usecases/notify_new_shop_nearby.dart': [
+    'New Shop Nearby!',
+  ],
+  'lib/core/services/media/image_picker_service.dart': ['Crop Image'],
+  'lib/core/utils/countdown/countdown.dart': [r'Day $day of $span', 'Now'],
+};
 
 final _text = RegExp(r'''\bText\(\s*(['"])((?:(?!\1).)*)\1''');
 final _argument = RegExp(

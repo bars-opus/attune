@@ -6378,4 +6378,379 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partnerTicks_see => 'See';
+
+  @override
+  String get core_signInRequired => 'Sign in to perform this action';
+
+  @override
+  String get core_oneMoment => 'One moment…';
+
+  @override
+  String get core_errorShowDetails => 'Show details';
+
+  @override
+  String get core_errorHideDetails => 'Hide details';
+
+  @override
+  String get core_errorCustomTitle => 'Error';
+
+  @override
+  String get core_errorCustomSubtitle => 'An error occurred.';
+
+  @override
+  String get core_messageActions => 'Message actions';
+
+  @override
+  String get core_moreReactions => 'More reactions';
+
+  @override
+  String core_itemPosition(int position, int total) {
+    return '$position of $total';
+  }
+
+  @override
+  String get core_photoChooseFromLibrary => 'Choose from library';
+
+  @override
+  String get core_photoRecordVideo => 'Record a video';
+
+  @override
+  String get core_photoTakePhoto => 'Take a photo';
+
+  @override
+  String get core_pollChangeVoteTitle => 'Change your vote?';
+
+  @override
+  String core_pollChangeVoteMessage(String option) {
+    return 'Switch your vote to \"$option\"?';
+  }
+
+  @override
+  String get core_pollChangeVoteConfirm => 'Change vote';
+
+  @override
+  String get core_pollVoteRestricted => 'Your account is temporarily restricted from voting.';
+
+  @override
+  String get core_pollVerifyPhone => 'Verify your phone number to vote in polls.';
+
+  @override
+  String get core_pollVoteFailed => 'Could not register your vote. Try again.';
+
+  @override
+  String core_pollVotesSummary(String votes) {
+    return '$votes · Tap your choice to undo';
+  }
+
+  @override
+  String get core_pollVoteToSee => 'Vote to see results';
+
+  @override
+  String get core_pollResults => 'Results';
+
+  @override
+  String core_pollVoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes',
+      one: '1 vote',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get core_pollComposerTitle => 'Poll';
+
+  @override
+  String get core_pollComposerNote => 'Options can\'t be edited after posting.';
+
+  @override
+  String get core_pollRemove => 'Remove';
+
+  @override
+  String core_pollOptionHint(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String core_pollRemoveOption(int number) {
+    return 'Remove option $number';
+  }
+
+  @override
+  String get core_pollAddOption => 'Add option';
+
+  @override
+  String get core_searchAndFilterHint => 'Search and filter...';
+
+  @override
+  String get core_tagPickerNote => 'Tags help people find posts about the same thing. Pick the ones that fit best.';
+
+  @override
+  String get core_moderationProfileUnavailableTitle => 'Profile unavailable';
+
+  @override
+  String get core_moderationProfileUnavailableMessage => 'This user has blocked you or been blocked.';
+
+  @override
+  String get core_moderationContentUnavailableTitle => 'Content unavailable';
+
+  @override
+  String get core_moderationContentUnavailableMessage => 'This content is no longer available.';
+
+  @override
+  String get core_moderationChatUnavailableTitle => 'Chat unavailable';
+
+  @override
+  String get core_moderationChatUnavailableMessage => 'You can\'t chat with this user at this time.';
+
+  @override
+  String get core_moderationUnavailableTitle => 'Unavailable';
+
+  @override
+  String get core_moderationUnavailableMessage => 'This content is not available.';
+
+  @override
+  String get core_next => 'Next';
+
+  @override
+  String get core_dismiss => 'Dismiss';
+
+  @override
+  String get core_loading => 'Loading';
+
+  @override
+  String get core_chartTarget => 'Target';
+
+  @override
+  String get core_chartOther => 'Other';
+
+  @override
+  String get core_notifMarkAllRead => 'Mark all as read';
+
+  @override
+  String get core_notifInboxEmptyTitle => 'No notifications yet';
+
+  @override
+  String get core_notifInboxEmptyMessage => 'We\'ll notify you when something arrives';
+
+  @override
+  String get core_notifSaveFailed => 'Couldn\'t save that. Please try again.';
+
+  @override
+  String get core_notifLoadFailedTitle => 'Couldn\'t load your notification settings';
+
+  @override
+  String get core_notifLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get core_notifThisPhone => 'This phone';
+
+  @override
+  String get core_notifPhoneOn => 'Notifications are on';
+
+  @override
+  String get core_notifPhoneOff => 'Notifications are off';
+
+  @override
+  String get core_notifPhoneOnHint => 'Tap to change this in your phone\'s settings.';
+
+  @override
+  String get core_notifPhoneOffHint => 'Attune can\'t tell you anything on this phone.';
+
+  @override
+  String get core_notifTurnOn => 'Turn on';
+
+  @override
+  String get core_notifChatTitle => 'Chat notifications';
+
+  @override
+  String get core_notifChatSubtitle => 'Messages and reactions from your partner, and safety notices about your chat.';
+
+  @override
+  String get core_notifPreviewsTitle => 'Show message previews';
+
+  @override
+  String get core_notifPreviewsSubtitle => 'Off, a notification says only that there is a new message.';
+
+  @override
+  String get core_contactNameMissing => 'Add a name for this contact.';
+
+  @override
+  String core_contactNameTooLong(int max) {
+    return 'A name can be up to $max characters long.';
+  }
+
+  @override
+  String get core_contactNameBadChar => 'The name has a character that cannot be saved.';
+
+  @override
+  String core_contactRoleTooLong(int max) {
+    return 'A role can be up to $max characters long.';
+  }
+
+  @override
+  String get core_contactRoleBadChar => 'The role has a character that cannot be saved.';
+
+  @override
+  String get core_contactPhoneInvalid => 'Use only digits, spaces and + ( ) . - for a phone number.';
+
+  @override
+  String get core_contactEmailInvalid => 'That does not look like an email address.';
+
+  @override
+  String get core_contactCallFailed => 'Calls can\'t be made from this phone.';
+
+  @override
+  String get core_contactTextFailed => 'Texts can\'t be sent from this phone.';
+
+  @override
+  String get core_contactWhatsAppFailed => 'WhatsApp couldn\'t be opened.';
+
+  @override
+  String get core_contactEmailFailed => 'No email app could be opened.';
+
+  @override
+  String get core_contactNumberCopied => 'The number is copied.';
+
+  @override
+  String get core_contactEmailCopied => 'The email address is copied.';
+
+  @override
+  String get core_contactSaveFailed => 'The contact couldn\'t be prepared to save. Try again.';
+
+  @override
+  String get core_contactSheetTitle => 'Contact';
+
+  @override
+  String core_contactCallTooltip(String number) {
+    return 'Call $number';
+  }
+
+  @override
+  String core_contactTextTooltip(String number) {
+    return 'Send a text to $number';
+  }
+
+  @override
+  String core_contactWhatsAppTooltip(String number) {
+    return 'Message $number on WhatsApp';
+  }
+
+  @override
+  String core_contactCopyTooltip(String value) {
+    return 'Copy $value';
+  }
+
+  @override
+  String core_contactEmailTooltip(String address) {
+    return 'Email $address';
+  }
+
+  @override
+  String get core_contactSaveToPhone => 'Save to my contacts';
+
+  @override
+  String get core_contactFormAddTitle => 'Add a contact';
+
+  @override
+  String get core_contactFormPick => 'Choose from my contacts';
+
+  @override
+  String get core_contactFormPickNote => 'Attune only sees the one person you pick, and you can change anything before you save.';
+
+  @override
+  String get core_contactFormWhoTitle => 'Who';
+
+  @override
+  String get core_contactFormWhoHint => 'Add the name you know them by, and what they do for you if that helps.';
+
+  @override
+  String get core_contactFormNameLabel => 'Name';
+
+  @override
+  String get core_contactFormNameExample => 'Kofi Mensah';
+
+  @override
+  String get core_contactFormRoleLabel => 'What they do (optional)';
+
+  @override
+  String get core_contactFormRoleExample => 'Caterer, babysitter, the hotel…';
+
+  @override
+  String get core_contactFormPhonesTitle => 'Phone numbers';
+
+  @override
+  String core_contactFormPhonesHint(int max) {
+    return 'Add up to $max numbers, with the country code if they are abroad.';
+  }
+
+  @override
+  String get core_contactFormReachHint => 'Add at least one phone number or one email address so you can reach them.';
+
+  @override
+  String get core_contactFormPhoneLabel => 'Phone number';
+
+  @override
+  String core_contactFormPhoneLabelN(int number) {
+    return 'Phone number $number';
+  }
+
+  @override
+  String get core_contactFormRemovePhone => 'Remove this phone number';
+
+  @override
+  String get core_contactFormAddPhone => 'Add another number';
+
+  @override
+  String get core_contactFormEmailsTitle => 'Email addresses';
+
+  @override
+  String core_contactFormEmailsHint(int max) {
+    return 'Add up to $max email addresses.';
+  }
+
+  @override
+  String get core_contactFormEmailLabel => 'Email address';
+
+  @override
+  String core_contactFormEmailLabelN(int number) {
+    return 'Email address $number';
+  }
+
+  @override
+  String get core_contactFormRemoveEmail => 'Remove this email address';
+
+  @override
+  String get core_contactFormAddEmail => 'Add another email address';
+
+  @override
+  String get core_searchNeedsConnection => 'Search needs a connection.';
+
+  @override
+  String get core_searchNoMatches => 'Try a different word.';
+
+  @override
+  String get core_searchShowMore => 'Show more';
+
+  @override
+  String get core_searching => 'Searching';
+
+  @override
+  String core_introWelcome(String feature) {
+    return 'Welcome\nTo $feature';
+  }
+
+  @override
+  String get app_personalJournalBrief => 'Your journal is private: your partner never sees what you write. Write when you want, as much or as little as you like. There are no streaks to keep.';
+
+  @override
+  String get app_personalJournalOpen => 'Open my journal';
+
+  @override
+  String get app_couplesJournalBrief => 'One journal you both see, for your plans, dates and money. Either of you can add or change anything, and you both see every change. For thoughts just for you, use your personal journal.';
+
+  @override
+  String get app_couplesJournalOpen => 'Open our journal';
 }

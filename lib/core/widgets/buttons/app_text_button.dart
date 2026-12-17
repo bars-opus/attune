@@ -1,7 +1,8 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class AppTextButton extends StatelessWidget {
-  final String text;
+  final String? text;
   final VoidCallback? onPressed;
   final Color? textColor;
   final FontWeight fontWeight;
@@ -16,7 +17,7 @@ class AppTextButton extends StatelessWidget {
 
   const AppTextButton({
     super.key,
-    this.text = 'Done',
+    this.text,
     this.onPressed,
     this.textColor,
     this.fontWeight = FontWeight.bold,
@@ -53,7 +54,10 @@ class AppTextButton extends StatelessWidget {
           minimumSize: minimumSize,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
-        child: Text(text, style: effectiveStyle),
+        child: Text(
+          text ?? AppLocalizations.of(context)!.commonDone,
+          style: effectiveStyle,
+        ),
       ),
     );
   }

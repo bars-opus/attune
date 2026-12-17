@@ -10,6 +10,7 @@ import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Opens Attune's notifications page in the phone's settings (owner
 /// 2026-12-02): straight there on iOS 16+ and Android; elsewhere, or if that
@@ -104,11 +105,15 @@ class _NotificationSettingsScreenState
     ) {
       // A switch that couldn't be saved has gone back to where it was.
       if (_loaded && next.error != null && next.error != previous?.error) {
-        context.showErrorSnackbar("Couldn't save that. Please try again.");
+        context.showErrorSnackbar(
+          AppLocalizations.of(context)!.core_notifSaveFailed,
+        );
       }
     });
     return Scaffold(
-      appBar: const CircleAppBar(title: Text('Notifications')),
+      appBar: CircleAppBar(
+        title: Text(AppLocalizations.of(context)!.notificationsItemTitle),
+      ),
       body:
           _loaded
               ? _settings(state)
@@ -117,13 +122,15 @@ class _NotificationSettingsScreenState
                     state.error == null
                         ? const CircularLoadingIndicator()
                         : ErrorStateWidget(
-                          title: "Couldn't load your notification settings",
+                          title: AppLocalizations.of(context)!.core_notifLoadFailedTitle,
                           // Debug builds show the real reason (owner
                           // 2026-12-02); release keeps the plain words.
                           subtitle:
                               kDebugMode
                                   ? '${state.error}'
-                                  : 'Check your connection and try again.',
+                                  : AppLocalizations.of(
+                                    context,
+                                  )!.core_notifLoadFailedMessage,
                           onPrimaryAction: _load,
                         ),
               ),
@@ -136,19 +143,19 @@ class _NotificationSettingsScreenState
     return ListView(
       children: [
         NoteSection(
-          title: 'This phone',
+          title: l.core_notifThisPhone,
           children: [
             InfoRowWidget(
               // Icons in the middle of their rows (owner 2026-12-02).
               pinAvatar: false,
               title:
                   _allowed
-                      ? 'Notifications are on'
-                      : 'Notifications are off',
+                      ? l.core_notifPhoneOn
+                      : l.core_notifPhoneOff,
               subtitle:
                   _allowed
-                      ? "Tap to change this in your phone's settings."
-                      : 'Attune can\'t tell you anything on this phone.',
+                      ? l.core_notifPhoneOnHint
+                      : l.core_notifPhoneOffHint,
               icon:
                   _allowed
                       ? Icons.notifications_active_outlined
@@ -174,21 +181,20 @@ class _NotificationSettingsScreenState
                       )
                       : TextButton(
                         onPressed: _asking ? null : _turnOn,
-                        child: const Text('Turn on'),
+                        child: Text(l.core_notifTurnOn),
                       ),
             ),
           ],
         ),
         NoteSection(
-          title: 'Chat',
+          title: l.chatTitle,
           children: [
             _labelled(InfoRowWidget(
               key: const ValueKey('notif-chat'),
               // Icons in the middle of their rows (owner 2026-12-02).
               pinAvatar: false,
-              title: 'Chat notifications',
-              subtitle:
-                  'Messages and reactions from your partner, and safety notices about your chat.',
+              title: l.core_notifChatTitle,
+              subtitle: l.core_notifChatSubtitle,
               icon: Icons.chat_bubble_outline_rounded,
               showAvatar: false,
               isToggleItem: true,
@@ -201,9 +207,8 @@ class _NotificationSettingsScreenState
               key: const ValueKey('notif-previews'),
               // Icons in the middle of their rows (owner 2026-12-02).
               pinAvatar: false,
-              title: 'Show message previews',
-              subtitle:
-                  'Off, a notification says only that there is a new message.',
+              title: l.core_notifPreviewsTitle,
+              subtitle: l.core_notifPreviewsSubtitle,
               icon: Icons.visibility_outlined,
               showAvatar: false,
               showDivider: false,

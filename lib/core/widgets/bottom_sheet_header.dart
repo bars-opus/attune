@@ -3,6 +3,7 @@ import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Half of what the 44 dp target adds over the label's own height.
 const double _tapSlack = 10;
@@ -15,7 +16,7 @@ class BottomSheetHeader extends StatelessWidget {
 
   /// The button's word: "Done" by default. A sheet whose button saves what
   /// was entered says "Save", so people know to tap it.
-  final String actionLabel;
+  final String? actionLabel;
 
   /// False for a sheet that closes when something is chosen (a list of
   /// choices): no button, the header keeps its height.
@@ -43,7 +44,7 @@ class BottomSheetHeader extends StatelessWidget {
     super.key,
     required this.title,
     this.onPressed,
-    this.actionLabel = 'Done',
+    this.actionLabel,
     this.showAction = true,
     this.close,
     this.actionEnabled = true,
@@ -53,7 +54,7 @@ class BottomSheetHeader extends StatelessWidget {
 
   /// Whether the header shows the close in place of its word.
   bool get closes =>
-      showAction && (close ?? (onPressed == null && actionLabel == 'Done'));
+      showAction && (close ?? (onPressed == null && actionLabel == null));
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +105,7 @@ class BottomSheetHeader extends StatelessWidget {
             trailing ?? const SizedBox(height: 44)
           else if (showAction)
             PillTextButton(
-              label: actionLabel,
+              label: actionLabel ?? AppLocalizations.of(context)!.commonDone,
               enabled: actionEnabled,
               onPressed: onPressed ?? () => Navigator.pop(context),
             )
