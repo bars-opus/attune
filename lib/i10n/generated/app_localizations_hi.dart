@@ -34452,319 +34452,319 @@ class AppLocalizationsHi extends AppLocalizations {
   String get manual_legalReadMore => 'और पढ़ें';
 
   @override
-  String get quiz_attachmentQ2Situation => 'You\'re sick, or having a rough week, and you need help. How comfortable is it to lean on your partner — not whether you could cope alone, but whether relying on them feels safe?';
+  String get quiz_attachmentQ2Situation => 'आप बीमार हैं, या आपका हफ़्ता मुश्किल चल रहा है, और आपको मदद चाहिए। अपने पार्टनर का सहारा लेना कितना सहज लगता है? सवाल यह नहीं कि आप अकेले सँभाल सकते हैं या नहीं, बल्कि यह कि उन पर निर्भर होना सुरक्षित लगता है या नहीं।';
 
   @override
-  String get quiz_attachmentQ4Plain => 'I find it hard to let myself depend on my partner.';
+  String get quiz_attachmentQ4Plain => 'अपने पार्टनर पर निर्भर होना मेरे लिए मुश्किल है।';
 
   @override
-  String get quiz_attachmentQ4Situation => 'Something upset you today. Do you want to sit with it alone until you\'ve figured it out — or do you want to call your partner and talk it through right away?';
+  String get quiz_attachmentQ4Situation => 'आज किसी बात ने आपको परेशान किया। क्या आप उसे अकेले सुलझाने तक अपने भीतर रखना चाहते हैं, या अपने पार्टनर को फ़ोन करके तुरंत बात करना चाहते हैं?';
 
   @override
-  String get quiz_attachmentQ5Situation => 'Something small hurt you today, or something made you really happy. When your partner asks how your day was, do you tell them what you actually felt — or give the short version and keep the rest to yourself?';
+  String get quiz_attachmentQ5Situation => 'आज किसी छोटी बात से आपको चोट पहुँची, या किसी बात से आप सच में खुश हुए। जब आपका पार्टनर पूछता है कि दिन कैसा रहा, तो क्या आप बताते हैं कि आपने असल में क्या महसूस किया, या छोटा-सा जवाब देकर बाकी अपने पास रख लेते हैं?';
 
   @override
-  String get quiz_attachmentQ8Situation => 'A quiet evening together, and the talk turns personal: a fear, an old memory, something you\'re unsure about. Does it come out easily — or do you change the subject, make a joke, or keep it light?';
+  String get quiz_attachmentQ8Situation => 'साथ में एक शांत शाम है, और बात निजी होने लगती है: कोई डर, कोई पुरानी याद, कोई ऐसी बात जिसे लेकर आप अनिश्चित हैं। क्या वह आसानी से बाहर आती है, या आप बात बदल देते हैं, मज़ाक करने लगते हैं, या उसे हल्का रखते हैं?';
 
   @override
-  String get quiz_attachmentQ9Plain => 'I worry a lot that my partner will leave me.';
+  String get quiz_attachmentQ9Plain => 'मुझे अक्सर बहुत चिंता रहती है कि मेरा पार्टनर मुझे छोड़ देगा।';
 
   @override
-  String get quiz_attachmentQ9Situation => 'Nothing has gone wrong. Still, you find yourself picturing the day they decide to leave, or reading small things as signs it\'s coming. How much of your mind does that worry take up?';
+  String get quiz_attachmentQ9Situation => 'कुछ गलत नहीं हुआ है। फिर भी आप उस दिन की कल्पना करने लगते हैं जब वे छोड़ने का फ़ैसला करेंगे, या छोटी-छोटी बातों को उसके संकेत मान लेते हैं। यह चिंता आपके मन का कितना हिस्सा घेर लेती है?';
 
   @override
-  String get quiz_attachmentQ10Situation => 'You care about this person and things are going well. Even so, is there a part of you that holds back — keeping some things unsaid, ready in case it goes wrong? Or do you let them all the way in?';
+  String get quiz_attachmentQ10Situation => 'आप इस व्यक्ति की परवाह करते हैं और सब कुछ अच्छा चल रहा है। फिर भी क्या आपका कोई हिस्सा पीछे हट जाता है, कुछ बातें अनकही रखता है, ताकि कुछ बिगड़े तो आप तैयार रहें? या आप उन्हें पूरी तरह अपने भीतर आने देते हैं?';
 
   @override
-  String get quiz_attachmentQ11Situation => 'They\'ve got a weekend away with friends, a trip for work, an evening you\'re not part of. While they\'re gone, does it sit fine with you — or do you keep wondering where they are and whether they\'re alright?';
+  String get quiz_attachmentQ11Situation => 'वे दोस्तों के साथ वीकेंड पर बाहर हैं, या काम के सिलसिले में सफ़र पर हैं, या किसी ऐसी शाम में हैं जिसमें आप शामिल नहीं हैं। उनके जाने पर क्या आप सहज रहते हैं, या बार-बार सोचते रहते हैं कि वे कहाँ हैं और ठीक तो हैं?';
 
   @override
-  String get quiz_attachmentQ12Plain => 'I feel smothered when a relationship gets close too fast.';
+  String get quiz_attachmentQ12Plain => 'जब कोई रिश्ता बहुत जल्दी करीब आ जाता है, तो मेरा दम घुटने लगता है।';
 
   @override
-  String get quiz_attachmentQ12Situation => 'It\'s early, and they\'re keen: messages every hour, plans for next month, \"I miss you\" after two days. Does that feel lovely — or does it feel like the walls are closing in and you need to step back?';
+  String get quiz_attachmentQ12Situation => 'अभी शुरुआत है और वे उत्साहित हैं: हर घंटे संदेश, अगले महीने की योजनाएँ, दो दिन में ही \"तुम्हारी याद आ रही है\"। क्या यह आपको अच्छा लगता है, या ऐसा लगता है कि दीवारें पास आ रही हैं और आपको पीछे हटना है?';
 
   @override
-  String get quiz_attachmentQ13Situation => 'You\'ve just had a bad fight. Do you assume you\'ll find your way back to each other, and that they\'re still on your side — or does it feel like something might not recover?';
+  String get quiz_attachmentQ13Situation => 'अभी-अभी एक बुरा झगड़ा हुआ है। क्या आप मानकर चलते हैं कि आप दोनों फिर एक-दूसरे तक लौट आएँगे और वे अब भी आपके साथ हैं, या ऐसा लगता है कि कुछ शायद ठीक न हो पाए?';
 
   @override
-  String get quiz_attachmentQ14Situation => 'They say they\'ll be home by eight, or that the message was from a work friend. Do you take their word for it and move on — or does part of you keep checking, keeping a little doubt in reserve?';
+  String get quiz_attachmentQ14Situation => 'वे कहते हैं कि आठ बजे तक घर आ जाएँगे, या कि वह संदेश किसी ऑफ़िस के दोस्त का था। क्या आप उनकी बात मानकर आगे बढ़ जाते हैं, या आपका एक हिस्सा जाँचता रहता है और थोड़ा शक बचाकर रखता है?';
 
   @override
-  String get quiz_attachmentQ15Situation => 'They said \"fine\" — but something in how they said it was different. Or they forgot to ask about your day. Do small moments like that pass by — or do they land as a sign that you matter less to them?';
+  String get quiz_attachmentQ15Situation => 'उन्होंने \"ठीक है\" कहा, पर कहने के ढंग में कुछ अलग था। या वे आपका दिन पूछना भूल गए। क्या ऐसे छोटे पल बस गुज़र जाते हैं, या इस संकेत की तरह चुभते हैं कि आप उनके लिए कम मायने रखते हैं?';
 
   @override
-  String get quiz_attachmentQ16Situation => 'Being really known by someone: they see you tired, unsure, upset, not at your best. Does that kind of closeness feel easy and natural to you — or does it feel like hard work, or something to manage?';
+  String get quiz_attachmentQ16Situation => 'किसी के द्वारा सच में जाने जाने की बात: वे आपको थका हुआ, अनिश्चित, परेशान, अपने सबसे अच्छे रूप में न होते हुए भी देखते हैं। क्या ऐसी नज़दीकी आपको आसान और स्वाभाविक लगती है, या मेहनत भरी, या ऐसी चीज़ जिसे सँभालना पड़ता है?';
 
   @override
-  String get quiz_attachmentQ17Plain => 'I often feel I want more closeness than my partner does.';
+  String get quiz_attachmentQ17Plain => 'मुझे अक्सर लगता है कि मुझे अपने पार्टनर से ज़्यादा नज़दीकी चाहिए।';
 
   @override
-  String get quiz_attachmentQ17Situation => 'You\'d like to talk every evening; they\'re happy with every few days. You want to share everything; they share less. How often do you feel you\'re the one reaching for more closeness than they are?';
+  String get quiz_attachmentQ17Situation => 'आप हर शाम बात करना चाहते हैं; वे कुछ दिनों में एक बार से खुश हैं। आप सब कुछ साझा करना चाहते हैं; वे कम साझा करते हैं। आपको कितनी बार लगता है कि आप ही उनसे ज़्यादा नज़दीकी की ओर हाथ बढ़ा रहे हैं?';
 
   @override
-  String get quiz_attachmentQ18Situation => 'Think of how much of your life your partner really sees: your friends, your worries, your plans, your bad days. Do you let them into all of it — or keep some rooms closed, even when nothing is wrong?';
+  String get quiz_attachmentQ18Situation => 'सोचिए कि आपकी ज़िंदगी का कितना हिस्सा आपका पार्टनर सच में देखता है: आपके दोस्त, आपकी चिंताएँ, आपकी योजनाएँ, आपके बुरे दिन। क्या आप उन्हें सब कुछ में आने देते हैं, या कुछ कमरे बंद रखते हैं, तब भी जब सब ठीक हो?';
 
   @override
-  String get quiz_attachmentQ19Plain => 'I rarely worry that my partner will leave me.';
+  String get quiz_attachmentQ19Plain => 'मुझे शायद ही कभी चिंता होती है कि मेरा पार्टनर मुझे छोड़ देगा।';
 
   @override
-  String get quiz_attachmentQ19Situation => 'Things are good between you. Do you simply enjoy it — or does a quiet fear of being left sit in the background, even when there\'s no sign of it at all?';
+  String get quiz_attachmentQ19Situation => 'आप दोनों के बीच सब अच्छा है। क्या आप बस उसका आनंद लेते हैं, या छोड़े जाने का एक धीमा डर पीछे बना रहता है, तब भी जब उसका कोई संकेत नहीं है?';
 
   @override
-  String get quiz_attachmentQ20Situation => 'You\'re about to tell them something real — something you\'re ashamed of, or a need you\'ve never said out loud. In that moment, does it feel like relief — or like standing there with no armour on?';
+  String get quiz_attachmentQ20Situation => 'आप उन्हें कुछ सच्चा बताने वाले हैं: कोई ऐसी बात जिस पर आपको शर्म है, या कोई ज़रूरत जो आपने कभी ज़ोर से नहीं कही। उस पल में क्या राहत महसूस होती है, या ऐसा लगता है जैसे आप बिना किसी कवच के खड़े हैं?';
 
   @override
-  String get quiz_attachmentQ21Plain => 'I sometimes feel I value my partner more than they value me.';
+  String get quiz_attachmentQ21Plain => 'मुझे कभी-कभी लगता है कि मेरे लिए मेरा पार्टनर जितना मायने रखता है, उतना मैं उनके लिए नहीं रखता/रखती।';
 
   @override
-  String get quiz_attachmentQ21Situation => 'You remembered the small thing they mentioned, planned the evening, sent the first message. Do you sometimes feel you put in more than you get back — that they matter more to you than you do to them?';
+  String get quiz_attachmentQ21Situation => 'आपको वह छोटी बात याद रही जो उन्होंने बताई थी, आपने शाम की योजना बनाई, आपने पहला संदेश भेजा। क्या आपको कभी लगता है कि आप जितना देते हैं उतना वापस नहीं पाते, कि वे आपके लिए उससे ज़्यादा मायने रखते हैं जितना आप उनके लिए?';
 
   @override
-  String get quiz_attachmentQ22Situation => 'Your partner knows your past, your money worries, the embarrassing story, what you\'re really like when you\'re stressed. How comfortable are you with them knowing most things about you, not only the parts you choose to show?';
+  String get quiz_attachmentQ22Situation => 'आपका पार्टनर आपका अतीत, पैसों की चिंताएँ, शर्मिंदा करने वाला किस्सा और तनाव में आप असल में कैसे होते हैं, यह सब जानता है। आप इसमें कितने सहज हैं कि वे आपके बारे में ज़्यादातर बातें जानते हैं, सिर्फ़ वही हिस्से नहीं जो आप दिखाना चुनते हैं?';
 
   @override
-  String get quiz_attachmentQ23Plain => 'I get anxious when my partner is slow to reply.';
+  String get quiz_attachmentQ23Plain => 'जब मेरे पार्टनर को जवाब देने में देर होती है, तो मुझे बेचैनी होने लगती है।';
 
   @override
-  String get quiz_attachmentQ25Plain => 'Most of the time, I feel at ease in my relationship.';
+  String get quiz_attachmentQ25Plain => 'ज़्यादातर समय मुझे अपने रिश्ते में सहजता महसूस होती है।';
 
   @override
-  String get quiz_attachmentQ25Situation => 'An ordinary week with no big problems. Do you feel settled and at ease in the relationship — or still a little on alert, rereading the chat at midnight and checking for signs that something is off?';
+  String get quiz_attachmentQ25Situation => 'एक आम हफ़्ता, कोई बड़ी समस्या नहीं। क्या आप रिश्ते में स्थिर और सहज महसूस करते हैं, या अब भी थोड़े चौकन्ने रहते हैं, आधी रात को चैट दोबारा पढ़ते हैं और देखते हैं कि कहीं कुछ गड़बड़ के संकेत तो नहीं?';
 
   @override
-  String get quiz_communicationQ1Plain => 'I say what I need clearly and directly.';
+  String get quiz_communicationQ1Plain => 'मेरी ज़रूरत क्या है, यह मैं साफ़ और सीधे कह देता/देती हूँ।';
 
   @override
-  String get quiz_communicationQ1Situation => 'Plans for the weekend are being made and you\'d really like a quiet night in. Do you say that plainly — \"I\'d like us to stay in on Saturday\" — or hint, wait, and hope someone picks up on it?';
+  String get quiz_communicationQ1Situation => 'वीकेंड की योजनाएँ बन रही हैं और आप सच में एक शांत रात घर पर बिताना चाहते हैं। क्या आप साफ़ कहते हैं, \"शनिवार को हम घर पर रहें तो अच्छा लगेगा\", या इशारा करते हैं, इंतज़ार करते हैं और उम्मीद करते हैं कि कोई समझ जाए?';
 
   @override
-  String get quiz_communicationQ2Plain => 'I keep my real feelings to myself to avoid a disagreement.';
+  String get quiz_communicationQ2Plain => 'झगड़े से बचने के लिए मेरे असली एहसास मेरे भीतर ही रह जाते हैं।';
 
   @override
-  String get quiz_communicationQ2Situation => 'You say \"I don\'t mind\" when you do mind. You skip mentioning the thing that hurt because the evening is going well. How often do you keep what you really feel to yourself so things stay smooth?';
+  String get quiz_communicationQ2Situation => 'आपको फ़र्क पड़ता है, फिर भी आप कहते हैं \"मुझे कोई दिक्कत नहीं\"। जो बात चुभी थी, उसे आप नहीं कहते क्योंकि शाम अच्छी चल रही है। आप कितनी बार अपने असली एहसास अपने पास रख लेते हैं ताकि सब कुछ सहज रहे?';
 
   @override
-  String get quiz_communicationQ3Plain => 'When I strongly disagree, I cut the other person off before they finish.';
+  String get quiz_communicationQ3Plain => 'जब मैं किसी बात से बहुत असहमत होता/होती हूँ, तो दूसरे की बात पूरी होने से पहले ही बीच में बोल पड़ता/पड़ती हूँ।';
 
   @override
-  String get quiz_communicationQ3Situation => 'You\'re in the middle of a disagreement and they\'re explaining their side, but you can already see where it\'s going. Do you wait until they\'ve finished — or does your answer come out before they get there?';
+  String get quiz_communicationQ3Situation => 'आप असहमति के बीच में हैं और वे अपनी बात रख रहे हैं, पर आप पहले ही देख सकते हैं कि बात कहाँ जा रही है। क्या आप उनके पूरा करने तक रुकते हैं, या आपका जवाब उनके वहाँ पहुँचने से पहले ही निकल जाता है?';
 
   @override
-  String get quiz_communicationQ4Plain => 'When I\'m frustrated, I sometimes use sarcasm instead of saying what\'s wrong.';
+  String get quiz_communicationQ4Plain => 'निराश होने पर कभी-कभी असली बात कहने के बजाय मेरे मुँह से व्यंग्य निकल जाता है।';
 
   @override
-  String get quiz_communicationQ4Situation => 'They\'re late again, and you\'re annoyed. Instead of saying so, does something like \"oh, glad you could make it\" come out — a joke with an edge, rather than the plain words?';
+  String get quiz_communicationQ4Situation => 'वे फिर देर से आए हैं और आप चिढ़े हुए हैं। यह कहने के बजाय क्या \"अरे वाह, आख़िर आ ही गए\" जैसा कुछ निकल जाता है, यानी सीधे शब्दों की जगह तंज़ वाला मज़ाक?';
 
   @override
-  String get quiz_communicationQ5Plain => 'I can set a boundary in a respectful way.';
+  String get quiz_communicationQ5Plain => 'सीमा तय करना मेरे लिए सम्मान के साथ संभव है।';
 
   @override
-  String get quiz_communicationQ5Situation => 'Someone close keeps calling late at night, or borrowing things without asking. Can you tell them what isn\'t okay for you, kindly and clearly — or does it feel too hard to say, or come out sharper than you meant?';
+  String get quiz_communicationQ5Situation => 'कोई करीबी व्यक्ति देर रात बार-बार फ़ोन करता है, या बिना पूछे चीज़ें ले लेता है। क्या आप उन्हें प्यार से और साफ़ बता सकते हैं कि आपको क्या ठीक नहीं लगता, या कहना बहुत मुश्किल लगता है, या बात आपके इरादे से ज़्यादा तीखी निकल जाती है?';
 
   @override
-  String get quiz_communicationQ6Plain => 'I find it hard to say no, even when I don\'t want to agree.';
+  String get quiz_communicationQ6Plain => 'मुझे \"ना\" कहना मुश्किल लगता है, तब भी जब मेरा मन सहमत होने का न हो।';
 
   @override
-  String get quiz_communicationQ6Situation => 'A friend asks for a favour you don\'t have time for, or your partner wants to go somewhere you\'d rather not. When you don\'t want to agree, how easy is it to actually say no?';
+  String get quiz_communicationQ6Situation => 'कोई दोस्त ऐसा काम माँगता है जिसके लिए आपके पास समय नहीं है, या आपका पार्टनर कहीं जाना चाहता है जहाँ आप नहीं जाना चाहते। जब आप सहमत नहीं होना चाहते, तो सच में \"ना\" कहना कितना आसान है?';
 
   @override
-  String get quiz_communicationQ7Plain => 'When something goes wrong, I\'m quick to point at what the other person did wrong.';
+  String get quiz_communicationQ7Plain => 'जब कुछ गलत होता है, तो मेरा ध्यान जल्दी इस पर जाता है कि दूसरे व्यक्ति ने क्या गलत किया।';
 
   @override
-  String get quiz_communicationQ7Situation => 'The booking fell through, the bill was missed, the plan went wrong. In the first moments, where does your mind go — to fixing it, or to what the other person did that caused it?';
+  String get quiz_communicationQ7Situation => 'बुकिंग रद्द हो गई, बिल छूट गया, योजना बिगड़ गई। शुरुआती पलों में आपका मन कहाँ जाता है: उसे ठीक करने की ओर, या इस ओर कि दूसरे व्यक्ति ने ऐसा क्या किया जिससे यह हुआ?';
 
   @override
-  String get quiz_communicationQ8Plain => 'Sometimes I say yes to something, then hold it against the other person later.';
+  String get quiz_communicationQ8Plain => 'कभी-कभी मैं किसी बात पर हाँ कह देता/देती हूँ और बाद में उसके लिए दूसरे व्यक्ति से शिकायत रखता/रखती हूँ।';
 
   @override
-  String get quiz_communicationQ8Situation => 'You said yes to their family visiting, or to the plan you didn\'t love. Later, does it come out sideways — a sigh, a comment, a cooler evening — rather than at the time you agreed?';
+  String get quiz_communicationQ8Situation => 'आपने उनके परिवार के आने पर हाँ कही, या उस योजना पर जो आपको पसंद नहीं थी। बाद में क्या वह टेढ़े ढंग से निकलता है, जैसे आह भरना, कोई टिप्पणी, कुछ ठंडी शाम, उस समय के बजाय जब आपने हाँ कही थी?';
 
   @override
-  String get quiz_communicationQ9Plain => 'I make room for the other person\'s view while I explain mine.';
+  String get quiz_communicationQ9Plain => 'अपनी बात समझाते समय मेरे मन में दूसरे व्यक्ति के नज़रिए के लिए जगह रहती है।';
 
   @override
-  String get quiz_communicationQ9Situation => 'They say \"when you did that, it bothered me.\" Can you stay curious about how it felt for them while still explaining what you meant — or does your mind jump straight to defending yourself?';
+  String get quiz_communicationQ9Situation => 'वे कहते हैं, \"जब तुमने वह किया, तो मुझे बुरा लगा।\" क्या आप यह जानने में दिलचस्पी रख पाते हैं कि उन्हें कैसा लगा, और साथ ही अपना मतलब भी समझा पाते हैं, या आपका मन सीधे खुद का बचाव करने लगता है?';
 
   @override
-  String get quiz_communicationQ10Plain => 'I keep quiet about a problem, even when it matters to me.';
+  String get quiz_communicationQ10Plain => 'किसी समस्या के बारे में मेरी चुप्पी बनी रहती है, तब भी जब वह मेरे लिए मायने रखती है।';
 
   @override
-  String get quiz_communicationQ10Situation => 'There\'s something that keeps bothering you: the chores, the money, how often you see their friends. It matters to you. Do you bring it up — or keep waiting for the right moment that never quite comes?';
+  String get quiz_communicationQ10Situation => 'कोई बात आपको बार-बार परेशान करती है: घर के काम, पैसे, आप कितनी बार उनके दोस्तों से मिलते हैं। वह आपके लिए मायने रखती है। क्या आप उसे उठाते हैं, या सही मौके का इंतज़ार करते रहते हैं जो कभी आता ही नहीं?';
 
   @override
-  String get quiz_communicationQ11Plain => 'When I\'m frustrated, my words can get harsh or cold.';
+  String get quiz_communicationQ11Plain => 'निराशा में मेरे शब्द कठोर या ठंडे हो सकते हैं।';
 
   @override
-  String get quiz_communicationQ11Situation => 'You\'re tired, frustrated, and the conversation isn\'t going well. Do your words stay the way you\'d normally talk — or do they get cutting, short, or dismissive of what they\'re saying?';
+  String get quiz_communicationQ11Situation => 'आप थके हैं, निराश हैं और बातचीत ठीक नहीं चल रही। क्या आपके शब्द वैसे ही रहते हैं जैसे आप आम तौर पर बोलते हैं, या चुभने वाले, छोटे, या उनकी बात को अनदेखा करने वाले हो जाते हैं?';
 
   @override
-  String get quiz_communicationQ12Plain => 'Sometimes I go quiet on purpose to show I\'m unhappy, instead of saying why.';
+  String get quiz_communicationQ12Plain => 'कभी-कभी कारण बताने के बजाय मैं अपनी नाखुशी दिखाने के लिए जानबूझकर चुप हो जाता/जाती हूँ।';
 
   @override
-  String get quiz_communicationQ12Situation => 'Something they did upset you. Instead of telling them, do you go quiet on purpose — shorter replies, less warmth, not answering — so they feel it without you saying what\'s wrong?';
+  String get quiz_communicationQ12Situation => 'उन्होंने कुछ ऐसा किया जिससे आप परेशान हुए। उन्हें बताने के बजाय क्या आप जानबूझकर चुप हो जाते हैं, जैसे छोटे जवाब, कम गर्मजोशी, जवाब न देना, ताकि वे बिना आपके बताए महसूस करें कि कुछ गलत है?';
 
   @override
-  String get quiz_communicationQ13Plain => 'I can disagree without attacking who the other person is.';
+  String get quiz_communicationQ13Plain => 'असहमत होते समय भी मैं इस पर हमला नहीं करता/करती कि दूसरा व्यक्ति कैसा इंसान है।';
 
   @override
-  String get quiz_communicationQ13Situation => '\"I need a heads-up when plans change\" versus \"you always do this to me.\" Same frustration, different sentence. When you disagree, do you stay on the issue — or does it become about the kind of person they are?';
+  String get quiz_communicationQ13Situation => '\"योजना बदले तो मुझे पहले से बता दिया करो\" बनाम \"तुम हमेशा मेरे साथ ऐसा करते हो।\" निराशा वही है, वाक्य अलग है। असहमत होने पर क्या आप मुद्दे पर टिके रहते हैं, या बात इस पर आ जाती है कि वे किस तरह के इंसान हैं?';
 
   @override
-  String get quiz_communicationQ14Plain => 'I put my own needs aside, even when I\'d rather speak up.';
+  String get quiz_communicationQ14Plain => 'मेरी अपनी ज़रूरतें पीछे रह जाती हैं, तब भी जब मैं अपनी बात कहना चाहता/चाहती हूँ।';
 
   @override
-  String get quiz_communicationQ14Situation => 'You\'d like to see your own friends this weekend, or you need a night to rest, but their plan is already set. Do you say what you\'d prefer — or quietly put your own needs aside again?';
+  String get quiz_communicationQ14Situation => 'आप इस वीकेंड अपने दोस्तों से मिलना चाहते हैं, या आराम की एक रात चाहिए, पर उनकी योजना पहले से तय है। क्या आप कहते हैं कि आप क्या पसंद करेंगे, या चुपचाप फिर अपनी ज़रूरतें एक तरफ़ रख देते हैं?';
 
   @override
-  String get quiz_communicationQ15Plain => 'When I feel strongly about something, I take over the conversation.';
+  String get quiz_communicationQ15Plain => 'किसी बात को लेकर मेरी भावनाएँ तीव्र हों, तो बातचीत पर मेरा ही दबदबा हो जाता है।';
 
   @override
-  String get quiz_communicationQ15Situation => 'A topic comes up that you care a lot about. Do you leave room for them to speak and finish their thoughts — or do you end up doing most of the talking and steering where it goes?';
+  String get quiz_communicationQ15Situation => 'कोई ऐसा विषय आता है जिसकी आपको बहुत परवाह है। क्या आप उन्हें बोलने और अपनी बात पूरी करने की जगह देते हैं, या ज़्यादातर आप ही बोलते हैं और बातचीत की दिशा तय करते हैं?';
 
   @override
-  String get quiz_communicationQ16Plain => 'When I feel hurt, I sometimes make a sideways dig.';
+  String get quiz_communicationQ16Plain => 'जब मुझे चोट पहुँचती है, तो कभी-कभी मेरे मुँह से तिरछा ताना निकल जाता है।';
 
   @override
-  String get quiz_communicationQ16Situation => 'They forgot something that mattered to you. Instead of saying \"that hurt,\" does it come out as a side comment later — \"well, some of us remember these things\" — in front of them or others?';
+  String get quiz_communicationQ16Situation => 'वे कुछ भूल गए जो आपके लिए मायने रखता था। \"मुझे बुरा लगा\" कहने के बजाय क्या बाद में कोई तिरछी टिप्पणी निकलती है, जैसे \"कुछ लोग तो ये बातें याद रखते हैं\", उनके सामने या दूसरों के सामने?';
 
   @override
-  String get quiz_communicationQ17Situation => 'You ask them to call you when they land. They forget. Do you just tell them you\'d like it next time — or do they get the cold shoulder, a lecture, or a guilt trip about it later?';
+  String get quiz_communicationQ17Situation => 'आप उनसे कहते हैं कि पहुँचकर फ़ोन करना। वे भूल जाते हैं। क्या आप बस कह देते हैं कि अगली बार आप चाहेंगे, या बाद में उन्हें ठंडा बर्ताव, भाषण, या अपराध-बोध देते हैं?';
 
   @override
-  String get quiz_communicationQ18Plain => 'I find it hard to speak up when others might disagree.';
+  String get quiz_communicationQ18Plain => 'जब दूसरे असहमत हो सकते हैं, तो अपनी बात कहना मुझे मुश्किल लगता है।';
 
   @override
-  String get quiz_communicationQ18Situation => 'At a family meal or with friends, the conversation turns and you see it differently. If you think people might disagree with you, how hard is it to say what you actually think?';
+  String get quiz_communicationQ18Situation => 'परिवार के साथ खाने पर या दोस्तों के साथ बात मुड़ती है और आप उसे अलग ढंग से देखते हैं। अगर आपको लगता है कि लोग असहमत हो सकते हैं, तो आप जो सच में सोचते हैं वह कहना कितना मुश्किल है?';
 
   @override
-  String get quiz_communicationQ19Plain => 'When we argue, I blame the other person for how they act.';
+  String get quiz_communicationQ19Plain => 'बहस के दौरान मैं दूसरे व्यक्ति को उनके व्यवहार के लिए दोषी ठहराता/ठहराती हूँ।';
 
   @override
-  String get quiz_communicationQ19Situation => 'In the middle of an argument, do you find yourself listing what they did — \"you never help,\" \"you always forget\" — or do you stick to what happened and how it felt for you?';
+  String get quiz_communicationQ19Situation => 'बहस के बीच क्या आप खुद को यह गिनाते हुए पाते हैं कि उन्होंने क्या किया, जैसे \"तुम कभी मदद नहीं करते\", \"तुम हमेशा भूल जाते हो\", या आप इस पर टिके रहते हैं कि क्या हुआ और आपको कैसा लगा?';
 
   @override
-  String get quiz_communicationQ20Plain => 'Instead of raising a problem directly, I let my frustration show in other ways.';
+  String get quiz_communicationQ20Plain => 'समस्या को सीधे उठाने के बजाय मेरी निराशा दूसरे तरीकों से दिख जाती है।';
 
   @override
-  String get quiz_communicationQ20Situation => 'Something\'s bothering you, but you don\'t bring it up. Still, it shows: doors close a little harder, you sigh, you\'re slower to reply. Do you let the frustration leak out instead of saying what it is?';
+  String get quiz_communicationQ20Situation => 'कोई बात आपको परेशान कर रही है, पर आप उसे उठाते नहीं। फिर भी वह दिखती है: दरवाज़े थोड़ा ज़ोर से बंद होते हैं, आप आह भरते हैं, जवाब देने में देर करते हैं। क्या आप निराशा को बाहर रिसने देते हैं, बजाय यह कहने के कि वह क्या है?';
 
   @override
-  String get quiz_conflictQ1Plain => 'When we disagree, I try to understand what each of us is really worried about.';
+  String get quiz_conflictQ1Plain => 'असहमति के समय मैं समझने की कोशिश करता/करती हूँ कि हम दोनों को असल में किस बात की चिंता है।';
 
   @override
-  String get quiz_conflictQ1Situation => 'You\'re in the middle of an argument about money or plans. Can you still listen and think clearly enough to ask what\'s really worrying them — or does your mind stay on winning your own side of it?';
+  String get quiz_conflictQ1Situation => 'आप पैसों या योजनाओं को लेकर बहस के बीच में हैं। क्या आप फिर भी इतना सुन और साफ़ सोच पाते हैं कि पूछ सकें कि उन्हें असल में क्या चिंता है, या आपका मन अपना पक्ष जीतने पर ही टिका रहता है?';
 
   @override
-  String get quiz_conflictQ2Plain => 'When the result really matters to me, I push hard for what I want.';
+  String get quiz_conflictQ2Plain => 'जब नतीजा मेरे लिए सच में मायने रखता है, तो अपनी चाहत के लिए मैं पूरा ज़ोर लगाता/लगाती हूँ।';
 
   @override
-  String get quiz_conflictQ2Situation => 'Where you\'ll spend the holidays, a big purchase, a move — and you care a lot how it turns out. Do you push hard for what you want, or hold it more loosely?';
+  String get quiz_conflictQ2Situation => 'छुट्टियाँ कहाँ बिताएँगे, कोई बड़ी खरीदारी, घर बदलना, और आपको बहुत परवाह है कि नतीजा क्या हो। क्या आप जो चाहते हैं उसके लिए ज़ोर लगाते हैं, या उसे ढीले हाथ से पकड़ते हैं?';
 
   @override
-  String get quiz_conflictQ3Plain => 'Sometimes I step back from a disagreement instead of dealing with it right away.';
+  String get quiz_conflictQ3Plain => 'कभी-कभी असहमति को तुरंत निपटाने के बजाय मैं उससे पीछे हट जाता/जाती हूँ।';
 
   @override
-  String get quiz_conflictQ3Situation => 'Right after a fight they ask \"what\'s wrong?\" Can you answer then — or do you need an hour, or a night, before the words are even there and you\'re ready to talk it through?';
+  String get quiz_conflictQ3Situation => 'झगड़े के तुरंत बाद वे पूछते हैं \"क्या हुआ?\" क्या आप उसी समय जवाब दे पाते हैं, या आपको एक घंटा, या एक रात चाहिए, इससे पहले कि शब्द मिलें और आप बात करने को तैयार हों?';
 
   @override
-  String get quiz_conflictQ4Plain => 'Sometimes I let go of what I want to keep the peace.';
+  String get quiz_conflictQ4Plain => 'कभी-कभी शांति बनाए रखने के लिए मैं अपनी चाहत छोड़ देता/देती हूँ।';
 
   @override
-  String get quiz_conflictQ4Situation => 'You\'d rather go to the beach; they want the mountains. Things are calm and you don\'t want to spoil that. How often do you let go of what you wanted just to keep the peace?';
+  String get quiz_conflictQ4Situation => 'आप समुद्र तट जाना चाहेंगे; वे पहाड़ चाहते हैं। माहौल शांत है और आप उसे बिगाड़ना नहीं चाहते। आप कितनी बार सिर्फ़ शांति बनाए रखने के लिए अपनी चाहत छोड़ देते हैं?';
 
   @override
-  String get quiz_conflictQ5Plain => 'I look for a middle ground we can both accept.';
+  String get quiz_conflictQ5Plain => 'मैं ऐसा बीच का रास्ता खोजता/खोजती हूँ जिसे हम दोनों मान सकें।';
 
   @override
-  String get quiz_conflictQ5Situation => 'You want to spend more; they want to save. You want to see family every weekend; they want fewer visits. Do you look for something in the middle you can both live with?';
+  String get quiz_conflictQ5Situation => 'आप ज़्यादा खर्च करना चाहते हैं; वे बचाना चाहते हैं। आप हर वीकेंड परिवार से मिलना चाहते हैं; वे कम मुलाक़ातें चाहते हैं। क्या आप बीच में कुछ ऐसा ढूँढते हैं जिसके साथ आप दोनों रह सकें?';
 
   @override
-  String get quiz_conflictQ6Plain => 'I take time to find an answer that gives each of us what matters most.';
+  String get quiz_conflictQ6Plain => 'मैं ऐसा जवाब खोजने में समय लगाता/लगाती हूँ जिससे हम दोनों को वह मिले जो सबसे ज़्यादा मायने रखता है।';
 
   @override
-  String get quiz_conflictQ6Situation => 'A disagreement about chores or plans could be settled fast, but it would leave one of you unhappy. Do you take the time to keep talking until there\'s an answer that works for both of you?';
+  String get quiz_conflictQ6Situation => 'घर के कामों या योजनाओं पर असहमति जल्दी निपटाई जा सकती है, पर उससे आप दोनों में से एक नाखुश रहेगा। क्या आप तब तक बात करने में समय लगाते हैं जब तक ऐसा जवाब न मिले जो आप दोनों के लिए चले?';
 
   @override
-  String get quiz_conflictQ7Plain => 'When we disagree, I argue hard for what I believe is right.';
+  String get quiz_conflictQ7Plain => 'असहमति के समय जिसे मैं सही मानता/मानती हूँ, उसके लिए ज़ोर से बहस करता/करती हूँ।';
 
   @override
-  String get quiz_conflictQ7Situation => 'You\'re sure you\'re right about the decision in front of you. In the discussion, do you argue your case strongly and keep making it — or say your piece once and let it be?';
+  String get quiz_conflictQ7Situation => 'आपको यक़ीन है कि सामने के फ़ैसले पर आप सही हैं। चर्चा में क्या आप अपनी बात ज़ोर से रखते हैं और दोहराते रहते हैं, या एक बार कहकर छोड़ देते हैं?';
 
   @override
-  String get quiz_conflictQ8Plain => 'When a hard talk feels pointless or like too much, I put it off.';
+  String get quiz_conflictQ8Plain => 'जब कोई कठिन बातचीत बेकार या बहुत भारी लगती है, तो मैं उसे टाल देता/देती हूँ।';
 
   @override
-  String get quiz_conflictQ8Situation => 'A conversation about something hard is coming up, and you\'re tired or it already feels like too much. Do you put it off until another time — or have it now, even when it\'s heavy?';
+  String get quiz_conflictQ8Situation => 'किसी कठिन बात पर चर्चा आने वाली है, और आप थके हैं या वह पहले से ही बहुत भारी लगती है। क्या आप उसे किसी और समय के लिए टाल देते हैं, या अभी कर लेते हैं, भले ही वह बोझिल हो?';
 
   @override
-  String get quiz_conflictQ9Plain => 'I may go along with what the other person wants, even when I want something else.';
+  String get quiz_conflictQ9Plain => 'मेरी चाहत कुछ और हो, तब भी मैं दूसरे व्यक्ति की चाहत के साथ चल पड़ सकता/सकती हूँ।';
 
   @override
-  String get quiz_conflictQ9Situation => 'Where to eat, which film, whose friends to see this weekend. When they prefer something different, how often do you just go along with their choice?';
+  String get quiz_conflictQ9Situation => 'कहाँ खाना है, कौन-सी फ़िल्म, इस वीकेंड किसके दोस्तों से मिलना है। जब वे कुछ अलग पसंद करते हैं, तो आप कितनी बार बस उनकी पसंद के साथ चल देते हैं?';
 
   @override
-  String get quiz_conflictQ10Plain => 'I\'m willing to give up part of what I want so we can agree.';
+  String get quiz_conflictQ10Plain => 'मैं अपनी चाहत का एक हिस्सा छोड़ने को तैयार हूँ ताकि हम सहमत हो सकें।';
 
   @override
-  String get quiz_conflictQ10Situation => 'You wanted two weeks away; they wanted one. To agree, would you settle for ten days — giving up part of what you hoped for so you can both move on?';
+  String get quiz_conflictQ10Situation => 'आप दो हफ़्ते की छुट्टी चाहते थे; वे एक हफ़्ता। सहमत होने के लिए क्या आप दस दिन पर मान जाएँगे, यानी जो आपने चाहा था उसका एक हिस्सा छोड़कर ताकि आप दोनों आगे बढ़ सकें?';
 
   @override
-  String get quiz_conflictQ11Plain => 'I invite an open talk so we can solve the problem together.';
+  String get quiz_conflictQ11Plain => 'समस्या साथ मिलकर सुलझाने के लिए मैं खुली बातचीत का न्योता देता/देती हूँ।';
 
   @override
-  String get quiz_conflictQ11Situation => 'Something isn\'t working between you — the evenings, the money, the housework. Do you invite them to talk it through together, openly, rather than deciding it on your own?';
+  String get quiz_conflictQ11Situation => 'आप दोनों के बीच कुछ ठीक नहीं चल रहा: शामें, पैसे, घर का काम। क्या आप उन्हें साथ बैठकर, खुलकर बात करने का न्योता देते हैं, बजाय इसके कि खुद ही फ़ैसला कर लें?';
 
   @override
-  String get quiz_conflictQ12Plain => 'When time is short, I\'m happy to push for a clear decision.';
+  String get quiz_conflictQ12Plain => 'जब समय कम होता है, तो साफ़ फ़ैसले के लिए ज़ोर देना मुझे ठीक लगता है।';
 
   @override
-  String get quiz_conflictQ12Situation => 'The flight needs booking tonight, or the landlord needs an answer today. When there\'s no time for long talks, are you comfortable pushing for a clear decision now?';
+  String get quiz_conflictQ12Situation => 'उड़ान आज रात बुक करनी है, या मकान मालिक को आज जवाब चाहिए। जब लंबी बातचीत का समय नहीं होता, तो क्या आप अभी साफ़ फ़ैसले के लिए ज़ोर देने में सहज हैं?';
 
   @override
-  String get quiz_conflictQ13Plain => 'When I\'m not ready to keep going, I pull back from the disagreement.';
+  String get quiz_conflictQ13Plain => 'जब मैं आगे बढ़ने को तैयार नहीं होता/होती, तो असहमति से पीछे हट जाता/जाती हूँ।';
 
   @override
-  String get quiz_conflictQ13Situation => 'Things get heated and you go blank. No words, maybe you want to leave the room, or you feel far away while they\'re still talking. Do you step out of the disagreement until you\'re ready to come back to it?';
+  String get quiz_conflictQ13Situation => 'बात गरम हो जाती है और आपका मन सुन्न हो जाता है। कोई शब्द नहीं मिलते, शायद आप कमरे से चले जाना चाहते हैं, या वे बोलते रहते हैं और आप कहीं दूर महसूस करते हैं। क्या आप असहमति से तब तक बाहर हो जाते हैं जब तक उसमें लौटने को तैयार न हों?';
 
   @override
-  String get quiz_conflictQ14Plain => 'I may give in because the relationship matters more to me than the issue.';
+  String get quiz_conflictQ14Plain => 'मेरे लिए रिश्ता उस मुद्दे से ज़्यादा मायने रखता है, इसलिए मैं हार मान सकता/सकती हूँ।';
 
   @override
-  String get quiz_conflictQ14Situation => 'It\'s a small issue, but you see it differently. Thinking of the two of you, does keeping things good between you matter more to you than getting your way on this one?';
+  String get quiz_conflictQ14Situation => 'मुद्दा छोटा है, पर आप उसे अलग ढंग से देखते हैं। आप दोनों के बारे में सोचते हुए, क्या आपके लिए आपके बीच सब अच्छा रखना इससे ज़्यादा मायने रखता है कि इस बार आपकी चले?';
 
   @override
-  String get quiz_conflictQ15Plain => 'I suggest we both shift a little so we can move on.';
+  String get quiz_conflictQ15Plain => 'मैं सुझाव देता/देती हूँ कि हम दोनों थोड़ा-थोड़ा बदलें ताकि आगे बढ़ सकें।';
 
   @override
-  String get quiz_conflictQ15Situation => 'You\'re both stuck on your own answer. Do you suggest you each give a little — \"I\'ll do this if you do that\" — so you can move on together?';
+  String get quiz_conflictQ15Situation => 'आप दोनों अपने-अपने जवाब पर अटके हैं। क्या आप सुझाव देते हैं कि हर कोई थोड़ा झुके, जैसे \"तुम यह करो तो मैं वह करूँगा/करूँगी\", ताकि आप साथ आगे बढ़ सकें?';
 
   @override
-  String get quiz_conflictQ16Plain => 'I work with the other person to find a new answer neither of us thought of at first.';
+  String get quiz_conflictQ16Plain => 'मैं दूसरे व्यक्ति के साथ मिलकर ऐसा नया जवाब खोजता/खोजती हूँ जो शुरू में हम दोनों ने नहीं सोचा था।';
 
   @override
-  String get quiz_conflictQ16Situation => 'Neither of your first ideas works for both of you. Do you work on it together until something new comes up — an option neither of you had thought of at the start?';
+  String get quiz_conflictQ16Situation => 'आप दोनों के पहले विचारों में से कोई भी आप दोनों के लिए नहीं चलता। क्या आप साथ मिलकर तब तक कोशिश करते हैं जब तक कुछ नया न निकले, ऐसा विकल्प जो शुरू में आप दोनों ने सोचा नहीं था?';
 
   @override
-  String get quiz_conflictQ17Plain => 'I hold my ground when something I believe in is at stake.';
+  String get quiz_conflictQ17Plain => 'जब मेरे विश्वास की कोई बात दाँव पर होती है, तो मैं अपनी बात पर अडिग रहता/रहती हूँ।';
 
   @override
-  String get quiz_conflictQ17Situation => 'Something touches a value that matters deeply to you: honesty, how you treat family, how money is used. In a disagreement about it, do you hold firm — or does it feel open to give way?';
+  String get quiz_conflictQ17Situation => 'कोई बात ऐसे मूल्य को छूती है जो आपके लिए बहुत मायने रखता है: ईमानदारी, परिवार के साथ आपका बर्ताव, पैसों का उपयोग। उस पर असहमति में क्या आप दृढ़ रहते हैं, या झुकना संभव लगता है?';
 
   @override
-  String get quiz_conflictQ18Plain => 'I\'d rather leave some disagreements alone than sort out every one.';
+  String get quiz_conflictQ18Plain => 'हर असहमति को सुलझाने के बजाय मैं कुछ को यूँ ही छोड़ देना पसंद करता/करती हूँ।';
 
   @override
-  String get quiz_conflictQ18Situation => 'Some things you\'ll never fully agree on: politics, a relative, how tidy the kitchen needs to be. Do you let some of those differences rest — or does each one need sorting out?';
+  String get quiz_conflictQ18Situation => 'कुछ बातों पर आप शायद कभी पूरी तरह सहमत नहीं होंगे: राजनीति, कोई रिश्तेदार, रसोई कितनी साफ़ होनी चाहिए। क्या आप इनमें से कुछ मतभेदों को रहने देते हैं, या हर एक को सुलझाना ज़रूरी लगता है?';
 
   @override
   String quiz_countQuestion(int current, int total) {
-    return 'Question $current of $total';
+    return 'सवाल $current / $total';
   }
 
   @override
   String quiz_countStage(int current, int total) {
-    return 'Stage $current of $total';
+    return 'चरण $current / $total';
   }
 
   @override
@@ -34774,890 +34774,890 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String quiz_saveFailedDetails(String detail) {
-    return 'Details: $detail';
+    return 'ब्योरा: $detail';
   }
 
   @override
   String quiz_saveFailedNoConnection(String message) {
-    return 'No connection: $message';
+    return 'कनेक्शन नहीं है: $message';
   }
 
   @override
-  String get quiz_saveFailedBodyNow => 'Your answers are still saved on this device. You can try again now, or go back and try again later.';
+  String get quiz_saveFailedBodyNow => 'आपके जवाब अब भी इसी डिवाइस पर सेव हैं। आप अभी फिर कोशिश कर सकते हैं, या वापस जाकर बाद में कोशिश कर सकते हैं।';
 
   @override
-  String get quiz_retakeConfirmTitle => 'Retake the quiz?';
+  String get quiz_retakeConfirmTitle => 'क्विज़ फिर से दें?';
 
   @override
-  String get quiz_retakeConfirmBody => 'Your new answers will replace this result. Until you finish, this result stays as it is.';
+  String get quiz_retakeConfirmBody => 'आपके नए जवाब इस नतीजे की जगह ले लेंगे। जब तक आप पूरा नहीं करते, यह नतीजा जैसा है वैसा ही रहेगा।';
 
   @override
-  String get quiz_retakeConfirmKeep => 'Keep this result';
+  String get quiz_retakeConfirmKeep => 'यह नतीजा रखें';
 
   @override
-  String get quiz_attachmentAbout => 'How you feel about closeness, distance and reassurance with a partner.';
+  String get quiz_attachmentAbout => 'अपने पार्टनर के साथ नज़दीकी, दूरी और भरोसा दिलाने को लेकर आपको कैसा लगता है।';
 
   @override
-  String get quiz_communicationAbout => 'How you say what you need, and how you listen when it matters.';
+  String get quiz_communicationAbout => 'आप अपनी ज़रूरत कैसे कहते हैं, और जब बात मायने रखती है तब कैसे सुनते हैं।';
 
   @override
-  String get quiz_conflictAbout => 'What you tend to do when the two of you disagree about something.';
+  String get quiz_conflictAbout => 'जब आप दोनों किसी बात पर असहमत होते हैं, तब आप अक्सर क्या करते हैं।';
 
   @override
-  String get quiz_loadingLove => 'Understanding how you give and receive love';
+  String get quiz_loadingLove => 'समझा जा रहा है कि आप प्यार कैसे देते और पाते हैं';
 
   @override
-  String get quiz_loadingLoveSemantics => 'Saving your love language result';
+  String get quiz_loadingLoveSemantics => 'आपका लव लैंग्वेज नतीजा सेव किया जा रहा है';
 
   @override
-  String get quiz_lovingWayWordsExample => 'Hearing \"thank you\", \"I\'m proud of you\" or \"I missed you\".';
+  String get quiz_lovingWayWordsExample => '\"शुक्रिया\", \"मुझे तुम पर गर्व है\" या \"मुझे तुम्हारी याद आई\" सुनना।';
 
   @override
-  String get quiz_lovingWayTimeExample => 'Full attention: a walk, a meal, phones put away.';
+  String get quiz_lovingWayTimeExample => 'पूरा ध्यान: साथ टहलना, साथ खाना, फ़ोन एक तरफ़ रखकर।';
 
   @override
-  String get quiz_lovingWayHelpExample => 'Someone taking a task off your plate without being asked.';
+  String get quiz_lovingWayHelpExample => 'कोई आपके कहे बिना आपके सिर से कोई काम ले ले।';
 
   @override
-  String get quiz_lovingWayTouchExample => 'A hug, holding hands, sitting close.';
+  String get quiz_lovingWayTouchExample => 'गले लगना, हाथ थामना, पास बैठना।';
 
   @override
-  String get quiz_lovingWayGiftsExample => 'Something small that says \"I thought of you\", like your favourite snack.';
+  String get quiz_lovingWayGiftsExample => 'कोई छोटी-सी चीज़ जो कहे \"मैंने तुम्हें याद किया\", जैसे आपका पसंदीदा नाश्ता।';
 
   @override
-  String get quiz_lovingMomentInlineStressed => 'when stressed';
+  String get quiz_lovingMomentInlineStressed => 'तनाव में';
 
   @override
-  String get quiz_lovingMomentInlineSad => 'when sad';
+  String get quiz_lovingMomentInlineSad => 'उदासी में';
 
   @override
-  String get quiz_lovingMomentInlineCelebrating => 'when celebrating';
+  String get quiz_lovingMomentInlineCelebrating => 'जश्न के समय';
 
   @override
-  String get quiz_lovingMomentInlineEveryday => 'every day';
+  String get quiz_lovingMomentInlineEveryday => 'हर दिन';
 
   @override
   String quiz_lovingEspeciallyList(String moments) {
-    return 'Especially $moments.';
+    return 'खास तौर पर $moments।';
   }
 
   @override
-  String get quiz_loveHelpALot => 'These help a lot right now.';
+  String get quiz_loveHelpALot => 'ये अभी बहुत मदद करते हैं।';
 
   @override
-  String get quiz_loveHelpALittle => 'These help a little right now.';
+  String get quiz_loveHelpALittle => 'ये अभी थोड़ी मदद करते हैं।';
 
   @override
-  String get quiz_loveSeeFramework => 'See the framework';
+  String get quiz_loveSeeFramework => 'ढाँचा देखें';
 
   @override
-  String get quiz_loveDataUseLink => 'How your answers are used';
+  String get quiz_loveDataUseLink => 'आपके जवाबों का उपयोग कैसे होता है';
 
   @override
-  String get quiz_loveRateOne => 'Rate at least one to save';
+  String get quiz_loveRateOne => 'सेव करने के लिए कम से कम एक को रेट करें';
 
   @override
   String quiz_loveRatedCount(int rated, int total) {
-    return '$rated of $total rated';
+    return '$total में से $rated रेट किए गए';
   }
 
   @override
-  String get quiz_attachmentDataUseTitle => 'How your attachment result is used';
+  String get quiz_attachmentDataUseTitle => 'आपके जुड़ाव नतीजे का उपयोग कैसे होता है';
 
   @override
-  String get quiz_attachmentDeepDiveLink => 'A deep dive into attachment styles';
+  String get quiz_attachmentDeepDiveLink => 'जुड़ाव शैलियों की गहरी जानकारी';
 
   @override
   String quiz_shareConfirmBodyMonthly(String kind) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'conflict': 'They will see your five tendency scores and summary. They will not see your individual answers or previous results. It will also be part of Your monthly summary, which our AI provider writes for you both. You can stop sharing at any time.',
-        'communication': 'They will see your four tendency scores and summary. They will not see your individual answers or previous results. It will also be part of Your monthly summary, which our AI provider writes for you both. You can stop sharing at any time.',
-        'other': 'They will see your current quiz result and summary. They will not see your individual answers or previous results. You can stop sharing at any time.',
+        'conflict': 'वे आपके पाँच प्रवृत्ति स्कोर और सार देखेंगे। वे आपके अलग-अलग जवाब या पिछले नतीजे नहीं देखेंगे। यह आपकी मासिक रिपोर्ट का भी हिस्सा होगा, जिसे हमारा AI प्रदाता आप दोनों के लिए लिखता है। आप कभी भी साझा करना रोक सकते हैं।',
+        'communication': 'वे आपके चार प्रवृत्ति स्कोर और सार देखेंगे। वे आपके अलग-अलग जवाब या पिछले नतीजे नहीं देखेंगे। यह आपकी मासिक रिपोर्ट का भी हिस्सा होगा, जिसे हमारा AI प्रदाता आप दोनों के लिए लिखता है। आप कभी भी साझा करना रोक सकते हैं।',
+        'other': 'वे आपका मौजूदा क्विज़ नतीजा और सार देखेंगे। वे आपके अलग-अलग जवाब या पिछले नतीजे नहीं देखेंगे। आप कभी भी साझा करना रोक सकते हैं।',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get quiz_attachmentLeanName_anxiousSecure => 'Secure, leaning anxious';
+  String get quiz_attachmentLeanName_anxiousSecure => 'सुरक्षित, चिंता की ओर झुकाव';
 
   @override
-  String get quiz_commYourStyle => 'Your communication style';
+  String get quiz_commYourStyle => 'आपकी बातचीत की शैली';
 
   @override
-  String get quiz_conflictYourStyle => 'Your conflict style';
+  String get quiz_conflictYourStyle => 'आपकी झगड़े की शैली';
 
   @override
-  String get quiz_commDataUseLink => 'How your communication result is used';
+  String get quiz_commDataUseLink => 'आपके बातचीत नतीजे का उपयोग कैसे होता है';
 
   @override
-  String get quiz_conflictDataUseLink => 'How your conflict result is used';
+  String get quiz_conflictDataUseLink => 'आपके झगड़े के नतीजे का उपयोग कैसे होता है';
 
   @override
-  String get quiz_attachmentPractice_fearful3Soft => 'A steady, caring relationship and support such as therapy can both help trust grow over time';
+  String get quiz_attachmentPractice_fearful3Soft => 'एक स्थिर, परवाह भरा रिश्ता और थेरेपी जैसा सहारा, दोनों समय के साथ भरोसा बढ़ाने में मदद कर सकते हैं';
 
   @override
-  String get quiz_attachmentPractice_anxiousAvoidant3Soft => 'Be patient and kind with yourself — patterns like this can ease over time, especially with a partner who responds with care';
+  String get quiz_attachmentPractice_anxiousAvoidant3Soft => 'खुद के साथ धैर्य और नरमी रखें। ऐसे पैटर्न समय के साथ हल्के पड़ सकते हैं, खासकर ऐसे पार्टनर के साथ जो परवाह से जवाब देता हो';
 
   @override
-  String get quiz_attachmentLeanName_secureAvoidant => 'Secure, leaning avoidant';
+  String get quiz_attachmentLeanName_secureAvoidant => 'सुरक्षित, दूरी-पसंद की ओर झुकाव';
 
   @override
-  String get quiz_attachmentLeanName_anxiousAvoidant => 'Anxious, leaning fearful-avoidant';
+  String get quiz_attachmentLeanName_anxiousAvoidant => 'चिंतित, डर और दूरी वाले की ओर झुकाव';
 
   @override
-  String get quiz_attachmentLeanName_avoidantAnxious => 'Avoidant, leaning fearful-avoidant';
+  String get quiz_attachmentLeanName_avoidantAnxious => 'दूरी-पसंद, डर और दूरी वाले की ओर झुकाव';
 
   @override
-  String get quiz_attachmentLeanName_fearfulSecure => 'Between all four styles';
+  String get quiz_attachmentLeanName_fearfulSecure => 'चारों शैलियों के बीच';
 
   @override
-  String get quiz_dataUseStyle1Title => 'Private unless you share it';
+  String get quiz_dataUseStyle1Title => 'आप साझा न करें तो निजी';
 
   @override
-  String get quiz_dataUseStyle2Title => 'Where it shows up';
+  String get quiz_dataUseStyle2Title => 'यह कहाँ दिखता है';
 
   @override
-  String get quiz_dataUseStyle2Body => 'It is on this page and in Know yourself. If you use Healing, it appears in Pattern awareness and helps write your healing portrait and your reflection on the relationship.';
+  String get quiz_dataUseStyle2Body => 'यह इस पेज पर और खुद को जानें में दिखता है। अगर आप हीलिंग इस्तेमाल करते हैं, तो यह पैटर्न की समझ में दिखता है और आपका हीलिंग चित्र और रिश्ते पर आपका चिंतन लिखने में मदद करता है।';
 
   @override
-  String get quiz_dataUseStyle3Title => 'When AI reads it';
+  String get quiz_dataUseStyle3Title => 'AI इसे कब पढ़ता है';
 
   @override
-  String get quiz_dataUseStyle3Body => 'Healing sends your main style to our AI provider, together with what you wrote there, so it can write your portrait and reflection. If you share the result with your partner, it also goes into Your monthly summary, which our AI provider writes for you both.';
+  String get quiz_dataUseStyle3Body => 'हीलिंग आपकी मुख्य शैली को, वहाँ आपके लिखे के साथ, हमारे AI प्रदाता को भेजती है, ताकि वह आपका चित्र और चिंतन लिख सके। अगर आप नतीजा अपने पार्टनर के साथ साझा करते हैं, तो वह मासिक रिपोर्ट में भी जाता है, जिसे हमारा AI प्रदाता आप दोनों के लिए लिखता है।';
 
   @override
-  String get quiz_dataUseStyle4Title => 'What it is never used for';
+  String get quiz_dataUseStyle4Title => 'इसका उपयोग कभी किस चीज़ के लिए नहीं होता';
 
   @override
-  String get quiz_dataUseStyle4Body => 'It is never part of the analysis of your conversations, your chat or your Pulse score.';
+  String get quiz_dataUseStyle4Body => 'यह आपकी बातचीत के विश्लेषण, आपकी चैट या आपके Pulse स्कोर का कभी हिस्सा नहीं होता।';
 
   @override
-  String get quiz_dataUseStyle5Title => 'Yours to change or remove';
+  String get quiz_dataUseStyle5Title => 'बदलना या हटाना आपके हाथ में';
 
   @override
-  String get quiz_dataUseStyle5Body => 'You can retake the quiz whenever you like, and the new result replaces this one. Your results are included when you download your data, and they are deleted when you delete your account.';
+  String get quiz_dataUseStyle5Body => 'आप जब चाहें क्विज़ फिर से दे सकते हैं, और नया नतीजा इसकी जगह ले लेता है। आपके नतीजे आपका डेटा डाउनलोड करने पर शामिल होते हैं, और आपका खाता हटाने पर हटा दिए जाते हैं।';
 
   @override
-  String get quiz_dataUseLove1Body => 'Only you see your answers unless you choose Share with partner. Then your partner sees your current answers, and you can stop sharing at any time.';
+  String get quiz_dataUseLove1Body => 'आपके जवाब सिर्फ़ आप देखते हैं, जब तक आप पार्टनर के साथ साझा करें नहीं चुनते। तब आपका पार्टनर आपके मौजूदा जवाब देखता है, और आप कभी भी साझा करना रोक सकते हैं।';
 
   @override
-  String get quiz_dataUseLove2Body => 'It is on this page, in Know yourself and in the \"Where you\'re starting\" card in your journal\'s Patterns tab.';
+  String get quiz_dataUseLove2Body => 'यह इस पेज पर, खुद को जानें में और आपके जर्नल के पैटर्न टैब के \"आप कहाँ से शुरू कर रहे हैं\" कार्ड में दिखता है।';
 
   @override
-  String get quiz_dataUseLove3Title => 'Never sent to AI';
+  String get quiz_dataUseLove3Title => 'AI को कभी नहीं भेजा जाता';
 
   @override
-  String get quiz_dataUseLove3Body => 'Nothing in the app sends your answers to AI. They are never part of Your monthly summary, the analysis of your conversations, your chat or your Pulse score.';
+  String get quiz_dataUseLove3Body => 'ऐप में कुछ भी आपके जवाब AI को नहीं भेजता। वे मासिक रिपोर्ट, आपकी बातचीत के विश्लेषण, आपकी चैट या आपके Pulse स्कोर का कभी हिस्सा नहीं होते।';
 
   @override
-  String get quiz_dataUseLove4Body => 'You can change your answers whenever you like. They are included when you download your data, and they are deleted when you delete your account.';
+  String get quiz_dataUseLove4Body => 'आप जब चाहें अपने जवाब बदल सकते हैं। वे आपका डेटा डाउनलोड करने पर शामिल होते हैं, और आपका खाता हटाने पर हटा दिए जाते हैं।';
 
   @override
   String quiz_dataUseStyle1Body(String quiz) {
     String _temp0 = intl.Intl.selectLogic(
       quiz,
       {
-        'conflict': 'Only you see your conflict result unless you choose Share with partner. Then your partner sees your scores and summary, never your answers or earlier results, and you can stop sharing at any time.',
-        'other': 'Only you see your communication result unless you choose Share with partner. Then your partner sees your scores and summary, never your answers or earlier results, and you can stop sharing at any time.',
+        'conflict': 'आपका झगड़े का नतीजा सिर्फ़ आप देखते हैं, जब तक आप पार्टनर के साथ साझा करें नहीं चुनते। तब आपका पार्टनर आपके स्कोर और सार देखता है, आपके जवाब या पहले के नतीजे कभी नहीं, और आप कभी भी साझा करना रोक सकते हैं।',
+        'other': 'आपका बातचीत का नतीजा सिर्फ़ आप देखते हैं, जब तक आप पार्टनर के साथ साझा करें नहीं चुनते। तब आपका पार्टनर आपके स्कोर और सार देखता है, आपके जवाब या पहले के नतीजे कभी नहीं, और आप कभी भी साझा करना रोक सकते हैं।',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get quiz_dataUseAttachment1Title => 'Only you can see it';
+  String get quiz_dataUseAttachment1Title => 'सिर्फ़ आप देख सकते हैं';
 
   @override
-  String get quiz_dataUseAttachment1Body => 'Your attachment result is private to you. Your partner never sees it, and there is no way to share it, even by mistake.';
+  String get quiz_dataUseAttachment1Body => 'आपका जुड़ाव नतीजा सिर्फ़ आपके लिए निजी है। आपका पार्टनर इसे कभी नहीं देखता, और इसे साझा करने का कोई तरीका नहीं है, गलती से भी नहीं।';
 
   @override
-  String get quiz_dataUseAttachment2Body => 'It shapes the \"Where you\'re starting\" card in your journal\'s Patterns tab. If you use Healing, it also helps write your healing portrait and your reflection on the relationship.';
+  String get quiz_dataUseAttachment2Body => 'यह आपके जर्नल के पैटर्न टैब के \"आप कहाँ से शुरू कर रहे हैं\" कार्ड को आकार देता है। अगर आप हीलिंग इस्तेमाल करते हैं, तो यह आपका हीलिंग चित्र और रिश्ते पर आपका चिंतन लिखने में भी मदद करता है।';
 
   @override
-  String get quiz_dataUseAttachment3Body => 'Only Healing sends your result to our AI provider, together with what you wrote there, so it can write your portrait and reflection for you. Nothing else in the app sends it to AI.';
+  String get quiz_dataUseAttachment3Body => 'सिर्फ़ हीलिंग आपका नतीजा हमारे AI प्रदाता को भेजती है, वहाँ आपके लिखे के साथ, ताकि वह आपके लिए आपका चित्र और चिंतन लिख सके। ऐप में और कुछ भी इसे AI को नहीं भेजता।';
 
   @override
-  String get quiz_dataUseAttachment4Body => 'It is never part of your couple\'s shared readout, the analysis of your conversations, your chat or your Pulse score.';
+  String get quiz_dataUseAttachment4Body => 'यह आपके जोड़े की साझा रिपोर्ट, आपकी बातचीत के विश्लेषण, आपकी चैट या आपके Pulse स्कोर का कभी हिस्सा नहीं होता।';
 
   @override
-  String get quiz_dataUseAttachment5Body => 'You can retake the quiz whenever you like, and the new result replaces the old one. It is included when you download your data, and it is deleted when you delete your account.';
+  String get quiz_dataUseAttachment5Body => 'आप जब चाहें क्विज़ फिर से दे सकते हैं, और नया नतीजा पुराने की जगह ले लेता है। यह आपका डेटा डाउनलोड करने पर शामिल होता है, और आपका खाता हटाने पर हटा दिया जाता है।';
 
   @override
-  String get quiz_deepDive_snapshot_block1_heading => 'This is a snapshot';
+  String get quiz_deepDive_snapshot_block1_heading => 'यह एक झलक है';
 
   @override
-  String get quiz_deepDive_snapshot_block1_text => 'Your result is how you answered today, not a fixed label. Attachment is fairly stable, but it shifts with age, with relationships, and with a partner who responds with care, and you might answer differently about a different person. It isn\'t a diagnosis, and no style is bad.';
+  String get quiz_deepDive_snapshot_block1_text => 'आपका नतीजा बताता है कि आपने आज कैसे जवाब दिए, यह कोई स्थायी लेबल नहीं है। जुड़ाव काफ़ी स्थिर होता है, पर उम्र के साथ, रिश्तों के साथ, और परवाह से जवाब देने वाले पार्टनर के साथ बदलता है, और किसी दूसरे व्यक्ति के बारे में आप अलग जवाब दे सकते हैं। यह कोई निदान नहीं है, और कोई भी शैली बुरी नहीं है।';
 
   @override
-  String get quiz_deepDive_scenariosTop_value => 'These are everyday examples, not predictions. People with any style can have warm, lasting relationships.';
+  String get quiz_deepDive_scenariosTop_value => 'ये रोज़मर्रा के उदाहरण हैं, भविष्यवाणियाँ नहीं। किसी भी शैली वाले लोगों के रिश्ते गर्मजोशी भरे और लंबे चलने वाले हो सकते हैं।';
 
   @override
-  String get quiz_deepDive_controlFaq_faq1_question => 'Can attachment explain a partner\'s controlling behaviour?';
+  String get quiz_deepDive_controlFaq_faq1_question => 'क्या जुड़ाव किसी पार्टनर के नियंत्रित करने वाले व्यवहार की व्याख्या कर सकता है?';
 
   @override
-  String get quiz_deepDive_controlFaq_faq1_answer => 'No. Research finds only small links between insecure attachment and harming a partner, and most people with an insecure style never do. Attachment can explain why closeness feels hard, but it never excuses controlling, threatening or violent behaviour.';
+  String get quiz_deepDive_controlFaq_faq1_answer => 'नहीं। शोध में असुरक्षित जुड़ाव और पार्टनर को नुकसान पहुँचाने के बीच सिर्फ़ छोटे संबंध मिलते हैं, और असुरक्षित शैली वाले ज़्यादातर लोग कभी ऐसा नहीं करते। जुड़ाव यह समझा सकता है कि नज़दीकी मुश्किल क्यों लगती है, पर वह नियंत्रित करने वाले, धमकाने वाले या हिंसक व्यवहार को कभी जायज़ नहीं ठहराता।';
 
   @override
-  String get quiz_deepDive_secure_meaning => 'You scored low on both of the things the quiz measures: you don\'t worry much about being rejected or left, and you\'re comfortable depending on someone and letting them depend on you.';
+  String get quiz_deepDive_secure_meaning => 'आपने क्विज़ में नापी जाने वाली दोनों चीज़ों पर कम स्कोर किया: आप ठुकराए जाने या छोड़े जाने को लेकर ज़्यादा चिंता नहीं करते, और आप किसी पर निर्भर होने और उन्हें खुद पर निर्भर होने देने में सहज हैं।';
 
   @override
-  String get quiz_deepDive_secure_block1_heading => 'How it tends to feel';
+  String get quiz_deepDive_secure_block1_heading => 'यह आम तौर पर कैसा लगता है';
 
   @override
-  String get quiz_deepDive_secure_block1_text => 'You feel at ease being close and at ease being apart, and you generally trust that someone who cares about you will be there.';
+  String get quiz_deepDive_secure_block1_text => 'आप करीब होने में भी सहज हैं और दूर रहने में भी, और आम तौर पर भरोसा रखते हैं कि जो आपकी परवाह करता है वह आपके साथ रहेगा।';
 
   @override
-  String get quiz_deepDive_secure_block2_heading => 'What it doesn\'t mean';
+  String get quiz_deepDive_secure_block2_heading => 'इसका मतलब क्या नहीं है';
 
   @override
-  String get quiz_deepDive_secure_block2_text => 'Secure doesn\'t mean perfect. Secure people still argue and get hurt; the difference is that they tend to come back to each other afterwards.';
+  String get quiz_deepDive_secure_block2_text => 'सुरक्षित का मतलब सर्वगुण संपन्न होना नहीं है। सुरक्षित लोग भी बहस करते हैं और आहत होते हैं; फ़र्क यह है कि वे बाद में एक-दूसरे के पास लौट आते हैं।';
 
   @override
-  String get quiz_deepDive_secure_block3_heading => 'Why it helps';
+  String get quiz_deepDive_secure_block3_heading => 'यह मदद क्यों करता है';
 
   @override
-  String get quiz_deepDive_secure_block3_text => 'On average, less worry and more comfort with closeness go along with happier relationships, though the effect is modest. Security can also make it easier to offer what calms a partner\'s worry or discomfort, such as warmth, steadiness and room to think.';
+  String get quiz_deepDive_secure_block3_text => 'औसतन, कम चिंता और नज़दीकी में ज़्यादा सहजता ज़्यादा खुशहाल रिश्तों के साथ चलती है, हालाँकि असर मामूली है। सुरक्षा के कारण पार्टनर की चिंता या असहजता को शांत करने वाली चीज़ें देना भी आसान हो सकता है, जैसे गर्मजोशी, स्थिरता और सोचने की जगह।';
 
   @override
-  String get quiz_deepDive_secure_everyday1 => 'your partner says they need a quiet evening alone. You feel a flicker of disappointment, make plans with a friend, and look forward to seeing them tomorrow.';
+  String get quiz_deepDive_secure_everyday1 => 'आपका पार्टनर कहता है कि उन्हें अकेले एक शांत शाम चाहिए। आपको थोड़ी देर निराशा होती है, आप किसी दोस्त के साथ योजना बना लेते हैं, और कल उनसे मिलने का इंतज़ार करते हैं।';
 
   @override
-  String get quiz_deepDive_secure_everyday2 => 'after a disagreement about money, you say \"I got sharp earlier, sorry. Can we try again?\" and you both go back to the problem.';
+  String get quiz_deepDive_secure_everyday2 => 'पैसों को लेकर असहमति के बाद आप कहते हैं, \"पहले मेरी बात तीखी हो गई थी, माफ़ करना। क्या हम फिर से कोशिश कर सकते हैं?\" और आप दोनों समस्या पर लौट आते हैं।';
 
   @override
-  String get quiz_deepDive_secure_everyday3 => 'your partner is away for a week. You text when you think of them, and you don\'t read anything into a slow reply.';
+  String get quiz_deepDive_secure_everyday3 => 'आपका पार्टनर एक हफ़्ते के लिए बाहर है। जब उनकी याद आती है तो आप संदेश भेजते हैं, और जवाब में देर होने का कोई गलत मतलब नहीं निकालते।';
 
   @override
-  String get quiz_deepDive_secure_pairing1_heading => 'With a partner who is also secure';
+  String get quiz_deepDive_secure_pairing1_heading => 'ऐसे पार्टनर के साथ जो खुद भी सुरक्षित है';
 
   @override
-  String get quiz_deepDive_secure_pairing1_text => 'Both of you bring the strengths of security, which tends to make hard conversations easier to repair. It isn\'t a guarantee: what matters most is how you treat each other.';
+  String get quiz_deepDive_secure_pairing1_text => 'आप दोनों सुरक्षित जुड़ाव की ताक़तें साथ लाते हैं, जिससे मुश्किल बातचीत के बाद रिश्ते को सँभालना आसान होता है। यह कोई गारंटी नहीं है: सबसे ज़्यादा मायने इस बात के हैं कि आप एक-दूसरे से कैसे पेश आते हैं।';
 
   @override
-  String get quiz_deepDive_secure_pairing1_example => 'one of you forgets an anniversary dinner. The other says they\'re hurt, there\'s an apology and a rebooked dinner, and it\'s over by the weekend.';
+  String get quiz_deepDive_secure_pairing1_example => 'आप दोनों में से कोई सालगिरह का डिनर भूल जाता है। दूसरे को बुरा लगता है और वह बता देता है, माफ़ी माँगी जाती है, डिनर दोबारा तय होता है, और बात हफ़्ते के अंत तक खत्म हो जाती है।';
 
   @override
-  String get quiz_deepDive_secure_pairing2_heading => 'With a partner who leans anxious';
+  String get quiz_deepDive_secure_pairing2_heading => 'ऐसे पार्टनर के साथ जिसका झुकाव चिंता की ओर है';
 
   @override
-  String get quiz_deepDive_secure_pairing2_text => 'What calms anxious worry is commitment, warmth, and not hitting back in a disagreement, and you may be well placed to offer that. You can\'t fix someone\'s worry for them, but clear, specific reassurance tends to help.';
+  String get quiz_deepDive_secure_pairing2_text => 'चिंता को शांत करता है प्रतिबद्धता, गर्मजोशी, और असहमति में पलटकर वार न करना, और आप यह देने की अच्छी स्थिति में हो सकते हैं। आप किसी की चिंता उसके लिए दूर नहीं कर सकते, पर साफ़ और ठोस भरोसा दिलाना अक्सर मदद करता है।';
 
   @override
-  String get quiz_deepDive_secure_pairing2_example => 'after a quiet day, they ask \"Are we OK?\" You answer warmly and specifically, \"Yes, I was just tired, and I loved our walk,\" and the worry eases.';
+  String get quiz_deepDive_secure_pairing2_example => 'एक शांत दिन के बाद वे पूछते हैं, \"क्या हम ठीक हैं?\" आप गर्मजोशी और ठोस ढंग से जवाब देते हैं, \"हाँ, बस थकान थी, और हमारी सैर मुझे बहुत अच्छी लगी,\" और चिंता कम हो जाती है।';
 
   @override
-  String get quiz_deepDive_secure_pairing3_heading => 'With a partner who leans avoidant';
+  String get quiz_deepDive_secure_pairing3_heading => 'ऐसे पार्टनर के साथ जिसका झुकाव दूरी-पसंद की ओर है';
 
   @override
-  String get quiz_deepDive_secure_pairing3_text => 'What calms avoidant discomfort is different: gentle requests that respect independence, room to think, and practical support rather than a lot of talk about feelings.';
+  String get quiz_deepDive_secure_pairing3_text => 'दूरी-पसंद असहजता को शांत करने वाली बातें अलग हैं: आज़ादी का सम्मान करने वाले नरम अनुरोध, सोचने की जगह, और भावनाओं पर ढेर सारी बात के बजाय व्यावहारिक सहारा।';
 
   @override
-  String get quiz_deepDive_secure_pairing3_example => 'you raise a problem gently, starting with what\'s going well, and give them time to think. They come back the next day ready to talk.';
+  String get quiz_deepDive_secure_pairing3_example => 'आप कोई समस्या नरमी से उठाते हैं, जो अच्छा चल रहा है उससे शुरू करके, और उन्हें सोचने का समय देते हैं। वे अगले दिन बात करने को तैयार होकर लौटते हैं।';
 
   @override
-  String get quiz_deepDive_secure_pairing4_heading => 'With a partner who leans fearful-avoidant';
+  String get quiz_deepDive_secure_pairing4_heading => 'ऐसे पार्टनर के साथ जिसका झुकाव डर और दूरी वाली शैली की ओर है';
 
   @override
-  String get quiz_deepDive_secure_pairing4_text => 'Little research looks at this pairing, so this is a likely pattern rather than a finding: someone who wants closeness and is wary of it may pull back just as things get close. Steady, patient care over time is what helps people revise what they expect from closeness.';
+  String get quiz_deepDive_secure_pairing4_text => 'इस जोड़ी पर बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: जो व्यक्ति नज़दीकी चाहता है और उससे सावधान भी है, वह ठीक तब पीछे हट सकता है जब चीज़ें करीब आ रही हों। समय के साथ स्थिर, धैर्य भरी परवाह ही लोगों को नज़दीकी से अपनी उम्मीदें फिर से गढ़ने में मदद करती है।';
 
   @override
-  String get quiz_deepDive_secure_faq1_question => 'Does secure mean I\'m doing everything right?';
+  String get quiz_deepDive_secure_faq1_question => 'क्या सुरक्षित होने का मतलब है कि मुझसे सब कुछ सही हो रहा है?';
 
   @override
-  String get quiz_deepDive_secure_faq1_answer => 'No. It means you tend to feel at ease with closeness and with time apart. Secure people still have hard days, argue and get hurt.';
+  String get quiz_deepDive_secure_faq1_answer => 'नहीं। इसका मतलब है कि आप अक्सर नज़दीकी और अलग बिताए समय, दोनों में सहज महसूस करते हैं। सुरक्षित लोगों के भी कठिन दिन होते हैं, वे बहस करते हैं और आहत होते हैं।';
 
   @override
-  String get quiz_deepDive_secure_faq2_question => 'Can I stop being secure?';
+  String get quiz_deepDive_secure_faq2_question => 'क्या मेरा सुरक्षित होना बदल सकता है?';
 
   @override
-  String get quiz_deepDive_secure_faq2_answer => 'Attachment is fairly stable but not fixed, so your answers can shift, for example during a stressful time or in a relationship that feels uncertain. That\'s normal, and it can shift back.';
+  String get quiz_deepDive_secure_faq2_answer => 'जुड़ाव काफ़ी स्थिर है पर स्थायी नहीं, इसलिए आपके जवाब बदल सकते हैं, जैसे तनाव भरे समय में या ऐसे रिश्ते में जो अनिश्चित लगता हो। यह सामान्य है, और यह वापस भी बदल सकता है।';
 
   @override
-  String get quiz_deepDive_secure_faq3_question => 'Can being secure help my partner feel more secure?';
+  String get quiz_deepDive_secure_faq3_question => 'क्या सुरक्षित होना मेरे पार्टनर को ज़्यादा सुरक्षित महसूस कराने में मदद कर सकता है?';
 
   @override
-  String get quiz_deepDive_secure_faq3_answer => 'It can help. When a partner handles insecure moments with care, people can slowly revise what they expect from closeness. But no one can fix another person\'s worry or distance for them; it changes over time, from both sides.';
+  String get quiz_deepDive_secure_faq3_answer => 'यह मदद कर सकता है। जब कोई पार्टनर असुरक्षित पलों को परवाह से सँभालता है, तो लोग धीरे-धीरे नज़दीकी से अपनी उम्मीदें फिर से गढ़ सकते हैं। पर कोई किसी और की चिंता या दूरी उसके लिए ठीक नहीं कर सकता; यह समय के साथ, दोनों ओर से बदलता है।';
 
   @override
-  String get quiz_deepDive_anxious_meaning => 'You scored higher on worry about closeness and lower on discomfort with it: you want a lot of closeness, and you can worry about being rejected or left.';
+  String get quiz_deepDive_anxious_meaning => 'नज़दीकी को लेकर चिंता पर आपका स्कोर ज़्यादा रहा और उससे असहजता पर कम: आप बहुत ज़्यादा नज़दीकी चाहते हैं, और आपको ठुकराए जाने या छोड़े जाने की चिंता हो सकती है।';
 
   @override
-  String get quiz_deepDive_anxious_block1_text => 'You\'re quick to notice signs of distance, and you may worry that your partner doesn\'t love you as much as you love them. You can feel emotional highs and lows, and sometimes jealousy.';
+  String get quiz_deepDive_anxious_block1_text => 'आप दूरी के संकेत जल्दी भाँप लेते हैं, और आपको चिंता हो सकती है कि आपका पार्टनर आपसे उतना प्यार नहीं करता जितना आप उनसे करते हैं। आप भावनात्मक उतार-चढ़ाव महसूस कर सकते हैं, और कभी-कभी जलन भी।';
 
   @override
-  String get quiz_deepDive_anxious_block2_heading => 'What helps';
+  String get quiz_deepDive_anxious_block2_heading => 'क्या मदद करता है';
 
   @override
-  String get quiz_deepDive_anxious_block2_text => 'Clear, warm reassurance tends to help a great deal, and so does a partner\'s visible commitment and not hitting back in a disagreement.';
+  String get quiz_deepDive_anxious_block2_text => 'साफ़, गर्मजोशी भरा भरोसा अक्सर बहुत मदद करता है, और पार्टनर की दिखती प्रतिबद्धता तथा असहमति में पलटकर वार न करना भी।';
 
   @override
-  String get quiz_deepDive_anxious_block3_heading => 'It can ease';
+  String get quiz_deepDive_anxious_block3_heading => 'यह हल्का हो सकता है';
 
   @override
-  String get quiz_deepDive_anxious_block3_text => 'Worry about closeness tends to be highest in young adulthood and to ease with age, and being in a steady relationship goes along with less worry at every stage of life.';
+  String get quiz_deepDive_anxious_block3_text => 'नज़दीकी को लेकर चिंता युवावस्था में सबसे ज़्यादा होती है और उम्र के साथ हल्की पड़ती है, और स्थिर रिश्ते में होना जीवन के हर चरण में कम चिंता के साथ चलता है।';
 
   @override
-  String get quiz_deepDive_anxious_everyday1 => 'your partner replies \"ok\" instead of their usual message, and you spend the evening wondering whether they are upset with you.';
+  String get quiz_deepDive_anxious_everyday1 => 'आपका पार्टनर अपने आम संदेश की जगह \"ठीक है\" लिखकर जवाब देता है, और आप पूरी शाम सोचते रहते हैं कि कहीं वे आपसे नाराज़ तो नहीं।';
 
   @override
-  String get quiz_deepDive_anxious_everyday2 => 'you notice you check whether they\'ve seen your message, and you feel calmer the moment they reply warmly.';
+  String get quiz_deepDive_anxious_everyday2 => 'आप देखते हैं कि आप जाँचते रहते हैं कि उन्होंने आपका संदेश देखा या नहीं, और जैसे ही वे गर्मजोशी से जवाब देते हैं, आपको सुकून मिल जाता है।';
 
   @override
-  String get quiz_deepDive_anxious_everyday3 => 'when they make plans with friends, part of you worries it means they\'d rather be elsewhere, even though they invited you.';
+  String get quiz_deepDive_anxious_everyday3 => 'जब वे दोस्तों के साथ योजना बनाते हैं, तो आपका एक हिस्सा चिंता करता है कि इसका मतलब है कि वे कहीं और रहना चाहेंगे, जबकि उन्होंने आपको भी बुलाया है।';
 
   @override
-  String get quiz_deepDive_anxious_pairing1_heading => 'With a secure partner';
+  String get quiz_deepDive_anxious_pairing1_heading => 'सुरक्षित पार्टनर के साथ';
 
   @override
-  String get quiz_deepDive_anxious_pairing1_text => 'Steady warmth and commitment from a partner tend to calm anxious worry.';
+  String get quiz_deepDive_anxious_pairing1_text => 'पार्टनर की स्थिर गर्मजोशी और प्रतिबद्धता चिंता को शांत करती है।';
 
   @override
-  String get quiz_deepDive_anxious_pairing1_example => 'after a quiet day, you ask \"Are we OK?\" They answer warmly and specifically, and the worry eases.';
+  String get quiz_deepDive_anxious_pairing1_example => 'एक शांत दिन के बाद आप पूछते हैं, \"क्या हम ठीक हैं?\" वे गर्मजोशी और ठोस ढंग से जवाब देते हैं, और चिंता कम हो जाती है।';
 
   @override
-  String get quiz_deepDive_anxious_pairing2_text => 'This pairing is common, and research has found it can last a long time even when both partners are unhappy in it. It often comes with a cycle: one reaches for closeness, the other pulls back, and each reaction makes the other stronger. It is a pattern you can work on together, not a sign the relationship is doomed.';
+  String get quiz_deepDive_anxious_pairing2_text => 'यह जोड़ी आम है, और शोध में पाया गया है कि यह लंबे समय तक चल सकती है, तब भी जब दोनों पार्टनर इसमें नाखुश हों। इसके साथ अक्सर एक चक्र आता है: एक नज़दीकी की ओर हाथ बढ़ाता है, दूसरा पीछे हटता है, और हर प्रतिक्रिया दूसरे को और मज़बूत करती है। यह ऐसा पैटर्न है जिस पर आप दोनों साथ मिलकर काम कर सकते हैं, इस बात का संकेत नहीं कि रिश्ता बर्बाद है।';
 
   @override
-  String get quiz_deepDive_anxious_pairing2_example => 'you text more when they go quiet. They feel crowded and go quieter still.';
+  String get quiz_deepDive_anxious_pairing2_example => 'जब वे चुप हो जाते हैं तो आप ज़्यादा संदेश भेजते हैं। उन्हें घुटन महसूस होती है और वे और चुप हो जाते हैं।';
 
   @override
-  String get quiz_deepDive_anxious_pairing3_heading => 'With a partner who also leans anxious';
+  String get quiz_deepDive_anxious_pairing3_heading => 'ऐसे पार्टनर के साथ जिसका झुकाव भी चिंता की ओर है';
 
   @override
-  String get quiz_deepDive_anxious_pairing3_text => 'Little research has looked at this pairing, so this is a likely pattern rather than a finding: you both need a lot of reassurance, so good days can feel very close, and a small slight can spark worry on both sides at once.';
+  String get quiz_deepDive_anxious_pairing3_text => 'इस जोड़ी पर बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: आप दोनों को बहुत भरोसा दिलाए जाने की ज़रूरत होती है, इसलिए अच्छे दिन बहुत करीबी लग सकते हैं, और एक छोटी-सी उपेक्षा दोनों तरफ़ एक साथ चिंता जगा सकती है।';
 
   @override
-  String get quiz_deepDive_anxious_pairing4_text => 'Little research looks at this pairing either, so this is a likely pattern rather than a finding: your wish for closeness can meet someone who wants it too but pulls back when it arrives, which can feel confusing on both sides.';
+  String get quiz_deepDive_anxious_pairing4_text => 'इस जोड़ी पर भी बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: नज़दीकी की आपकी चाहत ऐसे व्यक्ति से मिल सकती है जो उसे चाहता भी है पर जब वह आती है तो पीछे हट जाता है, जो दोनों तरफ़ उलझन भरा लग सकता है।';
 
   @override
-  String get quiz_deepDive_anxious_faq1_question => 'Is it needy to want reassurance?';
+  String get quiz_deepDive_anxious_faq1_question => 'क्या भरोसा चाहना ज़रूरतमंद होना है?';
 
   @override
-  String get quiz_deepDive_anxious_faq1_answer => 'No. Wanting closeness and reassurance is part of how attachment works, and research finds that a partner\'s warmth and commitment really do calm anxious worry.';
+  String get quiz_deepDive_anxious_faq1_answer => 'नहीं। नज़दीकी और भरोसा चाहना जुड़ाव के काम करने का हिस्सा है, और शोध में पाया गया है कि पार्टनर की गर्मजोशी और प्रतिबद्धता सच में चिंता को शांत करती है।';
 
   @override
-  String get quiz_deepDive_anxious_faq2_question => 'Why do small things affect me so much?';
+  String get quiz_deepDive_anxious_faq2_question => 'छोटी बातें मुझ पर इतना असर क्यों करती हैं?';
 
   @override
-  String get quiz_deepDive_anxious_faq2_answer => 'Being quick to notice signs of distance is a core part of the anxious pattern, so small signals can carry a lot of weight.';
+  String get quiz_deepDive_anxious_faq2_answer => 'दूरी के संकेत जल्दी भाँप लेना चिंतित पैटर्न का मूल हिस्सा है, इसलिए छोटे संकेत बहुत वज़न रख सकते हैं।';
 
   @override
-  String get quiz_deepDive_anxious_faq3_question => 'Will I always feel this way?';
+  String get quiz_deepDive_anxious_faq3_question => 'क्या मुझे हमेशा ऐसा ही महसूस होगा?';
 
   @override
-  String get quiz_deepDive_anxious_faq3_answer => 'Not necessarily. Worry about closeness tends to ease with age and in steady relationships, and couples therapy helps many people.';
+  String get quiz_deepDive_anxious_faq3_answer => 'ज़रूरी नहीं। नज़दीकी को लेकर चिंता उम्र के साथ और स्थिर रिश्तों में हल्की पड़ती है, और कपल थेरेपी बहुत लोगों की मदद करती है।';
 
   @override
-  String get quiz_deepDive_avoidant_meaning => 'You scored higher on discomfort with closeness and lower on worry: you value your independence, and depending on someone, or being depended on, can feel uncomfortable.';
+  String get quiz_deepDive_avoidant_meaning => 'नज़दीकी से असहजता पर आपका स्कोर ज़्यादा रहा और चिंता पर कम: आप अपनी आज़ादी को अहमियत देते हैं, और किसी पर निर्भर होना, या कोई आप पर निर्भर हो, असहज लग सकता है।';
 
   @override
-  String get quiz_deepDive_avoidant_block1_text => 'You rely mostly on yourself, and under pressure you may want to pull back. Practical help often feels more comforting than talking about feelings.';
+  String get quiz_deepDive_avoidant_block1_text => 'आप ज़्यादातर खुद पर भरोसा करते हैं, और दबाव में आप पीछे हटना चाह सकते हैं। भावनाओं पर बात करने से ज़्यादा अक्सर व्यावहारिक मदद सुकून देती है।';
 
   @override
-  String get quiz_deepDive_avoidant_block2_text => 'Requests that feel gentle and respect your independence tend to land better than pressure, and so does time to think before a hard conversation.';
+  String get quiz_deepDive_avoidant_block2_text => 'जो अनुरोध नरम लगें और आपकी आज़ादी का सम्मान करें, वे दबाव से बेहतर काम करते हैं, और कठिन बातचीत से पहले सोचने का समय भी।';
 
   @override
-  String get quiz_deepDive_avoidant_block3_heading => 'It can change';
+  String get quiz_deepDive_avoidant_block3_heading => 'यह बदल सकता है';
 
   @override
-  String get quiz_deepDive_avoidant_block3_text => 'Discomfort with closeness tends to ease slowly with age, and being in a relationship goes along with more comfort with closeness at every stage of life.';
+  String get quiz_deepDive_avoidant_block3_text => 'नज़दीकी से असहजता उम्र के साथ धीरे-धीरे हल्की पड़ती है, और रिश्ते में होना जीवन के हर चरण में नज़दीकी के साथ ज़्यादा सहजता के साथ चलता है।';
 
   @override
-  String get quiz_deepDive_avoidant_everyday1 => 'your partner wants to talk about \"where this is going\", and you suddenly feel the urge to change the subject or get busy.';
+  String get quiz_deepDive_avoidant_everyday1 => 'आपका पार्टनर \"हम कहाँ जा रहे हैं\" पर बात करना चाहता है, और आपको अचानक विषय बदलने या कहीं व्यस्त हो जाने की इच्छा होती है।';
 
   @override
-  String get quiz_deepDive_avoidant_everyday2 => 'you\'re having a hard week at work but keep it to yourself, because asking for support feels like a burden.';
+  String get quiz_deepDive_avoidant_everyday2 => 'काम पर आपका हफ़्ता कठिन चल रहा है पर आप उसे अपने तक रखते हैं, क्योंकि सहारा माँगना बोझ जैसा लगता है।';
 
   @override
-  String get quiz_deepDive_avoidant_everyday3 => 'you feel closer when your partner helps with something practical than when they ask how you\'re feeling.';
+  String get quiz_deepDive_avoidant_everyday3 => 'जब आपका पार्टनर किसी व्यावहारिक काम में मदद करता है, तो आप ज़्यादा करीब महसूस करते हैं, बजाय तब जब वे पूछते हैं कि आप कैसा महसूस कर रहे हैं।';
 
   @override
-  String get quiz_deepDive_avoidant_pairing1_text => 'A partner who raises things gently and gives you room to think tends to make hard conversations easier.';
+  String get quiz_deepDive_avoidant_pairing1_text => 'जो पार्टनर बातें नरमी से उठाता है और आपको सोचने की जगह देता है, उससे कठिन बातचीत अक्सर आसान हो जाती है।';
 
   @override
-  String get quiz_deepDive_avoidant_pairing1_example => 'they raise a problem gently, starting with what\'s going well, and give you time. You come back the next day ready to talk.';
+  String get quiz_deepDive_avoidant_pairing1_example => 'वे कोई समस्या नरमी से उठाते हैं, जो अच्छा चल रहा है उससे शुरू करके, और आपको समय देते हैं। आप अगले दिन बात करने को तैयार होकर लौटते हैं।';
 
   @override
-  String get quiz_deepDive_avoidant_pairing2_text => 'This pairing is common and can last a long time, but it often comes with a cycle: one reaches for closeness, the other pulls back, and each reaction makes the other stronger. It is a pattern you can work on together, not a sign the relationship is doomed.';
+  String get quiz_deepDive_avoidant_pairing2_text => 'यह जोड़ी आम है और लंबे समय तक चल सकती है, पर इसके साथ अक्सर एक चक्र आता है: एक नज़दीकी की ओर हाथ बढ़ाता है, दूसरा पीछे हटता है, और हर प्रतिक्रिया दूसरे को और मज़बूत करती है। यह ऐसा पैटर्न है जिस पर आप दोनों साथ मिलकर काम कर सकते हैं, इस बात का संकेत नहीं कि रिश्ता बर्बाद है।';
 
   @override
-  String get quiz_deepDive_avoidant_pairing2_example => 'they text more when you go quiet. You feel crowded and go quieter still.';
+  String get quiz_deepDive_avoidant_pairing2_example => 'जब आप चुप हो जाते हैं तो वे ज़्यादा संदेश भेजते हैं। आपको घुटन महसूस होती है और आप और चुप हो जाते हैं।';
 
   @override
-  String get quiz_deepDive_avoidant_pairing3_heading => 'With a partner who also leans avoidant';
+  String get quiz_deepDive_avoidant_pairing3_heading => 'ऐसे पार्टनर के साथ जिसका झुकाव भी दूरी-पसंद की ओर है';
 
   @override
-  String get quiz_deepDive_avoidant_pairing3_text => 'Little research has looked at this pairing, so this is a likely pattern rather than a finding: life can run smoothly with lots of independence, but hard feelings may rarely get said, and you can drift apart.';
+  String get quiz_deepDive_avoidant_pairing3_text => 'इस जोड़ी पर बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: ढेर सारी आज़ादी के साथ ज़िंदगी सुचारु चल सकती है, पर कठिन भावनाएँ शायद ही कभी कही जाएँ, और आप एक-दूसरे से दूर हो सकते हैं।';
 
   @override
-  String get quiz_deepDive_avoidant_pairing4_text => 'Little research looks at this pairing either, so this is a likely pattern rather than a finding: you may both step back when things get close, and hard feelings can go unsaid.';
+  String get quiz_deepDive_avoidant_pairing4_text => 'इस जोड़ी पर भी बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: जब बात करीब आती है तो हो सकता है आप दोनों पीछे हट जाएँ, और कठिन भावनाएँ अनकही रह सकती हैं।';
 
   @override
-  String get quiz_deepDive_avoidant_faq1_question => 'Does avoidant mean I don\'t care?';
+  String get quiz_deepDive_avoidant_faq1_question => 'क्या दूरी-पसंद होने का मतलब है कि मुझे परवाह नहीं?';
 
   @override
-  String get quiz_deepDive_avoidant_faq1_answer => 'No. It describes discomfort with depending on someone, not a lack of feeling. Many people with an avoidant pattern care deeply and show it in practical ways.';
+  String get quiz_deepDive_avoidant_faq1_answer => 'नहीं। यह किसी पर निर्भर होने की असहजता बताता है, भावना की कमी नहीं। दूरी-पसंद पैटर्न वाले कई लोग गहरी परवाह करते हैं और उसे व्यावहारिक तरीकों से दिखाते हैं।';
 
   @override
-  String get quiz_deepDive_avoidant_faq2_question => 'Why do I want space when things get serious?';
+  String get quiz_deepDive_avoidant_faq2_question => 'जब बात गंभीर होती है तो मुझे जगह क्यों चाहिए होती है?';
 
   @override
-  String get quiz_deepDive_avoidant_faq2_answer => 'Pulling back under pressure is a core part of the avoidant pattern, and requests that feel like pressure tend to make it stronger. For example: you might say \"I need a little time, and I\'ll come back to this,\" so the pause doesn\'t feel like a door closing.';
+  String get quiz_deepDive_avoidant_faq2_answer => 'दबाव में पीछे हटना दूरी-पसंद पैटर्न का मूल हिस्सा है, और जो अनुरोध दबाव जैसे लगें वे इसे और मज़बूत करते हैं। उदाहरण के लिए, आप कह सकते हैं \"मुझे थोड़ा समय चाहिए, बाद में इस पर लौटते हैं,\" ताकि ठहराव किसी दरवाज़े के बंद होने जैसा न लगे।';
 
   @override
-  String get quiz_deepDive_avoidant_faq3_question => 'Can I become more comfortable with closeness?';
+  String get quiz_deepDive_avoidant_faq3_question => 'क्या नज़दीकी में मेरी सहजता बढ़ सकती है?';
 
   @override
-  String get quiz_deepDive_avoidant_faq3_answer => 'Yes, slowly. Comfort with closeness tends to grow with age and in steady relationships, and couples therapy helps many couples.';
+  String get quiz_deepDive_avoidant_faq3_answer => 'हाँ, धीरे-धीरे। नज़दीकी में सहजता उम्र के साथ और स्थिर रिश्तों में बढ़ती है, और कपल थेरेपी कई जोड़ों की मदद करती है।';
 
   @override
-  String get quiz_deepDive_fearful_meaning => 'You scored higher on both things the quiz measures: you want closeness and worry about it, and you\'re also uncomfortable depending on someone.';
+  String get quiz_deepDive_fearful_meaning => 'आपने क्विज़ में नापी जाने वाली दोनों चीज़ों पर ज़्यादा स्कोर किया: आप नज़दीकी चाहते हैं और उसे लेकर चिंतित भी रहते हैं, और किसी पर निर्भर होने में आपको असहजता भी होती है।';
 
   @override
-  String get quiz_deepDive_fearful_block1_text => 'You want closeness and are wary of it at the same time, so you may feel torn: drawn in, then pulling away just as things get close.';
+  String get quiz_deepDive_fearful_block1_text => 'आप नज़दीकी चाहते हैं और साथ ही उससे सावधान भी रहते हैं, इसलिए आप खिंचाव महसूस कर सकते हैं: पास खिंचना, और फिर ठीक तब पीछे हटना जब बात करीब आती है।';
 
   @override
-  String get quiz_deepDive_fearful_block2_heading => 'Where it can come from';
+  String get quiz_deepDive_fearful_block2_heading => 'यह कहाँ से आ सकता है';
 
   @override
-  String get quiz_deepDive_fearful_block2_text => 'This pattern is more common in people who had frightening or unpredictable experiences, but having it doesn\'t mean something bad happened to you, and many people with hard pasts are secure.';
+  String get quiz_deepDive_fearful_block2_text => 'यह पैटर्न उन लोगों में ज़्यादा आम है जिन्होंने डरावने या अप्रत्याशित अनुभव झेले हों, पर यह होने का मतलब यह नहीं कि आपके साथ कुछ बुरा हुआ, और कठिन अतीत वाले कई लोग सुरक्षित होते हैं।';
 
   @override
-  String get quiz_deepDive_fearful_block3_text => 'When a partner handles insecure moments with care, people can slowly revise what they expect from closeness, and couples therapy helps many people.';
+  String get quiz_deepDive_fearful_block3_text => 'जब कोई पार्टनर असुरक्षित पलों को परवाह से सँभालता है, तो लोग धीरे-धीरे नज़दीकी से अपनी उम्मीदें फिर से गढ़ सकते हैं, और कपल थेरेपी कई लोगों की मदद करती है।';
 
   @override
-  String get quiz_deepDive_fearful_everyday1 => 'a great weekend together leaves you feeling exposed, and on Monday you find yourself pulling away without quite knowing why.';
+  String get quiz_deepDive_fearful_everyday1 => 'साथ बिताया एक शानदार वीकेंड आपको असुरक्षित-सा महसूस कराता है, और सोमवार को आप खुद को बिना ठीक से जाने क्यों, पीछे हटता पाते हैं।';
 
   @override
-  String get quiz_deepDive_fearful_everyday2 => 'you want your partner to reassure you, but when they do, part of you doesn\'t trust it.';
+  String get quiz_deepDive_fearful_everyday2 => 'आप चाहते हैं कि आपका पार्टनर आपको भरोसा दिलाए, पर जब वे दिलाते हैं, तो आपका एक हिस्सा उस पर यक़ीन नहीं करता।';
 
   @override
-  String get quiz_deepDive_fearful_everyday3 => 'you start writing an honest message about how you feel, then delete it in case it pushes them away.';
+  String get quiz_deepDive_fearful_everyday3 => 'आप अपनी भावनाओं के बारे में एक सच्चा संदेश लिखना शुरू करते हैं, फिर उसे मिटा देते हैं कि कहीं वह उन्हें दूर न कर दे।';
 
   @override
-  String get quiz_deepDive_fearful_pairing1_text => 'Steady, patient care over time is what helps people revise what they expect from closeness.';
+  String get quiz_deepDive_fearful_pairing1_text => 'समय के साथ स्थिर, धैर्य भरी परवाह ही लोगों को नज़दीकी से अपनी उम्मीदें फिर से गढ़ने में मदद करती है।';
 
   @override
-  String get quiz_deepDive_fearful_pairing2_text => 'Little research looks at this pairing, so this is a likely pattern rather than a finding: their wish for closeness can meet your wariness, which can feel confusing on both sides.';
+  String get quiz_deepDive_fearful_pairing2_text => 'इस जोड़ी पर बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: उनकी नज़दीकी की चाहत आपकी सावधानी से टकरा सकती है, जो दोनों तरफ़ उलझन भरा लग सकता है।';
 
   @override
-  String get quiz_deepDive_fearful_pairing4_heading => 'With a partner who also leans fearful-avoidant';
+  String get quiz_deepDive_fearful_pairing4_heading => 'ऐसे पार्टनर के साथ जिसका झुकाव भी डर और दूरी वाली शैली की ओर है';
 
   @override
-  String get quiz_deepDive_fearful_pairing4_text => 'Again a likely pattern rather than a finding: you may both want closeness and both pull back from it, which can feel confusing on both sides.';
+  String get quiz_deepDive_fearful_pairing4_text => 'फिर से, यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: हो सकता है आप दोनों नज़दीकी चाहें और दोनों उससे पीछे भी हटें, जो दोनों तरफ़ उलझन भरा लग सकता है।';
 
   @override
-  String get quiz_deepDive_fearful_faq1_question => 'Does this mean something bad happened to me?';
+  String get quiz_deepDive_fearful_faq1_question => 'क्या इसका मतलब है कि मेरे साथ कुछ बुरा हुआ था?';
 
   @override
-  String get quiz_deepDive_fearful_faq1_answer => 'No. This pattern is more common after frightening or unpredictable experiences, but it doesn\'t prove anything happened, and many people with hard pasts are secure.';
+  String get quiz_deepDive_fearful_faq1_answer => 'नहीं। यह पैटर्न डरावने या अप्रत्याशित अनुभवों के बाद ज़्यादा आम है, पर यह साबित नहीं करता कि कुछ हुआ था, और कठिन अतीत वाले कई लोग सुरक्षित होते हैं।';
 
   @override
-  String get quiz_deepDive_fearful_faq2_question => 'Is fearful-avoidant the same as \"disorganised\"?';
+  String get quiz_deepDive_fearful_faq2_question => 'क्या डर और दूरी वाली शैली \"अव्यवस्थित\" जैसी ही है?';
 
   @override
-  String get quiz_deepDive_fearful_faq2_answer => 'They are related, but not the same. \"Disorganised\" describes how some young children behave when a parent leaves and comes back, as watched in a research setting. Fearful-avoidant describes how an adult answers questions about closeness.';
+  String get quiz_deepDive_fearful_faq2_answer => 'ये जुड़े हुए हैं, पर एक जैसे नहीं। \"अव्यवस्थित\" बताता है कि कुछ छोटे बच्चे, शोध के माहौल में देखे जाने पर, तब कैसे बर्ताव करते हैं जब माता या पिता जाकर लौटते हैं। डर और दूरी वाली शैली बताती है कि कोई वयस्क नज़दीकी के बारे में सवालों के जवाब कैसे देता है।';
 
   @override
-  String get quiz_deepDive_fearful_faq3_question => 'Can it change?';
+  String get quiz_deepDive_fearful_faq3_question => 'क्या यह बदल सकता है?';
 
   @override
-  String get quiz_deepDive_fearful_faq3_answer => 'Yes. A steady, caring relationship and support such as therapy can both help trust grow over time.';
+  String get quiz_deepDive_fearful_faq3_answer => 'हाँ। एक स्थिर, परवाह भरा रिश्ता और थेरेपी जैसा सहारा, दोनों समय के साथ भरोसा बढ़ाने में मदद कर सकते हैं।';
 
   @override
-  String get quiz_deepDive_lean_anxiousSecure_meaning => 'You scored near the middle on worry about closeness and low on discomfort with it.';
+  String get quiz_deepDive_lean_anxiousSecure_meaning => 'नज़दीकी को लेकर चिंता पर आपका स्कोर बीच के आसपास रहा और उससे असहजता पर कम।';
 
   @override
-  String get quiz_deepDive_lean_anxiousSecure_lean => 'You\'re closest to secure, with a little more worry about closeness than most secure people. You may notice distance more quickly, and reassurance helps you settle back into your steady self.';
+  String get quiz_deepDive_lean_anxiousSecure_lean => 'आप सुरक्षित के सबसे करीब हैं, पर ज़्यादातर सुरक्षित लोगों से थोड़ी ज़्यादा चिंता के साथ। आप दूरी जल्दी भाँप सकते हैं, और भरोसा दिलाए जाने से आप अपने स्थिर रूप में लौट आते हैं।';
 
   @override
-  String get quiz_deepDive_lean_anxiousSecure_faq1_question => 'What does \"leaning anxious\" add?';
+  String get quiz_deepDive_lean_anxiousSecure_faq1_question => '\"चिंता की ओर झुकाव\" से क्या जुड़ता है?';
 
   @override
-  String get quiz_deepDive_lean_anxiousSecure_faq1_answer => 'You\'re mostly at ease with closeness, but in uncertain moments worry can rise, and warm reassurance tends to help.';
+  String get quiz_deepDive_lean_anxiousSecure_faq1_answer => 'आप ज़्यादातर नज़दीकी में सहज हैं, पर अनिश्चित पलों में चिंता बढ़ सकती है, और गर्मजोशी भरा भरोसा अक्सर मदद करता है।';
 
   @override
-  String get quiz_deepDive_lean_secureAvoidant_meaning => 'You scored low on worry about closeness and near the middle on discomfort with it.';
+  String get quiz_deepDive_lean_secureAvoidant_meaning => 'नज़दीकी को लेकर चिंता पर आपका स्कोर कम रहा और उससे असहजता पर बीच के आसपास।';
 
   @override
-  String get quiz_deepDive_lean_secureAvoidant_lean => 'You\'re closest to secure, with a little more need for space than most secure people. You can be close when you choose to, and time to yourself helps you feel like yourself.';
+  String get quiz_deepDive_lean_secureAvoidant_lean => 'आप सुरक्षित के सबसे करीब हैं, पर ज़्यादातर सुरक्षित लोगों से थोड़ी ज़्यादा जगह की ज़रूरत के साथ। जब आप चुनते हैं तब आप करीब हो सकते हैं, और अपने साथ बिताया समय आपको खुद जैसा महसूस कराता है।';
 
   @override
-  String get quiz_deepDive_lean_secureAvoidant_faq1_question => 'What does \"leaning avoidant\" add?';
+  String get quiz_deepDive_lean_secureAvoidant_faq1_question => '\"दूरी-पसंद की ओर झुकाव\" से क्या जुड़ता है?';
 
   @override
-  String get quiz_deepDive_lean_secureAvoidant_faq1_answer => 'You\'re mostly at ease with closeness, but you guard your independence, and gentle requests that respect it tend to land better than pressure.';
+  String get quiz_deepDive_lean_secureAvoidant_faq1_answer => 'आप ज़्यादातर नज़दीकी में सहज हैं, पर अपनी आज़ादी की रक्षा करते हैं, और उसका सम्मान करने वाले नरम अनुरोध दबाव से बेहतर काम करते हैं।';
 
   @override
-  String get quiz_deepDive_lean_anxiousAvoidant_meaning => 'You scored high on worry about closeness and near the middle on discomfort with it.';
+  String get quiz_deepDive_lean_anxiousAvoidant_meaning => 'नज़दीकी को लेकर चिंता पर आपका स्कोर ज़्यादा रहा और उससे असहजता पर बीच के आसपास।';
 
   @override
-  String get quiz_deepDive_lean_anxiousAvoidant_lean => 'You\'re closest to anxious, and you also have some discomfort with closeness: part of you reaches for closeness, and part of you is wary of it.';
+  String get quiz_deepDive_lean_anxiousAvoidant_lean => 'आप चिंतित के सबसे करीब हैं, और नज़दीकी से कुछ असहजता भी है: आपका एक हिस्सा नज़दीकी की ओर हाथ बढ़ाता है, और एक हिस्सा उससे सावधान रहता है।';
 
   @override
-  String get quiz_deepDive_lean_anxiousAvoidant_faq1_question => 'What does \"leaning fearful-avoidant\" add?';
+  String get quiz_deepDive_lean_anxiousAvoidant_faq1_question => '\"डर और दूरी वाली शैली की ओर झुकाव\" से क्या जुड़ता है?';
 
   @override
-  String get quiz_deepDive_lean_anxiousAvoidant_faq1_answer => 'Alongside worry about closeness, you may sometimes pull back from it. Noticing that push and pull is a useful first step.';
+  String get quiz_deepDive_lean_anxiousAvoidant_faq1_answer => 'नज़दीकी को लेकर चिंता के साथ-साथ, आप कभी-कभी उससे पीछे भी हट सकते हैं। इस खिंचाव और धक्के को पहचानना एक उपयोगी पहला कदम है।';
 
   @override
-  String get quiz_deepDive_lean_avoidantAnxious_meaning => 'You scored near the middle on worry about closeness and high on discomfort with it.';
+  String get quiz_deepDive_lean_avoidantAnxious_meaning => 'नज़दीकी को लेकर चिंता पर आपका स्कोर बीच के आसपास रहा और उससे असहजता पर ज़्यादा।';
 
   @override
-  String get quiz_deepDive_lean_avoidantAnxious_lean => 'You\'re closest to avoidant, and you also have some worry about closeness: you value your independence, and when something threatens a bond you care about, worry can rise quickly.';
+  String get quiz_deepDive_lean_avoidantAnxious_lean => 'आप दूरी-पसंद के सबसे करीब हैं, और नज़दीकी को लेकर कुछ चिंता भी है: आप अपनी आज़ादी को अहमियत देते हैं, और जब कोई चीज़ आपके अपने किसी रिश्ते को खतरे में डालती है, तो चिंता तेज़ी से बढ़ सकती है।';
 
   @override
-  String get quiz_deepDive_lean_avoidantAnxious_faq1_answer => 'Alongside needing space, you may sometimes worry about losing closeness. Both can be true at once.';
+  String get quiz_deepDive_lean_avoidantAnxious_faq1_answer => 'जगह की ज़रूरत के साथ-साथ, आपको कभी-कभी नज़दीकी खोने की चिंता भी हो सकती है। दोनों एक साथ सच हो सकते हैं।';
 
   @override
-  String get quiz_deepDive_between_block1_heading => 'What your result means';
+  String get quiz_deepDive_between_block1_heading => 'आपके नतीजे का मतलब';
 
   @override
-  String get quiz_deepDive_between_block1_text => 'You scored near the middle on both things the quiz measures, so no single style stands out. Researchers find most people sit somewhere between the four corners rather than in one of them.';
+  String get quiz_deepDive_between_block1_text => 'क्विज़ में नापी जाने वाली दोनों चीज़ों पर आपका स्कोर बीच के आसपास रहा, इसलिए कोई एक शैली अलग से नहीं उभरती। शोधकर्ता पाते हैं कि ज़्यादातर लोग चारों कोनों में से किसी एक में नहीं, बल्कि उनके बीच कहीं होते हैं।';
 
   @override
-  String get quiz_deepDive_between_block2_text => 'You may feel at ease with closeness some of the time, and a little worried or a little guarded at other times, depending on the person and the moment.';
+  String get quiz_deepDive_between_block2_text => 'हो सकता है आप कभी नज़दीकी में सहज हों, और कभी थोड़े चिंतित या थोड़े सतर्क, व्यक्ति और पल के हिसाब से।';
 
   @override
-  String get quiz_deepDive_between_block3_heading => 'It can move';
+  String get quiz_deepDive_between_block3_heading => 'यह खिसक सकता है';
 
   @override
-  String get quiz_deepDive_between_block3_text => 'Attachment shifts with age, with relationships, and with a partner who responds with care, so your answers may lean one way or another over time.';
+  String get quiz_deepDive_between_block3_text => 'जुड़ाव उम्र के साथ, रिश्तों के साथ, और परवाह से जवाब देने वाले पार्टनर के साथ बदलता है, इसलिए आपके जवाब समय के साथ किसी एक ओर झुक सकते हैं।';
 
   @override
-  String get quiz_deepDive_between_everydayIntro => 'Which of these feels most like you? You may recognise a little of several.';
+  String get quiz_deepDive_between_everydayIntro => 'इनमें से कौन-सा आपको सबसे ज़्यादा अपने जैसा लगता है? हो सकता है आपको कई में थोड़ा-थोड़ा अपना अक्स दिखे।';
 
   @override
-  String get quiz_deepDive_between_pairing1_heading => 'The pursue-and-withdraw cycle';
+  String get quiz_deepDive_between_pairing1_heading => 'पीछा करने और पीछे हटने का चक्र';
 
   @override
-  String get quiz_deepDive_between_pairing1_text => 'In any pairing, one of the most studied conflict patterns is when one partner presses for change while the other goes quiet. Either partner can take either role, depending on whose concern is on the table.';
+  String get quiz_deepDive_between_pairing1_text => 'किसी भी जोड़ी में, सबसे ज़्यादा अध्ययन किए गए झगड़े के पैटर्न में से एक वह है जब एक पार्टनर बदलाव के लिए दबाव डालता है और दूसरा चुप हो जाता है। कोई भी पार्टनर कोई भी भूमिका निभा सकता है, इस पर निर्भर कि किसकी चिंता सामने है।';
 
   @override
-  String get quiz_deepDive_between_faq1_question => 'Why don\'t I have a clear style?';
+  String get quiz_deepDive_between_faq1_question => 'मेरी कोई साफ़ शैली क्यों नहीं है?';
 
   @override
-  String get quiz_deepDive_between_faq1_answer => 'Because attachment is measured on two sliding scales, and you sit near the middle of both. That\'s common and isn\'t a problem.';
+  String get quiz_deepDive_between_faq1_answer => 'क्योंकि जुड़ाव दो खिसकते पैमानों पर नापा जाता है, और आप दोनों के बीच के आसपास हैं। यह आम है और कोई समस्या नहीं है।';
 
   @override
-  String get quiz_deepDive_between_faq2_question => 'Should I retake the quiz?';
+  String get quiz_deepDive_between_faq2_question => 'क्या मुझे क्विज़ फिर से देना चाहिए?';
 
   @override
-  String get quiz_deepDive_between_faq2_answer => 'You can retake it whenever you like. Your answers may shift with time and with different relationships, and the new result replaces the old one.';
+  String get quiz_deepDive_between_faq2_answer => 'आप जब चाहें इसे फिर से दे सकते हैं। आपके जवाब समय के साथ और अलग-अलग रिश्तों के साथ बदल सकते हैं, और नया नतीजा पुराने की जगह ले लेता है।';
 
   @override
-  String get quiz_deepDive_yourLeanHeading => 'Your lean';
+  String get quiz_deepDive_yourLeanHeading => 'आपका झुकाव';
 
   @override
-  String get quiz_deepDiveForExample => 'For example: ';
+  String get quiz_deepDiveForExample => 'उदाहरण के लिए: ';
 
   @override
-  String get quiz_deepDiveEverydayHeading => 'In everyday moments';
+  String get quiz_deepDiveEverydayHeading => 'रोज़मर्रा के पलों में';
 
   @override
-  String get quiz_deepDiveUnsafeLine => 'If you feel unsafe,';
+  String get quiz_deepDiveUnsafeLine => 'अगर आप असुरक्षित महसूस करते हैं,';
 
   @override
-  String get quiz_deepDiveHelpIsHere => 'help is here';
+  String get quiz_deepDiveHelpIsHere => 'मदद यहाँ है';
 
   @override
-  String get quiz_deepDiveTitle => 'A deep dive into your result';
+  String get quiz_deepDiveTitle => 'आपके नतीजे की गहरी जानकारी';
 
   @override
-  String get quiz_deepDiveTabDeepDive => 'Deep dive';
+  String get quiz_deepDiveTabDeepDive => 'गहरी जानकारी';
 
   @override
-  String get quiz_deepDiveTabScenarios => 'Scenarios';
+  String get quiz_deepDiveTabScenarios => 'हालात';
 
   @override
-  String get quiz_stronglyDisagreeOneLine => 'Strongly disagree';
+  String get quiz_stronglyDisagreeOneLine => 'पूरी तरह असहमत';
 
   @override
-  String get quiz_stronglyAgreeOneLine => 'Strongly agree';
+  String get quiz_stronglyAgreeOneLine => 'पूरी तरह सहमत';
 
   @override
-  String get onboarding_ask2RevealAttachmentQuiz => 'Take the attachment quiz';
+  String get onboarding_ask2RevealAttachmentQuiz => 'जुड़ाव क्विज़ दें';
 
   @override
-  String get onboarding_introBodyAnchors => 'Three short questions help Attune understand what matters to you in this relationship, so what it shows you fits the two of you, not a generic average.';
+  String get onboarding_introBodyAnchors => 'तीन छोटे सवाल Attune को यह समझने में मदद करते हैं कि इस रिश्ते में आपके लिए क्या मायने रखता है, ताकि वह जो दिखाए वह आप दोनों पर फिट बैठे, किसी आम औसत पर नहीं।';
 
   @override
-  String get profile_viewYourResult => 'View your result';
+  String get profile_viewYourResult => 'अपना नतीजा देखें';
 
   @override
-  String get me_knowYourselfLoveTitle => 'Understand how you love';
+  String get me_knowYourselfLoveTitle => 'समझें कि आप प्यार कैसे करते हैं';
 
   @override
-  String get me_knowYourselfLoveLine => 'What feels loving, communication style and conflict style';
+  String get me_knowYourselfLoveLine => 'क्या प्यार भरा लगता है, बातचीत की शैली और झगड़े की शैली';
 
   @override
-  String get me_knowYourselfLoveLineSoon => 'What feels loving, with communication and conflict style coming soon';
+  String get me_knowYourselfLoveLineSoon => 'क्या प्यार भरा लगता है, और बातचीत व झगड़े की शैली जल्द आ रही है';
 
   @override
-  String get healing_notePrivateToYou => 'Only you can see this. No one is told that you started a journey, how far you have got or what you wrote.';
+  String get healing_notePrivateToYou => 'इसे सिर्फ़ आप देख सकते हैं। किसी को नहीं बताया जाता कि आपने यात्रा शुरू की, आप कितना आगे बढ़े या आपने क्या लिखा।';
 
   @override
-  String get healing_noteOnlyYours => 'It uses only what belongs to you: your own answers and your own quiz results.';
+  String get healing_noteOnlyYours => 'यह सिर्फ़ उसी का उपयोग करता है जो आपका अपना है: आपके अपने जवाब और आपके अपने क्विज़ नतीजे।';
 
   @override
-  String get healing_noteSupportFirst => 'If your reflection sounds like you are going through something very hard, Attune shows you a way to reach support instead of writing this.';
+  String get healing_noteSupportFirst => 'अगर आपका चिंतन ऐसा लगे कि आप कुछ बहुत कठिन झेल रहे हैं, तो Attune इसे लिखने के बजाय आपको सहारे तक पहुँचने का तरीका दिखाता है।';
 
   @override
-  String get healing_noteNeverDecides => 'Healing never decides when you can date, and nothing from it is used to introduce you to anyone.';
+  String get healing_noteNeverDecides => 'हीलिंग कभी तय नहीं करती कि आप कब डेट कर सकते हैं, और इससे कुछ भी आपको किसी से मिलवाने में इस्तेमाल नहीं होता।';
 
   @override
-  String get healing_noteStage1How => '3 short questions, one at a time, about 5 minutes in all. You can leave any of them blank, and come back whenever you like.';
+  String get healing_noteStage1How => '3 छोटे सवाल, एक-एक करके, कुल मिलाकर लगभग 5 मिनट। आप किसी को भी खाली छोड़ सकते हैं, और जब चाहें लौट सकते हैं।';
 
   @override
-  String get healing_noteNotTherapy => 'Healing is not therapy or a diagnosis. If things feel very hard, \"Need support now?\" is at the end of your reflection.';
+  String get healing_noteNotTherapy => 'हीलिंग थेरेपी या निदान नहीं है। अगर चीज़ें बहुत कठिन लगें, तो \"क्या अभी सहारे की ज़रूरत है?\" आपके चिंतन के अंत में है।';
 
   @override
-  String get healing_noteStage2Observation => 'One grounded, non-blaming observation drawn from your own answers. It only appears when there is enough to say something meaningful.';
+  String get healing_noteStage2Observation => 'आपके अपने जवाबों से निकला एक ठहरा हुआ, दोष न देने वाला अवलोकन। यह तभी दिखता है जब कुछ सार्थक कहने लायक पर्याप्त हो।';
 
   @override
-  String get healing_noteStage3Tendencies => 'A look at your own tendencies from your quiz results, labelled as self-report. It is never a fixed diagnosis.';
+  String get healing_noteStage3Tendencies => 'आपके क्विज़ नतीजों से आपकी अपनी प्रवृत्तियों पर एक नज़र, जिस पर स्व-रिपोर्ट का लेबल है। यह कभी कोई पक्का निदान नहीं होता।';
 
   @override
-  String get healing_noteStage4Summary => 'A short, tentative summary focused entirely on you. You can disagree with any of it.';
+  String get healing_noteStage4Summary => 'एक छोटा, अनुमान भरा सार जो पूरी तरह आप पर केंद्रित है। आप उसकी किसी भी बात से असहमत हो सकते हैं।';
 
   @override
   String healing_noteStage5Readiness(int days) {
-    return '7 questions about how you feel today, about 2 minutes in all. It is not a test you can pass or fail, and you can take it again every $days days.';
+    return 'आज आप कैसा महसूस करते हैं, इस पर 7 सवाल, कुल मिलाकर लगभग 2 मिनट। यह कोई ऐसी परीक्षा नहीं जिसमें पास या फ़ेल हुआ जा सके, और आप इसे हर $days दिन में फिर दे सकते हैं।';
   }
 
   @override
-  String get healing_noteReadinessPrivate => 'Your readiness score is yours alone. No one else is shown it.';
+  String get healing_noteReadinessPrivate => 'आपका तैयारी स्कोर सिर्फ़ आपका है। किसी और को यह नहीं दिखाया जाता।';
 
   @override
-  String get healing_journeyCompleteTitle => 'Journey complete';
+  String get healing_journeyCompleteTitle => 'यात्रा पूरी हुई';
 
   @override
-  String get healing_journeyCompleteLine => 'You have been through every stage. Take your time with what you found.';
+  String get healing_journeyCompleteLine => 'आप हर चरण से गुज़र चुके हैं। जो आपने पाया, उसके साथ अपना समय लें।';
 
   @override
-  String get healing_reflectionSubtitle => 'Take a moment to reflect on what you learned. This is private to you, and your answers are never shared.';
+  String get healing_reflectionSubtitle => 'कुछ देर रुककर सोचें कि आपने क्या सीखा। यह सिर्फ़ आपके लिए निजी है, और आपके जवाब कभी साझा नहीं किए जाते।';
 
   @override
-  String get healing_reflectionCompleteLabel => 'Complete reflection';
+  String get healing_reflectionCompleteLabel => 'चिंतन पूरा करें';
 
   @override
-  String get app_resultUnavailable => 'Result unavailable.';
+  String get app_resultUnavailable => 'नतीजा उपलब्ध नहीं है।';
 
   @override
-  String get core_skipIntro => 'Skip intro';
+  String get core_skipIntro => 'परिचय छोड़ें';
 
   @override
-  String get manual_attachResultShowsContentUpdated => 'Your result includes a named type (like \"Secure\" or \"Secure, leaning anxious\") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.';
+  String get manual_attachResultShowsContentUpdated => 'आपके नतीजे में एक नामित प्रकार शामिल है (जैसे \"सुरक्षित\" या \"सुरक्षित, चिंता की ओर झुकाव\"), एक गर्मजोशी भरे, सरल भाषा के विवरण के साथ, और उसके पीछे असली स्पेक्ट्रम का ब्योरा भी, सिर्फ़ नीचे कुछ न रखने वाला लेबल नहीं।';
 
   @override
-  String get manual_attachPrivateDefaultContentUpdated => 'Your result is private to you. Your partner never sees it, and it can\'t be shared, even by mistake.';
+  String get manual_attachPrivateDefaultContentUpdated => 'आपका नतीजा सिर्फ़ आपके लिए निजी है। आपका पार्टनर इसे कभी नहीं देखता, और इसे साझा नहीं किया जा सकता, गलती से भी नहीं।';
 
   @override
-  String get manual_attachLearnMoreSubtitle => 'What attachment styles are';
+  String get manual_attachLearnMoreSubtitle => 'जुड़ाव शैलियाँ क्या हैं';
 
   @override
-  String get manual_attachLinkStylesContent => 'The four styles, how they meet, and how they change';
+  String get manual_attachLinkStylesContent => 'चार शैलियाँ, वे कैसे मिलती हैं, और कैसे बदलती हैं';
 
   @override
-  String get manual_faqAttachPartnerSeesAnswerUpdated => 'No. Your attachment result is private to you, and it can\'t be shared.';
+  String get manual_faqAttachPartnerSeesAnswerUpdated => 'नहीं। आपका जुड़ाव नतीजा सिर्फ़ आपके लिए निजी है, और इसे साझा नहीं किया जा सकता।';
 
   @override
-  String get manual_faqAttachRetakeAnswerUpdated => 'Yes, any time. Your new result replaces the old one.';
+  String get manual_faqAttachRetakeAnswerUpdated => 'हाँ, कभी भी। आपका नया नतीजा पुराने की जगह ले लेता है।';
 
   @override
-  String get manual_attachmentStylesTitle => 'Attachment styles, a deep dive';
+  String get manual_attachmentStylesTitle => 'जुड़ाव शैलियाँ, गहरी जानकारी';
 
   @override
-  String get manual_attachmentStylesSubtitle => 'What the four styles are, how they meet, and how they change';
+  String get manual_attachmentStylesSubtitle => 'चार शैलियाँ क्या हैं, वे कैसे मिलती हैं, और कैसे बदलती हैं';
 
   @override
-  String get manual_attachStylesWhatTitle => 'What attachment is';
+  String get manual_attachStylesWhatTitle => 'जुड़ाव क्या है';
 
   @override
-  String get manual_attachStylesWhatSubtitle => 'Where the idea comes from';
+  String get manual_attachStylesWhatSubtitle => 'यह विचार कहाँ से आता है';
 
   @override
-  String get manual_attachStylesWhatBond => 'Attachment is the bond we form with the people we rely on most. The idea comes from the psychiatrist John Bowlby, who saw that we are born wanting to stay close to someone who protects us: a safe place to come back to when we are scared, and a secure base to set out from when we are not.';
+  String get manual_attachStylesWhatBond => 'जुड़ाव वह रिश्ता है जो हम उन लोगों से बनाते हैं जिन पर हम सबसे ज़्यादा निर्भर होते हैं। यह विचार मनोचिकित्सक जॉन बॉल्बी से आता है, जिन्होंने देखा कि हम किसी ऐसे के पास रहने की चाहत के साथ पैदा होते हैं जो हमारी रक्षा करे: डर लगने पर लौटने की एक सुरक्षित जगह, और डर न होने पर निकलने का एक भरोसेमंद आधार।';
 
   @override
-  String get manual_attachStylesWhatModels => 'From many small moments of being looked after, or not, we build quiet expectations about closeness: whether we are worth caring for, and whether other people will be there. Bowlby called these working models, and we carry them into our adult relationships.';
+  String get manual_attachStylesWhatModels => 'देखभाल पाने, या न पाने के कई छोटे पलों से हम नज़दीकी को लेकर चुपचाप कुछ उम्मीदें बना लेते हैं: क्या हम देखभाल के लायक हैं, और क्या दूसरे लोग साथ होंगे। बॉल्बी ने इन्हें वर्किंग मॉडल कहा, और हम इन्हें अपने वयस्क रिश्तों में साथ ले जाते हैं।';
 
   @override
-  String get manual_attachStylesWhatHistory => 'In the 1970s, the psychologist Mary Ainsworth watched how one-year-olds reacted when a parent left the room for a few minutes and came back, and she found a few clear patterns. In 1987, Cindy Hazan and Phillip Shaver showed that adults in love relationships tend to follow similar patterns.';
+  String get manual_attachStylesWhatHistory => '1970 के दशक में मनोवैज्ञानिक मैरी एंसवर्थ ने देखा कि एक साल के बच्चे कैसे प्रतिक्रिया देते हैं जब माता या पिता कुछ मिनटों के लिए कमरे से जाकर लौटते हैं, और उन्हें कुछ साफ़ पैटर्न मिले। 1987 में सिंडी हेज़न और फ़िलिप शेवर ने दिखाया कि प्रेम संबंधों में वयस्क भी ऐसे ही पैटर्न का पालन करते हैं।';
 
   @override
-  String get manual_attachStylesMeasuresTitle => 'What your quiz measures';
+  String get manual_attachStylesMeasuresTitle => 'आपका क्विज़ क्या नापता है';
 
   @override
-  String get manual_attachStylesMeasuresSubtitle => 'Two sliding scales, not fixed types';
+  String get manual_attachStylesMeasuresSubtitle => 'दो खिसकते पैमाने, स्थायी प्रकार नहीं';
 
   @override
-  String get manual_attachStylesMeasuresScales => 'Today, researchers measure attachment on two sliding scales rather than as fixed types.';
+  String get manual_attachStylesMeasuresScales => 'आज शोधकर्ता जुड़ाव को स्थायी प्रकारों के बजाय दो खिसकते पैमानों पर नापते हैं।';
 
   @override
-  String get manual_attachStylesMeasuresListBullet1 => '**Worry about closeness:** how much you fear being rejected or left.';
+  String get manual_attachStylesMeasuresListBullet1 => '**नज़दीकी को लेकर चिंता:** आपको ठुकराए जाने या छोड़े जाने का कितना डर है।';
 
   @override
-  String get manual_attachStylesMeasuresListBullet2 => '**Comfort with closeness:** how easy it is to depend on someone, and to let them depend on you.';
+  String get manual_attachStylesMeasuresListBullet2 => '**नज़दीकी में सहजता:** किसी पर निर्भर होना, और उन्हें खुद पर निर्भर होने देना कितना आसान है।';
 
   @override
-  String get manual_attachStylesMeasuresCorners => 'The four attachment styles are four corners of that picture. Most people are not in a corner. That is why your result can say something like \"Secure, leaning avoidant\": it names the corner you are closest to and the way you lean.';
+  String get manual_attachStylesMeasuresCorners => 'चार जुड़ाव शैलियाँ उस तस्वीर के चार कोने हैं। ज़्यादातर लोग किसी कोने में नहीं होते। इसीलिए आपका नतीजा कुछ ऐसा कह सकता है, \"सुरक्षित, दूरी-पसंद की ओर झुकाव\": वह उस कोने का नाम बताता है जिसके आप सबसे करीब हैं और आपके झुकाव की दिशा भी।';
 
   @override
-  String get manual_attachStylesFourTitle => 'The four styles';
+  String get manual_attachStylesFourTitle => 'चार शैलियाँ';
 
   @override
-  String get manual_attachStylesFourSubtitle => 'Secure, anxious, avoidant and fearful-avoidant';
+  String get manual_attachStylesFourSubtitle => 'सुरक्षित, चिंतित, दूरी-पसंद और डर और दूरी वाला';
 
   @override
-  String get manual_attachStylesSecure => 'You feel at ease being close and at ease being apart, and you generally trust that someone who cares about you will be there. Secure doesn\'t mean perfect: secure people still argue and get hurt, but they tend to come back to each other afterwards.';
+  String get manual_attachStylesSecure => 'आप करीब होने में भी सहज हैं और दूर रहने में भी, और आम तौर पर भरोसा रखते हैं कि जो आपकी परवाह करता है वह आपके साथ रहेगा। सुरक्षित का मतलब सर्वगुण संपन्न होना नहीं है: सुरक्षित लोग भी बहस करते हैं और आहत होते हैं, पर वे बाद में एक-दूसरे के पास लौट आते हैं।';
 
   @override
-  String get manual_attachStylesSecureExample => '**For example:** your partner says they need a quiet evening alone. You feel a flicker of disappointment, make plans with a friend, and look forward to seeing them tomorrow.';
+  String get manual_attachStylesSecureExample => '**उदाहरण के लिए:** आपका पार्टनर कहता है कि उन्हें अकेले एक शांत शाम चाहिए। आपको थोड़ी देर निराशा होती है, आप किसी दोस्त के साथ योजना बना लेते हैं, और कल उनसे मिलने का इंतज़ार करते हैं।';
 
   @override
-  String get manual_attachStylesAnxious => 'You want a lot of closeness and reassurance, and you are quick to notice signs of distance. You may worry that your partner doesn\'t love you as much as you love them. Clear, warm reassurance tends to help a great deal.';
+  String get manual_attachStylesAnxious => 'आप बहुत ज़्यादा नज़दीकी और भरोसा चाहते हैं, और दूरी के संकेत जल्दी भाँप लेते हैं। आपको चिंता हो सकती है कि आपका पार्टनर आपसे उतना प्यार नहीं करता जितना आप उनसे करते हैं। साफ़, गर्मजोशी भरा भरोसा अक्सर बहुत मदद करता है।';
 
   @override
-  String get manual_attachStylesAnxiousTitle => 'Anxious (also called preoccupied)';
+  String get manual_attachStylesAnxiousTitle => 'चिंतित (इसे व्यस्त भी कहा जाता है)';
 
   @override
-  String get manual_attachStylesAnxiousExample => '**For example:** your partner replies \"ok\" instead of their usual message, and you spend the evening wondering whether they are upset with you.';
+  String get manual_attachStylesAnxiousExample => '**उदाहरण के लिए:** आपका पार्टनर अपने आम संदेश की जगह \"ठीक है\" लिखकर जवाब देता है, और आप पूरी शाम सोचते रहते हैं कि कहीं वे आपसे नाराज़ तो नहीं।';
 
   @override
-  String get manual_attachStylesAvoidant => 'You value your independence and rely mostly on yourself. Depending on someone, or being depended on, can feel uncomfortable. Under pressure, you may want to pull back, and practical help often feels more comforting than talking about feelings.';
+  String get manual_attachStylesAvoidant => 'आप अपनी आज़ादी को अहमियत देते हैं और ज़्यादातर खुद पर भरोसा करते हैं। किसी पर निर्भर होना, या कोई आप पर निर्भर हो, असहज लग सकता है। दबाव में आप पीछे हटना चाह सकते हैं, और भावनाओं पर बात करने से ज़्यादा अक्सर व्यावहारिक मदद सुकून देती है।';
 
   @override
-  String get manual_attachStylesAvoidantTitle => 'Avoidant (also called dismissive)';
+  String get manual_attachStylesAvoidantTitle => 'दूरी-पसंद (इसे अनदेखा करने वाला भी कहा जाता है)';
 
   @override
-  String get manual_attachStylesAvoidantExample => '**For example:** you\'re having a hard week at work but keep it to yourself, because asking for support feels like a burden.';
+  String get manual_attachStylesAvoidantExample => '**उदाहरण के लिए:** काम पर आपका हफ़्ता कठिन चल रहा है पर आप उसे अपने तक रखते हैं, क्योंकि सहारा माँगना बोझ जैसा लगता है।';
 
   @override
-  String get manual_attachStylesFearful => 'You want closeness and are wary of it at the same time, so you may feel torn: drawn in, then pulling away just as things get close. This pattern is more common in people who had frightening or unpredictable experiences, but having it doesn\'t mean something bad happened to you, and many people with hard pasts are secure.';
+  String get manual_attachStylesFearful => 'आप नज़दीकी चाहते हैं और साथ ही उससे सावधान भी रहते हैं, इसलिए आप खिंचाव महसूस कर सकते हैं: पास खिंचना, और फिर ठीक तब पीछे हटना जब बात करीब आती है। यह पैटर्न उन लोगों में ज़्यादा आम है जिन्होंने डरावने या अप्रत्याशित अनुभव झेले हों, पर यह होने का मतलब यह नहीं कि आपके साथ कुछ बुरा हुआ, और कठिन अतीत वाले कई लोग सुरक्षित होते हैं।';
 
   @override
-  String get manual_attachStylesFearfulExample => '**For example:** you start writing an honest message about how you feel, then delete it in case it pushes your partner away.';
+  String get manual_attachStylesFearfulExample => '**उदाहरण के लिए:** आप अपनी भावनाओं के बारे में एक सच्चा संदेश लिखना शुरू करते हैं, फिर उसे मिटा देते हैं कि कहीं वह आपके पार्टनर को दूर न कर दे।';
 
   @override
-  String get manual_attachStylesCommonTitle => 'How common each style is';
+  String get manual_attachStylesCommonTitle => 'हर शैली कितनी आम है';
 
   @override
-  String get manual_attachStylesCommonSubtitle => 'Roughly half or more of adults are mostly secure';
+  String get manual_attachStylesCommonSubtitle => 'लगभग आधे या उससे ज़्यादा वयस्क ज़्यादातर सुरक्षित होते हैं';
 
   @override
-  String get manual_attachStylesCommonNumbers => 'In large studies, roughly half to about 60% of adults come out as mostly secure, and the rest are spread across the anxious and avoidant patterns. In one national survey of over 8,000 adults in the United States, 59% were secure, 25% avoidant and 11% anxious. The numbers shift with the questionnaire, the country, the age group and even the decade.';
+  String get manual_attachStylesCommonNumbers => 'बड़े अध्ययनों में लगभग आधे से लेकर करीब 60% वयस्क ज़्यादातर सुरक्षित निकलते हैं, और बाकी चिंतित और दूरी-पसंद पैटर्न में बँटे होते हैं। अमेरिका में 8,000 से ज़्यादा वयस्कों के एक राष्ट्रीय सर्वे में 59% सुरक्षित, 25% दूरी-पसंद और 11% चिंतित थे। ये आँकड़े प्रश्नावली, देश, आयु वर्ग और यहाँ तक कि दशक के हिसाब से बदलते हैं।';
 
   @override
-  String get manual_attachStylesChangeTitle => 'Your style can change';
+  String get manual_attachStylesChangeTitle => 'आपकी शैली बदल सकती है';
 
   @override
-  String get manual_attachStylesChangeSubtitle => 'Fairly stable, but not fixed';
+  String get manual_attachStylesChangeSubtitle => 'काफ़ी स्थिर, पर स्थायी नहीं';
 
   @override
-  String get manual_attachStylesChangeIntro => 'Attachment is fairly stable, but it isn\'t fixed.';
+  String get manual_attachStylesChangeIntro => 'जुड़ाव काफ़ी स्थिर होता है, पर स्थायी नहीं।';
 
   @override
-  String get manual_attachStylesChangeListBullet1 => '**With time:** worry about closeness tends to be highest in young adulthood and to ease with age.';
+  String get manual_attachStylesChangeListBullet1 => '**समय के साथ:** नज़दीकी को लेकर चिंता युवावस्था में सबसे ज़्यादा होती है और उम्र के साथ हल्की पड़ती है।';
 
   @override
-  String get manual_attachStylesChangeListBullet2 => '**With a relationship:** across a study that followed people for decades, being in a relationship went along with less worry and more comfort with closeness at every stage of life.';
+  String get manual_attachStylesChangeListBullet2 => '**रिश्ते के साथ:** दशकों तक लोगों का पीछा करने वाले एक अध्ययन में, रिश्ते में होना जीवन के हर चरण में कम चिंता और नज़दीकी में ज़्यादा सहजता के साथ चला।';
 
   @override
-  String get manual_attachStylesChangeListBullet3 => '**With a partner who responds well:** when a partner handles insecure moments with care, people can slowly revise what they expect from closeness.';
+  String get manual_attachStylesChangeListBullet3 => '**अच्छा जवाब देने वाले पार्टनर के साथ:** जब कोई पार्टनर असुरक्षित पलों को परवाह से सँभालता है, तो लोग धीरे-धीरे नज़दीकी से अपनी उम्मीदें फिर से गढ़ सकते हैं।';
 
   @override
-  String get manual_attachStylesChangeListBullet4 => '**With help:** couples therapy, including Emotionally Focused Therapy, helps many couples, and in studies of it, worry and distance in the relationship eased as couples grew happier.';
+  String get manual_attachStylesChangeListBullet4 => '**मदद के साथ:** कपल थेरेपी, जिसमें इमोशनली फ़ोकस्ड थेरेपी भी शामिल है, कई जोड़ों की मदद करती है, और इसके अध्ययनों में जोड़ों के ज़्यादा खुश होने के साथ रिश्ते में चिंता और दूरी हल्की पड़ी।';
 
   @override
-  String get manual_attachStylesPairingsTitle => 'When two styles meet';
+  String get manual_attachStylesPairingsTitle => 'जब दो शैलियाँ मिलती हैं';
 
   @override
-  String get manual_attachStylesPairingsSubtitle => 'Common patterns, not predictions';
+  String get manual_attachStylesPairingsSubtitle => 'आम पैटर्न, भविष्यवाणियाँ नहीं';
 
   @override
-  String get manual_attachStylesPairingsIntro => 'Most research looks at each partner\'s own scores, and both partners\' worry and distance tend to lower how happy a relationship feels. Research on particular pairings is thinner, and the largest study so far, across 43 groups of couples, found that the mix of the two partners matters much less than how each person feels about the relationship itself. So read the pairings below as common patterns, not predictions.';
+  String get manual_attachStylesPairingsIntro => 'ज़्यादातर शोध हर पार्टनर के अपने स्कोर देखता है, और दोनों पार्टनर की चिंता और दूरी रिश्ते के खुशहाल लगने को कम करने की ओर झुकती है। खास जोड़ियों पर शोध कम है, और अब तक का सबसे बड़ा अध्ययन, जोड़ों के 43 समूहों में, यह पाता है कि दोनों पार्टनर का मेल इस बात से बहुत कम मायने रखता है कि हर व्यक्ति रिश्ते के बारे में खुद कैसा महसूस करता है। इसलिए नीचे की जोड़ियों को आम पैटर्न की तरह पढ़ें, भविष्यवाणियों की तरह नहीं।';
 
   @override
-  String get manual_attachStylesSecureSecure => 'Both partners bring the strengths of security, which tends to make hard conversations easier to repair. It isn\'t a guarantee: what matters most is how you treat each other.';
+  String get manual_attachStylesSecureSecure => 'दोनों पार्टनर सुरक्षित जुड़ाव की ताक़तें साथ लाते हैं, जिससे मुश्किल बातचीत के बाद रिश्ते को सँभालना आसान होता है। यह कोई गारंटी नहीं है: सबसे ज़्यादा मायने इस बात के हैं कि आप एक-दूसरे से कैसे पेश आते हैं।';
 
   @override
-  String get manual_attachStylesSecureSecureTitle => 'Secure with secure';
+  String get manual_attachStylesSecureSecureTitle => 'सुरक्षित के साथ सुरक्षित';
 
   @override
-  String get manual_attachStylesSecureSecureExample => '**For example:** one of you forgets an anniversary dinner. The other says they\'re hurt, there\'s an apology and a rebooked dinner, and it\'s over by the weekend.';
+  String get manual_attachStylesSecureSecureExample => '**उदाहरण के लिए:** आप दोनों में से कोई सालगिरह का डिनर भूल जाता है। दूसरे को बुरा लगता है और वह बता देता है, माफ़ी माँगी जाती है, डिनर दोबारा तय होता है, और बात हफ़्ते के अंत तक खत्म हो जाती है।';
 
   @override
-  String get manual_attachStylesSecureAnxious => 'What calms anxious worry is commitment, warmth, and not hitting back in a disagreement. A secure partner is often well placed to offer that, though no partner can fix another\'s worry for them.';
+  String get manual_attachStylesSecureAnxious => 'चिंता को शांत करता है प्रतिबद्धता, गर्मजोशी, और असहमति में पलटकर वार न करना। सुरक्षित पार्टनर अक्सर यह देने की अच्छी स्थिति में होता है, हालाँकि कोई पार्टनर किसी और की चिंता उसके लिए दूर नहीं कर सकता।';
 
   @override
-  String get manual_attachStylesSecureAnxiousTitle => 'Secure with anxious';
+  String get manual_attachStylesSecureAnxiousTitle => 'सुरक्षित के साथ चिंतित';
 
   @override
-  String get manual_attachStylesSecureAnxiousExample => '**For example:** after a quiet day, one of you asks \"Are we OK?\" The other answers warmly and specifically, \"Yes, I was just tired, and I loved our walk,\" and the worry eases.';
+  String get manual_attachStylesSecureAnxiousExample => '**उदाहरण के लिए:** एक शांत दिन के बाद आप दोनों में से कोई पूछता है, \"क्या हम ठीक हैं?\" दूसरा गर्मजोशी और ठोस ढंग से जवाब देता है, \"हाँ, बस थकान थी, और हमारी सैर मुझे बहुत अच्छी लगी,\" और चिंता कम हो जाती है।';
 
   @override
-  String get manual_attachStylesSecureAvoidant => 'What calms avoidant discomfort is different: gentle requests that respect independence, room to think, and practical support.';
+  String get manual_attachStylesSecureAvoidant => 'दूरी-पसंद असहजता को शांत करने वाली बातें अलग हैं: आज़ादी का सम्मान करने वाले नरम अनुरोध, सोचने की जगह, और व्यावहारिक सहारा।';
 
   @override
-  String get manual_attachStylesSecureAvoidantTitle => 'Secure with avoidant';
+  String get manual_attachStylesSecureAvoidantTitle => 'सुरक्षित के साथ दूरी-पसंद';
 
   @override
-  String get manual_attachStylesSecureAvoidantExample => '**For example:** one of you raises a problem gently, starting with what\'s going well, and gives the other time to think. They come back the next day ready to talk.';
+  String get manual_attachStylesSecureAvoidantExample => '**उदाहरण के लिए:** आप दोनों में से कोई समस्या नरमी से उठाता है, जो अच्छा चल रहा है उससे शुरू करके, और दूसरे को सोचने का समय देता है। वे अगले दिन बात करने को तैयार होकर लौटते हैं।';
 
   @override
-  String get manual_attachStylesAnxiousAvoidant => 'This pairing is common, and research has found that it can last a long time even when both partners are unhappy in it. It often comes with a painful cycle: one partner reaches for closeness, the other pulls back, and each reaction makes the other stronger. The popular book Attached calls this the anxious-avoidant trap. It is a pattern you can work on together, not a sign the relationship is doomed.';
+  String get manual_attachStylesAnxiousAvoidant => 'यह जोड़ी आम है, और शोध में पाया गया है कि यह लंबे समय तक चल सकती है, तब भी जब दोनों पार्टनर इसमें नाखुश हों। इसके साथ अक्सर एक दर्दनाक चक्र आता है: एक पार्टनर नज़दीकी की ओर हाथ बढ़ाता है, दूसरा पीछे हटता है, और हर प्रतिक्रिया दूसरे को और मज़बूत करती है। लोकप्रिय किताब Attached इसे चिंतित-दूरी-पसंद जाल कहती है। यह ऐसा पैटर्न है जिस पर आप दोनों साथ मिलकर काम कर सकते हैं, इस बात का संकेत नहीं कि रिश्ता बर्बाद है।';
 
   @override
-  String get manual_attachStylesAnxiousAvoidantTitle => 'Anxious with avoidant';
+  String get manual_attachStylesAnxiousAvoidantTitle => 'चिंतित के साथ दूरी-पसंद';
 
   @override
-  String get manual_attachStylesAnxiousAvoidantExample => '**For example:** one of you texts more when the other goes quiet. The quieter one feels crowded and goes quieter still.';
+  String get manual_attachStylesAnxiousAvoidantExample => '**उदाहरण के लिए:** जब दूसरा चुप हो जाता है तो आप दोनों में से एक ज़्यादा संदेश भेजता है। ज़्यादा चुप रहने वाले को घुटन महसूस होती है और वह और चुप हो जाता है।';
 
   @override
-  String get manual_attachStylesAnxiousAnxious => 'Little research has looked at this pairing, so this is a likely pattern rather than a finding: both partners need a lot of reassurance, so good days can feel very close, and a small slight can spark worry on both sides at once.';
+  String get manual_attachStylesAnxiousAnxious => 'इस जोड़ी पर बहुत कम शोध हुआ है, इसलिए यह निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: दोनों पार्टनर को बहुत भरोसा दिलाए जाने की ज़रूरत होती है, इसलिए अच्छे दिन बहुत करीबी लग सकते हैं, और एक छोटी-सी उपेक्षा दोनों तरफ़ एक साथ चिंता जगा सकती है।';
 
   @override
-  String get manual_attachStylesAnxiousAnxiousTitle => 'Anxious with anxious';
+  String get manual_attachStylesAnxiousAnxiousTitle => 'चिंतित के साथ चिंतित';
 
   @override
-  String get manual_attachStylesAvoidantAvoidant => 'Little research has looked at this pairing either, so this too is a likely pattern rather than a finding: life can run smoothly with lots of independence, but hard feelings may rarely get said, and the couple can drift apart.';
+  String get manual_attachStylesAvoidantAvoidant => 'इस जोड़ी पर भी बहुत कम शोध हुआ है, इसलिए यह भी निष्कर्ष नहीं बल्कि एक संभावित पैटर्न है: ढेर सारी आज़ादी के साथ ज़िंदगी सुचारु चल सकती है, पर कठिन भावनाएँ शायद ही कभी कही जाएँ, और जोड़ा एक-दूसरे से दूर हो सकता है।';
 
   @override
-  String get manual_attachStylesAvoidantAvoidantTitle => 'Avoidant with avoidant';
+  String get manual_attachStylesAvoidantAvoidantTitle => 'दूरी-पसंद के साथ दूरी-पसंद';
 
   @override
-  String get manual_attachStylesPursueWithdraw => 'In any pairing, one of the most studied conflict patterns is when one partner presses for change while the other goes quiet or leaves the room. It is linked to unhappier relationships, and either partner can take either role, depending on whose concern is on the table. The therapist Sue Johnson calls it the Protest Polka and sees the pressing as a protest against feeling disconnected.';
+  String get manual_attachStylesPursueWithdraw => 'किसी भी जोड़ी में, सबसे ज़्यादा अध्ययन किए गए झगड़े के पैटर्न में से एक वह है जब एक पार्टनर बदलाव के लिए दबाव डालता है और दूसरा चुप हो जाता है या कमरे से चला जाता है। यह ज़्यादा नाखुश रिश्तों से जुड़ा है, और कोई भी पार्टनर कोई भी भूमिका निभा सकता है, इस पर निर्भर कि किसकी चिंता सामने है। थेरेपिस्ट सू जॉनसन इसे प्रोटेस्ट पोल्का कहती हैं और दबाव डालने को कटे होने के एहसास के विरुद्ध एक विरोध के रूप में देखती हैं।';
 
   @override
-  String get manual_attachStylesPursueWithdrawExample => '**For example:** one of you raises the chores again, the other says \"Fine, whatever\" and leaves the room, and next time the first raises it louder.';
+  String get manual_attachStylesPursueWithdrawExample => '**उदाहरण के लिए:** आप दोनों में से कोई घर के काम की बात फिर उठाता है, दूसरा कहता है \"ठीक है, जो भी\" और कमरे से चला जाता है, और अगली बार पहला और ज़ोर से उठाता है।';
 
   @override
-  String get manual_attachStylesNotTitle => 'What attachment style is not';
+  String get manual_attachStylesNotTitle => 'जुड़ाव शैली क्या नहीं है';
 
   @override
-  String get manual_attachStylesNotSubtitle => 'Not a diagnosis, and never an excuse';
+  String get manual_attachStylesNotSubtitle => 'निदान नहीं, और कभी बहाना नहीं';
 
   @override
-  String get manual_attachStylesNotListBullet1 => '**It isn\'t a diagnosis.** It describes patterns in how you handle closeness, and no style is bad.';
+  String get manual_attachStylesNotListBullet1 => '**यह कोई निदान नहीं है।** यह बताता है कि आप नज़दीकी को कैसे सँभालते हैं, और कोई भी शैली बुरी नहीं है।';
 
   @override
-  String get manual_attachStylesNotListBullet2 => '**It\'s a snapshot.** Your answers can shift from week to week, with age, and with different partners.';
+  String get manual_attachStylesNotListBullet2 => '**यह एक झलक है।** आपके जवाब हफ़्ते-दर-हफ़्ते, उम्र के साथ, और अलग-अलग पार्टनर के साथ बदल सकते हैं।';
 
   @override
-  String get manual_attachStylesNotListBullet3 => '**It never explains away harm.** Attachment can explain why closeness feels hard. It never excuses controlling, threatening or violent behaviour.';
+  String get manual_attachStylesNotListBullet3 => '**यह नुकसान को कभी जायज़ नहीं ठहराता।** जुड़ाव यह समझा सकता है कि नज़दीकी मुश्किल क्यों लगती है। वह नियंत्रित करने वाले, धमकाने वाले या हिंसक व्यवहार को कभी जायज़ नहीं ठहराता।';
 
   @override
-  String get manual_attachStylesNotSafetyContent => 'If you feel unsafe, help is here';
+  String get manual_attachStylesNotSafetyContent => 'अगर आप असुरक्षित महसूस करते हैं, तो मदद यहाँ है';
 
   @override
-  String get manual_attachStylesSourcesTitle => 'Sources';
+  String get manual_attachStylesSourcesTitle => 'स्रोत';
 
   @override
-  String get manual_attachStylesSourcesSubtitle => 'The research and books behind this guide';
+  String get manual_attachStylesSourcesSubtitle => 'इस गाइड के पीछे के शोध और किताबें';
 
   @override
   String get manual_attachStylesSourcesListBullet1 => 'Bowlby, J. (1988). A Secure Base. Routledge.';
@@ -35711,50 +35711,50 @@ class AppLocalizationsHi extends AppLocalizations {
   String get manual_attachStylesSourcesListBullet17 => 'Johnson, S. (2008). Hold Me Tight. (Popular book by the developer of Emotionally Focused Therapy.)';
 
   @override
-  String get manual_faqAttachStylesLeaningQuestion => 'Why does my result say \"leaning\"?';
+  String get manual_faqAttachStylesLeaningQuestion => 'मेरे नतीजे में \"झुकाव\" क्यों लिखा है?';
 
   @override
-  String get manual_faqAttachStylesLeaningAnswer => 'Researchers measure attachment on two sliding scales, worry about closeness and comfort with closeness, and find no clear line between types. Most people sit somewhere between the four corners, so your result names the style you are closest to and the way you lean, rather than a made-up blend.';
+  String get manual_faqAttachStylesLeaningAnswer => 'शोधकर्ता जुड़ाव को दो खिसकते पैमानों पर नापते हैं, नज़दीकी को लेकर चिंता और नज़दीकी में सहजता, और प्रकारों के बीच कोई साफ़ रेखा नहीं पाते। ज़्यादातर लोग चारों कोनों के बीच कहीं होते हैं, इसलिए आपका नतीजा गढ़े हुए मिश्रण के बजाय उस शैली का नाम बताता है जिसके आप सबसे करीब हैं और आपके झुकाव की दिशा।';
 
   @override
-  String get manual_faqAttachStylesBetterQuestion => 'Is one style better than the others?';
+  String get manual_faqAttachStylesBetterQuestion => 'क्या कोई एक शैली दूसरों से बेहतर है?';
 
   @override
-  String get manual_faqAttachStylesBetterAnswer => 'No style is bad, and none of them is a diagnosis. On average, less worry and more comfort with closeness go along with happier relationships, but the effect is modest, and secure people still argue and get hurt.';
+  String get manual_faqAttachStylesBetterAnswer => 'कोई शैली बुरी नहीं है, और उनमें से कोई निदान नहीं है। औसतन, कम चिंता और नज़दीकी में ज़्यादा सहजता ज़्यादा खुशहाल रिश्तों के साथ चलती है, पर असर मामूली है, और सुरक्षित लोग भी बहस करते हैं और आहत होते हैं।';
 
   @override
-  String get manual_faqAttachStylesPeopleQuestion => 'Can I have a different style with different people?';
+  String get manual_faqAttachStylesPeopleQuestion => 'क्या अलग-अलग लोगों के साथ मेरी शैली अलग हो सकती है?';
 
   @override
-  String get manual_faqAttachStylesPeopleAnswer => 'Yes. Researchers measure how people relate in general and with one particular person separately, because the two can differ. You might feel secure with a close friend and more anxious with a partner, and your answers can also shift from week to week.';
+  String get manual_faqAttachStylesPeopleAnswer => 'हाँ। शोधकर्ता यह अलग-अलग नापते हैं कि लोग आम तौर पर कैसे जुड़ते हैं और किसी एक खास व्यक्ति के साथ कैसे, क्योंकि दोनों अलग हो सकते हैं। आप किसी करीबी दोस्त के साथ सुरक्षित और पार्टनर के साथ ज़्यादा चिंतित महसूस कर सकते हैं, और आपके जवाब हफ़्ते-दर-हफ़्ते भी बदल सकते हैं।';
 
   @override
-  String get manual_faqAttachStylesFailQuestion => 'Does my style mean my relationship will fail?';
+  String get manual_faqAttachStylesFailQuestion => 'क्या मेरी शैली का मतलब है कि मेरा रिश्ता टूट जाएगा?';
 
   @override
-  String get manual_faqAttachStylesFailAnswer => 'No. The largest study so far, across 43 groups of couples, found that how each person feels about the relationship matters much more than the mix of styles. Even the anxious-with-avoidant pairing can last a long time, and its pursue-and-withdraw cycle is something couples can work on together.';
+  String get manual_faqAttachStylesFailAnswer => 'नहीं। अब तक के सबसे बड़े अध्ययन, जोड़ों के 43 समूहों में, यह पाया गया कि हर व्यक्ति रिश्ते के बारे में कैसा महसूस करता है, यह शैलियों के मेल से कहीं ज़्यादा मायने रखता है। चिंतित-और-दूरी-पसंद जोड़ी भी लंबे समय तक चल सकती है, और उसका पीछा करने और पीछे हटने का चक्र ऐसी चीज़ है जिस पर जोड़े साथ मिलकर काम कर सकते हैं।';
 
   @override
-  String get manual_faqAttachStylesChildhoodQuestion => 'Did my childhood decide my style?';
+  String get manual_faqAttachStylesChildhoodQuestion => 'क्या मेरे बचपन ने मेरी शैली तय की?';
 
   @override
-  String get manual_faqAttachStylesChildhoodAnswer => 'Early experiences matter, but they don\'t decide it. Attachment is only fairly stable from childhood to adulthood, it keeps shifting with age and relationships, and many people who had hard childhoods are secure.';
+  String get manual_faqAttachStylesChildhoodAnswer => 'शुरुआती अनुभव मायने रखते हैं, पर वे इसे तय नहीं करते। जुड़ाव बचपन से वयस्कता तक सिर्फ़ काफ़ी स्थिर रहता है, वह उम्र और रिश्तों के साथ बदलता रहता है, और कठिन बचपन वाले कई लोग सुरक्षित होते हैं।';
 
   @override
-  String get manual_faqAttachStylesPartnerQuestion => 'Can a partner change my style?';
+  String get manual_faqAttachStylesPartnerQuestion => 'क्या कोई पार्टनर मेरी शैली बदल सकता है?';
 
   @override
-  String get manual_faqAttachStylesPartnerAnswer => 'A partner can help. When a partner handles insecure moments with care, people can slowly revise what they expect from closeness. But no partner can fix another person\'s worry or distance for them; it changes over time, from both sides.';
+  String get manual_faqAttachStylesPartnerAnswer => 'पार्टनर मदद कर सकता है। जब कोई पार्टनर असुरक्षित पलों को परवाह से सँभालता है, तो लोग धीरे-धीरे नज़दीकी से अपनी उम्मीदें फिर से गढ़ सकते हैं। पर कोई पार्टनर किसी और की चिंता या दूरी उसके लिए ठीक नहीं कर सकता; यह समय के साथ, दोनों ओर से बदलता है।';
 
   @override
-  String get manual_faqAttachStylesDisorganisedAnswer => 'They are related, but not the same. \"Disorganised\" describes how some young children behave when a parent leaves and comes back, as watched in a research setting. Fearful-avoidant describes how an adult answers questions about closeness. The two are measured in different ways and shouldn\'t be treated as one thing.';
+  String get manual_faqAttachStylesDisorganisedAnswer => 'ये जुड़े हुए हैं, पर एक जैसे नहीं। \"अव्यवस्थित\" बताता है कि कुछ छोटे बच्चे, शोध के माहौल में देखे जाने पर, तब कैसे बर्ताव करते हैं जब माता या पिता जाकर लौटते हैं। डर और दूरी वाली शैली बताती है कि कोई वयस्क नज़दीकी के बारे में सवालों के जवाब कैसे देता है। दोनों अलग तरीकों से नापे जाते हैं और उन्हें एक ही चीज़ नहीं समझना चाहिए।';
 
   @override
-  String get manual_faqAttachStylesControlAnswer => 'No. Research finds only small links between insecure attachment and harming a partner, and most people with an insecure style never do. Attachment can explain why closeness feels hard, but it never excuses controlling, threatening or violent behaviour. If you feel unsafe, the Safety guide shows where to get help.';
+  String get manual_faqAttachStylesControlAnswer => 'नहीं। शोध में असुरक्षित जुड़ाव और पार्टनर को नुकसान पहुँचाने के बीच सिर्फ़ छोटे संबंध मिलते हैं, और असुरक्षित शैली वाले ज़्यादातर लोग कभी ऐसा नहीं करते। जुड़ाव यह समझा सकता है कि नज़दीकी मुश्किल क्यों लगती है, पर वह नियंत्रित करने वाले, धमकाने वाले या हिंसक व्यवहार को कभी जायज़ नहीं ठहराता। अगर आप असुरक्षित महसूस करते हैं, तो सुरक्षा गाइड दिखाती है कि मदद कहाँ मिलेगी।';
 
   @override
-  String get manual_faqAttachStylesDiagnosisQuestion => 'Is my attachment style a diagnosis?';
+  String get manual_faqAttachStylesDiagnosisQuestion => 'क्या मेरी जुड़ाव शैली कोई निदान है?';
 
   @override
-  String get manual_faqAttachStylesDiagnosisAnswer => 'No. Attachment style describes patterns in how you handle closeness. The only attachment conditions doctors diagnose are rare ones in children, and they are something different.';
+  String get manual_faqAttachStylesDiagnosisAnswer => 'नहीं। जुड़ाव शैली बताती है कि आप नज़दीकी को कैसे सँभालते हैं। डॉक्टर जिन जुड़ाव स्थितियों का निदान करते हैं, वे सिर्फ़ बच्चों में होने वाली दुर्लभ स्थितियाँ हैं, और वे कुछ अलग चीज़ हैं।';
 }
