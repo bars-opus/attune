@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -58,14 +59,14 @@ class PoolStepControls extends StatelessWidget {
   /// Why the controls sleep.
   final String? reason;
 
-  /// Power 150, 300, 475, 700 and 1000, named by [PoolStrings.powerNames].
+  /// Power 150, 300, 475, 700 and 1000, named by [PoolStrings.powerNames(l)].
   static const List<int> powers = [150, 300, 475, 700, 1000];
 
   /// The power Shoot uses before one is chosen: Medium.
   static const int defaultPower = 475;
 
   /// Spin's nine positions, top row first, in thousandths of the radius
-  /// (`a` right, `b` up), named by [PoolStrings.spinPositions].
+  /// (`a` right, `b` up), named by [PoolStrings.spinPositions(l)].
   static const List<(int, int)> spins = [
     (-350, 350), (0, 400), (350, 350), //
     (-400, 0), (0, 0), (400, 0), //
@@ -74,18 +75,20 @@ class PoolStepControls extends StatelessWidget {
 
   static const Key shootKey = ValueKey('pool-step-shoot');
 
-  static String _powerName(int power) {
+  /// The index in [powers] nearest [power].
+  static int _powerIndex(int power) {
     var best = 0;
     for (var i = 1; i < powers.length; i++) {
       if ((powers[i] - power).abs() < (powers[best] - power).abs()) best = i;
     }
-    return PoolStrings.powerNames[best];
+    return best;
   }
 
   int get _power => aim.drawn ? (aim.power * 1000).round() : defaultPower;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     if (!enabled) {
       return SizedBox(
         height: 52,
@@ -106,48 +109,48 @@ class PoolStepControls extends StatelessWidget {
     final special =
         inHand
             ? _labelled(
-              PoolStrings.stepPlace,
+              PoolStrings.stepPlace(l),
               GameSecondaryButton(
-                label: PoolStrings.stepPlaceShort,
+                label: PoolStrings.stepPlaceShort(l),
                 onTap: () => _placeSheet(context),
               ),
             )
             : onEight
             ? _labelled(
-              PoolStrings.stepCall,
+              PoolStrings.stepCall(l),
               GameSecondaryButton(
-                label: PoolStrings.stepCallShort,
+                label: PoolStrings.stepCallShort(l),
                 onTap: () => _callSheet(context),
               ),
             )
             : null;
     final aimAt = GameSecondaryButton(
-      label: PoolStrings.aimAt,
+      label: PoolStrings.aimAt(l),
       onTap: () => _aimSheet(context),
     );
     final nudges = [
-      _nudge(Icons.rotate_left_rounded, 1, left: true),
-      _nudge(Icons.chevron_left_rounded, 0.1, left: true),
-      _nudge(Icons.chevron_right_rounded, 0.1, left: false),
-      _nudge(Icons.rotate_right_rounded, 1, left: false),
+      _nudge(l, Icons.rotate_left_rounded, 1, left: true),
+      _nudge(l, Icons.chevron_left_rounded, 0.1, left: true),
+      _nudge(l, Icons.chevron_right_rounded, 0.1, left: false),
+      _nudge(l, Icons.rotate_right_rounded, 1, left: false),
     ];
     final power = _labelled(
-      PoolStrings.stepPower(_powerName(_power)),
+      PoolStrings.stepPower(l, _powerIndex(_power)),
       GameSecondaryButton(
-        label: _powerName(_power),
+        label: PoolStrings.powerNames(l)[_powerIndex(_power)],
         onTap: () => _powerSheet(context),
       ),
     );
     final spin = _labelled(
-      '${PoolStrings.spinTitle} ${PoolStrings.spinSaid(aim.spinA, aim.spinB)}',
+      '${PoolStrings.spinTitle(l)} ${PoolStrings.spinSaid(l, aim.spinA, aim.spinB)}',
       GameSecondaryButton(
-        label: PoolStrings.spinButton,
+        label: PoolStrings.spinButton(l),
         onTap: () => _spinSheet(context),
       ),
     );
     final shoot = GamePrimaryButton(
       key: shootKey,
-      label: PoolStrings.shoot,
+      label: PoolStrings.shoot(l),
       onTap: onShoot,
     );
     const gap = SizedBox(width: 8, height: 8);
@@ -219,11 +222,16 @@ class PoolStepControls extends StatelessWidget {
     child: child,
   );
 
-  Widget _nudge(IconData icon, double degrees, {required bool left}) => Padding(
+  Widget _nudge(
+    AppLocalizations l,
+    IconData icon,
+    double degrees, {
+    required bool left,
+  }) => Padding(
     padding: const EdgeInsets.only(left: 2),
     child: GameRoundButton(
       icon: icon,
-      semanticLabel: PoolStrings.nudge(degrees, left: left),
+      semanticLabel: PoolStrings.nudge(l, degrees, left: left),
       onTap: () => onAim(aim.turnedBy(left ? degrees : -degrees)),
     ),
   );
@@ -260,34 +268,34 @@ class PoolStepControls extends StatelessWidget {
     );
   }
 
-  void _powerSheet(BuildContext context) => _choose(context, PoolStrings.stepPowerTitle, [
+  void _powerSheet(BuildContext context) => _choose(context, PoolStrings.stepPowerTitle(AppLocalizations.of(context)!), [
     for (var i = 0; i < powers.length; i++)
       (
-        PoolStrings.powerNames[i],
+        PoolStrings.powerNames(AppLocalizations.of(context)!)[i],
         () => onAim(aim.withPull(powers[i] / 1000, 1)),
       ),
   ]);
 
   void _spinSheet(BuildContext context) =>
-      _choose(context, PoolStrings.spinTitle, [
+      _choose(context, PoolStrings.spinTitle(AppLocalizations.of(context)!), [
         for (var i = 0; i < spins.length; i++)
           (
-            PoolStrings.spinPositions[i],
+            PoolStrings.spinPositions(AppLocalizations.of(context)!)[i],
             () => onAim(aim.withSpin(spins[i].$1 / 1000, spins[i].$2 / 1000)),
           ),
       ]);
 
-  void _callSheet(BuildContext context) => _choose(context, PoolStrings.stepCallTitle, [
+  void _callSheet(BuildContext context) => _choose(context, PoolStrings.stepCallTitle(AppLocalizations.of(context)!), [
     for (final pocket in _pocketOrder)
-      (PoolStrings.callPocketLabel(pocket), () => onCall(pocket)),
+      (PoolStrings.callPocketLabel(AppLocalizations.of(context)!, pocket), () => onCall(pocket)),
   ]);
 
-  void _placeSheet(BuildContext context) => _choose(context, PoolStrings.stepPlaceTitle, [
-    (PoolStrings.placeHeadSpot, () => onPlace(0)),
-    (PoolStrings.placeCentre, () => onPlace(1)),
-    (PoolStrings.placeFootSpot, () => onPlace(2)),
+  void _placeSheet(BuildContext context) => _choose(context, PoolStrings.stepPlaceTitle(AppLocalizations.of(context)!), [
+    (PoolStrings.placeHeadSpot(AppLocalizations.of(context)!), () => onPlace(0)),
+    (PoolStrings.placeCentre(AppLocalizations.of(context)!), () => onPlace(1)),
+    (PoolStrings.placeFootSpot(AppLocalizations.of(context)!), () => onPlace(2)),
     for (final direction in PoolNudge.values)
-      (PoolStrings.moveCueBall(direction), () => onNudgePlace(direction)),
+      (PoolStrings.moveCueBall(AppLocalizations.of(context)!, direction), () => onNudgePlace(direction)),
   ]);
 
   void _aimSheet(BuildContext context) {
@@ -338,6 +346,8 @@ class _AimAtSheet extends StatefulWidget {
 }
 
 class _AimAtSheetState extends State<_AimAtSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   int? _ball;
 
   @override
@@ -345,22 +355,22 @@ class _AimAtSheetState extends State<_AimAtSheet> {
     final ball = _ball;
     if (ball == null) {
       return GameInfoSheet(
-        title: PoolStrings.aimAtTitle,
+        title: PoolStrings.aimAtTitle(l),
         child: _Options(
           options: [
             for (final id in widget.targets)
-              (PoolStrings.aimAtBall(id), () => setState(() => _ball = id)),
+              (PoolStrings.aimAtBall(l, id), () => setState(() => _ball = id)),
           ],
         ),
       );
     }
     return GameInfoSheet(
-      title: PoolStrings.aimAtPocketTitle(ball),
+      title: PoolStrings.aimAtPocketTitle(l, ball),
       child: _Options(
         options: [
           for (final pocket in PoolStepControls._pocketOrder)
             (
-              PoolStrings.aimAtPocket(pocket),
+              PoolStrings.aimAtPocket(l, pocket),
               () {
                 Navigator.of(context).pop();
                 widget.aimAt(ball, pocket);

@@ -3,6 +3,7 @@ import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,10 +24,11 @@ class _CustomTruthOrDareCreateScreenState
   bool _isSubmitting = false;
 
   final List<String> _types = ['truth', 'dare'];
-  final Map<String, String> _typeDisplay = {
-    'truth': '🗣 Truth',
-    'dare': '🎯 Dare',
-  };
+
+  String _typeDisplay(AppLocalizations l, String type) =>
+      type == 'truth'
+          ? l.games_truthOrDare_typeTruth
+          : l.games_truthOrDare_typeDare;
 
   bool get _isValid =>
       _contentController.text.trim().isNotEmpty && !_isSubmitting;
@@ -70,16 +72,22 @@ class _CustomTruthOrDareCreateScreenState
       await ref.read(create.future);
 
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Question saved!')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.games_truthOrDare_questionSaved,
+            ),
+          ),
+        );
         Navigator.pop(context, true);
       }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Your question could not be saved. Try again.'),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.games_truthOrDare_questionNotSaved,
+            ),
           ),
         );
       }
@@ -92,12 +100,13 @@ class _CustomTruthOrDareCreateScreenState
   Widget build(BuildContext context) {
     final palette = TruthOrDarePalette.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
 
     return TruthOrDareScaffold(
-      title: 'Write a question',
+      title: l.games_truthOrDare_writeQuestion,
       scrollable: true,
       bottom: TruthOrDarePrimaryAction(
-        label: 'Save question',
+        label: l.games_truthOrDare_saveQuestion,
         icon: Icons.check_rounded,
         busy: _isSubmitting,
         onPressed: _isValid ? _saveQuestion : null,
@@ -106,7 +115,7 @@ class _CustomTruthOrDareCreateScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Type selector
-          const _SectionLabel(text: 'Type'),
+          _SectionLabel(text: l.games_truthOrDare_sectionType),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -114,7 +123,7 @@ class _CustomTruthOrDareCreateScreenState
             children: [
               for (final type in _types)
                 _Choice(
-                  label: _typeDisplay[type]!,
+                  label: _typeDisplay(l, type),
                   selected: _selectedType == type,
                   onSelected: () => setState(() => _selectedType = type),
                 ),
@@ -134,7 +143,9 @@ class _CustomTruthOrDareCreateScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _selectedType == 'truth' ? 'Question' : 'Dare instruction',
+                  _selectedType == 'truth'
+                      ? l.games_truthOrDare_questionLabel
+                      : l.games_truthOrDare_dareInstruction,
                   style: textTheme.labelLarge?.copyWith(
                     color: palette.mutedInk,
                     fontWeight: FontWeight.w800,
@@ -166,8 +177,8 @@ class _CustomTruthOrDareCreateScreenState
                       decoration: InputDecoration(
                         hintText:
                             _selectedType == 'truth'
-                                ? 'e.g., What is something you have never told anyone?'
-                                : 'e.g., Send a voice note saying three things you love about your partner',
+                                ? l.games_truthOrDare_hintTruth
+                                : l.games_truthOrDare_hintDare,
                         hintMaxLines: 3,
                         border: InputBorder.none,
                         contentPadding: const EdgeInsets.only(top: 8),
@@ -181,7 +192,7 @@ class _CustomTruthOrDareCreateScreenState
           const SizedBox(height: 20),
 
           // Tone selector
-          const _SectionLabel(text: 'Tone'),
+          _SectionLabel(text: l.games_truthOrDare_sectionTone),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -189,7 +200,7 @@ class _CustomTruthOrDareCreateScreenState
             children: [
               for (final tone in truthOrDareTones)
                 _Choice(
-                  label: '${tone.emoji} ${tone.label}',
+                  label: '${tone.emoji} ${tone.label(l)}',
                   selected: _selectedTone == tone.id,
                   onSelected: () => setState(() => _selectedTone = tone.id),
                 ),
@@ -219,7 +230,9 @@ class _CustomTruthOrDareCreateScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _isPrivate ? 'Private' : 'Shared with your partner',
+                        _isPrivate
+                            ? l.games_truthOrDare_private
+                            : l.games_truthOrDare_sharedWithPartner,
                         style: textTheme.bodyMedium?.copyWith(
                           color: palette.ink,
                           fontWeight: FontWeight.w700,
@@ -227,8 +240,8 @@ class _CustomTruthOrDareCreateScreenState
                       ),
                       Text(
                         _isPrivate
-                            ? 'Only you can see and use this question'
-                            : 'Your partner can see and use this question',
+                            ? l.games_truthOrDare_privateHint
+                            : l.games_truthOrDare_sharedHint,
                         style: textTheme.bodySmall?.copyWith(
                           color: palette.mutedInk,
                         ),

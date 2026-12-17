@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
 import 'support/whose_move_rows.dart';
+import '../support/en.dart';
 
 GameCardState card({
   required String status,
@@ -125,11 +126,11 @@ void main() {
 
     test('round zero is not shown as a round', () {
       expect(
-        map(card(status: 'active', currentRound: 0, totalRounds: 10)).caption,
+        map(card(status: 'active', currentRound: 0, totalRounds: 10)).captionFor(en),
         isNull,
       );
       expect(
-        map(card(status: 'active', currentRound: 3, totalRounds: 10)).caption,
+        map(card(status: 'active', currentRound: 3, totalRounds: 10)).captionFor(en),
         'Round 3 of 10',
       );
     });
@@ -293,7 +294,7 @@ void main() {
         expect(state.moveKnown, isFalse, reason: '$pair');
         expect(state.sessionId, 's1', reason: '$pair');
         // Not shut: the button can be pressed, and says Open game.
-        final action = landingAction(state);
+        final action = landingAction(state, en);
         expect(action.enabled, isTrue, reason: '$pair');
         expect(action.label, 'Open game', reason: '$pair');
       }
@@ -302,7 +303,7 @@ void main() {
         card(status: 'active', viewerAnswered: false, partnerAnswered: true),
       );
       expect(named.moveKnown, isTrue);
-      expect(landingAction(named).label, 'Your turn');
+      expect(landingAction(named, en).label, 'Your turn');
     });
 
     test("This or That's (false, false) is read as every game's: your turn", () {
@@ -327,7 +328,7 @@ void main() {
         );
         expect(state.status, GameLandingStatus.yourTurn, reason: game);
         expect(state.moveKnown, isTrue, reason: game);
-        expect(landingAction(state).label, 'Your turn', reason: game);
+        expect(landingAction(state, en).label, 'Your turn', reason: game);
       }
     });
 
@@ -375,16 +376,16 @@ void main() {
 
     test('a game of one round has no round caption', () {
       expect(
-        map(card(status: 'active', currentRound: 1, totalRounds: 1)).caption,
+        map(card(status: 'active', currentRound: 1, totalRounds: 1)).captionFor(en),
         isNull,
       );
       // The control.
       expect(
-        map(card(status: 'active', currentRound: 3, totalRounds: 10)).caption,
+        map(card(status: 'active', currentRound: 3, totalRounds: 10)).captionFor(en),
         'Round 3 of 10',
       );
       expect(
-        map(card(status: 'active', currentRound: 1, totalRounds: 2)).caption,
+        map(card(status: 'active', currentRound: 1, totalRounds: 2)).captionFor(en),
         'Round 1 of 2',
       );
     });
@@ -565,8 +566,8 @@ void main() {
 
       expect(seen.status, GameLandingStatus.yourTurn);
       expect(seen.moveKnown, isFalse);
-      expect(landingAction(seen).label, 'Open game');
-      expect(landingAction(seen).enabled, isTrue);
+      expect(landingAction(seen, en).label, 'Open game');
+      expect(landingAction(seen, en).enabled, isTrue);
     });
   });
 }

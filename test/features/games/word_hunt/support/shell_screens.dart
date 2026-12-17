@@ -18,6 +18,7 @@ import '../../platform/support/controlled_live.dart';
 import '../../platform/support/shell_screen.dart';
 import 'word_hunt_fakes.dart';
 import 'word_hunt_landing_support.dart';
+import '../../support/en.dart';
 
 /// What a screen's [GameShellScreen.then] is handed: the tester, and the
 /// fake server the screen was pumped over (made when it was pumped).
@@ -153,19 +154,19 @@ GameShellScreen wordHuntPastGamesScreen({
       }
     },
     then: (tester, gateway) async {
-      await wordHuntLandingShows(tester, find.text(WordHuntStrings.pastGames));
+      await wordHuntLandingShows(tester, find.text(WordHuntStrings.pastGames(en)));
       if (empty) {
         gateway.hunts.clear();
         gateway.pastHunts.clear();
       }
       gateway.pastReadsFail = fails;
-      await tester.tap(find.text(WordHuntStrings.pastGames));
+      await tester.tap(find.text(WordHuntStrings.pastGames(en)));
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsOneWidget);
       if (fails) {
-        expect(find.text(WordHuntStrings.pastGamesFailed), findsOneWidget);
+        expect(find.text(WordHuntStrings.pastGamesFailed(en)), findsOneWidget);
       } else if (empty) {
-        expect(find.text(WordHuntStrings.pastGamesEmpty), findsOneWidget);
+        expect(find.text(WordHuntStrings.pastGamesEmpty(en)), findsOneWidget);
       }
     },
   );
@@ -262,7 +263,7 @@ Future<void> wordHuntToZero(
   gateway.holdNext('getState', Completer<void>());
   await tester.pump(Duration(seconds: seconds));
   await tester.pump();
-  expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+  expect(find.text(WordHuntStrings.timeUp(en)), findsOneWidget);
 }
 
 /// Leave game, from the gear's Support page, confirmed in its dialog.
@@ -271,9 +272,9 @@ Future<void> wordHuntLeaveFromTheGear(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.bySemanticsLabel(GameStrings.support));
   await tester.pumpAndSettle();
-  await tester.tap(_leaveRow(WordHuntStrings.stopLooking));
+  await tester.tap(_leaveRow(WordHuntStrings.stopLooking(en)));
   await tester.pumpAndSettle();
-  await tester.tap(_inDialog(WordHuntStrings.stopLooking));
+  await tester.tap(_inDialog(WordHuntStrings.stopLooking(en)));
   await tester.pumpAndSettle();
 }
 
@@ -325,7 +326,7 @@ GameShellScreen wordHuntInvitationFailed(
   partnerName: partnerName,
   arrange:
       (gateway) => gateway.failNext(
-        write == WordHuntStrings.join ? 'acceptSession' : 'declineSession',
+        write == WordHuntStrings.join(en) ? 'acceptSession' : 'declineSession',
         Exception('offline'),
       ),
   then: (tester, gateway) async {
@@ -344,10 +345,10 @@ GameShellScreen wordHuntStartFailed({String? partnerName = 'Ama'}) =>
       partnerName: partnerName,
       arrange: (gateway) => gateway.failNext('start', Exception('offline')),
       then: (tester, gateway) async {
-        expect(find.text(WordHuntStrings.startFailed), findsNothing);
-        await tester.tap(_primary(WordHuntStrings.start));
+        expect(find.text(WordHuntStrings.startFailed(en)), findsNothing);
+        await tester.tap(_primary(WordHuntStrings.start(en)));
         await tester.pumpAndSettle();
-        expect(find.text(WordHuntStrings.startFailed), findsOneWidget);
+        expect(find.text(WordHuntStrings.startFailed(en)), findsOneWidget);
       },
     );
 
@@ -361,19 +362,19 @@ GameShellScreen wordHuntEndHunt({
   const WordHuntFacts(partnerStarted: true),
   partnerName: partnerName,
   then: (tester, gateway) async {
-    expect(find.text(WordHuntStrings.endRefused), findsNothing);
+    expect(find.text(WordHuntStrings.endRefused(en)), findsNothing);
     await tester.tap(find.bySemanticsLabel(GameStrings.settings));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel(GameStrings.support));
     await tester.pumpAndSettle();
-    await tester.tap(_leaveRow(WordHuntStrings.endThisHunt));
+    await tester.tap(_leaveRow(WordHuntStrings.endThisHunt(en)));
     await tester.pumpAndSettle();
-    expect(find.text(WordHuntStrings.endHuntTitle), findsOneWidget);
+    expect(find.text(WordHuntStrings.endHuntTitle(en)), findsOneWidget);
     if (!confirm) return;
-    await tester.tap(_inDialog(WordHuntStrings.endHunt));
+    await tester.tap(_inDialog(WordHuntStrings.endHunt(en)));
     await tester.pumpAndSettle();
     expect(gateway.count('declineSession'), 1);
-    expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+    expect(find.text(WordHuntStrings.endRefused(en)), findsOneWidget);
   },
 );
 
@@ -438,19 +439,19 @@ Map<String, GameShellScreen> wordHuntInvitationScreens({
   ),
   'invitation_join_failed': wordHuntInvitationFailed(
     wordHuntTheirInvitation,
-    write: WordHuntStrings.join,
-    failure: WordHuntStrings.joinFailed,
+    write: WordHuntStrings.join(en),
+    failure: WordHuntStrings.joinFailed(en),
     partnerName: partnerName,
   ),
   'invitation_not_now_failed': wordHuntInvitationFailed(
     wordHuntTheirInvitation,
-    write: WordHuntStrings.notNow,
+    write: WordHuntStrings.notNow(en),
     failure: GameStrings.notThrough,
     partnerName: partnerName,
   ),
   'invitation_cancel_failed': wordHuntInvitationFailed(
     wordHuntMyInvitation,
-    write: WordHuntStrings.cancelInvitation,
+    write: WordHuntStrings.cancelInvitation(en),
     failure: GameStrings.notThrough,
     partnerName: partnerName,
   ),
@@ -469,7 +470,7 @@ Map<String, GameShellScreen> wordHuntStartScreens({
     partnerName: partnerName,
     coached: true,
     then: (tester, gateway) async {
-      expect(find.text(WordHuntStrings.coach.first), findsOneWidget);
+      expect(find.text(WordHuntStrings.coach(en).first), findsOneWidget);
     },
   ),
   'start_failed': wordHuntStartFailed(partnerName: partnerName),
@@ -493,9 +494,9 @@ Map<String, GameShellScreen> wordHuntHuntScreens({
   );
 
   Future<void> stopFails(WidgetTester tester) async {
-    await tester.tap(_secondary(WordHuntStrings.stopLooking));
+    await tester.tap(_secondary(WordHuntStrings.stopLooking(en)));
     await tester.pumpAndSettle();
-    await tester.tap(_inDialog(WordHuntStrings.stopLooking));
+    await tester.tap(_inDialog(WordHuntStrings.stopLooking(en)));
     await tester.pumpAndSettle();
   }
 
@@ -523,13 +524,13 @@ Map<String, GameShellScreen> wordHuntHuntScreens({
         gateway.failNext('submit', wordHuntRefusal('INTERNAL'));
         wordHuntGuess(tester, wordHuntMissLine);
         await wordHuntTurn(tester);
-        expect(find.text(WordHuntStrings.guessFailed), findsOneWidget);
+        expect(find.text(WordHuntStrings.guessFailed(en)), findsOneWidget);
       },
     ),
     'hunt_last_minute': hunt(
       facts: wordHuntHunting.copyWith(secondsSinceStart: 553),
       then: (tester, gateway) async {
-        expect(find.text(WordHuntStrings.timeLeft), findsOneWidget);
+        expect(find.text(WordHuntStrings.timeLeft(en)), findsOneWidget);
       },
     ),
     'hunt_zero': hunt(
@@ -551,14 +552,14 @@ Map<String, GameShellScreen> wordHuntHuntScreens({
         await wordHuntLeaveFromTheGear(tester);
         expect(gateway.count('giveUp'), 1);
         expect(find.text(GameStrings.notThrough), findsOneWidget);
-        expect(find.text(WordHuntStrings.timeUp), findsNothing);
+        expect(find.text(WordHuntStrings.timeUp(en)), findsNothing);
       },
     ),
     'hunt_stop_dialog': hunt(
       then: (tester, gateway) async {
-        await tester.tap(_secondary(WordHuntStrings.stopLooking));
+        await tester.tap(_secondary(WordHuntStrings.stopLooking(en)));
         await tester.pumpAndSettle();
-        expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
+        expect(find.text(WordHuntStrings.stopTitle(en)), findsOneWidget);
       },
     ),
   };
@@ -670,9 +671,9 @@ Map<String, GameShellScreen> wordHuntLandingScreens({
       expect(_primary(GameStrings.playAgain), findsOneWidget);
       await wordHuntLandingShows(
         tester,
-        find.text(WordHuntStrings.seeLastHunt),
+        find.text(WordHuntStrings.seeLastHunt(en)),
       );
-      await wordHuntLandingShows(tester, find.text(WordHuntStrings.pastGames));
+      await wordHuntLandingShows(tester, find.text(WordHuntStrings.pastGames(en)));
       await wordHuntLandingToTop(tester);
     },
   ),
@@ -701,15 +702,15 @@ GameShellScreen wordHuntLandingWaiting({String? partnerName = 'Ama'}) =>
       then: (tester, gateway) async {
         await wordHuntLandingShows(
           tester,
-          find.text(WordHuntStrings.captionNotFound.toUpperCase()),
+          find.text(WordHuntStrings.captionNotFound(en).toUpperCase()),
         );
         await wordHuntLandingShows(tester, find.text(GameStrings.openGame));
         await wordHuntLandingShows(
           tester,
-          find.text(WordHuntStrings.seeLastHunt),
+          find.text(WordHuntStrings.seeLastHunt(en)),
         );
         final open = tester.getRect(find.text(GameStrings.openGame));
-        final last = tester.getRect(find.text(WordHuntStrings.seeLastHunt));
+        final last = tester.getRect(find.text(WordHuntStrings.seeLastHunt(en)));
         expect(open.top, lessThan(last.top));
         await wordHuntLandingToTop(tester);
       },

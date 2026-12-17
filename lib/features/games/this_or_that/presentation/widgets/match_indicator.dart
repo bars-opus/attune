@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class MatchIndicator extends StatelessWidget {
@@ -23,13 +24,15 @@ class MatchIndicator extends StatelessWidget {
   /// The border, one pixel on each side.
   static const double _border = 1;
 
-  static String _title(bool isMatch) =>
-      isMatch ? 'Same wavelength' : 'A new thing to know';
-
-  static String _line(bool isMatch) =>
+  static String _title(AppLocalizations l, bool isMatch) =>
       isMatch
-          ? 'You both reached for the same side.'
-          : 'Different picks make the best conversations.';
+          ? l.games_thisOrThat_matchTitleSame
+          : l.games_thisOrThat_matchTitleDifferent;
+
+  static String _line(AppLocalizations l, bool isMatch) =>
+      isMatch
+          ? l.games_thisOrThat_matchLineSame
+          : l.games_thisOrThat_matchLineDifferent;
 
   static TextStyle? _titleStyle(BuildContext context) =>
       Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -65,14 +68,16 @@ class MatchIndicator extends StatelessWidget {
       return height;
     }
 
+    final l = AppLocalizations.of(context)!;
     final words =
-        measure(_title(isMatch), _titleStyle(context)) +
-        measure(_line(isMatch), _lineStyle(context));
+        measure(_title(l, isMatch), _titleStyle(context)) +
+        measure(_line(l, isMatch), _lineStyle(context));
     return _padding.vertical + _border * 2 + math.max(_icon, words);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     final accent = isMatch ? palette.thisColor : palette.thatColor;
     return AnimatedBuilder(
@@ -88,8 +93,8 @@ class MatchIndicator extends StatelessWidget {
         liveRegion: true,
         label:
             isMatch
-                ? 'You matched. You both chose the same answer.'
-                : 'Different picks. You chose different answers.',
+                ? l.games_thisOrThat_matchSemanticsSame
+                : l.games_thisOrThat_matchSemanticsDifferent,
         child: Container(
           width: double.infinity,
           padding: _padding,
@@ -114,8 +119,8 @@ class MatchIndicator extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_title(isMatch), style: _titleStyle(context)),
-                    Text(_line(isMatch), style: _lineStyle(context)),
+                    Text(_title(l, isMatch), style: _titleStyle(context)),
+                    Text(_line(l, isMatch), style: _lineStyle(context)),
                   ],
                 ),
               ),

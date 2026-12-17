@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
@@ -166,18 +167,20 @@ GameLandingState wordHuntLandingState(
   // An open hunt that reads over or both-terminal counts as no open hunt.
   // (Its step is then notFound, endedUnplayed or result, which fall through.)
   if (open != null) {
-    GameLandingState opened(GameLandingStatus status, String caption) =>
-        GameLandingState(
-          status: status,
-          sessionId: open.sessionId,
-          partnerName: partnerName,
-          caption: caption,
-        );
+    GameLandingState opened(
+      GameLandingStatus status,
+      String Function(AppLocalizations) caption,
+    ) => GameLandingState(
+      status: status,
+      sessionId: open.sessionId,
+      partnerName: partnerName,
+      captionOf: caption,
+    );
     switch (wordHuntStepFor(open)) {
       case WordHuntStepKind.invitation:
         return opened(
           GameLandingStatus.invited,
-          WordHuntStrings.captionInvited(partnerName),
+          (l) => WordHuntStrings.captionInvited(l, partnerName),
         );
       case WordHuntStepKind.invitationSent:
         return opened(
@@ -186,7 +189,10 @@ GameLandingState wordHuntLandingState(
         );
       case WordHuntStepKind.start:
       case WordHuntStepKind.notSetUp:
-        return opened(GameLandingStatus.yourTurn, WordHuntStrings.captionStart);
+        return opened(
+          GameLandingStatus.yourTurn,
+          WordHuntStrings.captionStart,
+        );
       case WordHuntStepKind.hunt:
         return opened(
           GameLandingStatus.yourTurn,
@@ -220,13 +226,17 @@ GameLandingState wordHuntLandingState(
 }
 
 /// The result's headline. Never ranks; never "both".
-String wordHuntHeadline(WordHuntSession session, {String? partnerName}) {
+String wordHuntHeadline(
+  AppLocalizations l,
+  WordHuntSession session, {
+  String? partnerName,
+}) {
   final mine = wordHuntMyOutcome(session).foundIt;
   final theirs = wordHuntPartnerOutcome(session).foundIt;
-  if (mine && theirs) return WordHuntStrings.headlineTogether(partnerName);
-  if (mine) return WordHuntStrings.headlineYou;
-  if (theirs) return WordHuntStrings.headlinePartner(partnerName);
-  return WordHuntStrings.headlineNobody;
+  if (mine && theirs) return WordHuntStrings.headlineTogether(l, partnerName);
+  if (mine) return WordHuntStrings.headlineYou(l);
+  if (theirs) return WordHuntStrings.headlinePartner(l, partnerName);
+  return WordHuntStrings.headlineNobody(l);
 }
 
 /// A result panel's line: the time of a find; "Did not find it" for a
@@ -238,17 +248,21 @@ String wordHuntHeadline(WordHuntSession session, {String? partnerName}) {
 /// attempt still in progress (asserted): label the partner only once both
 /// attempts are over -- before that their outcome is withheld, and
 /// "Did not find it" would print a result for someone still hunting.
-String wordHuntOutcomeLabel(WordHuntStatus outcome, int? elapsedMs) {
+String wordHuntOutcomeLabel(
+  AppLocalizations l,
+  WordHuntStatus outcome,
+  int? elapsedMs,
+) {
   assert(
     outcome != WordHuntStatus.inProgress,
     'An attempt in progress has no outcome to label.',
   );
   return switch (outcome) {
     WordHuntStatus.found => wordHuntTimeLabel(elapsedMs ?? 0),
-    WordHuntStatus.didNotPlay => WordHuntStrings.didNotPlay,
+    WordHuntStatus.didNotPlay => WordHuntStrings.didNotPlay(l),
     WordHuntStatus.gaveUp ||
     WordHuntStatus.timedOut ||
-    WordHuntStatus.inProgress => WordHuntStrings.didNotFindIt,
+    WordHuntStatus.inProgress => WordHuntStrings.didNotFindIt(l),
   };
 }
 
@@ -313,10 +327,17 @@ String _clock(Duration duration, {bool roundUp = false}) {
   return '${seconds ~/ 60}:$rest';
 }
 
+/// Whether the clock reads over: the time is up. Needs no words, so it can
+/// be asked before a screen has a context.
+bool wordHuntClockOver(WordHuntSession session, Duration sinceArrival) =>
+    wordHuntRemaining(session, sinceArrival) == Duration.zero &&
+    wordHuntElapsed(session, sinceArrival) != null;
+
 /// What the clock shows: Time and the elapsed m:ss; in the last minute,
 /// Time left and the remaining m:ss; over at zero. Null where there is no
 /// clock.
 ({String caption, String label, bool over})? wordHuntClockFace(
+  AppLocalizations l,
   WordHuntSession session,
   Duration sinceArrival,
 ) {
@@ -324,10 +345,14 @@ String _clock(Duration duration, {bool roundUp = false}) {
   final remaining = wordHuntRemaining(session, sinceArrival);
   if (elapsed == null || remaining == null) return null;
   if (remaining > WordHuntTiming.lastMinute) {
-    return (caption: WordHuntStrings.time, label: _clock(elapsed), over: false);
+    return (
+      caption: WordHuntStrings.time(l),
+      label: _clock(elapsed),
+      over: false,
+    );
   }
   return (
-    caption: WordHuntStrings.timeLeft,
+    caption: WordHuntStrings.timeLeft(l),
     label: _clock(remaining, roundUp: true),
     over: remaining == Duration.zero,
   );

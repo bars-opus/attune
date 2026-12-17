@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The route names a game page can push, each stood in for here.
 const List<String> standInRouteNames = [
@@ -70,6 +71,8 @@ Widget gameRouterHost({
       ...overrides,
     ],
     child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: theme ?? ThemeData(fontFamily: 'Roboto', brightness: brightness),
       routerConfig: router,

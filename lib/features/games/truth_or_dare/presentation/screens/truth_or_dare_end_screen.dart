@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Truth or Dare's end, on the shell's completion screen.
@@ -58,14 +59,16 @@ class TruthOrDareEndScreen extends StatelessWidget {
     this.sessionId,
   });
 
-  static String _count(int count, String one) =>
-      '$count ${count == 1 ? one : '${one}s'}';
-
-  static String _tally(String who, int truths, int dares) =>
-      '$who: ${_count(truths, 'truth')}, ${_count(dares, 'dare')}.';
+  static String _tally(AppLocalizations l, String who, int truths, int dares) =>
+      l.games_truthOrDare_tally(
+        who,
+        l.games_truthOrDare_truthsCount(truths),
+        l.games_truthOrDare_daresCount(dares),
+      );
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final pickText = mostInterestingPick['text']?.toString().trim();
     final pickAnswer = mostInterestingPick['answer']?.toString().trim();
     // A confirmed dare: who did it ("You" or the partner's name).
@@ -81,9 +84,9 @@ class TruthOrDareEndScreen extends StatelessWidget {
 
     return GameCompleteScreen(
       theme: truthOrDareTheme,
-      headline: 'That was the game',
-      word: 'COMPLETE',
-      names: ['You', GameStrings.partnerLabel(partnerName)],
+      headline: l.games_truthOrDare_endHeadline,
+      word: l.games_truthOrDare_endWord.toUpperCase(),
+      names: [l.games_truthOrDare_you, GameText.partnerLabel(l, partnerName)],
       onPlayAgain: onPlayAgain,
       onBackToGames: onTryAnotherGame,
       busy: busy,
@@ -94,14 +97,15 @@ class TruthOrDareEndScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            _tally('You', userTruths, userDares),
+            _tally(l, l.games_truthOrDare_you, userTruths, userDares),
             textAlign: TextAlign.center,
             style: tallyStyle,
           ),
           const SizedBox(height: 4),
           Text(
             _tally(
-              GameStrings.partnerLabel(partnerName, sentenceStart: true),
+              l,
+              GameText.partnerLabel(l, partnerName, sentenceStart: true),
               partnerTruths,
               partnerDares,
             ),
@@ -114,7 +118,7 @@ class TruthOrDareEndScreen extends StatelessWidget {
               text: pickText,
               answer:
                   dareBy != null && dareBy.isNotEmpty
-                      ? '$dareBy did the dare'
+                      ? l.games_truthOrDare_dareDoneBy(dareBy)
                       : pickAnswer,
             ),
           ],
@@ -135,6 +139,7 @@ class _PickTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final answer = this.answer;
+    final l = AppLocalizations.of(context)!;
     return GameTile(
       key: const ValueKey('truth-or-dare-end-pick'),
       radius: 20,
@@ -143,10 +148,10 @@ class _PickTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Align(
+          Align(
             alignment: Alignment.centerLeft,
             child: TruthOrDareStageLabel(
-              text: 'the one that stayed with us',
+              text: l.games_truthOrDare_stayedWithUs,
               icon: Icons.favorite_rounded,
               color: GameTheme.tileInk,
             ),

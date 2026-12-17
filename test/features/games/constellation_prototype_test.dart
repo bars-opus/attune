@@ -2,6 +2,7 @@ import 'package:attune/features/games/constellation/prototype/constellation_prot
 import 'package:attune/features/games/constellation/prototype/constellation_scene.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Rendered AND looked at. §4.4c says the art is the unmeasured budget,
 /// and the only way to measure it is to assemble a finished picture and
@@ -70,7 +71,9 @@ void main() {
   testWidgets('the scene matches what the validator checked', (tester) async {
     await phone(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: ConstellationPrototypeScreen()),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: ConstellationPrototypeScreen()),
     );
     await tester.pumpAndSettle();
 

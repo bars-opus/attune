@@ -5,6 +5,7 @@ import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.da
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/snakes_fakes.dart';
+import '../support/en.dart';
 
 /// A non-breaking space, as the plan's words tables write `~`.
 const String nb = '\u00A0';
@@ -471,7 +472,7 @@ void main() {
       );
       expect(invited.status, GameLandingStatus.invited);
       expect(invited.sessionId, 's1');
-      expect(invited.caption, 'Ama started a game');
+      expect(invited.captionFor(en), 'Ama started a game');
       expect(invited.partnerName, 'Ama');
       // waiting, invitationSent.
       final sent = snakesLandingState(
@@ -479,11 +480,11 @@ void main() {
         partnerName: 'Ama',
       );
       expect(sent.status, GameLandingStatus.waiting);
-      expect(sent.caption, 'Invitation sent');
+      expect(sent.captionFor(en), 'Invitation sent');
       // yourTurn, no rolls.
       final first = snakesLandingState(standing(const SnakesFacts()));
       expect(first.status, GameLandingStatus.yourTurn);
-      expect(first.caption, 'No rolls yet');
+      expect(first.captionFor(en), 'No rolls yet');
       expect(first.sessionId, 's1');
       // yourTurn with positions; waiting with positions.
       final played = const SnakesFacts(
@@ -505,13 +506,13 @@ void main() {
       );
       final mineNow = snakesLandingState(standing(played), partnerName: 'Ama');
       expect(mineNow.status, GameLandingStatus.yourTurn);
-      expect(mineNow.caption, 'You 34 · Ama 51');
+      expect(mineNow.captionFor(en), 'You 34 · Ama 51');
       final theirsNow = snakesLandingState(
         standing(played.copyWith(currentTurn: snakesPartner)),
         partnerName: 'Ama',
       );
       expect(theirsNow.status, GameLandingStatus.waiting);
-      expect(theirsNow.caption, 'You 34 · Ama 51');
+      expect(theirsNow.captionFor(en), 'You 34 · Ama 51');
       // finished.
       final finished = snakesLandingState(
         const SnakesStanding(
@@ -522,7 +523,7 @@ void main() {
       );
       expect(finished.status, GameLandingStatus.finished);
       expect(finished.sessionId, 'f1');
-      expect(finished.caption, isNull);
+      expect(finished.captionFor(en), isNull);
       // An open game is preferred to a finished one.
       expect(
         snakesLandingState(
@@ -569,8 +570,8 @@ void main() {
 
   group('the words', () {
     test('every sentence, word for word', () {
-      expect(SnakesStrings.tagline, 'No questions, just a die');
-      expect(SnakesStrings.howToPlay, [
+      expect(SnakesStrings.tagline(en), 'No questions, just a die');
+      expect(SnakesStrings.howToPlay(en), [
         'Take turns rolling one die. Your token moves that many squares.',
         'Land at the foot of a ladder and you climb to its top.',
         'Land on a snake\'s head and you slide down to its tail.',
@@ -579,123 +580,123 @@ void main() {
         'The game ends when one of you reaches 100.',
         'There is no clock. Roll whenever you like.',
       ]);
-      expect(SnakesStrings.coach, [
+      expect(SnakesStrings.coach(en), [
         'Pull the die down and let go to roll. The further you pull, the '
             'more it tumbles.',
         'A ladder carries you up. A snake carries you down.',
         'Land exactly on 100 to finish.',
       ]);
       expect(
-        SnakesStrings.sampleLabel,
+        SnakesStrings.sampleLabel(en),
         'A small board with a ladder, a snake and two tokens.',
       );
       // The landing page.
-      expect(SnakesStrings.captionInvited('Ama'), 'Ama started a game');
-      expect(SnakesStrings.captionInvitationSent, 'Invitation sent');
-      expect(SnakesStrings.captionNoRolls, 'No rolls yet');
-      expect(SnakesStrings.captionPositions(34, 51, 'Ama'), 'You 34 · Ama 51');
-      expect(SnakesStrings.seeLastGame, 'See the last game');
-      expect(SnakesStrings.pastGames, 'Past games');
+      expect(SnakesStrings.captionInvited(en, 'Ama'), 'Ama started a game');
+      expect(SnakesStrings.captionInvitationSent(en), 'Invitation sent');
+      expect(SnakesStrings.captionNoRolls(en), 'No rolls yet');
+      expect(SnakesStrings.captionPositions(en, 34, 51, 'Ama'), 'You 34 · Ama 51');
+      expect(SnakesStrings.seeLastGame(en), 'See the last game');
+      expect(SnakesStrings.pastGames(en), 'Past games');
       expect(
-        SnakesStrings.tooManyGames,
+        SnakesStrings.tooManyGames(en),
         'That is enough new games for now. Try again in a little${nb}while.',
       );
-      expect(SnakesStrings.pastGamesEmpty, 'No finished games yet.');
-      expect(SnakesStrings.pastGamesFailed, 'Past games could not be loaded.');
+      expect(SnakesStrings.pastGamesEmpty(en), 'No finished games yet.');
+      expect(SnakesStrings.pastGamesFailed(en), 'Past games could not be loaded.');
       expect(
-        SnakesStrings.pastGameLabel('28 Nov - 12:00'),
+        SnakesStrings.pastGameLabel(en, '28 Nov - 12:00'),
         'Game of 28 Nov - 12:00',
       );
       // The invitation.
-      expect(SnakesStrings.invitationTitle('Ama'), 'Ama started a${nb}game');
+      expect(SnakesStrings.invitationTitle(en, 'Ama'), 'Ama started a${nb}game');
       expect(
-        SnakesStrings.invitationBody,
+        SnakesStrings.invitationBody(en),
         'Take turns rolling one die up a board of ladders and snakes. You '
         'have the opening roll. There is no${nb}clock.',
       );
-      expect(SnakesStrings.join, 'Join the game');
-      expect(SnakesStrings.notNow, 'Not now');
-      expect(SnakesStrings.joinFailed, 'You could not join. Try${nb}again.');
-      expect(SnakesStrings.sentTitle('Ama'), 'Waiting for Ama to${nb}join');
+      expect(SnakesStrings.join(en), 'Join the game');
+      expect(SnakesStrings.notNow(en), 'Not now');
+      expect(SnakesStrings.joinFailed(en), 'You could not join. Try${nb}again.');
+      expect(SnakesStrings.sentTitle(en, 'Ama'), 'Waiting for Ama to${nb}join');
       expect(
-        SnakesStrings.sentBody('Ama'),
+        SnakesStrings.sentBody(en, 'Ama'),
         'The invitation is in your chat. Ama has the opening roll '
         'after${nb}joining.',
       );
-      expect(SnakesStrings.cancelInvitation, 'Cancel invitation');
+      expect(SnakesStrings.cancelInvitation(en), 'Cancel invitation');
       // The board.
-      expect(SnakesStrings.readoutYou(34), 'You: 34');
-      expect(SnakesStrings.readoutYou(0), 'You: start');
-      expect(SnakesStrings.readoutPartner('Ama', 51), 'Ama: 51');
-      expect(SnakesStrings.readoutPartner('Ama', 0), 'Ama: start');
-      expect(SnakesStrings.noRollsYet, 'Nobody has rolled${nb}yet.');
-      expect(SnakesStrings.yourRoll, 'Your${nb}roll');
+      expect(SnakesStrings.readoutYou(en, 34), 'You: 34');
+      expect(SnakesStrings.readoutYou(en, 0), 'You: start');
+      expect(SnakesStrings.readoutPartner(en, 'Ama', 51), 'Ama: 51');
+      expect(SnakesStrings.readoutPartner(en, 'Ama', 0), 'Ama: start');
+      expect(SnakesStrings.noRollsYet(en), 'Nobody has rolled${nb}yet.');
+      expect(SnakesStrings.yourRoll(en), 'Your${nb}roll');
       expect(
-        SnakesStrings.yourRollExact(3),
+        SnakesStrings.yourRollExact(en, 3),
         'Your roll. Exactly 3 reaches${nb}100.',
       );
-      expect(SnakesStrings.partnersRoll('Ama'), 'Ama\'s${nb}roll');
+      expect(SnakesStrings.partnersRoll(en, 'Ama'), 'Ama\'s${nb}roll');
       expect(
-        SnakesStrings.rollFailed,
+        SnakesStrings.rollFailed(en),
         'The roll did not go through. Pull the die${nb}again.',
       );
       expect(
-        SnakesStrings.notSetUp,
+        SnakesStrings.notSetUp(en),
         'This game could not be set up. End it, then start a new${nb}one.',
       );
-      expect(SnakesStrings.endThisGame, 'End this game');
-      expect(SnakesStrings.leaveTitle, 'End this game?');
+      expect(SnakesStrings.endThisGame(en), 'End this game');
+      expect(SnakesStrings.leaveTitle(en), 'End this game?');
       expect(
-        SnakesStrings.leaveBody('Ama'),
+        SnakesStrings.leaveBody(en, 'Ama'),
         'It ends for you and Ama. Nobody reaches${nb}100.',
       );
-      expect(SnakesStrings.keepPlaying, 'Keep playing');
-      expect(SnakesStrings.endGame, 'End game');
+      expect(SnakesStrings.keepPlaying(en), 'Keep playing');
+      expect(SnakesStrings.endGame(en), 'End game');
       // The ending.
-      expect(SnakesStrings.headlineMine, 'You reached${nb}100');
-      expect(SnakesStrings.headlineTheirs('Ama'), 'Ama reached${nb}100');
-      expect(SnakesStrings.headlineOver, 'The game is${nb}over');
-      expect(SnakesStrings.resultWord, 'HOME');
-      expect(SnakesStrings.rollsLine(31), 'The game took 31${nb}rolls.');
+      expect(SnakesStrings.headlineMine(en), 'You reached${nb}100');
+      expect(SnakesStrings.headlineTheirs(en, 'Ama'), 'Ama reached${nb}100');
+      expect(SnakesStrings.headlineOver(en), 'The game is${nb}over');
+      expect(SnakesStrings.resultWord(en), 'HOME');
+      expect(SnakesStrings.rollsLine(en, 31), 'The game took 31${nb}rolls.');
       expect(
-        SnakesStrings.endedTitle,
+        SnakesStrings.endedTitle(en),
         'This game ended before anyone reached${nb}100.',
       );
       expect(
-        SnakesStrings.endedBody(34, 51, 'Ama'),
+        SnakesStrings.endedBody(en, 34, 51, 'Ama'),
         'You were on 34. Ama was on${nb}51.',
       );
       expect(
-        SnakesStrings.endedBody(0, 51, 'Ama'),
+        SnakesStrings.endedBody(en, 0, 51, 'Ama'),
         'You were at the start. Ama was on${nb}51.',
       );
       expect(
-        SnakesStrings.endedBody(34, 0, 'Ama'),
+        SnakesStrings.endedBody(en, 34, 0, 'Ama'),
         'You were on 34. Ama was at the${nb}start.',
       );
       expect(
-        SnakesStrings.endedUnplayedTitle,
+        SnakesStrings.endedUnplayedTitle(en),
         'This game ended before it was${nb}played.',
       );
       expect(
-        SnakesStrings.endedUnplayedBody,
+        SnakesStrings.endedUnplayedBody(en),
         'Start a new one from Snakes and Ladders whenever you${nb}like.',
       );
-      expect(SnakesStrings.notFoundTitle, 'This game could not be${nb}found.');
+      expect(SnakesStrings.notFoundTitle(en), 'This game could not be${nb}found.');
       // For a screen reader.
       expect(
-        SnakesStrings.boardLabel(34, 51, 'Ama'),
+        SnakesStrings.boardLabel(en, 34, 51, 'Ama'),
         'Board of 100 squares. You are on square 34. Ama is on square 51.',
       );
       expect(
-        SnakesStrings.boardLabel(0, 0, 'Ama'),
+        SnakesStrings.boardLabel(en, 0, 0, 'Ama'),
         'Board of 100 squares. You are at the start. Ama is at the start.',
       );
-      expect(SnakesStrings.rollTheDie, 'Roll the die');
-      expect(SnakesStrings.rolling, 'Rolling');
-      expect(SnakesStrings.dieShows(4), 'The die shows 4');
-      expect(SnakesStrings.tokenYou, 'Your token');
-      expect(SnakesStrings.tokenPartner('Ama'), 'Ama\'s token');
+      expect(SnakesStrings.rollTheDie(en), 'Roll the die');
+      expect(SnakesStrings.rolling(en), 'Rolling');
+      expect(SnakesStrings.dieShows(en, 4), 'The die shows 4');
+      expect(SnakesStrings.tokenYou(en), 'Your token');
+      expect(SnakesStrings.tokenPartner(en, 'Ama'), 'Ama\'s token');
     });
 
     test('the partner\'s readout in two parts joins to readoutPartner '
@@ -703,42 +704,42 @@ void main() {
       for (final name in ['Ama', 'Bartholomew-James', null, '', 'Partner']) {
         for (final square in [0, 1, 34, 99, 100]) {
           expect(
-            SnakesStrings.readoutPartnerName(name) +
-                SnakesStrings.readoutPartnerSquare(square),
-            SnakesStrings.readoutPartner(name, square),
+            SnakesStrings.readoutPartnerName(en, name) +
+                SnakesStrings.readoutPartnerSquare(en, square),
+            SnakesStrings.readoutPartner(en, name, square),
             reason: '$name, $square',
           );
         }
       }
-      expect(SnakesStrings.readoutPartnerName('Ama'), 'Ama');
-      expect(SnakesStrings.readoutPartnerName(null), 'Your partner');
-      expect(SnakesStrings.readoutPartnerSquare(0), ': start');
-      expect(SnakesStrings.readoutPartnerSquare(51), ': 51');
+      expect(SnakesStrings.readoutPartnerName(en, 'Ama'), 'Ama');
+      expect(SnakesStrings.readoutPartnerName(en, null), 'Your partner');
+      expect(SnakesStrings.readoutPartnerSquare(en, 0), ': start');
+      expect(SnakesStrings.readoutPartnerSquare(en, 51), ': 51');
     });
 
     test(
       'the captions and sentences name the partner, or say your partner',
       () {
         final named = {
-          'captionInvited': SnakesStrings.captionInvited('Bartholomew-James'),
-          'captionPositions': SnakesStrings.captionPositions(
+          'captionInvited': SnakesStrings.captionInvited(en, 'Bartholomew-James'),
+          'captionPositions': SnakesStrings.captionPositions(en, 
             1,
             2,
             'Bartholomew-James',
           ),
-          'invitationTitle': SnakesStrings.invitationTitle('Bartholomew-James'),
-          'sentTitle': SnakesStrings.sentTitle('Bartholomew-James'),
-          'sentBody': SnakesStrings.sentBody('Bartholomew-James'),
-          'readoutPartner': SnakesStrings.readoutPartner(
+          'invitationTitle': SnakesStrings.invitationTitle(en, 'Bartholomew-James'),
+          'sentTitle': SnakesStrings.sentTitle(en, 'Bartholomew-James'),
+          'sentBody': SnakesStrings.sentBody(en, 'Bartholomew-James'),
+          'readoutPartner': SnakesStrings.readoutPartner(en, 
             'Bartholomew-James',
             3,
           ),
-          'partnersRoll': SnakesStrings.partnersRoll('Bartholomew-James'),
-          'leaveBody': SnakesStrings.leaveBody('Bartholomew-James'),
-          'headlineTheirs': SnakesStrings.headlineTheirs('Bartholomew-James'),
-          'endedBody': SnakesStrings.endedBody(1, 2, 'Bartholomew-James'),
-          'boardLabel': SnakesStrings.boardLabel(1, 2, 'Bartholomew-James'),
-          'tokenPartner': SnakesStrings.tokenPartner('Bartholomew-James'),
+          'partnersRoll': SnakesStrings.partnersRoll(en, 'Bartholomew-James'),
+          'leaveBody': SnakesStrings.leaveBody(en, 'Bartholomew-James'),
+          'headlineTheirs': SnakesStrings.headlineTheirs(en, 'Bartholomew-James'),
+          'endedBody': SnakesStrings.endedBody(en, 1, 2, 'Bartholomew-James'),
+          'boardLabel': SnakesStrings.boardLabel(en, 1, 2, 'Bartholomew-James'),
+          'tokenPartner': SnakesStrings.tokenPartner(en, 'Bartholomew-James'),
         };
         expect(named, isNotEmpty);
         named.forEach((name, text) {
@@ -749,52 +750,51 @@ void main() {
         // the repositories' 'Partner' placeholder is unknown too.
         for (final unknown in [null, '', 'Partner']) {
           expect(
-            SnakesStrings.captionInvited(unknown),
+            SnakesStrings.captionInvited(en, unknown),
             'Your partner started a game',
           );
           expect(
-            SnakesStrings.captionPositions(1, 2, unknown),
+            SnakesStrings.captionPositions(en, 1, 2, unknown),
             'You 1 · Your partner 2',
           );
           expect(
-            SnakesStrings.invitationTitle(unknown),
+            SnakesStrings.invitationTitle(en, unknown),
             'Your partner started a${nb}game',
           );
           expect(
-            SnakesStrings.sentTitle(unknown),
+            SnakesStrings.sentTitle(en, unknown),
             'Waiting for your partner to${nb}join',
           );
           expect(
-            SnakesStrings.sentBody(unknown),
+            SnakesStrings.sentBody(en, unknown),
             'The invitation is in your chat. Your partner has the opening roll '
             'after${nb}joining.',
           );
-          expect(SnakesStrings.readoutPartner(unknown, 3), 'Your partner: 3');
+          expect(SnakesStrings.readoutPartner(en, unknown, 3), 'Your partner: 3');
           expect(
-            SnakesStrings.partnersRoll(unknown),
+            SnakesStrings.partnersRoll(en, unknown),
             'Your partner\'s${nb}roll',
           );
           expect(
-            SnakesStrings.leaveBody(unknown),
+            SnakesStrings.leaveBody(en, unknown),
             'It ends for you and your partner. Nobody reaches${nb}100.',
           );
           expect(
-            SnakesStrings.headlineTheirs(unknown),
+            SnakesStrings.headlineTheirs(en, unknown),
             'Your partner reached${nb}100',
           );
           expect(
-            SnakesStrings.endedBody(1, 2, unknown),
+            SnakesStrings.endedBody(en, 1, 2, unknown),
             'You were on 1. Your partner was on${nb}2.',
           );
           expect(
-            SnakesStrings.boardLabel(1, 2, unknown),
+            SnakesStrings.boardLabel(en, 1, 2, unknown),
             'Board of 100 squares. You are on square 1. Your partner is on '
             'square 2.',
           );
-          expect(SnakesStrings.tokenPartner(unknown), 'Your partner\'s token');
+          expect(SnakesStrings.tokenPartner(en, unknown), 'Your partner\'s token');
           expect(
-            snakesMoveSentence(
-              turn(player: snakesPartner),
+            snakesMoveSentence(en, turn(player: snakesPartner),
               mine: false,
               partnerName: unknown,
             ),
@@ -808,7 +808,7 @@ void main() {
                   open: snakesReading(const SnakesFacts.invited()),
                 ),
                 partnerName: unknown,
-              ).caption;
+              ).captionFor(en);
           expect(caption, 'Your partner started a game');
         }
       },
@@ -816,14 +816,14 @@ void main() {
 
     test('the headline', () {
       final mine = snakesReading(const SnakesFacts(positionB: 97).after([3]));
-      expect(snakesHeadline(mine, partnerName: 'Ama'), 'You reached${nb}100');
+      expect(snakesHeadline(en, mine, partnerName: 'Ama'), 'You reached${nb}100');
       // The same game on the partner's phone.
       final onTheirs = snakesReading(
         const SnakesFacts(positionB: 97).after([3]),
         viewer: snakesPartner,
       );
       expect(
-        snakesHeadline(onTheirs, partnerName: 'Kofi'),
+        snakesHeadline(en, onTheirs, partnerName: 'Kofi'),
         'Kofi reached${nb}100',
       );
       // The partner's win, named and unknown.
@@ -831,8 +831,8 @@ void main() {
         const SnakesFacts(positionA: 98, currentTurn: snakesPartner).after([2]),
       );
       expect(theirs.session!.winnerUserId, snakesPartner);
-      expect(snakesHeadline(theirs, partnerName: 'Ama'), 'Ama reached${nb}100');
-      expect(snakesHeadline(theirs), 'Your partner reached${nb}100');
+      expect(snakesHeadline(en, theirs, partnerName: 'Ama'), 'Ama reached${nb}100');
+      expect(snakesHeadline(en, theirs), 'Your partner reached${nb}100');
       // A winner who is neither: defensive.
       final odd = snakesReading(
         const SnakesFacts(
@@ -841,11 +841,11 @@ void main() {
           currentTurn: null,
         ),
       );
-      expect(snakesHeadline(odd), 'The game is${nb}over');
+      expect(snakesHeadline(en, odd), 'The game is${nb}over');
       final nobody = snakesReading(
         const SnakesFacts(status: 'completed', currentTurn: null),
       );
-      expect(snakesHeadline(nobody), 'The game is${nb}over');
+      expect(snakesHeadline(en, nobody), 'The game is${nb}over');
       // Never for a game that is not over with a result: asserted.
       for (final notResult in [
         const SnakesFacts(),
@@ -854,14 +854,13 @@ void main() {
         const SnakesFacts().after([3, 4]).copyWith(status: 'abandoned'),
       ]) {
         expect(
-          () => snakesHeadline(snakesReading(notResult)),
+          () => snakesHeadline(en, snakesReading(notResult)),
           throwsAssertionError,
           reason: notResult.status,
         );
       }
       expect(
-        () => snakesHeadline(
-          snakesReading(
+        () => snakesHeadline(en, snakesReading(
             const SnakesFacts(positionB: 97).after([3]),
             viewer: 'x',
           ),
@@ -933,9 +932,9 @@ void main() {
       ];
       expect(rows, hasLength(7));
       for (final (move, rest) in rows) {
-        expect(snakesMoveSentence(move, mine: true), 'You $rest');
+        expect(snakesMoveSentence(en, move, mine: true), 'You $rest');
         expect(
-          snakesMoveSentence(move, mine: false, partnerName: 'Ama'),
+          snakesMoveSentence(en, move, mine: false, partnerName: 'Ama'),
           'Ama $rest',
         );
       }
@@ -950,93 +949,91 @@ void main() {
       final onMine = snakesReading(facts);
       final onTheirs = snakesReading(facts, viewer: snakesPartner);
       expect(
-        snakesTurnSentence(onMine, first, partnerName: 'Ama'),
+        snakesTurnSentence(en, onMine, first, partnerName: 'Ama'),
         'You rolled 3 and moved to\u00A03.',
       );
       expect(
-        snakesTurnSentence(onMine, second, partnerName: 'Ama'),
+        snakesTurnSentence(en, onMine, second, partnerName: 'Ama'),
         'Ama rolled 2 and climbed to\u00A038.',
       );
       expect(
-        snakesTurnSentence(onTheirs, first, partnerName: 'Kofi'),
+        snakesTurnSentence(en, onTheirs, first, partnerName: 'Kofi'),
         'Kofi rolled 3 and moved to\u00A03.',
       );
       expect(
-        snakesTurnSentence(onTheirs, second, partnerName: 'Kofi'),
+        snakesTurnSentence(en, onTheirs, second, partnerName: 'Kofi'),
         'You rolled 2 and climbed to\u00A038.',
       );
       expect(
-        () => snakesTurnSentence(snakesReading(facts, viewer: 'x'), first),
+        () => snakesTurnSentence(en, snakesReading(facts, viewer: 'x'), first),
         throwsAssertionError,
       );
     });
 
     test('no sentence ranks, or says first or both', () {
       final all = <String>[
-        SnakesStrings.tagline,
-        ...SnakesStrings.howToPlay,
-        ...SnakesStrings.coach,
-        SnakesStrings.sampleLabel,
-        SnakesStrings.captionInvited('Ama'),
-        SnakesStrings.captionInvitationSent,
-        SnakesStrings.captionNoRolls,
-        SnakesStrings.captionPositions(1, 2, 'Ama'),
-        SnakesStrings.seeLastGame,
-        SnakesStrings.pastGames,
-        SnakesStrings.tooManyGames,
-        SnakesStrings.pastGamesEmpty,
-        SnakesStrings.pastGamesFailed,
-        SnakesStrings.pastGameLabel('28 Nov'),
-        SnakesStrings.invitationTitle('Ama'),
-        SnakesStrings.invitationBody,
-        SnakesStrings.join,
-        SnakesStrings.notNow,
-        SnakesStrings.joinFailed,
-        SnakesStrings.sentTitle('Ama'),
-        SnakesStrings.sentBody('Ama'),
-        SnakesStrings.cancelInvitation,
-        SnakesStrings.readoutYou(0),
-        SnakesStrings.readoutYou(3),
-        SnakesStrings.readoutPartner('Ama', 0),
-        SnakesStrings.noRollsYet,
-        SnakesStrings.yourRoll,
-        SnakesStrings.yourRollExact(2),
-        SnakesStrings.partnersRoll('Ama'),
-        SnakesStrings.rollFailed,
-        SnakesStrings.notSetUp,
-        SnakesStrings.endThisGame,
-        SnakesStrings.leaveTitle,
-        SnakesStrings.leaveBody('Ama'),
-        SnakesStrings.keepPlaying,
-        SnakesStrings.endGame,
-        SnakesStrings.headlineMine,
-        SnakesStrings.headlineTheirs('Ama'),
-        SnakesStrings.headlineOver,
-        SnakesStrings.resultWord,
-        SnakesStrings.rollsLine(9),
-        SnakesStrings.endedTitle,
-        SnakesStrings.endedBody(0, 0, 'Ama'),
-        SnakesStrings.endedBody(4, 5, 'Ama'),
-        SnakesStrings.endedUnplayedTitle,
-        SnakesStrings.endedUnplayedBody,
-        SnakesStrings.notFoundTitle,
-        SnakesStrings.boardLabel(0, 0, 'Ama'),
-        SnakesStrings.boardLabel(4, 5, 'Ama'),
-        SnakesStrings.rollTheDie,
-        SnakesStrings.rolling,
-        SnakesStrings.dieShows(6),
-        SnakesStrings.tokenYou,
-        SnakesStrings.tokenPartner('Ama'),
+        SnakesStrings.tagline(en),
+        ...SnakesStrings.howToPlay(en),
+        ...SnakesStrings.coach(en),
+        SnakesStrings.sampleLabel(en),
+        SnakesStrings.captionInvited(en, 'Ama'),
+        SnakesStrings.captionInvitationSent(en),
+        SnakesStrings.captionNoRolls(en),
+        SnakesStrings.captionPositions(en, 1, 2, 'Ama'),
+        SnakesStrings.seeLastGame(en),
+        SnakesStrings.pastGames(en),
+        SnakesStrings.tooManyGames(en),
+        SnakesStrings.pastGamesEmpty(en),
+        SnakesStrings.pastGamesFailed(en),
+        SnakesStrings.pastGameLabel(en, '28 Nov'),
+        SnakesStrings.invitationTitle(en, 'Ama'),
+        SnakesStrings.invitationBody(en),
+        SnakesStrings.join(en),
+        SnakesStrings.notNow(en),
+        SnakesStrings.joinFailed(en),
+        SnakesStrings.sentTitle(en, 'Ama'),
+        SnakesStrings.sentBody(en, 'Ama'),
+        SnakesStrings.cancelInvitation(en),
+        SnakesStrings.readoutYou(en, 0),
+        SnakesStrings.readoutYou(en, 3),
+        SnakesStrings.readoutPartner(en, 'Ama', 0),
+        SnakesStrings.noRollsYet(en),
+        SnakesStrings.yourRoll(en),
+        SnakesStrings.yourRollExact(en, 2),
+        SnakesStrings.partnersRoll(en, 'Ama'),
+        SnakesStrings.rollFailed(en),
+        SnakesStrings.notSetUp(en),
+        SnakesStrings.endThisGame(en),
+        SnakesStrings.leaveTitle(en),
+        SnakesStrings.leaveBody(en, 'Ama'),
+        SnakesStrings.keepPlaying(en),
+        SnakesStrings.endGame(en),
+        SnakesStrings.headlineMine(en),
+        SnakesStrings.headlineTheirs(en, 'Ama'),
+        SnakesStrings.headlineOver(en),
+        SnakesStrings.resultWord(en),
+        SnakesStrings.rollsLine(en, 9),
+        SnakesStrings.endedTitle(en),
+        SnakesStrings.endedBody(en, 0, 0, 'Ama'),
+        SnakesStrings.endedBody(en, 4, 5, 'Ama'),
+        SnakesStrings.endedUnplayedTitle(en),
+        SnakesStrings.endedUnplayedBody(en),
+        SnakesStrings.notFoundTitle(en),
+        SnakesStrings.boardLabel(en, 0, 0, 'Ama'),
+        SnakesStrings.boardLabel(en, 4, 5, 'Ama'),
+        SnakesStrings.rollTheDie(en),
+        SnakesStrings.rolling(en),
+        SnakesStrings.dieShows(en, 6),
+        SnakesStrings.tokenYou(en),
+        SnakesStrings.tokenPartner(en, 'Ama'),
         for (final movement in SnakesMovement.values)
           for (final bounced in [false, true])
             for (final mine in [false, true])
-              snakesMoveSentence(
-                turn(movement: movement, bounced: bounced),
+              snakesMoveSentence(en, turn(movement: movement, bounced: bounced),
                 mine: mine,
                 partnerName: 'Ama',
               ),
-        snakesMoveSentence(
-          turn(from: 97, die: 3, rolledTo: 100, movedTo: 100),
+        snakesMoveSentence(en, turn(from: 97, die: 3, rolledTo: 100, movedTo: 100),
           mine: true,
         ),
       ];
@@ -1053,37 +1050,35 @@ void main() {
     test('a last short word never stands alone', () {
       // Every string the words tables mark with ~, by name.
       final marked = <String, String>{
-        'tooManyGames': SnakesStrings.tooManyGames,
-        'invitationTitle': SnakesStrings.invitationTitle('Ama'),
-        'invitationBody': SnakesStrings.invitationBody,
-        'joinFailed': SnakesStrings.joinFailed,
-        'sentTitle': SnakesStrings.sentTitle('Ama'),
-        'sentBody': SnakesStrings.sentBody('Ama'),
-        'noRollsYet': SnakesStrings.noRollsYet,
-        'yourRoll': SnakesStrings.yourRoll,
-        'yourRollExact': SnakesStrings.yourRollExact(4),
-        'partnersRoll': SnakesStrings.partnersRoll('Ama'),
-        'rollFailed': SnakesStrings.rollFailed,
-        'notSetUp': SnakesStrings.notSetUp,
-        'leaveBody': SnakesStrings.leaveBody('Ama'),
-        'headlineMine': SnakesStrings.headlineMine,
-        'headlineTheirs': SnakesStrings.headlineTheirs('Ama'),
-        'headlineOver': SnakesStrings.headlineOver,
-        'rollsLine': SnakesStrings.rollsLine(12),
-        'endedTitle': SnakesStrings.endedTitle,
-        'endedBody': SnakesStrings.endedBody(3, 4, 'Ama'),
-        'endedBody at the start': SnakesStrings.endedBody(3, 0, 'Ama'),
-        'endedUnplayedTitle': SnakesStrings.endedUnplayedTitle,
-        'endedUnplayedBody': SnakesStrings.endedUnplayedBody,
-        'notFoundTitle': SnakesStrings.notFoundTitle,
+        'tooManyGames': SnakesStrings.tooManyGames(en),
+        'invitationTitle': SnakesStrings.invitationTitle(en, 'Ama'),
+        'invitationBody': SnakesStrings.invitationBody(en),
+        'joinFailed': SnakesStrings.joinFailed(en),
+        'sentTitle': SnakesStrings.sentTitle(en, 'Ama'),
+        'sentBody': SnakesStrings.sentBody(en, 'Ama'),
+        'noRollsYet': SnakesStrings.noRollsYet(en),
+        'yourRoll': SnakesStrings.yourRoll(en),
+        'yourRollExact': SnakesStrings.yourRollExact(en, 4),
+        'partnersRoll': SnakesStrings.partnersRoll(en, 'Ama'),
+        'rollFailed': SnakesStrings.rollFailed(en),
+        'notSetUp': SnakesStrings.notSetUp(en),
+        'leaveBody': SnakesStrings.leaveBody(en, 'Ama'),
+        'headlineMine': SnakesStrings.headlineMine(en),
+        'headlineTheirs': SnakesStrings.headlineTheirs(en, 'Ama'),
+        'headlineOver': SnakesStrings.headlineOver(en),
+        'rollsLine': SnakesStrings.rollsLine(en, 12),
+        'endedTitle': SnakesStrings.endedTitle(en),
+        'endedBody': SnakesStrings.endedBody(en, 3, 4, 'Ama'),
+        'endedBody at the start': SnakesStrings.endedBody(en, 3, 0, 'Ama'),
+        'endedUnplayedTitle': SnakesStrings.endedUnplayedTitle(en),
+        'endedUnplayedBody': SnakesStrings.endedUnplayedBody(en),
+        'notFoundTitle': SnakesStrings.notFoundTitle(en),
         for (final movement in SnakesMovement.values)
           for (final bounced in [false, true])
-            'move ${movement.name} bounced $bounced': snakesMoveSentence(
-              turn(movement: movement, bounced: bounced),
+            'move ${movement.name} bounced $bounced': snakesMoveSentence(en, turn(movement: movement, bounced: bounced),
               mine: true,
             ),
-        'move to 100': snakesMoveSentence(
-          turn(from: 97, die: 3, rolledTo: 100, movedTo: 100),
+        'move to 100': snakesMoveSentence(en, turn(from: 97, die: 3, rolledTo: 100, movedTo: 100),
           mine: false,
         ),
       };
@@ -1095,8 +1090,8 @@ void main() {
         expect('\u00A0'.allMatches(text), hasLength(1), reason: name);
       });
       // Control: one the tables do not mark has none.
-      expect(SnakesStrings.captionInvited('Ama'), isNot(contains(nb)));
-      expect(SnakesStrings.boardLabel(1, 2, 'Ama'), isNot(contains(nb)));
+      expect(SnakesStrings.captionInvited(en, 'Ama'), isNot(contains(nb)));
+      expect(SnakesStrings.boardLabel(en, 1, 2, 'Ama'), isNot(contains(nb)));
     });
   });
 
@@ -1204,7 +1199,7 @@ void main() {
           step == SnakesStepKind.endedUnplayed) {
         // Never a loss, never a result.
         expect(
-          () => snakesHeadline(reading),
+          () => snakesHeadline(en, reading),
           throwsAssertionError,
           reason: why,
         );
@@ -1268,7 +1263,7 @@ void main() {
               open: reading,
             ),
             partnerName: nameOn(viewer),
-          ).caption,
+          ).captionFor(en),
           caption,
           reason: '$label, $viewer',
         );
@@ -1447,11 +1442,11 @@ void main() {
         );
         final readings = await both(game.sessionId);
         expect(
-          snakesHeadline(readings[snakesMe]!, partnerName: 'Ama'),
+          snakesHeadline(en, readings[snakesMe]!, partnerName: 'Ama'),
           winner == snakesMe ? 'You reached${nb}100' : 'Ama reached${nb}100',
         );
         expect(
-          snakesHeadline(readings[snakesPartner]!, partnerName: 'Kofi'),
+          snakesHeadline(en, readings[snakesPartner]!, partnerName: 'Kofi'),
           winner == snakesPartner
               ? 'You reached${nb}100'
               : 'Kofi reached${nb}100',

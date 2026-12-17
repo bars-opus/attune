@@ -161,6 +161,7 @@ class _PaintBallBattleScreenState extends ConsumerState<PaintBallBattleScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     ref.listen<PaintBallGamePhase>(paintBallGamePhaseProvider, (
       previous,
       next,
@@ -228,7 +229,7 @@ class _PaintBallBattleScreenState extends ConsumerState<PaintBallBattleScreen>
       // as a black rectangle floating on white.
       backgroundColor: PaintBallPalette.field,
       appBar: AppBar(
-        title: Text('Paint Ball - Round ${session.currentRound}'),
+        title: Text(l.games_paintBall_battleTitle(session.currentRound)),
         foregroundColor: Colors.white,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -264,7 +265,7 @@ class _PaintBallBattleScreenState extends ConsumerState<PaintBallBattleScreen>
                       ),
                     ),
                     child: Text(
-                      'This session has ended.',
+                      l.games_paintBall_sessionEnded,
                       style: textTheme.bodyMedium?.copyWith(
                         color: Colors.white.withValues(alpha: 0.7),
                         fontWeight: FontWeight.w600,
@@ -378,11 +379,11 @@ class _PaintBallBattleScreenState extends ConsumerState<PaintBallBattleScreen>
                 ),
               ),
               Gap(Spacing.md.h),
-              if (state.errorMessage != null)
+              if (state.hasError)
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
                   child: _TurnErrorBanner(
-                    message: state.errorMessage!,
+                    message: paintBallErrorText(l, state)!,
                     onRetry: () {
                       if (state.canFire) {
                         unawaited(_fire());
@@ -428,7 +429,7 @@ class _PaintBallBattleScreenState extends ConsumerState<PaintBallBattleScreen>
                           ),
                         ),
                         child: Text(
-                          'KNOCKOUT',
+                          l.games_paintBall_knockout.toUpperCase(),
                           style: textTheme.headlineSmall?.copyWith(
                             color: PaintBallPalette.player,
                             fontWeight: FontWeight.w800,
@@ -466,19 +467,12 @@ class _PaintBallBattleScreenState extends ConsumerState<PaintBallBattleScreen>
       context: context,
       builder:
           (context) => AlertDialog(
-            title: const Text('How to Play'),
-            content: const Text(
-              'Choose one shield to hide behind, then choose where you think '
-              'your partner hid. Both choices are sent together.\n\n'
-              'A correct read removes one life. After each shot, you learn '
-              'where your partner really was. The first move is a free opening '
-              'because nobody has hidden yet.\n\n'
-              'At zero lives, one optional Truth or Dare prompt closes the game.',
-            ),
+            title: Text(AppLocalizations.of(context)!.games_paintBall_howToTitle),
+            content: Text(AppLocalizations.of(context)!.games_paintBall_howToBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Got it'),
+                child: Text(AppLocalizations.of(context)!.games_platform_gotIt),
               ),
             ],
           ),
@@ -500,11 +494,12 @@ class _TurnErrorBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
 
     return Semantics(
       container: true,
       liveRegion: true,
-      label: '$message. Retry available.',
+      label: l.games_paintBall_retryAvailable(message),
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(
@@ -536,9 +531,9 @@ class _TurnErrorBanner extends StatelessWidget {
                 ),
               ),
             ),
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
+            TextButton(onPressed: onRetry, child: Text(l.games_paintBall_retry)),
             IconButton(
-              tooltip: 'Dismiss error',
+              tooltip: l.games_paintBall_dismissError,
               onPressed: onDismiss,
               icon: const Icon(Icons.close_rounded),
               color: Colors.white.withValues(alpha: 0.7),
@@ -615,6 +610,7 @@ class _TurnPrompt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
 
     // Deliberately quiet.
     //
@@ -652,7 +648,9 @@ class _TurnPrompt extends StatelessWidget {
     }
 
     return Text(
-      state.shotPosition == null ? 'Tap a target.' : 'Tap yourself to fire.',
+      state.shotPosition == null
+          ? l.games_paintBall_tapTarget
+          : l.games_paintBall_tapYourself,
       style: textTheme.bodySmall?.copyWith(
         color: Colors.white.withValues(alpha: 0.5),
       ),

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/pool/domain/pool_strings.dart';
 import 'package:attune/features/games/pool/presentation/state/pool_prefs.dart';
@@ -13,22 +14,23 @@ class PoolSettings extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final accent = PoolLook.theme.primary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         GameSwitchCard(
-          title: PoolStrings.aimLine,
-          hint: PoolStrings.aimLineBody,
+          title: PoolStrings.aimLine(l),
+          hint: PoolStrings.aimLineBody(l),
           value: ref.watch(poolAimLineProvider),
           accent: accent,
           onChanged: ref.read(poolAimLineProvider.notifier).set,
         ),
         const SizedBox(height: 12),
         GameSwitchCard(
-          title: PoolStrings.stepControls,
-          hint: PoolStrings.stepControlsBody,
+          title: PoolStrings.stepControls(l),
+          hint: PoolStrings.stepControlsBody(l),
           value: ref.watch(poolStepControlsProvider),
           accent: accent,
           onChanged: ref.read(poolStepControlsProvider.notifier).set,

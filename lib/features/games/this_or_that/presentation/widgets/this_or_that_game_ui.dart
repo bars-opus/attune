@@ -9,6 +9,7 @@ import 'package:attune/features/games/platform/shell/game_round_count.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// This or That's colours.
@@ -84,8 +85,11 @@ bool thisOrThatPartnerKnown(String? name) => GameStrings.partnerKnown(name);
 ///
 /// The one rule for every This or That screen, so they cannot drift apart.
 /// A known name comes back as given.
-String thisOrThatPartnerLabel(String? name, {bool sentenceStart = false}) =>
-    GameStrings.partnerLabel(name, sentenceStart: sentenceStart);
+String thisOrThatPartnerLabel(
+  AppLocalizations l,
+  String? name, {
+  bool sentenceStart = false,
+}) => GameText.partnerLabel(l, name, sentenceStart: sentenceStart);
 
 /// The game's dark theme over [child], for a dialog or sheet a screen opens
 /// from its own context.
@@ -108,7 +112,7 @@ class ThisOrThatGameScaffold extends StatelessWidget {
   const ThisOrThatGameScaffold({
     super.key,
     required this.child,
-    this.title = 'This or That',
+    this.title,
     this.roundNumber,
     this.totalRounds,
     this.onBack,
@@ -118,7 +122,7 @@ class ThisOrThatGameScaffold extends StatelessWidget {
   });
 
   final Widget child;
-  final String title;
+  final String? title;
   final int? roundNumber;
   final int? totalRounds;
 
@@ -145,7 +149,7 @@ class ThisOrThatGameScaffold extends StatelessWidget {
 
     return GameScaffold(
       theme: thisOrThatTheme,
-      title: title,
+      title: title ?? AppLocalizations.of(context)!.games_platform_name_thisOrThat,
       onBack: onBack,
       onSettings:
           () => openGameSettings(
@@ -323,7 +327,8 @@ class ThisOrThatPartnerPresence extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
     final color = palette.thisColor;
-    final partner = thisOrThatPartnerLabel(partnerName, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final partner = thisOrThatPartnerLabel(l, partnerName, sentenceStart: true);
     final duration =
         reduceMotionOf(context)
             ? Duration.zero
@@ -352,7 +357,7 @@ class ThisOrThatPartnerPresence extends StatelessWidget {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                '$partner is done',
+                l.games_thisOrThat_partnerIsDone(partner),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(

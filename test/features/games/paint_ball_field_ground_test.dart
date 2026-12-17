@@ -2,6 +2,9 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/field/fiel
 import 'package:attune/features/games/paint_ball/presentation/widgets/field/paint_ball_field_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+import 'support/en.dart';
 
 void main() {
   group('the far row’s words', () {
@@ -11,6 +14,7 @@ void main() {
       // says who.
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: 'Ama',
           isReplaying: false,
           theirStreak: 1,
@@ -24,6 +28,7 @@ void main() {
       // still read as a board.
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: null,
           isReplaying: false,
           theirStreak: 1,
@@ -35,6 +40,7 @@ void main() {
     test('a streak is called out, but only while the replay is on screen', () {
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: 'Ama',
           isReplaying: true,
           theirStreak: 3,
@@ -48,6 +54,7 @@ void main() {
       // up, it would be the same free clue as a paint trail.
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: 'Ama',
           isReplaying: false,
           theirStreak: 3,
@@ -63,6 +70,7 @@ void main() {
       for (final streak in [0, 1]) {
         expect(
           fieldRowLabelText(
+            l: en,
             partnerName: 'Ama',
             isReplaying: true,
             theirStreak: streak,
@@ -76,7 +84,9 @@ void main() {
 
   testWidgets('the ground paints itself and carries its key', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: FieldGround(child: Text('on the field'))),
       ),
     );
@@ -100,14 +110,18 @@ void main() {
     // Asserting the geometry rather than the key is the lesson: a keyed
     // widget existing says nothing about whether it drew.
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: FieldGround(child: SizedBox()))),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: FieldGround(child: SizedBox()))),
     );
     await tester.pump();
 
     final collapsed = tester.getSize(find.byKey(PaintBallFieldKeys.divider));
 
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: FieldGround(child: Text('x')))),
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: FieldGround(child: Text('x')))),
     );
     await tester.pump();
 
@@ -129,7 +143,9 @@ void main() {
     // The centre line is what makes the field two halves facing each
     // other rather than one strip of six covers.
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: FieldGround(child: SizedBox())),
       ),
     );

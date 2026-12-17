@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('one ray', () {
@@ -66,6 +67,8 @@ void main() {
 
   group('the widget', () {
     Widget host(int count, {bool reduceMotion = false}) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reduceMotion),
         child: Center(

@@ -2,10 +2,13 @@ import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   Widget host(Widget child, {bool reduceMotion = false, double? width}) =>
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery(
           data: MediaQueryData(disableAnimations: reduceMotion),
           child: Scaffold(
@@ -125,6 +128,8 @@ void main() {
     Future<Size> letterAt(double scale) async {
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: MediaQuery(
             data: MediaQueryData(textScaler: TextScaler.linear(scale)),
             child: const Scaffold(

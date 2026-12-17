@@ -19,6 +19,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 class _RecordingFeedback extends GameFeedback {
   _RecordingFeedback(super.ref, this.said);
@@ -103,7 +104,7 @@ void main() {
     await tapLabel(tester, 'g3, empty');
     expect(
       line(tester),
-      ChessStrings.refusal(ChessRefusal.shape, ChessKind.knight),
+      ChessStrings.refusal(en, ChessRefusal.shape, ChessKind.knight),
     );
     expect(
       line(tester),
@@ -230,7 +231,7 @@ void main() {
     await tapLabel(tester, 'White pawn on e2');
     expect(line(tester), isNull);
     await tapLabel(tester, 'e5, empty');
-    expect(line(tester), ChessStrings.shape(ChessKind.pawn));
+    expect(line(tester), ChessStrings.shape(en, ChessKind.pawn));
     await tapLabel(tester, 'Move pawn to e4');
     await tester.pumpAndSettle();
     expect(line(tester), isNull);
@@ -270,7 +271,7 @@ void main() {
     expect(said, isEmpty, reason: 'a piece with moves says nothing');
     await tapLabel(tester, 'g3, empty');
     await tester.pump();
-    expect(said, [ChessStrings.refusal(ChessRefusal.shape, ChessKind.knight)]);
+    expect(said, [ChessStrings.refusal(en, ChessRefusal.shape, ChessKind.knight)]);
     await tapLabel(tester, 'White knight on g1, selected');
     await tester.pump();
     expect(said, hasLength(1), reason: 'putting a piece down says nothing');
@@ -320,8 +321,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text(ChessStrings.showMoves), findsOneWidget);
-    expect(find.text(ChessStrings.showMovesBody), findsOneWidget);
+    expect(find.text(ChessStrings.showMoves(en)), findsOneWidget);
+    expect(find.text(ChessStrings.showMovesBody(en)), findsOneWidget);
     final card = find.byType(GameSwitchCard);
     expect(tester.widget<GameSwitchCard>(card).value, isTrue);
     await tester.tap(find.descendant(of: card, matching: find.byType(Switch)));
@@ -346,13 +347,13 @@ void main() {
   testWidgets('the school button opens How the pieces move', (tester) async {
     await pumpGame(tester);
     expect(find.byIcon(Icons.school_outlined), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel(ChessStrings.piecesTitle));
+    await tester.tap(find.bySemanticsLabel(ChessStrings.piecesTitle(en)));
     await tester.pumpAndSettle();
     expect(find.byType(ChessPiecesSheet), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(ChessPiecesSheet),
-        matching: find.text(ChessStrings.piecesTitle),
+        matching: find.text(ChessStrings.piecesTitle(en)),
       ),
       findsOneWidget,
     );
@@ -374,9 +375,9 @@ void main() {
 
     final white = [
       'This is the board from your side. You play White, so you move first.',
-      ChessStrings.coachTouch,
-      ChessStrings.coachWhy,
-      ChessStrings.coachHelp,
+      ChessStrings.coachTouch(en),
+      ChessStrings.coachWhy(en),
+      ChessStrings.coachHelp(en),
     ];
 
     testWidgets('it shows on a first game and not on the second', (

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -105,13 +106,23 @@ class GameHubCard extends StatelessWidget {
 
     final String label;
     if (!enabled) {
-      label = GameStrings.comingSoonNamed(definition.title);
+      label = GameText.comingSoonNamed(
+        AppLocalizations.of(context)!,
+        definition.titleIn(AppLocalizations.of(context)!),
+      );
     } else {
       final named =
           compact
-              ? definition.title
-              : '${definition.title}, ${definition.tagline}';
-      label = plus ? '$named, Plus feature' : named;
+              ? definition.titleIn(AppLocalizations.of(context)!)
+              : GameText.titleAndTagline(
+                AppLocalizations.of(context)!,
+                definition.titleIn(AppLocalizations.of(context)!),
+                definition.taglineIn(AppLocalizations.of(context)!),
+              );
+      label =
+          plus
+              ? GameText.plusFeature(AppLocalizations.of(context)!, named)
+              : named;
     }
 
     return Semantics(
@@ -219,7 +230,7 @@ class GameHubCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            definition.title,
+            definition.titleIn(AppLocalizations.of(context)!),
             style: TextStyle(
               color: enabled ? GameTheme.onGround : GameTheme.mutedOnGround,
               fontSize: 15,
@@ -264,14 +275,14 @@ class _Words extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    definition.title,
+                    definition.titleIn(AppLocalizations.of(context)!),
                     style: GameHubCard.titleStyle.copyWith(
                       color: GameTheme.onGround,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    definition.tagline,
+                    definition.taglineIn(AppLocalizations.of(context)!),
                     style: const TextStyle(
                       // Full white: at 85% the line fell to 3.9:1 on the
                       // fade over the brightest art; white holds 4.7:1.

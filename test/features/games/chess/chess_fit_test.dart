@@ -26,6 +26,7 @@ import '../platform/support/ink_on_ground.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Every chess screen a player can reach, through the real router: the
 /// list of them; the fit of every one on a small phone, the board whole and
@@ -98,12 +99,12 @@ void main() {
 
     /// What each step's screen says, word for word.
     final stepSays = <ChessStepKind, String>{
-      ChessStepKind.notFound: ChessStrings.notFoundTitle,
-      ChessStepKind.invitationSent: ChessStrings.inviteSentHeading('Ama'),
-      ChessStepKind.invitation: ChessStrings.inviteHeading('Ama'),
-      ChessStepKind.endedUnplayed: ChessStrings.endedUnplayedTitle,
-      ChessStepKind.ended: ChessStrings.endedTitle,
-      ChessStepKind.play: ChessStrings.yourMove,
+      ChessStepKind.notFound: ChessStrings.notFoundTitle(en),
+      ChessStepKind.invitationSent: ChessStrings.inviteSentHeading(en, 'Ama'),
+      ChessStepKind.invitation: ChessStrings.inviteHeading(en, 'Ama'),
+      ChessStepKind.endedUnplayed: ChessStrings.endedUnplayedTitle(en),
+      ChessStepKind.ended: ChessStrings.endedTitle(en),
+      ChessStepKind.play: ChessStrings.yourMove(en),
       ChessStepKind.result: 'Checkmate. You won.',
     };
 
@@ -126,8 +127,7 @@ void main() {
         final on = chessStepOn(tester);
         expect(on.kind, kind);
         final drawn =
-            chessStepScreen(
-              kind,
+            chessStepScreen(l: en, kind,
               on.reading!,
               partnerNameSettled: true,
               onBack: () {},
@@ -182,11 +182,11 @@ void main() {
     /// order, and the first thing of their own above them.
     final pinned = <String, ({List<Finder> pinned, Finder lead})>{
       'invitation': (
-        pinned: [primary(ChessStrings.join), secondary(ChessStrings.notNow)],
+        pinned: [primary(ChessStrings.join(en)), secondary(ChessStrings.notNow(en))],
         lead: find.byKey(const ValueKey('game-invite-status')),
       ),
       'invitation_sent': (
-        pinned: [secondary(ChessStrings.cancelInvitation)],
+        pinned: [secondary(ChessStrings.cancelInvitation(en))],
         lead: find.byKey(const ValueKey('game-invite-status')),
       ),
       for (final name in chessResults.keys)
@@ -433,19 +433,19 @@ void main() {
         (
           'end_game_question',
           [
-            ChessStrings.endGameTitle,
-            ChessStrings.endGameBody,
-            ChessStrings.keepPlaying,
-            ChessStrings.endGame,
+            ChessStrings.endGameTitle(en),
+            ChessStrings.endGameBody(en),
+            ChessStrings.keepPlaying(en),
+            ChessStrings.endGame(en),
           ],
         ),
         (
           'resign_question',
           [
-            ChessStrings.resignTitle,
-            ChessStrings.resignBody(chessLongName),
-            ChessStrings.keepPlaying,
-            ChessStrings.resign,
+            ChessStrings.resignTitle(en),
+            ChessStrings.resignBody(en, chessLongName),
+            ChessStrings.keepPlaying(en),
+            ChessStrings.resign(en),
           ],
         ),
       ]) {
@@ -507,19 +507,19 @@ void main() {
       expect(apps, hasLength(2));
     });
 
-    const dialogs = <String, List<String>>{
+    final dialogs = <String, List<String>>{
       'end_game_question': [
-        ChessStrings.endGameTitle,
-        ChessStrings.endGameBody,
-        ChessStrings.keepPlaying,
-        ChessStrings.endGame,
+        ChessStrings.endGameTitle(en),
+        ChessStrings.endGameBody(en),
+        ChessStrings.keepPlaying(en),
+        ChessStrings.endGame(en),
       ],
-      'promotion': [ChessStrings.promotionTitle],
+      'promotion': [ChessStrings.promotionTitle(en)],
     };
-    const sheets = <String, String>{
-      'pieces_sheet': ChessStrings.piecesTitle,
-      'moves_sheet': ChessStrings.movesTitle,
-      'past_games': ChessStrings.pastGames,
+    final sheets = <String, String>{
+      'pieces_sheet': ChessStrings.piecesTitle(en),
+      'moves_sheet': ChessStrings.movesTitle(en),
+      'past_games': ChessStrings.pastGames(en),
     };
 
     for (final (appName, theme, name, screen) in [
@@ -552,17 +552,17 @@ void main() {
         }
         if (name == 'play_my_move') {
           final texts = ink.map((piece) => piece.text).toList();
-          expect(texts, contains(ChessStrings.yourMove));
+          expect(texts, contains(ChessStrings.yourMove(en)));
           expect(texts, contains('Ama moved a pawn to e5.'));
         }
         expect(inkBelowItsBar(ink), isEmpty);
         expect(inkBelowItsBar(_headerInk(tester)), isEmpty);
         if (name == 'resign_question') {
           expectDialogReadable(tester, [
-            ChessStrings.resignTitle,
-            ChessStrings.resignBody('Ama'),
-            ChessStrings.keepPlaying,
-            ChessStrings.resign,
+            ChessStrings.resignTitle(en),
+            ChessStrings.resignBody(en, 'Ama'),
+            ChessStrings.keepPlaying(en),
+            ChessStrings.resign(en),
           ]);
         }
         if (dialogs[name] case final texts?) {
@@ -572,7 +572,7 @@ void main() {
           _expectSheetReadable(tester, title);
         }
         if (name == 'settings_chess') {
-          _expectSheetReadable(tester, ChessStrings.showMoves);
+          _expectSheetReadable(tester, ChessStrings.showMoves(en));
         }
         expect(tester.takeException(), isNull);
       });
@@ -819,7 +819,7 @@ void _expectWordsWhole(WidgetTester tester, Size surface) {
     final paragraph = element.renderObject! as RenderParagraph;
     final text = paragraph.text.toPlainText();
     if (text == chessLongName ||
-        text == ChessStrings.partnerRowName(chessLongName)) {
+        text == ChessStrings.partnerRowName(en, chessLongName)) {
       continue;
     }
     final isIcon = text.runes.every(

@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// What a screen reader meets on chess: every square named, in reading
 /// order, with a tap action on my move; a whole move (a promotion too) made
@@ -120,7 +121,7 @@ void main() {
       ('play_my_move', ChessSide.white),
       ('play_their_move', ChessSide.black),
     ]) {
-      testWidgets('$name, as ${ChessStrings.sideName(viewer)}', (tester) async {
+      testWidgets('$name, as ${ChessStrings.sideName(en, viewer)}', (tester) async {
         final semantics = tester.ensureSemantics();
         await pumpChessScreen(tester, name, screens[name]!);
         final ids = <int, int>{
@@ -196,7 +197,7 @@ void main() {
               (node) =>
                   node.hasFlag(SemanticsFlag.scopesRoute) &&
                   node.hasFlag(SemanticsFlag.namesRoute) &&
-                  node.label == ChessStrings.promotionTitle,
+                  node.label == ChessStrings.promotionTitle(en),
             );
             expect(named, findsOne);
             expect(
@@ -214,7 +215,7 @@ void main() {
                     .getSemantics(
                       find
                           .ancestor(
-                            of: find.text(ChessStrings.promoteTo(kind)),
+                            of: find.text(ChessStrings.promoteTo(en, kind)),
                             matching: find.byType(GameSecondaryButton),
                           )
                           .first,
@@ -228,7 +229,7 @@ void main() {
             }
             expect(choices.first.hasFlag(SemanticsFlag.isFocused), isTrue);
 
-            await act(tester, ChessStrings.promoteTo(ChessKind.knight));
+            await act(tester, ChessStrings.promoteTo(en, ChessKind.knight));
             expect(
               gateway.log.lastWhere((c) => c.name == 'sendMove').args['uci'],
               'a7a8n',
@@ -254,7 +255,7 @@ void main() {
             await act(tester, 'Move pawn to a8');
             await tester.tapAt(const Offset(4, 4));
             await tester.pumpAndSettle();
-            expect(find.text(ChessStrings.promotionTitle), findsNothing);
+            expect(find.text(ChessStrings.promotionTitle(en)), findsNothing);
             expect(gateway.count('sendMove'), 0);
           },
         ),
@@ -302,12 +303,12 @@ void main() {
       final live = find.semantics.byPredicate(
         (node) =>
             node.hasFlag(SemanticsFlag.isLiveRegion) &&
-            node.label.contains(ChessStrings.yourMove),
+            node.label.contains(ChessStrings.yourMove(en)),
       );
       expect(live, findsOne);
       expect(
         tester.takeAnnouncements().map((a) => a.message),
-        isNot(contains(ChessStrings.yourMove)),
+        isNot(contains(ChessStrings.yourMove(en))),
       );
       semantics.dispose();
     });
@@ -380,7 +381,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(ChessPlayScreen.statusKey),
-        matching: find.textContaining(ChessStrings.youInCheck),
+        matching: find.textContaining(ChessStrings.youInCheck(en)),
       ),
       findsOneWidget,
     );
@@ -391,7 +392,7 @@ void main() {
     // The control: with no check, neither says it.
     await tester.pumpWidget(const SizedBox());
     await pumpChessScreen(tester, 'play_my_move', screens['play_my_move']!);
-    expect(find.textContaining(ChessStrings.youInCheck), findsNothing);
+    expect(find.textContaining(ChessStrings.youInCheck(en)), findsNothing);
     expect(squareData(tester, chessSquare('e1')).label, 'White king on e1');
     semantics.dispose();
   });

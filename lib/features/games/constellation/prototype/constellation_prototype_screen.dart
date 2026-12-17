@@ -1,5 +1,6 @@
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/constellation/prototype/constellation_scene.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -104,6 +105,7 @@ class _ConstellationPrototypeScreenState
   @override
   Widget build(BuildContext context) {
     final session = _session;
+    final l = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: _Palette.field,
@@ -111,14 +113,14 @@ class _ConstellationPrototypeScreenState
         backgroundColor: _Palette.field,
         foregroundColor: _Palette.ink,
         elevation: 0,
-        title: const Text('Constellation'),
+        title: Text(l.games_constellation_title),
         actions: [
           if (session != null)
             TextButton(
               onPressed: _restart,
-              child: const Text(
-                'Restart',
-                style: TextStyle(color: _Palette.dim, fontSize: 14),
+              child: Text(
+                l.games_constellation_restart,
+                style: const TextStyle(color: _Palette.dim, fontSize: 14),
               ),
             ),
         ],
@@ -146,15 +148,16 @@ class _ConstellationPrototypeScreenState
   }
 
   Widget _body(SessionState session) {
+    final l = AppLocalizations.of(context)!;
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
           child:
               session.isComplete
-                  ? const Text(
-                    'You made this together.',
-                    style: TextStyle(
+                  ? Text(
+                    l.games_constellation_madeTogether,
+                    style: const TextStyle(
                       color: _Palette.ink,
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -164,7 +167,9 @@ class _ConstellationPrototypeScreenState
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        session.turn == Slot.a ? "A's turn" : "B's turn",
+                        l.games_constellation_turn(
+                          session.turn == Slot.a ? 'A' : 'B', // i18n-ignore
+                        ),
                         style: TextStyle(
                           color:
                               session.turn == Slot.a ? _Palette.a : _Palette.b,
@@ -173,7 +178,10 @@ class _ConstellationPrototypeScreenState
                         ),
                       ),
                       Text(
-                        '${session.movesPlayed} of ${session.scene.depth}',
+                        l.games_constellation_progress(
+                          session.movesPlayed,
+                          session.scene.depth,
+                        ),
                         style: const TextStyle(
                           color: _Palette.dim,
                           fontSize: 13,
@@ -254,12 +262,12 @@ class _ConstellationPrototypeScreenState
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text('Again'),
+                      child: Text(l.games_constellation_again),
                     )
-                    : const Center(
+                    : Center(
                       child: Text(
-                        'Tap a glowing star.',
-                        style: TextStyle(color: _Palette.dim, fontSize: 14),
+                        l.games_constellation_tapStar,
+                        style: const TextStyle(color: _Palette.dim, fontSize: 14),
                       ),
                     ),
           ),

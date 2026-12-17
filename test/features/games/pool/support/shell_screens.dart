@@ -19,6 +19,7 @@ import '../../platform/support/controlled_live.dart';
 import '../../platform/support/game_alone_host.dart';
 import '../../platform/support/game_test_support.dart';
 import 'pool_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Pool's screens as a test pumps them. Begun in Task 22 with the step
 /// host (one step screen under the real session gate), as Chess's file of
@@ -96,6 +97,8 @@ Future<void> pumpPoolStep(
         events.override,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,
@@ -278,6 +281,8 @@ Future<void> pumpPoolRouter(
         live.override,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,

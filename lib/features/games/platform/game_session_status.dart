@@ -31,7 +31,8 @@ GameLandingState landingStateFromCard({
     status: status,
     sessionId: sessionId,
     partnerName: partnerName,
-    caption: round > 0 && total > 1 ? GameStrings.roundOf(round, total) : null,
+    captionOf:
+        round > 0 && total > 1 ? (l) => GameText.roundOf(l, round, total) : null,
     moveKnown: moveKnown,
   );
 }

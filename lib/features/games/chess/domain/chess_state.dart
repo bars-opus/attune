@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
 import 'package:attune/features/games/chess/engine/chess_position.dart';
 import 'package:attune/features/games/chess/engine/chess_rules.dart';
@@ -306,18 +307,21 @@ GameLandingState chessLandingState(
   final open = standing.open;
   final session = open?.session;
   if (open != null && session != null) {
-    GameLandingState opened(GameLandingStatus status, String caption) =>
+    GameLandingState opened(
+      GameLandingStatus status,
+      String Function(AppLocalizations l) caption,
+    ) =>
         GameLandingState(
           status: status,
           sessionId: session.sessionId,
           partnerName: partnerName,
-          caption: caption,
+          captionOf: caption,
         );
     switch (chessStepFor(open)) {
       case ChessStepKind.invitation:
         return opened(
           GameLandingStatus.invited,
-          ChessStrings.captionInvited(partnerName),
+          (l) => ChessStrings.captionInvited(l, partnerName),
         );
       case ChessStepKind.invitationSent:
         return opened(
@@ -329,7 +333,7 @@ GameLandingState chessLandingState(
             ? opened(GameLandingStatus.yourTurn, ChessStrings.yourMove)
             : opened(
               GameLandingStatus.waiting,
-              ChessStrings.theirMove(partnerName),
+              (l) => ChessStrings.theirMove(l, partnerName),
             );
       // An open game that reads over (or is not this account's) is none.
       case ChessStepKind.notFound:

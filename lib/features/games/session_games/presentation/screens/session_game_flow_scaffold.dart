@@ -4,8 +4,8 @@ import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/games/invites/services/game_invite_service.dart';
 import 'package:attune/features/games/invites/state/game_invite_provider.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
-import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:attune/features/games/mirror/presentation/screens/mirror_judge_screen.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/session_games/data/repositories/session_game_repository.dart';
 import 'package:attune/features/games/session_games/domain/session_game_flow_state.dart';
 import 'package:attune/features/games/session_games/presentation/providers/session_game_flow_provider.dart';
@@ -17,10 +17,9 @@ import 'package:attune/features/relationships/data/relationship_lifecycle_servic
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/session_games/presentation/widgets/session_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-const _genericErrorMessage = 'Could not start this game. Please try again.';
 
 /// Renders whichever stage the flow controller is in, starting the
 /// session on first build.
@@ -133,19 +132,16 @@ class _SessionGameFlowScaffoldState
       context: context,
       builder:
           (context) => AlertDialog(
-            title: const Text('Leave this game?'),
-            content: const Text(
-              'Your answers so far are discarded, and you can start the game '
-              'again whenever you like.',
-            ),
+            title: Text(AppLocalizations.of(context)!.games_session_leaveTitle),
+            content: Text(AppLocalizations.of(context)!.games_session_leaveBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Stay'),
+                child: Text(GameText.stay(AppLocalizations.of(context)!)),
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Leave'),
+                child: Text(AppLocalizations.of(context)!.games_session_leave),
               ),
             ],
           ),
@@ -167,8 +163,9 @@ class _SessionGameFlowScaffoldState
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     if (_unavailable) {
-      return const Scaffold(body: Center(child: Text(_genericErrorMessage)));
+      return Scaffold(body: Center(child: Text(l.games_session_startError)));
     }
 
     // Your own invitation, still unanswered. Says so plainly rather than
@@ -203,7 +200,7 @@ class _SessionGameFlowScaffoldState
             // for the couple to start over.
             IconButton(
               icon: const Icon(Icons.close_rounded),
-              tooltip: 'Leave this game',
+              tooltip: l.games_session_leaveTooltip,
               onPressed: _confirmLeave,
             ),
           ],
@@ -211,9 +208,9 @@ class _SessionGameFlowScaffoldState
         body: async.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error:
-              (error, _) => const Center(
+              (error, _) => Center(
                 // Never render the raw error: it can carry row contents.
-                child: Text(_genericErrorMessage),
+                child: Text(l.games_session_startError),
               ),
           data: (flow) {
             final question = notifier.currentQuestion;
@@ -288,8 +285,8 @@ class _RevealStage extends ConsumerWidget {
     final roundId = notifier.currentRoundId;
     final relationshipId = notifier.relationshipId;
     if (roundId == null || relationshipId == null) {
-      return const Center(
-        child: Text('Could not start this game. Please try again.'),
+      return Center(
+        child: Text(AppLocalizations.of(context)!.games_session_startError),
       );
     }
 
@@ -306,8 +303,8 @@ class _RevealStage extends ConsumerWidget {
         }
         if (snapshot.hasError || !snapshot.hasData) {
           // Never render the raw error: it can carry row contents.
-          return const Center(
-            child: Text('Could not start this game. Please try again.'),
+          return Center(
+            child: Text(AppLocalizations.of(context)!.games_session_startError),
           );
         }
 
@@ -349,8 +346,8 @@ class _JudgeStage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final roundId = notifier.currentRoundId;
     if (roundId == null) {
-      return const Center(
-        child: Text('Could not start this game. Please try again.'),
+      return Center(
+        child: Text(AppLocalizations.of(context)!.games_session_startError),
       );
     }
 
@@ -367,8 +364,8 @@ class _JudgeStage extends ConsumerWidget {
         }
         if (snapshot.hasError || !snapshot.hasData) {
           // Never render the raw error: it can carry row contents.
-          return const Center(
-            child: Text('Could not start this game. Please try again.'),
+          return Center(
+            child: Text(AppLocalizations.of(context)!.games_session_startError),
           );
         }
 
@@ -381,7 +378,10 @@ class _JudgeStage extends ConsumerWidget {
         final theirGuess = round.answerA ?? round.answerB ?? '';
 
         return MirrorJudgeScreen(
-          partnerName: partnerNameOr(ref),
+          partnerName: partnerNameOr(
+            ref,
+            fallback: AppLocalizations.of(context)!.games_session_partner,
+          ),
           yourTruth: truth ?? '',
           theirGuess: theirGuess,
           onJudge: notifier.judge,
@@ -452,9 +452,10 @@ class _AwaitingReply extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(gameTypeDisplayName(gameType))),
+      appBar: AppBar(title: Text(GameText.gameName(l, gameType))),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -462,7 +463,7 @@ class _AwaitingReply extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Invitation sent.',
+                l.games_session_invitationSent,
                 textAlign: TextAlign.center,
                 style: textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w600,
@@ -470,8 +471,7 @@ class _AwaitingReply extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'The game starts when they open it. There is no rush and '
-                'no clock.',
+                l.games_session_invitationNoRush,
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -481,7 +481,7 @@ class _AwaitingReply extends StatelessWidget {
               const SizedBox(height: 28),
               OutlinedButton(
                 onPressed: onWithdraw,
-                child: const Text('Cancel invitation'),
+                child: Text(l.games_session_cancelInvitation),
               ),
             ],
           ),

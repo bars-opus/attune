@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
@@ -62,7 +63,7 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
     this.names = const [],
     this.summary,
     this.onPlayAgain,
-    this.primaryLabel = GameStrings.playAgain,
+    this.primaryLabel,
     this.primaryIcon = Icons.replay_rounded,
     this.busy = false,
     this.witness,
@@ -88,7 +89,8 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
 
   /// What the primary button says and shows: Play again, unless the game
   /// leads somewhere else from here (the next chapter, say).
-  final String primaryLabel;
+  /// Null: the shared Play again words.
+  final String? primaryLabel;
   final IconData primaryIcon;
 
   final VoidCallback onBackToGames;
@@ -230,7 +232,9 @@ class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen>
                     children: [
                       if (widget.onPlayAgain != null) ...[
                         GamePrimaryButton(
-                          label: widget.primaryLabel,
+                          label:
+                              widget.primaryLabel ??
+                              GameText.playAgain(AppLocalizations.of(context)!),
                           icon: widget.primaryIcon,
                           onTap: widget.onPlayAgain,
                           busy: widget.busy,
@@ -238,7 +242,7 @@ class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen>
                         const SizedBox(height: 12),
                       ],
                       GameSecondaryButton(
-                        label: GameStrings.backToGames,
+                        label: GameText.backToGames(AppLocalizations.of(context)!),
                         onTap: widget.busy ? null : widget.onBackToGames,
                       ),
                     ],

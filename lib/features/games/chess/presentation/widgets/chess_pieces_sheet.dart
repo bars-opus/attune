@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
 import 'package:attune/features/games/chess/engine/chess_position.dart';
@@ -41,8 +42,9 @@ class ChessPiecesSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return GameInfoSheet(
-      title: ChessStrings.piecesTitle,
+      title: ChessStrings.piecesTitle(l),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -51,7 +53,7 @@ class ChessPiecesSheet extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 20),
               child: _PieceRow(kind: kind),
             ),
-          for (final entry in ChessStrings.piecesEntries)
+          for (final entry in ChessStrings.piecesEntries(l))
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: MergeSemantics(
@@ -78,6 +80,7 @@ class _PieceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -95,14 +98,14 @@ class _PieceRow extends StatelessWidget {
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        ChessStrings.pieceTitle(kind),
+                        ChessStrings.pieceTitle(l, kind),
                         style: ChessPiecesSheet._heading,
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(ChessStrings.shape(kind), style: ChessPiecesSheet._body),
+                Text(ChessStrings.shape(l, kind), style: ChessPiecesSheet._body),
               ],
             ),
           ),

@@ -5,6 +5,7 @@ import 'package:attune/features/games/presentation/providers/game_partner_name_p
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -49,15 +50,17 @@ class EndScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final partner = thisOrThatPartnerLabel(
+      l,
       ref.watch(gamePartnerNameProvider).valueOrNull?.trim(),
     );
 
     return GameCompleteScreen(
       theme: thisOrThatTheme,
-      headline: _headline,
-      word: 'COMPLETE',
-      names: ['You', partner],
+      headline: _headline(l),
+      word: l.games_thisOrThat_endWord.toUpperCase(),
+      names: [l.games_thisOrThat_you, partner],
       onPlayAgain: onPlayAgain,
       onBackToGames: onTryAnotherGame,
       busy: busy,
@@ -70,7 +73,7 @@ class EndScreen extends ConsumerWidget {
           // On the backdrop, which is still the game's orange on a short
           // screen: white, where nothing else reads.
           Text(
-            'You matched on $matchCount of $totalRounds.',
+            l.games_thisOrThat_matchedOn(matchCount, totalRounds),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: GameTheme.onGround,
@@ -81,7 +84,7 @@ class EndScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            _subtitle,
+            _subtitle(l),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: GameTheme.onGround,
@@ -91,34 +94,40 @@ class EndScreen extends ConsumerWidget {
           ),
           if (mostInterestingPick.isNotEmpty) ...[
             const SizedBox(height: 24),
-            _PickTile(pick: mostInterestingPick, partner: partner),
+            _PickTile(l: l, pick: mostInterestingPick, partner: partner),
           ],
         ],
       ),
     );
   }
 
-  String get _headline {
-    if (matchRatio >= 0.8) return 'Very much in sync';
-    if (matchRatio >= 0.5) return 'More alike than not';
-    return 'Full of surprises';
+  String _headline(AppLocalizations l) {
+    if (matchRatio >= 0.8) return l.games_thisOrThat_endHeadlineSync;
+    if (matchRatio >= 0.5) return l.games_thisOrThat_endHeadlineAlike;
+    return l.games_thisOrThat_endHeadlineSurprises;
   }
 
-  String get _subtitle {
+  String _subtitle(AppLocalizations l) {
     if (matchRatio >= 0.8) {
-      return 'You found the same side $matchCount times. That deserves a rematch.';
+      return l.games_thisOrThat_endSubSync(matchCount);
     }
     if (matchRatio >= 0.5) {
-      return 'A little alignment, a little discovery. Exactly the good stuff.';
+      return l.games_thisOrThat_endSubAlike;
     }
-    return 'Different answers are not misses. They are invitations to know each other better.';
+    return l.games_thisOrThat_endSubSurprises;
   }
 }
 
 /// The round worth talking about: a white tile with the question, and the
 /// two picks on their options' colours, as the reveal showed them.
 class _PickTile extends StatelessWidget {
-  const _PickTile({required this.pick, required this.partner});
+  const _PickTile({
+    required this.l,
+    required this.pick,
+    required this.partner,
+  });
+
+  final AppLocalizations l;
 
   final Map<String, dynamic> pick;
   final String partner;
@@ -140,8 +149,8 @@ class _PickTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ThisOrThatStageLabel(
-            text: 'Talk about this one',
+          ThisOrThatStageLabel(
+            text: l.games_thisOrThat_talkAboutThis,
             icon: Icons.chat_bubble_outline_rounded,
             color: GameTheme.tileInk,
           ),
@@ -164,7 +173,7 @@ class _PickTile extends StatelessWidget {
             captionColor: GameTheme.tileInk,
             left: ThisOrThatCardPick(
               key: const ValueKey('this-or-that-end-pick-you'),
-              owner: 'You',
+              owner: l.games_thisOrThat_you,
               side: side('answer_a', 'a'),
               answer: _text('answer_a_text'),
               emoji: _text('answer_a_emoji'),

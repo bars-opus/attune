@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:typed_data';
 
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
@@ -25,7 +26,7 @@ class PoolScaffold extends StatelessWidget {
   const PoolScaffold({
     super.key,
     required this.child,
-    this.title = PoolStrings.title,
+    this.title,
     this.subtitle,
     this.onBack,
     this.onSettings,
@@ -34,7 +35,9 @@ class PoolScaffold extends StatelessWidget {
   });
 
   final Widget child;
-  final String title;
+
+  /// The header's bold line. Null: the game's name.
+  final String? title;
   final String? subtitle;
 
   /// Null pops the screen.
@@ -49,7 +52,7 @@ class PoolScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return GameScaffold(
       theme: PoolLook.theme,
-      title: title,
+      title: title ?? PoolStrings.title(AppLocalizations.of(context)!),
       subtitle: subtitle,
       onBack: onBack,
       onSettings:
@@ -198,6 +201,7 @@ class PoolStatusRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final mine = sides.mine;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -214,13 +218,13 @@ class PoolStatusRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _side(PoolStrings.groupTitle(mine), sides.myLeft),
+              _side(PoolStrings.groupTitle(l, mine), sides.myLeft),
               if (sides.theirs != null) ...[
                 const SizedBox(height: 4),
                 Opacity(
                   opacity: 0.7,
                   child: _side(
-                    PoolStrings.groupTitle(sides.theirs!),
+                    PoolStrings.groupTitle(l, sides.theirs!),
                     sides.theirLeft,
                     small: true,
                   ),

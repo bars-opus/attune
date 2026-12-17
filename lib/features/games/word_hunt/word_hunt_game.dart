@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations_en.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_definition.dart';
@@ -31,13 +33,13 @@ final GameDefinition wordHuntGame = GameDefinition(
   gameType: 'word_hunt',
   title: gameTypeDisplayName('word_hunt'),
   collectionLabel: 'Arcade',
-  tagline: WordHuntStrings.tagline,
+  tagline: AppLocalizationsEn().games_platform_tagline_wordHunt,
   theme: wordHuntTheme,
   icon: gameGlyphFor('word_hunt'),
   // The landing page's hero slot is 220 high: four tiles of 42.
   heroBuilder: (context, theme) => const WordHuntSample(side: 168),
   artworkBuilder: wordHuntArtwork,
-  howToPlay: WordHuntStrings.howToPlay,
+  howToPlayOf: WordHuntStrings.howToPlay,
   controller: const WordHuntController(),
   // At most three rows, each named for what it opens (decision 29).
   numberedRows: false,
@@ -199,17 +201,18 @@ class WordHuntController extends GameController {
       };
     }
 
+    final l = AppLocalizations.of(context)!;
     return [
       // Whatever the button says (decision 28): starting the next hunt does
       // not take the last result away.
       GameEntry(
-        title: WordHuntStrings.seeLastHunt,
+        title: WordHuntStrings.seeLastHunt(l),
         onTap: guarded(
           () => openSession(context, ref, sessionId: lastFinished),
         ),
       ),
       GameEntry(
-        title: WordHuntStrings.pastGames,
+        title: WordHuntStrings.pastGames(l),
         // Not awaited: the sheet stays open while a hunt is picked, and the
         // page hears it has closed through onResume.
         onTap: guarded(
@@ -236,6 +239,7 @@ class WordHuntController extends GameController {
     // Taken before the first await: by the time the couple is read, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final account = container.read(wordHuntSignedInNowProvider)();
     final String? relationshipId;
@@ -245,13 +249,13 @@ class WordHuntController extends GameController {
     } catch (error) {
       debugPrint('Word Hunt: the couple did not read: $error');
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.couldNotStart)),
+        SnackBar(content: Text(GameText.couldNotStart(l))),
       );
       return;
     }
     if (relationshipId == null) {
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.needsRelationship)),
+        SnackBar(content: Text(GameText.needsRelationship(l))),
       );
       return;
     }
@@ -298,6 +302,7 @@ class WordHuntController extends GameController {
     // Taken before the first await: by the time the server answers, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final container = ProviderScope.containerOf(context, listen: false);
     final ({String relationshipId, String sessionId}) created;
     try {
@@ -305,7 +310,7 @@ class WordHuntController extends GameController {
     } catch (error) {
       debugPrint('Word Hunt: the start failed: $error');
       messenger?.showSnackBar(
-        SnackBar(content: Text(wordHuntStartFailureText(error))),
+        SnackBar(content: Text(wordHuntStartFailureText(l, error))),
       );
       return;
     }

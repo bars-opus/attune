@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_tile_board.dart';
 import 'package:flutter/foundation.dart';
@@ -22,6 +23,8 @@ class WordHuntSample extends StatefulWidget {
 }
 
 class _WordHuntSampleState extends State<WordHuntSample> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// The sixteen letters, laid out once for a size and font: hero art sits
   /// under moving things, and is not to lay out its letters each frame.
   List<TextPainter> _letters = const [];
@@ -76,7 +79,7 @@ class _WordHuntSampleState extends State<WordHuntSample> {
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label: WordHuntStrings.sampleLabel,
+      label: WordHuntStrings.sampleLabel(l),
       child: SizedBox.square(
         dimension: widget.side,
         // The box a parent gives it may not be [side]: the tiles fit the

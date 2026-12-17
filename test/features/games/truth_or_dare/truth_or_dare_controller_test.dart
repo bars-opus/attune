@@ -19,6 +19,7 @@ import 'package:mocktail/mocktail.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/truth_or_dare_fakes.dart';
+import '../support/en.dart';
 
 GameCardState _card(
   String status, {
@@ -229,7 +230,7 @@ void main() {
 
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.sessionId, 's1');
-    expect(seen.caption, 'Round 3 of 10');
+    expect(seen.captionFor(en), 'Round 3 of 10');
     expect(titles(), _otherTitles);
   });
 
@@ -526,7 +527,7 @@ void main() {
     expect(reads, 2, reason: 'the re-read is out');
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.sessionId, 's1');
-    expect(seen.caption, 'Round 3 of 10');
+    expect(seen.captionFor(en), 'Round 3 of 10');
     expect(titles(), _otherTitles);
 
     // The read finds no game: the tones come, and they are live.
@@ -576,7 +577,7 @@ void main() {
     await pumpProbe(tester);
 
     expect(seen.status, GameLandingStatus.yourTurn);
-    expect(seen.caption, 'Round 10 of 10');
+    expect(seen.captionFor(en), 'Round 10 of 10');
   });
 
   testWidgets('after a finished game the button offers another', (
@@ -620,8 +621,8 @@ void main() {
     await pumpProbe(tester);
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.moveKnown, isFalse);
-    expect(landingAction(seen).label, 'Open game');
-    expect(seen.caption, 'Round 3 of 10');
+    expect(landingAction(seen, en).label, 'Open game');
+    expect(seen.captionFor(en), 'Round 3 of 10');
 
     // The control: the server named the viewer.
     await tester.pumpWidget(const SizedBox());
@@ -632,7 +633,7 @@ void main() {
     await pumpProbe(tester);
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.moveKnown, isTrue);
-    expect(landingAction(seen).label, 'Your turn');
+    expect(landingAction(seen, en).label, 'Your turn');
   });
 
   testWidgets('coming back re-reads where the game stands', (tester) async {

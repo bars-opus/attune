@@ -1,6 +1,7 @@
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
 import 'package:attune/features/games/session_games/data/models/session_game_question.dart';
 import 'package:attune/features/games/sliding_scale/presentation/widgets/sliding_scale_track.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Rates one statement on the 1-10 scale (§8.4).
@@ -88,7 +89,7 @@ class _SlidingScaleQuestionScreenState
           const SizedBox(height: 32),
           FilledButton(
             onPressed: () => widget.onSubmit(_value.round().toString()),
-            child: const Text('Submit'),
+            child: Text(AppLocalizations.of(context)!.games_slidingScale_submit),
           ),
         ],
       ),

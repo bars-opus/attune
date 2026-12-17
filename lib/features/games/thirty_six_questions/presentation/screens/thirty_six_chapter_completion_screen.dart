@@ -17,6 +17,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/start_th
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -295,23 +296,24 @@ class _ThirtySixChapterCompletionScreenState
     // Opened by its older route: about to hand over to the session router,
     // which shows whatever the chapter calls for.
     if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
+    final l = AppLocalizations.of(context)!;
     final journeyId = _journeyId;
     if (journeyId == null) {
       if (!_close.failed) return const ThirtySixLoadingScreen();
       return ThirtySixStatusScreen(
         icon: Icons.cloud_off_rounded,
-        title: 'This chapter could not be closed.',
-        actionLabel: GameStrings.tryAgain,
+        title: l.games_thirtySix_chapterNotClosed,
+        actionLabel: GameText.tryAgain(l),
         onAction: _closeChapter,
       );
     }
 
     // Never waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final partner = GameStrings.partnerLabel(partnerName);
+    final partner = GameText.partnerLabel(l, partnerName);
     final quiet = _close.quiet || _invite.quiet || _left;
     final failure =
-        _invite.failed ? thirtySixStartFailureText(_invite.error!) : null;
+        _invite.failed ? thirtySixStartFailureText(l, _invite.error!) : null;
 
     // Decided from the journey read after the close; none while it is out.
     final next = _journeyRead ? _next : null;
@@ -319,15 +321,15 @@ class _ThirtySixChapterCompletionScreenState
     final VoidCallback? onPrimary;
     switch (next?.kind) {
       case _NextKind.journeyEnd:
-        primaryLabel = 'See your journey';
+        primaryLabel = l.games_thirtySix_seeYourJourney;
         onPrimary = _seeJourney;
       case _NextKind.start:
         final chapter = next!.chapter!;
-        primaryLabel = 'Start Chapter $chapter';
+        primaryLabel = l.games_thirtySix_startChapter(chapter);
         onPrimary = () => _startChapter(journeyId, chapter);
       case _NextKind.inPlay:
         final sessionId = next!.sessionId!;
-        primaryLabel = 'Continue Chapter ${next.chapter}';
+        primaryLabel = l.games_thirtySix_continueChapter(next.chapter!);
         onPrimary = () => _continueChapter(sessionId);
       case null:
         primaryLabel = null;
@@ -336,11 +338,11 @@ class _ThirtySixChapterCompletionScreenState
 
     return GameCompleteScreen(
       theme: thirtySixTheme,
-      headline: thirtySixChapterTitle(widget.chapter),
-      word: 'COMPLETE',
-      names: ['You', partner],
+      headline: thirtySixChapterTitle(l, widget.chapter),
+      word: l.games_thirtySix_completeWord.toUpperCase(),
+      names: [l.games_thirtySix_you, partner],
       onPlayAgain: onPrimary,
-      primaryLabel: primaryLabel ?? GameStrings.playAgain,
+      primaryLabel: primaryLabel ?? GameText.playAgain(l),
       primaryIcon: Icons.arrow_forward_rounded,
       busy: quiet,
       onBackToGames: () => backToGames(context),
@@ -353,21 +355,23 @@ class _ThirtySixChapterCompletionScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'You and $partner showed up for '
-            '${thirtySixChapterName(widget.chapter)}.',
+            l.games_thirtySix_chapterShowedUp(
+              partner,
+              thirtySixChapterName(l, widget.chapter),
+            ),
             textAlign: TextAlign.center,
             style: thirtySixSummaryStyle,
           ),
           if (_reflection != null) ...[
             const SizedBox(height: 24),
             ThirtySixReflectionTile(
-              label: 'One thread in your answers',
+              label: l.games_thirtySix_reflectionThread,
               text: _reflection!,
             ),
           ],
           const SizedBox(height: 20),
           GameSecondaryButton(
-            label: 'View answers',
+            label: l.games_thirtySix_viewAnswers,
             onTap: quiet ? null : _viewAnswers,
           ),
           if (failure != null) ...[

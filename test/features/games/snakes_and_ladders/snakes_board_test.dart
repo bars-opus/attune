@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/snakes_fakes.dart';
+import '../support/en.dart';
 
 /// The board in white tiles: where each square sits, what each layer draws
 /// and what it costs, how a token in motion is drawn, and what a screen
@@ -1762,7 +1763,7 @@ group('the board lands (owner 2026-12-14)', () {
   testWidgets('the board is one node that says what its label says, and '
       'nothing under it', (tester) async {
     final semantics = tester.ensureSemantics();
-    final label = SnakesStrings.boardLabel(34, 51, 'Sam');
+    final label = SnakesStrings.boardLabel(en, 34, 51, 'Sam');
     final host = await _pump(tester, label: label);
 
     final node = find.semantics.byLabel(label);
@@ -1776,7 +1777,7 @@ group('the board lands (owner 2026-12-14)', () {
     );
 
     // A token arriving: the label it is given now.
-    final arrived = SnakesStrings.boardLabel(38, 51, 'Sam');
+    final arrived = SnakesStrings.boardLabel(en, 38, 51, 'Sam');
     host.value = _copy(_board(tester), mine: 38, label: arrived);
     await tester.pump();
     expect(find.semantics.byLabel(arrived), findsOne);
@@ -2099,14 +2100,14 @@ group('the board lands (owner 2026-12-14)', () {
         Center(
           child: Semantics(
             container: true,
-            label: SnakesStrings.tokenYou,
+            label: SnakesStrings.tokenYou(en),
             child: const SnakesTokenMark(mine: true),
           ),
         ),
         prefs: await testPrefs(),
       ),
     );
-    expect(find.semantics.byLabel(SnakesStrings.tokenYou), findsOne);
+    expect(find.semantics.byLabel(SnakesStrings.tokenYou(en)), findsOne);
     semantics.dispose();
   });
 
@@ -2118,7 +2119,7 @@ group('the board lands (owner 2026-12-14)', () {
     );
     await tester.pump();
     expect(tester.getSize(find.byType(SnakesSample)), const Size(168, 168));
-    final node = find.semantics.byLabel(SnakesStrings.sampleLabel);
+    final node = find.semantics.byLabel(SnakesStrings.sampleLabel(en));
     expect(node, findsOne);
     expect(node.evaluate().single.childrenCount, 0);
     expect(

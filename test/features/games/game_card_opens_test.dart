@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/game_test_support.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 GameCardState _finished(String gameType, {String? status}) => GameCardState(
   gameType: gameType,
@@ -98,6 +99,8 @@ void main() {
             designSize: const Size(390, 844),
             builder:
                 (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
                   theme: AppTheme.lightTheme,
                   home: Scaffold(
                     body: Center(
@@ -202,6 +205,8 @@ void main() {
             designSize: const Size(390, 844),
             builder:
                 (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
                   theme: AppTheme.lightTheme,
                   home: Scaffold(
                     body: Center(

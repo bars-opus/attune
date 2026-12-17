@@ -6,8 +6,11 @@ import 'package:attune/features/games/session_games/data/models/session_game_que
 import 'package:attune/features/games/session_games/presentation/screens/session_game_router_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
-Widget wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
+Widget wrap(Widget child) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: child));
 
 void main() {
   test('each session game has a distinct route', () {

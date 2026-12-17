@@ -64,7 +64,7 @@ GameDefinition _comingSoon(
   return GameDefinition(
     gameType: gameType,
     title: gameTypeDisplayName(gameType),
-    collectionLabel: GameStrings.comingSoon,
+    collectionLabel: 'Coming soon',
     tagline: tagline,
     theme: const GameTheme(primary: GameColors.comingSoon),
     icon: gameGlyphFor(gameType),

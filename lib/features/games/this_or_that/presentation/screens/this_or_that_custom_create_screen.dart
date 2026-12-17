@@ -1,6 +1,8 @@
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_custom_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,12 +26,12 @@ class _ThisOrThatCustomCreateScreenState
   bool _isPrivate = true;
   bool _isSubmitting = false;
 
-  static const _tones = <(String, String, IconData)>[
-    ('connecting', 'Connecting', Icons.people_alt_rounded),
-    ('romantic', 'Romantic', Icons.favorite_rounded),
-    ('playful', 'Playful', Icons.celebration_rounded),
-    ('spicy', 'Spicy', Icons.local_fire_department_rounded),
-    ('intimate', 'Intimate', Icons.nights_stay_rounded),
+  static const _tones = <(String, IconData)>[
+    ('connecting', Icons.people_alt_rounded),
+    ('romantic', Icons.favorite_rounded),
+    ('playful', Icons.celebration_rounded),
+    ('spicy', Icons.local_fire_department_rounded),
+    ('intimate', Icons.nights_stay_rounded),
   ];
 
   static const _emojis = <String>[
@@ -127,8 +129,10 @@ class _ThisOrThatCustomCreateScreenState
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your question could not be saved. Try again.'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_questionNotSaved,
+          ),
         ),
       );
     } finally {
@@ -156,7 +160,7 @@ class _ThisOrThatCustomCreateScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Give this choice a face',
+                      AppLocalizations.of(sheetContext)!.games_thisOrThat_giveFace,
                       style: Theme.of(
                         sheetContext,
                       ).textTheme.titleLarge?.copyWith(
@@ -210,12 +214,13 @@ class _ThisOrThatCustomCreateScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     return ThisOrThatGameScaffold(
-      title: 'Write a question',
+      title: l.games_thisOrThat_writeQuestion,
       scrollable: true,
       bottom: ThisOrThatPrimaryAction(
-        label: 'Add to my deck',
+        label: l.games_thisOrThat_addToDeck,
         icon: Icons.add_rounded,
         loading: _isSubmitting,
         onPressed: _isValid ? _save : null,
@@ -225,7 +230,7 @@ class _ThisOrThatCustomCreateScreenState
         children: [
           Center(
             child: ThisOrThatStageLabel(
-              text: 'Make it yours',
+              text: l.games_thisOrThat_makeItYours,
               icon: Icons.edit_note_rounded,
               // On the game's orange, where the accent cannot be read.
               color: palette.ink,
@@ -233,7 +238,7 @@ class _ThisOrThatCustomCreateScreenState
           ),
           const SizedBox(height: 16),
           Text(
-            'What should you both choose between?',
+            l.games_thisOrThat_chooseBetween,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: palette.ink,
@@ -244,7 +249,7 @@ class _ThisOrThatCustomCreateScreenState
           ),
           const SizedBox(height: 8),
           Text(
-            'Keep it clear, specific, and fun to reveal together.',
+            l.games_thisOrThat_keepItClear,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               // On the game's orange, where muted ink cannot be read.
@@ -261,31 +266,31 @@ class _ThisOrThatCustomCreateScreenState
             children: [
               Expanded(
                 child: _ChoiceDraft(
-                  side: 'THIS',
+                  side: l.games_thisOrThat_sideThis.toUpperCase(),
                   controller: _optionAController,
                   emoji: _emojiA,
                   color: palette.thisColor,
                   surface: palette.thisSurface,
-                  hint: 'Stay home',
+                  hint: l.games_thisOrThat_hintThis,
                   onEmoji: () => _pickEmoji(true),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: _ChoiceDraft(
-                  side: 'THAT',
+                  side: l.games_thisOrThat_sideThat.toUpperCase(),
                   controller: _optionBController,
                   emoji: _emojiB,
                   color: palette.thatColor,
                   surface: palette.thatSurface,
-                  hint: 'Head outside',
+                  hint: l.games_thisOrThat_hintThat,
                   onEmoji: () => _pickEmoji(false),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 20),
-          _SectionLabel(text: 'MOOD', color: palette.mutedInk),
+          _SectionLabel(text: l.games_thisOrThat_sectionMood.toUpperCase(), color: palette.mutedInk),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -293,8 +298,8 @@ class _ThisOrThatCustomCreateScreenState
             children: [
               for (final tone in _tones)
                 ChoiceChip(
-                  avatar: Icon(tone.$3, size: 17),
-                  label: Text(tone.$2),
+                  avatar: Icon(tone.$2, size: 17),
+                  label: Text(thisOrThatToneName(l, tone.$1)),
                   selected: _tone == tone.$1,
                   onSelected: (_) => setState(() => _tone = tone.$1),
                 ),
@@ -318,6 +323,7 @@ class _QuestionDraft extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
@@ -329,7 +335,7 @@ class _QuestionDraft extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SectionLabel(text: 'QUESTION', color: palette.mutedInk),
+          _SectionLabel(text: l.games_thisOrThat_sectionQuestion.toUpperCase(), color: palette.mutedInk),
           TextField(
             controller: controller,
             maxLength: 100,
@@ -341,10 +347,10 @@ class _QuestionDraft extends StatelessWidget {
               height: 1.25,
               letterSpacing: 0,
             ),
-            decoration: const InputDecoration(
-              hintText: 'Perfect Sunday: stay home or head outside?',
+            decoration: InputDecoration(
+              hintText: l.games_thisOrThat_hintQuestion,
               border: InputBorder.none,
-              contentPadding: EdgeInsets.only(top: 8),
+              contentPadding: const EdgeInsets.only(top: 8),
             ),
           ),
         ],
@@ -388,7 +394,7 @@ class _ChoiceDraft extends StatelessWidget {
             children: [
               Expanded(child: _SectionLabel(text: side, color: color)),
               IconButton.outlined(
-                tooltip: 'Choose an emoji',
+                tooltip: AppLocalizations.of(context)!.games_thisOrThat_chooseEmoji,
                 visualDensity: VisualDensity.compact,
                 onPressed: onEmoji,
                 icon: Text(emoji ?? '+', style: const TextStyle(fontSize: 18)),
@@ -428,6 +434,7 @@ class _PrivacyTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
@@ -450,7 +457,9 @@ class _PrivacyTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isPrivate ? 'Only me' : 'Share with my partner',
+                  isPrivate
+                      ? l.games_thisOrThat_onlyMe
+                      : l.games_thisOrThat_shareWithPartner,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.w800,
@@ -459,8 +468,8 @@ class _PrivacyTile extends StatelessWidget {
                 ),
                 Text(
                   isPrivate
-                      ? 'You can still use it when choosing a card.'
-                      : 'It appears in both of your question decks.',
+                      ? l.games_thisOrThat_onlyMeHint
+                      : l.games_thisOrThat_sharedHint,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: palette.mutedInk,
                     letterSpacing: 0,

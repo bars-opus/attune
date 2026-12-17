@@ -1,3 +1,4 @@
+import '../support/en.dart';
 import 'dart:async';
 
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -989,9 +990,9 @@ void main() {
         ('Ama', 'Ama', 'Ama'),
         ('Kwame Mensah', 'Kwame Mensah', 'Kwame Mensah'),
       ]) {
-        expect(thisOrThatPartnerLabel(name), mid, reason: '$name');
+        expect(thisOrThatPartnerLabel(en, name), mid, reason: '$name');
         expect(
-          thisOrThatPartnerLabel(name, sentenceStart: true),
+          thisOrThatPartnerLabel(en, name, sentenceStart: true),
           start,
           reason: '$name',
         );

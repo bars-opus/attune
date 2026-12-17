@@ -4,6 +4,7 @@ import 'package:attune/features/games/chess/domain/chess_strings.dart';
 import 'package:attune/features/games/chess/engine/chess_explain.dart';
 import 'package:attune/features/games/chess/engine/chess_types.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../support/en.dart';
 
 /// The kinds of piece each refusal can be given for: chessWhyNot's cases.
 const Map<ChessRefusal, Set<ChessKind>> _kindsFor = {
@@ -61,7 +62,7 @@ void main() {
       for (final entry in _kindsFor.entries) {
         for (final kind in entry.value) {
           _expectSentence(
-            ChessStrings.refusal(entry.key, kind),
+            ChessStrings.refusal(en, entry.key, kind),
             reason: '${entry.key} for a $kind',
           );
         }
@@ -73,7 +74,7 @@ void main() {
     expect(
       {
         for (final kind in ChessKind.values)
-          kind: ChessStrings.refusal(ChessRefusal.shape, kind),
+          kind: ChessStrings.refusal(en, ChessRefusal.shape, kind),
       },
       {
         ChessKind.pawn:
@@ -97,29 +98,29 @@ void main() {
 
   test('the other refusals, word for word', () {
     String why(ChessRefusal reason) =>
-        ChessStrings.refusal(reason, ChessKind.king);
+        ChessStrings.refusal(en, reason, ChessKind.king);
     expect(
-      ChessStrings.refusal(ChessRefusal.blocked, ChessKind.rook),
+      ChessStrings.refusal(en, ChessRefusal.blocked, ChessKind.rook),
       'Another piece is in the way, and only a knight can jump over pieces.',
     );
     expect(
-      ChessStrings.refusal(ChessRefusal.pawnStraightCapture, ChessKind.pawn),
+      ChessStrings.refusal(en, ChessRefusal.pawnStraightCapture, ChessKind.pawn),
       'A pawn cannot move straight onto another piece. It captures one '
       'square diagonally.',
     );
     expect(
-      ChessStrings.refusal(
+      ChessStrings.refusal(en, 
         ChessRefusal.pawnDiagonalNeedsCapture,
         ChessKind.pawn,
       ),
       'A pawn moves diagonally only when it captures a piece there.',
     );
     expect(
-      ChessStrings.refusal(ChessRefusal.pawnDoubleStep, ChessKind.pawn),
+      ChessStrings.refusal(en, ChessRefusal.pawnDoubleStep, ChessKind.pawn),
       'A pawn can move two squares only on its first move.',
     );
     expect(
-      ChessStrings.refusal(ChessRefusal.leavesKingInCheck, ChessKind.rook),
+      ChessStrings.refusal(en, ChessRefusal.leavesKingInCheck, ChessKind.rook),
       'That would leave your king in check.',
     );
     expect(
@@ -127,7 +128,7 @@ void main() {
       'Your king cannot move onto a square that is attacked.',
     );
     expect(
-      ChessStrings.refusal(ChessRefusal.mustAnswerCheck, ChessKind.knight),
+      ChessStrings.refusal(en, ChessRefusal.mustAnswerCheck, ChessKind.knight),
       'You are in check, so your move has to get your king out of it.',
     );
     expect(
@@ -154,26 +155,26 @@ void main() {
     'nowhere to go, the partner\'s piece, and the setting, word for word',
     () {
       expect(
-        ChessStrings.nowhereToGo(ChessKind.knight, inCheck: false),
+        ChessStrings.nowhereToGo(en, ChessKind.knight, inCheck: false),
         'This knight has nowhere to go right now.',
       );
       expect(
-        ChessStrings.nowhereToGo(ChessKind.knight, inCheck: true),
+        ChessStrings.nowhereToGo(en, ChessKind.knight, inCheck: true),
         'This knight cannot get your king out of check.',
       );
-      expect(ChessStrings.partnersPiece('Ama'), "That piece is Ama's.");
-      expect(ChessStrings.partnersPiece(null), "That piece is your partner's.");
-      expect(ChessStrings.partnersPiece('  '), "That piece is your partner's.");
-      expect(ChessStrings.showMoves, 'Show where pieces can go');
+      expect(ChessStrings.partnersPiece(en, 'Ama'), "That piece is Ama's.");
+      expect(ChessStrings.partnersPiece(en, null), "That piece is your partner's.");
+      expect(ChessStrings.partnersPiece(en, '  '), "That piece is your partner's.");
+      expect(ChessStrings.showMoves(en), 'Show where pieces can go');
       expect(
-        ChessStrings.showMovesBody,
+        ChessStrings.showMovesBody(en),
         'When you touch one of your pieces, the board marks every square it '
         'can move to.',
       );
-      expect(ChessStrings.piecesTitle, 'How the pieces move');
+      expect(ChessStrings.piecesTitle(en), 'How the pieces move');
       for (final kind in ChessKind.values) {
         for (final check in [true, false]) {
-          _expectSentence(ChessStrings.nowhereToGo(kind, inCheck: check));
+          _expectSentence(ChessStrings.nowhereToGo(en, kind, inCheck: check));
         }
       }
     },
@@ -181,30 +182,30 @@ void main() {
 
   test('the tutorial, word for word', () {
     expect(
-      ChessStrings.coachSide(ChessSide.white, 'Ama'),
+      ChessStrings.coachSide(en, ChessSide.white, 'Ama'),
       'This is the board from your side. You play White, so you move first.',
     );
     expect(
-      ChessStrings.coachSide(ChessSide.black, 'Ama'),
+      ChessStrings.coachSide(en, ChessSide.black, 'Ama'),
       'This is the board from your side. You play Black, so Ama moves first.',
     );
     expect(
-      ChessStrings.coachSide(ChessSide.black, null),
+      ChessStrings.coachSide(en, ChessSide.black, null),
       'This is the board from your side. You play Black, so your partner '
       'moves first.',
     );
     expect(
-      ChessStrings.coachTouch,
+      ChessStrings.coachTouch(en),
       'Touch one of your pieces to see where it can go. A dot is a free '
       'square, and a ring is a piece you can take.',
     );
     expect(
-      ChessStrings.coachWhy,
+      ChessStrings.coachWhy(en),
       'Touch a marked square to move there. If a move is not allowed, the '
       'game tells you why.',
     );
     expect(
-      ChessStrings.coachHelp,
+      ChessStrings.coachHelp(en),
       'This button shows how each piece moves, whenever you want it.',
     );
   });
@@ -212,14 +213,14 @@ void main() {
   test('End game\'s question is one plain sentence, true before two '
       'half-moves (final review M14)', () {
     expect(
-      ChessStrings.endGameBody,
+      ChessStrings.endGameBody(en),
       'You have not both made a move yet, so this game will end with no '
       'result.',
     );
   });
 
   test('the pieces sheet\'s entries, word for word', () {
-    expect(ChessStrings.piecesEntries, [
+    expect(ChessStrings.piecesEntries(en), [
       (
         title: 'Check',
         body: 'Your king is attacked. Your next move has to end the attack.',

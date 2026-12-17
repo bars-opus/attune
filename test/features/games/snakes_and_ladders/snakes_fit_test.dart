@@ -26,6 +26,7 @@ import '../platform/support/ink_where_it_sits.dart';
 import '../platform/support/shell_screen.dart';
 import 'support/shell_screens.dart';
 import 'support/snakes_fakes.dart';
+import '../support/en.dart';
 
 /// Every Snakes and Ladders screen a player can reach, through the real
 /// router: the list of them, derived; the fit of the screens a small phone
@@ -101,13 +102,13 @@ void main() {
 
     /// What each step's screen says, word for word.
     final stepSays = <SnakesStepKind, String>{
-      SnakesStepKind.notFound: SnakesStrings.notFoundTitle,
-      SnakesStepKind.invitationSent: SnakesStrings.sentTitle('Ama'),
-      SnakesStepKind.invitation: SnakesStrings.invitationTitle('Ama'),
-      SnakesStepKind.endedUnplayed: SnakesStrings.endedUnplayedTitle,
-      SnakesStepKind.ended: SnakesStrings.endedTitle,
-      SnakesStepKind.play: SnakesStrings.yourRoll,
-      SnakesStepKind.result: SnakesStrings.headlineMine,
+      SnakesStepKind.notFound: SnakesStrings.notFoundTitle(en),
+      SnakesStepKind.invitationSent: SnakesStrings.sentTitle(en, 'Ama'),
+      SnakesStepKind.invitation: SnakesStrings.invitationTitle(en, 'Ama'),
+      SnakesStepKind.endedUnplayed: SnakesStrings.endedUnplayedTitle(en),
+      SnakesStepKind.ended: SnakesStrings.endedTitle(en),
+      SnakesStepKind.play: SnakesStrings.yourRoll(en),
+      SnakesStepKind.result: SnakesStrings.headlineMine(en),
     };
 
     test('every step of a game names a screen in it', () {
@@ -135,8 +136,7 @@ void main() {
         expect(on.kind, kind);
         expect(on.reading, isNotNull);
         final drawn =
-            snakesStepScreen(
-              kind,
+            snakesStepScreen(l: en, kind,
               on.reading!,
               partnerNameSettled: true,
               onBack: () {},
@@ -175,14 +175,14 @@ void main() {
   });
 
   group('what a small phone strains fits it, its controls in reach', () {
-    final join = primary(SnakesStrings.join);
-    final notNow = secondary(SnakesStrings.notNow);
-    final cancel = secondary(SnakesStrings.cancelInvitation);
+    final join = primary(SnakesStrings.join(en));
+    final notNow = secondary(SnakesStrings.notNow(en));
+    final cancel = secondary(SnakesStrings.cancelInvitation(en));
     final playAgain = primary(GameStrings.playAgain);
     final backToGames = secondary(GameStrings.backToGames);
     final backPrimary = primary(GameStrings.backToGames);
-    final longest = SnakesStrings.movedBouncedSlid(
-      SnakesStrings.who(longName),
+    final longest = SnakesStrings.movedBouncedSlid(en, 
+      SnakesStrings.who(en, longName),
       6,
       75,
     );
@@ -206,7 +206,7 @@ void main() {
     >{
       'invitation_join_failed': (
         screen: invitations['invitation_join_failed']!,
-        pinned: [find.text(SnakesStrings.joinFailed), join, notNow],
+        pinned: [find.text(SnakesStrings.joinFailed(en)), join, notNow],
         lead: find.byKey(const ValueKey('game-invite-status')),
         isBoard: false,
         names: true,
@@ -233,9 +233,9 @@ void main() {
         screen: boards['play_no_rolls']!,
         pinned: [
           die(),
-          find.text(SnakesStrings.readoutYou(0)),
-          find.text(SnakesStrings.noRollsYet),
-          find.text(SnakesStrings.yourRoll),
+          find.text(SnakesStrings.readoutYou(en, 0)),
+          find.text(SnakesStrings.noRollsYet(en)),
+          find.text(SnakesStrings.yourRoll(en)),
         ],
         lead: board(),
         isBoard: true,
@@ -245,9 +245,9 @@ void main() {
         screen: boards['play_from_94']!,
         pinned: [
           die(),
-          find.text(SnakesStrings.readoutYou(94)),
-          find.text(SnakesStrings.noRollsYet),
-          find.text(SnakesStrings.yourRollExact(6)),
+          find.text(SnakesStrings.readoutYou(en, 94)),
+          find.text(SnakesStrings.noRollsYet(en)),
+          find.text(SnakesStrings.yourRollExact(en, 6)),
         ],
         lead: board(),
         isBoard: true,
@@ -257,9 +257,9 @@ void main() {
         screen: boards['play_longest']!,
         pinned: [
           die(),
-          find.text(SnakesStrings.readoutYou(40)),
+          find.text(SnakesStrings.readoutYou(en, 40)),
           find.text(longest),
-          find.text(SnakesStrings.yourRoll),
+          find.text(SnakesStrings.yourRoll(en)),
         ],
         lead: board(),
         isBoard: true,
@@ -269,8 +269,8 @@ void main() {
         screen: boards['play_roll_failed']!,
         pinned: [
           die(),
-          find.text(SnakesStrings.readoutYou(3)),
-          find.text(SnakesStrings.rollFailed),
+          find.text(SnakesStrings.readoutYou(en, 3)),
+          find.text(SnakesStrings.rollFailed(en)),
         ],
         lead: board(),
         isBoard: true,
@@ -286,14 +286,14 @@ void main() {
       'result_mine': (
         screen: results['result_mine']!,
         pinned: [playAgain, backToGames],
-        lead: find.text(SnakesStrings.headlineMine),
+        lead: find.text(SnakesStrings.headlineMine(en)),
         isBoard: false,
         names: false,
       ),
       'result_theirs': (
         screen: results['result_theirs']!,
         pinned: [playAgain, backToGames],
-        lead: find.text(SnakesStrings.headlineTheirs(longName)),
+        lead: find.text(SnakesStrings.headlineTheirs(en, longName)),
         isBoard: false,
         names: true,
       ),
@@ -392,7 +392,7 @@ void main() {
                 ),
               )) {
                 final text = paragraph.text.toPlainText();
-                if (text == SnakesStrings.readoutPartnerName(longName)) {
+                if (text == SnakesStrings.readoutPartnerName(en, longName)) {
                   continue;
                 }
                 // Words only: an icon is a glyph, not something to read.
@@ -416,7 +416,7 @@ void main() {
               }
               if (name == 'play_tutorial') {
                 final coach = tester.getRect(
-                  find.text(SnakesStrings.coach.first),
+                  find.text(SnakesStrings.coach(en).first),
                 );
                 expect(screen.contains(coach.topLeft), isTrue);
                 expect(screen.inflate(0.5).contains(coach.bottomRight), isTrue);
@@ -505,11 +505,11 @@ void main() {
 
           // On the start: one line, "You: start" whole, the name cut and
           // ": start" whole.
-          final you = find.text(SnakesStrings.readoutYou(0));
+          final you = find.text(SnakesStrings.readoutYou(en, 0));
           final theirName = find.text(
-            SnakesStrings.readoutPartnerName(longName),
+            SnakesStrings.readoutPartnerName(en, longName),
           );
-          final theirSquare = find.text(SnakesStrings.readoutPartnerSquare(0));
+          final theirSquare = find.text(SnakesStrings.readoutPartnerSquare(en, 0));
           for (final finder in [you, theirName, theirSquare]) {
             expect(finder, findsOneWidget);
           }
@@ -568,20 +568,20 @@ void main() {
         );
         expect(tester.takeException(), isNull);
         expectDialogReadable(tester, [
-          SnakesStrings.leaveTitle,
-          SnakesStrings.leaveBody(longName),
-          SnakesStrings.keepPlaying,
-          SnakesStrings.endGame,
+          SnakesStrings.leaveTitle(en),
+          SnakesStrings.leaveBody(en, longName),
+          SnakesStrings.keepPlaying(en),
+          SnakesStrings.endGame(en),
         ]);
         final dialog = tester.getRect(find.byType(Dialog));
         final screen = Offset.zero & surface;
         expect(screen.contains(dialog.topLeft), isTrue, reason: '$dialog');
         expect(screen.inflate(0.5).contains(dialog.bottomRight), isTrue);
         for (final text in [
-          SnakesStrings.leaveTitle,
-          SnakesStrings.leaveBody(longName),
-          SnakesStrings.keepPlaying,
-          SnakesStrings.endGame,
+          SnakesStrings.leaveTitle(en),
+          SnakesStrings.leaveBody(en, longName),
+          SnakesStrings.keepPlaying(en),
+          SnakesStrings.endGame(en),
         ]) {
           final words = tester.getRect(find.text(text));
           expect(dialog.inflate(0.5).contains(words.topLeft), isTrue);
@@ -686,13 +686,13 @@ void main() {
             contains('Snakes and Ladders'),
           );
           final texts = ink.map((piece) => piece.text).toList();
-          expect(texts, contains(SnakesStrings.readoutYou(3)));
-          expect(texts, contains(SnakesStrings.readoutPartnerName('Ama')));
+          expect(texts, contains(SnakesStrings.readoutYou(en, 3)));
+          expect(texts, contains(SnakesStrings.readoutPartnerName(en, 'Ama')));
           expect(
             texts,
-            contains(SnakesStrings.movedTo(SnakesStrings.who('Ama'), 5, 5)),
+            contains(SnakesStrings.movedTo(en, SnakesStrings.who(en, 'Ama'), 5, 5)),
           );
-          expect(texts, contains(SnakesStrings.yourRoll));
+          expect(texts, contains(SnakesStrings.yourRoll(en)));
         }
         // The loop's control is the ink above being non-empty (and, on the
         // board, the pieces named): what is judged was found on screen.
@@ -702,10 +702,10 @@ void main() {
         // What is open over the screen, in the game's dark theme.
         if (name == 'leave_dialog') {
           expectDialogReadable(tester, [
-            SnakesStrings.leaveTitle,
-            SnakesStrings.leaveBody('Ama'),
-            SnakesStrings.keepPlaying,
-            SnakesStrings.endGame,
+            SnakesStrings.leaveTitle(en),
+            SnakesStrings.leaveBody(en, 'Ama'),
+            SnakesStrings.keepPlaying(en),
+            SnakesStrings.endGame(en),
           ]);
         }
         if (name.startsWith('past_games')) {
@@ -893,7 +893,7 @@ void main() {
           then: (tester, gateway, live) async {
             // The control: their roll is not said yet.
             expect(
-              find.text(SnakesStrings.movedTo(SnakesStrings.who('Ama'), 3, 3)),
+              find.text(SnakesStrings.movedTo(en, SnakesStrings.who(en, 'Ama'), 3, 3)),
               findsNothing,
             );
             gateway.game = gateway.game!.rolled(snakesPartner, 3, gateway.now);
@@ -910,7 +910,7 @@ void main() {
         reduceMotion: true,
       );
       expect(
-        find.text(SnakesStrings.movedTo(SnakesStrings.who('Ama'), 3, 3)),
+        find.text(SnakesStrings.movedTo(en, SnakesStrings.who(en, 'Ama'), 3, 3)),
         findsOneWidget,
       );
       expect(snakesMoving(tester), isNull);
@@ -998,7 +998,7 @@ void _expectSheetReadable(WidgetTester tester) {
   expect(sheet, findsOneWidget);
   final title = find.descendant(
     of: sheet,
-    matching: find.text(SnakesStrings.pastGames),
+    matching: find.text(SnakesStrings.pastGames(en)),
   );
   expect(Theme.of(tester.element(title)).brightness, Brightness.dark);
   final surface =
@@ -1010,7 +1010,7 @@ void _expectSheetReadable(WidgetTester tester) {
           .color!;
   expect(surface, GameTheme.ground);
   final ink = inkOnGround(tester, of: sheet);
-  expect(ink.map((piece) => piece.text), contains(SnakesStrings.pastGames));
+  expect(ink.map((piece) => piece.text), contains(SnakesStrings.pastGames(en)));
   expect([
     for (final piece in ink)
       if (piece.contrast < 4.5) piece.text,

@@ -6,6 +6,8 @@ import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
+import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Every Word Hunt screen's frame: the shell, in green. The gear opens the
@@ -17,7 +19,7 @@ class WordHuntScaffold extends StatelessWidget {
   const WordHuntScaffold({
     super.key,
     required this.child,
-    this.title = 'Word Hunt',
+    this.title,
     this.subtitle,
     this.onBack,
     this.onHowToPlay,
@@ -30,7 +32,7 @@ class WordHuntScaffold extends StatelessWidget {
   final Widget child;
 
   /// The header's bold line.
-  final String title;
+  final String? title;
 
   /// The header's small line, over [title].
   final String? subtitle;
@@ -50,7 +52,7 @@ class WordHuntScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return GameScaffold(
       theme: wordHuntTheme,
-      title: title,
+      title: title ?? WordHuntStrings.title(AppLocalizations.of(context)!),
       subtitle: subtitle,
       onBack: onBack,
       // The rules sheet only when the sheet has outlived this screen: during

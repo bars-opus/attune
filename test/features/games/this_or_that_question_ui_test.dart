@@ -28,6 +28,7 @@ import 'package:attune/features/games/presentation/providers/game_session_live_p
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _MockRepository extends Mock implements ThisOrThatRepository {}
 
@@ -100,6 +101,8 @@ Widget _wrap({
       hapticsProvider.overrideWithValue(haptics ?? FakeHaptics()),
     ],
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode:
@@ -555,6 +558,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
           home: const SessionDetailScreen(sessionId: 'session-1'),
         ),
@@ -590,6 +595,8 @@ void main() {
           completedSessionsProvider.overrideWith((_) => history.future),
         ],
         child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
           home: const SessionHistoryScreen(),
         ),
@@ -726,6 +733,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             home: const ThisOrThatSessionRouterScreen(
               sessionId: 'session-final',

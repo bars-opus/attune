@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _me = '11111111-1111-1111-1111-111111111111';
 const _them = '22222222-2222-2222-2222-222222222222';
@@ -93,7 +94,9 @@ void main() {
       sessionGameRepositoryProvider.overrideWithValue(repository),
       gameInviteGatewayProvider.overrideWithValue(gateway),
     ],
-    child: const MaterialApp(home: SessionGameFlowScaffold(gameType: 'mirror')),
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: SessionGameFlowScaffold(gameType: 'mirror')),
   );
 
   testWidgets('your own unanswered invitation says so and does not start', (

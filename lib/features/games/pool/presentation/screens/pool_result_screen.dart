@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -63,10 +64,14 @@ class PoolResultScreen extends ConsumerStatefulWidget {
 
 /// The headline of [reading], for its viewer: who won and how, or, for a
 /// game that ended without a result, that it ended.
-String poolResultHeadline(PoolReading reading, {String? partnerName}) {
+String poolResultHeadline(
+  AppLocalizations l,
+  PoolReading reading, {
+  String? partnerName,
+}) {
   final session = reading.session!;
-  if (!session.isFinished) return PoolStrings.endedTitle;
-  return PoolStrings.resultSaid(
+  if (!session.isFinished) return PoolStrings.endedTitle(l);
+  return PoolStrings.resultSaid(l, 
     session.resultReason,
     won: session.winnerId != null && session.winnerId == reading.viewerId,
     name: partnerName,
@@ -84,6 +89,8 @@ String _lastWordsTogether(String text) {
 
 class _PoolResultScreenState extends ConsumerState<PoolResultScreen>
     with GameWriteGates<PoolResultScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Play again. The screen leaves once it worked: it never opens again.
   late final GameWriteGate _again = writeGate(rereading: () => true);
 
@@ -99,7 +106,7 @@ class _PoolResultScreenState extends ConsumerState<PoolResultScreen>
       if (!mounted) return;
       unawaited(
         SemanticsService.announce(
-          poolResultHeadline(widget.reading, partnerName: widget.partnerName),
+          poolResultHeadline(l, widget.reading, partnerName: widget.partnerName),
           Directionality.of(context),
         ),
       );
@@ -146,13 +153,13 @@ class _PoolResultScreenState extends ConsumerState<PoolResultScreen>
     _announceOnce();
     final reading = widget.reading;
     final session = reading.session!;
-    final failure = _again.failed ? poolStartFailureText(_again.error!) : null;
+    final failure = _again.failed ? poolStartFailureText(l, _again.error!) : null;
     return GameCompleteScreen(
       theme: PoolLook.theme,
       headline: _lastWordsTogether(
-        poolResultHeadline(reading, partnerName: widget.partnerName),
+        poolResultHeadline(l, reading, partnerName: widget.partnerName),
       ),
-      word: PoolStrings.resultWord(
+      word: PoolStrings.resultWord(l, 
         session.isFinished ? session.resultReason : null,
       ),
       names: const [],
@@ -193,6 +200,8 @@ class _Summary extends StatefulWidget {
 }
 
 class _SummaryState extends State<_Summary> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// The table is no wider than this, and no taller than [_tableMaxHeight].
   static const double _tableMaxWidth = 280;
   static const double _tableMaxHeight = 360;
@@ -224,8 +233,8 @@ class _SummaryState extends State<_Summary> {
     final failure = widget.failure;
     final line =
         session.isFinished
-            ? PoolStrings.shotsPlayed(session.shotNo)
-            : PoolStrings.endedBody(
+            ? PoolStrings.shotsPlayed(l, session.shotNo)
+            : PoolStrings.endedBody(l, 
               session.shotNo,
               widget.partnerName,
               lapsed: session.abandonReason == 'inactivity',

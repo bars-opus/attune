@@ -24,6 +24,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/snakes_fakes.dart';
 import 'support/snakes_host.dart';
+import '../support/en.dart';
 
 /// Every event the screen fires, by name, in order.
 class _RecordingFeedback extends GameFeedback {
@@ -189,7 +190,7 @@ void main() {
   Finder partnerAt(String? name, int square) => find.byWidgetPredicate(
     (widget) =>
         widget is Semantics &&
-        widget.properties.label == SnakesStrings.readoutPartner(name, square),
+        widget.properties.label == SnakesStrings.readoutPartner(en, name, square),
   );
   SnakesDieTile dieTile(WidgetTester tester) =>
       tester.widget<SnakesDieTile>(die());
@@ -322,7 +323,7 @@ void main() {
       expect(find.text('You: 3'), findsOneWidget);
       expect(partnerAt('Ama', 5), findsOneWidget);
       expect(find.text(sentence(5, 5, who: 'Ama')), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
       expect(dieTile(tester).onRoll, isNotNull);
       // My own last roll is the die's face.
@@ -331,7 +332,7 @@ void main() {
       // Each mark and its words are one node, the mark's name read first.
       expect(
         tester.getSemantics(find.text('You: 3')).label,
-        '${SnakesStrings.tokenYou}\nYou: 3',
+        '${SnakesStrings.tokenYou(en)}\nYou: 3',
       );
     });
 
@@ -340,11 +341,11 @@ void main() {
     ) async {
       await pumpGame(tester, game: theirTurn);
 
-      expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
-      expect(SnakesStrings.partnersRoll('Ama'), 'Ama\'s roll');
+      expect(find.text(SnakesStrings.partnersRoll(en, 'Ama')), findsOneWidget);
+      expect(SnakesStrings.partnersRoll(en, 'Ama'), 'Ama\'s roll');
       expect(die(), findsNothing);
       expect(find.byType(GameWaitingMark), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsNothing);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsNothing);
 
       // The control: on my roll the die is found.
       partnerRolls(1);
@@ -358,10 +359,10 @@ void main() {
     testWidgets('before any roll: Nobody has rolled yet', (tester) async {
       await pumpGame(tester, game: fresh);
 
-      expect(find.text(SnakesStrings.noRollsYet), findsOneWidget);
+      expect(find.text(SnakesStrings.noRollsYet(en)), findsOneWidget);
       expect(find.text('You: start'), findsOneWidget);
       expect(partnerAt('Ama', 0), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(dieTile(tester).face, 1);
     });
 
@@ -371,7 +372,7 @@ void main() {
         game: const SnakesFacts(positionA: 40, positionB: 97, currentRound: 9),
       );
       expect(find.text('Your roll. Exactly 3 reaches 100.'), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsNothing);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsNothing);
 
       await tester.pumpWidget(const SizedBox());
       live = ControlledLive();
@@ -379,7 +380,7 @@ void main() {
         tester,
         game: const SnakesFacts(positionA: 40, positionB: 93, currentRound: 9),
       );
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(find.textContaining('Exactly'), findsNothing);
     });
 
@@ -434,7 +435,7 @@ void main() {
           greaterThanOrEqualTo(dieRect.bottom),
         );
         expect(
-          tester.getRect(find.text(SnakesStrings.yourRoll)).top,
+          tester.getRect(find.text(SnakesStrings.yourRoll(en))).top,
           greaterThan(dieRect.bottom),
         );
         // The die pulled right down, and the finger that pulled it, are
@@ -549,8 +550,8 @@ void main() {
     });
 
     testWidgets('the tutorial says to pull', (tester) async {
-      expect(SnakesStrings.coach.first, contains('Pull the die down'));
-      expect(SnakesStrings.rollFailed, contains('Pull the die'));
+      expect(SnakesStrings.coach(en).first, contains('Pull the die down'));
+      expect(SnakesStrings.rollFailed(en), contains('Pull the die'));
     });
   });
 
@@ -583,7 +584,7 @@ void main() {
       expect(moving(tester), isNull);
       expect(boardOf(tester).mine, 3);
       expect(find.text(sentence(3, 3)), findsOneWidget);
-      expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.partnersRoll(en, 'Ama')), findsOneWidget);
       expect(find.byType(GameWaitingMark), findsOneWidget);
       expect(die(), findsNothing);
       expect(gateway.count('getState'), 1, reason: 'unchanged by the reply');
@@ -618,7 +619,7 @@ void main() {
       }
 
       record();
-      expect(announced, [SnakesStrings.rolling], reason: 'no sentence yet');
+      expect(announced, [SnakesStrings.rolling(en)], reason: 'no sentence yet');
       announced.clear();
       // 600 ms from the tap, on the provider's clock: the die lands.
       await tester.pump(const Duration(milliseconds: 450));
@@ -675,9 +676,9 @@ void main() {
       await tapDie(tester);
       await tester.pumpAndSettle();
 
-      expect(find.text(SnakesStrings.rollFailed), findsOneWidget);
+      expect(find.text(SnakesStrings.rollFailed(en)), findsOneWidget);
       expect(find.text('server sentence for SERVER_ERROR'), findsNothing);
-      final line = tester.getRect(find.text(SnakesStrings.rollFailed));
+      final line = tester.getRect(find.text(SnakesStrings.rollFailed(en)));
       expect(line.top, greaterThan(tester.getRect(find.text('You: 3')).bottom));
       // The die is right under the board now; what is said is under it.
       expect(line.top, greaterThan(tester.getRect(die()).bottom));
@@ -688,7 +689,7 @@ void main() {
       gateway.dice.add(3);
       await tapDie(tester);
       // Cleared as the next roll is sent.
-      expect(find.text(SnakesStrings.rollFailed), findsNothing);
+      expect(find.text(SnakesStrings.rollFailed(en)), findsNothing);
       await tester.pumpAndSettle();
       expect(gateway.count('rollDie'), 2);
       expect([for (final call in gateway.log) call.round].whereType<int>(), [
@@ -720,9 +721,9 @@ void main() {
       );
       expect(
         tester.getSemantics(die()),
-        containsSemantics(label: SnakesStrings.rolling, isLiveRegion: true),
+        containsSemantics(label: SnakesStrings.rolling(en), isLiveRegion: true),
       );
-      expect(find.text(SnakesStrings.yourRoll), findsNothing);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsNothing);
       await tester.tap(die());
       await tester.pump();
       expect(gateway.count('rollDie'), 1);
@@ -759,8 +760,8 @@ void main() {
       expect(dieTile(tester).onRoll, isNull);
       expect(count('roll'), 0);
       expect(boardOf(tester).mine, 0);
-      expect(find.text(SnakesStrings.yourRoll), findsNothing);
-      expect(find.text(SnakesStrings.rollFailed), findsNothing);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsNothing);
+      expect(find.text(SnakesStrings.rollFailed(en)), findsNothing);
 
       reread.complete();
       await tester.pump();
@@ -811,15 +812,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(gateway.count('getState'), 2, reason: 'read again');
-      expect(find.text(SnakesStrings.rollFailed), findsNothing);
-      expect(find.text(SnakesStrings.notSetUp), findsNothing);
-      expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.rollFailed(en)), findsNothing);
+      expect(find.text(SnakesStrings.notSetUp(en)), findsNothing);
+      expect(find.text(SnakesStrings.partnersRoll(en, 'Ama')), findsOneWidget);
       expect(find.byType(GameWaitingMark), findsOneWidget);
 
       partnerRolls(1);
       await fireLanded(tester);
       await tester.pumpAndSettle();
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       gateway.dice.add(1);
       await tapDie(tester);
       await tester.pumpAndSettle();
@@ -846,11 +847,11 @@ void main() {
       expect(gateway.waits, [SnakesTiming.limiterWait]);
       expect(gateway.count('rollDie'), 2);
       expect(dieTile(tester).look, SnakesDieLook.rolling);
-      expect(find.text(SnakesStrings.rollFailed), findsNothing);
+      expect(find.text(SnakesStrings.rollFailed(en)), findsNothing);
 
       second.complete();
       await tester.pumpAndSettle();
-      expect(find.text(SnakesStrings.rollFailed), findsNothing);
+      expect(find.text(SnakesStrings.rollFailed(en)), findsNothing);
       expect(find.text(sentence(3, 3)), findsOneWidget);
     });
 
@@ -873,7 +874,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(sentence(1, 1, who: 'Ama')), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
       gateway.now += const Duration(seconds: 2);
       gateway.dice.add(1);
@@ -917,7 +918,7 @@ void main() {
 
       expect(find.text(snakesHostError), findsNothing);
       expect(find.text(sentence(1, 1, who: 'Ama')), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
       gateway.now += const Duration(seconds: 2);
       gateway.dice.add(1);
@@ -991,7 +992,7 @@ void main() {
       // at once from the known reply -- Ama's roll, the waiting mark.
       expect(moving(tester), isNull);
       expect(gateway.count('getState'), reads, reason: 'no further reading');
-      expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.partnersRoll(en, 'Ama')), findsOneWidget);
       expect(find.byType(GameWaitingMark), findsOneWidget);
       expect(die(), findsNothing);
       await tester.pump(const Duration(seconds: 1));
@@ -1032,7 +1033,7 @@ void main() {
         holdOpening: open,
       );
       await openHeld(tester, open);
-      expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+      expect(find.text(SnakesStrings.partnersRoll(en, 'Ama')), findsOneWidget);
 
       partnerRolls(3);
       await fireLanded(tester);
@@ -1044,7 +1045,7 @@ void main() {
 
       expect(said, ['roll', 'step', 'step', 'step', 'turn']);
       expect(boardOf(tester).theirs, 3);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
     });
 
@@ -1274,7 +1275,7 @@ void main() {
       expect(count('roll'), 1, reason: 'the replay played');
       expect(count('step'), 5);
       expect(count('turn'), 0);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
 
       // And under reduce motion, where the replay ends before it returns.
@@ -1357,7 +1358,7 @@ void main() {
       expect(find.text('You: start'), findsOneWidget);
       expect(partnerAt('Kofi', 3), findsOneWidget);
       expect(find.text(sentence(3, 3, who: 'Kofi')), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsOneWidget);
     });
   });
 
@@ -1451,7 +1452,7 @@ void main() {
       record();
       await frames(tester, 60, record);
 
-      expect(announced, [sentence(3, 3, who: 'Ama'), SnakesStrings.yourRoll]);
+      expect(announced, [sentence(3, 3, who: 'Ama'), SnakesStrings.yourRoll(en)]);
       handle.dispose();
     });
 
@@ -1567,7 +1568,7 @@ void main() {
       expect(dieTile(tester).onRoll, isNull);
       expect(find.byType(GameWriteStatus), findsOneWidget);
       expect(find.bySemanticsLabel(GameStrings.working), findsOneWidget);
-      expect(find.text(SnakesStrings.yourRoll), findsNothing);
+      expect(find.text(SnakesStrings.yourRoll(en)), findsNothing);
       await tester.tap(die());
       await tester.pump();
       expect(gateway.count('rollDie'), 0);
@@ -1635,11 +1636,11 @@ void main() {
       await tapDie(tester);
       await tester.pumpAndSettle();
 
-      expect(find.text(SnakesStrings.notSetUp), findsOneWidget);
+      expect(find.text(SnakesStrings.notSetUp(en)), findsOneWidget);
       expect(die(), findsNothing);
       final end = find.widgetWithText(
         GameSecondaryButton,
-        SnakesStrings.endThisGame,
+        SnakesStrings.endThisGame(en),
       );
       expect(end, findsOneWidget);
       await tester.tap(end);
@@ -1752,7 +1753,7 @@ void main() {
         'mine, pointing at the die and the board', (tester) async {
       await pumpGame(tester, game: fresh, coachSeen: false);
 
-      expect(find.text(SnakesStrings.coach[0]), findsOneWidget);
+      expect(find.text(SnakesStrings.coach(en)[0]), findsOneWidget);
       expect(ring(tester).contains(tester.getCenter(die())), isTrue);
       expect(
         ring(tester).inflate(1).contains(tester.getRect(die()).topLeft),
@@ -1761,39 +1762,39 @@ void main() {
 
       await tester.tap(find.text(GameStrings.next));
       await tester.pumpAndSettle();
-      expect(find.text(SnakesStrings.coach[1]), findsOneWidget);
+      expect(find.text(SnakesStrings.coach(en)[1]), findsOneWidget);
       final board = tester.getRect(find.byType(SnakesTileBoard));
       expect(ring(tester).inflate(1).contains(board.topLeft), isTrue);
       expect(ring(tester).inflate(1).contains(board.bottomRight), isTrue);
 
       await tester.tap(find.text(GameStrings.next));
       await tester.pumpAndSettle();
-      expect(find.text(SnakesStrings.coach[2]), findsOneWidget);
+      expect(find.text(SnakesStrings.coach(en)[2]), findsOneWidget);
     });
 
     testWidgets('on the partner\'s roll the tutorial waits', (tester) async {
       await pumpGame(tester, game: theirTurn, coachSeen: false);
-      expect(find.text(SnakesStrings.coach[0]), findsNothing);
+      expect(find.text(SnakesStrings.coach(en)[0]), findsNothing);
 
       // The control: when the die is mine, it shows.
       partnerRolls(1);
       await fireLanded(tester);
       await tester.pumpAndSettle();
-      expect(find.text(SnakesStrings.coach[0]), findsOneWidget);
+      expect(find.text(SnakesStrings.coach(en)[0]), findsOneWidget);
     });
 
     testWidgets('tapping the die marks the tutorial seen', (tester) async {
       gateway.dice.add(3);
       await pumpGame(tester, game: fresh, coachSeen: false);
-      expect(find.text(SnakesStrings.coach[0]), findsOneWidget);
+      expect(find.text(SnakesStrings.coach(en)[0]), findsOneWidget);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool(GameCoachStore.key('snakes_and_ladders')), isNull);
 
       await tapDie(tester);
       await tester.pumpAndSettle();
       expect(prefs.getBool(GameCoachStore.key('snakes_and_ladders')), isTrue);
-      expect(find.text(SnakesStrings.coach[0]), findsNothing);
-      expect(find.text(SnakesStrings.coach[1]), findsNothing);
+      expect(find.text(SnakesStrings.coach(en)[0]), findsNothing);
+      expect(find.text(SnakesStrings.coach(en)[1]), findsNothing);
     });
 
     testWidgets('the tutorial does not remount the board', (tester) async {
@@ -1803,7 +1804,7 @@ void main() {
       partnerRolls(1);
       await fireLanded(tester);
       await tester.pumpAndSettle();
-      expect(find.text(SnakesStrings.coach[0]), findsOneWidget);
+      expect(find.text(SnakesStrings.coach(en)[0]), findsOneWidget);
       expect(
         identical(tester.state(find.byType(SnakesTileBoard)), before),
         isTrue,
@@ -1835,7 +1836,7 @@ void main() {
           final square = boardOf(tester).theirs;
           final why = 'square $square${fitThemeSuffix(themeName, theme)}';
           expect(tester.takeException(), isNull, reason: why);
-          final text = find.text(SnakesStrings.readoutPartnerSquare(square));
+          final text = find.text(SnakesStrings.readoutPartnerSquare(en, square));
           expect(text, findsOneWidget, reason: why);
           expect(
             tester.renderObject<RenderParagraph>(text).didExceedMaxLines,
@@ -1905,9 +1906,9 @@ void main() {
           // One line: the two readouts side by side, each one line high.
           final square = boardOf(tester).theirs;
           final you = find.textContaining('You: ');
-          final theirName = find.text(SnakesStrings.readoutPartnerName(name));
+          final theirName = find.text(SnakesStrings.readoutPartnerName(en, name));
           final theirSquare = find.text(
-            SnakesStrings.readoutPartnerSquare(square),
+            SnakesStrings.readoutPartnerSquare(en, square),
           );
           expect(you, findsOneWidget, reason: why);
           expect(theirName, findsOneWidget, reason: why);
@@ -1939,8 +1940,8 @@ void main() {
           final semantics = tester.ensureSemantics();
           expect(
             tester.getSemantics(partnerAt(name, square)).label,
-            '${SnakesStrings.tokenPartner(name)}\n'
-            '${SnakesStrings.readoutPartner(name, square)}',
+            '${SnakesStrings.tokenPartner(en, name)}\n'
+            '${SnakesStrings.readoutPartner(en, name, square)}',
             reason: why,
           );
           semantics.dispose();
@@ -1950,7 +1951,7 @@ void main() {
           expect(board.top, greaterThanOrEqualTo(0), reason: why);
           sides[state] = board.width;
           if (rolls) {
-            for (final finder in [find.text(SnakesStrings.rollFailed), die()]) {
+            for (final finder in [find.text(SnakesStrings.rollFailed(en)), die()]) {
               expect(finder, findsOneWidget, reason: why);
               final rect = tester.getRect(finder);
               expect(screen.contains(rect.topLeft), isTrue, reason: why);
@@ -1999,9 +2000,9 @@ void main() {
         expect(board.right, lessThanOrEqualTo(small.width), reason: why);
         expect(board.top, greaterThanOrEqualTo(0), reason: why);
         for (final finder in [
-          find.text(SnakesStrings.rollFailed),
+          find.text(SnakesStrings.rollFailed(en)),
           die(),
-          find.text(SnakesStrings.readoutPartnerSquare(5)),
+          find.text(SnakesStrings.readoutPartnerSquare(en, 5)),
         ]) {
           expect(finder, findsOneWidget, reason: why);
           final rect = tester.getRect(finder);
@@ -2013,7 +2014,7 @@ void main() {
           );
         }
         expect(
-          tester.getRect(find.text(SnakesStrings.rollFailed)).top,
+          tester.getRect(find.text(SnakesStrings.rollFailed(en))).top,
           greaterThan(board.bottom),
           reason: why,
         );

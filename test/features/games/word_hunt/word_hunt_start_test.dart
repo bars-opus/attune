@@ -25,6 +25,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_host.dart';
+import '../support/en.dart';
 
 /// Word Hunt's Start step: what it says, the first-time tutorial on it,
 /// Start through a write gate (the four write rules and two taps), the
@@ -34,7 +35,7 @@ void main() {
 
   const ready = WordHuntFacts();
   final seen = {GameCoachStore.key('word_hunt'): true};
-  final title = WordHuntStrings.startTitle(wordHuntWord.length);
+  final title = WordHuntStrings.startTitle(en, wordHuntWord.length);
   const huntStep = 'step:hunt';
   final ring = find.byKey(const ValueKey('game-coach-ring'));
 
@@ -83,7 +84,7 @@ void main() {
   }
 
   Finder startButton() =>
-      find.widgetWithText(GamePrimaryButton, WordHuntStrings.start);
+      find.widgetWithText(GamePrimaryButton, WordHuntStrings.start(en));
   GamePrimaryButton start(WidgetTester tester) =>
       tester.widget<GamePrimaryButton>(startButton());
   int reads() => gateway.count('getState');
@@ -111,8 +112,8 @@ void main() {
       // The positive control for the grid's absence: the sample is drawn.
       expect(find.byType(WordHuntSample), findsOneWidget);
       expect(find.byType(WordHuntTileBoard), findsNothing);
-      expect(find.text(WordHuntStrings.startBody), findsOneWidget);
-      expect(find.text(WordHuntStrings.startClock), findsOneWidget);
+      expect(find.text(WordHuntStrings.startBody(en)), findsOneWidget);
+      expect(find.text(WordHuntStrings.startClock(en)), findsOneWidget);
       expect(startButton(), findsOneWidget);
       // No letter of the hunt's grid is on screen.
       expect(find.textContaining(wordHuntWord), findsNothing);
@@ -125,8 +126,8 @@ void main() {
           WordHuntStartScreen(reading: reading);
       await pump(tester, hunt: const WordHuntFacts(puzzle: false), step: alone);
 
-      expect(find.text(WordHuntStrings.notSetUpTitle), findsOneWidget);
-      expect(find.text(WordHuntStrings.notSetUpBody), findsOneWidget);
+      expect(find.text(WordHuntStrings.notSetUpTitle(en)), findsOneWidget);
+      expect(find.text(WordHuntStrings.notSetUpBody(en)), findsOneWidget);
       expect(startButton(), findsNothing);
       expect(find.byType(WordHuntSample), findsNothing);
       expect(find.text(GameStrings.backToGames), findsOneWidget);
@@ -144,17 +145,17 @@ void main() {
       await pump(tester, stored: const {});
 
       final sample = tester.getRect(find.byType(WordHuntSample));
-      expect(find.text(WordHuntStrings.coach[0]), findsOneWidget);
+      expect(find.text(WordHuntStrings.coach(en)[0]), findsOneWidget);
       expect(tester.getRect(ring), rectMoreOrLessEquals(sample.inflate(5)));
 
       await tester.tap(find.text(GameStrings.next));
       await tester.pumpAndSettle();
-      expect(find.text(WordHuntStrings.coach[1]), findsOneWidget);
+      expect(find.text(WordHuntStrings.coach(en)[1]), findsOneWidget);
       expect(tester.getRect(ring), rectMoreOrLessEquals(sample.inflate(5)));
 
       await tester.tap(find.text(GameStrings.next));
       await tester.pumpAndSettle();
-      expect(find.text(WordHuntStrings.coach[2]), findsOneWidget);
+      expect(find.text(WordHuntStrings.coach(en)[2]), findsOneWidget);
       expect(
         tester.getRect(ring),
         rectMoreOrLessEquals(tester.getRect(startButton()).inflate(5)),
@@ -185,7 +186,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(GameSettingsSheet), findsNothing);
-      expect(find.text(WordHuntStrings.coach[0]), findsOneWidget);
+      expect(find.text(WordHuntStrings.coach(en)[0]), findsOneWidget);
       expect(ring, findsOneWidget);
       // Over the screen: Start is still there under it.
       expect(startButton().hitTestable(), findsOneWidget);
@@ -202,7 +203,7 @@ void main() {
       // kept as seen.
       await tester.tap(startButton());
       await tester.pumpAndSettle();
-      expect(find.text(WordHuntStrings.startFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.startFailed(en)), findsOneWidget);
       expect(find.byType(GameCoachBubble), findsNothing);
       expect(seenStored(tester), isTrue);
     });
@@ -229,13 +230,13 @@ void main() {
         'works again', (tester) async {
       gateway.failNext('start', Exception('offline'));
       await pump(tester);
-      expect(find.text(WordHuntStrings.startFailed), findsNothing);
+      expect(find.text(WordHuntStrings.startFailed(en)), findsNothing);
       final before = reads();
 
       await tester.tap(startButton());
       await tester.pumpAndSettle();
       expect(gateway.count('start'), 1);
-      expect(find.text(WordHuntStrings.startFailed), findsOneWidget);
+      expect(find.text(WordHuntStrings.startFailed(en)), findsOneWidget);
       expect(find.textContaining('offline'), findsNothing);
       expect(find.text(title), findsOneWidget);
       expect(reads(), before);
@@ -304,7 +305,7 @@ void main() {
       expect(find.text(wordHuntHostError), findsOneWidget);
       expect(find.text(wordHuntHostTryAgain), findsOneWidget);
       expect(startButton(), findsNothing);
-      expect(find.text(WordHuntStrings.startFailed), findsNothing);
+      expect(find.text(WordHuntStrings.startFailed(en)), findsNothing);
 
       await tester.tap(find.text(wordHuntHostTryAgain));
       await tester.pumpAndSettle();
@@ -321,7 +322,7 @@ void main() {
       await tester.pumpAndSettle();
       // News, not a failure: read again, and still Start.
       expect(reads(), before + 1);
-      expect(find.text(WordHuntStrings.startFailed), findsNothing);
+      expect(find.text(WordHuntStrings.startFailed(en)), findsNothing);
       expect(find.text(title), findsOneWidget);
       expect(start(tester).busy, isFalse);
       expect(start(tester).onTap, isNotNull);
@@ -347,7 +348,7 @@ void main() {
       expect(find.text(title), findsOneWidget);
       expect(start(tester).onTap, isNull);
       expect(start(tester).busy, isTrue);
-      expect(find.text(WordHuntStrings.startFailed), findsNothing);
+      expect(find.text(WordHuntStrings.startFailed(en)), findsNothing);
 
       reread.complete();
       await tester.pumpAndSettle();
@@ -377,7 +378,7 @@ void main() {
       expect(tester.takeException(), isNull);
       // During a hunt, the rules sheet only (decision 31): no tutorial.
       expect(
-        find.text('1. ${WordHuntStrings.howToPlay.first}'),
+        find.text('1. ${WordHuntStrings.howToPlay(en).first}'),
         findsOneWidget,
       );
       expect(find.byType(GameCoachBubble), findsNothing);
@@ -486,7 +487,7 @@ void main() {
               theme: themed.value,
             );
             expect(tester.takeException(), isNull);
-            final steps = WordHuntStrings.coach;
+            final steps = WordHuntStrings.coach(en);
             expect(steps, hasLength(3));
             for (var i = 0; i < steps.length; i++) {
               final what = 'step ${i + 1}';
@@ -556,7 +557,7 @@ void main() {
 
     testWidgets('Start with the tutorial on a phone', (tester) async {
       await pump(tester, stored: const {});
-      expect(find.text(WordHuntStrings.coach[0]), findsOneWidget);
+      expect(find.text(WordHuntStrings.coach(en)[0]), findsOneWidget);
       await expectLater(
         find.byType(WordHuntStartScreen),
         matchesGoldenFile('goldens/start_tutorial.phone.png'),

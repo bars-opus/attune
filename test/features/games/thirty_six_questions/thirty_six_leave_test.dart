@@ -1,3 +1,4 @@
+import '../support/en.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -193,7 +194,7 @@ void main() {
   /// Through the gear: Leave game.
   Future<void> leaveGame(WidgetTester tester) async {
     await openSupport(tester);
-    await tester.tap(find.text(thirtySixEndJourneyLabel));
+    await tester.tap(find.text(thirtySixEndJourneyLabel(en)));
     await tester.pumpAndSettle();
   }
 
@@ -271,7 +272,7 @@ void main() {
         final gear = find.bySemanticsLabel(GameStrings.settings);
         if (offered.contains(kind)) {
           await openSupport(tester);
-          expect(find.text(thirtySixEndJourneyLabel), findsOneWidget);
+          expect(find.text(thirtySixEndJourneyLabel(en)), findsOneWidget);
           return;
         }
         // The completion has no gear; every other screen does, without
@@ -279,11 +280,11 @@ void main() {
         expect(find.byType(GameLeaveScope), findsNothing);
         if (kind == ThirtySixStepKind.completion) {
           expect(gear, findsNothing);
-          expect(find.text(thirtySixEndJourneyLabel), findsNothing);
+          expect(find.text(thirtySixEndJourneyLabel(en)), findsNothing);
           return;
         }
         await openSupport(tester);
-        expect(find.text(thirtySixEndJourneyLabel), findsNothing);
+        expect(find.text(thirtySixEndJourneyLabel(en)), findsNothing);
       });
     }
   });
@@ -622,7 +623,7 @@ void main() {
     expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
     expect(find.byType(ThirtySixWaitingScreen), findsNothing);
 
-    await tester.tap(find.text(thirtySixEndJourneyLabel));
+    await tester.tap(find.text(thirtySixEndJourneyLabel(en)));
     await tester.pumpAndSettle();
     // Asked over the new screen, with the sheet closed.
     expect(find.text(endTitle), findsOneWidget);
@@ -667,11 +668,11 @@ void main() {
     await pumpChapter(tester);
     expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
     await openSupport(tester);
-    expect(thirtySixEndJourneyLabel, 'End journey');
-    expect(find.text(thirtySixEndJourneyLabel), findsOneWidget);
+    expect(thirtySixEndJourneyLabel(en), 'End journey');
+    expect(find.text(thirtySixEndJourneyLabel(en)), findsOneWidget);
     // The control: the row above is in the same sheet.
     expect(find.text(GameStrings.leaveGame), findsNothing);
-    await tester.tap(find.text(thirtySixEndJourneyLabel));
+    await tester.tap(find.text(thirtySixEndJourneyLabel(en)));
     await tester.pumpAndSettle();
     expect(find.text(endTitle), findsOneWidget);
   });
@@ -743,7 +744,7 @@ void main() {
       inPlay();
       await pumpJourney(tester);
       await openSupport(tester);
-      expect(find.text(thirtySixEndJourneyLabel), findsOneWidget);
+      expect(find.text(thirtySixEndJourneyLabel(en)), findsOneWidget);
 
       // The control: complete, and ended.
       for (final status in ['completed', 'abandoned']) {
@@ -755,7 +756,7 @@ void main() {
         await pumpJourney(tester);
         expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
         await openSupport(tester);
-        expect(find.text(thirtySixEndJourneyLabel), findsNothing, reason: status);
+        expect(find.text(thirtySixEndJourneyLabel(en)), findsNothing, reason: status);
       }
     });
 
@@ -870,21 +871,21 @@ void main() {
 
     test('End journey\'s words, with a chapter in play and without', () {
       expect(
-        thirtySixEndJourneyMessage('Ama', chapterInPlay: true),
+        thirtySixEndJourneyMessage(en, 'Ama', chapterInPlay: true),
         endMessage,
       );
       expect(
-        thirtySixEndJourneyMessage(null, chapterInPlay: true),
+        thirtySixEndJourneyMessage(en, null, chapterInPlay: true),
         'The journey ends for you and your partner, and the chapter in play '
         'with it. A new journey starts again from Chapter 1.',
       );
       expect(
-        thirtySixEndJourneyMessage('Ama', chapterInPlay: false),
+        thirtySixEndJourneyMessage(en, 'Ama', chapterInPlay: false),
         'The journey ends for you and Ama. A new journey starts again from '
         'Chapter 1.',
       );
       expect(
-        thirtySixEndJourneyMessage('', chapterInPlay: false),
+        thirtySixEndJourneyMessage(en, '', chapterInPlay: false),
         'The journey ends for you and your partner. A new journey starts '
         'again from Chapter 1.',
       );
@@ -923,7 +924,7 @@ void main() {
       expect(find.text('Chapter 2 of 3'), findsOneWidget);
       expect(find.byType(GameLeaveScope), findsNothing);
       await openSupport(tester);
-      expect(find.text(thirtySixEndJourneyLabel), findsNothing);
+      expect(find.text(thirtySixEndJourneyLabel(en)), findsNothing);
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
       expect(find.text(GameStrings.howToPlay), findsNothing);
@@ -935,7 +936,7 @@ void main() {
       expect(find.text('Chapter 2 of 3'), findsNothing);
       expect(find.text('In progress'), findsNothing);
       await openSupport(tester);
-      expect(find.text(thirtySixEndJourneyLabel), findsNothing);
+      expect(find.text(thirtySixEndJourneyLabel(en)), findsNothing);
     });
 
     testWidgets('ended from Your journey with the sheet opened again and '

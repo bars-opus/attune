@@ -1,4 +1,5 @@
 import 'package:attune/features/games/platform/shell/game_answer_field.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The written side of the paper, and its outside when folded.
@@ -193,7 +194,7 @@ class TruthOrDarePaper extends StatelessWidget {
                 ),
                 if (author != null)
                   Text(
-                    'Written by $author',
+                    AppLocalizations.of(context)!.games_truthOrDare_writtenBy(author!),
                     strutStyle: strut,
                     style: textTheme.bodySmall?.copyWith(
                       color: _mutedInk,
@@ -407,7 +408,7 @@ class _Answer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Your answer',
+          AppLocalizations.of(context)!.games_truthOrDare_yourAnswer,
           strutStyle: strut,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -454,9 +455,12 @@ class _Answer extends StatelessWidget {
             builder:
                 (context, value, _) => Text(
                   '${value.text.characters.length}/${answer.maxLength}',
-                  semanticsLabel:
-                      '${value.text.characters.length} of '
-                      '${answer.maxLength} characters',
+                  semanticsLabel: AppLocalizations.of(
+                    context,
+                  )!.games_truthOrDare_characterCount(
+                    value.text.characters.length,
+                    answer.maxLength,
+                  ),
                   textAlign: TextAlign.end,
                   strutStyle: strut,
                   maxLines: 1,

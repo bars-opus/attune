@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -50,6 +51,8 @@ class SnakesPastGamesSheet extends ConsumerStatefulWidget {
 }
 
 class _SnakesPastGamesSheetState extends ConsumerState<SnakesPastGamesSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// A row has been tapped: the sheet is closing, and a second tap in the
   /// same frame must neither open a second game nor close the page under it.
   bool _opening = false;
@@ -76,10 +79,10 @@ class _SnakesPastGamesSheetState extends ConsumerState<SnakesPastGamesSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Line(SnakesStrings.pastGamesFailed),
+          _Line(SnakesStrings.pastGamesFailed(l)),
           const SizedBox(height: 16),
           GameSecondaryButton(
-            label: GameStrings.tryAgain,
+            label: GameText.tryAgain(l),
             onTap: () => ref.invalidate(snakesPastGamesProvider),
           ),
         ],
@@ -88,7 +91,7 @@ class _SnakesPastGamesSheetState extends ConsumerState<SnakesPastGamesSheet> {
       final games = past.valueOrNull ?? const <SnakesPastGame>[];
       body =
           games.isEmpty
-              ? const _Line(SnakesStrings.pastGamesEmpty)
+              ? _Line(SnakesStrings.pastGamesEmpty(l))
               : Flexible(
                 child: ListView(
                   shrinkWrap: true,
@@ -119,9 +122,9 @@ class _SnakesPastGamesSheetState extends ConsumerState<SnakesPastGamesSheet> {
               children: [
                 Semantics(
                   header: true,
-                  child: const Text(
-                    SnakesStrings.pastGames,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                  child: Text(
+                    SnakesStrings.pastGames(l),
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -166,6 +169,7 @@ class _PastGameRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final local = game.completedAt.toLocal();
     // The time's space non-breaking: "02:30 PM" never splits on a narrow
     // phone. The label reads the same.
@@ -181,7 +185,7 @@ class _PastGameRow extends StatelessWidget {
           container: true,
           button: true,
           excludeSemantics: true,
-          label: SnakesStrings.pastGameLabel(date),
+          label: SnakesStrings.pastGameLabel(l, date),
           onTap: onTap,
           child: InkWell(
             onTap: onTap,

@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../platform/support/game_alone_host.dart';
 import 'thirty_six_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Chapter [chapter] with every question answered by each and revealed:
 /// the chapter's end, as the router reads it. [status] is 'active' before
@@ -258,6 +259,8 @@ Widget thirtySixCompletionApp({
       ...overrides,
     ],
     child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: theme ?? ThemeData(fontFamily: 'Roboto'),
       routerConfig: router,

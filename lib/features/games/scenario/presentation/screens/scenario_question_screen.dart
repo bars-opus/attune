@@ -1,5 +1,6 @@
 import 'package:attune/features/games/session_games/data/models/session_game_question.dart';
 import 'package:attune/features/games/session_games/presentation/widgets/session_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Presents a situation and its 3-4 response options (§8.4).
@@ -22,6 +23,7 @@ class ScenarioQuestionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -29,7 +31,7 @@ class ScenarioQuestionScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SessionGameQuestionCard(
-            label: 'the situation',
+            label: l.games_scenario_situationLabel,
             text: question.questionText,
           ),
           const SizedBox(height: 28),
@@ -41,12 +43,12 @@ class ScenarioQuestionScreen extends StatelessWidget {
           // -- no fabricated options, no auto-submit, no throw.
           if (question.options.isEmpty)
             Text(
-              'This question is unavailable right now.',
+              l.games_scenario_unavailable,
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
             )
           else ...[
-            const SessionGameStageLabel(text: 'what would you do?'),
+            SessionGameStageLabel(text: l.games_scenario_whatWouldYouDo),
             const SizedBox(height: 14),
             for (final (index, option) in question.options.indexed)
               Padding(

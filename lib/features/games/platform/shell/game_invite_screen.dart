@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -175,12 +176,12 @@ class GameInviteScreen extends StatelessWidget {
               children: [
                 GameRoundButton(
                   icon: circleBackIcon(context),
-                  semanticLabel: GameStrings.back,
+                  semanticLabel: GameText.back(AppLocalizations.of(context)!),
                   onTap: onBack ?? () => leaveGameScreen(context),
                 ),
                 GameRoundButton(
                   icon: Icons.settings_rounded,
-                  semanticLabel: GameStrings.settings,
+                  semanticLabel: GameText.settings(AppLocalizations.of(context)!),
                   onTap:
                       onSettings ??
                       () => openGameSettings(context, definition: definition),
@@ -269,7 +270,7 @@ class _Words extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            definition.title,
+            definition.titleIn(AppLocalizations.of(context)!),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: GameTheme.onGround,

@@ -4,6 +4,7 @@ import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_cha
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/thirty_six_fakes.dart';
+import '../support/en.dart';
 
 const _none = ThirtySixVisit();
 
@@ -49,26 +50,26 @@ Map<String, dynamic> _answerRow(
 void main() {
   test('the chapter names and titles', () {
     expect(thirtySixChapters.map((c) => c.number), [1, 2, 3]);
-    expect(thirtySixChapterName(1), 'Warm Up');
-    expect(thirtySixChapterName(2), 'Deeper');
-    expect(thirtySixChapterName(3), 'Vulnerable');
-    expect(thirtySixChapterName(4), 'Chapter 4');
-    expect(thirtySixChapterTitle(2), 'Chapter 2: Deeper');
-    expect(thirtySixChapterTitle(4), 'Chapter 4');
+    expect(thirtySixChapterName(en, 1), 'Warm Up');
+    expect(thirtySixChapterName(en, 2), 'Deeper');
+    expect(thirtySixChapterName(en, 3), 'Vulnerable');
+    expect(thirtySixChapterName(en, 4), 'Chapter 4');
+    expect(thirtySixChapterTitle(en, 2), 'Chapter 2: Deeper');
+    expect(thirtySixChapterTitle(en, 4), 'Chapter 4');
     expect(
-      thirtySixChapterDescription(1),
+      thirtySixChapterDescription(en, 1),
       "The conversation starts here. Let's get comfortable together.",
     );
     expect(
-      thirtySixChapterDescription(2),
+      thirtySixChapterDescription(en, 2),
       'You have warmed up together. Chapter 2 goes deeper.',
     );
     expect(
-      thirtySixChapterDescription(3),
+      thirtySixChapterDescription(en, 3),
       'You have gone deeper than most couples do. '
       'Chapter 3 is the most vulnerable.',
     );
-    expect(thirtySixChapterDescription(4), '');
+    expect(thirtySixChapterDescription(en, 4), '');
   });
 
   test(
@@ -527,7 +528,7 @@ void main() {
     }) {
       expect(state.status, status);
       expect(state.sessionId, sessionId);
-      expect(state.caption, caption);
+      expect(state.captionFor(en), caption);
     }
 
     // No journey in progress; the last one completed: finished.
@@ -590,7 +591,7 @@ void main() {
       );
       expect(state.status, GameLandingStatus.fresh, reason: ended);
       expect(state.sessionId, isNull, reason: ended);
-      expect(state.caption, 'Chapter 2 is next', reason: ended);
+      expect(state.captionFor(en), 'Chapter 2 is next', reason: ended);
     }
 
     // A chapter in play whose read failed: your turn, its session.
@@ -753,7 +754,7 @@ void main() {
       );
       expect(state.status, GameLandingStatus.yourTurn, reason: status);
       expect(state.sessionId, 's2', reason: status);
-      expect(state.caption, isNull, reason: status);
+      expect(state.captionFor(en), isNull, reason: status);
     }
   });
 
@@ -767,7 +768,7 @@ void main() {
       partnerName: 'Ama',
     );
     expect(state.status, GameLandingStatus.yourTurn);
-    expect(state.caption, 'Chapter 1 · Question 1 of 12');
+    expect(state.captionFor(en), 'Chapter 1 · Question 1 of 12');
 
     // Control: the same chapter sent by the partner is the invitation.
     final invited = thirtySixLandingState(
@@ -806,7 +807,7 @@ void main() {
       expect(state.status, GameLandingStatus.waiting, reason: '$unknown');
       expect(state.partnerName, isNull, reason: '$unknown');
       // The button falls back to "your partner", never "Partner".
-      expect(landingAction(state).label, 'Waiting for your partner');
+      expect(landingAction(state, en).label, 'Waiting for your partner');
     }
   });
 }

@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/game_test_support.dart';
 import 'platform/support/shell_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 // Three lines at 390 pt in the test font (its glyphs are square).
 const _question = 'aaaa aaaa aaaa aaaa aaaa aaaa aaaa';
@@ -49,6 +50,8 @@ Future<void> _pump(
         designSize: const Size(390, 844),
         builder:
             (_, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
               home: ThirtySixQuestionScreen(
                 sessionId: 's1',
                 chapter: 1,

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/pool/domain/pool_aim.dart';
@@ -98,6 +99,8 @@ class PoolCueStrip extends ConsumerStatefulWidget {
 }
 
 class _PoolCueStripState extends ConsumerState<PoolCueStrip> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   double _pulled = 0;
   double _width = 1;
   double? _startX;

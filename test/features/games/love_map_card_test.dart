@@ -1,11 +1,14 @@
 import 'package:attune/features/games/love_map/presentation/widgets/love_map_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets('shows coverage, never an accuracy figure', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LoveMapCard(answered: 34, total: 60, newCount: 3, onTap: () {}),
         ),
@@ -24,6 +27,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LoveMapCard(answered: 60, total: 60, newCount: 0, onTap: () {}),
         ),
@@ -33,6 +38,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LoveMapCard(answered: 10, total: 60, newCount: 3, onTap: () {}),
         ),
@@ -44,6 +51,8 @@ void main() {
   testWidgets('a zero total does not divide by zero', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LoveMapCard(answered: 0, total: 0, newCount: 0, onTap: () {}),
         ),
@@ -56,6 +65,8 @@ void main() {
     var tapped = false;
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LoveMapCard(
             answered: 1,

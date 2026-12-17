@@ -6,6 +6,7 @@ import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_cha
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,9 +42,6 @@ class ThirtySixRevealScreen extends ConsumerStatefulWidget {
   ConsumerState<ThirtySixRevealScreen> createState() =>
       _ThirtySixRevealScreenState();
 }
-
-/// Said in place of an answer that was taken back.
-const String _removed = 'This answer was removed.';
 
 class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
     with
@@ -163,7 +161,9 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
     }
     // Never waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final removed = l.games_thirtySix_answerRemoved;
+    final partner = GameText.partnerLabel(l, partnerName, sentenceStart: true);
 
     final mine = round.myAnswer;
     final theirs = round.partnerAnswer;
@@ -173,7 +173,7 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
       questions: thirtySixQuestionsPerChapter,
       bottom: SizedBox(
         width: double.infinity,
-        child: GamePrimaryButton(label: GameStrings.next, onTap: _next),
+        child: GamePrimaryButton(label: GameText.next(l), onTap: _next),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -186,8 +186,8 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
             _risen(
               curve: _riseFirst,
               ThirtySixAnswerPanel(
-                label: 'You',
-                text: round.myAnswerRemoved ? _removed : mine!,
+                label: l.games_thirtySix_you,
+                text: round.myAnswerRemoved ? removed : mine!,
                 muted: round.myAnswerRemoved,
               ),
             ),
@@ -199,8 +199,9 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
               label: partner,
               text:
                   round.partnerAnswerRemoved
-                      ? _removed
-                      : theirs ?? '$partner has not answered yet.',
+                      ? removed
+                      : theirs ??
+                          l.games_thirtySix_partnerNotAnsweredYet(partner),
               muted: round.partnerAnswerRemoved || theirs == null,
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/game_landing_state.dart';
@@ -370,18 +371,20 @@ GameLandingState snakesLandingState(
   final open = standing.open;
   final session = open?.session;
   if (open != null && session != null) {
-    GameLandingState opened(GameLandingStatus status, String caption) =>
-        GameLandingState(
-          status: status,
-          sessionId: session.sessionId,
-          partnerName: partnerName,
-          caption: caption,
-        );
+    GameLandingState opened(
+      GameLandingStatus status,
+      String Function(AppLocalizations) caption,
+    ) => GameLandingState(
+      status: status,
+      sessionId: session.sessionId,
+      partnerName: partnerName,
+      captionOf: caption,
+    );
     switch (snakesStepFor(open)) {
       case SnakesStepKind.invitation:
         return opened(
           GameLandingStatus.invited,
-          SnakesStrings.captionInvited(partnerName),
+          (l) => SnakesStrings.captionInvited(l, partnerName),
         );
       case SnakesStepKind.invitationSent:
         return opened(
@@ -396,7 +399,12 @@ GameLandingState snakesLandingState(
               : GameLandingStatus.waiting,
           session.turns.isEmpty
               ? SnakesStrings.captionNoRolls
-              : SnakesStrings.captionPositions(at.mine, at.theirs, partnerName),
+              : (l) => SnakesStrings.captionPositions(
+                l,
+                at.mine,
+                at.theirs,
+                partnerName,
+              ),
         );
       // An open game that reads over (or is not this account's) is none.
       case SnakesStepKind.notFound:
@@ -426,20 +434,24 @@ GameLandingState snakesLandingState(
 /// Only for a game that is the viewer's result (a member, completed):
 /// asserted, so no screen can print a result for a game still in play or
 /// one that ended with nobody reaching 100.
-String snakesHeadline(SnakesReading reading, {String? partnerName}) {
+String snakesHeadline(
+  AppLocalizations l,
+  SnakesReading reading, {
+  String? partnerName,
+}) {
   assert(
     snakesStepFor(reading) == SnakesStepKind.result,
     'Only a completed game of the viewer\'s has a headline.',
   );
   final session = reading.session;
   final winner = session?.winnerUserId;
-  if (session == null || winner == null) return SnakesStrings.headlineOver;
-  if (winner == reading.viewerId) return SnakesStrings.headlineMine;
+  if (session == null || winner == null) return SnakesStrings.headlineOver(l);
+  if (winner == reading.viewerId) return SnakesStrings.headlineMine(l);
   if (snakesIsMember(session, reading.viewerId) &&
       winner == snakesPartnerId(session, reading.viewerId)) {
-    return SnakesStrings.headlineTheirs(partnerName);
+    return SnakesStrings.headlineTheirs(l, partnerName);
   }
-  return SnakesStrings.headlineOver;
+  return SnakesStrings.headlineOver(l);
 }
 
 /// What a move did, built from the server's fields alone: the first row of
@@ -448,6 +460,7 @@ String snakesHeadline(SnakesReading reading, {String? partnerName}) {
 /// Screens call [snakesTurnSentence], which decides [mine] from the reading
 /// (`turn.playerId == reading.viewerId`), rather than each deciding it.
 String snakesMoveSentence(
+  AppLocalizations l,
   SnakesTurn turn, {
   required bool mine,
   String? partnerName,
@@ -456,27 +469,28 @@ String snakesMoveSentence(
     turn.dieRoll >= 1 && turn.dieRoll <= 6,
     'A move\'s die is 1 to 6: ${turn.dieRoll}.',
   );
-  final who = mine ? SnakesStrings.you : SnakesStrings.who(partnerName);
+  final who = mine ? SnakesStrings.you(l) : SnakesStrings.who(l, partnerName);
   final n = turn.dieRoll;
   final m = turn.movedTo;
-  if (m == 100) return SnakesStrings.movedReached(who, n);
+  if (m == 100) return SnakesStrings.movedReached(l, who, n);
   if (turn.didBounce) {
     return switch (turn.movement) {
-      SnakesMovement.snake => SnakesStrings.movedBouncedSlid(who, n, m),
-      SnakesMovement.ladder => SnakesStrings.movedBouncedClimbed(who, n, m),
-      _ => SnakesStrings.movedBounced(who, n, m),
+      SnakesMovement.snake => SnakesStrings.movedBouncedSlid(l, who, n, m),
+      SnakesMovement.ladder => SnakesStrings.movedBouncedClimbed(l, who, n, m),
+      _ => SnakesStrings.movedBounced(l, who, n, m),
     };
   }
   return switch (turn.movement) {
-    SnakesMovement.ladder => SnakesStrings.movedClimbed(who, n, m),
-    SnakesMovement.snake => SnakesStrings.movedSlid(who, n, m),
-    _ => SnakesStrings.movedTo(who, n, m),
+    SnakesMovement.ladder => SnakesStrings.movedClimbed(l, who, n, m),
+    SnakesMovement.snake => SnakesStrings.movedSlid(l, who, n, m),
+    _ => SnakesStrings.movedTo(l, who, n, m),
   };
 }
 
 /// [snakesMoveSentence] for [turn] as [reading]'s viewer sees it: mine when
 /// the viewer made it. Only for a member of the game (asserted).
 String snakesTurnSentence(
+  AppLocalizations l,
   SnakesReading reading,
   SnakesTurn turn, {
   String? partnerName,
@@ -487,6 +501,7 @@ String snakesTurnSentence(
     'Only a member of the game is told what a move did.',
   );
   return snakesMoveSentence(
+    l,
     turn,
     mine: turn.playerId == reading.viewerId,
     partnerName: partnerName,

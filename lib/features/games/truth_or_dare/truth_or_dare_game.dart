@@ -6,6 +6,8 @@ import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
     hide
         currentRelationshipIdProvider,
@@ -30,19 +32,18 @@ final GameDefinition truthOrDareGame = GameDefinition(
   gameType: 'truth_or_dare',
   title: gameTypeDisplayName('truth_or_dare'),
   collectionLabel: 'Fun and playful',
-  tagline: 'Playful prompts for two',
+  tagline: AppLocalizationsEn().games_platform_tagline_truthOrDare,
   theme: truthOrDareTheme,
   icon: gameGlyphFor('truth_or_dare'),
   heroBuilder: (context, theme) => const _TruthOrDareHero(),
   artworkBuilder: truthOrDareArtwork,
-  howToPlay: const [
-    'Take turns. Whoever accepted the invite goes first.',
-    'On your turn, choose an envelope: Truth or Dare. It opens to your '
-        'question or your dare.',
-    'Answer the truth, or do the dare and tap Done. Your partner confirms '
-        'it before the next round.',
-    'Ten rounds. There is no score.',
-  ],
+  howToPlayOf:
+      (l) => [
+        l.games_truthOrDare_howToPlay1,
+        l.games_truthOrDare_howToPlay2,
+        l.games_truthOrDare_howToPlay3,
+        l.games_truthOrDare_howToPlay4,
+      ],
   controller: const TruthOrDareController(),
 );
 
@@ -98,10 +99,14 @@ class TruthOrDareController extends GameController {
       sessionId: live.sessionId,
       partnerName: live.partnerName,
       moveKnown: live.moveKnown,
-      caption:
+      captionOf:
           total > 0
-              ? GameStrings.roundOf(session.currentRound.clamp(1, total), total)
-              : live.caption,
+              ? (l) => GameText.roundOf(
+                l,
+                session.currentRound.clamp(1, total),
+                total,
+              )
+              : live.captionOf,
     );
   }
 
@@ -156,17 +161,18 @@ class TruthOrDareController extends GameController {
     // will most likely be, so the list does not jump, but start nothing
     // until the read says no game is on.
     final reading = state.status == GameLandingStatus.loading;
+    final l = AppLocalizations.of(context)!;
     return [
       // A new game cannot start while one is under way.
       if (!inProgress)
         for (final tone in truthOrDareTones)
           GameEntry(
-            title: tone.label,
-            subtitle: tone.description,
+            title: tone.label(l),
+            subtitle: tone.description(l),
             // Subscriptions phase 3: Spicy and Intimate carry the Plus mark.
             trailing:
                 premiumGameTones.contains(tone.id)
-                    ? PlusMark(feature: tone.label)
+                    ? PlusMark(feature: tone.label(l))
                     : null,
             // The page's context, not the row's: a re-read while the game
             // is being created can take the tone rows away, and a game
@@ -187,20 +193,20 @@ class TruthOrDareController extends GameController {
                     },
           ),
       GameEntry(
-        title: 'Your prompts',
+        title: l.games_truthOrDare_yourPrompts,
         onTap:
             (rowContext) =>
                 unawaited(rowContext.pushNamed('customTruthOrDareList')),
       ),
       GameEntry(
-        title: 'Past games',
+        title: l.games_truthOrDare_pastGames,
         onTap:
             (rowContext) =>
                 unawaited(rowContext.pushNamed('truthOrDareHistory')),
       ),
       // What CommunityQuestionsEntry(typeFilter: 'Truth') opens.
       GameEntry(
-        title: 'From the community',
+        title: l.games_truthOrDare_fromCommunity,
         onTap:
             (rowContext) => unawaited(
               rowContext.pushNamed(
@@ -243,27 +249,28 @@ class _TruthOrDareHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Semantics(
-      label: 'TRUTH or DARE',
+      label: l.games_truthOrDare_heroSemantics,
       excludeSemantics: true,
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _word('TRUTH', GameTheme.tile),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12),
+            _word(l.games_truthOrDare_kindTruth.toUpperCase(), GameTheme.tile),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
-                'or',
-                style: TextStyle(
+                l.games_truthOrDare_heroOr,
+                style: const TextStyle(
                   color: GameTheme.onGround,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            _word('DARE', _dareColor),
+            _word(l.games_truthOrDare_kindDare.toUpperCase(), _dareColor),
           ],
         ),
       ),

@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Teaching (Spec §8.5): Why? opens the rules at the foul's rule, the
 /// first game's coach, the settings' two switches, and the first time on
@@ -125,7 +126,7 @@ void main() {
           referee: referee,
           step: (reading) => poolPlayStep(reading),
         );
-        await tester.tap(find.text(PoolStrings.why));
+        await tester.tap(find.text(PoolStrings.why(en)));
         await tester.pumpAndSettle();
         expect(find.byType(PoolRulesSheet), findsOneWidget);
         final id = PoolStrings.ruleFor(code);
@@ -150,11 +151,11 @@ void main() {
 
   group('the coach', () {
     final mine = [
-      PoolStrings.coachTable(mine: true, name: 'Ama'),
-      PoolStrings.coachAim,
-      PoolStrings.coachPull,
-      PoolStrings.coachSpin,
-      PoolStrings.coachBalls,
+      PoolStrings.coachTable(en, mine: true, name: 'Ama'),
+      PoolStrings.coachAim(en),
+      PoolStrings.coachPull(en),
+      PoolStrings.coachSpin(en),
+      PoolStrings.coachBalls(en),
     ];
 
     Future<void> walk(
@@ -191,7 +192,7 @@ void main() {
     testWidgets('it names whose shot it is', (tester) async {
       await open(tester, groups(turn: poolPartner), coachSeen: false);
       expect(
-        find.text(PoolStrings.coachTable(mine: false, name: 'Ama')),
+        find.text(PoolStrings.coachTable(en, mine: false, name: 'Ama')),
         findsOneWidget,
       );
     });
@@ -295,16 +296,16 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text(PoolStrings.aimLine), findsOneWidget);
-      expect(find.text(PoolStrings.aimLineBody), findsOneWidget);
-      expect(find.text(PoolStrings.stepControls), findsOneWidget);
-      expect(find.text(PoolStrings.stepControlsBody), findsOneWidget);
+      expect(find.text(PoolStrings.aimLine(en)), findsOneWidget);
+      expect(find.text(PoolStrings.aimLineBody(en)), findsOneWidget);
+      expect(find.text(PoolStrings.stepControls(en)), findsOneWidget);
+      expect(find.text(PoolStrings.stepControlsBody(en)), findsOneWidget);
       final cards = find.byType(GameSwitchCard);
       expect(cards, findsNWidgets(2));
       GameSwitchCard card(int i) => tester.widget<GameSwitchCard>(cards.at(i));
-      expect(card(0).title, PoolStrings.aimLine);
+      expect(card(0).title, PoolStrings.aimLine(en));
       expect(card(0).value, isTrue);
-      expect(card(1).title, PoolStrings.stepControls);
+      expect(card(1).title, PoolStrings.stepControls(en));
       expect(card(1).value, isFalse);
       for (var i = 0; i < 2; i++) {
         await tester.tap(
@@ -333,7 +334,7 @@ void main() {
       expect(overlay.lines, isFalse);
       expect(overlay.problem, isNotNull);
       expect(
-        find.text(PoolStrings.refusalNamed(overlay.problem!)),
+        find.text(PoolStrings.refusalNamed(en, overlay.problem!)),
         findsOneWidget,
       );
     });
@@ -349,11 +350,11 @@ void main() {
       tester,
     ) async {
       await open(tester, onEight());
-      expect(line(tester), PoolStrings.firstOnEight);
+      expect(line(tester), PoolStrings.firstOnEight(en));
       // A pocket called: the explanation has done its work.
       tester.widget<PoolTableView>(find.byType(PoolTableView)).onPocketTap!(2);
       await tester.pumpAndSettle();
-      expect(find.text(PoolStrings.firstOnEight), findsNothing);
+      expect(find.text(PoolStrings.firstOnEight(en)), findsNothing);
       final prefs = poolHostContainer(tester).read(sharedPreferencesProvider);
       expect(prefs.getBool(PoolPlayScreen.eightExplainedKey), isTrue);
 
@@ -363,8 +364,8 @@ void main() {
         onEight(),
         stored: {PoolPlayScreen.eightExplainedKey: true},
       );
-      expect(find.text(PoolStrings.firstOnEight), findsNothing);
-      expect(line(tester), PoolStrings.callThePocket);
+      expect(find.text(PoolStrings.firstOnEight(en)), findsNothing);
+      expect(line(tester), PoolStrings.callThePocket(en));
     });
   });
 }

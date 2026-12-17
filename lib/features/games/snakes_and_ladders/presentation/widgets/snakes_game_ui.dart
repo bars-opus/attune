@@ -5,7 +5,9 @@ import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/snakes_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Every Snakes and Ladders screen's frame: the shell, in blue. The gear opens
@@ -17,7 +19,7 @@ class SnakesScaffold extends StatelessWidget {
   const SnakesScaffold({
     super.key,
     required this.child,
-    this.title = 'Snakes and Ladders',
+    this.title,
     this.subtitle,
     this.onBack,
     this.bottom,
@@ -30,7 +32,7 @@ class SnakesScaffold extends StatelessWidget {
   final Widget child;
 
   /// The header's bold line.
-  final String title;
+  final String? title;
 
   /// The header's small line, over [title].
   final String? subtitle;
@@ -47,7 +49,7 @@ class SnakesScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return GameScaffold(
       theme: snakesTheme,
-      title: title,
+      title: title ?? SnakesStrings.title(AppLocalizations.of(context)!),
       subtitle: subtitle,
       onBack: onBack,
       // Decision 31: the rules sheet on every screen; the tutorial is not

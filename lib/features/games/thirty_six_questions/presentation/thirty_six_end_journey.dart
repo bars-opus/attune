@@ -4,26 +4,27 @@ import 'package:attune/features/games/thirty_six_questions/presentation/provider
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The gear's Leave row while a chapter is in play, and the question's own
 /// button: what leaving does in 36 Questions.
-const String thirtySixEndJourneyLabel = 'End journey';
+String thirtySixEndJourneyLabel(AppLocalizations l) =>
+    l.games_thirtySix_endJourney;
 
 /// What End journey's question says: what it ends, for you and the
 /// partner. With a chapter in play, that chapter ends with the journey;
 /// between chapters there is none to name.
 String thirtySixEndJourneyMessage(
+  AppLocalizations l,
   String? partnerName, {
   required bool chapterInPlay,
 }) {
-  final partner = GameStrings.partnerLabel(partnerName);
+  final partner = GameText.partnerLabel(l, partnerName);
   return chapterInPlay
-      ? 'The journey ends for you and $partner, and the chapter in play '
-          'with it. A new journey starts again from Chapter 1.'
-      : 'The journey ends for you and $partner. A new journey starts again '
-          'from Chapter 1.';
+      ? l.games_thirtySix_endJourneyBodyInPlay(partner)
+      : l.games_thirtySix_endJourneyBodyBetween(partner);
 }
 
 /// Leave game, for 36 Questions: asks once through [gate] ("End this
@@ -45,17 +46,19 @@ Future<GameLeaveResult> endThirtySixJourney(
   required String? partnerName,
   required Iterable<String> inPlay,
 }) async {
+  final l = AppLocalizations.of(context)!;
   final sessions = inPlay.toList();
   final result = await gate.run(
     context,
     theme: thirtySixTheme,
-    title: 'End this journey?',
+    title: l.games_thirtySix_endJourneyTitle,
     message: thirtySixEndJourneyMessage(
+      l,
       partnerName,
       chapterInPlay: sessions.isNotEmpty,
     ),
-    stayLabel: 'Keep going',
-    leaveLabel: thirtySixEndJourneyLabel,
+    stayLabel: l.games_thirtySix_keepGoing,
+    leaveLabel: thirtySixEndJourneyLabel(l),
     end:
         () => container
             .read(thirtySixQuestionRepositoryProvider)
@@ -69,7 +72,7 @@ Future<GameLeaveResult> endThirtySixJourney(
       if (context.mounted) {
         ScaffoldMessenger.maybeOf(
           context,
-        )?.showSnackBar(const SnackBar(content: Text(GameStrings.notThrough)));
+        )?.showSnackBar(SnackBar(content: Text(GameText.notThrough(l))));
       }
     case GameLeaveResult.left:
       for (final sessionId in sessions) {

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
@@ -49,6 +50,8 @@ class WordHuntWaitScreen extends ConsumerStatefulWidget {
 }
 
 class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// Read once, while mounted: the timer never reaches for a context.
   late final ProviderContainer _container;
   Timer? _poll;
@@ -63,7 +66,7 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
       if (wordHuntMyOutcome(session).foundIt) return;
       unawaited(
         SemanticsService.announce(
-          WordHuntStrings.waitNotFound,
+          WordHuntStrings.waitNotFound(l),
           Directionality.of(context),
         ),
       );
@@ -95,7 +98,7 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
       bottom: SizedBox(
         width: double.infinity,
         child: GameSecondaryButton(
-          label: GameStrings.backToGames,
+          label: GameText.backToGames(l),
           onTap: () => backToGames(context),
         ),
       ),
@@ -107,7 +110,7 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
           Semantics(
             header: true,
             child: Text(
-              found ? WordHuntStrings.waitFound : WordHuntStrings.waitNotFound,
+              found ? WordHuntStrings.waitFound(l) : WordHuntStrings.waitNotFound(l),
               textAlign: TextAlign.center,
               style: textTheme.headlineSmall?.copyWith(
                 color: GameTheme.onGround,
@@ -119,7 +122,7 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
           if (found) ...[
             const SizedBox(height: 8),
             Text(
-              wordHuntOutcomeLabel(mine, session.myElapsedMs),
+              wordHuntOutcomeLabel(l, mine, session.myElapsedMs),
               key: const ValueKey('word-hunt-wait-time'),
               textAlign: TextAlign.center,
               style: const TextStyle(
@@ -133,7 +136,7 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
           ],
           const SizedBox(height: 16),
           Text(
-            WordHuntStrings.waitLine(widget.partnerName),
+            WordHuntStrings.waitLine(l, widget.partnerName),
             textAlign: TextAlign.center,
             style: textTheme.bodyLarge?.copyWith(
               color: GameTheme.onGround,

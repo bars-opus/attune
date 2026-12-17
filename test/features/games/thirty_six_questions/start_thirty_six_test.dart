@@ -1,3 +1,4 @@
+import '../support/en.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -330,7 +331,7 @@ void main() {
     expect(outcomes.single, isNot(isA<String>()));
     // Nothing to try again: said as it is (final review, F7).
     expect(
-      thirtySixStartFailureText(outcomes.single),
+      thirtySixStartFailureText(en, outcomes.single),
       'This journey has no chapter left to start.',
     );
     verifyNoInvite();
@@ -510,15 +511,15 @@ void main() {
 
   test('the sentence for each failure', () {
     expect(
-      thirtySixStartFailureText(const ThirtySixNeedsRelationship()),
+      thirtySixStartFailureText(en, const ThirtySixNeedsRelationship()),
       'Games unlock only for an active relationship.',
     );
     expect(
-      thirtySixStartFailureText(const ThirtySixNoChapterLeft()),
+      thirtySixStartFailureText(en, const ThirtySixNoChapterLeft()),
       'This journey has no chapter left to start.',
     );
     expect(
-      thirtySixStartFailureText(ThirtySixInvitationNotSent(Exception('x'))),
+      thirtySixStartFailureText(en, ThirtySixInvitationNotSent(Exception('x'))),
       'The invitation could not be sent. Try again.',
     );
     // Anything else (a read that failed): nothing was sent.
@@ -527,7 +528,7 @@ void main() {
       StateError('signed out'),
       'anything',
     ]) {
-      expect(thirtySixStartFailureText(error), GameStrings.notThrough);
+      expect(thirtySixStartFailureText(en, error), GameStrings.notThrough);
     }
   });
 
@@ -543,7 +544,7 @@ void main() {
       expect(outcomes, hasLength(1));
       verifyInvite(chapter: 2).called(1);
       expect(
-        thirtySixStartFailureText(outcomes.single),
+        thirtySixStartFailureText(en, outcomes.single),
         'The invitation could not be sent. Try again.',
       );
     });
@@ -560,7 +561,7 @@ void main() {
       expect(outcomes, hasLength(1));
       verifyNoInvite();
       expect(
-        thirtySixStartFailureText(outcomes.single),
+        thirtySixStartFailureText(en, outcomes.single),
         GameStrings.notThrough,
       );
     });
@@ -574,14 +575,14 @@ void main() {
       expect(outcomes, hasLength(1));
       verifyNoInvite();
       expect(
-        thirtySixStartFailureText(outcomes.single),
+        thirtySixStartFailureText(en, outcomes.single),
         GameStrings.notThrough,
       );
       // The control: no relationship at all keeps its own sentence.
       relationship = () => null;
       await tap(tester, _Starter.start);
       expect(
-        thirtySixStartFailureText(outcomes.last),
+        thirtySixStartFailureText(en, outcomes.last),
         'Games unlock only for an active relationship.',
       );
     });

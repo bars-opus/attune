@@ -16,6 +16,7 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/paint_ball
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _MockRealtimeChannel extends Mock implements RealtimeChannel {}
 
@@ -143,6 +144,8 @@ Widget _wrap({
     designSize: const Size(390, 844),
     builder:
         (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: MediaQuery(
             data: MediaQueryData(
               size: const Size(390, 844),

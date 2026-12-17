@@ -25,6 +25,7 @@ import 'package:mocktail/mocktail.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/this_or_that_fakes.dart';
+import '../support/en.dart';
 
 GameCardState _card(
   String status, {
@@ -239,7 +240,7 @@ void main() {
 
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.sessionId, 's1');
-    expect(seen.caption, 'Round 3 of 10');
+    expect(seen.captionFor(en), 'Round 3 of 10');
     expect(titles(), ['Your questions', 'Past games', 'From the community']);
   });
 
@@ -326,8 +327,8 @@ void main() {
     await pumpProbe(tester);
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.moveKnown, isFalse);
-    expect(landingAction(seen).label, 'Open game');
-    expect(seen.caption, 'Round 3 of 10');
+    expect(landingAction(seen, en).label, 'Open game');
+    expect(seen.captionFor(en), 'Round 3 of 10');
 
     // The control: the server named the viewer.
     await tester.pumpWidget(const SizedBox());
@@ -338,7 +339,7 @@ void main() {
     await pumpProbe(tester);
     expect(seen.status, GameLandingStatus.yourTurn);
     expect(seen.moveKnown, isTrue);
-    expect(landingAction(seen).label, 'Your turn');
+    expect(landingAction(seen, en).label, 'Your turn');
   });
 
   testWidgets('coming back from the game re-reads where it stands', (
@@ -635,7 +636,7 @@ void main() {
       cards = {'s1': _card('active')};
       await pumpProbe(tester);
       expect(seen.status, GameLandingStatus.yourTurn);
-      return seen.caption;
+      return seen.captionFor(en);
     }
 
     testWidgets('a round past the last reads as the last', (tester) async {
@@ -828,7 +829,7 @@ void main() {
       expect(reads, 2, reason: 'the re-read is out');
       expect(seen.status, GameLandingStatus.yourTurn);
       expect(seen.sessionId, 's1');
-      expect(seen.caption, 'Round 3 of 10');
+      expect(seen.captionFor(en), 'Round 3 of 10');
       expect(titles(), ['Your questions', 'Past games', 'From the community']);
 
       // The control: once the read says there is no game, the tones come.

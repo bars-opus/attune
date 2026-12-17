@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
+import '../support/en.dart';
 
 /// The settings sheet's Support tab with each game's Leave row, on a small
 /// phone: nothing overflows, and the row is one line.
@@ -20,19 +21,19 @@ void main() {
   final rows = {
     'Snakes and Ladders': (
       definition: snakesGame,
-      label: SnakesStrings.endThisGame,
+      label: SnakesStrings.endThisGame(en),
     ),
     'Word Hunt, Start': (
       definition: wordHuntGame,
-      label: WordHuntStrings.endThisHunt,
+      label: WordHuntStrings.endThisHunt(en),
     ),
     'Word Hunt, the hunt': (
       definition: wordHuntGame,
-      label: WordHuntStrings.stopLooking,
+      label: WordHuntStrings.stopLooking(en),
     ),
     '36 Questions': (
       definition: thirtySixGame,
-      label: thirtySixEndJourneyLabel,
+      label: thirtySixEndJourneyLabel(en),
     ),
     'Truth or Dare': (
       definition: truthOrDareGame,

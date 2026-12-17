@@ -5,6 +5,7 @@ import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/custom_truth_or_dare_card.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,7 +47,9 @@ class _CustomTruthOrDareListScreenState
       myCustomTruthOrDareQuestionsProvider,
     );
     // "Your partner" when the name is not known, never "Partner".
-    final partnerName = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partnerName = GameText.partnerLabel(
+      l,
       ref.watch(partnerNameProvider).valueOrNull,
       sentenceStart: true,
     );
@@ -54,9 +57,9 @@ class _CustomTruthOrDareListScreenState
     return DefaultTabController(
       length: 2,
       child: TruthOrDareScaffold(
-        title: 'Your prompts',
+        title: l.games_truthOrDare_yourPrompts,
         bottom: TruthOrDarePrimaryAction(
-          label: 'Write a question',
+          label: l.games_truthOrDare_writeQuestion,
           icon: Icons.add_rounded,
           onPressed: _openCreate,
         ),
@@ -88,7 +91,7 @@ class _CustomTruthOrDareListScreenState
                   context,
                 ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
                 tabs: [
-                  const Tab(text: 'Mine'),
+                  Tab(text: l.games_truthOrDare_mine),
                   Tab(
                     child: Text(
                       partnerName,
@@ -107,9 +110,8 @@ class _CustomTruthOrDareListScreenState
                   _PromptDeck(
                     questions: customQuestionsAsync,
                     emptyIcon: Icons.edit_note_outlined,
-                    emptyTitle: 'No custom questions yet',
-                    emptyMessage:
-                        'Create your own Truth or Dare questions for you and your partner.',
+                    emptyTitle: l.games_truthOrDare_noCustom,
+                    emptyMessage: l.games_truthOrDare_noCustomBody,
                     itemBuilder:
                         (question) => CustomTruthOrDareCard(
                           question: question,
@@ -138,18 +140,16 @@ class _CustomTruthOrDareListScreenState
                       partnerCustomTruthOrDareQuestionsProvider,
                     ),
                     emptyIcon: Icons.person_outline,
-                    emptyTitle: 'No shared questions yet',
-                    emptyMessage: '$partnerName has not shared a question yet.',
+                    emptyTitle: l.games_truthOrDare_noShared,
+                    emptyMessage: l.games_truthOrDare_noSharedBody(partnerName),
                     itemBuilder:
                         (question) => CustomTruthOrDareCard(
                           question: question,
                           isOwnQuestion: false,
                           onReported: () {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Thank you for reporting. We will review it.',
-                                ),
+                              SnackBar(
+                                content: Text(l.games_truthOrDare_reportThanks),
                               ),
                             );
                             ref.invalidate(
@@ -195,9 +195,10 @@ class _PromptDeck extends StatelessWidget {
             ),
           ),
       error:
-          (_, __) => const _DeckMessage(
+          (_, __) => _DeckMessage(
             icon: Icons.cloud_off_rounded,
-            title: 'Something went wrong. Go back and try again.',
+            title:
+                AppLocalizations.of(context)!.games_truthOrDare_wentWrongGoBack,
           ),
       data: (items) {
         if (items.isEmpty) {

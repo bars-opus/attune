@@ -17,6 +17,7 @@ import 'support/demo_game.dart';
 import 'support/fit.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
+import '../support/en.dart';
 
 /// The stats row's controller glyph: muted, beside the count. The primary
 /// button carries the same glyph (owner's newer landing), in its own ink.
@@ -31,14 +32,14 @@ void main() {
   group('the button', () {
     test('says something in every state', () {
       for (final status in GameLandingStatus.values) {
-        final action = landingAction(GameLandingState(status: status));
+        final action = landingAction(GameLandingState(status: status), en);
         expect(action.label, isNotEmpty, reason: '$status');
       }
     });
 
     test('reads Play, Join, Your turn and Play again when you can act', () {
       String label(GameLandingStatus s) =>
-          landingAction(GameLandingState(status: s)).label;
+          landingAction(GameLandingState(status: s), en).label;
 
       expect(label(GameLandingStatus.fresh), 'Play');
       expect(label(GameLandingStatus.invited), 'Join');
@@ -54,7 +55,7 @@ void main() {
       };
       for (final status in GameLandingStatus.values) {
         expect(
-          landingAction(GameLandingState(status: status)).enabled,
+          landingAction(GameLandingState(status: status), en).enabled,
           !disabled.contains(status),
           reason: '$status',
         );
@@ -64,6 +65,7 @@ void main() {
     test('while the game\'s state is loading the button waits', () {
       final action = landingAction(
         const GameLandingState(status: GameLandingStatus.loading),
+        en,
       );
       expect(action.label, 'Play');
       expect(action.enabled, isFalse);
@@ -72,6 +74,7 @@ void main() {
     test('a coming-soon game says so and cannot be started', () {
       final action = landingAction(
         const GameLandingState(status: GameLandingStatus.comingSoon),
+        en,
       );
       expect(action.label, 'Coming soon');
       expect(action.enabled, isFalse);
@@ -84,6 +87,7 @@ void main() {
             status: GameLandingStatus.waiting,
             partnerName: 'Ama',
           ),
+          en,
         ).label,
         'Waiting for Ama',
       );
@@ -97,6 +101,7 @@ void main() {
           sessionId: 's1',
           moveKnown: false,
         ),
+        en,
       );
       expect(action.label, 'Open game');
       expect(action.enabled, isTrue);
@@ -111,6 +116,7 @@ void main() {
           status: GameLandingStatus.yourTurn,
           sessionId: 's1',
         ),
+        en,
       );
       expect(action.label, 'Your turn');
       expect(action.enabled, isTrue);
@@ -125,6 +131,7 @@ void main() {
               status: GameLandingStatus.waiting,
               partnerName: name,
             ),
+            en,
           ).label,
           'Waiting for your partner',
           reason: 'name "$name"',
@@ -185,11 +192,11 @@ void main() {
             tester,
             surface: size,
             theme: theme,
-            state: const GameLandingState(
+            state: GameLandingState(
               status: GameLandingStatus.yourTurn,
               sessionId: 's1',
               partnerName: 'Bartholomew-James',
-              caption: 'Round 3 of 10',
+              captionOf: (_) => 'Round 3 of 10',
               moveKnown: false,
             ),
             onPrimary: () => pressed++,
@@ -218,11 +225,11 @@ void main() {
             tester,
             surface: size,
             theme: theme,
-            state: const GameLandingState(
+            state: GameLandingState(
               status: GameLandingStatus.yourTurn,
               sessionId: 's1',
               partnerName: 'Bartholomew-James',
-              caption: 'Round 3 of 10',
+              captionOf: (_) => 'Round 3 of 10',
             ),
             onPrimary: () {},
           );
@@ -510,10 +517,10 @@ void main() {
     ) async {
       await pump(
         tester,
-        state: const GameLandingState(
+        state: GameLandingState(
           status: GameLandingStatus.waiting,
           partnerName: 'Ama',
-          caption: 'Round 3 of 10',
+          captionOf: (_) => 'Round 3 of 10',
           canRemind: true,
         ),
         onRemind: () {},
@@ -617,9 +624,9 @@ void main() {
     testWidgets('the caption says where the game stands', (tester) async {
       await pump(
         tester,
-        state: const GameLandingState(
+        state: GameLandingState(
           status: GameLandingStatus.yourTurn,
-          caption: 'Round 3 of 10',
+          captionOf: (_) => 'Round 3 of 10',
         ),
       );
 

@@ -9,6 +9,7 @@ import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,10 +58,13 @@ class ThirtySixScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final chapterTitle =
-        chapter == null ? null : thirtySixChapterTitle(chapter!);
+        chapter == null ? null : thirtySixChapterTitle(l, chapter!);
     final heading =
-        question == null ? title : 'Question $question of $questions';
+        question == null
+            ? title
+            : l.games_thirtySix_questionOf(question!, questions);
     return GameScaffold(
       theme: thirtySixTheme,
       title: heading,

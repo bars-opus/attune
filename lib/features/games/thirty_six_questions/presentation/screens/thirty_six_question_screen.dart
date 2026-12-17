@@ -23,6 +23,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/thirty_s
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_answers_so_far.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -608,6 +609,7 @@ class _ThirtySixQuestionScreenState
   /// Opened from this screen's context, above the backdrop: in the game's
   /// dark theme, or it would be light in a light app.
   Future<bool?> _askShortAnswer() {
+    final l = AppLocalizations.of(context)!;
     return showDialog<bool>(
       context: context,
       builder:
@@ -615,19 +617,16 @@ class _ThirtySixQuestionScreenState
             dialogContext,
             thirtySixTheme,
             child: AlertDialog(
-              title: const Text('Short answer'),
-              content: const Text(
-                'Your answer is quite short. A sentence or two is enough.\n\n'
-                'Do you want to submit it anyway?',
-              ),
+              title: Text(l.games_thirtySix_shortAnswerTitle),
+              content: Text(l.games_thirtySix_shortAnswerBody),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Keep writing'),
+                  child: Text(l.games_thirtySix_keepWriting),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Submit anyway'),
+                  child: Text(l.games_thirtySix_submitAnyway),
                 ),
               ],
             ),
@@ -637,6 +636,7 @@ class _ThirtySixQuestionScreenState
 
   Future<bool?> _askSkip(int skipsUsed) {
     final left = 2 - skipsUsed;
+    final l = AppLocalizations.of(context)!;
     return showDialog<bool>(
       context: context,
       builder:
@@ -644,19 +644,16 @@ class _ThirtySixQuestionScreenState
             dialogContext,
             thirtySixTheme,
             child: AlertDialog(
-              title: const Text('Skip this question?'),
-              content: Text(
-                'A replacement question will be selected. '
-                'You have $left skip${left > 1 ? 's' : ''} remaining.',
-              ),
+              title: Text(l.games_thirtySix_skipTitle),
+              content: Text(l.games_thirtySix_skipBody(left)),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Cancel'),
+                  child: Text(l.games_thirtySix_cancel),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Skip'),
+                  child: Text(l.games_thirtySix_skip),
                 ),
               ],
             ),
@@ -693,7 +690,8 @@ class _ThirtySixQuestionScreenState
     final question = _questionOf(round, chapter);
     // Never waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, partnerName, sentenceStart: true);
     final partnerAnswered = _partnerAnswered == true || _partnerRefusedSkip;
     final textTheme = Theme.of(context).textTheme;
 
@@ -723,17 +721,15 @@ class _ThirtySixQuestionScreenState
       },
       steps: [
         GameCoachStep(
-          text: 'Read the question. There is no clock.',
+          text: l.games_thirtySix_coach1,
           target: _cardKey,
         ),
         GameCoachStep(
-          text: 'Write your answer. A sentence or two is enough.',
+          text: l.games_thirtySix_coach2,
           target: _fieldKey,
         ),
         GameCoachStep(
-          text:
-              '$partner answers the same question. You see each '
-              'other\'s answers once you have each answered.',
+          text: l.games_thirtySix_coach3(partner),
         ),
       ],
       child: child,
@@ -748,15 +744,13 @@ class _ThirtySixQuestionScreenState
         !_write.failed
             ? null
             : _last == _Write.skip
-            ? 'The question could not be skipped. Try again.'
-            : 'Your answer could not be sent. Try again.';
+            ? l.games_thirtySix_skipFailed
+            : l.games_thirtySix_sendFailed;
     final String? notice = switch (_notice) {
-      _Notice.noSkips => 'No skips left. You share two per chapter.',
-      _Notice.partnerAlready => '$partner has already answered this one.',
+      _Notice.noSkips => l.games_thirtySix_noSkipsLeft,
+      _Notice.partnerAlready => l.games_thirtySix_partnerAlready(partner),
       null =>
-        swapped
-            ? 'This question was swapped. Your words are still here.'
-            : null,
+        swapped ? l.games_thirtySix_questionSwapped : null,
     };
 
     final body = Column(
@@ -769,7 +763,7 @@ class _ThirtySixQuestionScreenState
         const SizedBox(height: 24),
         // White: the body sits on the game's colour.
         Text(
-          'Your answer',
+          l.games_thirtySix_yourAnswer,
           style: textTheme.titleSmall?.copyWith(
             color: GameTheme.onGround,
             fontWeight: FontWeight.w700,
@@ -781,7 +775,7 @@ class _ThirtySixQuestionScreenState
           controller: _answer,
           focusNode: _focus,
           readOnly: quiet,
-          hint: 'A sentence or two is enough...',
+          hint: l.games_thirtySix_answerHint,
           maxLength: 400,
           onChanged: _onEdited,
         ),
@@ -793,21 +787,21 @@ class _ThirtySixQuestionScreenState
         const SizedBox(height: 10),
         _line(
           Icons.lock_outline_rounded,
-          '$partner sees your answer once you have each answered.',
+          l.games_thirtySix_partnerSeesAfter(partner),
           textTheme,
         ),
         if (partnerAnswered) ...[
           const SizedBox(height: 8),
           _line(
             Icons.check_circle_rounded,
-            '$partner has answered this one.',
+            l.games_thirtySix_partnerAnsweredThis(partner),
             textTheme,
           ),
         ],
         if (chapter?.anyRevealed ?? false) ...[
           const SizedBox(height: 20),
           GameSecondaryButton(
-            label: 'See answers so far',
+            label: l.games_thirtySix_seeAnswersSoFar,
             onTap:
                 () => openThirtySixAnswersSoFar(
                   context,
@@ -847,14 +841,14 @@ class _ThirtySixQuestionScreenState
               child: GameFailureLine(text: notice),
             ),
           GamePrimaryButton(
-            label: 'Submit answer',
+            label: l.games_thirtySix_submitAnswer,
             busy: sending,
             onTap: !quiet && hasWords ? _submit : null,
           ),
           if (!partnerAnswered) ...[
             const SizedBox(height: 12),
             GameSecondaryButton(
-              label: 'Skip question',
+              label: l.games_thirtySix_skipQuestion,
               onTap: quiet ? null : _skip,
             ),
           ],

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/ui/motion/reduce_motion.dart';
@@ -107,7 +108,7 @@ class _RoundHandoffState extends State<RoundHandoff>
     return MergeSemantics(
       child: Semantics(
         button: true,
-        label: 'Back to chat',
+        label: AppLocalizations.of(context)!.games_platform_backToChat,
         onTap: _leave,
         child: GestureDetector(
           // Anywhere on the screen, not a button. The player who has read

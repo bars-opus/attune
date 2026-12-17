@@ -8,6 +8,8 @@ import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
     hide
         currentRelationshipIdProvider,
@@ -33,18 +35,19 @@ final GameDefinition thisOrThatGame = GameDefinition(
   gameType: 'this_or_that',
   title: gameTypeDisplayName('this_or_that'),
   collectionLabel: 'Quick play',
-  tagline: 'Quick choices, shared reveals',
+  tagline: AppLocalizationsEn().games_platform_tagline_thisOrThat,
   theme: thisOrThatTheme,
   icon: gameGlyphFor('this_or_that'),
   heroBuilder: (context, theme) => const _ThisOrThatHero(),
   artworkBuilder: thisOrThatArtwork,
-  howToPlay: const [
-    'Tap THIS or THAT to answer each of the ten questions.',
-    'Check your answers, then lock them in.',
-    'Your answers stay hidden until you have both locked in.',
-    'Then every answer turns over, one question at a time.',
-    'There are no wrong answers.',
-  ],
+  howToPlayOf:
+      (l) => [
+        l.games_thisOrThat_howToPlay1,
+        l.games_thisOrThat_howToPlay2,
+        l.games_thisOrThat_howToPlay3,
+        l.games_thisOrThat_howToPlay4,
+        l.games_thisOrThat_howToPlay5,
+      ],
   controller: const ThisOrThatController(),
 );
 
@@ -121,14 +124,21 @@ class ThisOrThatController extends GameController {
       sessionId: live.sessionId,
       partnerName: live.partnerName,
       moveKnown: live.moveKnown,
-      caption:
+      captionOf:
           play != null && total > 0
               ? (play.iLockedIn
-                  ? 'Your answers are locked in'
-                  : '${play.myAnsweredCount} of $total answered')
+                  ? (l) => l.games_thisOrThat_captionLockedIn
+                  : (l) => l.games_thisOrThat_captionAnswered(
+                    play.myAnsweredCount,
+                    total,
+                  ))
               : total > 0
-              ? GameStrings.roundOf(session.currentRound.clamp(1, total), total)
-              : live.caption,
+              ? (l) => GameText.roundOf(
+                l,
+                session.currentRound.clamp(1, total),
+                total,
+              )
+              : live.captionOf,
       // Only a game under way has a round to nudge about: an invitation
       // the partner has not accepted is waiting too.
       canRemind:
@@ -195,8 +205,8 @@ class ThisOrThatController extends GameController {
     final sessionId = state.sessionId;
     if (sessionId == null) return;
     final messenger = ScaffoldMessenger.of(context);
-    final name = state.partnerName?.trim();
-    final partnerName = name == null || name.isEmpty ? 'your partner' : name;
+    final l = AppLocalizations.of(context)!;
+    final partnerName = GameText.partnerLabel(l, state.partnerName?.trim());
     // Read before the wait: the page, and its ref, may be gone after it.
     final sent = ref.read(_nudgeSentProvider(sessionId).notifier);
     try {
@@ -212,11 +222,11 @@ class ThisOrThatController extends GameController {
         ref.read(hapticsProvider).light();
       }
       messenger.showSnackBar(
-        SnackBar(content: Text('A gentle nudge was sent to $partnerName.')),
+        SnackBar(content: Text(l.games_thisOrThat_nudgeSent(partnerName))),
       );
     } catch (_) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('The reminder could not be sent yet.')),
+        SnackBar(content: Text(l.games_thisOrThat_nudgeFailed)),
       );
     }
   }
@@ -239,17 +249,18 @@ class ThisOrThatController extends GameController {
     // will most likely be, so the list does not jump, but start nothing
     // until the read says no game is on.
     final reading = state.status == GameLandingStatus.loading;
+    final l = AppLocalizations.of(context)!;
     return [
       // A new game cannot start while one is under way.
       if (!inProgress)
         for (final tone in thisOrThatTones)
           GameEntry(
-            title: tone.label,
-            subtitle: tone.description,
+            title: tone.label(l),
+            subtitle: tone.description(l),
             // Subscriptions phase 3: Spicy and Intimate carry the Plus mark.
             trailing:
                 premiumGameTones.contains(tone.id)
-                    ? PlusMark(feature: tone.label)
+                    ? PlusMark(feature: tone.label(l))
                     : null,
             // The page's context, not the row's: a re-read while the game
             // is being created can take the tone rows away, and a game
@@ -268,19 +279,19 @@ class ThisOrThatController extends GameController {
                     },
           ),
       GameEntry(
-        title: 'Your questions',
+        title: l.games_thisOrThat_yourQuestions,
         onTap:
             (rowContext) =>
                 unawaited(rowContext.pushNamed('thisOrThatCustomList')),
       ),
       GameEntry(
-        title: 'Past games',
+        title: l.games_thisOrThat_pastGames,
         onTap:
             (rowContext) =>
                 unawaited(rowContext.pushNamed('thisOrThatSessionHistory')),
       ),
       GameEntry(
-        title: 'From the community',
+        title: l.games_thisOrThat_fromCommunity,
         onTap:
             (rowContext) => unawaited(
               rowContext.pushNamed(
@@ -324,27 +335,28 @@ class _ThisOrThatHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Semantics(
-      label: 'THIS or THAT',
+      label: l.games_thisOrThat_heroSemantics,
       excludeSemantics: true,
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _word('THIS', _thisColor),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12),
+            _word(l.games_thisOrThat_sideThis.toUpperCase(), _thisColor),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
-                'or',
-                style: TextStyle(
+                l.games_thisOrThat_heroOr,
+                style: const TextStyle(
                   color: GameTheme.onGround,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            _word('THAT', _thatColor),
+            _word(l.games_thisOrThat_sideThat.toUpperCase(), _thatColor),
           ],
         ),
       ),

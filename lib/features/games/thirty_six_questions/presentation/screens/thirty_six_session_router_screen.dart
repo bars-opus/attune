@@ -18,6 +18,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/thirty_s
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_end_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,13 +57,14 @@ Widget thirtySixStepScreen(
   ThirtySixStep step,
   ThirtySixChapterSnapshot? chapter, {
   required VoidCallback onBack,
+  required AppLocalizations l,
   GameEndWitness? witness,
 }) {
   final round = step.round;
   final notFound = ThirtySixStatusScreen(
     icon: Icons.search_off_rounded,
-    title: 'This chapter could not be found.',
-    actionLabel: GameStrings.backToGames,
+    title: l.games_thirtySix_chapterNotFound,
+    actionLabel: GameText.backToGames(l),
     onAction: onBack,
   );
   if (chapter == null) return notFound;
@@ -73,13 +75,15 @@ Widget thirtySixStepScreen(
       final expired = chapter.abandonReason == 'invite_expired';
       return ThirtySixStatusScreen(
         icon: Icons.hourglass_disabled_outlined,
-        title: expired ? 'This invitation has ended' : 'This chapter has ended',
+        title:
+            expired
+                ? l.games_thirtySix_invitationEnded
+                : l.games_thirtySix_chapterEnded,
         message:
             expired
-                ? 'Invitations last 48 hours. Start the chapter again from '
-                    '36 Questions.'
-                : 'Start again from 36 Questions whenever you like.',
-        actionLabel: GameStrings.backToGames,
+                ? l.games_thirtySix_invitationEndedBody
+                : l.games_thirtySix_chapterEndedBody,
+        actionLabel: GameText.backToGames(l),
         onAction: onBack,
       );
     case ThirtySixStepKind.invitation:
@@ -283,6 +287,7 @@ class _ThirtySixSessionRouterScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final userId = ref.watch(currentUserIdProvider);
     // Watched here, above the gate: it is forgotten once nothing listens,
     // and a watch inside the gate's data would close whenever the gate
@@ -303,23 +308,28 @@ class _ThirtySixSessionRouterScreenState
       signedIn: userId != null,
       loading: (_) => const ThirtySixLoadingScreen(),
       signIn:
-          (_) => const ThirtySixStatusScreen(
+          (_) => ThirtySixStatusScreen(
             icon: Icons.lock_outline_rounded,
-            title: GameStrings.signInToContinue,
+            title: GameText.signInToContinue(l),
           ),
       error:
           (_, retry, busy) => ThirtySixStatusScreen(
             icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
+            title: GameText.somethingWentWrong(l),
+            actionLabel: GameText.tryAgain(l),
             onAction: retry,
             busy: busy,
           ),
-      builder: (_, gate) => _chapter(gate, visit, userId),
+      builder: (_, gate) => _chapter(gate, visit, userId, l),
     );
   }
 
-  Widget _chapter(GameGate gate, ThirtySixVisit visit, String? userId) {
+  Widget _chapter(
+    GameGate gate,
+    ThirtySixVisit visit,
+    String? userId,
+    AppLocalizations l,
+  ) {
     // Never waited for: no name is "your partner".
     final partnerName = gate.watch(partnerNameProvider).valueOrNull;
     return gate.when(
@@ -350,6 +360,7 @@ class _ThirtySixSessionRouterScreenState
             step,
             chapter,
             onBack: _toGames,
+            l: l,
             witness: _witness,
           ),
         );
@@ -359,7 +370,7 @@ class _ThirtySixSessionRouterScreenState
         if (!inPlay || !thirtySixOffersLeave(step.kind)) return screen;
         return GameLeaveScope(
           onLeave: () => _leaveGame(chapter.journeyId, partnerName),
-          label: thirtySixEndJourneyLabel,
+          label: thirtySixEndJourneyLabel(l),
           child: screen,
         );
       },

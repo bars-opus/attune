@@ -27,6 +27,7 @@ import '../platform/support/route_recorder.dart';
 import '../platform/support/quietly.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_landing_support.dart';
+import '../support/en.dart';
 
 const wordHuntController = WordHuntController();
 
@@ -199,12 +200,12 @@ void main() {
 
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(screen(tester).entries, isEmpty);
-    expect(find.text(WordHuntStrings.seeLastHunt), findsNothing);
-    expect(find.text(WordHuntStrings.pastGames), findsNothing);
+    expect(find.text(WordHuntStrings.seeLastHunt(en)), findsNothing);
+    expect(find.text(WordHuntStrings.pastGames(en)), findsNothing);
     // The control: the page is Word Hunt's, read once.
-    expect(find.text(WordHuntStrings.tagline), findsOneWidget);
+    expect(find.text(WordHuntStrings.tagline(en)), findsOneWidget);
     expect(standingReads(), 1);
   });
 
@@ -229,7 +230,7 @@ void main() {
     await pumpPage(tester, partnerName: null);
 
     expect(find.text('YOUR PARTNER STARTED A HUNT'), findsOneWidget);
-    expect(screen(tester).state.caption, 'Your partner started a hunt');
+    expect(screen(tester).state.captionFor(en), 'Your partner started a hunt');
     expect(find.textContaining('Partner'), findsNothing);
     expect(find.textContaining('Ama'), findsNothing);
     expect(gateway.nameReads, [wordHuntPartner]);
@@ -314,16 +315,16 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Play again'),
       findsOneWidget,
     );
-    expect(screen(tester).state.caption, isNull);
+    expect(screen(tester).state.captionFor(en), isNull);
     expect(rowTitles(tester), [
-      WordHuntStrings.seeLastHunt,
-      WordHuntStrings.pastGames,
+      WordHuntStrings.seeLastHunt(en),
+      WordHuntStrings.pastGames(en),
     ]);
     // No numbers in front of them (decision 29).
-    expect(find.text('1. ${WordHuntStrings.seeLastHunt}'), findsNothing);
-    expect(find.text(WordHuntStrings.seeLastHunt), findsOneWidget);
+    expect(find.text('1. ${WordHuntStrings.seeLastHunt(en)}'), findsNothing);
+    expect(find.text(WordHuntStrings.seeLastHunt(en)), findsOneWidget);
 
-    await tester.tap(find.text(WordHuntStrings.seeLastHunt));
+    await tester.tap(find.text(WordHuntStrings.seeLastHunt(en)));
     await tester.pumpAndSettle();
     expect(find.text(wordHuntOpened('s1')), findsOneWidget);
     expect(gateway.count('createSession'), 0);
@@ -348,11 +349,11 @@ void main() {
     );
     expect(rowTitles(tester), [
       GameStrings.openGame,
-      WordHuntStrings.seeLastHunt,
-      WordHuntStrings.pastGames,
+      WordHuntStrings.seeLastHunt(en),
+      WordHuntStrings.pastGames(en),
     ]);
 
-    await tester.tap(find.text(WordHuntStrings.seeLastHunt));
+    await tester.tap(find.text(WordHuntStrings.seeLastHunt(en)));
     await tester.pumpAndSettle();
     expect(find.text(wordHuntOpened('s1')), findsOneWidget);
     await back(tester);
@@ -417,7 +418,7 @@ void main() {
     final said = await quietly(() => tapPrimary(tester));
 
     expect(said, isNotEmpty);
-    expect(find.text(WordHuntStrings.tooManyGames), findsOneWidget);
+    expect(find.text(WordHuntStrings.tooManyGames(en)), findsOneWidget);
     expect(find.textContaining('server sentence'), findsNothing);
     expect(find.textContaining('opened:'), findsNothing);
     expect(gateway.hunt, isNull);
@@ -846,8 +847,8 @@ void main() {
     expect(seen.status, GameLandingStatus.finished);
     final rows = wordHuntController.entries(probeContext, probeRef, seen);
     expect(rows.map((row) => row.title), [
-      WordHuntStrings.seeLastHunt,
-      WordHuntStrings.pastGames,
+      WordHuntStrings.seeLastHunt(en),
+      WordHuntStrings.pastGames(en),
     ]);
 
     // Ama signs in; where she stands is read, and held.
@@ -888,8 +889,8 @@ void main() {
       expect(wordHuntGame.title, 'Word Hunt');
       expect(wordHuntGame.collectionLabel, 'Arcade');
       expect(wordHuntGame.tagline, 'One hidden word. Find it your own way.');
-      expect(wordHuntGame.howToPlay, WordHuntStrings.howToPlay);
-      expect(wordHuntGame.howToPlay, hasLength(6));
+      expect(wordHuntGame.howToPlayIn(en), WordHuntStrings.howToPlay(en));
+      expect(wordHuntGame.howToPlayIn(en), hasLength(6));
       expect(wordHuntGame.numberedRows, isFalse);
       expect(wordHuntGame.controller, isA<WordHuntController>());
       expect(wordHuntGame.availability, GameAvailability.launch);

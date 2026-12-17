@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_destinations.dart';
@@ -43,14 +44,14 @@ final legacyGameOpenerProvider = Provider<LegacyGameOpener>((ref) {
       ref.invalidate(currentRelationshipIdProvider);
       if (!context.mounted) return;
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.couldNotStart)),
+        SnackBar(content: Text(GameText.couldNotStart(AppLocalizations.of(context)!))),
       );
       return;
     }
     if (!context.mounted) return;
     if (relationshipId == null) {
       messenger?.showSnackBar(
-        const SnackBar(content: Text(GameStrings.needsRelationship)),
+        SnackBar(content: Text(GameText.needsRelationship(AppLocalizations.of(context)!))),
       );
       return;
     }

@@ -6,6 +6,7 @@ import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.d
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -51,15 +52,17 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
 
   CustomTruthOrDareQuestion get question => widget.question;
 
-  String get _toneDisplay {
+  String _toneDisplay(AppLocalizations l) {
     for (final tone in truthOrDareTones) {
-      if (tone.id == question.tone) return '${tone.emoji} ${tone.label}';
+      if (tone.id == question.tone) return '${tone.emoji} ${tone.label(l)}';
     }
-    return truthOrDareToneLabel(question.tone);
+    return truthOrDareToneLabel(l, question.tone);
   }
 
-  String get _typeDisplay {
-    return question.questionType == 'truth' ? '🗣 Truth' : '🎯 Dare';
+  String _typeDisplay(AppLocalizations l) {
+    return question.questionType == 'truth'
+        ? l.games_truthOrDare_typeTruth
+        : l.games_truthOrDare_typeDare;
   }
 
   /// Runs one write, once at a time, and says so in plain words if it
@@ -77,8 +80,10 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('That change did not go through. Try again.'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_truthOrDare_changeFailed,
+          ),
         ),
       );
     } finally {
@@ -93,27 +98,27 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
     final error = gameMaterialTheme(context, truthOrDareTheme).colorScheme.error;
     final confirm = await showDialog<bool>(
       context: context,
-      builder:
-          (dialogContext) => truthOrDareDarkTheme(
-            dialogContext,
-            child: AlertDialog(
-              title: const Text('Delete question?'),
-              content: const Text(
-                'This question will be removed for you and your partner.',
+      builder: (dialogContext) {
+        final l = AppLocalizations.of(dialogContext)!;
+        return truthOrDareDarkTheme(
+          dialogContext,
+          child: AlertDialog(
+            title: Text(l.games_truthOrDare_deleteTitle),
+            content: Text(l.games_truthOrDare_deleteBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(l.games_truthOrDare_cancel),
               ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  style: TextButton.styleFrom(foregroundColor: error),
-                  child: const Text('Delete'),
-                ),
-              ],
-            ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                style: TextButton.styleFrom(foregroundColor: error),
+                child: Text(l.games_truthOrDare_delete),
+              ),
+            ],
           ),
+        );
+      },
     );
     if (confirm != true || !mounted) return;
     final delete = deleteCustomTruthOrDareQuestionProvider(question.id);
@@ -137,28 +142,30 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
   Future<void> _report() async {
     final reason = await showDialog<String>(
       context: context,
-      builder:
-          (dialogContext) => truthOrDareDarkTheme(
-            dialogContext,
-            child: AlertDialog(
-              title: const Text('Report question'),
-              content: const Text('Why are you reporting this question?'),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, null),
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, 'inappropriate'),
-                  child: const Text('Inappropriate'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, 'offensive'),
-                  child: const Text('Offensive'),
-                ),
-              ],
-            ),
+      builder: (dialogContext) {
+        final l = AppLocalizations.of(dialogContext)!;
+        return truthOrDareDarkTheme(
+          dialogContext,
+          child: AlertDialog(
+            title: Text(l.games_truthOrDare_reportTitle),
+            content: Text(l.games_truthOrDare_reportBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, null),
+                child: Text(l.games_truthOrDare_cancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'inappropriate'),
+                child: Text(l.games_truthOrDare_inappropriate),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'offensive'),
+                child: Text(l.games_truthOrDare_offensive),
+              ),
+            ],
           ),
+        );
+      },
     );
     if (reason == null || !mounted) return;
     final report = reportCustomTruthOrDareQuestionProvider((
@@ -176,6 +183,7 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
     final palette = TruthOrDarePalette.of(context);
     final textTheme = Theme.of(context).textTheme;
     final kindColor = palette.accentFor(question.questionType);
+    final l = AppLocalizations.of(context)!;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 16),
@@ -195,9 +203,9 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    _Badge(text: _typeDisplay, color: kindColor),
+                    _Badge(text: _typeDisplay(l), color: kindColor),
                     _Badge(
-                      text: _toneDisplay,
+                      text: _toneDisplay(l),
                       color:
                           TruthOrDarePalette.of(
                             context,
@@ -227,7 +235,7 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
                 truthOrDareDarkTheme(
                   context,
                   child: PopupMenuButton<_PromptAction>(
-                    tooltip: 'Question actions',
+                    tooltip: l.games_truthOrDare_questionActions,
                     icon: Icon(
                       Icons.more_vert,
                       size: 20,
@@ -251,22 +259,22 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
                                     value: _PromptAction.privacy,
                                     child: Text(
                                       question.isPrivate
-                                          ? 'Share with your partner'
-                                          : 'Make private',
+                                          ? l.games_truthOrDare_shareWithPartner
+                                          : l.games_truthOrDare_makePrivate,
                                     ),
                                   ),
-                                  const PopupMenuItem(
+                                  PopupMenuItem(
                                     value: _PromptAction.delete,
                                     child: Text(
-                                      'Delete',
-                                      style: TextStyle(color: _deleteRed),
+                                      l.games_truthOrDare_delete,
+                                      style: const TextStyle(color: _deleteRed),
                                     ),
                                   ),
                                 ]
-                                : const [
+                                : [
                                   PopupMenuItem(
                                     value: _PromptAction.report,
-                                    child: Text('Report'),
+                                    child: Text(l.games_truthOrDare_report),
                                   ),
                                 ],
                   ),
@@ -290,11 +298,11 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
           Row(
             children: [
               if (question.isPrivate) ...[
-                _Badge(text: 'Private', color: palette.mutedInk),
+                _Badge(text: l.games_truthOrDare_private, color: palette.mutedInk),
                 const SizedBox(width: 8),
               ],
               Text(
-                'Used ${question.timesUsed} time${question.timesUsed != 1 ? 's' : ''}',
+                l.games_truthOrDare_usedTimes(question.timesUsed),
                 style: textTheme.bodySmall?.copyWith(color: palette.mutedInk),
               ),
             ],

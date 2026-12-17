@@ -1,3 +1,5 @@
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
@@ -45,7 +47,8 @@ class GameComposerBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(gameComposerProvider(relationshipId));
     final colorScheme = Theme.of(context).colorScheme;
-    final title = gameTypeDisplayName(gameType);
+    final l = AppLocalizations.of(context)!;
+    final title = GameText.gameName(l, gameType);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(Spacing.sm.w, Spacing.xs.h, Spacing.sm.w, 0),
@@ -53,7 +56,7 @@ class GameComposerBar extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (state.errorMessage != null)
+          if (state.errorMessage != null || state.problem != null)
             Padding(
               padding: EdgeInsets.only(
                 bottom: Spacing.xs.h,
@@ -61,7 +64,12 @@ class GameComposerBar extends ConsumerWidget {
                 right: Spacing.sm.w,
               ),
               child: Text(
-                state.errorMessage!,
+                switch (state.problem) {
+                  GameComposerProblem.couldNotSend =>
+                    l.games_platform_inviteCouldNotSend,
+                  GameComposerProblem.needsPlus => l.games_platform_invitePlus,
+                  null => state.errorMessage!,
+                },
                 style: TextStyle(color: colorScheme.error, fontSize: 12),
               ),
             ),
@@ -104,7 +112,7 @@ class GameComposerBar extends ConsumerWidget {
                   child: InfoRowWidget(
                     pinAvatar: true,
                     title: title,
-                    subtitle: 'Invite them to play',
+                    subtitle: l.games_platform_inviteSubtitle,
                     // The game's own scene, as its hub card shows it.
                     leadingWidget: GameArtworkTile(
                       gameType: gameType,
@@ -153,7 +161,7 @@ class _RemoveButton extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: onCancel != null,
-      label: 'Remove game invitation',
+      label: AppLocalizations.of(context)!.games_platform_removeInvite,
       child: SizedBox(
         width: 36,
         height: 36,

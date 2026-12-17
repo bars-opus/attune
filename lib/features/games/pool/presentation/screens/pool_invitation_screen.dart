@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_invite_screen.dart';
@@ -51,6 +52,8 @@ enum _Write { join, decline }
 
 class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
     with GameWriteGates<PoolInvitationScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   String get _sessionId => widget.reading.session!.sessionId;
 
   bool _rereading() => poolRereading(
@@ -134,7 +137,7 @@ class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
           : _last == _Write.decline && _decline.failed;
 
   String get _failureText =>
-      _last == _Write.join ? PoolStrings.joinFailed : GameStrings.notThrough;
+      _last == _Write.join ? PoolStrings.joinFailed(l) : GameText.notThrough(l);
 
   bool get _declining => _decline.busy != null || _decline.written;
 
@@ -147,10 +150,10 @@ class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
         icon: Icons.flag_outlined,
         label:
             iBreak
-                ? PoolStrings.inviteYouBreak
-                : PoolStrings.inviteTheyBreak(widget.partnerName),
+                ? PoolStrings.inviteYouBreak(l)
+                : PoolStrings.inviteTheyBreak(l, widget.partnerName),
       ),
-      (icon: Icons.timer_off_outlined, label: PoolStrings.inviteNoClock),
+      (icon: Icons.timer_off_outlined, label: PoolStrings.inviteNoClock(l)),
     ];
   }
 
@@ -158,10 +161,10 @@ class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
     final quiet = _quiet;
     return GameInviteScreen(
       definition: poolGame,
-      status: PoolStrings.inviteWaitingForYou,
-      heading: PoolStrings.inviteHeading(widget.partnerName),
+      status: PoolStrings.inviteWaitingForYou(l),
+      heading: PoolStrings.inviteHeading(l, widget.partnerName),
       facts: _facts,
-      note: PoolStrings.inviteNote,
+      note: PoolStrings.inviteNote(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -172,13 +175,13 @@ class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
             failureText: _failureText,
           ),
           GamePrimaryButton(
-            label: PoolStrings.join,
+            label: PoolStrings.join(l),
             busy: _join.busy != null || _join.written,
             onTap: quiet ? null : _joinGame,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: PoolStrings.notNow,
+            label: PoolStrings.notNow(l),
             onTap: quiet ? null : _declineGame,
           ),
         ],
@@ -190,10 +193,10 @@ class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
     final quiet = _quiet;
     return GameInviteScreen(
       definition: poolGame,
-      status: PoolStrings.captionInvitationSent,
-      heading: PoolStrings.inviteSentHeading(widget.partnerName),
+      status: PoolStrings.captionInvitationSent(l),
+      heading: PoolStrings.inviteSentHeading(l, widget.partnerName),
       facts: _facts,
-      note: PoolStrings.inviteNote,
+      note: PoolStrings.inviteNote(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -204,7 +207,7 @@ class _PoolInvitationScreenState extends ConsumerState<PoolInvitationScreen>
             failureText: _failureText,
           ),
           GameSecondaryButton(
-            label: PoolStrings.cancelInvitation,
+            label: PoolStrings.cancelInvitation(l),
             onTap: quiet ? null : _declineGame,
           ),
         ],

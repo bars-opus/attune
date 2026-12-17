@@ -6,6 +6,7 @@ import 'package:attune/features/games/sliding_scale/presentation/screens/sliding
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Reads the tier in force wherever it is placed.
 class _TierProbe extends StatelessWidget {
@@ -23,7 +24,9 @@ class _TierProbe extends StatelessWidget {
 void main() {
   Widget host(Widget child) => ScreenUtilInit(
     designSize: const Size(375, 812),
-    builder: (context, _) => MaterialApp(home: Scaffold(body: child)),
+    builder: (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,home: Scaffold(body: child)),
   );
 
   testWidgets('a game declares its tier without any wrapper around it', (

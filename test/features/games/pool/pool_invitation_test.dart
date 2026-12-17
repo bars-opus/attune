@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../platform/support/controlled_live.dart';
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Pool's invitation through the real router, as chess_invitation_test:
 /// who breaks, no clock, Join, Not now and Cancel invitation.
@@ -40,33 +41,33 @@ void main() {
       'there is no clock, on the shared invite screen', (tester) async {
     await open(tester, theirs());
     expect(find.byType(GameInviteScreen), findsOneWidget);
-    expect(find.text(PoolStrings.inviteHeading('Ama')), findsOneWidget);
-    expect(find.text(PoolStrings.inviteYouBreak), findsOneWidget);
-    expect(find.text(PoolStrings.inviteNoClock), findsOneWidget);
-    expect(find.text(PoolStrings.join), findsOneWidget);
-    expect(find.text(PoolStrings.notNow), findsOneWidget);
+    expect(find.text(PoolStrings.inviteHeading(en, 'Ama')), findsOneWidget);
+    expect(find.text(PoolStrings.inviteYouBreak(en)), findsOneWidget);
+    expect(find.text(PoolStrings.inviteNoClock(en)), findsOneWidget);
+    expect(find.text(PoolStrings.join(en)), findsOneWidget);
+    expect(find.text(PoolStrings.notNow(en)), findsOneWidget);
   });
 
   testWidgets('my invitation says Ama breaks and offers Cancel invitation', (
     tester,
   ) async {
     await open(tester, mine());
-    expect(find.text(PoolStrings.inviteSentHeading('Ama')), findsOneWidget);
-    expect(find.text(PoolStrings.inviteTheyBreak('Ama')), findsOneWidget);
-    expect(find.text(PoolStrings.inviteNoClock), findsOneWidget);
-    expect(find.text(PoolStrings.cancelInvitation), findsOneWidget);
-    expect(find.text(PoolStrings.join), findsNothing);
+    expect(find.text(PoolStrings.inviteSentHeading(en, 'Ama')), findsOneWidget);
+    expect(find.text(PoolStrings.inviteTheyBreak(en, 'Ama')), findsOneWidget);
+    expect(find.text(PoolStrings.inviteNoClock(en)), findsOneWidget);
+    expect(find.text(PoolStrings.cancelInvitation(en)), findsOneWidget);
+    expect(find.text(PoolStrings.join(en)), findsNothing);
   });
 
   testWidgets('Join accepts, and the table is next with my break', (
     tester,
   ) async {
     await open(tester, theirs());
-    await tester.tap(find.text(PoolStrings.join));
+    await tester.tap(find.text(PoolStrings.join(en)));
     await tester.pumpAndSettle();
     expect(referee.count('acceptSession'), 1);
     expect(find.byType(PoolPlayScreen), findsOneWidget);
-    expect(find.text(PoolStrings.yourShot), findsOneWidget);
+    expect(find.text(PoolStrings.yourShot(en)), findsOneWidget);
   });
 
   testWidgets('Join that fails says so in place and reads nothing again', (
@@ -75,17 +76,17 @@ void main() {
     await open(tester, theirs());
     final before = referee.count('getState');
     referee.failNext(const SocketException('offline'));
-    await tester.tap(find.text(PoolStrings.join));
+    await tester.tap(find.text(PoolStrings.join(en)));
     await tester.pumpAndSettle();
-    expect(find.text(PoolStrings.joinFailed), findsOneWidget);
+    expect(find.text(PoolStrings.joinFailed(en)), findsOneWidget);
     expect(referee.count('getState'), before);
     expect(find.byType(PoolInvitationScreen), findsOneWidget);
   });
 
   testWidgets('two taps on Join join once', (tester) async {
     await open(tester, theirs());
-    await tester.tap(find.text(PoolStrings.join));
-    await tester.tap(find.text(PoolStrings.join), warnIfMissed: false);
+    await tester.tap(find.text(PoolStrings.join(en)));
+    await tester.tap(find.text(PoolStrings.join(en)), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(referee.count('acceptSession'), 1);
   });
@@ -93,7 +94,7 @@ void main() {
   testWidgets('Not now ends it while it waits, and leaves by the game\'s '
       'route', (tester) async {
     await open(tester, theirs());
-    await tester.tap(find.text(PoolStrings.notNow));
+    await tester.tap(find.text(PoolStrings.notNow(en)));
     await tester.pumpAndSettle();
     expect(referee.count('endSession'), 1);
     expect(referee.game.status, 'abandoned');
@@ -104,7 +105,7 @@ void main() {
       'is shown', (tester) async {
     await open(tester, mine());
     referee.partnerAccepts();
-    await tester.tap(find.text(PoolStrings.cancelInvitation));
+    await tester.tap(find.text(PoolStrings.cancelInvitation(en)));
     await tester.pumpAndSettle();
     expect(referee.game.status, 'active');
     expect(find.byType(PoolPlayScreen), findsOneWidget);

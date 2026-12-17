@@ -19,6 +19,8 @@ import 'package:attune/features/games/thirty_six_questions/presentation/start_th
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_account.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_questions_artwork.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,20 +38,21 @@ final GameDefinition thirtySixGame = GameDefinition(
   gameType: '36_questions',
   title: gameTypeDisplayName('36_questions'),
   collectionLabel: 'Go deeper',
-  tagline: 'A slow, guided way to feel closer',
+  tagline: AppLocalizationsEn().games_platform_tagline_thirtySix,
   theme: thirtySixTheme,
   icon: gameGlyphFor('36_questions'),
   heroBuilder:
       (context, theme) => const GameLetterTiles(word: '36', tileSize: 52),
   artworkBuilder: thirtySixQuestionsArtwork,
-  howToPlay: const [
-    'Three chapters of twelve questions. Each chapter goes a little deeper.',
-    'You each answer the same question, in your own words.',
-    'Answers are shown once you have each answered, never before.',
-    'Answer at your own pace: you never wait to go on to the next question.',
-    'A chapter has two skips between you.',
-    'There is no clock. A chapter can wait for days.',
-  ],
+  howToPlayOf:
+      (l) => [
+        l.games_thirtySix_howToPlay1,
+        l.games_thirtySix_howToPlay2,
+        l.games_thirtySix_howToPlay3,
+        l.games_thirtySix_howToPlay4,
+        l.games_thirtySix_howToPlay5,
+        l.games_thirtySix_howToPlay6,
+      ],
   controller: const ThirtySixController(),
   // Its rows name their own chapters ("Chapter 2: Deeper"): a number in
   // front of them would only muddle which chapter is which.
@@ -203,6 +206,7 @@ class ThirtySixController extends GameController {
   ) {
     // Still reading with nothing known: the rows are drawn as they most
     // likely will be, and none of them starts anything.
+    final l = AppLocalizations.of(context)!;
     final reading = state.status == GameLandingStatus.loading;
     final standing =
         reading ? null : ref.read(thirtySixStandingProvider).valueOrNull;
@@ -218,6 +222,7 @@ class ThirtySixController extends GameController {
         _chapterRow(
           context,
           ref,
+          l,
           state,
           standing,
           info.number,
@@ -225,7 +230,7 @@ class ThirtySixController extends GameController {
         ),
       if (shownJourney != null)
         GameEntry(
-          title: 'Your journey',
+          title: l.games_thirtySix_yourJourney,
           onTap:
               (rowContext) => unawaited(
                 rowContext.pushNamed(
@@ -236,7 +241,7 @@ class ThirtySixController extends GameController {
         ),
       // What CommunityQuestionsEntry() opens: the whole feed.
       GameEntry(
-        title: 'From the community',
+        title: l.games_thirtySix_fromCommunity,
         onTap: (rowContext) => unawaited(rowContext.pushNamed('communityFeed')),
       ),
     ];
@@ -260,13 +265,15 @@ class ThirtySixController extends GameController {
   GameEntry _chapterRow(
     BuildContext context,
     WidgetRef ref,
+    AppLocalizations l,
     GameLandingState state,
     ThirtySixStanding? standing,
     int number, {
     required bool reading,
   }) {
-    final title = thirtySixChapterTitle(number);
-    final after = number > 1 ? 'After Chapter ${number - 1}' : null;
+    final title = thirtySixChapterTitle(l, number);
+    final after =
+        number > 1 ? l.games_thirtySix_afterChapter(number - 1) : null;
 
     /// [tap], unless where the couple stands is being read again: a row
     /// drawn from the last read opens nothing until this one is back.
@@ -285,7 +292,7 @@ class ThirtySixController extends GameController {
       if (number != 1) return GameEntry(title: title, subtitle: after);
       return GameEntry(
         title: title,
-        subtitle: 'Start here',
+        subtitle: l.games_thirtySix_startHere,
         // What the button does.
         onTap: guarded(
           () => _startAndOpen(
@@ -312,7 +319,7 @@ class ThirtySixController extends GameController {
     if (completed(number)) {
       return GameEntry(
         title: title,
-        subtitle: 'Completed',
+        subtitle: l.games_thirtySix_completed,
         onTap: guarded(
           () => _openAnswers(context, ref, standing, journey, closed, number),
         ),
@@ -321,7 +328,7 @@ class ThirtySixController extends GameController {
     if (playing != null && _chapterOf(standing, playing) == number) {
       return GameEntry(
         title: title,
-        subtitle: 'In progress',
+        subtitle: l.games_thirtySix_inProgress,
         onTap: guarded(() => openSession(context, ref, sessionId: playing)),
       );
     }
@@ -332,7 +339,7 @@ class ThirtySixController extends GameController {
     if (playing == null && next.isNotEmpty && next.first == number) {
       return GameEntry(
         title: title,
-        subtitle: 'Next',
+        subtitle: l.games_thirtySix_next,
         onTap: guarded(
           () => _startAndOpen(
             context,
@@ -362,6 +369,7 @@ class ThirtySixController extends GameController {
     ThirtySixChapterSnapshot? closed,
     int number,
   ) async {
+    final l = AppLocalizations.of(context)!;
     String? sessionId;
     if (closed?.chapter == number) sessionId = closed!.sessionId;
     for (final chapter in standing.chapters) {
@@ -384,7 +392,7 @@ class ThirtySixController extends GameController {
       }
       if (sessionId == null) {
         messenger?.showSnackBar(
-          const SnackBar(content: Text(GameStrings.notThrough)),
+          SnackBar(content: Text(GameText.notThrough(l))),
         );
         return;
       }
@@ -409,6 +417,7 @@ class ThirtySixController extends GameController {
     // Taken before the first await: by the time the server answers, the
     // context may be gone.
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l = AppLocalizations.of(context)!;
     final String sessionId;
     try {
       sessionId = await start();
@@ -423,7 +432,9 @@ class ThirtySixController extends GameController {
       }
       debugPrint('36 Questions: the start failed: $error');
       messenger?.showSnackBar(
-        SnackBar(content: Text(thirtySixStartFailureText(error))),
+        SnackBar(
+          content: Text(thirtySixStartFailureText(l, error)),
+        ),
       );
       return;
     }

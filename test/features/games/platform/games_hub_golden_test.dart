@@ -1,3 +1,4 @@
+import '../support/en.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -248,7 +249,7 @@ void main() {
         expect(find.text('Play'), findsOneWidget);
         // The first tone's row is in view; the rest are below it.
         expect(
-          find.textContaining(thisOrThatTones.first.label),
+          find.textContaining(thisOrThatTones.first.label(en)),
           findsOneWidget,
         );
       },
@@ -271,7 +272,7 @@ void main() {
         // GameStrings.roundOf, drawn in capitals under the button.
         expect(find.text('ROUND 3 OF 10'), findsOneWidget);
         // A game under way: no tone starts a second one.
-        expect(find.textContaining(thisOrThatTones.first.label), findsNothing);
+        expect(find.textContaining(thisOrThatTones.first.label(en)), findsNothing);
       },
     ),
     'landing_this_or_that_waiting': (

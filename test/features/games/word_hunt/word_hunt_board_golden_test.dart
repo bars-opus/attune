@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
+import '../support/en.dart';
 
 /// The board in white tiles, on the game's backdrop under the header, at
 /// three phone widths, and in each look.
@@ -41,7 +42,7 @@ const _wordHuntTheme = GameTheme(primary: GameColors.wordHunt);
 /// on each side.
 Widget _hunt(Widget board) => GameScaffold(
   theme: _wordHuntTheme,
-  subtitle: WordHuntStrings.find,
+  subtitle: WordHuntStrings.find(en),
   title: 'TIGER',
   body: Padding(
     padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),

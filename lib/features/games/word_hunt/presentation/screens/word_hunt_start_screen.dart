@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -46,7 +47,7 @@ class WordHuntStartScreen extends ConsumerStatefulWidget {
   final bool leaving;
 
   /// What the last End hunt came to, said above the pinned button: null,
-  /// GameStrings.notThrough or WordHuntStrings.endRefused.
+  /// GameText.notThrough(l) or WordHuntStrings.endRefused(l).
   final String? leaveLine;
 
   @override
@@ -58,6 +59,8 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
     with
         GameWriteGates<WordHuntStartScreen>,
         GameCoachReplay<WordHuntStartScreen> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   String get _sessionId => widget.reading.session!.sessionId;
 
   /// Start. Once it went through, until the hunt is back with data, Start
@@ -146,7 +149,7 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          WordHuntStrings.startTitle(session.wordLength),
+          WordHuntStrings.startTitle(l, session.wordLength),
           textAlign: TextAlign.center,
           style: textTheme.titleLarge?.copyWith(
             color: GameTheme.onGround,
@@ -164,7 +167,7 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
         ),
         const SizedBox(height: 16),
         Text(
-          WordHuntStrings.startBody,
+          WordHuntStrings.startBody(l),
           textAlign: TextAlign.center,
           style: textTheme.bodyLarge?.copyWith(
             color: GameTheme.onGround,
@@ -173,7 +176,7 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
         ),
         const SizedBox(height: 10),
         Text(
-          WordHuntStrings.startClock,
+          WordHuntStrings.startClock(l),
           textAlign: TextAlign.center,
           style: textTheme.bodyLarge?.copyWith(
             color: GameTheme.onGround,
@@ -193,9 +196,9 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
     if (session.wordLength <= 0) {
       return WordHuntStatusScreen(
         icon: Icons.error_outline_rounded,
-        title: WordHuntStrings.notSetUpTitle,
-        message: WordHuntStrings.notSetUpBody,
-        actionLabel: GameStrings.backToGames,
+        title: WordHuntStrings.notSetUpTitle(l),
+        message: WordHuntStrings.notSetUpBody(l),
+        actionLabel: GameText.backToGames(l),
         onAction: () => backToGames(context),
       );
     }
@@ -229,12 +232,12 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
           GameWriteStatus(
             working: leaving,
             failed: leaveLine != null || _start.failed,
-            failureText: leaveLine ?? WordHuntStrings.startFailed,
+            failureText: leaveLine ?? WordHuntStrings.startFailed(l),
           ),
           KeyedSubtree(
             key: _startKey,
             child: GamePrimaryButton(
-              label: WordHuntStrings.start,
+              label: WordHuntStrings.start(l),
               // Started, and the hunt on its way: it shows its own ring.
               busy: _start.busy != null || _start.written,
               onTap: quiet ? null : _startHunt,
@@ -258,15 +261,15 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
                   },
                   steps: [
                     GameCoachStep(
-                      text: WordHuntStrings.coach[0],
+                      text: WordHuntStrings.coach(l)[0],
                       target: _sampleKey,
                     ),
                     GameCoachStep(
-                      text: WordHuntStrings.coach[1],
+                      text: WordHuntStrings.coach(l)[1],
                       target: _sampleKey,
                     ),
                     GameCoachStep(
-                      text: WordHuntStrings.coach[2],
+                      text: WordHuntStrings.coach(l)[2],
                       target: _startKey,
                     ),
                   ],

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/chess/domain/chess_state.dart';
@@ -731,9 +732,10 @@ Future<({String relationshipId, String sessionId})> createChessGame(
   return (relationshipId: couple.relationshipId, sessionId: sessionId);
 }
 
-/// tooManyGames, GameStrings.needsRelationship, or GameStrings.couldNotStart.
-String chessStartFailureText(Object error) {
-  if (error is ChessTooManyGames) return ChessStrings.tooManyGames;
-  if (error is ChessNeedsRelationship) return GameStrings.needsRelationship;
-  return GameStrings.couldNotStart;
+/// What a failed start says: too many games, no relationship, or the
+/// shared could-not-start words.
+String chessStartFailureText(AppLocalizations l, Object error) {
+  if (error is ChessTooManyGames) return ChessStrings.tooManyGames(l);
+  if (error is ChessNeedsRelationship) return GameText.needsRelationship(l);
+  return GameText.couldNotStart(l);
 }

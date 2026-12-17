@@ -1,5 +1,7 @@
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/dots_and_boxes/models/dots_boxes_rules.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -79,6 +81,9 @@ class _DotsBoxesPrototypeScreenState extends State<DotsBoxesPrototypeScreen> {
   Widget build(BuildContext context) {
     final complete = _board.isComplete;
     final winner = _board.winner;
+    final l = AppLocalizations.of(context)!;
+    final scoreA = _board.scoreOf(DotsSlot.a);
+    final scoreB = _board.scoreOf(DotsSlot.b);
 
     return Scaffold(
       backgroundColor: _DotsPalette.field,
@@ -86,13 +91,13 @@ class _DotsBoxesPrototypeScreenState extends State<DotsBoxesPrototypeScreen> {
         backgroundColor: _DotsPalette.field,
         foregroundColor: _DotsPalette.line,
         elevation: 0,
-        title: const Text('Dots and Boxes'),
+        title: Text(l.games_dotsAndBoxes_title),
         actions: [
           TextButton(
             onPressed: _reset,
-            child: const Text(
-              'New game',
-              style: TextStyle(color: _DotsPalette.dim, fontSize: 14),
+            child: Text(
+              l.games_dotsAndBoxes_newGame,
+              style: const TextStyle(color: _DotsPalette.dim, fontSize: 14),
             ),
           ),
         ],
@@ -106,14 +111,14 @@ class _DotsBoxesPrototypeScreenState extends State<DotsBoxesPrototypeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   _ScorePill(
-                    label: 'A',
+                    label: 'A', // i18n-ignore
                     score: _board.scoreOf(DotsSlot.a),
                     colour: _DotsPalette.a,
                     active: !complete && _turn == DotsSlot.a,
                     games: _gamesA,
                   ),
                   _ScorePill(
-                    label: 'B',
+                    label: 'B', // i18n-ignore
                     score: _board.scoreOf(DotsSlot.b),
                     colour: _DotsPalette.b,
                     active: !complete && _turn == DotsSlot.b,
@@ -145,11 +150,20 @@ class _DotsBoxesPrototypeScreenState extends State<DotsBoxesPrototypeScreen> {
                       ? Column(
                         children: [
                           Text(
+                            // The players' letters, A and B, stay as they are.
                             winner == DotsSlot.a
-                                ? 'A took ${_board.scoreOf(DotsSlot.a)}, '
-                                    'B took ${_board.scoreOf(DotsSlot.b)}.'
-                                : 'B took ${_board.scoreOf(DotsSlot.b)}, '
-                                    'A took ${_board.scoreOf(DotsSlot.a)}.',
+                                ? l.games_dotsAndBoxes_result(
+                                  'A', // i18n-ignore
+                                  scoreA,
+                                  'B', // i18n-ignore
+                                  scoreB,
+                                )
+                                : l.games_dotsAndBoxes_result(
+                                  'B', // i18n-ignore
+                                  scoreB,
+                                  'A', // i18n-ignore
+                                  scoreA,
+                                ),
                             style: const TextStyle(
                               color: _DotsPalette.line,
                               fontSize: 18,
@@ -167,7 +181,7 @@ class _DotsBoxesPrototypeScreenState extends State<DotsBoxesPrototypeScreen> {
                                 borderRadius: BorderRadius.circular(14),
                               ),
                             ),
-                            child: const Text('Play again'),
+                            child: Text(GameText.playAgain(l)),
                           ),
                         ],
                       )
@@ -184,8 +198,8 @@ class _DotsBoxesPrototypeScreenState extends State<DotsBoxesPrototypeScreen> {
                         child: Center(
                           child: Text(
                             _preview == null
-                                ? 'Tap a gap to choose a line.'
-                                : 'Tap it again to draw it.',
+                                ? l.games_dotsAndBoxes_hintChoose
+                                : l.games_dotsAndBoxes_hintConfirm,
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               color: _DotsPalette.dim,
@@ -260,7 +274,7 @@ class _ScorePill extends StatelessWidget {
         if (games > 0) ...[
           const SizedBox(height: 2),
           Text(
-            '$games won',
+            AppLocalizations.of(context)!.games_dotsAndBoxes_gamesWon(games),
             style: const TextStyle(color: _DotsPalette.dim, fontSize: 11),
           ),
         ],
@@ -387,7 +401,7 @@ class _DotsPainter extends CustomPainter {
       // The initial, so the board never depends on colour alone (§3.3).
       final label = TextPainter(
         text: TextSpan(
-          text: owner == DotsSlot.a ? 'A' : 'B',
+          text: owner == DotsSlot.a ? 'A' : 'B', // i18n-ignore
           style: TextStyle(
             color: _colour(owner),
             fontSize: gap * 0.3,

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
@@ -22,7 +23,7 @@ class GameLeaveScope extends InheritedWidget {
   /// have been replaced behind the sheet by then (the partner moved).
   final VoidCallback onLeave;
 
-  /// What the gear's Leave row says here. Null: GameStrings.leaveGame.
+  /// What the gear's Leave row says here. Null: the shared Leave game words.
   final String? label;
 
   /// The nearest one above [context], read without depending on it: it is
@@ -45,8 +46,8 @@ Future<bool> askToLeaveGame(
   required GameTheme theme,
   required String title,
   required String message,
-  String stayLabel = GameStrings.stay,
-  String leaveLabel = GameStrings.leaveGame,
+  String? stayLabel,
+  String? leaveLabel,
 }) async {
   // Gone already (the game moved on under the sheet): nothing to ask over.
   if (!context.mounted) return false;
@@ -75,11 +76,11 @@ Future<bool> askToLeaveGame(
             actions: [
               TextButton(
                 onPressed: () => answer(dialogContext, false),
-                child: Text(stayLabel),
+                child: Text(stayLabel ?? GameText.stay(AppLocalizations.of(dialogContext)!)),
               ),
               TextButton(
                 onPressed: () => answer(dialogContext, true),
-                child: Text(leaveLabel),
+                child: Text(leaveLabel ?? GameText.leaveGame(AppLocalizations.of(dialogContext)!)),
               ),
             ],
           ),
@@ -158,8 +159,8 @@ class GameLeaveGate {
     required GameTheme theme,
     required String title,
     required String message,
-    String stayLabel = GameStrings.stay,
-    String leaveLabel = GameStrings.leaveGame,
+    String? stayLabel,
+    String? leaveLabel,
     VoidCallback? onAsk,
     required Future<void> Function() end,
   }) async {

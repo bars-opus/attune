@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
@@ -307,7 +308,7 @@ class ChessBoard extends StatelessWidget {
                 ),
                 for (var row = 0; row < 8; row++)
                   for (var col = 0; col < 8; col++)
-                    _target(row, col, unit, mover),
+                    _target(context, row, col, unit, mover),
                 if (moving != null)
                   Positioned.fill(
                     child: ExcludeSemantics(
@@ -324,7 +325,14 @@ class ChessBoard extends StatelessWidget {
     );
   }
 
-  Widget _target(int row, int col, double unit, ChessKind? mover) {
+  Widget _target(
+    BuildContext context,
+    int row,
+    int col,
+    double unit,
+    ChessKind? mover,
+  ) {
+    final l = AppLocalizations.of(context)!;
     final square = chessSquareAt(row: row, col: col, viewer: viewer);
     final said = saidTargets ?? targets;
     final saidTaking = saidCaptures ?? captures;
@@ -342,7 +350,7 @@ class ChessBoard extends StatelessWidget {
         container: true,
         button: tap != null,
         sortKey: OrdinalSortKey(row * 8.0 + col),
-        label: ChessStrings.squareLabel(
+        label: ChessStrings.squareLabel(l, 
           square: square,
           piece: position.at(square),
           selected: square == selected,

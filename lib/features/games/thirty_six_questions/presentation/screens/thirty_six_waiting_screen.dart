@@ -14,6 +14,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/thirty_s
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_answers_so_far.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -250,6 +251,7 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     // route's own context outlives this screen; the screen's, while it is
     // there.
     final routeContext = ModalRoute.of(context)?.subtreeContext;
+    final l = AppLocalizations.of(context)!;
     showDialog<void>(
       context: context,
       // In the game's dark theme: this context is above the backdrop, so
@@ -259,15 +261,12 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
             dialogContext,
             thirtySixTheme,
             child: AlertDialog(
-              title: const Text('Leave for now?'),
-              content: const Text(
-                'Your progress is saved. The game stays in your chat, and you '
-                'can pick it up from there.',
-              ),
+              title: Text(l.games_thirtySix_leaveForNowTitle),
+              content: Text(l.games_thirtySix_leaveForNowBody),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Stay'),
+                  child: Text(GameText.stay(l)),
                 ),
                 TextButton(
                   onPressed: () {
@@ -275,7 +274,7 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                     final from = mounted ? context : routeContext;
                     if (from != null) leaveGameScreen(from);
                   },
-                  child: const Text('Leave'),
+                  child: Text(l.games_thirtySix_leave),
                 ),
               ],
             ),
@@ -298,8 +297,10 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     final canGoOn = open != null && open.id != round.id;
     // Never waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final partner = GameStrings.partnerLabel(partnerName);
-    final partnerFirst = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, partnerName);
+    final partnerFirst = GameText.partnerLabel(
+      l,
       partnerName,
       sentenceStart: true,
     );
@@ -324,7 +325,7 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                   // once this visit stops looking at this round.
                   if (canGoOn && !_answeredByEach) ...[
                     GamePrimaryButton(
-                      label: 'Next question',
+                      label: l.games_thirtySix_nextQuestion,
                       onTap: _goOn,
                     ),
                     if (chapter.anyRevealed) const SizedBox(height: 10),
@@ -334,13 +335,13 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                   // then: "See answers so far" beside it would read the same.
                   if (_answeredByEach)
                     GamePrimaryButton(
-                      label: 'See the answers',
+                      label: l.games_thirtySix_seeTheAnswers,
                       busy: read.isLoading,
                       onTap: _readChapterAgain,
                     )
                   else if (chapter.anyRevealed)
                     GameSecondaryButton(
-                      label: 'See answers so far',
+                      label: l.games_thirtySix_seeAnswersSoFar,
                       onTap:
                           () => openThirtySixAnswersSoFar(
                             context,
@@ -356,7 +357,7 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
           ThirtySixQuestionCard(question: round.question, compact: true),
           const SizedBox(height: 16),
           ThirtySixAnswerPanel(
-            label: 'Your answer',
+            label: l.games_thirtySix_yourAnswer,
             text: round.myAnswer ?? '',
           ),
           const SizedBox(height: 32),
@@ -366,8 +367,8 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
           // seen answered by each, nobody is waited for any more.
           Text(
             _answeredByEach
-                ? '$partnerFirst has answered'
-                : GameStrings.waitingFor(partner),
+                ? l.games_thirtySix_partnerHasAnswered(partnerFirst)
+                : GameText.waitingFor(l, partner),
             textAlign: TextAlign.center,
             style: textTheme.titleLarge?.copyWith(
               color: GameTheme.onGround,
@@ -377,8 +378,8 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
           const SizedBox(height: 6),
           Text(
             _answeredByEach
-                ? 'Your answers are ready.'
-                : '$partnerFirst sees your answer once they have answered.',
+                ? l.games_thirtySix_answersReady
+                : l.games_thirtySix_partnerSeesOnceAnswered(partnerFirst),
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium?.copyWith(
               color: GameTheme.onGround,

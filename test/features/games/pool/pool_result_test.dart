@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// The result: who won and how, in Spec §8.5's sentences, one word in
 /// tiles, how many shots it took, the final table (no controls, no touch),
@@ -122,14 +123,14 @@ void main() {
           );
           expect(
             headline(tester),
-            PoolStrings.resultSaid(reason, won: won, name: 'Ama'),
+            PoolStrings.resultSaid(en, reason, won: won, name: 'Ama'),
           );
-          expect(complete(tester).word, PoolStrings.resultWord(reason));
+          expect(complete(tester).word, PoolStrings.resultWord(en, reason));
           // Its last two words held together: never one alone on a line.
           expect(complete(tester).headline, contains('\u00A0'));
           expect(complete(tester).names, isEmpty);
           expect(complete(tester).sessionId, 's1');
-          expect(find.text(PoolStrings.shotsPlayed(23)), findsOneWidget);
+          expect(find.text(PoolStrings.shotsPlayed(en, 23)), findsOneWidget);
           expect(tester.takeException(), isNull);
         });
       }
@@ -141,7 +142,7 @@ void main() {
       await pump(tester, over(reason: 'resignation', winner: poolMe));
       expect(
         headline(tester),
-        PoolStrings.resultSaid('resignation', won: true, name: null),
+        PoolStrings.resultSaid(en, 'resignation', won: true, name: null),
       );
     });
   });
@@ -150,31 +151,31 @@ void main() {
     await pump(tester, over(reason: 'shot_limit', winner: null, shots: 200));
     expect(
       headline(tester),
-      PoolStrings.resultSaid('shot_limit', won: false, name: 'Ama'),
+      PoolStrings.resultSaid(en, 'shot_limit', won: false, name: 'Ama'),
     );
-    expect(complete(tester).word, PoolStrings.resultWord('shot_limit'));
-    expect(find.text(PoolStrings.shotsPlayed(200)), findsOneWidget);
+    expect(complete(tester).word, PoolStrings.resultWord(en, 'shot_limit'));
+    expect(find.text(PoolStrings.shotsPlayed(en, 200)), findsOneWidget);
   });
 
   group('an abandoned game says why', () {
     testWidgets('nobody shot for 14 days', (tester) async {
       await pump(tester, ended(why: 'inactivity'));
-      expect(headline(tester), spaced(PoolStrings.endedTitle));
+      expect(headline(tester), spaced(PoolStrings.endedTitle(en)));
       expect(
-        find.text(PoolStrings.endedBody(9, 'Ama', lapsed: true)),
+        find.text(PoolStrings.endedBody(en, 9, 'Ama', lapsed: true)),
         findsOneWidget,
       );
-      expect(complete(tester).word, PoolStrings.resultWord(null));
+      expect(complete(tester).word, PoolStrings.resultWord(en, null));
       // Never reported as a seen result: it has none.
       expect(complete(tester).sessionId, isNull);
     });
 
     testWidgets('ended by a partner', (tester) async {
       await pump(tester, ended(why: 'user_initiated'));
-      expect(headline(tester), spaced(PoolStrings.endedTitle));
-      expect(find.text(PoolStrings.endedBody(9, 'Ama')), findsOneWidget);
+      expect(headline(tester), spaced(PoolStrings.endedTitle(en)));
+      expect(find.text(PoolStrings.endedBody(en, 9, 'Ama')), findsOneWidget);
       expect(
-        find.text(PoolStrings.endedBody(9, 'Ama', lapsed: true)),
+        find.text(PoolStrings.endedBody(en, 9, 'Ama', lapsed: true)),
         findsNothing,
       );
     });
@@ -186,9 +187,9 @@ void main() {
       // reason as a partner ending it: nothing tells the two apart, so the
       // line names neither and says only that it ended with no winner.
       await pump(tester, ended(why: 'user_initiated', shots: 1));
-      expect(headline(tester), spaced(PoolStrings.endedTitle));
-      expect(find.text(PoolStrings.endedBody(1, 'Ama')), findsOneWidget);
-      expect(find.text(PoolStrings.shotsPlayed(1)), findsNothing);
+      expect(headline(tester), spaced(PoolStrings.endedTitle(en)));
+      expect(find.text(PoolStrings.endedBody(en, 1, 'Ama')), findsOneWidget);
+      expect(find.text(PoolStrings.shotsPlayed(en, 1)), findsNothing);
     });
   });
 
@@ -214,7 +215,7 @@ void main() {
     );
     // The shots line is over the table.
     expect(
-      tester.getRect(find.text(PoolStrings.shotsPlayed(23))).bottom,
+      tester.getRect(find.text(PoolStrings.shotsPlayed(en, 23))).bottom,
       lessThanOrEqualTo(tester.getRect(table).top),
     );
     final calls = referee.log.length;
@@ -278,7 +279,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PoolResultScreen), findsOneWidget);
       expect(
-        find.widgetWithText(GameFailureLine, PoolStrings.tooManyGames),
+        find.widgetWithText(GameFailureLine, PoolStrings.tooManyGames(en)),
         findsOneWidget,
       );
       expect(complete(tester).busy, isFalse);

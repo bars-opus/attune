@@ -27,6 +27,8 @@ import '../../platform/support/game_test_support.dart';
 import '../../platform/support/shell_screen.dart';
 import 'chess_fakes.dart';
 import 'chess_landing_support.dart';
+import '../../support/en.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Chess's screens as a test pumps them. Begun in Task 13 with the step
 /// host (one step screen under the real session gate); Task 21 completes it
@@ -134,6 +136,8 @@ Future<void> pumpChessStep(
         events.override,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,
@@ -564,7 +568,7 @@ Map<String, GameShellScreen> chessBoardScreens({String? partnerName = 'Ama'}) {
         gateway.failNext(chessRefusal('ILLEGAL_MOVE'));
         await chessTapSquare(tester, 'White knight on g1');
         await chessTapSquare(tester, 'Move knight to f3');
-        expect(find.text(ChessStrings.moveNotAccepted), findsOneWidget);
+        expect(find.text(ChessStrings.moveNotAccepted(en)), findsOneWidget);
       },
     ),
     'play_long_name': play(chessMyMove, name: chessLongName),
@@ -573,25 +577,25 @@ Map<String, GameShellScreen> chessBoardScreens({String? partnerName = 'Ama'}) {
       then: (tester, gateway, live) async {
         await chessTapSquare(tester, 'White pawn on a7');
         await chessTapSquare(tester, 'Move pawn to a8');
-        expect(find.text(ChessStrings.promotionTitle), findsOneWidget);
+        expect(find.text(ChessStrings.promotionTitle(en)), findsOneWidget);
       },
     ),
     'pieces_sheet': play(
       chessMyMove,
       then: (tester, gateway, live) async {
-        await tester.tap(find.bySemanticsLabel(ChessStrings.piecesTitle));
+        await tester.tap(find.bySemanticsLabel(ChessStrings.piecesTitle(en)));
         await tester.pumpAndSettle();
-        expect(find.text(ChessStrings.piecesTitle), findsWidgets);
+        expect(find.text(ChessStrings.piecesTitle(en)), findsWidgets);
       },
     ),
     'moves_sheet': play(
       chessLongGame,
       then: (tester, gateway, live) async {
-        await tester.ensureVisible(_secondary(ChessStrings.seeMoves));
+        await tester.ensureVisible(_secondary(ChessStrings.seeMoves(en)));
         await tester.pumpAndSettle();
-        await tester.tap(_secondary(ChessStrings.seeMoves));
+        await tester.tap(_secondary(ChessStrings.seeMoves(en)));
         await tester.pumpAndSettle();
-        expect(find.text(ChessStrings.movesTitle), findsOneWidget);
+        expect(find.text(ChessStrings.movesTitle(en)), findsOneWidget);
       },
     ),
     'settings_chess': play(
@@ -602,24 +606,24 @@ Map<String, GameShellScreen> chessBoardScreens({String? partnerName = 'Ama'}) {
         await tester.tap(
           find.descendant(
             of: find.byType(GameSettingsSheet),
-            matching: find.text(ChessStrings.title),
+            matching: find.text(ChessStrings.title(en)),
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text(ChessStrings.showMoves), findsOneWidget);
+        expect(find.text(ChessStrings.showMoves(en)), findsOneWidget);
       },
     ),
     'end_game_question': play(
       chessFresh,
       then:
           (tester, gateway, live) =>
-              chessAskToLeave(tester, ChessStrings.endGame),
+              chessAskToLeave(tester, ChessStrings.endGame(en)),
     ),
     'resign_question': play(
       chessMyMove,
       then:
           (tester, gateway, live) =>
-              chessAskToLeave(tester, ChessStrings.resign),
+              chessAskToLeave(tester, ChessStrings.resign(en)),
     ),
   };
 }
@@ -699,12 +703,12 @@ Map<String, GameShellScreen> chessLandingScreens({
     arrange: chessPastGamesOn,
     then: (tester, gateway, live) async {
       await tester.scrollUntilVisible(
-        find.text(ChessStrings.pastGames),
+        find.text(ChessStrings.pastGames(en)),
         100,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(ChessStrings.pastGames));
+      await tester.tap(find.text(ChessStrings.pastGames(en)));
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsOneWidget);
     },

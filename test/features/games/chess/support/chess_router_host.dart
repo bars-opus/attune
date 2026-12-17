@@ -17,6 +17,7 @@ import '../../platform/support/controlled_live.dart';
 import '../../platform/support/game_alone_host.dart';
 import '../../platform/support/game_test_support.dart';
 import 'chess_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The page under the game: its one button opens the game again.
 const String chessRouterOpener = 'open the game';
@@ -120,6 +121,8 @@ Future<void> pumpChessRouter(
         live.override,
       ],
       child: MaterialApp.router(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(fontFamily: 'Roboto'),
         routerConfig: router,

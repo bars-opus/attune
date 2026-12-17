@@ -7,6 +7,7 @@ import 'package:attune/features/games/sliding_scale/presentation/screens/sliding
 import 'package:attune/features/games/sliding_scale/presentation/widgets/sliding_scale_track.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Records draw calls so the track's geometry is assertable without a
 /// golden, the same idiom the Paint Ball painters use.
@@ -154,6 +155,8 @@ void main() {
       for (final brightness in [Brightness.dark, Brightness.light]) {
         await tester.pumpWidget(
           MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             theme: ThemeData(brightness: brightness),
             home: Scaffold(
               body: SlidingScaleQuestionScreen(
@@ -197,6 +200,8 @@ void main() {
       // consumer, which is what proves the toolkit generalises.
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SlidingScaleQuestionScreen(
               question: question(),
@@ -221,6 +226,8 @@ void main() {
       String? submitted;
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SlidingScaleQuestionScreen(
               question: question(),
@@ -244,6 +251,8 @@ void main() {
       // other test here would still pass.
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SlidingScaleQuestionScreen(
               question: question(),

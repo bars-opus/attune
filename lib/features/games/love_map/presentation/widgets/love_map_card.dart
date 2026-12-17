@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The Love Map entry point in the games hub.
@@ -22,6 +23,7 @@ class LoveMapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     // A bank that has not loaded yet (or an empty one) must not divide by
     // zero; an empty bar is the honest rendering.
     final progress = total > 0 ? (answered / total).clamp(0.0, 1.0) : 0.0;
@@ -37,17 +39,20 @@ class LoveMapCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Love Map',
+                    l.games_platform_name_loveMap,
                     style: textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 ),
                 if (newCount > 0)
-                  Text('$newCount new', style: textTheme.labelMedium),
+                  Text(
+                    l.games_loveMap_newCount(newCount),
+                    style: textTheme.labelMedium,
+                  ),
               ],
             ),
             const SizedBox(height: 4),
-            Text('You know $answered of $total answers',
+            Text(l.games_loveMap_coverage(answered, total),
                 style: textTheme.bodySmall),
             const SizedBox(height: 8),
             LinearProgressIndicator(value: progress),

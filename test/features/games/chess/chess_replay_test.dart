@@ -19,6 +19,7 @@ import '../platform/support/game_test_support.dart';
 import 'support/chess_fakes.dart';
 import 'support/chess_router_host.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Every event the game fires, by name, in order.
 class _RecordingFeedback extends GameFeedback {
@@ -42,7 +43,7 @@ String _said(
 }) {
   final before = ChessPosition.fromFen(fen);
   final move = chessMoveFromUci(before, uci)!;
-  return ChessStrings.moveSentence(
+  return ChessStrings.moveSentence(en, 
     before,
     move,
     mine: mine,

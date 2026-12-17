@@ -54,7 +54,7 @@ Map<String, dynamic> unwrapWordHuntResponse(Object? response) {
     // think it did. Failing loudly beats handing the UI an empty session.
     throw const WordHuntApiError(
       code: 'UNKNOWN',
-      message: 'Something went wrong. Please try again.',
+      message: 'Something went wrong. Please try again.', // i18n-ignore: server text, never shown
     );
   }
   final data = Map<String, dynamic>.from(response);

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -155,10 +156,16 @@ class _GameListTileState extends State<_GameListTile> {
     final enabled = widget.onTap != null;
     final label =
         !enabled
-            ? GameStrings.comingSoonNamed(definition.title)
+            ? GameText.comingSoonNamed(
+              AppLocalizations.of(context)!,
+              definition.titleIn(AppLocalizations.of(context)!),
+            )
             : widget.plus
-            ? '${definition.title}, Plus feature'
-            : definition.title;
+            ? GameText.plusFeature(
+              AppLocalizations.of(context)!,
+              definition.titleIn(AppLocalizations.of(context)!),
+            )
+            : definition.titleIn(AppLocalizations.of(context)!);
 
     // The same card as a game in Continue playing.
     final tile = DecoratedBox(
@@ -199,7 +206,7 @@ class _GameListTileState extends State<_GameListTile> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    definition.title,
+                    definition.titleIn(AppLocalizations.of(context)!),
                     style: TextStyle(
                       color:
                           enabled
@@ -211,7 +218,7 @@ class _GameListTileState extends State<_GameListTile> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    definition.tagline,
+                    definition.taglineIn(AppLocalizations.of(context)!),
                     style: const TextStyle(
                       color: GameTheme.mutedOnGround,
                       fontSize: 13,

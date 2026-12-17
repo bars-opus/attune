@@ -1,4 +1,5 @@
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Where the two players stand in a game.
@@ -31,7 +32,7 @@ class GameLandingState {
     required this.status,
     this.sessionId,
     this.partnerName,
-    this.caption,
+    this.captionOf,
     this.canRemind = false,
     this.moveKnown = true,
   });
@@ -44,8 +45,13 @@ class GameLandingState {
   /// Named on the button while waiting. Null falls back to "your partner".
   final String? partnerName;
 
-  /// Where the game stands, such as "Round 3 of 10". Shown under the button.
-  final String? caption;
+  /// Where the game stands, such as "Round 3 of 10", shown under the button
+  /// and said when the page is drawn, in the reader's language (built where
+  /// there is no BuildContext).
+  final String Function(AppLocalizations l)? captionOf;
+
+  /// The caption to show, in the reader's language.
+  String? captionFor(AppLocalizations l) => captionOf?.call(l);
 
   /// Whether a reminder can be sent right now. Only read while waiting.
   final bool canRemind;
@@ -75,31 +81,31 @@ class GameLandingAction {
 /// Pure, so each state is checked without building a screen. The button is
 /// what makes this page about two people rather than one: the same game
 /// says Play, Your turn or Waiting for Ama depending on who has to move.
-GameLandingAction landingAction(GameLandingState state) {
+GameLandingAction landingAction(GameLandingState state, AppLocalizations l) {
   switch (state.status) {
     case GameLandingStatus.loading:
       // Says what it will most likely say, so the page does not jump when
       // the state arrives, but cannot start a second game meanwhile.
-      return const GameLandingAction(
-        label: GameStrings.play,
+      return GameLandingAction(
+        label: GameText.play(l),
         enabled: false,
         icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.fresh:
-      return const GameLandingAction(
-        label: GameStrings.play,
+      return GameLandingAction(
+        label: GameText.play(l),
         enabled: true,
         icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.invited:
-      return const GameLandingAction(
-        label: GameStrings.join,
+      return GameLandingAction(
+        label: GameText.join(l),
         enabled: true,
         icon: Icons.sports_esports_rounded,
       );
     case GameLandingStatus.yourTurn:
       return GameLandingAction(
-        label: state.moveKnown ? GameStrings.yourTurn : GameStrings.openGame,
+        label: state.moveKnown ? GameText.yourTurn(l) : GameText.openGame(l),
         enabled: true,
         icon: Icons.sports_esports_rounded,
       );
@@ -108,21 +114,21 @@ GameLandingAction landingAction(GameLandingState state) {
       return GameLandingAction(
         label:
             name == null || name.isEmpty
-                ? GameStrings.waitingForPartner
-                : GameStrings.waitingFor(name),
+                ? GameText.waitingForPartner(l)
+                : GameText.waitingFor(l, name),
         // Waiting is information, not an action: there is nothing this
         // player can do in the game until the partner moves.
         enabled: false,
       );
     case GameLandingStatus.finished:
-      return const GameLandingAction(
-        label: GameStrings.playAgain,
+      return GameLandingAction(
+        label: GameText.playAgain(l),
         enabled: true,
         icon: Icons.replay_rounded,
       );
     case GameLandingStatus.comingSoon:
-      return const GameLandingAction(
-        label: GameStrings.comingSoon,
+      return GameLandingAction(
+        label: GameText.comingSoon(l),
         enabled: false,
       );
   }

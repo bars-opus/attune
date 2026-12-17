@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/feel/game_motion.dart';
@@ -115,7 +116,7 @@ class GameSettingsSheet extends ConsumerStatefulWidget {
   final VoidCallback? onReportProblem;
   final VoidCallback? onLeaveGame;
 
-  /// What the Leave row says. Null: GameStrings.leaveGame.
+  /// What the Leave row says. Null: the shared Leave game words.
   final String? leaveLabel;
 
   @override
@@ -129,10 +130,13 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
   Widget build(BuildContext context) {
     final gameSettings = widget.definition.settingsBuilder;
     final tabs = <({String label, WidgetBuilder builder})>[
-      (label: GameStrings.general, builder: _general),
+      (label: GameText.general(AppLocalizations.of(context)!), builder: _general),
       if (gameSettings != null)
-        (label: widget.definition.title, builder: gameSettings),
-      (label: GameStrings.support, builder: _support),
+        (
+          label: widget.definition.titleIn(AppLocalizations.of(context)!),
+          builder: gameSettings,
+        ),
+      (label: GameText.support(AppLocalizations.of(context)!), builder: _support),
     ];
     final index = _index.clamp(0, tabs.length - 1);
 
@@ -165,9 +169,9 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
                     Expanded(
                       child: Semantics(
                         header: true,
-                        child: const Text(
-                          GameStrings.settings,
-                          style: TextStyle(
+                        child: Text(
+                          GameText.settings(AppLocalizations.of(context)!),
+                          style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.w900,
                           ),
@@ -176,7 +180,7 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
                     ),
                     GameRoundButton(
                       icon: Icons.close_rounded,
-                      semanticLabel: GameStrings.close,
+                      semanticLabel: GameText.close(AppLocalizations.of(context)!),
                       onTap: () => Navigator.of(context).maybePop(),
                     ),
                   ],
@@ -217,24 +221,24 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
     return Column(
       children: [
         GameSwitchCard(
-          title: GameStrings.soundEffects,
-          hint: GameStrings.soundEffectsHint,
+          title: GameText.soundEffects(AppLocalizations.of(context)!),
+          hint: GameText.soundEffectsHint(AppLocalizations.of(context)!),
           value: prefs.sound,
           accent: accent,
           onChanged: notifier.setSound,
         ),
         const SizedBox(height: 12),
         GameSwitchCard(
-          title: GameStrings.music,
-          hint: GameStrings.musicHint,
+          title: GameText.music(AppLocalizations.of(context)!),
+          hint: GameText.musicHint(AppLocalizations.of(context)!),
           value: prefs.music,
           accent: accent,
           onChanged: notifier.setMusic,
         ),
         const SizedBox(height: 12),
         GameSwitchCard(
-          title: GameStrings.haptics,
-          hint: GameStrings.hapticsHint,
+          title: GameText.haptics(AppLocalizations.of(context)!),
+          hint: GameText.hapticsHint(AppLocalizations.of(context)!),
           value: prefs.haptics,
           accent: accent,
           onChanged: notifier.setHaptics,
@@ -247,19 +251,19 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
     final rows = <({String label, IconData icon, VoidCallback onTap})>[
       if (widget.onHowToPlay != null)
         (
-          label: GameStrings.howToPlay,
+          label: GameText.howToPlay(AppLocalizations.of(context)!),
           icon: Icons.question_mark_rounded,
           onTap: widget.onHowToPlay!,
         ),
       if (widget.onReportProblem != null)
         (
-          label: GameStrings.reportProblem,
+          label: GameText.reportProblem(AppLocalizations.of(context)!),
           icon: Icons.flag_outlined,
           onTap: widget.onReportProblem!,
         ),
       if (widget.onLeaveGame != null)
         (
-          label: widget.leaveLabel ?? GameStrings.leaveGame,
+          label: widget.leaveLabel ?? GameText.leaveGame(AppLocalizations.of(context)!),
           icon: Icons.logout_rounded,
           onTap: widget.onLeaveGame!,
         ),

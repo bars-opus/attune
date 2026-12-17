@@ -7,6 +7,7 @@ import 'package:attune/features/games/session_games/presentation/screens/session
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _CountingRepository extends SessionGameRepository {
   int reads = 0;
@@ -35,6 +36,8 @@ Future<_Wait> _pump(WidgetTester t) async {
     UncontrolledProviderScope(
       container: c,
       child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SessionGameWaitingScreen(
             roundId: 'r1',

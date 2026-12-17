@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -6,7 +7,7 @@ import '../paint_ball_field.dart'
         kPaintBallCoverWidth,
         kPaintBallPositions,
         kPaintBallTargetScale,
-        paintBallPositionName;
+        paintBallPositionKey;
 import 'cover_bay.dart';
 import 'field_figure.dart';
 
@@ -109,8 +110,14 @@ class CoverRow extends StatelessWidget {
                     // differ as much as the rows do.
                     label:
                         isOpponent
-                            ? '${paintBallPositionName(index)} target'
-                            : '${paintBallPositionName(index)} cover',
+                            ? AppLocalizations.of(context)!
+                                .games_paintBall_targetLabel(
+                                  paintBallPositionKey(index),
+                                )
+                            : AppLocalizations.of(context)!
+                                .games_paintBall_coverLabel(
+                                  paintBallPositionKey(index),
+                                ),
                     child: GestureDetector(
                       onTap: enabled ? () => onTap?.call(index) : null,
                       behavior: HitTestBehavior.opaque,

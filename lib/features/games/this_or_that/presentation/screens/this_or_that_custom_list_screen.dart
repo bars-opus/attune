@@ -2,6 +2,7 @@ import 'package:attune/features/games/this_or_that/data/models/custom_this_or_th
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_custom_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_custom_card.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,9 +20,11 @@ class ThisOrThatCustomListScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     // "Your partner" when the name is not known, never "Partner".
     final partnerName = thisOrThatPartnerLabel(
+      l,
       ref.watch(partnerNameProvider).valueOrNull,
       sentenceStart: true,
     );
@@ -29,16 +32,16 @@ class ThisOrThatCustomListScreen extends ConsumerWidget {
     return DefaultTabController(
       length: 2,
       child: ThisOrThatGameScaffold(
-        title: 'Our question decks',
+        title: l.games_thisOrThat_decksTitle,
         bottom: ThisOrThatPrimaryAction(
-          label: 'Write a question',
+          label: l.games_thisOrThat_writeQuestion,
           icon: Icons.add_rounded,
           onPressed: () => _openCreate(context, ref),
         ),
         child: Column(
           children: [
             Text(
-              'Make the game sound more like the two of you.',
+              l.games_thisOrThat_decksIntro,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 // On the game's orange, where muted ink cannot be read.
@@ -69,7 +72,7 @@ class ThisOrThatCustomListScreen extends ConsumerWidget {
                   letterSpacing: 0,
                 ),
                 tabs: [
-                  const Tab(text: 'Mine'),
+                  Tab(text: l.games_thisOrThat_mine),
                   Tab(
                     child: Text(
                       partnerName,
@@ -86,9 +89,8 @@ class ThisOrThatCustomListScreen extends ConsumerWidget {
                 children: [
                   _QuestionDeck(
                     questions: ref.watch(myThisOrThatCustomQuestionsProvider),
-                    emptyTitle: 'Your deck is waiting',
-                    emptyMessage:
-                        'Write a choice that only the two of you could answer.',
+                    emptyTitle: l.games_thisOrThat_deckWaiting,
+                    emptyMessage: l.games_thisOrThat_deckWaitingBody,
                     emptyIcon: Icons.edit_note_rounded,
                     onRetry:
                         () =>
@@ -124,9 +126,8 @@ class ThisOrThatCustomListScreen extends ConsumerWidget {
                     questions: ref.watch(
                       partnerThisOrThatCustomQuestionsProvider,
                     ),
-                    emptyTitle: '$partnerName has not shared a question yet',
-                    emptyMessage:
-                        'Shared questions will appear here when they are ready.',
+                    emptyTitle: l.games_thisOrThat_noSharedYet(partnerName),
+                    emptyMessage: l.games_thisOrThat_noSharedYetBody,
                     emptyIcon: Icons.favorite_outline_rounded,
                     onRetry:
                         () => ref.invalidate(
@@ -178,6 +179,7 @@ class _QuestionDeck extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return questions.when(
       loading:
           () => const Center(
@@ -187,9 +189,9 @@ class _QuestionDeck extends StatelessWidget {
       error:
           (_, __) => _DeckMessage(
             icon: Icons.cloud_off_rounded,
-            title: 'This deck could not load',
-            message: 'Check your connection and try again.',
-            actionLabel: 'Try again',
+            title: l.games_thisOrThat_deckLoadFailed,
+            message: l.games_thisOrThat_deckLoadFailedBody,
+            actionLabel: l.games_thisOrThat_tryAgain,
             onAction: onRetry,
           ),
       data: (items) {

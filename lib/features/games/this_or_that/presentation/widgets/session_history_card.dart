@@ -1,6 +1,9 @@
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
+import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class SessionHistoryCard extends StatelessWidget {
   const SessionHistoryCard({
@@ -16,6 +19,7 @@ class SessionHistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     final showPercentage = session.matchPercentage >= 60;
 
@@ -54,7 +58,7 @@ class SessionHistoryCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _toneLabel(session.tone),
+                          _toneLabel(l, session.tone),
                           style: Theme.of(
                             context,
                           ).textTheme.titleSmall?.copyWith(
@@ -65,7 +69,10 @@ class SessionHistoryCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          _formatDate(session.completedAt ?? session.createdAt),
+                          _formatDate(
+                            context,
+                            session.completedAt ?? session.createdAt,
+                          ),
                           style: Theme.of(
                             context,
                           ).textTheme.bodySmall?.copyWith(
@@ -77,7 +84,7 @@ class SessionHistoryCard extends StatelessWidget {
                     ),
                   ),
                   PopupMenuButton<String>(
-                    tooltip: 'Game options',
+                    tooltip: l.games_thisOrThat_gameOptions,
                     icon: Icon(
                       Icons.more_horiz_rounded,
                       color: palette.mutedInk,
@@ -86,14 +93,14 @@ class SessionHistoryCard extends StatelessWidget {
                       if (value == 'hide') onHide();
                     },
                     itemBuilder:
-                        (_) => const [
+                        (_) => [
                           PopupMenuItem(
                             value: 'hide',
                             child: Row(
                               children: [
-                                Icon(Icons.visibility_off_outlined),
-                                SizedBox(width: 10),
-                                Text('Hide from my view'),
+                                const Icon(Icons.visibility_off_outlined),
+                                const SizedBox(width: 10),
+                                Text(l.games_thisOrThat_hideFromView),
                               ],
                             ),
                           ),
@@ -107,8 +114,8 @@ class SessionHistoryCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       showPercentage
-                          ? '${session.matchCount} shared picks'
-                          : 'Different perspectives',
+                          ? l.games_thisOrThat_sharedPicks(session.matchCount)
+                          : l.games_thisOrThat_differentPerspectives,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: palette.ink,
                         fontWeight: FontWeight.w800,
@@ -119,7 +126,9 @@ class SessionHistoryCard extends StatelessWidget {
                   Text(
                     showPercentage
                         ? '${session.matchPercentage.round()}%'
-                        : '${session.totalRoundsCompleted} rounds',
+                        : l.games_thisOrThat_roundsCount(
+                          session.totalRoundsCompleted,
+                        ),
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color:
                           showPercentage
@@ -144,26 +153,11 @@ class SessionHistoryCard extends StatelessWidget {
     );
   }
 
-  static String _toneLabel(String tone) {
-    if (tone.isEmpty) return 'This or That';
-    return '${tone[0].toUpperCase()}${tone.substring(1)} game';
+  static String _toneLabel(AppLocalizations l, String tone) {
+    if (tone.isEmpty) return l.games_platform_name_thisOrThat;
+    return l.games_thisOrThat_toneGame(thisOrThatToneName(l, tone));
   }
 
-  static String _formatDate(DateTime date) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${months[date.month - 1]} ${date.day}, ${date.year}';
-  }
+  static String _formatDate(BuildContext context, DateTime date) =>
+      DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(date);
 }

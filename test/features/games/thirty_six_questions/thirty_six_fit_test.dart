@@ -1,3 +1,4 @@
+import '../support/en.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -122,7 +123,12 @@ void main() {
         final on = thirtySixStepOn(tester);
         expect(on.step.kind, kind);
         final drawn =
-            thirtySixStepScreen(on.step, on.chapter, onBack: () {}).runtimeType;
+            thirtySixStepScreen(
+              on.step,
+              on.chapter,
+              onBack: () {},
+              l: en,
+            ).runtimeType;
         expect(
           find.descendant(
             of: find.byType(ThirtySixSessionRouterScreen),

@@ -3,6 +3,7 @@ import 'package:attune/features/games/this_or_that/presentation/screens/reveal_s
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_reveal_opening.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Every answer turning over, one question at a time, once both partners
@@ -49,11 +50,11 @@ class _ThisOrThatRevealReelState extends State<ThisOrThatRevealReel> {
   static bool _isMatch(GameRound round) =>
       round.answerA != null && round.answerA == round.answerB;
 
-  static String _text(GameRound round, String? side) =>
+  static String _text(AppLocalizations l, GameRound round, String? side) =>
       side == 'a'
-          ? (round.optionA ?? 'Option A')
+          ? (round.optionA ?? l.games_thisOrThat_optionA)
           : side == 'b'
-          ? (round.optionB ?? 'Option B')
+          ? (round.optionB ?? l.games_thisOrThat_optionB)
           : '';
 
   static String _emoji(GameRound round, String? side) =>
@@ -73,6 +74,7 @@ class _ThisOrThatRevealReelState extends State<ThisOrThatRevealReel> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final rounds = widget.rounds;
     final round = rounds[_index];
     final isLast = _index + 1 >= rounds.length;
@@ -96,12 +98,12 @@ class _ThisOrThatRevealReelState extends State<ThisOrThatRevealReel> {
       child: RevealScreen(
       // A new screen per question, so each turns over and lands afresh.
       key: ValueKey('tot-reel-${round.id}'),
-      questionText: round.displayQuestionText,
+      questionText: round.displayQuestionTextIn(l),
       userChoice: mine ?? '',
-      userChoiceText: _text(round, mine),
+      userChoiceText: _text(l, round, mine),
       userChoiceEmoji: _emoji(round, mine),
       partnerChoice: theirs ?? '',
-      partnerChoiceText: _text(round, theirs),
+      partnerChoiceText: _text(l, round, theirs),
       partnerChoiceEmoji: _emoji(round, theirs),
       partnerName: widget.partnerName,
       roundNumber: round.roundNumber,
@@ -109,7 +111,9 @@ class _ThisOrThatRevealReelState extends State<ThisOrThatRevealReel> {
       isMatch: _isMatch(round),
       celebrate: widget.celebrate,
       matchesSoFar: matchesSoFar,
-      nextLabel: isLast ? 'See our result' : 'Next answer',
+      nextLabel: isLast
+          ? l.games_thisOrThat_seeOurResult
+          : l.games_thisOrThat_nextAnswer,
       onNext: _next,
       onSkip: isLast ? null : widget.onFinished,
     )));

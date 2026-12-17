@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -68,6 +69,7 @@ bool wordHuntOffersLeave(WordHuntStepKind kind) =>
 Widget wordHuntStepScreen(
   WordHuntStepKind kind,
   WordHuntReading reading, {
+  required AppLocalizations l,
   String? partnerName,
   required VoidCallback onBack,
   required VoidCallback onStopLooking,
@@ -89,19 +91,19 @@ Widget wordHuntStepScreen(
     icon: icon,
     title: title,
     message: message,
-    actionLabel: GameStrings.backToGames,
+    actionLabel: GameText.backToGames(l),
     onAction: onBack,
   );
   Widget notFound() => status(
     WordHuntStepKind.notFound,
     Icons.search_off_rounded,
-    WordHuntStrings.notFoundTitle,
+    WordHuntStrings.notFoundTitle(l),
   );
   Widget notSetUp() => status(
     WordHuntStepKind.notSetUp,
     Icons.extension_off_outlined,
-    WordHuntStrings.notSetUpTitle,
-    WordHuntStrings.notSetUpBody,
+    WordHuntStrings.notSetUpTitle(l),
+    WordHuntStrings.notSetUpBody(l),
   );
 
   if (session == null) return notFound();
@@ -112,8 +114,8 @@ Widget wordHuntStepScreen(
       return status(
         kind,
         Icons.hourglass_disabled_outlined,
-        WordHuntStrings.endedTitle,
-        WordHuntStrings.endedBody,
+        WordHuntStrings.endedTitle(l),
+        WordHuntStrings.endedBody(l),
       );
     case WordHuntStepKind.notSetUp:
       return notSetUp();
@@ -163,6 +165,8 @@ Widget wordHuntStepScreen(
 
 class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     with WidgetsBindingObserver {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// With no session given: the open hunt found, once it is.
   String? _found;
 
@@ -191,7 +195,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
   bool _ending = false;
 
   /// What the last End hunt came to, above Start: null,
-  /// GameStrings.notThrough or WordHuntStrings.endRefused.
+  /// GameText.notThrough(l) or WordHuntStrings.endRefused(l).
   String? _endLine;
 
   /// End hunt was refused or met news, and the hunt is being read again:
@@ -388,10 +392,10 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       result = await gate.run(
         context,
         theme: wordHuntTheme,
-        title: WordHuntStrings.stopTitle,
-        message: WordHuntStrings.stopBody(partnerName),
-        stayLabel: WordHuntStrings.keepLooking,
-        leaveLabel: WordHuntStrings.stopLooking,
+        title: WordHuntStrings.stopTitle(l),
+        message: WordHuntStrings.stopBody(l, partnerName),
+        stayLabel: WordHuntStrings.keepLooking(l),
+        leaveLabel: WordHuntStrings.stopLooking(l),
         end: () async {
           // Answered after the step moved on (zero passed, a find landed,
           // under the question): what is shown is already true.
@@ -493,10 +497,10 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       result = await gate.run(
         context,
         theme: wordHuntTheme,
-        title: WordHuntStrings.endHuntTitle,
-        message: WordHuntStrings.endHuntBody(partnerName),
-        stayLabel: WordHuntStrings.keepHunt,
-        leaveLabel: WordHuntStrings.endHunt,
+        title: WordHuntStrings.endHuntTitle(l),
+        message: WordHuntStrings.endHuntBody(l, partnerName),
+        stayLabel: WordHuntStrings.keepHunt(l),
+        leaveLabel: WordHuntStrings.endHunt(l),
         // Asked again: the line of the last attempt goes -- only once the
         // question is asked. A tap the gate turns away (the hunt being read
         // again after a refusal) leaves the refusal said.
@@ -583,7 +587,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
         if (!identical(gate, _leave)) return;
         setState(() {
           _ending = false;
-          _endLine = GameStrings.notThrough;
+          _endLine = GameText.notThrough(l);
         });
       case GameLeaveResult.stayed:
         // Kept it, or asked while an end runs: nothing changes (an end
@@ -607,7 +611,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     if (mounted) {
       setState(() {
         _ending = false;
-        _endLine = refused ? WordHuntStrings.endRefused : null;
+        _endLine = refused ? WordHuntStrings.endRefused(l) : null;
       });
     }
     // The last step, synchronously: the hunt is read again.
@@ -629,6 +633,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     final screen = wordHuntStepScreen(
       WordHuntStepKind.start,
       reading,
+      l: l,
       partnerName: partnerName,
       onBack: _toGames,
       onStopLooking: _stopLooking,
@@ -637,7 +642,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     );
     return GameLeaveScope(
       onLeave: _endBeforeStart,
-      label: WordHuntStrings.endThisHunt,
+      label: WordHuntStrings.endThisHunt(l),
       child: screen,
     );
   }
@@ -663,6 +668,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     final screen = wordHuntStepScreen(
       WordHuntStepKind.hunt,
       reading,
+      l: l,
       partnerName: partnerName,
       onBack: _toGames,
       onStopLooking: _stopLooking,
@@ -671,7 +677,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     );
     return GameLeaveScope(
       onLeave: _stopLooking,
-      label: WordHuntStrings.stopLooking,
+      label: WordHuntStrings.stopLooking(l),
       child: screen,
     );
   }
@@ -692,8 +698,8 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       if (_resolveFailed) {
         return WordHuntStatusScreen(
           icon: Icons.cloud_off_rounded,
-          title: GameStrings.somethingWentWrong,
-          actionLabel: GameStrings.tryAgain,
+          title: GameText.somethingWentWrong(l),
+          actionLabel: GameText.tryAgain(l),
           onAction: () {
             // Two taps ask once.
             if (!_resolving) unawaited(_resolve());
@@ -722,8 +728,8 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       error:
           (_, retry, busy) => WordHuntStatusScreen(
             icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
+            title: GameText.somethingWentWrong(l),
+            actionLabel: GameText.tryAgain(l),
             onAction: retry,
             busy: busy,
           ),
@@ -735,9 +741,9 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     );
   }
 
-  Widget _signIn() => const WordHuntStatusScreen(
+  Widget _signIn() => WordHuntStatusScreen(
     icon: Icons.lock_outline_rounded,
-    title: GameStrings.signInToContinue,
+    title: GameText.signInToContinue(l),
   );
 
   Widget _step(GameGate gate, WordHuntReading reading, String sessionId) {
@@ -776,6 +782,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     return wordHuntStepScreen(
       kind,
       reading,
+      l: l,
       partnerName: partnerName,
       onBack: _toGames,
       onStopLooking: _stopLooking,

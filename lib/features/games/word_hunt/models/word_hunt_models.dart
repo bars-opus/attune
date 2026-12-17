@@ -219,7 +219,7 @@ class WordHuntApiError implements Exception {
   factory WordHuntApiError.fromJson(Map<String, dynamic> json) =>
       WordHuntApiError(
         code: '${json['code'] ?? 'UNKNOWN'}',
-        message: '${json['message'] ?? 'Something went wrong.'}',
+        message: '${json['message'] ?? 'Something went wrong.'}', // i18n-ignore: server text, never shown
       );
 
   /// True when retrying cannot help, so the UI offers a way out rather

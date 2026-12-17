@@ -11,6 +11,7 @@ import 'package:attune/features/games/paint_ball/presentation/widgets/paint_ball
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Records draw calls so geometry is assertable without a golden.
 class _RecordingCanvas implements Canvas {
@@ -376,7 +377,9 @@ void main() {
           // parameter rather than a `.w` call inside them.
           designSize: const Size(375, 812),
           builder:
-              (context, _) => const MaterialApp(
+              (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
                 home: Scaffold(
                   body: FieldPaint(
                     splats: [],

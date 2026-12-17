@@ -1,4 +1,5 @@
 import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The shared look for Scenario, Mirror, Sliding Scale and Love Map.
@@ -397,7 +398,9 @@ class SessionGameAnswerCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            answer.isEmpty ? 'No answer recorded.' : answer,
+            answer.isEmpty
+                ? AppLocalizations.of(context)!.games_session_noAnswer
+                : answer,
             style: textTheme.titleMedium?.copyWith(
               color: answer.isEmpty ? palette.mutedInk : palette.ink,
               fontWeight: FontWeight.w600,

@@ -26,6 +26,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_on_ground.dart';
 import 'support/shell_screens.dart';
 import 'support/this_or_that_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// This or That's screens, in the games shell.
 ///
@@ -163,6 +164,8 @@ void main() {
     for (final theme in [ThemeData.light(), ThemeData.dark()]) {
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: theme,
           home: Builder(
             builder: (context) {

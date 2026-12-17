@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/games/chess/chess_game.dart';
 import 'package:attune/features/games/chess/domain/chess_state.dart';
 import 'package:attune/features/games/chess/domain/chess_strings.dart';
@@ -34,8 +35,8 @@ typedef _FullMove =
 /// What [showChessMoves] shows: a heading, who plays White, then the rows,
 /// scrolled to the newest.
 ///
-/// Each row is one screen-reader node read in words (ChessStrings.moveRow
-/// of ChessStrings.moveWords), never the SAN letters it shows. The newest
+/// Each row is one screen-reader node read in words (ChessStrings.moveRow(l)
+/// of ChessStrings.moveWords(l)), never the SAN letters it shows. The newest
 /// move's cell is filled and bold, a shape as well as a colour.
 class ChessMovesSheet extends StatefulWidget {
   const ChessMovesSheet({
@@ -60,6 +61,8 @@ class ChessMovesSheet extends StatefulWidget {
 }
 
 class _ChessMovesSheetState extends State<ChessMovesSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   final ScrollController _scroll = ScrollController();
 
   @override
@@ -85,7 +88,7 @@ class _ChessMovesSheetState extends State<ChessMovesSheet> {
       final before = chessPositionBefore(widget.session, record.ply);
       final move = chessMoveFromUci(before, record.uci);
       if (move == null) return record.san;
-      return ChessStrings.moveWords(
+      return ChessStrings.moveWords(l, 
         before,
         move,
         givesCheck: chessInCheck(chessPlay(before, move)),
@@ -97,6 +100,7 @@ class _ChessMovesSheetState extends State<ChessMovesSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final session = widget.session;
     final moves = session.moves;
     final rows = <_FullMove>[
@@ -111,10 +115,10 @@ class _ChessMovesSheetState extends State<ChessMovesSheet> {
 
     final Widget body;
     if (rows.isEmpty) {
-      body = const Padding(
+      body = Padding(
         padding: EdgeInsets.symmetric(vertical: 12),
         child: Text(
-          ChessStrings.noMovesYet,
+          ChessStrings.noMovesYet(l),
           style: TextStyle(
             color: GameTheme.onGround,
             fontSize: 16,
@@ -137,7 +141,7 @@ class _ChessMovesSheetState extends State<ChessMovesSheet> {
                 black: row.black?.san,
                 newestWhite: row.white.ply == newestPly,
                 newestBlack: row.black != null && row.black!.ply == newestPly,
-                label: ChessStrings.moveRow(
+                label: ChessStrings.moveRow(l, 
                   row.number,
                   _words(row.white),
                   row.black == null ? null : _words(row.black!),
@@ -166,14 +170,14 @@ class _ChessMovesSheetState extends State<ChessMovesSheet> {
               children: [
                 Semantics(
                   header: true,
-                  child: const Text(
-                    ChessStrings.movesTitle,
+                  child: Text(
+                    ChessStrings.movesTitle(l),
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  ChessStrings.whiteIs(
+                  ChessStrings.whiteIs(l, 
                     mine: session.whiteId == widget.viewerId,
                     name: widget.partnerName,
                   ),
@@ -187,9 +191,9 @@ class _ChessMovesSheetState extends State<ChessMovesSheet> {
                   const SizedBox(height: 8),
                   // What the letters mean, for a beginner. A screen reader
                   // hears each row in words, so this is visual only.
-                  const ExcludeSemantics(
+                  ExcludeSemantics(
                     child: Text(
-                      ChessStrings.movesKey,
+                      ChessStrings.movesKey(l),
                       style: TextStyle(
                         color: GameTheme.mutedOnGround,
                         fontSize: 14,

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -53,6 +54,8 @@ class WordHuntPastGamesSheet extends ConsumerStatefulWidget {
 
 class _WordHuntPastGamesSheetState
     extends ConsumerState<WordHuntPastGamesSheet> {
+  AppLocalizations get l => AppLocalizations.of(context)!;
+
   /// A row has been tapped: the sheet is closing, and a second tap in the
   /// same frame must neither open a second hunt nor close the page under it.
   bool _opening = false;
@@ -79,10 +82,10 @@ class _WordHuntPastGamesSheetState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Line(WordHuntStrings.pastGamesFailed),
+          _Line(WordHuntStrings.pastGamesFailed(l)),
           const SizedBox(height: 16),
           GameSecondaryButton(
-            label: GameStrings.tryAgain,
+            label: GameText.tryAgain(l),
             onTap: () => ref.invalidate(wordHuntPastHuntsProvider),
           ),
         ],
@@ -91,7 +94,7 @@ class _WordHuntPastGamesSheetState
       final hunts = past.valueOrNull ?? const <WordHuntPastHunt>[];
       body =
           hunts.isEmpty
-              ? const _Line(WordHuntStrings.pastGamesEmpty)
+              ? _Line(WordHuntStrings.pastGamesEmpty(l))
               : Flexible(
                 child: ListView(
                   shrinkWrap: true,
@@ -122,9 +125,9 @@ class _WordHuntPastGamesSheetState
               children: [
                 Semantics(
                   header: true,
-                  child: const Text(
-                    WordHuntStrings.pastGames,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                  child: Text(
+                    WordHuntStrings.pastGames(l),
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -169,6 +172,7 @@ class _PastHuntRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final local = hunt.completedAt.toLocal();
     // The time's space non-breaking: "02:30 PM" never splits on a narrow
     // phone. The label reads the same.
@@ -184,7 +188,7 @@ class _PastHuntRow extends StatelessWidget {
           container: true,
           button: true,
           excludeSemantics: true,
-          label: WordHuntStrings.pastHuntLabel(date),
+          label: WordHuntStrings.pastHuntLabel(l, date),
           onTap: onTap,
           child: InkWell(
             onTap: onTap,

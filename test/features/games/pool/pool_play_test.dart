@@ -21,6 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// The cue ball, straight below the ball it aims at (the aim starts up the
 /// table, towards the foot).
@@ -108,14 +109,14 @@ void main() {
     ) async {
       await _open(tester, _groups());
       expect(_awake(tester), isTrue);
-      expect(_inStatus(PoolStrings.yourShot), findsOneWidget);
+      expect(_inStatus(PoolStrings.yourShot(en)), findsOneWidget);
     });
 
     testWidgets("on my partner's shot the band is asleep and says whose shot "
         'it is', (tester) async {
       await _open(tester, _groups(turn: poolPartner));
       expect(_awake(tester), isFalse);
-      expect(_inStatus(PoolStrings.theirShot('Ama')), findsOneWidget);
+      expect(_inStatus(PoolStrings.theirShot(en, 'Ama')), findsOneWidget);
       expect(find.byType(PoolAimSurface), findsNothing);
     });
   });
@@ -200,7 +201,7 @@ void main() {
       await _shoot(tester);
       await tester.pumpAndSettle();
       expect(_awake(tester), isTrue);
-      expect(_inStatus(PoolStrings.yourShot), findsOneWidget);
+      expect(_inStatus(PoolStrings.yourShot(en)), findsOneWidget);
     });
 
     testWidgets('a shot that passes my turn does not', (tester) async {
@@ -208,7 +209,7 @@ void main() {
       await _shoot(tester);
       await tester.pumpAndSettle();
       expect(_awake(tester), isFalse);
-      expect(_inStatus(PoolStrings.theirShot('Ama')), findsOneWidget);
+      expect(_inStatus(PoolStrings.theirShot(en, 'Ama')), findsOneWidget);
     });
   });
 
@@ -248,7 +249,7 @@ void main() {
         ),
       );
       expect(find.byType(PoolPlacement), findsOneWidget);
-      expect(find.text(PoolStrings.placeCueBall), findsOneWidget);
+      expect(find.text(PoolStrings.placeCueBall(en)), findsOneWidget);
       final start = placement(tester).at;
       await place(tester, (3000, -3000));
       final at = placement(tester).at;
@@ -262,7 +263,7 @@ void main() {
 
     testWidgets('on the break it stays behind the head string', (tester) async {
       final referee = await _open(tester, PoolFakeGame(sessionId: 's1'));
-      expect(find.text(PoolStrings.placeForBreak), findsOneWidget);
+      expect(find.text(PoolStrings.placeForBreak(en)), findsOneWidget);
       final start = placement(tester).at;
       expect(start.$2, lessThanOrEqualTo(PoolTable.sevenFoot.headString));
       await place(tester, (0, -2000));
@@ -284,11 +285,11 @@ void main() {
         'status says so', (tester) async {
       await _open(tester, onEight());
       expect(_awake(tester), isFalse);
-      expect(find.text(PoolStrings.callThePocket), findsWidgets);
+      expect(find.text(PoolStrings.callThePocket(en)), findsWidgets);
       await tester.tap(find.byKey(const ValueKey('pool-pocket-5')));
       await tester.pumpAndSettle();
       expect(_awake(tester), isTrue);
-      expect(find.text(PoolStrings.calledPocket(5)), findsOneWidget);
+      expect(find.text(PoolStrings.calledPocket(en, 5)), findsOneWidget);
       expect(
         tester.widget<PoolTableView>(find.byType(PoolTableView)).calledPocket,
         5,
@@ -323,7 +324,7 @@ void main() {
     final overlay = tester.widget<PoolAimOverlay>(find.byType(PoolAimOverlay));
     expect(overlay.problem, PoolRefusal.notMyGroup.name);
     expect(
-      find.text(PoolStrings.refusal(PoolRefusal.notMyGroup)),
+      find.text(PoolStrings.refusal(en, PoolRefusal.notMyGroup)),
       findsOneWidget,
     );
     expect(_awake(tester), isTrue);
@@ -341,19 +342,19 @@ void main() {
       referee.failNext(const SocketException('offline'));
       await _shoot(tester);
       await tester.pumpAndSettle();
-      expect(find.text(PoolStrings.shotNotSent), findsOneWidget);
-      expect(find.text(PoolStrings.sendAgain), findsOneWidget);
+      expect(find.text(PoolStrings.shotNotSent(en)), findsOneWidget);
+      expect(find.text(PoolStrings.sendAgain(en)), findsOneWidget);
       expect(_shown(tester), before);
       expect(_awake(tester), isFalse, reason: 'the kept shot goes first');
 
-      await tester.tap(find.text(PoolStrings.sendAgain));
+      await tester.tap(find.text(PoolStrings.sendAgain(en)));
       await tester.pumpAndSettle();
       expect(referee.count('sendShot'), 2);
       final [first, again] = referee.sent;
       expect(again.shotNo, first.shotNo);
       expect(again.recording, first.recording);
       expect(again.input.toJson(), first.input.toJson());
-      expect(find.text(PoolStrings.shotNotSent), findsNothing);
+      expect(find.text(PoolStrings.shotNotSent(en)), findsNothing);
       expect(referee.game.shotNo, 5);
       expect(_shown(tester), _of(referee.game.balls));
     });
@@ -380,19 +381,19 @@ void main() {
         stored: {key: stored!},
         step: (reading) => poolPlayStep(reading),
       );
-      expect(find.text(PoolStrings.sendAgain), findsOneWidget);
-      expect(find.text(PoolStrings.shotNotSent), findsOneWidget);
+      expect(find.text(PoolStrings.sendAgain(en)), findsOneWidget);
+      expect(find.text(PoolStrings.shotNotSent(en)), findsOneWidget);
       expect(_awake(tester), isFalse, reason: 'never a second try');
       expect(_shown(tester), before);
 
-      await tester.tap(find.text(PoolStrings.sendAgain));
+      await tester.tap(find.text(PoolStrings.sendAgain(en)));
       await tester.pumpAndSettle();
       final [sent] = again.sent;
       expect(sent.shotNo, first.shotNo);
       expect(sent.recording, first.recording);
       expect(sent.input.toJson(), first.input.toJson());
       expect(again.game.shotNo, 5);
-      expect(find.text(PoolStrings.sendAgain), findsNothing);
+      expect(find.text(PoolStrings.sendAgain(en)), findsNothing);
       expect(
         (await SharedPreferences.getInstance()).containsKey(key),
         isFalse,
@@ -422,8 +423,8 @@ void main() {
           stored: {key: stale},
           step: (reading) => poolPlayStep(reading),
         );
-        expect(find.text(PoolStrings.sendAgain), findsNothing);
-        expect(find.text(PoolStrings.shotNotSent), findsNothing);
+        expect(find.text(PoolStrings.sendAgain(en)), findsNothing);
+        expect(find.text(PoolStrings.shotNotSent(en)), findsNothing);
         expect(_awake(tester), turn == poolMe);
         expect(
           (await SharedPreferences.getInstance()).containsKey(key),
@@ -441,8 +442,8 @@ void main() {
       referee.failNext(poolRefusal('BAD_RECORDING'));
       await _shoot(tester);
       await tester.pumpAndSettle();
-      expect(find.text(PoolStrings.shotNotChecked), findsOneWidget);
-      expect(find.text(PoolStrings.sendAgain), findsNothing);
+      expect(find.text(PoolStrings.shotNotChecked(en)), findsOneWidget);
+      expect(find.text(PoolStrings.sendAgain(en)), findsNothing);
       expect(_shown(tester), before);
       expect(_awake(tester), isTrue);
 
@@ -451,7 +452,7 @@ void main() {
       expect(referee.count('sendShot'), 2);
       expect(referee.sent.last.shotNo, 4);
       expect(referee.game.shotNo, 5);
-      expect(find.text(PoolStrings.shotNotChecked), findsNothing);
+      expect(find.text(PoolStrings.shotNotChecked(en)), findsNothing);
     });
 
     testWidgets('a stale shot shows the game as it is and no failure', (
@@ -462,8 +463,8 @@ void main() {
       referee.game.shotNo = 5;
       await _shoot(tester);
       await tester.pumpAndSettle();
-      expect(find.text(PoolStrings.shotNotSent), findsNothing);
-      expect(find.text(PoolStrings.sendAgain), findsNothing);
+      expect(find.text(PoolStrings.shotNotSent(en)), findsNothing);
+      expect(find.text(PoolStrings.sendAgain(en)), findsNothing);
       expect(_shown(tester), _of(referee.game.balls));
       expect(_awake(tester), isTrue);
     });
@@ -480,7 +481,7 @@ void main() {
       referee.partnerResigns();
       await _shoot(tester);
       await tester.pumpAndSettle();
-      expect(find.text(PoolStrings.shotNotSent), findsNothing);
+      expect(find.text(PoolStrings.shotNotSent(en)), findsNothing);
       expect(ended, 1);
     });
   });

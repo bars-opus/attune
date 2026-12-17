@@ -16,6 +16,7 @@ import 'package:mocktail/mocktail.dart';
 import '../platform/support/fit.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
+import '../support/en.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
 
@@ -383,9 +384,9 @@ void main() {
           // must be seen to be caught.
           for (final tone in truthOrDareTones) {
             expect(
-              all.where((piece) => piece.text.endsWith(tone.label)),
+              all.where((piece) => piece.text.endsWith(tone.label(en))),
               isNotEmpty,
-              reason: '${tone.label} chip',
+              reason: '${tone.label(en)} chip',
             );
           }
         }

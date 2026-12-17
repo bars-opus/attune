@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/games/platform/feel/game_music.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -68,7 +69,7 @@ class GameScaffold extends StatelessWidget {
                   children: [
                     GameRoundButton(
                       icon: circleBackIcon(context),
-                      semanticLabel: GameStrings.back,
+                      semanticLabel: GameText.back(AppLocalizations.of(context)!),
                       onTap: onBack ?? () => leaveGameScreen(context),
                     ),
                     Expanded(
@@ -133,7 +134,7 @@ class GameScaffold extends StatelessWidget {
                     if (onSettings != null)
                       GameRoundButton(
                         icon: Icons.settings_rounded,
-                        semanticLabel: GameStrings.settings,
+                        semanticLabel: GameText.settings(AppLocalizations.of(context)!),
                         onTap: onSettings,
                       )
                     else

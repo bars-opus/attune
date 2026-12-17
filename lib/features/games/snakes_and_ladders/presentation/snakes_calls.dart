@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -686,9 +687,9 @@ Future<({String relationshipId, String sessionId})> createSnakesGame(
   return (relationshipId: couple.relationshipId, sessionId: sessionId);
 }
 
-/// tooManyGames, GameStrings.needsRelationship, or GameStrings.couldNotStart.
-String snakesStartFailureText(Object error) {
-  if (error is SnakesTooManyGames) return SnakesStrings.tooManyGames;
-  if (error is SnakesNeedsRelationship) return GameStrings.needsRelationship;
-  return GameStrings.couldNotStart;
+/// tooManyGames, GameText.needsRelationship(l), or GameText.couldNotStart(l).
+String snakesStartFailureText(AppLocalizations l, Object error) {
+  if (error is SnakesTooManyGames) return SnakesStrings.tooManyGames(l);
+  if (error is SnakesNeedsRelationship) return GameText.needsRelationship(l);
+  return GameText.couldNotStart(l);
 }

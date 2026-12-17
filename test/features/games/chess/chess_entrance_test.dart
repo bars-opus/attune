@@ -20,6 +20,7 @@ import 'chess_board_test.dart' show squareNodes;
 import 'support/chess_fakes.dart';
 import 'support/chess_router_host.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 int _sq(String name) => chessSquare(name);
 
@@ -678,14 +679,14 @@ void main() {
       await tester.pumpAndSettle();
 
       // A sheet over the board, and back.
-      await tester.ensureVisible(find.text(ChessStrings.seeMoves));
+      await tester.ensureVisible(find.text(ChessStrings.seeMoves(en)));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(ChessStrings.seeMoves));
+      await tester.tap(find.text(ChessStrings.seeMoves(en)));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.movesTitle), findsOneWidget);
+      expect(find.text(ChessStrings.movesTitle(en)), findsOneWidget);
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
-      expect(find.text(ChessStrings.movesTitle), findsNothing);
+      expect(find.text(ChessStrings.movesTitle(en)), findsNothing);
 
       expect(tester.state(find.byType(ChessPlayScreen)), same(state));
       expect(identical(boardOf(tester).intro, intro), isTrue);

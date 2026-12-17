@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Rendered and looked at. The trail's whole job is to show WHICH SIDE
 /// moved, so "does it read as mine or theirs at a glance" is not a
@@ -14,6 +15,8 @@ void main() {
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder: (context, _) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(brightness: brightness),
           home: Scaffold(
             backgroundColor: brightness == Brightness.dark

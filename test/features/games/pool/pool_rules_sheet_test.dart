@@ -6,6 +6,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
+import '../support/en.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The rules sheet (Spec §8.5): eight short entries, each with a small
 /// picture that a screen reader skips; Why? opens it at one entry, scrolled
@@ -21,6 +23,8 @@ void main() {
     useSurface(tester, size);
     await tester.pumpWidget(
       MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(fontFamily: 'Roboto'),
         home: Scaffold(
           body: Builder(
@@ -44,10 +48,10 @@ void main() {
   ) async {
     await open(tester);
     expect(find.byType(PoolRulesSheet), findsOneWidget);
-    expect(find.text(PoolStrings.rulesTitle), findsOneWidget);
-    expect(PoolStrings.rules, hasLength(8));
+    expect(find.text(PoolStrings.rulesTitle(en)), findsOneWidget);
+    expect(PoolStrings.rules(en), hasLength(8));
     double? above;
-    for (final rule in PoolStrings.rules) {
+    for (final rule in PoolStrings.rules(en)) {
       final entry = find.byKey(PoolRulesSheet.entryKey(rule.id));
       expect(entry, findsOneWidget, reason: rule.id);
       expect(
@@ -75,7 +79,7 @@ void main() {
   testWidgets('its pictures are excluded from semantics', (tester) async {
     final semantics = tester.ensureSemantics();
     await open(tester);
-    for (final rule in PoolStrings.rules) {
+    for (final rule in PoolStrings.rules(en)) {
       final picture = find.byKey(PoolRulesSheet.pictureKey(rule.id));
       expect(picture, findsOneWidget, reason: rule.id);
       expect(
@@ -87,7 +91,7 @@ void main() {
     // The words are still read.
     expect(
       find.bySemanticsLabel(
-        RegExp(RegExp.escape(PoolStrings.rules.first.title)),
+        RegExp(RegExp.escape(PoolStrings.rules(en).first.title)),
       ),
       findsWidgets,
     );
@@ -98,7 +102,7 @@ void main() {
     const small = Size(320, 568);
     await open(tester, size: small);
     expect(tester.takeException(), isNull);
-    final last = find.byKey(PoolRulesSheet.entryKey(PoolStrings.rules.last.id));
+    final last = find.byKey(PoolRulesSheet.entryKey(PoolStrings.rules(en).last.id));
     await tester.ensureVisible(last);
     await tester.pumpAndSettle();
     final rect = tester.getRect(last);
@@ -123,7 +127,7 @@ void main() {
       final rect = tester.getRect(entry);
       expect(rect.top, greaterThanOrEqualTo(0));
       expect(rect.top, lessThan(568 - 48), reason: 'its title is on screen');
-      for (final rule in PoolStrings.rules) {
+      for (final rule in PoolStrings.rules(en)) {
         expect(
           tester
               .widget<PoolRuleEntry>(

@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import '../platform/support/controlled_live.dart';
 import 'support/pool_fakes.dart';
 import 'support/shell_screens.dart';
+import '../support/en.dart';
 
 /// Pool's session router, the real PoolGameScreen on the app's route
 /// shape, over the fake referee, as chess_router_test.dart: which game,
@@ -102,12 +103,12 @@ void main() {
           abandonReason: 'user_initiated',
         ),
       );
-      expect(find.text(PoolStrings.endedUnplayedTitle), findsOneWidget);
+      expect(find.text(PoolStrings.endedUnplayedTitle(en)), findsOneWidget);
     });
 
     testWidgets('no such game says so', (tester) async {
       await open(tester, inPlay(), sessionId: 'nope');
-      expect(find.text(PoolStrings.notFoundTitle), findsOneWidget);
+      expect(find.text(PoolStrings.notFoundTitle(en)), findsOneWidget);
     });
   });
 
@@ -134,10 +135,10 @@ void main() {
     testWidgets('before two shots the gear offers End game, asks, and ends '
         'it with no result', (tester) async {
       await open(tester, inPlay(shotNo: 1));
-      await askToLeave(tester, PoolStrings.endGame);
-      expect(find.text(PoolStrings.endGameTitle), findsOneWidget);
-      expect(find.text(PoolStrings.resign), findsNothing);
-      await answer(tester, PoolStrings.endGame);
+      await askToLeave(tester, PoolStrings.endGame(en));
+      expect(find.text(PoolStrings.endGameTitle(en)), findsOneWidget);
+      expect(find.text(PoolStrings.resign(en)), findsNothing);
+      await answer(tester, PoolStrings.endGame(en));
       expect(referee.count('endSession'), 1);
       expect(referee.game.status, 'abandoned');
       expect(find.byType(PoolGameScreen), findsNothing);
@@ -147,10 +148,10 @@ void main() {
     testWidgets('from two shots the gear offers Resign, asks, and the '
         'partner has won', (tester) async {
       await open(tester, inPlay());
-      await askToLeave(tester, PoolStrings.resign);
-      expect(find.text(PoolStrings.resignTitle), findsOneWidget);
-      expect(find.text(PoolStrings.endGame), findsNothing);
-      await answer(tester, PoolStrings.resign);
+      await askToLeave(tester, PoolStrings.resign(en));
+      expect(find.text(PoolStrings.resignTitle(en)), findsOneWidget);
+      expect(find.text(PoolStrings.endGame(en)), findsNothing);
+      await answer(tester, PoolStrings.resign(en));
       expect(referee.count('resign'), 1);
       expect(referee.game.winnerId, poolPartner);
       expect(find.byType(PoolResultScreen), findsOneWidget);
@@ -161,13 +162,13 @@ void main() {
       await open(tester, inPlay());
       final before = reads();
       referee.failNext(const SocketException('offline'));
-      await askToLeave(tester, PoolStrings.resign);
-      await answer(tester, PoolStrings.resign);
-      expect(find.text(PoolStrings.leaveFailed), findsOneWidget);
+      await askToLeave(tester, PoolStrings.resign(en));
+      await answer(tester, PoolStrings.resign(en));
+      expect(find.text(PoolStrings.leaveFailed(en)), findsOneWidget);
       expect(reads(), before);
       expect(find.byType(PoolPlayScreen), findsOneWidget);
-      await askToLeave(tester, PoolStrings.resign);
-      await answer(tester, PoolStrings.resign);
+      await askToLeave(tester, PoolStrings.resign(en));
+      await answer(tester, PoolStrings.resign(en));
       expect(find.byType(PoolResultScreen), findsOneWidget);
     });
 
@@ -177,14 +178,14 @@ void main() {
       // The partner's phone took shot 2 meanwhile; no event reached here.
       referee.game.shotNo = 2;
       final before = reads();
-      await askToLeave(tester, PoolStrings.endGame);
-      await answer(tester, PoolStrings.endGame);
+      await askToLeave(tester, PoolStrings.endGame(en));
+      await answer(tester, PoolStrings.endGame(en));
       expect(referee.game.status, 'active', reason: 'nothing was ended');
       expect(reads(), before + 1);
-      expect(find.text(PoolStrings.leaveFailed), findsNothing);
+      expect(find.text(PoolStrings.leaveFailed(en)), findsNothing);
       expect(find.byType(PoolPlayScreen), findsOneWidget);
-      await askToLeave(tester, PoolStrings.resign);
-      expect(find.text(PoolStrings.resignTitle), findsOneWidget);
+      await askToLeave(tester, PoolStrings.resign(en));
+      expect(find.text(PoolStrings.resignTitle(en)), findsOneWidget);
     });
   });
 

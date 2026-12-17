@@ -2,6 +2,8 @@
 
 import 'dart:convert';
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 class GameRound {
   final String id;
   final String sessionId;
@@ -115,7 +117,9 @@ class GameRound {
       hasAnswerA ?? (answerA != null && answerA!.isNotEmpty);
   bool get hasUserBAnswered =>
       hasAnswerB ?? (answerB != null && answerB!.isNotEmpty);
-  String get displayQuestionText => questionText ?? 'Question unavailable';
+  /// The question, or the words for a round that has none.
+  String displayQuestionTextIn(AppLocalizations l) =>
+      questionText ?? l.games_thisOrThat_questionUnavailable;
   String? get answerAText => _choiceToText(answerA);
   String? get answerBText => _choiceToText(answerB);
 

@@ -1,3 +1,4 @@
+import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'dart:async';
 
 import 'package:attune/features/games/platform/shell/game_back.dart';
@@ -17,6 +18,7 @@ import 'package:attune/features/games/this_or_that/presentation/screens/waiting_
 import 'package:attune/features/games/this_or_that/presentation/start_this_or_that.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,10 +118,11 @@ class _ThisOrThatSessionRouterScreenState
     if (!sessionAsync.isLoading) _sessionSettled = true;
     final userId = ref.watch(currentUserIdProvider);
 
+    final l = AppLocalizations.of(context)!;
     if (userId == null) {
-      return const _GameStatusScreen(
-        title: 'Sign in to keep playing',
-        message: 'Your game is waiting safely for you.',
+      return _GameStatusScreen(
+        title: l.games_thisOrThat_signInTitle,
+        message: l.games_thisOrThat_signInBody,
         icon: Icons.lock_outline_rounded,
       );
     }
@@ -131,20 +134,20 @@ class _ThisOrThatSessionRouterScreenState
       loading: () => const _GameLoadingScreen(),
       error:
           (_, __) => _GameStatusScreen(
-            title: 'Could not load the game',
-            message: 'Check your connection and try once more.',
+            title: l.games_thisOrThat_loadFailedTitle,
+            message: l.games_thisOrThat_loadFailedBody,
             icon: Icons.cloud_off_rounded,
-            actionLabel: 'Try again',
+            actionLabel: l.games_thisOrThat_tryAgain,
             onAction: () => ref.invalidate(sessionProvider(sessionId)),
           ),
       data: (session) {
         _witnessOf(userId).note(finished: session?.status == 'completed');
         if (session == null) {
           return _GameStatusScreen(
-            title: 'This game has ended',
-            message: 'Start a fresh round whenever you are both ready.',
+            title: l.games_thisOrThat_endedTitle,
+            message: l.games_thisOrThat_endedBody,
             icon: Icons.hourglass_disabled_rounded,
-            actionLabel: 'Back to games',
+            actionLabel: l.games_thisOrThat_backToGames,
             // The hub: under the game, or in its place.
             onAction: () => backToGames(context),
           );
@@ -159,10 +162,10 @@ class _ThisOrThatSessionRouterScreenState
           loading: () => const _GameLoadingScreen(),
           error:
               (_, __) => _GameStatusScreen(
-                title: 'Could not find your partner',
-                message: 'The game will be ready when your connection returns.',
+                title: l.games_thisOrThat_partnerNotFoundTitle,
+                message: l.games_thisOrThat_partnerNotFoundBody,
                 icon: Icons.people_outline_rounded,
-                actionLabel: 'Try again',
+                actionLabel: l.games_thisOrThat_tryAgain,
                 onAction: () => ref.invalidate(partnerNameProvider),
               ),
           data: (partnerName) {
@@ -170,10 +173,10 @@ class _ThisOrThatSessionRouterScreenState
               loading: () => const _GameLoadingScreen(),
               error:
                   (_, __) => _GameStatusScreen(
-                    title: 'The game is out of reach',
-                    message: 'We could not reconnect both players just yet.',
+                    title: l.games_thisOrThat_outOfReachTitle,
+                    message: l.games_thisOrThat_outOfReachBody,
                     icon: Icons.link_off_rounded,
-                    actionLabel: 'Try again',
+                    actionLabel: l.games_thisOrThat_tryAgain,
                     onAction:
                         () => ref.invalidate(
                           relationshipMembersProvider(session.relationshipId),
@@ -240,11 +243,10 @@ class _ThisOrThatSessionRouterScreenState
 
                 if (session.status == 'abandoned') {
                   return _GameStatusScreen(
-                    title: 'This round has ended',
-                    message:
-                        'No score to settle. Start another whenever the mood is right.',
+                    title: l.games_thisOrThat_roundEndedTitle,
+                    message: l.games_thisOrThat_roundEndedBody,
                     icon: Icons.hourglass_disabled_rounded,
-                    actionLabel: 'Back to games',
+                    actionLabel: l.games_thisOrThat_backToGames,
                     onAction: () => backToGames(context),
                   );
                 }
@@ -258,10 +260,10 @@ class _ThisOrThatSessionRouterScreenState
                   loading: () => const _GameLoadingScreen(),
                   error:
                       (_, __) => _GameStatusScreen(
-                        title: 'Rounds could not sync',
-                        message: 'Your progress is safe. Try loading it again.',
+                        title: l.games_thisOrThat_roundsSyncTitle,
+                        message: l.games_thisOrThat_roundsSyncBody,
                         icon: Icons.sync_problem_rounded,
-                        actionLabel: 'Try again',
+                        actionLabel: l.games_thisOrThat_tryAgain,
                         onAction:
                             () => ref.invalidate(
                               sessionRoundsProvider(session.id),
@@ -276,11 +278,10 @@ class _ThisOrThatSessionRouterScreenState
                       loading: () => const _GameLoadingScreen(),
                       error:
                           (_, __) => _GameStatusScreen(
-                            title: 'Rounds could not sync',
-                            message:
-                                'Your progress is safe. Try loading it again.',
+                            title: l.games_thisOrThat_roundsSyncTitle,
+                            message: l.games_thisOrThat_roundsSyncBody,
                             icon: Icons.sync_problem_rounded,
-                            actionLabel: 'Try again',
+                            actionLabel: l.games_thisOrThat_tryAgain,
                             onAction:
                                 () => ref.invalidate(
                                   thisOrThatPlayStateProvider(session.id),
@@ -411,11 +412,12 @@ class _ThisOrThatSessionRouterScreenState
     List<GameRound> rounds,
     bool isPartnerA,
   ) {
+    final l = AppLocalizations.of(context)!;
     final mappedRounds =
         rounds
             .map(
               (round) => {
-                'question_text': round.displayQuestionText,
+                'question_text': round.displayQuestionTextIn(l),
                 // The viewer's side, then the partner's, like the texts
                 // below: the end screen colours each pick by its side.
                 // The scoring compares them, which does not mind the order.
@@ -537,24 +539,24 @@ class _InviteSentScreenState extends State<_InviteSentScreen> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = 'The invitation could not be cancelled. Try once more.';
+        _error = AppLocalizations.of(context)!.games_thisOrThat_cancelFailed;
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final partner = thisOrThatPartnerLabel(
+      l,
       widget.partnerName,
       sentenceStart: true,
     );
     return GameInviteScreen(
       definition: thisOrThatGame,
-      status: 'Invitation sent',
-      heading: '$partner has the next move',
-      message:
-          'We will bring you back here as soon as they join. You can leave '
-          'safely in the meantime.',
+      status: l.games_thisOrThat_invitationSent,
+      heading: l.games_thisOrThat_partnerHasMove(partner),
+      message: l.games_thisOrThat_inviteSentBody,
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -565,7 +567,7 @@ class _InviteSentScreenState extends State<_InviteSentScreen> {
             failureText: _error ?? '',
           ),
           GameSecondaryButton(
-            label: 'Cancel invitation',
+            label: l.games_thisOrThat_cancelInvitation,
             onTap: _busy ? null : _cancel,
           ),
         ],
@@ -611,8 +613,7 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
       if (!mounted) return;
       setState(() {
         _busyAction = null;
-        _error =
-            'That did not go through. Check your connection and try again.';
+        _error = AppLocalizations.of(context)!.games_thisOrThat_notGoneThrough;
       });
     } finally {
       if (mounted && _busyAction != null) {
@@ -623,38 +624,31 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final partner = thisOrThatPartnerLabel(
+      l,
       widget.partnerName,
       sentenceStart: true,
     );
     final isIntimate = widget.tone == 'intimate';
-    final toneLabel =
-        '${widget.tone[0].toUpperCase()}${widget.tone.substring(1)}';
+    final toneLabel = thisOrThatToneName(l, widget.tone);
     final idle = _busyAction == null;
     return GameInviteScreen(
       definition: thisOrThatGame,
-      status: 'Waiting for you',
-      heading: '$partner picked a game for you',
-      message:
-          isIntimate
-              ? null
-              : 'Your answers stay hidden until both of you pick. Then you '
-                  'get the reveal together.',
+      status: l.games_thisOrThat_waitingForYou,
+      heading: l.games_thisOrThat_pickedGameForYou(partner),
+      message: isIntimate ? null : l.games_thisOrThat_inviteBody,
       facts: [
         (
           icon:
               isIntimate
                   ? Icons.nights_stay_rounded
                   : Icons.local_fire_department_rounded,
-          label: '$toneLabel mood',
+          label: l.games_thisOrThat_moodFact(toneLabel),
         ),
-        (icon: Icons.schedule_rounded, label: 'About 5 minutes'),
+        (icon: Icons.schedule_rounded, label: l.games_thisOrThat_minutesFact),
       ],
-      note:
-          isIntimate
-              ? 'This mood includes adult questions. Join only if it feels '
-                  'comfortable; choosing Spicy will simply soften the game.'
-              : null,
+      note: isIntimate ? l.games_thisOrThat_intimateNote : null,
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -665,7 +659,10 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
             failureText: _error ?? '',
           ),
           GamePrimaryButton(
-            label: isIntimate ? 'I am in' : 'Let\'s play',
+            label:
+                isIntimate
+                    ? l.games_thisOrThat_iAmIn
+                    : l.games_thisOrThat_letsPlay,
             icon: Icons.play_arrow_rounded,
             busy: _busyAction == _InvitationAction.accept,
             onTap:
@@ -675,7 +672,10 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: isIntimate ? 'Play at Spicy instead' : 'Maybe later',
+            label:
+                isIntimate
+                    ? l.games_thisOrThat_playAtSpicy
+                    : l.games_thisOrThat_maybeLater,
             onTap:
                 idle
                     ? () => _run(_InvitationAction.decline, widget.onDecline)
@@ -702,7 +702,7 @@ class _GameLoadingScreen extends StatelessWidget {
           const ThisOrThatWaitingMark(size: 108),
           const SizedBox(height: 16),
           Text(
-            'Setting the cards',
+            AppLocalizations.of(context)!.games_thisOrThat_settingCards,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: palette.ink,
               fontWeight: FontWeight.w800,

@@ -7,6 +7,7 @@ import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chess_fakes.dart';
+import '../support/en.dart';
 
 ChessReading _reading(ChessFacts facts, {String viewer = chessMe}) =>
     ChessReading(session: chessSession(facts), viewerId: viewer);
@@ -393,12 +394,12 @@ void main() {
       final mine = of(_reading(const ChessFacts()), last: finished);
       expect(mine.status, GameLandingStatus.yourTurn);
       expect(mine.sessionId, 's1');
-      expect(mine.caption, ChessStrings.yourMove);
+      expect(mine.captionFor(en), ChessStrings.yourMove(en));
 
       final theirs = of(_reading(const ChessFacts().after(['e2e4'])));
       expect(theirs.status, GameLandingStatus.waiting);
       expect(theirs.sessionId, 's1');
-      expect(theirs.caption, ChessStrings.theirMove('Ama'));
+      expect(theirs.captionFor(en), ChessStrings.theirMove(en, 'Ama'));
       expect(theirs.partnerName, 'Ama');
     });
 
@@ -454,47 +455,47 @@ void main() {
 
   group('the words', () {
     test('every sentence, word for word', () {
-      expect(ChessStrings.title, 'Chess');
+      expect(ChessStrings.title(en), 'Chess');
       expect(
-        ChessStrings.tagline,
+        ChessStrings.tagline(en),
         'The old game of kings, a move whenever you have a minute',
       );
-      expect(ChessStrings.yourMove, 'It is your move.');
+      expect(ChessStrings.yourMove(en), 'It is your move.');
       expect(
-        ChessStrings.drawOfferStale,
+        ChessStrings.drawOfferStale(en),
         'The board changed, so your draw offer was not sent.',
       );
-      expect(ChessStrings.theirMove('Ama'), 'It is Ama\'s move.');
-      expect(ChessStrings.theirMove(null), 'It is your partner\'s move.');
-      expect(ChessStrings.youPlay(ChessSide.white), 'You play White.');
-      expect(ChessStrings.youPlay(ChessSide.black), 'You play Black.');
+      expect(ChessStrings.theirMove(en, 'Ama'), 'It is Ama\'s move.');
+      expect(ChessStrings.theirMove(en, null), 'It is your partner\'s move.');
+      expect(ChessStrings.youPlay(en, ChessSide.white), 'You play White.');
+      expect(ChessStrings.youPlay(en, ChessSide.black), 'You play Black.');
       expect(
-        ChessStrings.notFoundTitle,
+        ChessStrings.notFoundTitle(en),
         'This game of chess could not be\u00A0found.',
       );
       expect(
-        ChessStrings.endedUnplayedTitle,
+        ChessStrings.endedUnplayedTitle(en),
         'This game of chess ended before it was\u00A0played.',
       );
       expect(
-        ChessStrings.endedUnplayedBody,
+        ChessStrings.endedUnplayedBody(en),
         'Start a new one from Chess whenever you\u00A0like.',
       );
       expect(
-        ChessStrings.endedTitle,
+        ChessStrings.endedTitle(en),
         'This game of chess ended before it was\u00A0finished.',
       );
       expect(
-        ChessStrings.endedBody(12, 'Ama'),
+        ChessStrings.endedBody(en, 12, 'Ama'),
         'This game ended after 12 moves, with no\u00A0winner.',
       );
       expect(
-        ChessStrings.endedBody(12, 'Ama', lapsed: true),
+        ChessStrings.endedBody(en, 12, 'Ama', lapsed: true),
         'Nobody moved for 14 days, so this game ended after 12 moves, with '
         'no\u00A0winner.',
       );
-      expect(ChessStrings.seeLastGame, 'See the last game');
-      expect(ChessStrings.pastGames, 'Past games');
+      expect(ChessStrings.seeLastGame(en), 'See the last game');
+      expect(ChessStrings.pastGames(en), 'Past games');
     });
   });
 }

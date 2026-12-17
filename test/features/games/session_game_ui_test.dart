@@ -1,6 +1,7 @@
 import 'package:attune/features/games/session_games/presentation/widgets/session_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('identity', () {
@@ -14,6 +15,8 @@ void main() {
       for (final game in games) {
         await tester.pumpWidget(
           MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
               builder: (context) {
                 seen.add(SessionGamePalette.of(context, gameType: game).accent);
@@ -37,6 +40,8 @@ void main() {
       late Color scoped;
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: SessionGameTypeScope(
             gameType: 'mirror',
             child: Builder(
@@ -56,6 +61,8 @@ void main() {
       late Color direct;
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder: (context) {
               direct =
@@ -79,6 +86,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder: (context) {
               final palette = SessionGamePalette.of(context);
@@ -97,7 +106,9 @@ void main() {
       // The reveal gate should make this unreachable, but a blank card
       // that looks like an answer would be worse than saying nothing.
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SessionGameAnswerCard(
               speaker: 'Them',
@@ -119,6 +130,8 @@ void main() {
       // fail -- so unselected options must be identical to each other.
       await tester.pumpWidget(
         MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Column(
               children: [
@@ -159,7 +172,9 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SessionGameQuestionCard(text: 'What would you do?'),
           ),
@@ -190,6 +205,8 @@ void main() {
         const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
           child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SessionGameQuestionCard(text: 'What would you do?'),
             ),
@@ -215,7 +232,9 @@ void main() {
       // the whole feeling of the screen -- one invites anxiety, the other
       // patience.
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: Center(child: SessionGameWaitingMark())),
         ),
       );
@@ -230,6 +249,8 @@ void main() {
         const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
           child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: Center(child: SessionGameWaitingMark())),
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:attune/core/ui/neon/glow_stroke.dart';
 import 'package:attune/core/ui/neon/light_well.dart';
 import 'package:attune/core/ui/neon/neon_quality.dart';
 import 'package:attune/core/ui/neon/neon_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'paint_ball_field_keys.dart';
@@ -18,15 +19,16 @@ import 'paint_ball_field_keys.dart';
 /// a paint trail -- a readout of the partner's habits, which is exactly
 /// what this game asks you to earn.
 String fieldRowLabelText({
+  required AppLocalizations l,
   required String? partnerName,
   required bool isReplaying,
   required int theirStreak,
 }) {
   // From two upward. Every round is trivially a streak of one, and
   // announcing that would call out a position the player only just took.
-  if (isReplaying && theirStreak > 1) return 'SAME SPOT x$theirStreak';
+  if (isReplaying && theirStreak > 1) return l.games_paintBall_sameSpot(theirStreak);
   if (partnerName != null) return partnerName.toUpperCase();
-  return 'THEIR COVER';
+  return l.games_paintBall_theirCover.toUpperCase();
 }
 
 /// One row's caption.
