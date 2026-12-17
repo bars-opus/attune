@@ -16,17 +16,16 @@ class ResumeRelationshipAction {
     if (_running) return;
     var resumed = false;
     String? failure;
+    final loc = AppLocalizations.of(context)!;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 340.h,
       context: context,
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.info,
-        title: 'Resume your shared space?',
-        message:
-            'Chat opens again for both of you, and stories come back. '
-            "Your partner won't get a notification.",
-        confirmText: 'Resume',
+        title: loc.relationships_resumeTitle,
+        message: loc.relationships_resumeMessage,
+        confirmText: loc.relationships_resumeConfirm,
         onConfirmAsync: () async {
           if (_running) return;
           _running = true;
@@ -38,8 +37,10 @@ class ResumeRelationshipAction {
           } catch (error) {
             failure =
                 error is RelationshipLifecycleException
-                    ? error.message
-                    : "Couldn't resume. Please try again.";
+                    ? (error.alreadyChanged
+                        ? loc.relationships_alreadyChanged
+                        : loc.relationships_couldntDoThat)
+                    : loc.relationships_resumeFailed;
           } finally {
             _running = false;
           }
@@ -49,7 +50,7 @@ class ResumeRelationshipAction {
             if (context.mounted) invalidateRelationshipIds(context);
             onResumed?.call();
             relationshipModeResyncSignal.value++;
-            if (context.mounted) context.showSuccessSnackbar('Resumed.');
+            if (context.mounted) context.showSuccessSnackbar(loc.relationships_resumedSnack);
           } else if (failure != null && context.mounted) {
             context.showErrorSnackbar(failure!);
           }

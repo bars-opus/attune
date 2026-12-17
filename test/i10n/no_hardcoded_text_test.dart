@@ -17,6 +17,11 @@ const doneAreas = <String>[
   'features/safety',
   'features/me',
   'features/profile',
+  'features/relationships',
+  'features/couple_profile',
+  'features/account',
+  'features/data_export',
+  'features/quiet_states',
 ];
 
 /// Literals allowed in a done area, by file (relative to the repo root).

@@ -12,8 +12,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
-/// The fixed line a person may choose to send once (research 06 B9 (a)).
-const quietLine = "I'm in a heavy patch. I may be quieter; it isn't about you.";
+/// The fixed line a person may choose to send once (research 06 B9 (a)),
+/// in the language the app is shown in.
+String quietLine(AppLocalizations loc) => loc.quietStates_line;
+
+String _kindLabel(AppLocalizations loc, QuietKind kind) => switch (kind) {
+  QuietKind.hardTime => loc.quietStates_hardTime,
+  QuietKind.loss => loc.quietStates_loss,
+};
 
 /// Settings -> Quiet for a while (Spec 7, B9 (a)).
 class QuietStatesScreen extends ConsumerStatefulWidget {
@@ -75,7 +81,9 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't change it. Try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quietStates_changeFailed),
+          ),
         );
       }
     } finally {
@@ -86,6 +94,7 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
   Future<void> _offerLine() async {
     final canSend = await _canSend();
     if (!mounted) return;
+    final loc = AppLocalizations.of(context)!;
     final send = await showModalBottomSheet<bool>(
       context: context,
       builder: (context) => _LineSheet(canSend: canSend),
@@ -93,10 +102,12 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
     await _service.markLineOffered();
     ref.invalidate(quietStateProvider);
     if (send == true) {
-      final sent = await _send(quietLine).catchError((_) => false);
+      final sent = await _send(quietLine(loc)).catchError((_) => false);
       if (!sent && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't send it. Try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quietStates_sendFailed),
+          ),
         );
       }
     }
@@ -111,7 +122,9 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
       // Settings audit: a calm line, never an uncaught error.
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't change it. Try again.")),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quietStates_changeFailed),
+          ),
         );
       }
     } finally {
@@ -121,32 +134,31 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final state = ref.watch(quietStateProvider).valueOrNull;
     final enabled = ref.watch(quietStatesEnabledProvider).valueOrNull;
     if (enabled == false) {
       return Scaffold(
-        appBar: CircleAppBar(title: const Text('Quiet for a while')),
-        body: const Center(
+        appBar: CircleAppBar(title: Text(loc.quietStates_title)),
+        body: Center(
           child: EmptyStateWidget(
             type: EmptyStateType.custom,
             icon: Icons.hourglass_empty_rounded,
-            title: 'Coming soon',
+            title: loc.quietStates_comingSoon,
           ),
         ),
       );
     }
 
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Quiet for a while')),
+      appBar: CircleAppBar(title: Text(loc.quietStates_title)),
       body: ListView(
         padding: EdgeInsets.all(Spacing.lg.w),
         children: [
           Text(
-            'For a while, Attune stops celebrating: no sparkles, no goal '
-            'notices, a plainer daily summary and no On this day. It ends on '
-            'its own after 14 days. Only you can see this.',
+            loc.quietStates_intro,
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           Gap(Spacing.lg.h),
@@ -169,7 +181,7 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
                 padding: EdgeInsets.symmetric(vertical: Spacing.md.h),
               ),
             InfoRowWidget(
-              title: kind.label,
+              title: _kindLabel(loc, kind),
               subtitle: '',
               icon:
                   kind == QuietKind.loss
@@ -189,13 +201,13 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
           if (state != null) ...[
             Gap(Spacing.lg.h),
             Text(
-              'Until ${MyDateFormat.toDate(state.until.toLocal())}',
+              loc.quietStates_until(MyDateFormat.toDate(state.until.toLocal())),
               style: text.bodyLarge,
             ),
             Gap(Spacing.md.h),
             OutlinedButton(
               onPressed: _busy ? null : _end,
-              child: const Text('End now'),
+              child: Text(loc.quietStates_endNow),
             ),
           ],
         ],
@@ -211,6 +223,7 @@ class _LineSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     return SafeArea(
       child: Padding(
@@ -222,23 +235,23 @@ class _LineSheet extends StatelessWidget {
           children: [
             Text(
               canSend
-                  ? 'Want to let them know? You can send this, once:'
-                  : 'If you want to, you could tell them:',
+                  ? loc.quietStates_offerCanSend
+                  : loc.quietStates_offerCannotSend,
               style: text.titleMedium,
             ),
             Gap(Spacing.md.h),
-            Text(quietLine, style: text.bodyLarge),
+            Text(quietLine(loc), style: text.bodyLarge),
             Gap(Spacing.lg.h),
             if (canSend) ...[
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Send'),
+                child: Text(loc.quietStates_send),
               ),
               Gap(Spacing.sm.h),
             ],
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Not now'),
+              child: Text(loc.quietStates_notNow),
             ),
           ],
         ),

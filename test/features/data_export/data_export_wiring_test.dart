@@ -32,9 +32,11 @@ void main() {
     final src = _read(
       'lib/features/relationships/presentation/widgets/relationship_lifecycle_card.dart',
     );
-    expect(src, contains("Text('Download what we shared')"));
+    expect(src, contains('loc.relationships_downloadShared'));
+    expect(src, contains('loc.relationships_sealMessage'));
+    final arb = _read('lib/i10n/app_en.arb');
     expect(
-      src,
+      arb,
       contains('Download what you shared first: Settings → Download my data.'),
     );
   });

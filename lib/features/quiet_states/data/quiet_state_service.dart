@@ -4,12 +4,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// Spec 7 (research 06 B9, A9): a private quiet state. While it lasts the app
 /// stops celebrating at this person. Nobody else can see it.
 enum QuietKind {
-  hardTime('hard_time', 'Having a hard time'),
-  loss('loss', 'Going through a loss');
+  hardTime('hard_time'),
+  loss('loss');
 
-  const QuietKind(this.key, this.label);
+  const QuietKind(this.key);
   final String key;
-  final String label;
 
   static QuietKind? fromKey(Object? key) {
     for (final k in values) {

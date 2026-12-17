@@ -1,6 +1,7 @@
 // Spec 3a (review C3; F1 (2), (6)): the person who did not end it usually
 // opens on Opinions, not Chat, so the one-time clear of this phone's
 // Together surfaces and the warm ending sheet run from the app shell.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
 import 'package:attune/features/relationships/domain/relationship_lifecycle.dart';
@@ -86,6 +87,9 @@ Future<({GoRouter router, _Service service, List<int> clears})> _pump(
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
               routerConfig: router,
               builder:
                   (context, child) => RelationshipLifecycleWatcher(

@@ -17,25 +17,20 @@ class PauseRelationshipAction {
     if (_running) return;
     var paused = false;
     String? failure;
+    final loc = AppLocalizations.of(context)!;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 460.h,
       context: context,
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.info,
-        title: 'Pause your shared space?',
-        message:
-            'Chat becomes read-only for both of you and nothing new is shared. '
-            'Stories and the story calendar are hidden for both of you until you resume. '
-            'Either of you can resume or end it within 30 days. '
-            // Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool are
-            // abandoned by their relationship-change triggers; every other
-            // game's writes are refused while paused and pick up again on
-            // resume.
-            'Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool end; other '
-            'games wait. '
-            "Your partner won't get a notification.",
-        confirmText: 'Pause',
+        title: loc.relationships_pauseTitle,
+        // Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool are
+        // abandoned by their relationship-change triggers; every other
+        // game's writes are refused while paused and pick up again on
+        // resume.
+        message: loc.relationships_pauseMessage,
+        confirmText: loc.relationships_pauseConfirm,
         // Settings audit R1: busy while it runs, and only once.
         onConfirmAsync: () async {
           if (_running) return;
@@ -49,8 +44,10 @@ class PauseRelationshipAction {
           } catch (error) {
             failure =
                 error is RelationshipLifecycleException
-                    ? error.message
-                    : "Couldn't pause. Please try again.";
+                    ? (error.alreadyChanged
+                        ? loc.relationships_alreadyChanged
+                        : loc.relationships_couldntDoThat)
+                    : loc.relationships_pauseFailed;
           } finally {
             _running = false;
           }
@@ -60,7 +57,7 @@ class PauseRelationshipAction {
             if (context.mounted) invalidateRelationshipIds(context);
             onPaused?.call();
             relationshipModeResyncSignal.value++;
-            if (context.mounted) context.showSuccessSnackbar('Paused.');
+            if (context.mounted) context.showSuccessSnackbar(loc.relationships_pausedSnack);
           } else if (failure != null && context.mounted) {
             context.showErrorSnackbar(failure!);
           }

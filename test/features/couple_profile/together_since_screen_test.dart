@@ -127,6 +127,8 @@ Future<FakeCoupleProfileServer> _pump(
   return server;
 }
 
+final _en = lookupAppLocalizations(const Locale('en'));
+
 void main() {
   Color bar(WidgetTester t, int i) =>
       ((t.widget<DecoratedBox>(find.byKey(ValueKey('together-bar-$i'))).decoration) as BoxDecoration).color!;
@@ -208,7 +210,7 @@ void main() {
     // message (owner 2026-12-08).
     await t.scrollUntilVisible(find.byKey(const ValueKey('together-love-note')), 200, scrollable: _page);
     expect(find.text('Look how far you\'ve come together.'), findsOneWidget);
-    expect(find.text(togetherLoveNote(1626)), findsOneWidget);
+    expect(find.text(togetherLoveNote(_en, 1626)), findsOneWidget);
     expect(
       t.getTopLeft(find.byKey(const ValueKey('together-love-note'))).dy,
       greaterThan(t.getTopLeft(find.byKey(const ValueKey('together-breakdown-seconds'))).dy),
@@ -273,9 +275,10 @@ void main() {
   });
 
   test('a different message each day, in turn', () {
-    expect(togetherLoveNote(0), togetherLoveNotes.first);
-    expect(togetherLoveNote(1), isNot(togetherLoveNote(0)));
-    expect(togetherLoveNote(togetherLoveNotes.length), togetherLoveNote(0));
+    final notes = togetherLoveNotes(_en);
+    expect(togetherLoveNote(_en, 0), notes.first);
+    expect(togetherLoveNote(_en, 1), isNot(togetherLoveNote(_en, 0)));
+    expect(togetherLoveNote(_en, notes.length), togetherLoveNote(_en, 0));
   });
 
   testWidgets('sliding: right to left, the days to come up to the '

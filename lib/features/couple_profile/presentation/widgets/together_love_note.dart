@@ -9,25 +9,27 @@ import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The day's message: one a day, in turn.
-const List<String> togetherLoveNotes = [
-  'Every day you chose each other is in these numbers.',
-  "The small moments add up to something big. Here's yours.",
-  'Every second here is one you spent side by side.',
-  "You've built something only the two of you know.",
-  "Here's to the ordinary days that made you two.",
-  'Love grows in the little things you do for each other.',
-  'Every laugh, every hard day, every hello: all of it counts.',
-  "Time together is the best gift you've given each other.",
-  'Keep choosing each other, one day at a time.',
-  'Your story is still being written, one second at a time.',
-  'What you share took time. It shows.',
-  "Love isn't counted in days, but every one of these mattered.",
+/// The day's messages: one a day, in turn.
+List<String> togetherLoveNotes(AppLocalizations loc) => [
+  loc.coupleProfile_loveNote1,
+  loc.coupleProfile_loveNote2,
+  loc.coupleProfile_loveNote3,
+  loc.coupleProfile_loveNote4,
+  loc.coupleProfile_loveNote5,
+  loc.coupleProfile_loveNote6,
+  loc.coupleProfile_loveNote7,
+  loc.coupleProfile_loveNote8,
+  loc.coupleProfile_loveNote9,
+  loc.coupleProfile_loveNote10,
+  loc.coupleProfile_loveNote11,
+  loc.coupleProfile_loveNote12,
 ];
 
 /// The message for [day] (days together): the next one each day.
-String togetherLoveNote(int day) =>
-    togetherLoveNotes[day % togetherLoveNotes.length];
+String togetherLoveNote(AppLocalizations loc, int day) {
+  final notes = togetherLoveNotes(loc);
+  return notes[day % notes.length];
+}
 
 // The sheet's ink: always a white sheet.
 const Color _title = Color(0xFF1C1C1E);
@@ -65,7 +67,7 @@ class TogetherLoveNote extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            togetherLoveNote(days),
+            togetherLoveNote(loc, days),
             textAlign: TextAlign.center,
             style: text.bodyLarge?.copyWith(
               color: _body,

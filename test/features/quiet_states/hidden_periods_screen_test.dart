@@ -1,5 +1,6 @@
 // Spec 7 (B9 (d)): "Hide a period" keeps a span of dates out of my own
 // On this day and memory prompts.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/quiet_states/data/hidden_periods_service.dart';
 import 'package:attune/features/quiet_states/presentation/hidden_periods_screen.dart';
@@ -64,6 +65,9 @@ void main() {
           designSize: const Size(390, 844),
           builder:
               (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
                 home: HiddenPeriodsScreen(
                   pickRange:
                       (_) async => DateTimeRange(
@@ -102,7 +106,10 @@ void main() {
         overrides: [hiddenPeriodsServiceProvider.overrideWithValue(_Fake([]))],
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => const MaterialApp(home: HiddenPeriodsScreen()),
+          builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+home: HiddenPeriodsScreen()),
         ),
       ),
     );
@@ -128,7 +135,10 @@ void main() {
         overrides: [hiddenPeriodsServiceProvider.overrideWithValue(fake)],
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => const MaterialApp(home: HiddenPeriodsScreen()),
+          builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+home: HiddenPeriodsScreen()),
         ),
       ),
     );

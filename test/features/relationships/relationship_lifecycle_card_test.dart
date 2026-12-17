@@ -1,5 +1,6 @@
 // Spec 3a (research 06 §3 F1 (2), (3), (6); 05 D.1): the lifecycle hub on
 // the couples-locked chat screen, the one-time warm ending sheet, and pause.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
@@ -101,7 +102,10 @@ Future<_World> _pump(WidgetTester t, RelationshipLifecycle? l) async {
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp.router(routerConfig: w.router),
+        builder: (_, __) => MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+routerConfig: w.router),
       ),
     ),
   );
@@ -216,6 +220,9 @@ void main() {
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
               home: Builder(
                 builder:
                     (context) => Scaffold(
@@ -265,6 +272,9 @@ void main() {
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
               home: Builder(
                 builder:
                     (context) => Scaffold(
@@ -329,6 +339,9 @@ void main() {
           designSize: const Size(390, 844),
           builder:
               (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
                 home: Builder(
                   builder:
                       (context) => Scaffold(

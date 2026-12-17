@@ -1,4 +1,5 @@
 // Spec 7 (B9, A9): the private quiet-state switch and its once-only line.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/quiet_states/data/quiet_state_service.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
@@ -63,6 +64,9 @@ Future<(_Fake, List<String>)> _pump(WidgetTester t, QuietState? state) async {
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+
               home: QuietStatesScreen(
                 canSendLine: () async => true,
                 sendLine: (text) async {
@@ -180,7 +184,10 @@ void main() {
         ],
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => const MaterialApp(home: QuietStatesScreen()),
+          builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+supportedLocales: AppLocalizations.supportedLocales,
+home: QuietStatesScreen()),
         ),
       ),
     );

@@ -70,6 +70,12 @@ void main() {
           final text = arb[key];
           if (text is! String) continue;
           final english = en[key] as String;
+          // Written with {count} and each language's own ordinal, not the
+          // English {ordinal}; fr needs a plural for "1er".
+          if (key == 'coupleProfile_stripAnniversary') {
+            if (!_uses(text, 'count')) wrong.add('$key: no {count}');
+            continue;
+          }
           for (final name in _placeholders(en, key)) {
             if (_uses(english, name) && !_uses(text, name)) {
               wrong.add('$key: no {$name}');

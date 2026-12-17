@@ -11,8 +11,17 @@ import '../domain/relationship_lifecycle.dart';
 /// RelationshipInviteException's shape (relationship_invite_service.dart)
 /// so error handling stays consistent across this feature area.
 class RelationshipLifecycleException implements Exception {
-  const RelationshipLifecycleException(this.message);
+  const RelationshipLifecycleException(
+    this.message, {
+    this.alreadyChanged = false,
+  });
+
+  /// Debug text only; the UI shows its own words.
   final String message;
+
+  /// The shared space was already in another state (not active, not paused,
+  /// not ended); the UI says so instead of the generic failure.
+  final bool alreadyChanged;
 
   @override
   String toString() => 'RelationshipLifecycleException: $message';
@@ -49,6 +58,7 @@ class RelationshipLifecycleService {
               error.message.contains('lifecycle:not_ended'))) {
         throw const RelationshipLifecycleException(
           'This shared space has already changed. Reopen Chat to see the latest.',
+          alreadyChanged: true,
         );
       }
       throw const RelationshipLifecycleException(
