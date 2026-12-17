@@ -27,6 +27,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 import '../../chat/support/chat_test_harness.dart' show FakeChatRepository;
 import 'ring_test_kit.dart' show NoopImageCache;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const kitMe = 'me-1';
 const kitPartner = 'partner-1';

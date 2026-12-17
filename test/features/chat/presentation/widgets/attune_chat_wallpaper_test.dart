@@ -7,6 +7,7 @@ import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   test('wallpaper artwork is a dense transparent portrait asset', () {
@@ -35,6 +36,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: AttuneChatWallpaper(
             scrollController: scrollController,
@@ -132,6 +135,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(
           brightness: Brightness.dark,
           extensions: const [ChatColorScheme.dark],
@@ -209,6 +214,8 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(
           brightness: Brightness.dark,
           extensions: const [ChatColorScheme.dark],
@@ -251,6 +258,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(brightness: brightness),
           home: const Scaffold(
             body: AttuneChatWallpaper(
@@ -277,6 +286,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: AttuneChatWallpaper(
             patternAsset: ChatPatternKey.anniversary.asset,
@@ -310,6 +321,8 @@ void main() {
             .map((image) => image.assetName)
             .toList();
     Widget app(String asset) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: AttuneChatWallpaper(
           patternAsset: asset,
@@ -347,6 +360,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: AttuneChatWallpaper(
             photo: pixel,
@@ -374,6 +389,8 @@ void main() {
   testWidgets('dark mode dims the photo more', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(brightness: Brightness.dark),
         home: Scaffold(
           body: AttuneChatWallpaper(
@@ -392,6 +409,8 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: AttuneChatWallpaper(
             photo: FileImage(File('/nowhere/gone.jpg')),
@@ -422,6 +441,8 @@ void main() {
     String? asset,
   }) => tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: AttuneChatWallpaper(
           photo: pixel,

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _FakeRecorder extends VoiceRecorderService {
   bool started = false;
@@ -60,6 +61,8 @@ Widget _harness(
 }) {
   return withScreenUtil(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: ChatTextField(
           controller: TextEditingController(),

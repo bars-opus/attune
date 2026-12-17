@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 import 'package:video_player/video_player.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Full-screen one-shot ephemeral video playback. Unlike VideoMessagePlayer
 /// (Part 1's gallery-video bubble player, which is reused across a
@@ -236,10 +237,10 @@ class _EphemeralVideoViewerScreenState
     });
 
     if (_expiredElsewhere || isExpiredNow) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: Colors.black,
         body: Center(
-          child: Text('Already viewed', style: TextStyle(color: Colors.white)),
+          child: Text(AppLocalizations.of(context)!.chat_alreadyViewed, style: TextStyle(color: Colors.white)),
         ),
       );
     }
@@ -260,19 +261,19 @@ class _EphemeralVideoViewerScreenState
           // view's Stack(fit: StackFit.expand) hit area.
           behavior: HitTestBehavior.opaque,
           onTap: () => unawaited(_markViewedAndClose()),
-          child: const Center(
+          child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.error_outline, color: Colors.white70, size: 40),
                 SizedBox(height: 12),
                 Text(
-                  "Couldn't play this video",
+                  AppLocalizations.of(context)!.chat_videoPlayFailed,
                   style: TextStyle(color: Colors.white),
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Tap to close',
+                  AppLocalizations.of(context)!.chat_tapToClose,
                   style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),
               ],

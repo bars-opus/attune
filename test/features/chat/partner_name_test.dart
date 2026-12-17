@@ -54,7 +54,7 @@ void main() {
       reason: 'the quote author label must not use the couple name',
     );
     expect(
-      source.contains("conversation?.partnerName ?? 'Partner'"),
+      source.contains('conversation?.partnerName ??'),
       isTrue,
     );
   });

@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_voice_engine.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<void> _pump(WidgetTester t, double scale) async {
   await t.pumpWidget(
@@ -22,6 +23,8 @@ Future<void> _pump(WidgetTester t, double scale) async {
         ),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery(
           data: MediaQueryData(
             size: const Size(390, 844),

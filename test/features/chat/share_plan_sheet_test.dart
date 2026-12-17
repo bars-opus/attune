@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart' show withScreenUtil;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The plan list, held until the test lets it load.
 late Completer<void> _gate;
@@ -59,6 +60,8 @@ class _Harness {
         overrides: [planningRecentListProvider.overrideWith(_FakeRecent.new)],
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Builder(
                 builder:

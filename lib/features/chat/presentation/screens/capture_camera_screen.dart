@@ -17,6 +17,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart'
     show Permission, PermissionActions, PermissionStatus, openAppSettings;
 
@@ -31,29 +32,51 @@ enum CaptureKinds { videoOnly, photoAndVideo }
 /// The copy a [CaptureCameraScreen] shows (spec §6: each adapter owns its
 /// copy). The defaults are the streak camera's shipped strings, so a caller
 /// that passes nothing is byte-identical to the shipped streak screen.
+enum CaptureCopyKind { streak, story, chat }
+
 @immutable
 class CaptureCameraCopy {
   const CaptureCameraCopy({
-    this.cameraDenied = 'Attune needs camera access to record a streak.',
-    this.noCamera = 'No camera available.',
-    this.videoNeedsMicrophone = 'Video needs microphone access.',
+    this.kind = CaptureCopyKind.streak,
+    this.cameraDenied,
+    this.noCamera,
+    this.videoNeedsMicrophone,
     this.shutterLabel,
   });
 
   /// The story camera's copy: never says "streak".
-  static const story = CaptureCameraCopy(
-    cameraDenied: 'Attune needs camera access to share a story.',
-    videoNeedsMicrophone:
-        'Video needs microphone access. Tap for a photo, or allow the microphone in Settings.',
-  );
+  static const story = CaptureCameraCopy(kind: CaptureCopyKind.story);
 
-  final String cameraDenied;
-  final String noCamera;
-  final String videoNeedsMicrophone;
+  /// Which screen's wording to use when a line isn't given outright.
+  final CaptureCopyKind kind;
+
+  /// Overrides for a line; null takes the [kind]'s localised wording.
+  final String? cameraDenied;
+  final String? noCamera;
+  final String? videoNeedsMicrophone;
 
   /// The shutter's screen-reader label; null picks one from the allowed
   /// capture kinds.
   final String? shutterLabel;
+
+  String cameraDeniedText(AppLocalizations l) =>
+      cameraDenied ??
+      switch (kind) {
+        CaptureCopyKind.streak => l.chat_cameraDeniedStreak,
+        CaptureCopyKind.story => l.chat_cameraDeniedStory,
+        CaptureCopyKind.chat => l.chat_cameraDeniedChat,
+      };
+
+  String noCameraText(AppLocalizations l) =>
+      noCamera ?? l.chat_cameraNone;
+
+  String videoNeedsMicrophoneText(AppLocalizations l) =>
+      videoNeedsMicrophone ??
+      switch (kind) {
+        CaptureCopyKind.streak => l.chat_cameraMicNeeded,
+        CaptureCopyKind.story ||
+        CaptureCopyKind.chat => l.chat_cameraMicNeededPhotoOrSettings,
+      };
 }
 
 /// Destination-neutral capture: permissions, camera switching, segment
@@ -280,7 +303,9 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
       if (_cameras.isEmpty) {
         if (mounted) {
           setState(() {
-            _permissionError = widget.copy.noCamera;
+            _permissionError = widget.copy.noCameraText(
+              AppLocalizations.of(context)!,
+            );
             _errorCode = null;
             _settingsHelps = false;
           });
@@ -313,7 +338,9 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
   void _showCameraError(Object error) {
     if (!mounted) return;
     setState(() {
-      _permissionError = widget.copy.cameraDenied;
+      _permissionError = widget.copy.cameraDeniedText(
+        AppLocalizations.of(context)!,
+      );
       _errorCode = error is CameraException ? error.code : null;
       _settingsHelps = _permissionCodes.contains(_errorCode);
     });
@@ -611,8 +638,12 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
         ..clearSnackBars()
         ..showSnackBar(
           SnackBar(
-            content: Text(widget.copy.videoNeedsMicrophone),
-            action: SnackBarAction(label: 'Settings', onPressed: _openSettings),
+            content: Text(
+              widget.copy.videoNeedsMicrophoneText(
+                AppLocalizations.of(context)!,
+              ),
+            ),
+            action: SnackBarAction(label: AppLocalizations.of(context)!.chat_settings, onPressed: _openSettings),
           ),
         );
       return;
@@ -645,7 +676,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
       _startInFlight = false;
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not start recording.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_cameraRecordStartFailed)),
       );
       return;
     }
@@ -846,7 +877,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
     });
     if (announce) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not save that recording.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_cameraRecordSaveFailed)),
       );
     }
     // The plugin only clears isRecordingVideo when the native stop
@@ -936,7 +967,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
     } on CameraException {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not take that photo.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_cameraPhotoFailed)),
       );
     } finally {
       if (mounted) setState(() => _isCapturingPhoto = false);
@@ -978,19 +1009,19 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
       ChatLog.diagnostic('capture prepare rejected', rejected);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That streak could not be sent.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_streakSendFailed)),
       );
     } on CaptureImageRejected catch (rejected) {
       ChatLog.diagnostic('capture image rejected', rejected);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That photo could not be sent.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_cameraPhotoSendFailed)),
       );
     } catch (error, stack) {
       ChatLog.diagnostic('capture failed', '$error\n$stack');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That could not be captured.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_cameraCaptureFailed)),
       );
     }
   }
@@ -1170,7 +1201,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
                 left: Spacing.md,
                 child: IconButton(
                   iconSize: IconSizes.lg,
-                  tooltip: 'Close camera',
+                  tooltip: AppLocalizations.of(context)!.chat_cameraClose,
                   onPressed: _reportCancelled,
                   icon: const Icon(Icons.close_rounded, color: Colors.white),
                 ),
@@ -1198,7 +1229,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
                         const SizedBox(height: Spacing.lg),
                         FilledButton(
                           onPressed: _openSettings,
-                          child: const Text('Open Settings'),
+                          child: Text(AppLocalizations.of(context)!.chat_openSettings),
                         ),
                       ],
                     ],
@@ -1337,7 +1368,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
                   iconSize: 32,
                   onPressed: _closeCamera,
                   icon: const Icon(Icons.close_rounded, color: Colors.white),
-                  tooltip: 'Close camera',
+                  tooltip: AppLocalizations.of(context)!.chat_cameraClose,
                 ),
               ),
 
@@ -1351,7 +1382,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
                 // the camera round without stopping is most of the point of
                 // a hands-free streak.
                 onPressed: _flipCamera,
-                tooltip: 'Switch camera',
+                tooltip: AppLocalizations.of(context)!.chat_cameraSwitch,
                 icon: const Icon(
                   Icons.flip_camera_ios_outlined,
                   color: Colors.white,
@@ -1381,7 +1412,7 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
               child: Center(
                 child: Text(
                   key: const ValueKey('capture-shutter-hint'),
-                  'Tap for photo · Hold for video',
+                  AppLocalizations.of(context)!.chat_cameraShutterHint,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Colors.white70,
                   ),
@@ -1411,8 +1442,8 @@ class CaptureCameraScreenState extends ConsumerState<CaptureCameraScreen>
                         label:
                             widget.copy.shutterLabel ??
                             (widget.allow == CaptureKinds.photoAndVideo
-                                ? 'Take photo, hold for video'
-                                : 'Hold to record'),
+                                ? AppLocalizations.of(context)!.chat_cameraShutterLabelPhotoVideo
+                                : AppLocalizations.of(context)!.chat_cameraShutterLabelVideo),
                         // The button is a raw Listener, which a screen
                         // reader's double-tap never reaches: give it a tap.
                         // Only when the button itself would take one: never

@@ -1,6 +1,7 @@
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/domain/utils/conversation_preview.dart';
+import 'package:attune/features/chat/utils/chat_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Conversation _withLast(Message? message) => Conversation(
@@ -37,18 +38,24 @@ Message _message({
 void main() {
   test('a voice note reads as a voice message, not a blank row', () {
     expect(
-      conversationPreviewText(_withLast(_message(mediaType: 'audio'))),
+      conversationPreviewText(
+        chatEnglish(),
+        _withLast(_message(mediaType: 'audio'))),
       'Voice message',
     );
   });
 
   test('photo and video keep their existing labels', () {
     expect(
-      conversationPreviewText(_withLast(_message(mediaType: 'image'))),
+      conversationPreviewText(
+        chatEnglish(),
+        _withLast(_message(mediaType: 'image'))),
       'Photo',
     );
     expect(
-      conversationPreviewText(_withLast(_message(mediaType: 'video'))),
+      conversationPreviewText(
+        chatEnglish(),
+        _withLast(_message(mediaType: 'video'))),
       'Video',
     );
   });
@@ -56,6 +63,7 @@ void main() {
   test('a caption is appended after the label', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(_message(mediaType: 'image', content: 'at the beach')),
       ),
       'Photo: at the beach',
@@ -64,16 +72,21 @@ void main() {
 
   test('plain text passes through', () {
     expect(
-      conversationPreviewText(_withLast(_message(content: 'hello'))),
+      conversationPreviewText(
+        chatEnglish(),
+        _withLast(_message(content: 'hello'))),
       'hello',
     );
   });
 
   test('deleted and empty states', () {
-    expect(conversationPreviewText(_withLast(null)), 'No messages yet');
+    expect(conversationPreviewText(
+        chatEnglish(),
+        _withLast(null)), 'No messages yet');
     // The fixture is isMine: true, so the preview says who deleted it.
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(_message(deletedAt: DateTime.utc(2026, 1, 2))),
       ),
       'You deleted this message',
@@ -82,6 +95,7 @@ void main() {
     // isMine, and only the mine case was covered before.
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(
           _message(deletedAt: DateTime.utc(2026, 1, 2)).copyWith(isMine: false),
         ),
@@ -93,6 +107,7 @@ void main() {
   test('a game card previews as a game, with its name', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(_message(mediaType: 'game', content: 'Snakes and Ladders')),
       ),
       'Game: Snakes and Ladders',
@@ -102,6 +117,7 @@ void main() {
   test('a trail previews the same way, never as bare text', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(
           _message(mediaType: 'game_trail', content: 'Snakes and Ladders'),
         ),
@@ -113,6 +129,7 @@ void main() {
   test('a place previews as a location, never its name', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(_message(mediaType: 'place', content: 'Checked in at Osu')),
       ),
       'Location',
@@ -122,6 +139,7 @@ void main() {
   test('a live share previews as live location, never where', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(
           _message(mediaType: 'live_location', content: 'Osu 5.6037,-0.1870'),
         ),
@@ -135,17 +153,25 @@ void main() {
       mediaType: 'location_request',
       content: 'Where are you? Osu',
     );
-    expect(conversationPreviewText(_withLast(mine)), 'You asked where they are');
+    expect(conversationPreviewText(
+        chatEnglish(),
+        _withLast(mine)), 'You asked where they are');
     final theirs = mine.copyWith(isMine: false, senderId: 'user-b');
-    expect(conversationPreviewText(_withLast(theirs)), 'Asked where you are');
+    expect(conversationPreviewText(
+        chatEnglish(),
+        _withLast(theirs)), 'Asked where you are');
   });
 
   // Owner 2026-12-12: "Files" is now "Documents".
   test('a shared document reads as its name (owner 2026-12-11)', () {
     final file = _message(mediaType: 'file').copyWith(fileName: 'Lease.pdf');
-    expect(conversationPreviewText(_withLast(file)), 'Document: Lease.pdf');
+    expect(conversationPreviewText(
+        chatEnglish(),
+        _withLast(file)), 'Document: Lease.pdf');
     expect(
-      conversationPreviewText(_withLast(_message(mediaType: 'file'))),
+      conversationPreviewText(
+        chatEnglish(),
+        _withLast(_message(mediaType: 'file'))),
       'Document',
     );
   });
@@ -154,6 +180,7 @@ void main() {
   test('a shared plan reads as its title with no caption', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(
           _message(mediaType: 'plan', planCard: {'title': 'Trip to Accra'}),
         ),
@@ -165,6 +192,7 @@ void main() {
   test('a shared plan with a caption reads as the caption, like a photo', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(
           _message(
             mediaType: 'plan',
@@ -180,12 +208,15 @@ void main() {
   test('a shared contact reads as its name, never a number', () {
     expect(
       conversationPreviewText(
+        chatEnglish(),
         _withLast(_message(mediaType: 'contact', content: 'Kofi Mensah')),
       ),
       'Contact: Kofi Mensah',
     );
     expect(
-      conversationPreviewText(_withLast(_message(mediaType: 'contact'))),
+      conversationPreviewText(
+        chatEnglish(),
+        _withLast(_message(mediaType: 'contact'))),
       'Contact',
     );
   });

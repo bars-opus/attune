@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Spec "Edited label + history view": an edited message carries a small
 /// "edited" label after its time, and tapping it opens the history sheet.
@@ -34,7 +35,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: ChatScreen(conversation: convo)),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
         ),
       ),
     );
@@ -201,6 +202,8 @@ void main() {
       await tester.pumpWidget(
         withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: Center(child: bubble)),
           ),
         ),

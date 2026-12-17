@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Covers ChatScreen.initialJumpToMessageId — arriving from Starred
 /// messages (or any future entry point) with a specific message to scroll
@@ -38,6 +39,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: ChatScreen(
               conversation: convo,
               initialJumpToMessageId: initialJumpToMessageId,

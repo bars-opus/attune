@@ -13,8 +13,8 @@ void main() {
         ).readAsStringSync();
 
     final entry = source.substring(
-      source.indexOf("title: 'Location'"),
-      source.indexOf("title: 'Location'") + 300,
+      source.indexOf('chat_attachLocation'),
+      source.indexOf('chat_attachLocation') + 300,
     );
 
     expect(

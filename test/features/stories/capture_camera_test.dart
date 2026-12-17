@@ -29,6 +29,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart' show Permission;
 
 import 'support/capture_fakes.dart' as fakes;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Minimal fake CameraPlatform so CameraController.initialize(),
 /// startVideoRecording(), stopVideoRecording() and takePicture() can run

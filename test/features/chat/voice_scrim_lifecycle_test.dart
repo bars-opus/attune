@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Models a first-ever recording: the OS permission sheet sits up for a
 /// second before the user taps Allow.
@@ -42,6 +43,8 @@ class _FakeRecorder extends VoiceRecorderService {
 
 Widget _harnessWith(VoiceRecorderService Function() factory) => withScreenUtil(
   MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: ChatTextField(
         controller: TextEditingController(),
@@ -56,6 +59,8 @@ Widget _harnessWith(VoiceRecorderService Function() factory) => withScreenUtil(
 
 Widget _harness() => withScreenUtil(
   MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: ChatTextField(
         controller: TextEditingController(),
@@ -91,7 +96,7 @@ void main() {
     // Tear the widget down mid-fade.
     await tester.pump(const Duration(milliseconds: 40));
     await tester.pumpWidget(
-      withScreenUtil(const MaterialApp(home: Scaffold(body: SizedBox()))),
+      withScreenUtil(const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: SizedBox()))),
     );
     await tester.pump(const Duration(milliseconds: 600));
 

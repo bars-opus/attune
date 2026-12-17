@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -121,10 +122,10 @@ void main() {
       },
     );
     test('the label is one plural function', () {
-      expect(unreadDividerLabel(1), '1 unread message');
-      expect(unreadDividerLabel(3), '3 unread messages');
-      expect(scrollToLatestSemanticsLabel(0), 'Jump to newest message');
-      expect(scrollToLatestSemanticsLabel(2), 'Jump to newest, 2 new');
+      expect(unreadDividerLabel(AppLocalizationsEn(), 1), '1 unread message');
+      expect(unreadDividerLabel(AppLocalizationsEn(), 3), '3 unread messages');
+      expect(scrollToLatestSemanticsLabel(AppLocalizationsEn(), 0), 'Jump to newest message');
+      expect(scrollToLatestSemanticsLabel(AppLocalizationsEn(), 2), 'Jump to newest, 2 new');
     });
   });
 

@@ -2,6 +2,7 @@ import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:attune/features/chat/presentation/widgets/attune_chat_wallpaper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Final wave M-8: the wallpaper follows the list's scroll only where it
 /// paints a gradient. Since owner 2026-12-11 neither light nor dark does.
@@ -14,6 +15,8 @@ void main() {
     final base =
         brightness == Brightness.dark ? ThemeData.dark() : ThemeData.light();
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: base.copyWith(
         extensions: [
           // The two-colour start palette: the neutral dark in use is flat

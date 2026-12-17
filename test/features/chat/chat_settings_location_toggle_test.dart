@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 import '../location/presence_repository_test.dart'
     show FakePresenceGateway, FakeSampler;
@@ -48,6 +49,8 @@ Future<(FakePresenceGateway, FakeSampler)> _pump(
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
                 body: SingleChildScrollView(
                   child: ChatSettingsStaticRows(conversation: c),

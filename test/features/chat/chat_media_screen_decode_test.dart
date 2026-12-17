@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Final wave M-11: the media gallery's grid decoded every photo at full
 /// size (a 1600 px bitmap behind a ~130 pt tile).
@@ -34,6 +35,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: ChatMediaScreen(conversation: activeConversation('rel-1')),
           ),
         ),
@@ -88,6 +91,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: ChatMediaScreen(conversation: activeConversation('rel-1')),
           ),
         ),

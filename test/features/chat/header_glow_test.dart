@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
 import 'package:attune/features/chat/presentation/providers/partner_presence_provider.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Pumps ChatScreen and returns the container so the caller can dispose
 /// it after unmounting.
@@ -40,7 +41,7 @@ Future<ProviderContainer> _pumpChat(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: withScreenUtil(MaterialApp(home: ChatScreen(conversation: convo))),
+      child: withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo))),
     ),
   );
   await tester.pump(const Duration(milliseconds: 40));

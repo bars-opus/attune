@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _file({MessageStatus status = MessageStatus.sent}) => Message(
   id: 'm1',
@@ -34,6 +35,8 @@ Future<void> _pump(WidgetTester tester, Message message) async {
       ],
       child: withScreenUtil(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -109,6 +112,8 @@ void main() {
       Future<double> chevronRight(String title) async {
         await tester.pumpWidget(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Center(
               child: SizedBox(
                 width: 380,
@@ -146,6 +151,8 @@ void main() {
       var closed = 0;
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ChatPlanCard(
               message: plan(),

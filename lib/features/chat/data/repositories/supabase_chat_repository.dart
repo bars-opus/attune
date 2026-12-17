@@ -352,10 +352,12 @@ class SupabaseChatRepository implements ChatRepository {
       name:
           (relationship['chat_name'] as String?) ??
           (partner?['display_name'] as String?) ??
+          // i18n-ignore: stored fallback the screens recognise as "no real name" and replace.
           'Partner',
       // The partner's OWN name, kept separate from the couple's
       // chat_name: a typing indicator or reply preview naming the
       // couple puts their shared name in one person's mouth.
+      // i18n-ignore: stored fallback the screens recognise as "no real name" and replace.
       partnerName: (partner?['display_name'] as String?) ?? 'Partner',
       avatarUrl: avatarUrl,
       lastMessage: lastMessage,
@@ -641,7 +643,7 @@ class SupabaseChatRepository implements ChatRepository {
     final user = _currentUser;
     if (senderId != user.id) {
       throw const PostgrestException(
-        message: 'Authenticated sender mismatch.',
+        message: 'Authenticated sender mismatch.', // i18n-ignore: server error, never shown
         code: '42501',
       );
     }

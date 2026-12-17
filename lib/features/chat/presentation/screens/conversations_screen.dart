@@ -74,7 +74,7 @@ class ConversationsScreen extends ConsumerWidget {
         title: Row(
           children: [
             Text(
-              'Couples',
+              AppLocalizations.of(context)!.chat_couplesTitle,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
                 color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -88,7 +88,7 @@ class ConversationsScreen extends ConsumerWidget {
           // up with the cards below (owner 2026-11-30).
           CircleIconButton(
             icon: Icons.menu,
-            tooltip: 'Settings',
+            tooltip: AppLocalizations.of(context)!.chat_settings,
             // TEMP preview hook: pushes FeatureIntroFlowScreen directly
             // instead of RouteNames.healingJourney (FeatureIntroFlowGate
             // + SeenFeatureIntroStore), so the intro shows every tap for
@@ -203,18 +203,18 @@ class ConversationsScreen extends ConsumerWidget {
                       borderRadius: BorderRadiusTokens.floatingNavAll,
                       child:
                           filtered.isEmpty
-                              ? const Padding(
+                              ? Padding(
                                 padding: EdgeInsets.all(24),
                                 child: Center(
                                   child: Text(
-                                    'No relationship chat is available yet.',
+                                    AppLocalizations.of(context)!.chat_noRelationshipChat,
                                     textAlign: TextAlign.center,
                                   ),
                                 ),
                               )
                               : _ConversationCard(
                                 conversation: filtered.first,
-                                previewText: _previewText(filtered.first),
+                                previewText: _previewText(context, filtered.first),
                                 onTap:
                                     () => _openConversation(
                                       context,
@@ -231,8 +231,8 @@ class ConversationsScreen extends ConsumerWidget {
                       animateIn: settle,
                       firstStep: 2,
                       cards: [
-                        const HomeCard(id: 'journals', label: 'Journals', child: JournalsCard()),
-                        const HomeCard(id: 'together', label: 'Together', child: TogetherCard()),
+                        HomeCard(id: 'journals', label: AppLocalizations.of(context)!.chat_homeJournals, child: JournalsCard()),
+                        HomeCard(id: 'together', label: AppLocalizations.of(context)!.chat_homeTogether, child: TogetherCard()),
                         // Spec 2 W9 (§3.9 step 6, C-4): Dating's one card, while it has something to say.
                         if (datingLinkOfferShown(ref))
                           const HomeCard(
@@ -253,7 +253,7 @@ class ConversationsScreen extends ConsumerWidget {
                             ref
                                 .read(conversationsRefreshProvider.notifier)
                                 .state++,
-                    child: const Text('Reload chat'),
+                    child: Text(AppLocalizations.of(context)!.chat_reload),
                   ),
                 )
                 // The screen's own shape while the first load runs.
@@ -307,8 +307,8 @@ class ConversationsScreen extends ConsumerWidget {
     );
   }
 
-  String _previewText(Conversation conversation) =>
-      conversationPreviewText(conversation);
+  String _previewText(BuildContext context, Conversation conversation) =>
+      conversationPreviewText(AppLocalizations.of(context)!, conversation);
 }
 
 class _ConversationCard extends StatelessWidget {

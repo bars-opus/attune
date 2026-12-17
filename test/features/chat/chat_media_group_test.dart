@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/media_counter.dart';
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('ChatMediaRunLayout', () {
@@ -118,6 +119,8 @@ void main() {
         ProviderScope(
           overrides: [chatRepositoryProvider.overrideWithValue(repo)],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: MessageBubble(
                 message: run.first,
@@ -177,6 +180,8 @@ void main() {
         ProviderScope(
           overrides: [chatRepositoryProvider.overrideWithValue(repo)],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: MessageBubble(
                 message: messages.first,

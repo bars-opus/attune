@@ -57,7 +57,7 @@ class _ImageCaptionScreenState extends State<ImageCaptionScreen> {
           // enabled regardless of what's typed.
           TextButton(
             onPressed: _send,
-            child: const Text('Send', style: TextStyle(color: Colors.white)),
+            child: Text(AppLocalizations.of(context)!.chat_send, style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -85,7 +85,7 @@ class _ImageCaptionScreenState extends State<ImageCaptionScreen> {
               child: ChatTextField(
                 controller: _controller,
                 focusNode: _focusNode,
-                hintText: 'Add a caption',
+                hintText: AppLocalizations.of(context)!.chat_addCaption,
                 onSend: _send,
               ),
             ),

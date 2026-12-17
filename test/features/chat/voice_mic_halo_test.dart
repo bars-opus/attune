@@ -3,10 +3,13 @@ import 'package:attune/features/chat/presentation/widgets/voice_mic_halo.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/features/chat/presentation/widgets/streak_record_button.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _primary = Color(0xFF2E7D5B);
 
 Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
   theme: ThemeData(colorScheme: const ColorScheme.light(primary: _primary)),
   home: Scaffold(body: Center(child: child)),
 );
@@ -125,6 +128,8 @@ void main() {
       // there and both implementations agree.
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(
             colorScheme: const ColorScheme.dark(
               primary: Color(0xFFB8E6C8),

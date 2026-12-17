@@ -35,7 +35,8 @@ void main() {
       source.indexOf('child: SizedBox('),
     );
     expect(
-      semantics.contains(r'$label'),
+      semantics.contains('chat_mediaGroupLabel(') &&
+          semantics.contains('label,'),
       isTrue,
       reason: 'a blind user cannot scan the stack; the label is their count',
     );

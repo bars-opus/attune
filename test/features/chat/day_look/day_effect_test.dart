@@ -6,6 +6,7 @@ import 'package:attune/features/chat/presentation/day_look/day_hat.dart';
 import 'package:attune/features/chat/presentation/day_look/day_look.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 final _now = DateTime(2026, 12, 25, 10);
 
@@ -30,6 +31,8 @@ Message _message(
 
 Widget _layer(GlobalKey<DayEffectLayerState> key, {bool still = false}) =>
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: still),
         child: Scaffold(
@@ -89,6 +92,8 @@ void main() {
       late void Function(DayLook) play;
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: DayMomentStage(
             builder: (context, p) {
               play = p;
@@ -230,6 +235,8 @@ void main() {
 
   group('the header hat', () {
     Widget hatted(DayLook? look, {bool still = false}) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: still),
         child: DayLookScope(

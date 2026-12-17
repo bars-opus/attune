@@ -3,16 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 
 import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Shown when a paste/typed insert was trimmed to fit the message limit.
-String overLimitPasteNotice() =>
-    'That was too long to paste in full — we kept what fits in the '
-    '${_limitLabel()}-character limit.';
+String overLimitPasteNotice(AppLocalizations loc) =>
+    loc.chat_overLimitPaste(_limitLabel());
 
 /// Shown when a draft over the limit is refused at send/save time.
-String tooLongMessageNotice() =>
-    'That message is too long — the limit is ${_limitLabel()} characters. '
-    'Trim it a little and try again.';
+String tooLongMessageNotice(AppLocalizations loc) =>
+    loc.chat_messageTooLong(_limitLabel());
 
 String _limitLabel() {
   final digits = Message.maxContentRunes.toString();

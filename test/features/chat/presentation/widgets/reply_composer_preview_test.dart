@@ -7,10 +7,13 @@ import 'package:attune/features/chat/presentation/widgets/reply_media_thumb.dart
 import 'package:attune/features/chat/presentation/widgets/reply_composer_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   Widget harness(Widget child) {
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: Align(alignment: Alignment.bottomCenter, child: child),
       ),

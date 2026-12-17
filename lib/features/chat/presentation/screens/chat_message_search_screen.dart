@@ -96,7 +96,7 @@ class _ChatMessageSearchScreenState
     return Scaffold(
       appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Search messages'),
+        title: Text(AppLocalizations.of(context)!.chat_searchMessages),
       ),
       body: Column(
         children: [
@@ -109,7 +109,7 @@ class _ChatMessageSearchScreenState
               controller: _controller,
               focusNode: _focusNode,
               autofocus: true,
-              hintText: 'Search messages',
+              hintText: AppLocalizations.of(context)!.chat_searchMessages,
               isLoading: _isSearching,
               onChanged: (_) {
                 // Rebuild immediately so the empty/prompt state clears the
@@ -131,7 +131,7 @@ class _ChatMessageSearchScreenState
         child: EmptyStateWidget(
           title: '',
           icon: Icons.search,
-          subtitle: 'Search for messages in this chat',
+          subtitle: AppLocalizations.of(context)!.chat_searchPrompt,
           compact: false,
         ),
       );

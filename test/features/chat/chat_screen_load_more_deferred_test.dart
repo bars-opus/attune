@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The message list pages older history from its scroll notifications. A
 /// scroll notification can arrive while the framework is building (a
@@ -54,7 +55,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: withScreenUtil(
-            MaterialApp(home: ChatScreen(conversation: convo)),
+            MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
           ),
         ),
       );

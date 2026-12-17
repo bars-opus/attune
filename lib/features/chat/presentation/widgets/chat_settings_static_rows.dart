@@ -79,7 +79,7 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                   InfoRowWidget(
                     key: const ValueKey('chat_details_about_us'),
                     title: AppLocalizations.of(context)!.aboutUs_title,
-                    subtitle: 'About your relationship',
+                    subtitle: AppLocalizations.of(context)!.chat_detailsAboutSubtitle,
                     icon: Icons.people_alt_outlined,
                     showAvatar: false,
                     showTrailingArrow: true,
@@ -96,8 +96,8 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 // hiding it, and the partner is not notified: an exit that
                 // announces itself is not an exit.
                 InfoRowWidget(
-                  title: 'Share my location',
-                  subtitle: 'Shares your neighbourhood, never your address.',
+                  title: AppLocalizations.of(context)!.chat_detailsShareLocation,
+                  subtitle: AppLocalizations.of(context)!.chat_detailsShareLocationSubtitle,
                   icon: Icons.location_on_outlined,
                   isToggleItem: true,
                   showAvatar: false,
@@ -126,7 +126,7 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                               // believing they stopped sharing.
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't update location sharing. Try again.",
+                                  AppLocalizations.of(context)!.chat_detailsShareLocationFailed,
                                 );
                               }
                             } finally {
@@ -145,8 +145,13 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 // silent; on needs both (SPEC §11 constraint 12).
                 InfoRowWidget(
                   key: const ValueKey('seen_receipts_toggle'),
-                  title: seenReceiptsTitle,
-                  subtitle: seenReceiptsSubtitle(seenReceipts),
+                  title: AppLocalizations.of(context)!.chat_seenReceiptsTitle,
+                  subtitle:
+                      seenReceipts.effective
+                          ? AppLocalizations.of(context)!.chat_seenReceiptsOn
+                          : seenReceipts.mine
+                          ? AppLocalizations.of(context)!.chat_seenReceiptsMineOn
+                          : AppLocalizations.of(context)!.chat_seenReceiptsOff,
                   icon: Icons.done_all_rounded,
                   isToggleItem: true,
                   showAvatar: false,
@@ -166,7 +171,7 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                             } catch (_) {
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  seenReceiptsFailureCopy,
+                                  AppLocalizations.of(context)!.chat_seenReceiptsFailure,
                                 );
                               }
                             } finally {
@@ -180,9 +185,9 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 // The same confirmation and ending as Settings → End
                 // relationship (Spec 3a: no one is notified).
                 InfoRowWidget(
-                  title: 'End relationship',
+                  title: AppLocalizations.of(context)!.chat_detailsEnd,
                   subtitle:
-                      'Your chat stays readable for 30 days, then closes',
+                      AppLocalizations.of(context)!.chat_detailsEndSubtitle,
                   icon: Icons.heart_broken_outlined,
                   iconColor: Colors.grey,
                   showAvatar: false,
@@ -203,8 +208,8 @@ class ChatSettingsStaticRows extends ConsumerWidget {
             child: Column(
               children: [
                 InfoRowWidget(
-                  title: 'Search',
-                  subtitle: 'Look for a message in this chat',
+                  title: AppLocalizations.of(context)!.chat_detailsSearch,
+                  subtitle: AppLocalizations.of(context)!.chat_detailsSearchSubtitle,
                   icon: Icons.search,
                   showTrailingArrow: true,
                   iconColor: Colors.grey,
@@ -236,8 +241,8 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 ),
 
                 InfoRowWidget(
-                  title: 'Media, docs and links',
-                  subtitle: 'Media exachanged in these chat',
+                  title: AppLocalizations.of(context)!.chat_detailsMedia,
+                  subtitle: AppLocalizations.of(context)!.chat_detailsMediaSubtitle,
                   icon: Icons.image_outlined,
                   showTrailingArrow: true,
                   iconColor: Colors.grey,
@@ -253,8 +258,8 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 ),
 
                 InfoRowWidget(
-                  title: 'Starred messages',
-                  subtitle: 'Messages you\'ve starred, just for you',
+                  title: AppLocalizations.of(context)!.chat_starredMessages,
+                  subtitle: AppLocalizations.of(context)!.chat_detailsStarredSubtitle,
                   icon: Icons.star_border,
                   showAvatar: false,
                   showTrailingArrow: true,
@@ -275,9 +280,9 @@ class ChatSettingsStaticRows extends ConsumerWidget {
             child: Column(
               children: [
                 InfoRowWidget(
-                  title: 'Export chat history',
+                  title: AppLocalizations.of(context)!.chat_detailsExport,
                   iconColor: const Color.fromRGBO(158, 158, 158, 1),
-                  subtitle: 'Export read-only chat from Attune',
+                  subtitle: AppLocalizations.of(context)!.chat_detailsExportSubtitle,
                   icon: Icons.arrow_upward,
                   showAvatar: false,
                   showDivider: true,
@@ -293,16 +298,16 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                           )
                           : () {
                             context.showErrorSnackbar(
-                              'Cannot import chats rightnow',
+                              AppLocalizations.of(context)!.chat_detailsImportOff,
                             );
                           },
                 ),
 
                 InfoRowWidget(
-                  title: 'Import chat history',
+                  title: AppLocalizations.of(context)!.chat_importTitle,
                   iconColor: Colors.grey,
                   subtitle:
-                      'Bring in a previous conversation from other platforms like WhatsApp',
+                      AppLocalizations.of(context)!.chat_detailsImportSubtitle,
                   icon: Icons.arrow_downward,
                   showAvatar: false,
                   showDivider: true,
@@ -318,7 +323,7 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                           )
                           : () {
                             context.showErrorSnackbar(
-                              'Cannot import chats rightnow',
+                              AppLocalizations.of(context)!.chat_detailsImportOff,
                             );
                           },
                 ),
@@ -328,14 +333,14 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 // their own.
                 InfoRowWidget(
                   key: const ValueKey('chat_background_row'),
-                  title: 'Chat background',
+                  title: AppLocalizations.of(context)!.chat_detailsBackground,
                   subtitle: switch (chatBackgroundChoice(
                     ref,
                     highContrast: MediaQuery.highContrastOf(context),
                   )) {
-                    ChatBackgroundChoice.pattern => 'Attune pattern',
-                    ChatBackgroundChoice.plain => 'Plain',
-                    ChatBackgroundChoice.photo => 'Your photo',
+                    ChatBackgroundChoice.pattern => AppLocalizations.of(context)!.chat_backgroundPattern,
+                    ChatBackgroundChoice.plain => AppLocalizations.of(context)!.chat_backgroundPlain,
+                    ChatBackgroundChoice.photo => AppLocalizations.of(context)!.chat_backgroundPhoto,
                   },
                   icon: Icons.wallpaper_rounded,
                   iconColor: Colors.grey,
@@ -348,8 +353,8 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 // on this phone.
                 InfoRowWidget(
                   key: const ValueKey('chat_seasons_row'),
-                  title: 'Seasonal patterns',
-                  subtitle: 'Your anniversary, and the seasons you celebrate',
+                  title: AppLocalizations.of(context)!.chat_detailsSeasons,
+                  subtitle: AppLocalizations.of(context)!.chat_detailsSeasonsSubtitle,
                   icon: Icons.celebration_rounded,
                   iconColor: Colors.grey,
                   showAvatar: false,
@@ -358,9 +363,9 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                   onTap: () => showChatSeasonsSheet(context),
                 ),
                 InfoRowWidget(
-                  title: 'Previous relationships',
+                  title: AppLocalizations.of(context)!.chat_previousRelationships,
                   showTrailingArrow: true,
-                  subtitle: 'Read-only chat history from past relationships',
+                  subtitle: AppLocalizations.of(context)!.chat_detailsPreviousSubtitle,
                   icon: Icons.history,
                   iconColor: Colors.grey,
                   showAvatar: false,
@@ -370,9 +375,9 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 if (conversation != null)
                   InfoRowWidget(
                     key: const ValueKey('streak_replays_toggle'),
-                    title: 'Allow streak replays',
+                    title: AppLocalizations.of(context)!.chat_detailsReplays,
                     subtitle:
-                        'They can rewatch your streaks up to 3 times instead of once',
+                        AppLocalizations.of(context)!.chat_detailsReplaysSubtitle,
                     icon: Icons.replay_rounded,
                     isToggleItem: true,
                     showAvatar: false,

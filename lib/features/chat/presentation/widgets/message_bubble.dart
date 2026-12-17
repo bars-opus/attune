@@ -51,6 +51,7 @@ import 'package:attune/features/games/presentation/widgets/game_trail_line.dart'
 import 'package:attune/features/ai_assistant/presentation/widgets/attune_assist_bubble.dart';
 import 'package:attune/features/chat/utils/chat_log.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A local media path only if the file is still there.
 ///
@@ -117,7 +118,7 @@ Future<void> _openStoryQuote(BuildContext context, String storyItemId) async {
   if (target == null) {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Story no longer available')));
+    ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.chat_storyGone)));
     return;
   }
 
@@ -324,12 +325,12 @@ class MessageBubble extends StatelessWidget {
   final VoidCallback? onOpenJar;
 
   /// [body] as a button that opens the jar, for a kept "I noticed" note.
-  Widget _withJarTap(Widget body) {
+  Widget _withJarTap(BuildContext context, Widget body) {
     final open = onOpenJar;
     if (!message.isAppreciation || !isInJar || open == null) return body;
     return Semantics(
       button: true,
-      hint: 'Opens the jar',
+      hint: AppLocalizations.of(context)!.chat_jarOpensHint,
       child: GestureDetector(
         key: const ValueKey('appreciation-open-jar'),
         behavior: HitTestBehavior.opaque,
@@ -490,7 +491,7 @@ class MessageBubble extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 2),
             child: Text(
-              'Imported from WhatsApp',
+              AppLocalizations.of(context)!.chat_importedFromWhatsApp,
               style: Theme.of(context).textTheme.labelSmall,
             ),
           ),
@@ -505,6 +506,7 @@ class MessageBubble extends StatelessWidget {
           )
         else
           _withJarTap(
+            context,
           _BubbleBody(
             message: message,
             mediaGroup: mediaGroup,
@@ -637,7 +639,7 @@ class MessageBubble extends StatelessWidget {
                         onEndRevealDragChanged: onTimestampRevealChanged,
                         quotedText:
                             parentDeleted
-                                ? 'Original message deleted'
+                                ? AppLocalizations.of(context)!.chat_originalDeleted
                                 : message.quotedText,
                         // isStoryQuote tells this WHICH quote it renders —
                         // story replies and message replies share this one
@@ -677,12 +679,14 @@ class MessageBubble extends StatelessWidget {
                                     parentIsMine == null
                                 ? null
                                 : parentIsMine!
-                                ? 'You'
+                                ? AppLocalizations.of(context)!.chat_you
                                 // partnerName, not name: name is the
                                 // COUPLE's chat name, and labelling a quoted
                                 // message with it credits one person's words
                                 // to the pair.
-                                : (conversation?.partnerName ?? 'Partner'),
+                                : (conversation?.partnerName ??
+                                    AppLocalizations.of(context)!
+                                        .chat_partnerFallback),
                         // WhatsApp-style colored side border on the quote block. Same
                         // null-means-unknown gate as quoteAuthorLabel.
                         quoteAuthorIsMine:
@@ -788,8 +792,10 @@ class MessageBubble extends StatelessWidget {
                                                 >() ==
                                                 null
                                             ? null
-                                            : const PlusMark(
-                                              feature: 'Ask Attune',
+                                            : PlusMark(
+                                              feature:
+                                                  AppLocalizations.of(context)!
+                                                      .chat_askAttune,
                                             ),
                                     onEdit: onEdit ?? () {},
                                     onDelete: onDelete ?? () {},
@@ -1025,7 +1031,10 @@ class _ReactionAdornment extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      label: '${isMine ? 'Your' : 'Partner'} reaction $emoji',
+      label:
+          isMine
+              ? AppLocalizations.of(context)!.chat_reactionMine(emoji)
+              : AppLocalizations.of(context)!.chat_reactionPartner(emoji),
       child: SizedBox(
         width: count > 1 ? 54 : 46,
         height: 44,
@@ -1129,7 +1138,7 @@ class _StarAdornment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Starred',
+      label: AppLocalizations.of(context)!.chat_starred,
       excludeSemantics: true,
       child: const Icon(Icons.star_rounded, size: 16, color: Color(0xFFFFB020)),
     );
@@ -1305,7 +1314,7 @@ class _ReactionPickerSheetState extends State<_ReactionPickerSheet> {
         inputTextStyle: theme.textTheme.bodyMedium?.copyWith(
           color: colors.onSurface,
         ),
-        hintText: 'Search reactions',
+        hintText: AppLocalizations.of(context)!.chat_reactionsSearch,
         hintTextStyle: theme.textTheme.bodyMedium?.copyWith(
           color: colors.onSurfaceVariant.withValues(alpha: 0.7),
         ),
@@ -1358,7 +1367,7 @@ class _ReactionPickerSheetState extends State<_ReactionPickerSheet> {
                                     ),
                                   ),
                                   IconButton(
-                                    tooltip: 'Close',
+                                    tooltip: AppLocalizations.of(context)!.chat_close,
                                     onPressed:
                                         () => Navigator.of(context).pop(),
                                     icon: const Icon(Icons.close_rounded),
@@ -1407,13 +1416,13 @@ class _ReactionSearchOpener extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Search reactions',
+      label: AppLocalizations.of(context)!.chat_reactionsSearch,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AbsorbPointer(
           child: SearchFormField(
-            hintText: 'Search reactions',
+            hintText: AppLocalizations.of(context)!.chat_reactionsSearch,
             showClearButton: false,
             backgroundColor: colors.surfaceContainerHighest.withValues(
               alpha: 0.72,
@@ -1457,7 +1466,7 @@ class _ReactionSearchViewState extends SearchViewState<_ReactionSearchView> {
                 child: Row(
                   children: [
                     IconButton(
-                      tooltip: 'Back',
+                      tooltip: AppLocalizations.of(context)!.chat_back,
                       onPressed: widget.showEmojiView,
                       icon: const Icon(Icons.arrow_back_rounded),
                       color: colors.onSurfaceVariant,
@@ -1466,7 +1475,7 @@ class _ReactionSearchViewState extends SearchViewState<_ReactionSearchView> {
                       child: SearchFormField(
                         autofocus: true,
                         focusNode: focusNode,
-                        hintText: 'Search reactions',
+                        hintText: AppLocalizations.of(context)!.chat_reactionsSearch,
                         backgroundColor: colors.surfaceContainerHighest
                             .withValues(alpha: 0.72),
                         iconColor: colors.primary,
@@ -1486,7 +1495,7 @@ class _ReactionSearchViewState extends SearchViewState<_ReactionSearchView> {
                     results.isEmpty
                         ? Center(
                           child: Text(
-                            'No reactions found',
+                            AppLocalizations.of(context)!.chat_reactionsNone,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
@@ -1634,7 +1643,7 @@ class _BubbleBody extends StatelessWidget {
       // 2026-12-11), the way a Planning push does.
       return Semantics(
         button: true,
-        hint: 'Opens the plan',
+        hint: AppLocalizations.of(context)!.chat_planOpensHint,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap:
@@ -1667,8 +1676,8 @@ class _BubbleBody extends StatelessWidget {
           Flexible(
             child: Text(
               message.isMine
-                  ? 'You deleted this message'
-                  : 'This message was deleted',
+                  ? AppLocalizations.of(context)!.chat_youDeletedMessage
+                  : AppLocalizations.of(context)!.chat_messageDeleted,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1913,7 +1922,7 @@ class _BubbleBody extends StatelessWidget {
       // leaf above it; the text block below draws the words.
       children.add(
         Semantics(
-          label: 'An I noticed note',
+          label: AppLocalizations.of(context)!.chat_noticedNoteLabel,
           child: Icon(
             Icons.eco_outlined,
             key: const ValueKey('appreciation-leaf'),
@@ -1927,7 +1936,7 @@ class _BubbleBody extends StatelessWidget {
       // like the noticed leaf; the text block below draws the words.
       children.add(
         Semantics(
-          label: 'A win',
+          label: AppLocalizations.of(context)!.chat_winLabel,
           child: Icon(
             Icons.emoji_events_outlined,
             key: const ValueKey('win-trophy'),
@@ -1963,7 +1972,7 @@ class _BubbleBody extends StatelessWidget {
           messageId: message.id,
           relationshipId: message.relationshipId,
           isMine: isMine,
-          senderName: conversation?.partnerName ?? 'Your partner',
+          senderName: conversation?.partnerName ?? AppLocalizations.of(context)!.chat_yourPartner,
           foregroundColor: onBubbleColor,
         ),
       );
@@ -2084,7 +2093,7 @@ class _BubbleBody extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-              'Video expired',
+              AppLocalizations.of(context)!.chat_videoExpired,
               style: TextStyle(color: color),
             ),
             ),
@@ -2300,7 +2309,7 @@ class _BubbleBody extends StatelessWidget {
       children.add(
         isPendingMedia
             ? const _ImagePlaceholder()
-            : Text('Unsupported message', style: TextStyle(color: color)),
+            : Text(AppLocalizations.of(context)!.chat_unsupportedMessage, style: TextStyle(color: color)),
       );
     }
 
@@ -2375,7 +2384,7 @@ class _MessageMeta extends StatelessWidget {
     final items = <Widget>[
       if (isStarred)
         Semantics(
-          label: 'Starred',
+          label: AppLocalizations.of(context)!.chat_starred,
           excludeSemantics: true,
           child: Icon(Icons.star, size: 12, color: onBubbleColor),
         ),
@@ -2402,9 +2411,9 @@ class _MessageMeta extends StatelessWidget {
           readColor: colorScheme.primary,
         ),
       if (message.isFailed && onRetry != null)
-        TextButton(onPressed: onRetry, child: const Text('Retry')),
+        TextButton(onPressed: onRetry, child: Text(AppLocalizations.of(context)!.chat_retry)),
       if (message.isFailed && onRemove != null)
-        TextButton(onPressed: onRemove, child: const Text('Remove')),
+        TextButton(onPressed: onRemove, child: Text(AppLocalizations.of(context)!.chat_remove)),
     ];
 
     if (inline) {
@@ -2439,7 +2448,7 @@ class _MessageMeta extends StatelessWidget {
       verticalSlop: 4,
       child: Semantics(
         button: opensHistory,
-        label: opensHistory ? 'Edited. Shows edit history' : 'Edited',
+        label: opensHistory ? AppLocalizations.of(context)!.chat_editedOpensHistory : AppLocalizations.of(context)!.chat_infoEdited,
         excludeSemantics: true,
         child: GestureDetector(
           key: const ValueKey('message_edited_label'),
@@ -2491,12 +2500,12 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = switch (message.status) {
-      MessageStatus.queued => 'Queued',
-      MessageStatus.sending => 'Sending',
-      MessageStatus.sent => 'Sent',
-      MessageStatus.delivered => 'Delivered',
-      MessageStatus.read => 'Read',
-      MessageStatus.failed => 'Failed',
+      MessageStatus.queued => AppLocalizations.of(context)!.chat_statusQueued,
+      MessageStatus.sending => AppLocalizations.of(context)!.chat_statusSending,
+      MessageStatus.sent => AppLocalizations.of(context)!.chat_infoSent,
+      MessageStatus.delivered => AppLocalizations.of(context)!.chat_infoDelivered,
+      MessageStatus.read => AppLocalizations.of(context)!.chat_infoRead,
+      MessageStatus.failed => AppLocalizations.of(context)!.chat_statusFailed,
     };
 
     final icon = switch (message.status) {
@@ -2515,7 +2524,7 @@ class _StatusChip extends StatelessWidget {
     };
 
     final child = Semantics(
-      label: 'Message status: $label',
+      label: AppLocalizations.of(context)!.chat_messageStatus(label),
       child: IconCrossfade(
         child: Icon(
           icon,
@@ -2555,7 +2564,7 @@ class _MediaBusyOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Sending',
+      label: AppLocalizations.of(context)!.chat_statusSending,
       child: Container(
         width: 220,
         height: 220,
@@ -2578,7 +2587,7 @@ class _MediaBusyOverlay extends StatelessWidget {
               if (onCancel != null)
                 Semantics(
                   button: true,
-                  label: 'Stop sending',
+                  label: AppLocalizations.of(context)!.chat_stopSending,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onCancel,

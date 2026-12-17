@@ -61,6 +61,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/reel_test_kit.dart' show kitInstantImage;
 import 'support/ring_test_kit.dart' show NoopImageCache;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _myId = 'me-1';
 const _partnerId = 'partner-1';

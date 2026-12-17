@@ -4,6 +4,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/animations/shake_transition.dart';
 import 'package:attune/features/chat/presentation/widgets/voice_lock_pill.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// How far up the finger must travel to lock a recording.
 const double kStreakLockDragDistance = 96;
@@ -66,7 +67,7 @@ class _StreakLockHintState extends State<StreakLockHint> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: Spacing.sm),
               child: Text(
-                'Swipe up to record hands-free',
+                AppLocalizations.of(context)!.chat_streakLockHint,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Colors.white,
                   shadows: const [

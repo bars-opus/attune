@@ -14,6 +14,7 @@ import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What the plan sheet sends: the plan and its caption ('' for none).
 typedef SharedPlan = ({PlanningRecentEntry plan, String caption});
@@ -186,7 +187,7 @@ class _PlanListState extends ConsumerState<_PlanList> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: SearchFormField(
             controller: _search,
-            hintText: 'Search your plans',
+            hintText: AppLocalizations.of(context)!.chat_planSearch,
             onChanged: (value) => setState(() => _query = value),
             onClearPressed: () => setState(() => _query = ''),
           ),
@@ -229,19 +230,18 @@ class _AllPlans extends ConsumerWidget {
       error:
           (_, _) => _Message(
             text:
-                "Your plans couldn't be loaded. Check your connection and try again.",
+                AppLocalizations.of(context)!.chat_planLoadFailed,
             action: TextButton(
               onPressed: () => ref.invalidate(provider),
-              child: const Text('Try again'),
+              child: Text(AppLocalizations.of(context)!.chat_tryAgain),
             ),
           ),
       data: (data) {
         final plans = [...data.pinned, ...data.entries];
         if (plans.isEmpty) {
-          return const _Message(
+          return _Message(
             text:
-                'You have no plans yet. The trips, goals and date nights you '
-                'make in Planning show here, ready to share.',
+                AppLocalizations.of(context)!.chat_planNone,
           );
         }
         final now = DateTime.now();
@@ -307,7 +307,7 @@ class _PlansSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Loading plans',
+    label: AppLocalizations.of(context)!.chat_planLoading,
     child: ExcludeSemantics(
       child: ListView.builder(
         shrinkWrap: shrinkWrap,

@@ -62,6 +62,7 @@ const doneAreas = <String>['features/planning'];
   'features/ai_assistant',
   'features/currency',
 ];
+const doneAreas = <String>['features/chat'];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
 const allowed = <String, List<String>>{};

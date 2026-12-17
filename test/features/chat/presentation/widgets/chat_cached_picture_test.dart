@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _key = 'chat-media/rel-1/p1.jpg';
 
@@ -59,6 +60,8 @@ Future<void> _pump(
     ProviderScope(
       overrides: overrides,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Center(
           child: ChatCachedPicture(
             mediaKey: _key,

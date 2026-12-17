@@ -1,3 +1,6 @@
+import 'package:attune/features/chat/utils/chat_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// Pure validation for a relationship's chat name (Checklist 2.17: side
 /// effects isolated, core logic testable without mocking I/O). Mirrors the
 /// same 1-30 trimmed-length rule enforced server-side by the
@@ -28,17 +31,18 @@ class RelationshipChatNameValidationResult {
   final String? errorMessage;
 }
 
-RelationshipChatNameValidationResult validateRelationshipChatName(String raw) {
+/// [loc] gives the error in the person's language; English when omitted.
+RelationshipChatNameValidationResult validateRelationshipChatName(
+  String raw, {
+  AppLocalizations? loc,
+}) {
+  final t = loc ?? chatEnglish();
   final trimmed = raw.trim();
   if (trimmed.isEmpty) {
-    return const RelationshipChatNameValidationResult.invalid(
-      'Enter a name for your chat.',
-    );
+    return RelationshipChatNameValidationResult.invalid(t.chat_nameEnter);
   }
   if (trimmed.length > 30) {
-    return const RelationshipChatNameValidationResult.invalid(
-      'Keep it under 30 characters.',
-    );
+    return RelationshipChatNameValidationResult.invalid(t.chat_nameTooLong);
   }
   return RelationshipChatNameValidationResult.valid(trimmed);
 }

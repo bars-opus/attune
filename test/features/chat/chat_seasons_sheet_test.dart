@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<SharedPreferences> _pump(
   WidgetTester t, {
@@ -30,7 +31,7 @@ Future<SharedPreferences> _pump(
         designSize: const Size(390, 844),
         builder:
             (_, __) =>
-                const MaterialApp(home: Scaffold(body: ChatSeasonsSheet())),
+                const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: ChatSeasonsSheet())),
       ),
     ),
   );

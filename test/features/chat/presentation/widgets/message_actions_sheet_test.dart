@@ -5,6 +5,7 @@ import 'package:attune/features/chat/presentation/widgets/message_actions_sheet.
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _ownMessage({bool canEditOrDelete = true, DateTime? createdAt}) {
   return Message.optimistic(
@@ -29,6 +30,8 @@ Widget _wrap(List<Widget> Function(BuildContext) build) {
     fontSizeResolver: ScreenUtilConfig.resolveFontSize,
     builder:
         (context, child) => MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Builder(
               builder: (context) => Column(children: build(context)),
@@ -64,7 +67,7 @@ void main() {
         ),
       );
 
-      expect(find.textContaining('Today At'), findsOneWidget);
+      expect(find.textContaining('Today at'), findsOneWidget);
       expect(find.text('Reply'), findsOneWidget);
       expect(find.text('Copy'), findsOneWidget);
       expect(find.text('Star'), findsOneWidget);
@@ -110,7 +113,7 @@ void main() {
       ),
     );
 
-    expect(find.textContaining('Today At'), findsNothing);
+    expect(find.textContaining('Today at'), findsNothing);
     // Shortened per MyDateFormat.toWeekdayMonth (e.g. "Sun, November") --
     // no day number, no year -- because the full yMMMMEEEEd format ran
     // too long on this line next to a time stamp.

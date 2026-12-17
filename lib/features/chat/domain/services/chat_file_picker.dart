@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:attune/features/chat/domain/services/chat_image_picker.dart';
+import 'package:attune/features/chat/utils/chat_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,15 +15,14 @@ class ChatFilePickException implements Exception {
   const ChatFilePickException(this.failure);
   final ChatFilePickFailure failure;
 
-  /// What the chat tells the person, in a full sentence.
-  String get message => switch (failure) {
-    ChatFilePickFailure.unsupported =>
-      'That kind of file can\'t be sent here. You can send PDF, Word, Excel, '
-          'PowerPoint, text and CSV files.',
-    ChatFilePickFailure.tooLarge =>
-      'That file is larger than 25 MB, so it can\'t be sent here.',
-    ChatFilePickFailure.unreadable =>
-      'That file could not be opened. Try a different one.',
+  /// What the chat tells the person, in a full sentence (English).
+  String get message => messageText(chatEnglish());
+
+  /// The same sentence in [loc]'s language.
+  String messageText(AppLocalizations loc) => switch (failure) {
+    ChatFilePickFailure.unsupported => loc.chat_fileUnsupported,
+    ChatFilePickFailure.tooLarge => loc.chat_fileTooLarge,
+    ChatFilePickFailure.unreadable => loc.chat_fileUnreadable,
   };
 }
 
@@ -52,20 +53,19 @@ class ChatFilePick {
   final List<ChatFilePickFailure> failures;
 
   /// What the chat tells the person about the ones left out, in a full
-  /// sentence; null when none were.
-  String? get note {
+  /// sentence; null when none were. English unless [loc] is given.
+  String? noteText([AppLocalizations? loc]) {
+    final t = loc ?? chatEnglish();
     if (failures.isEmpty) return null;
     if (failures.length == 1 && files.isEmpty) {
-      return ChatFilePickException(failures.single).message;
+      return ChatFilePickException(failures.single).messageText(t);
     }
-    final lead =
-        failures.length == 1
-            ? "One of the documents couldn't be sent, so it was left out."
-            : "${failures.length} of the documents couldn't be sent, so they "
-                'were left out.';
-    return '$lead You can send PDF, Word, Excel, PowerPoint, text and CSV '
-        'files up to 25 MB.';
+    return failures.length == 1
+        ? t.chat_fileLeftOutOne
+        : t.chat_fileLeftOutMany(failures.length);
   }
+
+  String? get note => noteText();
 }
 
 /// The attach menu's Documents entry (owner 2026-12-11; several at once

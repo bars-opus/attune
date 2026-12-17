@@ -26,6 +26,7 @@ import 'package:video_player/video_player.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Scripts fetchClips/markViewed without touching Supabase.
 class _FakeStreakRepository implements StreakRepository {
@@ -172,6 +173,8 @@ void main() {
     return UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder:
               (context) => Scaffold(

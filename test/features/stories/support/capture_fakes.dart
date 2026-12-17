@@ -22,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image/image.dart' as img;
 
 import 'outbox_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class FakeCameraPlatform extends CameraPlatform {
   FakeCameraPlatform({required this.videoPath, required this.photoPath});

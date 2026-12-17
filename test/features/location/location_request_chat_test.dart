@@ -25,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart';
 import 'location_request_fakes.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _request({
   required bool mine,

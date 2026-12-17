@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:attune/core/ui/text/large_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Which stage of the recording gesture the composer is in.
 ///
@@ -71,8 +72,8 @@ class VoiceRecordingBar extends StatelessWidget {
       liveRegion: true,
       label:
           isCancelling
-              ? 'Release to cancel recording'
-              : 'Recording voice message, ${elapsed.inSeconds} seconds',
+              ? AppLocalizations.of(context)!.chat_recordReleaseCancelLabel
+              : AppLocalizations.of(context)!.chat_recordingSeconds(elapsed.inSeconds),
       child: Container(
         constraints: const BoxConstraints(minHeight: 54),
         padding: EdgeInsets.symmetric(
@@ -93,7 +94,7 @@ class VoiceRecordingBar extends StatelessWidget {
               _RecordingIconButton(
                 icon: Icons.delete_outline_rounded,
                 color: colorScheme.onSurfaceVariant,
-                tooltip: 'Delete recording',
+                tooltip: AppLocalizations.of(context)!.chat_recordDelete,
                 onTap: onCancel,
               )
             else
@@ -125,7 +126,7 @@ class VoiceRecordingBar extends StatelessWidget {
               child:
                   isCancelling
                       ? Text(
-                        'Release to cancel',
+                        AppLocalizations.of(context)!.chat_recordReleaseCancel,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: accent,
@@ -166,7 +167,7 @@ class VoiceRecordingBar extends StatelessWidget {
                           // width).
                           Flexible(
                             child: Text(
-                              'slide to cancel',
+                              AppLocalizations.of(context)!.chat_recordSlideCancel,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(
@@ -184,7 +185,7 @@ class VoiceRecordingBar extends StatelessWidget {
               _RecordingIconButton(
                 icon: isPaused ? Icons.mic_rounded : Icons.pause_rounded,
                 color: colorScheme.error,
-                tooltip: isPaused ? 'Resume recording' : 'Pause recording',
+                tooltip: isPaused ? AppLocalizations.of(context)!.chat_recordResume : AppLocalizations.of(context)!.chat_recordPause,
                 onTap: onTogglePause,
               ),
               const SizedBox(width: Spacing.xs),
@@ -192,7 +193,7 @@ class VoiceRecordingBar extends StatelessWidget {
                 icon: Icons.send_rounded,
                 color: colorScheme.onPrimary,
                 fillColor: colorScheme.primary,
-                tooltip: 'Send voice message',
+                tooltip: AppLocalizations.of(context)!.chat_recordSend,
                 onTap: onSend,
               ),
             ],

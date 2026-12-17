@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Reader implements PlaceUpdateReader {
   _Reader(this.details);

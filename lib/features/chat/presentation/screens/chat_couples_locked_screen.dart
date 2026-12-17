@@ -129,7 +129,7 @@ class _ChatCouplesLockedScreenState
           _errorMessage =
               error is RelationshipInviteException
                   ? error.message
-                  : 'Could not create invite.';
+                  : AppLocalizations.of(context)!.chat_inviteCreateFailed;
         });
       }
     } finally {
@@ -153,7 +153,7 @@ class _ChatCouplesLockedScreenState
           _errorMessage =
               error is RelationshipInviteException
                   ? error.message
-                  : 'Could not update your invite.';
+                  : AppLocalizations.of(context)!.chat_inviteUpdateFailed;
         });
       }
     } finally {
@@ -190,7 +190,7 @@ class _ChatCouplesLockedScreenState
         _errorMessage =
             error is RelationshipInviteException
                 ? error.message
-                : 'Could not load your invite.';
+                : AppLocalizations.of(context)!.chat_inviteLoadFailed;
       });
     } finally {
       if (mounted) setState(() => _isCreatingInvite = false);
@@ -245,7 +245,7 @@ class _ChatCouplesLockedScreenState
         _errorMessage =
             error is RelationshipInviteException
                 ? error.message
-                : 'Could not create invite.';
+                : AppLocalizations.of(context)!.chat_inviteCreateFailed;
       });
     } finally {
       if (mounted) setState(() => _isCreatingInvite = false);
@@ -334,7 +334,7 @@ class _ChatCouplesLockedScreenState
                   ] else if (!pausedSpace) ...[
                     if (!_inviteService.isConfigured)
                       Text(
-                        'Invites are unavailable right now. Please try again later.',
+                        AppLocalizations.of(context)!.chat_invitesUnavailable,
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.error,
                         ),
@@ -361,7 +361,7 @@ class _ChatCouplesLockedScreenState
                         animateButton: false,
                         prefixIconColor: colorScheme.background,
                         size: ButtonSize.small,
-                        label: 'Invite your partner',
+                        label: AppLocalizations.of(context)!.chat_invitePartner,
                         prefixIcon: Icons.person_add_alt_outlined,
                         onPressed:
                             _inviteService.isConfigured ? _createInvite : null,
@@ -420,8 +420,8 @@ class _WelcomEntryCard extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final overview =
         isPendingCouples
-            ? 'Once your partner accepts and completes their own onboarding, A private private chat would open for the two of you to start atunning.'
-            : 'Welcome back to Attune. To start bonding with your partner, send them an invite.';
+            ? AppLocalizations.of(context)!.chat_invitePendingOverview
+            : AppLocalizations.of(context)!.chat_inviteNoneOverview;
 
     return Column(
       children: [
@@ -459,8 +459,8 @@ class _WelcomEntryCard extends StatelessWidget {
         Center(
           child: Text(
             isPendingCouples
-                ? 'Your invite\nis pending'
-                : 'Invite\nYour Partner',
+                ? AppLocalizations.of(context)!.chat_invitePendingHeading
+                : AppLocalizations.of(context)!.chat_inviteHeading,
             style: textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurface,
@@ -471,7 +471,7 @@ class _WelcomEntryCard extends StatelessWidget {
         ),
         if (!isPendingCouples)
           Text(
-            'A private space to build a more stronger bond.',
+            AppLocalizations.of(context)!.chat_inviteSubheading,
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurface.withOpacity(0.7),
             ),
@@ -539,8 +539,8 @@ class _ReflectionEntryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InfoRowWidget(
       subtitle:
-          'A private space for your own reflection work. This never sends messages to anyone, just reflections to heal after a breakup or think things through.',
-      title: 'Personal reflections',
+          AppLocalizations.of(context)!.chat_personalReflectionsSubtitle,
+      title: AppLocalizations.of(context)!.chat_personalReflections,
       icon: Icons.self_improvement_outlined,
       subTitleMaxLines: 5,
       iconSize: 25.h,
@@ -567,8 +567,8 @@ class _HealingEntryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InfoRowWidget(
       subtitle:
-          'Start a private healing journey, even if it wasn\'t tracked in Attune.',
-      title: 'Healing from a breakup?',
+          AppLocalizations.of(context)!.chat_healingEntrySubtitle,
+      title: AppLocalizations.of(context)!.chat_healingEntryTitle,
       icon: Icons.healing_outlined,
       subTitleMaxLines: 5,
       iconSize: 25.h,
@@ -602,8 +602,8 @@ class _LockedConversationPreview extends StatelessWidget {
 
     return InfoRowWidget(
       subtitle:
-          'A shared chat opens once you and a partner are both connected.',
-      title: 'Chat is for couples',
+          AppLocalizations.of(context)!.chat_couplesOnlySubtitle,
+      title: AppLocalizations.of(context)!.chat_couplesOnlyTitle,
       icon: Icons.chat_bubble_outline,
       iconSize: 25.h,
       showAvatar: true,
@@ -660,7 +660,7 @@ class _PendingInviteSection extends StatelessWidget {
       return ErrorStateWidget(
         subtitle: errorMessage!,
         onPrimaryAction: onRetry,
-        primaryActionLabel: 'Try again',
+        primaryActionLabel: AppLocalizations.of(context)!.chat_tryAgain,
       );
     }
     return const SizedBox.shrink();
@@ -669,7 +669,7 @@ class _PendingInviteSection extends StatelessWidget {
 
 /// Tappable Attune logo that opens the documentation/guide sheet.
 ///
-/// Only shown above the "Invite your partner" action — i.e. only while chat
+/// Only shown above the AppLocalizations.of(context)!.chat_invitePartner action — i.e. only while chat
 /// is genuinely locked with no invite in flight yet (not pending, not
 /// already accepted). Once an invite exists or is pending, this branch of
 /// the column isn't built at all, so the logo naturally disappears; it was

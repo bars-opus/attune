@@ -6,6 +6,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.da
 import 'package:attune/features/chat/presentation/widgets/message_status_rule.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Full-screen, swipeable image gallery — tapping any image bubble in chat,
 /// or a thumbnail in ChatMediaScreen's Images tab, opens this at that
@@ -60,7 +61,7 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          '${_currentIndex + 1} of ${widget.images.length}',
+          AppLocalizations.of(context)!.chat_positionOf(_currentIndex + 1, widget.images.length),
           style: const TextStyle(color: Colors.white, fontSize: 14),
         ),
       ),
@@ -81,8 +82,8 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
             top: false,
             child: TextButton(
               onPressed: () => context.pop(widget.images[_currentIndex].id),
-              child: const Text(
-                'Go to message',
+              child: Text(
+                AppLocalizations.of(context)!.chat_goToMessage,
                 style: TextStyle(color: Colors.white),
               ),
             ),
@@ -186,7 +187,7 @@ class _ZoomableImageState extends State<_ZoomableImage>
                     localPath: playableLocalPath,
                     signedUrl: message.signedMediaUrl,
                     fit: BoxFit.contain,
-                    retryLabel: "Photo didn't load. Tap to retry",
+                    retryLabel: AppLocalizations.of(context)!.chat_photoRetry,
                     placeholder: const SizedBox.shrink(),
                     error: const _ViewerError(),
                   ),

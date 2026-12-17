@@ -20,7 +20,8 @@ void main() {
     // A bare contains('chatDateLabel(') passes on the pinned chip's own
     // call, so it would survive the inline one being hardcoded.
     expect(src, contains('ChatDateChip('));
-    expect(src, contains('label: chatDateLabel(message.createdAt)'));
+    expect(src, contains('label: chatDateLabel('));
+    expect(src, contains('message.createdAt,'));
   });
 
   test('the pinned chip tracks the topmost visible day', () {

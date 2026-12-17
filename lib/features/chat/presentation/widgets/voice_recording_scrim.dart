@@ -143,7 +143,7 @@ class VoiceRecordingScrim extends StatelessWidget {
                 child: Center(
                   child: Semantics(
                     button: isLocked,
-                    label: isLocked ? 'Send voice message' : null,
+                    label: isLocked ? AppLocalizations.of(context)!.chat_recordSend : null,
                     child: GestureDetector(
                       key: isLocked ? const ValueKey('voice-scrim-send') : null,
                       behavior: HitTestBehavior.opaque,
@@ -234,7 +234,7 @@ class VoiceRecordingScrim extends StatelessWidget {
                       Semantics(
                         button: true,
                         label:
-                            isPaused ? 'Resume recording' : 'Pause recording',
+                            isPaused ? AppLocalizations.of(context)!.chat_recordResume : AppLocalizations.of(context)!.chat_recordPause,
                         child: GestureDetector(
                           key: const ValueKey('voice-scrim-pause'),
                           behavior: HitTestBehavior.opaque,
@@ -286,7 +286,7 @@ class VoiceRecordingScrim extends StatelessWidget {
                       // clean swipe.
                       Semantics(
                         button: true,
-                        label: 'Delete recording',
+                        label: AppLocalizations.of(context)!.chat_recordDelete,
                         child: GestureDetector(
                           key: const ValueKey('voice-scrim-delete'),
                           behavior: HitTestBehavior.opaque,
@@ -330,8 +330,8 @@ class VoiceRecordingScrim extends StatelessWidget {
                                 Flexible(
                                   child: Text(
                                     isCancelling
-                                        ? 'Release to cancel'
-                                        : 'slide to cancel',
+                                        ? AppLocalizations.of(context)!.chat_recordReleaseCancel
+                                        : AppLocalizations.of(context)!.chat_recordSlideCancel,
                                     key: const ValueKey(
                                       'voice-scrim-cancel-hint',
                                     ),

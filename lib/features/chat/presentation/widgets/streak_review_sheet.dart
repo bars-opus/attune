@@ -1,5 +1,6 @@
 import 'package:attune/features/chat/domain/services/streak_recording_session.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The step between recording and sending: send, or cancel.
 ///
@@ -44,7 +45,9 @@ class StreakReviewSheet extends StatelessWidget {
             // A photo has no length, so "0s" would be both wrong and the
             // only thing this sheet says about the take (spec §6.3 step 3
             // adds photos here). It gets the media kind instead.
-            seconds == 0 ? 'Photo' : '${seconds}s',
+            seconds == 0
+                ? AppLocalizations.of(context)!.chat_previewPhoto
+                : AppLocalizations.of(context)!.chat_secondsShort(seconds),
             style: textTheme.titleLarge?.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w600,
@@ -57,14 +60,14 @@ class StreakReviewSheet extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: onDiscard,
-                  child: const Text('Cancel'),
+                  child: Text(AppLocalizations.of(context)!.chat_cancel),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
                   onPressed: onSend,
-                  child: const Text('Send'),
+                  child: Text(AppLocalizations.of(context)!.chat_send),
                 ),
               ),
             ],

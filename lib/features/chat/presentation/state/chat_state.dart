@@ -25,6 +25,8 @@ import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart'
 import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:attune/features/chat/utils/chat_error.dart';
+import 'package:attune/features/chat/utils/chat_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/chat/utils/chat_log.dart';
 import 'package:attune/features/settings/data/sound_preference.dart';
 import 'package:clock/clock.dart';
@@ -1008,6 +1010,9 @@ class ChatController extends StateNotifier<ChatState> {
 
   final Ref ref;
   final Conversation initialConversation;
+
+  /// The words in the language the person chose, for errors set in state.
+  AppLocalizations get _t => chatTextFor(ref);
   late final ChatRepository _repository;
   StreamSubscription<void>? _realtimeSubscription;
   Timer? _refreshDebounce;
@@ -1486,7 +1491,7 @@ class ChatController extends StateNotifier<ChatState> {
         conversation: state.conversation.copyWith(
           availability: ConversationAvailability.archived,
         ),
-        error: 'This conversation is no longer available.',
+        error: _t.chat_errConversationGone,
         messages: const [],
       );
       return;
@@ -1840,10 +1845,10 @@ class ChatController extends StateNotifier<ChatState> {
         // On a silent (realtime/reconnect) refresh, keep the cached view rather
         // than flashing an error banner over live content.
         // Load copy, never send copy (a page read is not a send).
-        error: silent ? state.error : mapped.toLoadMessage(),
+        error: silent ? state.error : mapped.toLoadMessage(_t),
         // Kept past the writes that follow (header, pins) until a page
         // lands; a silent failure leaves an earlier one as it was.
-        loadFailure: silent ? null : mapped.toLoadMessage(),
+        loadFailure: silent ? null : mapped.toLoadMessage(_t),
       );
     }
   }
@@ -2341,7 +2346,7 @@ class ChatController extends StateNotifier<ChatState> {
 
     if (!_localFileExists(localPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That image is no longer available.');
+        state = state.copyWith(error: _t.chat_errImageGone);
       }
       return;
     }
@@ -2387,15 +2392,15 @@ class ChatController extends StateNotifier<ChatState> {
   String _imageRejectionMessage(String code) {
     switch (code) {
       case 'media_type_unsupported':
-        return 'That file type is not supported. Choose a JPG, PNG, or WebP image.';
+        return _t.chat_errImageType;
       case 'media_too_large':
       case 'media_compress_failed':
-        return 'That image is too large to send. Try a smaller one.';
+        return _t.chat_errImageTooLarge;
       case 'media_decode_failed':
       case 'media_dimensions_excessive':
-        return 'That image could not be read. Try a different one.';
+        return _t.chat_errImageUnreadable;
       default:
-        return 'That image is no longer available.';
+        return _t.chat_errImageGone;
     }
   }
 
@@ -2416,7 +2421,7 @@ class ChatController extends StateNotifier<ChatState> {
     if (!_localFileExists(localPath)) {
       if (mounted) {
         state = state.copyWith(
-          error: 'That voice message is no longer available.',
+          error: _t.chat_errVoiceGone,
         );
       }
       return;
@@ -2429,7 +2434,7 @@ class ChatController extends StateNotifier<ChatState> {
     if (durationMs > VoiceRecorderService.maxDuration.inMilliseconds) {
       if (mounted) {
         state = state.copyWith(
-          error: 'That voice message is too long to send.',
+          error: _t.chat_errVoiceTooLong,
         );
       }
       return;
@@ -2495,7 +2500,7 @@ class ChatController extends StateNotifier<ChatState> {
 
     if (!_localFileExists(localPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That file is no longer available.');
+        state = state.copyWith(error: _t.chat_errFileGone);
       }
       return;
     }
@@ -2708,7 +2713,7 @@ class ChatController extends StateNotifier<ChatState> {
 
     if (!_localFileExists(localPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That streak is no longer available.');
+        state = state.copyWith(error: _t.chat_errStreakGone);
       }
       return;
     }
@@ -2786,13 +2791,13 @@ class ChatController extends StateNotifier<ChatState> {
 
     if (!_localFileExists(localPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is no longer available.');
+        state = state.copyWith(error: _t.chat_errVideoGone);
       }
       return;
     }
     if (!_localFileExists(thumbnailLocalPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is no longer available.');
+        state = state.copyWith(error: _t.chat_errVideoGone);
       }
       return;
     }
@@ -2803,7 +2808,7 @@ class ChatController extends StateNotifier<ChatState> {
     // be able to queue an oversized send.
     if (durationMs > ChatVideoPreparer.maxDuration.inMilliseconds) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is too long to send.');
+        state = state.copyWith(error: _t.chat_errVideoTooLongSend);
       }
       return;
     }
@@ -2891,7 +2896,7 @@ class ChatController extends StateNotifier<ChatState> {
 
     if (!_localFileExists(localPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is no longer available.');
+        state = state.copyWith(error: _t.chat_errVideoGone);
       }
       return;
     }
@@ -2950,21 +2955,21 @@ class ChatController extends StateNotifier<ChatState> {
   String _videoRejectionMessage(String code) {
     switch (code) {
       case 'media_type_unsupported':
-        return 'That file type is not supported. Choose an MP4 or MOV video.';
+        return _t.chat_errVideoType;
       case 'media_too_large':
-        return 'That video is more than 500MB. Trim it shorter or compress it before sending.';
+        return _t.chat_errVideoOver500;
       case 'media_compress_failed':
-        return "That video couldn't be compressed small enough to send. Try trimming it shorter.";
+        return _t.chat_errVideoCompress;
       case 'media_too_long':
-        return 'That video is too long. Trim it to 3 minutes or less.';
+        return _t.chat_errVideoOver3Min;
       case 'media_too_short':
-        return 'That clip is too short to send.';
+        return _t.chat_errClipTooShort;
       case 'media_decode_failed':
-        return 'That video could not be read. Try a different one.';
+        return _t.chat_errVideoUnreadable;
       case 'thumbnail_failed':
-        return 'Could not prepare that video. Try again.';
+        return _t.chat_errVideoPrepare;
       default:
-        return 'That video is no longer available.';
+        return _t.chat_errVideoGone;
     }
   }
 
@@ -3112,7 +3117,7 @@ class ChatController extends StateNotifier<ChatState> {
           user.id,
           preparing,
           'media_type_unsupported',
-          'That media could not be prepared. Try choosing it again.',
+          _t.chat_errMediaPrepare,
           epoch: epoch,
         );
         return;
@@ -3279,13 +3284,13 @@ class ChatController extends StateNotifier<ChatState> {
 
     if (!_localFileExists(localPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is no longer available.');
+        state = state.copyWith(error: _t.chat_errVideoGone);
       }
       return;
     }
     if (!_localFileExists(thumbnailLocalPath)) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is no longer available.');
+        state = state.copyWith(error: _t.chat_errVideoGone);
       }
       return;
     }
@@ -3299,7 +3304,7 @@ class ChatController extends StateNotifier<ChatState> {
     const ephemeralMaxDuration = Duration(seconds: 10);
     if (durationMs > ephemeralMaxDuration.inMilliseconds) {
       if (mounted) {
-        state = state.copyWith(error: 'That video is too long to send.');
+        state = state.copyWith(error: _t.chat_errVideoTooLongSend);
       }
       return;
     }
@@ -4629,8 +4634,8 @@ class ChatController extends StateNotifier<ChatState> {
           failure != null && failure.isPermanent
               ? failure
                   .forMedia(pending.mediaType, mimeType: pending.mediaMimeType)
-                  .toUserMessage()
-              : ChatError(ChatErrorCategory.unknown).toUserMessage(),
+                  .toUserMessage(_t)
+              : ChatError(ChatErrorCategory.unknown).toUserMessage(_t),
       messages:
           state.messages
               .map(
@@ -5048,7 +5053,7 @@ class ChatController extends StateNotifier<ChatState> {
       error:
           (capped ? error.afterAttemptCap() : error)
               .forMedia(pending.mediaType, mimeType: pending.mediaMimeType)
-              .toUserMessage(),
+              .toUserMessage(_t),
       messages:
           state.messages
               .map(
@@ -5413,10 +5418,8 @@ class ChatController extends StateNotifier<ChatState> {
       isSending: false,
       error:
           unsent.length == 1
-              ? "Your unsent message can't be delivered — this chat is "
-                  'read-only now. You can remove it.'
-              : "Your ${unsent.length} unsent messages can't be delivered — "
-                  'this chat is read-only now. You can remove them.',
+              ? _t.chat_errUnsentOne
+              : _t.chat_errUnsentMany(unsent.length),
       messages:
           state.messages
               .map(
@@ -6495,7 +6498,7 @@ class ChatController extends StateNotifier<ChatState> {
         conversation: state.conversation.copyWith(
           availability: ConversationAvailability.archived,
         ),
-        error: 'This conversation is no longer available for this account.',
+        error: _t.chat_errConversationGoneAccount,
       );
     }
     if (!reopen || !mounted) return;

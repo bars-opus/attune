@@ -196,7 +196,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   String? _replyToQuotedText;
   String? _replyMessageClientId;
   bool _replyMessageIsMine = true;
-  String _replyingToLabel = 'you';
+  /// The partner's name, or null when replying to yourself.
+  String? _replyingToLabel;
   ReplyPreviewKind _replyPreviewKind = ReplyPreviewKind.text;
   String? _replyPreviewGameType;
 
@@ -584,7 +585,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   /// without a word. True when [text] was refused (and the person told).
   bool _refuseOverLimitDraft(String text) {
     if (Message.isValidContent(text)) return false;
-    context.showErrorSnackbar(tooLongMessageNotice());
+    context.showErrorSnackbar(
+      tooLongMessageNotice(AppLocalizations.of(context)!),
+    );
     return true;
   }
 
@@ -629,7 +632,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       _replyToQuotedText = null;
       _replyMessageClientId = null;
       _replyMessageIsMine = true;
-      _replyingToLabel = 'you';
+      _replyingToLabel = null;
       _replyPreviewKind = ReplyPreviewKind.text;
       _replyPreviewGameType = null;
       _replyPreviewPhoto = null;
@@ -676,14 +679,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     return ref.read(gameCardProvider(sessionId)).valueOrNull?.gameType;
   }
 
-  String _replyingToLabelFor(Message message) {
-    if (message.isMine) return 'you';
+  String? _replyingToLabelFor(Message message) {
+    if (message.isMine) return null;
 
     final fetchedName = ref.read(gamePartnerNameProvider).valueOrNull;
     final resolvedName = _actualPartnerName(fetchedName);
     if (resolvedName != null) return resolvedName;
 
-    return _actualPartnerName(widget.conversation.partnerName) ?? 'Partner';
+    return _actualPartnerName(widget.conversation.partnerName) ??
+        AppLocalizations.of(context)!.chat_partnerFallback;
   }
 
   String? _actualPartnerName(String? value) {
@@ -694,6 +698,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     return name;
   }
 
+  // i18n-ignore: this text is also sent as the reply's stored quote, so it stays English.
   String _replyPreviewText(Message message) {
     final content = message.content.trim();
     final kind = _replyKindFor(message);
@@ -846,7 +851,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       _replyToQuotedText = null;
       _replyMessageClientId = null;
       _replyMessageIsMine = true;
-      _replyingToLabel = 'you';
+      _replyingToLabel = null;
       _replyPreviewKind = ReplyPreviewKind.text;
       _replyPreviewGameType = null;
       _replyPreviewPhoto = null;
@@ -989,11 +994,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         case JumpTargetResult.cancelled:
           return;
         case JumpTargetResult.tooFarBack:
-          context.showInfoSnackbar('That message is too far back to jump to.');
+          context.showInfoSnackbar(AppLocalizations.of(context)!.chat_jumpTooFar);
           return;
         case JumpTargetResult.notFound:
         case JumpTargetResult.exhausted:
-          context.showInfoSnackbar("Couldn't find that message.");
+          context.showInfoSnackbar(AppLocalizations.of(context)!.chat_jumpNotFound);
           return;
       }
       messages = ref.read(chatControllerProvider(widget.conversation)).messages;
@@ -1006,7 +1011,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // built to measure from, or it never converged): say so rather than
     // leave the tap looking ignored.
     if (!reached && mounted && epoch == _jumpEpoch) {
-      context.showInfoSnackbar("Couldn't find that message.");
+      context.showInfoSnackbar(AppLocalizations.of(context)!.chat_jumpNotFound);
     }
   }
 
@@ -1282,9 +1287,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       if (!allowVideos) {
         unawaited(_deleteQuietly(media.path));
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              "Videos can't be sent here yet. Tap the shutter for a photo.",
+              AppLocalizations.of(context)!.chat_videoNotYetPhoto,
             ),
           ),
         );
@@ -1303,7 +1308,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     } on ChatImagePickException {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That photo could not be saved.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.chat_photoSaveFailed)),
       );
       return;
     } finally {
@@ -1377,8 +1382,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   Future<void> _shareContact() async {
     final card = await showContactFormSheet(
       context,
-      title: 'Share a contact',
-      saveLabel: 'Send',
+      title: AppLocalizations.of(context)!.chat_shareContact,
+      saveLabel: AppLocalizations.of(context)!.chat_send,
     );
     if (card == null || !mounted) return;
     await ref
@@ -1446,8 +1451,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     final sourceDurationMs = sourceLength?.inMilliseconds;
     if (sourceDurationMs == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('That video could not be read. Try a different one.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.chat_videoUnreadable),
         ),
       );
       return;
@@ -1502,8 +1507,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         SnackBar(
           content: Text(
             error.failure == ChatImagePickFailure.accessDenied
-                ? 'Attune needs access to your photos. You can allow it in Settings.'
-                : 'That photo could not be opened. Try a different one.',
+                ? AppLocalizations.of(context)!.chat_photosAccessNeeded
+                : AppLocalizations.of(context)!.chat_photoOpenFailed,
           ),
         ),
       );
@@ -1529,12 +1534,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     final notes = <String>[
       if (pick.skipped > 0)
         pick.skipped == 1
-            ? 'One photo could not be opened.'
-            : '${pick.skipped} photos could not be opened.',
+            ? AppLocalizations.of(context)!.chat_photosSkippedOne
+            : AppLocalizations.of(context)!.chat_photosSkippedMany(pick.skipped),
       if (videosLeftOut > 0)
         videosLeftOut == 1
-            ? "Videos can't be sent here yet, so the video was left out."
-            : "Videos can't be sent here yet, so the videos were left out.",
+            ? AppLocalizations.of(context)!.chat_videoLeftOutOne
+            : AppLocalizations.of(context)!.chat_videoLeftOutMany,
     ];
     if (notes.isNotEmpty) {
       ScaffoldMessenger.of(
@@ -1584,8 +1589,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         SnackBar(
           content: Text(
             unreadableVideos == 1
-                ? 'One video could not be read, so it was left out.'
-                : '$unreadableVideos videos could not be read, so they were left out.',
+                ? AppLocalizations.of(context)!.chat_videoUnreadableOne
+                : AppLocalizations.of(context)!.chat_videoUnreadableMany(unreadableVideos),
           ),
         ),
       );
@@ -1678,7 +1683,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(error.message)));
+      ).showSnackBar(SnackBar(
+          content: Text(
+            error.messageText(AppLocalizations.of(context)!),
+          ),
+        ));
       return;
     }
     if (pick == null) return;
@@ -1690,7 +1699,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       }
       return;
     }
-    final note = pick.note;
+    final note = pick.noteText(AppLocalizations.of(context)!);
     if (note != null) {
       ScaffoldMessenger.of(
         context,
@@ -1896,7 +1905,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   String _liveShareChatName() {
     final name = widget.conversation.name.trim();
     if (name.isNotEmpty) return name;
-    return _actualPartnerName(widget.conversation.partnerName) ?? 'your partner';
+    return _actualPartnerName(widget.conversation.partnerName) ??
+        AppLocalizations.of(context)!.chat_yourPartnerLower;
   }
 
   Future<void> _onVoiceMessageRecorded(VoiceRecording recording) async {
@@ -1940,8 +1950,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       if (aiOn)
         ChatMoment(
           id: 'ask_attune',
-          title: 'Ask Attune',
-          subtitle: 'Talk it through with Attune',
+          title: AppLocalizations.of(context)!.chat_askAttune,
+          subtitle: AppLocalizations.of(context)!.chat_askAttuneSubtitle,
           icon: Icons.auto_awesome,
           onTap: _openAiSession,
         ),
@@ -1951,8 +1961,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       if (ref.watch(quietStatesEnabledProvider).valueOrNull ?? false)
         ChatMoment(
           id: 'support',
-          title: 'Ask for support',
-          subtitle: 'Let them know you need them',
+          title: AppLocalizations.of(context)!.chat_askSupport,
+          subtitle: AppLocalizations.of(context)!.chat_askSupportSubtitle,
           icon: Icons.volunteer_activism_outlined,
           onTap: closingFirst(() => unawaited(_askForSupport())),
         ),
@@ -1960,8 +1970,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       if (toolkitOn)
         ChatMoment(
           id: 'hard_moment',
-          title: 'In a hard moment',
-          subtitle: 'Slow things down together',
+          title: AppLocalizations.of(context)!.chat_hardMoment,
+          subtitle: AppLocalizations.of(context)!.chat_hardMomentSubtitle,
           icon: Icons.self_improvement_outlined,
           onTap: closingFirst(() => unawaited(_openHardMoment())),
         ),
@@ -1970,8 +1980,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       // noticed…, a win). Always there: a couple can always add.
       ChatMoment(
         id: 'quick_actions',
-        title: 'Quick actions',
-        subtitle: 'Add to the calendar, a note or a win',
+        title: AppLocalizations.of(context)!.chat_quickActions,
+        subtitle: AppLocalizations.of(context)!.chat_quickActionsSubtitle,
         icon: Icons.add_rounded,
         // The pills go back into the heart while the backdrop stays under
         // the menu (owner 2026-12-16); it clears when the menu closes.
@@ -2068,9 +2078,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       final state = ref.read(translator_providers.translatorNotifierProvider);
       if (state.error != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Translator unavailable right now. Your draft is still here.',
+              AppLocalizations.of(context)!.chat_translatorUnavailable,
             ),
           ),
         );
@@ -2490,7 +2500,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                   ),
                                   const SizedBox(width: 10),
                                   Text(
-                                    'Finding that message…',
+                                    AppLocalizations.of(context)!.chat_findingMessage,
                                     style:
                                         Theme.of(context).textTheme.bodySmall,
                                   ),
@@ -2764,8 +2774,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                             child: Text(
-                              conversation.readOnlyReason ??
-                                  'This conversation is read-only.',
+                              conversation.readOnlyReasonText(AppLocalizations.of(context)!) ??
+                                  AppLocalizations.of(context)!.chat_readOnly,
                               style: Theme.of(context).textTheme.bodyMedium,
                               textAlign: TextAlign.center,
                             ),
@@ -2825,19 +2835,19 @@ class _ConversationStateBanner extends StatelessWidget {
 
     if (errorMessage != null) {
       data = _ConversationBannerData(
-        title: 'Could not sync',
+        title: AppLocalizations.of(context)!.chat_bannerSyncFailed,
         body: errorMessage!,
         icon: Icons.wifi_tethering_error_rounded,
         accent: colorScheme.error,
         surface: colorScheme.errorContainer.withValues(alpha: 0.72),
         foreground: colorScheme.onErrorContainer,
-        actionLabel: 'Retry',
+        actionLabel: AppLocalizations.of(context)!.chat_retry,
         onAction: onRetry,
       );
     } else if (conversation.isArchived) {
       data = _ConversationBannerData(
-        title: 'Conversation archived',
-        body: conversation.readOnlyReason ?? 'This chat is read-only.',
+        title: AppLocalizations.of(context)!.chat_bannerArchived,
+        body: conversation.readOnlyReasonText(AppLocalizations.of(context)!) ?? AppLocalizations.of(context)!.chat_bannerReadOnlyBody,
         icon: Icons.archive_outlined,
         accent: colorScheme.error,
         surface: colorScheme.errorContainer.withValues(alpha: 0.72),
@@ -2845,11 +2855,11 @@ class _ConversationStateBanner extends StatelessWidget {
       );
     } else if (!isOnline) {
       data = _ConversationBannerData(
-        title: 'Offline',
+        title: AppLocalizations.of(context)!.chat_offline,
         body:
             queuedCount > 0
-                ? '$queuedCount message${queuedCount == 1 ? '' : 's'} queued. They will send when you reconnect.'
-                : 'Messages will queue locally until you reconnect.',
+                ? AppLocalizations.of(context)!.chat_bannerOfflineQueued(queuedCount)
+                : AppLocalizations.of(context)!.chat_bannerOfflineBody,
         icon: Icons.cloud_off_outlined,
         accent: colorScheme.onSurfaceVariant,
         surface: colorScheme.surfaceContainerHighest.withValues(alpha: 0.86),
@@ -2857,8 +2867,8 @@ class _ConversationStateBanner extends StatelessWidget {
       );
     } else if (!conversation.canSend && conversation.readOnlyReason != null) {
       data = _ConversationBannerData(
-        title: 'Read-only',
-        body: conversation.readOnlyReason!,
+        title: AppLocalizations.of(context)!.chat_bannerReadOnlyTitle,
+        body: conversation.readOnlyReasonText(AppLocalizations.of(context)!)!,
         icon: Icons.lock_outline,
         accent: colorScheme.onSurfaceVariant,
         surface: colorScheme.surfaceContainerHighest.withValues(alpha: 0.86),
@@ -3090,10 +3100,10 @@ class _ConversationHeaderCard extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final subtitle =
         !isOnline
-            ? 'Offline'
+            ? AppLocalizations.of(context)!.chat_offline
             : lastSyncedAt == null
-            ? 'Syncing'
-            : 'Synced ${_relativeSyncLabel(lastSyncedAt!)}';
+            ? AppLocalizations.of(context)!.chat_syncing
+            : _syncedLabel(context, lastSyncedAt!);
 
     // No Hero: this header and the conversation row shared a
     // `tag: conversation.name`, flying a full-width preview row into a
@@ -3187,7 +3197,7 @@ class _ConversationHeaderCard extends ConsumerWidget {
                         // measures.
                         partnerActive
                             ? TextSpan(
-                              text: '\nActive in this chat',
+                              text: AppLocalizations.of(context)!.chat_partnerActive,
                               style: textTheme.bodySmall?.copyWith(
                                 color: colorScheme.primary,
                               ),
@@ -3231,7 +3241,7 @@ class _ConversationHeaderCard extends ConsumerWidget {
                 color: isExpanded ? null : colorScheme.primary,
               ),
               onPressed: onToggleExpanded,
-              tooltip: isExpanded ? 'Hide quick actions' : 'Quick actions',
+              tooltip: isExpanded ? AppLocalizations.of(context)!.chat_quickActionsHide : AppLocalizations.of(context)!.chat_quickActions,
             ),
           ),
         ],
@@ -3291,7 +3301,7 @@ class _ReplyPayloadFlight extends StatelessWidget {
 
   final String quotedText;
   final bool isMine;
-  final String replyingToLabel;
+  final String? replyingToLabel;
   final ReplyPreviewKind kind;
   final String? gameType;
 
@@ -3395,7 +3405,10 @@ class _ReplyPayloadFlight extends StatelessWidget {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Replying to $replyingToLabel',
+                              text:
+                                  replyingToLabel == null
+                                      ? AppLocalizations.of(context)!.chat_replyingToYou
+                                      : AppLocalizations.of(context)!.chat_replyingTo(replyingToLabel!),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: targetAccent,
                                 fontWeight: FontWeight.w600,
@@ -3664,7 +3677,7 @@ class _OutgoingGameFlight extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Invite them to play',
+                    AppLocalizations.of(context)!.chat_gameInviteSubtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -4262,7 +4275,7 @@ class _MessageListState extends ConsumerState<_MessageList>
       }
     }
 
-    return topDate == null ? null : chatDateLabel(topDate);
+    return topDate == null ? null : chatDateLabel(topDate, loc: AppLocalizations.of(context)!);
   }
 
   void _setTimestampRevealOffset(double offset) {
@@ -4309,11 +4322,11 @@ class _MessageListState extends ConsumerState<_MessageList>
       ref.invalidate(appreciationJarProvider);
       if (context.mounted) {
         context.showSuccessSnackbar(
-          keep ? 'Saved to your jar' : 'Removed from your jar',
+          keep ? AppLocalizations.of(context)!.chat_jarSaved : AppLocalizations.of(context)!.chat_jarRemoved,
         );
       }
     } catch (_) {
-      if (context.mounted) context.showErrorSnackbar("Couldn't do that. Try again.");
+      if (context.mounted) context.showErrorSnackbar(AppLocalizations.of(context)!.chat_couldntTryAgain);
     }
   }
 
@@ -4382,8 +4395,8 @@ class _MessageListState extends ConsumerState<_MessageList>
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            state.conversation.readOnlyReason ??
-                'This conversation is no longer available.',
+            state.conversation.readOnlyReasonText(AppLocalizations.of(context)!) ??
+                AppLocalizations.of(context)!.chat_noLongerAvailable,
             textAlign: TextAlign.center,
           ),
         ),
@@ -4844,7 +4857,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                             Clipboard.setData(
                               ClipboardData(text: message.content),
                             );
-                            context.showSuccessSnackbar('Copied to clipboard');
+                            context.showSuccessSnackbar(AppLocalizations.of(context)!.chat_copied);
                           },
                           onCopyLink:
                               firstLink == null
@@ -4853,7 +4866,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                                     Clipboard.setData(
                                       ClipboardData(text: firstLink.copyText),
                                     );
-                                    context.showSuccessSnackbar('Link copied');
+                                    context.showSuccessSnackbar(AppLocalizations.of(context)!.chat_linkCopied);
                                   },
                           // Star/unstar/unpin are all fire-and-forget from the menu, but
                           // each awaits a network call that can throw — swallowing the
@@ -4872,7 +4885,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               debugPrint('starMessage failed: $e\n$st');
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't star — try again.",
+                                  AppLocalizations.of(context)!.chat_starFailed,
                                 );
                               }
                             }
@@ -4890,7 +4903,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               debugPrint('unstarMessage failed: $e\n$st');
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't unstar — try again.",
+                                  AppLocalizations.of(context)!.chat_unstarFailed,
                                 );
                               }
                             }
@@ -4908,7 +4921,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               debugPrint('pinMessage failed: $e\n$st');
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't pin — you may already have 3 pinned messages.",
+                                  AppLocalizations.of(context)!.chat_pinFailed,
                                 );
                               }
                             }
@@ -4926,7 +4939,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               debugPrint('unpinMessage failed: $e\n$st');
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't unpin — try again.",
+                                  AppLocalizations.of(context)!.chat_unpinFailed,
                                 );
                               }
                             }
@@ -4944,7 +4957,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               debugPrint('reactToMessage failed: $e\n$st');
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't react — try again.",
+                                  AppLocalizations.of(context)!.chat_reactFailed,
                                 );
                               }
                             }
@@ -4968,7 +4981,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               debugPrint('removeReactionFrom failed: $e\n$st');
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  "Couldn't remove reaction — try again.",
+                                  AppLocalizations.of(context)!.chat_unreactFailed,
                                 );
                               }
                             }
@@ -5029,7 +5042,7 @@ class _MessageListState extends ConsumerState<_MessageList>
                               Icons.emoji_events_outlined,
                               size: 16,
                             ),
-                            label: const Text('What was the best part?'),
+                            label: Text(AppLocalizations.of(context)!.chat_winAsk),
                             onPressed: () => widget.onAskAboutWin!(message),
                           ),
                         ),
@@ -5151,7 +5164,10 @@ class _MessageListState extends ConsumerState<_MessageList>
                           // which already gets 12.
                           padding: const EdgeInsets.only(top: 32, bottom: 20),
                           child: ChatDateSeparator(
-                            label: chatDateLabel(message.createdAt),
+                            label: chatDateLabel(
+                              message.createdAt,
+                              loc: AppLocalizations.of(context)!,
+                            ),
                           ),
                         ),
                       // Below the day's separator: it must sit immediately
@@ -5221,10 +5237,10 @@ Future<void> _confirmAndDelete(
   final confirmed = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Delete message?',
-      message: 'This cannot be undone.',
-      confirmText: 'Delete',
-      cancelText: 'Cancel',
+      title: AppLocalizations.of(context)!.chat_deleteMessageTitle,
+      message: AppLocalizations.of(context)!.chat_deleteMessageBody,
+      confirmText: AppLocalizations.of(context)!.chat_delete,
+      cancelText: AppLocalizations.of(context)!.chat_cancel,
     );
   if (confirmed != true) return;
 
@@ -5235,7 +5251,7 @@ Future<void> _confirmAndDelete(
   } catch (e, st) {
     debugPrint('deleteMessage failed: $e\n$st');
     if (context.mounted) {
-      context.showErrorSnackbar("Couldn't delete — try again.");
+      context.showErrorSnackbar(AppLocalizations.of(context)!.chat_deleteFailed);
     }
   }
 }
@@ -5254,11 +5270,11 @@ Future<void> _showEditDialog(
     context: context,
     builder:
         (dialogContext) => AlertDialog(
-          title: const Text('Edit message'),
+          title: Text(AppLocalizations.of(context)!.chat_editMessage),
           content: AppTextFormField(
             controller: controller,
             label: '',
-            semanticsLabel: 'Edit message',
+            semanticsLabel: AppLocalizations.of(context)!.chat_editMessage,
             // Grows to a few lines, then scrolls, so a long paste fits.
             minLines: 1,
             maxLines: 8,
@@ -5270,7 +5286,7 @@ Future<void> _showEditDialog(
                 Message.maxContentRunes,
                 onTruncated:
                     () => dialogContext.showWarningSnackbar(
-                      overLimitPasteNotice(),
+                      overLimitPasteNotice(AppLocalizations.of(context)!),
                     ),
               ),
             ],
@@ -5278,7 +5294,7 @@ Future<void> _showEditDialog(
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.chat_cancel),
             ),
             TextButton(
               onPressed: () {
@@ -5286,12 +5302,14 @@ Future<void> _showEditDialog(
                 // Programmatic or pre-existing over-limit text: keep the
                 // dialog open with the text intact rather than failing later.
                 if (edited.isNotEmpty && !Message.isValidContent(edited)) {
-                  dialogContext.showErrorSnackbar(tooLongMessageNotice());
+                  dialogContext.showErrorSnackbar(
+                    tooLongMessageNotice(AppLocalizations.of(context)!),
+                  );
                   return;
                 }
                 Navigator.of(dialogContext).pop(edited);
               },
-              child: const Text('Save'),
+              child: Text(AppLocalizations.of(context)!.chat_save),
             ),
           ],
         ),
@@ -5315,7 +5333,7 @@ Future<void> _showEditDialog(
   } catch (e, st) {
     debugPrint('editMessage failed: $e\n$st');
     if (context.mounted) {
-      context.showErrorSnackbar("Couldn't save edit — try again.");
+      context.showErrorSnackbar(AppLocalizations.of(context)!.chat_editFailed);
     }
   }
 }
@@ -5338,10 +5356,10 @@ Future<void> _showEditHistorySheet(
           future: future,
           builder: (builderContext, snapshot) {
             if (snapshot.hasError) {
-              return const Padding(
+              return Padding(
                 padding: EdgeInsets.all(32),
                 child: Center(
-                  child: Text("Couldn't load edit history right now."),
+                  child: Text(AppLocalizations.of(context)!.chat_editHistoryFailed),
                 ),
               );
             }
@@ -5358,7 +5376,7 @@ Future<void> _showEditHistorySheet(
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(
-                    'Edit history',
+                    AppLocalizations.of(context)!.chat_editHistory,
                     style: Theme.of(builderContext).textTheme.titleSmall
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
@@ -5376,7 +5394,7 @@ Future<void> _showEditHistorySheet(
                 ),
                 ListTile(
                   title: Text(message.content),
-                  subtitle: const Text('Current'),
+                  subtitle: Text(AppLocalizations.of(context)!.chat_editHistoryCurrent),
                 ),
               ],
             );
@@ -5441,8 +5459,8 @@ class _PinnedMessagesBanner extends StatelessWidget {
                             child: Text(
                               message.isDeleted
                                   ? (message.isMine
-                                      ? 'You deleted this message'
-                                      : 'This message was deleted')
+                                      ? AppLocalizations.of(context)!.chat_youDeletedMessage
+                                      : AppLocalizations.of(context)!.chat_messageDeleted)
                                   : message.content,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.bodyMedium,
@@ -5505,10 +5523,11 @@ class _TypingIndicatorBubble extends StatelessWidget {
   }
 }
 
-String _relativeSyncLabel(DateTime value) {
+String _syncedLabel(BuildContext context, DateTime value) {
+  final loc = AppLocalizations.of(context)!;
   final delta = DateTime.now().difference(value);
-  if (delta.inSeconds < 10) return 'just now';
-  if (delta.inMinutes < 1) return '${delta.inSeconds}s ago';
-  if (delta.inHours < 1) return '${delta.inMinutes}m ago';
-  return '${delta.inHours}h ago';
+  if (delta.inSeconds < 10) return loc.chat_syncedJustNow;
+  if (delta.inMinutes < 1) return loc.chat_syncedSecondsAgo(delta.inSeconds);
+  if (delta.inHours < 1) return loc.chat_syncedMinutesAgo(delta.inMinutes);
+  return loc.chat_syncedHoursAgo(delta.inHours);
 }

@@ -2,7 +2,8 @@
 // 2026-12-09): the couple's own days first (anniversary, milestones), then
 // the seasons this person chose, else the standard pattern. Pure: the
 // provider supplies today, the together date and the person's choices.
-import 'package:intl/intl.dart';
+import 'package:attune/features/chat/utils/chat_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 import '../../couple_profile/domain/couple_profile.dart';
 import '../../couple_profile/domain/together_time.dart';
@@ -63,14 +64,17 @@ enum ChatSeason {
     eidAlFitr || eidAlAdha => ChatPatternKey.eid,
   };
 
-  /// The greeting shown once in the chat when the window opens.
-  String get greeting => switch (this) {
-    newYear => 'Happy New Year',
-    valentines => "Happy Valentine's",
-    christmas => 'Merry Christmas',
-    easter => 'Happy Easter',
-    ramadan => 'Ramadan Mubarak',
-    eidAlFitr || eidAlAdha => 'Eid Mubarak',
+  /// The greeting shown once in the chat when the window opens, in English.
+  String get greeting => greetingText(chatEnglish());
+
+  /// The same greeting in [loc]'s language.
+  String greetingText(AppLocalizations loc) => switch (this) {
+    newYear => loc.chat_greetingNewYear,
+    valentines => loc.chat_greetingValentines,
+    christmas => loc.chat_greetingChristmas,
+    easter => loc.chat_greetingEaster,
+    ramadan => loc.chat_greetingRamadan,
+    eidAlFitr || eidAlAdha => loc.chat_greetingEid,
   };
 }
 
@@ -89,6 +93,25 @@ class ChatPatternChoice {
 
   /// One id per occasion, so the greeting shows once per occasion.
   final String windowId;
+
+  /// [greeting] in [loc]'s language. A saved birthday's own title stays as
+  /// the person wrote it.
+  String? greetingText(AppLocalizations loc) {
+    final english = greeting;
+    if (english == null) return null;
+    final id = windowId;
+    for (final season in ChatSeason.values) {
+      if (id.startsWith('${season.name}-')) return season.greetingText(loc);
+    }
+    if (id.startsWith('anniversary-')) return loc.chat_greetingAnniversary;
+    if (id == 'milestone-6-months') return loc.chat_greetingSixMonths;
+    final days = RegExp(r'^milestone-(\d+)$').firstMatch(id)?.group(1);
+    if (days != null) return loc.chat_greetingDayCount(int.parse(days));
+    if (id.startsWith('birthday-') && english == chatEnglish().chat_greetingBirthday(chatEnglish().chat_happyBirthday)) {
+      return loc.chat_greetingBirthday(loc.chat_happyBirthday);
+    }
+    return english;
+  }
 
   @override
   bool operator ==(Object other) =>
@@ -174,7 +197,7 @@ ChatPatternChoice resolveChatPattern({
     if (next.number >= 1 && _sameDay(next.next, day)) {
       return ChatPatternChoice(
         ChatPatternKey.anniversary,
-        greeting: 'Happy anniversary 💛',
+        greeting: chatEnglish().chat_greetingAnniversary,
         windowId: 'anniversary-${_ymd(day)}',
       );
     }
@@ -185,7 +208,9 @@ ChatPatternChoice resolveChatPattern({
       final title = birthday.title.trim();
       return ChatPatternChoice(
         ChatPatternKey.birthday,
-        greeting: '${title.isEmpty ? 'Happy birthday' : title} 🎂',
+        greeting: chatEnglish().chat_greetingBirthday(
+          title.isEmpty ? chatEnglish().chat_happyBirthday : title,
+        ),
         windowId: 'birthday-${birthday.id}-${day.year}',
       );
     }
@@ -196,9 +221,9 @@ ChatPatternChoice resolveChatPattern({
       since != null &&
       since.precision != DatePrecision.year &&
       _sameDay(_sixMonths(since), day)) {
-    return const ChatPatternChoice(
+    return ChatPatternChoice(
       ChatPatternKey.milestone,
-      greeting: '6 months together 💛',
+      greeting: chatEnglish().chat_greetingSixMonths,
       windowId: 'milestone-6-months',
     );
   }
@@ -207,8 +232,7 @@ ChatPatternChoice resolveChatPattern({
     if (_isMilestone(days)) {
       return ChatPatternChoice(
         ChatPatternKey.milestone,
-        greeting:
-            'Day ${NumberFormat.decimalPattern('en').format(days)} together 💛',
+        greeting: chatEnglish().chat_greetingDayCount(days),
         windowId: 'milestone-$days',
       );
     }

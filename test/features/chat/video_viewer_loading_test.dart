@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Message _video({String? localThumbnailPath, String? signedThumbnailUrl}) =>
     Message(
@@ -50,6 +51,8 @@ void main() {
           chatConnectivityProvider.overrideWith((ref) => Stream.value(true)),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoViewerScreen(videos: [_video()], initialIndex: 0),
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Builds the six-action list (Reply/Copy/Star/Pin/Edit/Delete) for a
 /// message's long-press menu — Edit and Delete are each omitted (not
@@ -164,7 +165,7 @@ List<Widget> buildMessageActionItems({
       child:
           isToday
               ? Text(
-                'Today At ${MyDateFormat.toTime(createdAt)}',
+                AppLocalizations.of(context)!.chat_todayAtTime(MyDateFormat.toTime(createdAt)),
                 style: timestampStyle,
               )
               : Column(
@@ -187,45 +188,45 @@ List<Widget> buildMessageActionItems({
     AppDivider(),
     item(
       leading: const Icon(Icons.reply_outlined),
-      title: 'Reply',
+      title: AppLocalizations.of(context)!.chat_reply,
       onSelected: onReply,
     ),
     item(
       leading: const Icon(Icons.copy_outlined),
-      title: 'Copy',
+      title: AppLocalizations.of(context)!.chat_copy,
       onSelected: onCopy,
     ),
     if (onCopyLink != null)
       item(
         leading: const Icon(Icons.link_rounded),
-        title: 'Copy link',
+        title: AppLocalizations.of(context)!.chat_copyLink,
         onSelected: onCopyLink,
       ),
     item(
       leading: const Icon(Icons.star_border),
-      title: isStarred ? 'Unstar' : 'Star',
+      title: isStarred ? AppLocalizations.of(context)!.chat_unstar : AppLocalizations.of(context)!.chat_star,
       onSelected: isStarred ? onUnstar : onStar,
     ),
     item(
       leading: const Icon(Icons.push_pin_outlined),
-      title: isPinned ? 'Unpin' : 'Pin',
+      title: isPinned ? AppLocalizations.of(context)!.chat_unpin : AppLocalizations.of(context)!.chat_pin,
       onSelected: isPinned ? onUnpin : onPin,
     ),
     item(
       leading: const Icon(Icons.info_outline),
-      title: 'Info',
+      title: AppLocalizations.of(context)!.chat_info,
       onSelected: onInfo,
     ),
     if (hasEditHistory)
       item(
         leading: const Icon(Icons.history_rounded),
-        title: 'Edit history',
+        title: AppLocalizations.of(context)!.chat_editHistory,
         onSelected: onShowEditHistory,
       ),
     if (canAskAttune)
       item(
         leading: const Icon(Icons.auto_awesome_outlined),
-        title: 'Ask Attune',
+        title: AppLocalizations.of(context)!.chat_askAttune,
         onSelected: onAskAttune,
         trailing: askAttuneMark,
       ),
@@ -235,19 +236,19 @@ List<Widget> buildMessageActionItems({
         (isInJar ? onRemoveFromJar : onSaveToJar) != null)
       item(
         leading: Icon(isInJar ? Icons.eco : Icons.eco_outlined),
-        title: isInJar ? 'Remove from my jar' : 'Save to my jar',
+        title: isInJar ? AppLocalizations.of(context)!.chat_jarRemove : AppLocalizations.of(context)!.chat_jarSave,
         onSelected: (isInJar ? onRemoveFromJar : onSaveToJar)!,
       ),
     if (canEdit)
       item(
         leading: const Icon(Icons.edit_outlined),
-        title: 'Edit',
+        title: AppLocalizations.of(context)!.chat_edit,
         onSelected: onEdit,
       ),
     if (canDelete)
       item(
         leading: Icon(Icons.delete_outline, color: errorColor),
-        title: 'Delete',
+        title: AppLocalizations.of(context)!.chat_delete,
         onSelected: onDelete,
       ),
   ];

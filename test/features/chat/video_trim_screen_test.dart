@@ -1,6 +1,7 @@
 import 'package:attune/features/chat/presentation/screens/video_trim_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets(
@@ -8,6 +9,8 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoTrimScreen(
             sourcePath: '/tmp/fake.mp4',
             sourceDuration: const Duration(
@@ -31,6 +34,8 @@ void main() {
       const sourceDuration = Duration(seconds: 45); // under 3-minute cap
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoTrimScreen(
             sourcePath: '/tmp/fake.mp4',
             sourceDuration: sourceDuration,
@@ -49,6 +54,8 @@ void main() {
       const sourceDuration = Duration(minutes: 10); // over 3-minute cap
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoTrimScreen(
             sourcePath: '/tmp/fake.mp4',
             sourceDuration: sourceDuration,
@@ -69,6 +76,8 @@ void main() {
     ({Duration start, Duration end})? result;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder:
               (context) => ElevatedButton(

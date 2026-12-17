@@ -180,7 +180,7 @@ class _VideoTrimScreenState extends State<VideoTrimScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Trim video')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.chat_trimVideo)),
       body: SafeArea(
         child: Column(
           children: [
@@ -375,7 +375,7 @@ class _VideoTrimScreenState extends State<VideoTrimScreen> {
                             end: _windowEnd,
                           ))
                           : null,
-                  child: const Text('Use this clip'),
+                  child: Text(AppLocalizations.of(context)!.chat_useClip),
                 ),
               ),
             ),

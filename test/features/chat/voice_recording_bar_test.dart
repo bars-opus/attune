@@ -2,10 +2,11 @@ import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:attune/features/chat/presentation/widgets/voice_recording_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   Widget wrap(Widget child) =>
-      MaterialApp(home: Scaffold(body: Center(child: child)));
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: Center(child: child)));
 
   group('held stage', () {
     testWidgets('shows elapsed seconds on a rolling counter', (tester) async {

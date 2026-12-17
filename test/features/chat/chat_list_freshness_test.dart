@@ -1,5 +1,6 @@
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 import 'package:attune/core/notifications/chat_push_signal.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _SentNote extends AppreciationService {
   @override
@@ -126,6 +128,7 @@ void main() {
       await container.read(conversationsProvider.future);
       expect(
         conversationPreviewText(
+        AppLocalizationsEn(),
           container.read(conversationsProvider).value!.single,
         ),
         'Game: Snakes and Ladders',
@@ -166,6 +169,7 @@ void main() {
       await settle(1200);
       expect(
         conversationPreviewText(
+        AppLocalizationsEn(),
           container.read(conversationsProvider).value!.single,
         ),
         'I noticed you made the morning easy. Thank you.',

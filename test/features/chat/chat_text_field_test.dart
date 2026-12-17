@@ -13,6 +13,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:record_platform_interface/record_platform_interface.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Fakes path_provider's platform singleton so VoiceRecorderService.start()'s
 /// getTemporaryDirectory() call resolves under `flutter test` instead of
@@ -159,6 +160,8 @@ Future<void> _pump(
   return tester.pumpWidget(
     withScreenUtil(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body:
               dismissOnBackgroundTap

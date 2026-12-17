@@ -7,6 +7,7 @@ import 'package:attune/features/stories/presentation/widgets/story_ring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The Couples screen while its first load is on the way (owner
 /// 2026-12-04: the screen's own shape, not a spinner): my story ring, the
@@ -19,7 +20,7 @@ class ConversationsSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final avatar = 45.h;
     return Semantics(
-      label: 'Loading chat',
+      label: AppLocalizations.of(context)!.chat_loading,
       child: ExcludeSemantics(
         child: ListView(
           physics: const NeverScrollableScrollPhysics(),

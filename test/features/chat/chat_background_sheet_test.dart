@@ -15,6 +15,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Choice {
   const _Choice(this.selected);
@@ -63,6 +64,8 @@ void main() {
           designSize: const Size(390, 844),
           builder:
               (_, __) => const MaterialApp(
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
                 home: Scaffold(body: ChatBackgroundSheet()),
               ),
         ),
@@ -273,6 +276,8 @@ void main() {
           designSize: const Size(390, 844),
           builder:
               (_, __) => MaterialApp(
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
                 home: Builder(
                   builder:
                       (c) => TextButton(

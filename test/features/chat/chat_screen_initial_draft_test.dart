@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Covers ChatScreen.initialDraft — arriving from Together's care card
 /// ("How did it go?") with a message ready to send or edit.
@@ -45,6 +46,8 @@ void main() {
         container: container,
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: ChatScreen(conversation: convo, initialDraft: initialDraft),
           ),
         ),

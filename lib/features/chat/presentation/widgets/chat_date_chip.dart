@@ -1,6 +1,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The day label for a chat date separator, Telegram-style.
 ///
@@ -11,17 +12,17 @@ import 'package:intl/intl.dart';
 ///
 /// Compared by LOCAL DAY, never by elapsed hours: 23:59 yesterday is half
 /// an hour ago but is still Yesterday.
-String chatDateLabel(DateTime date, {DateTime? now}) {
+String chatDateLabel(DateTime date, {DateTime? now, AppLocalizations? loc}) {
   final today = now ?? DateTime.now();
   final thatDay = DateTime(date.year, date.month, date.day);
   final thisDay = DateTime(today.year, today.month, today.day);
   final daysApart = thisDay.difference(thatDay).inDays;
 
-  if (daysApart == 0) return 'Today';
-  if (daysApart == 1) return 'Yesterday';
-  if (daysApart < 7) return DateFormat('EEEE').format(date);
-  if (date.year == today.year) return DateFormat('d MMMM').format(date);
-  return DateFormat('d MMMM y').format(date);
+  if (daysApart == 0) return loc?.chat_dateToday ?? 'Today';
+  if (daysApart == 1) return loc?.chat_dateYesterday ?? 'Yesterday';
+  if (daysApart < 7) return DateFormat('EEEE', loc?.localeName).format(date);
+  if (date.year == today.year) return DateFormat('d MMMM', loc?.localeName).format(date);
+  return DateFormat('d MMMM y', loc?.localeName).format(date);
 }
 
 /// The floating pill that names the day a run of messages belongs to.

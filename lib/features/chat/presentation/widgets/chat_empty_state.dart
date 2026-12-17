@@ -7,6 +7,7 @@ import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The manual topics an empty chat offers, in this order: support first,
 /// then the hard-moment tools, the good things, play, streaks, and how the
@@ -103,12 +104,16 @@ class ChatEmptyState extends StatelessWidget {
                       Semantics(
                         header: true,
                         label:
-                            name == null ? 'Say hello' : 'Say hello to $name',
+                            name == null
+                                ? AppLocalizations.of(context)!.chat_sayHello
+                                : AppLocalizations.of(context)!.chat_sayHelloToName(name),
                         excludeSemantics: true,
                         child: Column(
                           children: [
                             Text(
-                              name == null ? 'Say hello' : 'Say hello to',
+                              name == null
+                                  ? AppLocalizations.of(context)!.chat_sayHello
+                                  : AppLocalizations.of(context)!.chat_sayHelloTo,
                               textAlign: TextAlign.center,
                               style: headline,
                             ),
@@ -134,7 +139,7 @@ class ChatEmptyState extends StatelessWidget {
                         child: SemanticContainerWidget(
                           title: '',
                           content:
-                              'Whenever you are ready, here are a few things you can do in this chat.',
+                              AppLocalizations.of(context)!.chat_emptyHint,
                           icon: Icons.lightbulb_outline,
                           backgroundColor: appColors.success.withValues(
                             alpha: 0.1,

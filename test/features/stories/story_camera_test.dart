@@ -65,6 +65,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../couple_map/support/fakes.dart' show MemoryCoupleMapLocalStore, FakeStoryPlaceResolver;
 import '../location/presence_repository_test.dart' show FakePresenceGateway, FakeSampler;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 const _userId = 'story-camera-user';
 

@@ -74,7 +74,7 @@ class ChatTextField extends StatefulWidget {
     this.aiMode = false,
     this.onAiButtonTap,
     this.enabled = true,
-    this.hintText = 'Message',
+    this.hintText,
     this.focusNode,
     this.composerTextKey,
     this.sendButtonColor,
@@ -195,7 +195,8 @@ class ChatTextField extends StatefulWidget {
   final VoidCallback? onAiButtonTap;
 
   final bool enabled;
-  final String hintText;
+  /// Null shows the default "Message" hint.
+  final String? hintText;
 
   /// Overrides the send button's fill AND the text field's focused border
   /// color, which otherwise both default to colorScheme.primary. Null (the
@@ -733,7 +734,9 @@ class _ChatTextFieldState extends State<ChatTextField>
 
   void _onDraftTruncated() {
     if (!mounted) return;
-    context.showWarningSnackbar(overLimitPasteNotice());
+    context.showWarningSnackbar(
+      overLimitPasteNotice(AppLocalizations.of(context)!),
+    );
   }
 
   VoiceRecorderService? _recorder;
@@ -1004,7 +1007,7 @@ class _ChatTextFieldState extends State<ChatTextField>
       // iMessage have it. The chat decides what may be picked.
       if (widget.showAttachImage || widget.showAttachVideo)
         _ChatAttachAction(
-          title: 'Photos & videos',
+          title: AppLocalizations.of(context)!.chat_attachPhotosVideos,
           icon: Icons.photo_library_outlined,
           onTap:
               widget.showAttachImage
@@ -1013,7 +1016,7 @@ class _ChatTextFieldState extends State<ChatTextField>
         ),
       if (widget.onAttachCamera != null)
         _ChatAttachAction(
-          title: 'Camera',
+          title: AppLocalizations.of(context)!.chat_attachCamera,
           icon: Icons.photo_camera_outlined,
           onTap: widget.onAttachCamera,
         ),
@@ -1021,24 +1024,24 @@ class _ChatTextFieldState extends State<ChatTextField>
         _ChatAttachAction(
           // Documents, not Files (owner 2026-12-12): it takes documents
           // only (PDF, Word, Excel, PowerPoint, text, CSV), as WhatsApp's.
-          title: 'Documents',
+          title: AppLocalizations.of(context)!.chat_mediaDocuments,
           icon: Icons.insert_drive_file_outlined,
           onTap: widget.onAttachFile,
         ),
       if (widget.onSharePlan != null)
         _ChatAttachAction(
-          title: 'Plans',
+          title: AppLocalizations.of(context)!.chat_attachPlans,
           icon: Icons.event_note_outlined,
           onTap: widget.onSharePlan,
         ),
       if (widget.onShareContact != null)
         _ChatAttachAction(
-          title: 'Contact',
+          title: AppLocalizations.of(context)!.chat_contact,
           icon: Icons.person_outline,
           onTap: widget.onShareContact,
         ),
       _ChatAttachAction(
-        title: 'Location',
+        title: AppLocalizations.of(context)!.chat_attachLocation,
         icon: Icons.location_on_outlined,
         // Was wired to onAttachFile, which would have opened a file
         // picker. Now shares a place the user describes themselves.
@@ -1127,11 +1130,11 @@ class _ChatTextFieldState extends State<ChatTextField>
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'Attune needs microphone access to send voice messages',
+          content: Text(
+            AppLocalizations.of(context)!.chat_micAccessNeeded,
           ),
           action: SnackBarAction(
-            label: 'Settings',
+            label: AppLocalizations.of(context)!.chat_settings,
             onPressed: () {
               openAppSettings();
             },
@@ -1153,8 +1156,8 @@ class _ChatTextFieldState extends State<ChatTextField>
       unawaited(widget.recordingHaptics.disable());
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not start recording. Please try again.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.chat_recordStartFailed),
         ),
       );
       _startInFlight = false;
@@ -1360,9 +1363,9 @@ class _ChatTextFieldState extends State<ChatTextField>
     } on VoiceRecordingException {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'That recording could not be sent. Please try again.',
+              AppLocalizations.of(context)!.chat_recordSendFailed,
             ),
           ),
         );
@@ -1482,7 +1485,7 @@ class _ChatTextFieldState extends State<ChatTextField>
     final micSlot = Semantics(
       key: _micKey,
       button: true,
-      label: 'Hold to record a voice message',
+      label: AppLocalizations.of(context)!.chat_recordHold,
       // Press, not long-press: the mic is a
       // press-and-hold control, so binding start to
       // onLongPressStart gave it a ~500ms dead zone in
@@ -1574,7 +1577,7 @@ class _ChatTextFieldState extends State<ChatTextField>
                           onTap:
                               widget.enabled ? widget.onAiButtonTap : null,
                           tooltip:
-                              widget.aiMode ? 'Leave Attune' : 'Ask Attune',
+                              widget.aiMode ? AppLocalizations.of(context)!.chat_leaveAttune : AppLocalizations.of(context)!.chat_askAttune,
                           fillColor:
                               widget.aiMode ? colorScheme.primary : null,
                           iconColor:
@@ -1609,7 +1612,7 @@ class _ChatTextFieldState extends State<ChatTextField>
                         ComposerSatellite(
                           icon: Icons.photo_camera_outlined,
                           onTap: widget.enabled ? widget.onCaptureVideo : null,
-                          tooltip: 'Camera',
+                          tooltip: AppLocalizations.of(context)!.chat_attachCamera,
                           iconColor: _composerIconColor(colorScheme),
                         ),
                         const SizedBox(width: Spacing.sm),
@@ -1719,7 +1722,9 @@ class _ChatTextFieldState extends State<ChatTextField>
                               // showed past the curve at the left edge. The pill
                               // already paints the background.
                               filled: false,
-                              hintText: widget.hintText,
+                              hintText:
+                                  widget.hintText ??
+                                  AppLocalizations.of(context)!.chat_messageHint,
                               hintStyle: Theme.of(
                                 context,
                               ).textTheme.bodyLarge?.copyWith(
@@ -1762,7 +1767,7 @@ class _ChatTextFieldState extends State<ChatTextField>
                                             widget.enabled
                                                 ? widget.onOpenTranslator
                                                 : null,
-                                        tooltip: 'Help me say this',
+                                        tooltip: AppLocalizations.of(context)!.chat_helpMeSay,
                                       )
                                       : const SizedBox(
                                         height: _ComposerIcon._tapSize,
@@ -1781,7 +1786,7 @@ class _ChatTextFieldState extends State<ChatTextField>
                           _ComposerIcon(
                             icon: Icons.sports_esports_outlined,
                             onTap: widget.enabled ? widget.onOpenGames : null,
-                            tooltip: 'Games',
+                            tooltip: AppLocalizations.of(context)!.chat_games,
                             iconColor: _composerIconColor(colorScheme),
                           ),
                         if (!_hasText && showAttachSheet)
@@ -1793,7 +1798,7 @@ class _ChatTextFieldState extends State<ChatTextField>
                                   widget.enabled
                                       ? () => _handleAttachTap(context)
                                       : null,
-                              tooltip: 'Attachments',
+                              tooltip: AppLocalizations.of(context)!.chat_attachments,
                               iconColor: _composerIconColor(colorScheme),
                             ),
                           ),
@@ -1831,7 +1836,7 @@ class _ChatTextFieldState extends State<ChatTextField>
                       : null,
               onLongPress: widget.enabled ? widget.onSendLongPress : null,
               tooltip:
-                  widget.gameStaged ? 'Send game invitation' : 'Send message',
+                  widget.gameStaged ? AppLocalizations.of(context)!.chat_sendGameInvite : AppLocalizations.of(context)!.chat_sendMessage,
               fillColor:
                   _hasText || _sendableEmpty
                       ? widget.sendButtonColor ?? colorScheme.primary

@@ -23,7 +23,7 @@ class StarredMessagesScreen extends ConsumerWidget {
       appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         title: Text(
-          'Starred messages',
+          AppLocalizations.of(context)!.chat_starredMessages,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -36,7 +36,7 @@ class StarredMessagesScreen extends ConsumerWidget {
             return Center(
               child: EmptyStateWidget(
                 title: '',
-                subtitle: 'No starred messages yet.',
+                subtitle: AppLocalizations.of(context)!.chat_starredNone,
                 icon: Icons.star_border,
               ),
             );
@@ -51,8 +51,8 @@ class StarredMessagesScreen extends ConsumerWidget {
                 title:
                     message.isDeleted
                         ? (message.isMine
-                            ? 'You deleted this message'
-                            : 'This message was deleted')
+                            ? AppLocalizations.of(context)!.chat_youDeletedMessage
+                            : AppLocalizations.of(context)!.chat_messageDeleted)
                         : message.content,
                 subtitle: MyDateFormat.join([
                   MyDateFormat.toDate(message.createdAt),
@@ -78,7 +78,7 @@ class StarredMessagesScreen extends ConsumerWidget {
             (_, __) => Center(
               child: ErrorStateWidget(
                 title: '',
-                subtitle: "Couldn't load starred messages.",
+                subtitle: AppLocalizations.of(context)!.chat_starredLoadFailed,
               ),
             ),
       ),

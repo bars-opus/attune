@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A recorder that never touches a microphone, and whose start() can be
 /// made slow so the test can lift the finger mid-start — the case that
@@ -51,6 +52,8 @@ class _FakeRecorder extends VoiceRecorderService {
 Widget _harness(_FakeRecorder recorder, {VoidCallback? onRecorded}) {
   return withScreenUtil(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: ChatTextField(
           controller: TextEditingController(),

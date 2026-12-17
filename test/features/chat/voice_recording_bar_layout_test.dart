@@ -2,8 +2,11 @@ import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:attune/features/chat/presentation/widgets/voice_recording_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
   theme: ThemeData(
     colorScheme: const ColorScheme.light(primary: Color(0xFF2E7D5B)),
   ),

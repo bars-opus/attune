@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Full-resolution picks (#20) reach these widgets as files: decoded
 /// uncapped, a 12 MP photo is ~48 MB of pixels per Image, for a preview a
@@ -45,7 +46,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      withScreenUtil(MaterialApp(home: ImageCaptionScreen(imagePath: photo))),
+      withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ImageCaptionScreen(imagePath: photo))),
     );
     await tester.pump();
 
@@ -75,7 +76,7 @@ void main() {
     );
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(home: Scaffold(body: MessageBubble(message: message))),
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: message))),
       ),
     );
     await tester.pump();

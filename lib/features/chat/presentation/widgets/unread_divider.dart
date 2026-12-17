@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_date_chip.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Whether [message] is one the server counts as unread for the viewer:
 /// the partner's, not a system notice, not deleted — matching
@@ -86,8 +87,8 @@ String? unreadDividerMessageId(List<Message> newestFirst, int unreadCount) =>
 
 /// The divider's copy — one plural function, so it maps 1:1 onto an ICU
 /// plural when chat strings are extracted.
-String unreadDividerLabel(int count) =>
-    count == 1 ? '1 unread message' : '$count unread messages';
+String unreadDividerLabel(AppLocalizations loc, int count) =>
+    loc.chat_unreadMessages(count);
 
 /// Same rule-and-pill grammar as ChatDateSeparator, so it reads as part of
 /// the list rather than a banner.
@@ -113,7 +114,7 @@ class UnreadDivider extends StatelessWidget {
           rule,
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
-            child: ChatDateChip(label: unreadDividerLabel(count)),
+            child: ChatDateChip(label: unreadDividerLabel(AppLocalizations.of(context)!, count)),
           ),
           rule,
         ],

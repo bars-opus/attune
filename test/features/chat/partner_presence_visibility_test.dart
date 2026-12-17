@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _Counting extends FakeChatRepository {
   _Counting() : super(currentUserId: 'me');
@@ -31,6 +32,8 @@ Future<(_Counting, ProviderContainer)> _pump(WidgetTester tester) async {
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Consumer(
           builder: (_, ref, __) {
             ref.watch(partnerActiveInChatProvider('r1'));

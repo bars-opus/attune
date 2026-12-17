@@ -4,6 +4,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_blur_scrim.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_liquid_grow.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_moments_row.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Quick actions (owner 2026-12-10): the couple's moments as large glass
 /// pills over the chat's blurred backdrop, in the style of a phone's focus
@@ -272,7 +273,7 @@ class _CloseCircle extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: IconButton(
         onPressed: onTap,
-        tooltip: 'Close quick actions',
+        tooltip: AppLocalizations.of(context)!.chat_quickActionsClose,
         iconSize: 28,
         constraints: const BoxConstraints.tightFor(width: 56, height: 56),
         icon: Icon(Icons.close_rounded, color: glass.foreground),

@@ -25,6 +25,7 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 
 import 'support/chat_test_harness.dart';
 import 'support/fake_voice_engine.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Scriptable cache manager: [store] is what is on disk (by key),
 /// [responses] maps a URL to bytes or a thrown error, [downloads] records
@@ -1571,6 +1572,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoViewerScreen(videos: [message], initialIndex: 0),
         ),
       ),
@@ -1617,6 +1620,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoViewerScreen(videos: [message], initialIndex: 0),
         ),
       ),
@@ -1657,6 +1662,8 @@ void main() {
           chatMediaCacheProvider.overrideWithValue(cache),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoViewerScreen(videos: [clip()], initialIndex: 0),
         ),
       ),
@@ -1695,6 +1702,8 @@ void main() {
           chatMediaCacheProvider.overrideWithValue(cache),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: VideoViewerScreen(videos: [clip()], initialIndex: 0),
         ),
       ),

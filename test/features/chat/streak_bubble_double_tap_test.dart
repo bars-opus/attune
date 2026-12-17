@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Holds every fetch open until the test releases it, so the viewer sits
 /// in its "opening" state.
@@ -55,6 +56,8 @@ void main() {
         overrides: [streakRepositoryProvider.overrideWithValue(repo)],
         child: withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: MessageBubble(message: _partnerStreak())),
           ),
         ),

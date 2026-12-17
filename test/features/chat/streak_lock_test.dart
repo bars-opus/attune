@@ -4,8 +4,11 @@ import 'package:attune/features/chat/presentation/widgets/streak_lock_hint.dart'
 import 'package:flutter/material.dart';
 import 'package:attune/features/chat/presentation/widgets/voice_lock_pill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(backgroundColor: Colors.black, body: Center(child: child)),
 );
 

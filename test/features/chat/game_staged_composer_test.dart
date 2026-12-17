@@ -3,6 +3,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What the composer becomes once a game is waiting above it.
 ///
@@ -22,6 +23,8 @@ void main() {
         designSize: const Size(390, 844),
         builder:
             (context, _) => MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               theme: AppTheme.lightTheme,
               home: Scaffold(
                 body: ChatTextField(

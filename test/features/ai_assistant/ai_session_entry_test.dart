@@ -45,6 +45,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 User _testUser(String id) => User(
   id: id,

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'support/chat_test_harness.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   group('detectLinks', () {
@@ -97,6 +98,8 @@ void main() {
       late BuildContext ctx;
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -143,6 +146,8 @@ void main() {
         // The app snackbar sizes itself through ScreenUtil.
         withScreenUtil(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Builder(
                 builder: (context) {
@@ -174,6 +179,8 @@ void main() {
       final longUrl = 'https://example.com/${'a' * 300}';
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SizedBox(
               width: 240,
@@ -212,6 +219,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: LinkifiedMessageText(
               text: 'menu at www.example.com/menu tonight',
@@ -230,6 +239,8 @@ void main() {
         'tap that spans the rebuild still opens', (tester) async {
       final opened = <Uri>[];
       Widget build(double fontSize) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LinkifiedMessageText(
             text: 'https://example.com/x',
@@ -266,6 +277,8 @@ void main() {
 
     testWidgets('new text gets new recognizers', (tester) async {
       Widget build(String text) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LinkifiedMessageText(
             text: text,
@@ -296,6 +309,8 @@ void main() {
     testWidgets('plain text has no recognizers', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: LinkifiedMessageText(
               text: 'no links here',
@@ -357,7 +372,7 @@ void main() {
 
       await tester.pumpWidget(
         withScreenUtil(
-          MaterialApp(home: Scaffold(body: MessageBubble(message: message))),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: message))),
         ),
       );
       await tester.pump();

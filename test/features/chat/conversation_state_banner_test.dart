@@ -14,11 +14,11 @@ void main() {
     final bannerSource = source.substring(start, end);
 
     expect(source, isNot(contains('_showConversationBannerPreview')));
-    expect(bannerSource, contains('Could not sync'));
-    expect(bannerSource, contains('Conversation archived'));
-    expect(bannerSource, contains('Offline'));
-    expect(bannerSource, contains('Read-only'));
-    expect(bannerSource, contains('Retry'));
+    expect(bannerSource, contains('chat_bannerSyncFailed'));
+    expect(bannerSource, contains('chat_bannerArchived'));
+    expect(bannerSource, contains('chat_offline'));
+    expect(bannerSource, contains('chat_bannerReadOnlyTitle'));
+    expect(bannerSource, contains('chat_retry'));
     expect(bannerSource, isNot(contains('Needs attention')));
     expect(bannerSource, isNot(contains('failedCount')));
     expect(bannerSource, contains('AnimatedSize'));

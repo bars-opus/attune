@@ -7,6 +7,7 @@ import 'package:attune/features/chat/presentation/state/voice_playback_controlle
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/core/ui/text/large_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What one bubble needs from the controller: null unless it is the
 /// current note. A record compares by value, so a position frame for
@@ -100,7 +101,7 @@ class VoiceMessagePlayer extends ConsumerWidget {
           return;
         }
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('That voice message could not play')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.chat_voicePlayFailed)),
         );
       },
     );
@@ -137,8 +138,11 @@ class VoiceMessagePlayer extends ConsumerWidget {
         seekFromLocalX(d.localPosition.dx);
 
     // What the waveform slider says, now and one [_seekStep] either way.
-    String spokenAt(Duration at) =>
-        '${_spoken(_clampTo(at, total))} of ${_spoken(total)}';
+    final loc = AppLocalizations.of(context)!;
+    String spokenAt(Duration at) => loc.chat_voiceSpokenPosition(
+      _spoken(loc, _clampTo(at, total)),
+      _spoken(loc, total),
+    );
     final durationStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
       color: metadata,
       fontWeight: FontWeight.w500,
@@ -158,10 +162,10 @@ class VoiceMessagePlayer extends ConsumerWidget {
           button: true,
           label:
               isBusy && !isPlaying
-                  ? 'Loading voice message'
+                  ? AppLocalizations.of(context)!.chat_voiceLoading
                   : isPlaying
-                  ? 'Pause voice message'
-                  : 'Play voice message',
+                  ? AppLocalizations.of(context)!.chat_voicePause
+                  : AppLocalizations.of(context)!.chat_voicePlay,
           child: InkWell(
             onTap:
                 () => unawaited(
@@ -236,7 +240,7 @@ class VoiceMessagePlayer extends ConsumerWidget {
                     // only it offers the actions.
                     Semantics(
                       slider: true,
-                      label: 'Voice message position',
+                      label: AppLocalizations.of(context)!.chat_voicePosition,
                       value: spokenAt(position),
                       increasedValue:
                           isCurrent ? spokenAt(position + _seekStep) : null,
@@ -332,13 +336,12 @@ class VoiceMessagePlayer extends ConsumerWidget {
 
   /// "1 minute 5 seconds": what a screen reader should say, rather than
   /// "zero colon zero five".
-  static String _spoken(Duration value) {
+  static String _spoken(AppLocalizations loc, Duration value) {
     final minutes = value.inMinutes;
     final seconds = value.inSeconds % 60;
-    String unit(int n, String word) => '$n $word${n == 1 ? '' : 's'}';
-    if (minutes == 0) return unit(seconds, 'second');
-    if (seconds == 0) return unit(minutes, 'minute');
-    return '${unit(minutes, 'minute')} ${unit(seconds, 'second')}';
+    if (minutes == 0) return loc.chat_voiceSpokenSeconds(seconds);
+    if (seconds == 0) return loc.chat_voiceSpokenMinutes(minutes);
+    return loc.chat_voiceSpokenMinutesSeconds(minutes, seconds);
   }
 }
 
@@ -400,7 +403,7 @@ class _SpeedChipTapArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Playback speed ${_speedLabel(rate)}',
+      label: AppLocalizations.of(context)!.chat_voiceSpeed(_speedLabel(rate)),
       // One announcement: this label, not the pill's text again.
       excludeSemantics: true,
       onTap: onTap,
