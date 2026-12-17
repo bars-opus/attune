@@ -48,6 +48,19 @@ const doneAreas = <String>['features/planning'];
   'features/games/scenario',
   'features/games/sliding_scale',
   'features/games/session_games',
+  'features/stories',
+  'features/opinions',
+  'features/timeline',
+  'features/couple_map',
+  'features/location',
+  'features/help',
+  'features/subscriptions',
+  'features/community',
+  'features/conflict_toolkit',
+  'features/conflict_translator',
+  'features/verdict',
+  'features/ai_assistant',
+  'features/currency',
 ];
 
 /// Literals allowed in a done area, by file (relative to the repo root).

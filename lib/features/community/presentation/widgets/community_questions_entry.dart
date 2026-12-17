@@ -14,14 +14,15 @@ class CommunityQuestionsEntry extends StatelessWidget {
   const CommunityQuestionsEntry({
     super.key,
     this.typeFilter,
-    this.subtitle = 'See what other couples are asking',
+    this.subtitle,
   });
 
   /// Matches the feed's own filter labels ('This or That', 'Truth',
   /// 'Dare'). Null browses everything.
   final String? typeFilter;
 
-  final String subtitle;
+  /// Overrides the default line under the title.
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -55,12 +56,16 @@ class CommunityQuestionsEntry extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Community questions',
+                    AppLocalizations.of(context)!.community_title,
                     style: textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Text(subtitle, style: textTheme.bodySmall),
+                  Text(
+                    subtitle ??
+                        AppLocalizations.of(context)!.community_entrySubtitle,
+                    style: textTheme.bodySmall,
+                  ),
                 ],
               ),
             ),

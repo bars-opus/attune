@@ -308,7 +308,7 @@ class OpinionCard extends ConsumerWidget {
   /// Returns true when the caller should stop.
   bool _blockedForGuest(BuildContext context, WidgetRef ref) {
     if (ref.read(currentUserIdProvider) != null) return false;
-    context.showErrorSnackbar('Sign in to perform this action');
+    context.showErrorSnackbar(AppLocalizations.of(context)!.opinions_signInNeeded);
     return true;
   }
 
@@ -397,10 +397,10 @@ class OpinionCard extends ConsumerWidget {
     try {
       await hideOpinionFromFeed(ref, opinionId: opinion.id);
       if (!context.mounted) return;
-      context.showInfoSnackbar('Hidden. You will not see this again.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_hidden);
     } catch (_) {
       if (!context.mounted) return;
-      context.showInfoSnackbar('Could not hide that.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_hideFailed);
     }
   }
 
@@ -418,10 +418,10 @@ class OpinionCard extends ConsumerWidget {
     try {
       await muteAuthorFromFeed(ref, authorHandle: opinion.authorHandle);
       if (!context.mounted) return;
-      context.showInfoSnackbar("You won't see posts from this person anymore.");
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_muted);
     } catch (_) {
       if (!context.mounted) return;
-      context.showInfoSnackbar('Could not mute that person.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_muteFailed);
     }
   }
 
@@ -547,12 +547,12 @@ class OpinionCard extends ConsumerWidget {
       } else {
         await ref.read(followUserProvider(opinion.authorHandle).future);
         if (!context.mounted) return;
-        context.showSuccessSnackbar('Following.');
+        context.showSuccessSnackbar(AppLocalizations.of(context)!.opinions_following);
       }
     } catch (_) {
       if (!context.mounted) return;
       context.showInfoSnackbar(
-        isFollowing ? 'Could not unfollow.' : 'Could not follow.',
+        isFollowing ? AppLocalizations.of(context)!.opinions_unfollowFailed : AppLocalizations.of(context)!.opinions_followFailed,
       );
     }
   }
@@ -576,7 +576,7 @@ class OpinionCard extends ConsumerWidget {
     } catch (_) {
       if (!context.mounted) return;
       context.showInfoSnackbar(
-        isSaved ? 'Could not unsave that.' : 'Could not save that.',
+        isSaved ? AppLocalizations.of(context)!.opinions_unsaveFailed : AppLocalizations.of(context)!.opinions_saveFailed,
       );
     }
   }
@@ -623,7 +623,7 @@ class OpinionCard extends ConsumerWidget {
     // RPC raises cannot_repost_own_opinion regardless. This keeps the guard
     // true even if the button is ever shown in a new context.
     if (opinion.isMine) {
-      context.showInfoSnackbar('You cannot repost your own opinion.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_repostOwn);
       return;
     }
     final wasReposted = opinion.isRepostedByMe;
@@ -636,7 +636,7 @@ class OpinionCard extends ConsumerWidget {
     } catch (_) {
       if (!context.mounted) return;
       context.showInfoSnackbar(
-        wasReposted ? 'Could not undo that repost.' : 'Could not repost that.',
+        wasReposted ? AppLocalizations.of(context)!.opinions_unrepostFailed : AppLocalizations.of(context)!.opinions_repostFailed,
       );
     }
   }
@@ -653,7 +653,7 @@ class OpinionCard extends ConsumerWidget {
     // likeCount never moved, which is what looked like "the count doesn't
     // show" when reacting to your own opinion.
     if (opinion.isMine) {
-      context.showInfoSnackbar('You cannot react to your own opinion.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_reactOwn);
       return;
     }
     final current = opinion.userReaction;

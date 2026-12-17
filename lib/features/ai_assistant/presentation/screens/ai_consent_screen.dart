@@ -24,6 +24,7 @@ import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/widgets/feedback/error_state.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repositories/ai_assistant_repository.dart';
@@ -41,7 +42,7 @@ class AiConsentScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: Text('AI assistance', style: textTheme.titleMedium),
+        title: Text(AppLocalizations.of(context)!.ai_consentTitle, style: textTheme.titleMedium),
         leading: CircleBackButton(
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -51,7 +52,7 @@ class AiConsentScreen extends ConsumerWidget {
         error:
             (_, __) => Center(
               child: ErrorStateWidget(
-                title: "Couldn't load AI assistance settings right now.",
+                title: AppLocalizations.of(context)!.ai_consentLoadError,
                 subtitle: '',
                 onPrimaryAction:
                     () =>
@@ -102,8 +103,8 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
       if (!mounted) return;
       setState(() {
         _errorMessage = action == 'granted'
-            ? "Couldn't record your consent. Please try again."
-            : "Couldn't withdraw consent. Please try again.";
+            ? AppLocalizations.of(context)!.ai_consentRecordError
+            : AppLocalizations.of(context)!.ai_consentWithdrawError;
       });
     } finally {
       if (mounted) setState(() => _submitting = false);
@@ -115,11 +116,10 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
     final confirmed = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Withdraw AI assistance consent?',
-      message: 'Neither you nor your partner will be able to use Ask Attune '
-          'until consent is granted again.',
-      confirmText: 'Withdraw',
-      cancelText: 'Cancel',
+      title: AppLocalizations.of(context)!.ai_withdrawTitle,
+      message: AppLocalizations.of(context)!.ai_withdrawMessage,
+      confirmText: AppLocalizations.of(context)!.ai_withdraw,
+      cancelText: AppLocalizations.of(context)!.ai_cancel,
     );
     if (confirmed == true) {
       await _recordConsent('withdrawn');
@@ -140,23 +140,16 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
         children: [
           Icon(Icons.privacy_tip_outlined, color: colorScheme.primary, size: 40),
           const SizedBox(height: 16),
-          Text('AI assistance', style: textTheme.titleLarge),
+          Text(AppLocalizations.of(context)!.ai_consentTitle, style: textTheme.titleLarge),
           const SizedBox(height: 12),
           Text(
-            'Ask Attune sends the text of the message you choose, and '
-            'your reply if you send one, to a third-party AI provider so '
-            'it can generate ideas or a private read on a message. This '
-            'text is never used to train the provider\'s models, and it '
-            'is not stored by the provider beyond what is needed to '
-            'return the result. Both partners in this relationship must '
-            'agree before either of you can use Ask Attune on any '
-            'message.',
+            AppLocalizations.of(context)!.ai_consentDisclosure,
             key: const ValueKey('ai-consent-disclosure-text'),
             style: textTheme.bodyMedium,
           ),
           const SizedBox(height: 8),
           Text(
-            'Policy version ${consent.policyVersion}',
+            AppLocalizations.of(context)!.ai_policyVersion(consent.policyVersion),
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -184,7 +177,7 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
             child: OutlinedButton(
               key: const ValueKey('ai-consent-decline-button'),
               onPressed: _submitting ? null : () => Navigator.of(context).pop(),
-              child: const Text('Decline'),
+              child: Text(AppLocalizations.of(context)!.ai_decline),
             ),
           ),
           const SizedBox(width: 12),
@@ -198,7 +191,7 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('I understand'),
+                  : Text(AppLocalizations.of(context)!.ai_iUnderstand),
             ),
           ),
         ],
@@ -218,7 +211,7 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
           Icon(Icons.check_circle_outline, color: colorScheme.primary),
           const SizedBox(width: 12),
           Expanded(
-            child: Text("You've granted consent.", style: textTheme.bodyMedium),
+            child: Text(AppLocalizations.of(context)!.ai_youGrantedConsent, style: textTheme.bodyMedium),
           ),
         ],
       ),
@@ -237,7 +230,7 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  "Waiting for your partner's consent",
+                  AppLocalizations.of(context)!.ai_waitingPartnerConsent,
                   style: textTheme.bodyMedium,
                 ),
               ),
@@ -256,7 +249,7 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
                 height: 18,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Text('Withdraw consent'),
+            : Text(AppLocalizations.of(context)!.ai_withdrawConsent),
       ),
     ];
   }

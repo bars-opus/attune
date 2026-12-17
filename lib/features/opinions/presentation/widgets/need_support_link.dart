@@ -22,7 +22,29 @@ enum SupportLinkSource {
 }
 
 /// The reason value the report RPCs take (Spec 1 §4.3 W9b).
-const atRiskReportReason = 'Someone may be at risk';
+const atRiskReportReason = 'Someone may be at risk'; // i18n-ignore: value sent to the report RPC
+
+/// The words shown for a report reason. The reason itself stays the English
+/// string the report RPCs store; only what the person reads is translated.
+String opinionReportReasonLabel(AppLocalizations l, String reason) {
+  switch (reason) {
+    case atRiskReportReason:
+      return l.opinions_reportAtRisk;
+    case 'Identifies a real person': // i18n-ignore: stored reason
+      return l.opinions_reasonRealPerson;
+    case 'Harmful or dangerous content': // i18n-ignore: stored reason
+      return l.opinions_reasonHarmful;
+    case 'Explicit sexual content': // i18n-ignore: stored reason
+      return l.opinions_reasonExplicit;
+    case 'Hate speech or discrimination': // i18n-ignore: stored reason
+      return l.opinions_reasonHate;
+    case 'Spam': // i18n-ignore: stored reason
+      return l.opinions_reasonSpam;
+    case 'Other': // i18n-ignore: stored reason
+      return l.opinions_reasonOther;
+  }
+  return reason;
+}
 
 /// Opens Support (W7a's screen and route; with support_resources_v2 off,
 /// today's Safety resources screen) and counts the tap. Nothing else about

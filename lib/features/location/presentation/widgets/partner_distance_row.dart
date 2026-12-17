@@ -52,8 +52,8 @@ class PartnerDistanceRow extends ConsumerWidget {
       if (sharing) return const SizedBox.shrink();
 
       return InfoRowWidget(
-        title: 'Share how far apart you are',
-        subtitle: 'Shows distance, never a location',
+        title: AppLocalizations.of(context)!.location_shareDistance,
+        subtitle: AppLocalizations.of(context)!.location_shareDistanceSub,
         iconColor: colorScheme.onSurfaceVariant.withOpacity(.4),
         icon: Icons.near_me_outlined,
         subTitleMaxLines: 1,
@@ -71,11 +71,11 @@ class PartnerDistanceRow extends ConsumerWidget {
       );
     }
 
-    final copy = distanceCopy(distance, partnerName: partnerName);
+    final copy = distanceCopy(AppLocalizations.of(context)!, distance, partnerName: partnerName);
 
     return InfoRowWidget(
       title: copy.headline,
-      subtitle: copy.detail ?? 'Together',
+      subtitle: copy.detail ?? AppLocalizations.of(context)!.location_together,
       iconColor: colorScheme.onSurfaceVariant.withOpacity(.4),
       icon: _iconFor(distance),
       subTitleMaxLines: 1,

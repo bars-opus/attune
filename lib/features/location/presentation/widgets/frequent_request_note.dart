@@ -9,6 +9,7 @@ import 'package:attune/features/location/presentation/providers/location_safety_
 import 'package:attune/features/location/presentation/widgets/location_first_use_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The private frequent-request note in the chat (send location phase 3):
 /// "Being asked often where you are? You never have to share." with a link
@@ -142,7 +143,7 @@ class _NoteCard extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: Spacing.sm),
                       child: Text(
-                        frequentRequestNoteText,
+                        frequentRequestNoteText(AppLocalizations.of(context)!),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: scheme.onSurface,
                         ),
@@ -156,7 +157,7 @@ class _NoteCard extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                       ),
                       onPressed: onSupport,
-                      child: const Text('See support options'),
+                      child: Text(AppLocalizations.of(context)!.location_seeSupport),
                     ),
                   ],
                 ),
@@ -164,7 +165,7 @@ class _NoteCard extends StatelessWidget {
               CircleIconButton(
                 icon: Icons.close,
                 size: 44,
-                tooltip: 'Dismiss this note',
+                tooltip: AppLocalizations.of(context)!.location_dismissNote,
                 onPressed: onHide,
               ),
             ],

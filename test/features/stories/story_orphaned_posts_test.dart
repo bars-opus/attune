@@ -1,6 +1,7 @@
 // 03 M6: a story queued for a relationship that is no longer the one shown
 // (ended, archived) can never post. It used to sit on the phone with no
 // surface anywhere; it now gets one grouped notice with Discard.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/auth/providers/auth_provider.dart';
@@ -160,7 +161,7 @@ void main() {
           storyOutboxStoreProvider.overrideWithValue(store),
           storyGatewayProvider.overrideWithValue(HangingStoryGateway()),
         ],
-        child: const MaterialApp(
+        child: const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: Align(
               alignment: Alignment.topLeft,

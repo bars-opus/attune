@@ -1,6 +1,7 @@
 // Spec §3.5 / checklist 5.6: every control on the couple map's surfaces
 // meets the platform guidelines, in light and dark (ThemeData.light/dark —
 // the harness's themes, not the app's).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/couple_map/data/story_place_resolver.dart';
 import 'package:attune/features/couple_map/domain/story_place.dart';
@@ -156,7 +157,7 @@ void main() {
             ),
             storyPlaceResolverProvider.overrideWithValue(resolver),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               backgroundColor: Colors.black,
               body: Center(
@@ -197,7 +198,7 @@ void main() {
           ),
           storyReadGatewayProvider.overrideWithValue(FakeStoryReadGateway()),
         ],
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: StoryReelScreen.forPlaces(relationshipId: 'r1', items: [item]),
         ),
       ),
@@ -231,7 +232,7 @@ void main() {
           ),
           storyReadGatewayProvider.overrideWithValue(FakeStoryReadGateway()),
         ],
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: StoryReelScreen.forPlaces(relationshipId: 'r1', items: [item]),
         ),
       ),

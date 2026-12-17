@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/buttons/app_text_button.dart';
 import 'package:attune/features/location/domain/location_request.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A location request in the chat (send location phase 3). The one asked:
 /// "Kofi would like to know where you are" with Share my location, which
@@ -33,6 +34,7 @@ class LocationRequestMessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final colour = foregroundColor ?? Theme.of(context).colorScheme.onSurface;
     final title = locationRequestCardText(
+      AppLocalizations.of(context)!,
       isMine: isMine,
       partnerName: partnerName,
     );
@@ -66,7 +68,7 @@ class LocationRequestMessageBubble extends StatelessWidget {
         ),
         if (!isMine && share != null)
           AppTextButton(
-            text: 'Share my location',
+            text: AppLocalizations.of(context)!.location_shareMine,
             alignment: Alignment.centerLeft,
             minimumSize: const Size(44, 44),
             textColor: colour,

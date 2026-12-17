@@ -1,6 +1,7 @@
 // R6 and the reel's chrome: whose story and when (06 #8), Seen for the
 // poster (spec §5.2), the bars (06 #10), screen-reader pause (02 #18),
 // gestures (05 #7, 02 #27) and where the reel opens (owner ruling 3).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/date_formatter.dart';
@@ -19,6 +20,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/reel_test_kit.dart';
+import 'dart:ui' show Locale;
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +34,7 @@ void main() {
     test('the 24-hour reel says how long ago', () {
       expect(
         storyPostedLabel(
-          now.subtract(const Duration(seconds: 20)),
+          _l10n, now.subtract(const Duration(seconds: 20)),
           now: now,
           clockTime: false,
         ),
@@ -37,7 +42,7 @@ void main() {
       );
       expect(
         storyPostedLabel(
-          now.subtract(const Duration(minutes: 12)),
+          _l10n, now.subtract(const Duration(minutes: 12)),
           now: now,
           clockTime: false,
         ),
@@ -45,7 +50,7 @@ void main() {
       );
       expect(
         storyPostedLabel(
-          now.subtract(const Duration(hours: 3, minutes: 5)),
+          _l10n, now.subtract(const Duration(hours: 3, minutes: 5)),
           now: now,
           clockTime: false,
         ),
@@ -56,7 +61,7 @@ void main() {
     test('calendar and map stories show the clock time', () {
       final posted = DateTime.utc(2026, 10, 20, 9, 5);
       expect(
-        storyPostedLabel(posted, now: now, clockTime: true),
+        storyPostedLabel(_l10n, posted, now: now, clockTime: true),
         MyDateFormat.toTime(posted.toLocal()),
       );
     });
@@ -64,7 +69,7 @@ void main() {
       final posted = DateTime.utc(2026, 4, 12, 9, 5);
       final local = posted.toLocal();
       expect(
-        storyPostedLabel(posted, now: now, clockTime: true, withDate: true),
+        storyPostedLabel(_l10n, posted, now: now, clockTime: true, withDate: true),
         MyDateFormat.join([
           MyDateFormat.toDateShort(local),
           MyDateFormat.toTime(local),
@@ -72,7 +77,7 @@ void main() {
       );
       expect(
         storyPostedSpokenLabel(
-          posted,
+          _l10n, posted,
           now: now,
           clockTime: true,
           withDate: true,
@@ -481,7 +486,7 @@ void main() {
             currentUserProvider.overrideWithValue(kitUser),
             storyReadGatewayProvider.overrideWithValue(gateway),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(body: MessageBubble(message: message)),
           ),
         ),
@@ -648,7 +653,7 @@ void main() {
     test('spoken posted labels', () {
       final now = DateTime.utc(2026, 10, 23, 12);
       String spoken(Duration ago) =>
-          storyPostedSpokenLabel(now.subtract(ago), now: now, clockTime: false);
+          storyPostedSpokenLabel(_l10n, now.subtract(ago), now: now, clockTime: false);
       expect(spoken(const Duration(seconds: 5)), 'just now');
       expect(spoken(const Duration(minutes: 1)), '1 minute ago');
       expect(spoken(const Duration(minutes: 12)), '12 minutes ago');
@@ -656,7 +661,7 @@ void main() {
       expect(spoken(const Duration(hours: 3)), '3 hours ago');
       final posted = DateTime.utc(2026, 10, 20, 9, 5);
       expect(
-        storyPostedSpokenLabel(posted, now: now, clockTime: true),
+        storyPostedSpokenLabel(_l10n, posted, now: now, clockTime: true),
         'posted at ${MyDateFormat.toTime(posted.toLocal())}',
       );
     });

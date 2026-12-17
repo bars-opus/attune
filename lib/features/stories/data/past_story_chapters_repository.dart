@@ -6,6 +6,7 @@
 /// never thumbnails.
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/stories/data/story_repository.dart';
@@ -206,9 +207,9 @@ Future<int> deleteAllMyPastStories(
 }
 
 /// "A space that ended on 12 Sep 2026", "A paused space", "A space that closed".
-String pastStoryChapterTitle(PastStoryChapter chapter) {
-  if (chapter.paused) return 'A paused space';
+String pastStoryChapterTitle(AppLocalizations l, PastStoryChapter chapter) {
+  if (chapter.paused) return l.stories_chapterPaused;
   final ended = chapter.endedAt;
-  if (ended == null) return 'A space that closed';
-  return 'A space that ended on ${MyDateFormat.toDate(ended)}';
+  if (ended == null) return l.stories_chapterClosed;
+  return l.stories_chapterEnded(MyDateFormat.toDate(ended));
 }

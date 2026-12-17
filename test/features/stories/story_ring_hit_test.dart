@@ -7,6 +7,7 @@
 // 28; badge centre (59, 59), drawn 20 dp, slop 14 dp; the badge's 48 dp
 // target spans 35..83 on both axes. Literals on purpose: this file compiles
 // and fails against the old layout.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/stories/presentation/widgets/story_ring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -19,7 +20,7 @@ Future<List<String>> _pumpMine(
 }) async {
   final taps = <String>[];
   await tester.pumpWidget(
-    MaterialApp(
+    MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       home: Directionality(
         textDirection: direction,
         child: Scaffold(

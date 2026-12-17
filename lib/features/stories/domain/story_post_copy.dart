@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/stories/data/story_outbox_record.dart';
 import 'package:attune/features/stories/data/story_repository.dart';
 import 'package:attune/features/stories/domain/captured_media.dart';
@@ -5,111 +6,98 @@ import 'package:attune/features/stories/domain/captured_media.dart';
 /// Why a take could not be shared (01 #20): one plain sentence per
 /// preparer rejection code (chat_video_preparer.dart / capture_image_
 /// preparer.dart / the pipeline), never the code itself.
-String storyPrepareFailureMessage(String code, CapturedMediaType type) {
-  final noun = type == CapturedMediaType.image ? 'photo' : 'video';
+String storyPrepareFailureMessage(
+  AppLocalizations l,
+  String code,
+  CapturedMediaType type,
+) {
+  final kind = _kind(type);
   return switch (code) {
-    'media_too_long' => 'That video is longer than a minute.',
-    'media_too_short' => 'That video is too short. Hold a little longer.',
+    'media_too_long' => l.stories_prepTooLong,
+    'media_too_short' => l.stories_prepTooShort,
     'media_too_large' ||
     'media_dimensions_excessive' ||
-    'media_compress_failed' => "That $noun couldn't be prepared. Try again.",
-    'media_missing' || 'media_empty' => "That $noun wasn't saved. Try again.",
+    'media_compress_failed' => l.stories_prepCouldntPrepare(kind),
+    'media_missing' || 'media_empty' => l.stories_prepNotSavedTry(kind),
     'media_decode_failed' ||
-    'media_type_unsupported' => "That $noun couldn't be read. Try again.",
+    'media_type_unsupported' => l.stories_prepCouldntRead(kind),
     'thumbnail_failed' ||
-    'thumbnail_frame_failed' => "That $noun couldn't be prepared. Try again.",
-    'not_saved' => "That $noun couldn't be saved. Try again.",
-    'place_dropped' =>
-      "Shared without a place. We couldn't find where you are in time.",
-    'signed_out' => 'Sign in again to share a story.',
-    _ => 'That could not be posted.',
+    'thumbnail_frame_failed' => l.stories_prepCouldntPrepare(kind),
+    'not_saved' => l.stories_prepCouldntSave(kind),
+    'place_dropped' => l.stories_placeDropped,
+    'signed_out' => l.stories_signInToShare,
+    _ => l.stories_couldNotPost,
   };
 }
 
+/// "photo" or "video": the word the sentences pick their wording by.
+String _kind(CapturedMediaType type) =>
+    type == CapturedMediaType.image ? 'photo' : 'video';
+
 /// A transient prepare failure while the take is still on the review: the
 /// take was kept, so the person can tap Share again (batch-7 review I3).
-String storyPrepareRetryMessage(CapturedMediaType type) {
-  final noun = type == CapturedMediaType.image ? 'photo' : 'video';
-  return "Couldn't prepare that $noun. Tap Share to try again.";
-}
+String storyPrepareRetryMessage(AppLocalizations l, CapturedMediaType type) =>
+    l.stories_retryPrepare(_kind(type));
 
 /// The rings-row line for a take whose camera had gone when it failed
 /// (Task 16's notice). `place_dropped` is the one notice for a story that
 /// WAS shared; an unexpected code never reaches the person as a code or a
 /// vague "that could not be posted".
-String storyPostNoticeMessage(String code, CapturedMediaType type) {
-  final noun = type == CapturedMediaType.image ? 'photo' : 'video';
-  if (code == 'place_dropped') {
-    return "Your story was shared without a place. We couldn't find where "
-        'you are in time.';
-  }
+String storyPostNoticeMessage(
+  AppLocalizations l,
+  String code,
+  CapturedMediaType type,
+) {
+  final kind = _kind(type);
   // Every notice but place_dropped is raised after the pipeline deleted the
   // take, so nothing is left to "try again" (final review #3): the reason,
   // then what the person can do now. The on-camera snackbars keep "Try
   // again", which there means retake.
-  final (reason, tail) = switch (code) {
-    'media_too_long' => (
-      'That video is longer than a minute.',
-      'Take a shorter one to share it.',
-    ),
-    'media_too_short' => (
-      'That video was too short.',
-      'Hold a little longer next time.',
-    ),
+  return switch (code) {
+    'place_dropped' => l.stories_noticePlaceDropped,
+    'media_too_long' => l.stories_noticeTooLong,
+    'media_too_short' => l.stories_noticeTooShort,
     'media_too_large' ||
     'media_dimensions_excessive' ||
     'media_compress_failed' ||
     'thumbnail_failed' ||
-    'thumbnail_frame_failed' => ("That $noun couldn't be prepared.", _retake),
-    'media_missing' || 'media_empty' => ("That $noun wasn't saved.", _retake),
+    'thumbnail_frame_failed' => l.stories_noticePrepared(kind),
+    'media_missing' || 'media_empty' => l.stories_noticeNotSaved(kind),
     'media_decode_failed' ||
-    'media_type_unsupported' => ("That $noun couldn't be read.", _retake),
-    'not_saved' => ("That $noun couldn't be saved.", _retake),
-    _ => ('Something went wrong preparing that $noun.', _retake),
+    'media_type_unsupported' => l.stories_noticeUnreadable(kind),
+    'not_saved' => l.stories_noticeNotSavedAfter(kind),
+    _ => l.stories_noticeOther(kind),
   };
-  return "Your story wasn't shared. $reason $tail";
 }
-
-const String _retake = 'Take it again to share it.';
 
 /// What a dead outbox record says, and whether Retry can help (01 #20).
 ({String message, bool canRetry}) storyOutboxFailureCopy(
+  AppLocalizations l,
   String? code,
   CapturedMediaType type,
 ) {
-  final noun = type == CapturedMediaType.image ? 'photo' : 'video';
+  final kind = _kind(type);
   return switch (code) {
     StoryErrorCodes.mediaMissing => (
-      message: 'This $noun is no longer on this phone.',
+      message: l.stories_outMissing(kind),
       canRetry: false,
     ),
     StoryErrorCodes.mediaTooLarge => (
-      message: 'This $noun is too large to post.',
+      message: l.stories_outTooLarge(kind),
       canRetry: false,
     ),
     StoryErrorCodes.mediaTypeRejected => (
-      message: "This $noun can't be posted.",
+      message: l.stories_outRejected(kind),
       canRetry: false,
     ),
-    'FORBIDDEN' => (
-      message: "You can't post to this story any more.",
-      canRetry: false,
-    ),
-    'INVALID_INPUT' => (
-      message: "This $noun couldn't be posted.",
-      canRetry: false,
-    ),
+    'FORBIDDEN' => (message: l.stories_outForbidden, canRetry: false),
+    'INVALID_INPUT' => (message: l.stories_outInvalid(kind), canRetry: false),
     StoryErrorCodes.mediaLinkTooSlow => (
-      message:
-          'Your connection was too slow to post this $noun. Try again on '
-          'Wi-Fi.',
+      message: l.stories_outSlow(kind),
       canRetry: true,
     ),
-    'UNAUTHORIZED' => (
-      message: 'Sign in again to post your story.',
-      canRetry: true,
-    ),
-    _ => (message: 'Your story could not be posted.', canRetry: true),
+    'UNAUTHORIZED' => (message: l.stories_outSignIn, canRetry: true),
+    _ => (message: l.stories_outDefault, canRetry: true),
   };
 }
 
@@ -133,10 +121,9 @@ bool storyFinalizingMayBeStuck(StoryOutboxRecord record) {
 }
 
 /// The pending line under the ring.
-String storyPendingStatus(StoryOutboxRecord record) {
+String storyPendingStatus(AppLocalizations l, StoryOutboxRecord record) {
   if (storyFinalizingMayBeStuck(record)) {
-    return 'Still trying to post your story. It may already have posted, so '
-        'check your story.';
+    return l.stories_pendingStuck;
   }
   final code = record.lastErrorCode;
   final waiting =
@@ -147,6 +134,6 @@ String storyPendingStatus(StoryOutboxRecord record) {
         _ => false,
       };
   return waiting
-      ? "Waiting for a connection. Your story will post when you're back online."
-      : 'Posting your story…';
+      ? l.stories_pendingWaiting
+      : l.stories_posting;
 }

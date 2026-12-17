@@ -28,6 +28,7 @@ import 'package:attune/features/stories/presentation/providers/story_providers.d
     show storyReadGatewayProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The couple map (spec §3), shown full screen by CoupleMapScreen.
 /// Watching coupleMapPresenceProvider is what samples on open (only while
@@ -360,7 +361,8 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
     final access =
         ref.watch(locationAccessProvider).valueOrNull ?? LocationAccess.granted;
     final people = ref.watch(coupleMapPeopleProvider(rel)).valueOrNull;
-    final partnerName = people?.partnerName ?? 'your partner';
+    final partnerName =
+        people?.partnerName ?? AppLocalizations.of(context)!.location_yourPartnerLower;
     final distance = ref.watch(partnerDistanceWithReunionProvider(rel));
     final now = DateTime.now();
     final state = presence?.state;
@@ -404,6 +406,7 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
     } else if (distance != null) {
       bottom = DistanceCard(
         copy: distanceCardCopy(
+          AppLocalizations.of(context)!,
           distance,
           partnerName: partnerName,
           myUtcOffsetMinutes: now.timeZoneOffset.inMinutes,
@@ -425,8 +428,9 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
       // Unread state: a neutral word, never "Off".
       label:
           state == null
-              ? 'Sharing'
+              ? AppLocalizations.of(context)!.coupleMap_sharing
               : sharingChipLabel(
+                AppLocalizations.of(context)!,
                 state,
                 access: access,
                 partnerName: partnerName,
@@ -443,7 +447,7 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
             ? null
             : GlassIconButton(
               icon: Icons.adaptive.arrow_back,
-              tooltip: 'Back',
+              tooltip: AppLocalizations.of(context)!.coupleMap_back,
               onPressed: onBack,
             );
     final topLeft = Row(
@@ -534,8 +538,8 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
                         : Icons.map_outlined,
                 tooltip:
                     _style == CoupleMapStyle.standard
-                        ? 'Satellite view'
-                        : 'Map view',
+                        ? AppLocalizations.of(context)!.coupleMap_satellite
+                        : AppLocalizations.of(context)!.coupleMap_mapView,
                 onPressed: () => _toggleStyle(dark),
               ),
               const SizedBox(height: CoupleMapConfig.glassGap),
@@ -548,9 +552,9 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
                     StoryFilter.partner => Icons.person_pin_circle_outlined,
                   },
                   tooltip: switch (_filter) {
-                    StoryFilter.both => 'Stories: both of you',
-                    StoryFilter.mine => 'Stories: mine',
-                    StoryFilter.partner => "Stories: $partnerName's",
+                    StoryFilter.both => AppLocalizations.of(context)!.coupleMap_storiesBoth,
+                    StoryFilter.mine => AppLocalizations.of(context)!.coupleMap_storiesMine,
+                    StoryFilter.partner => AppLocalizations.of(context)!.coupleMap_storiesPartner(partnerName),
                   },
                   onPressed: _cycleFilter,
                 ),
@@ -558,27 +562,27 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
               ],
               GlassIconButton(
                 icon: Icons.center_focus_strong_outlined,
-                tooltip: 'Recentre on us',
+                tooltip: AppLocalizations.of(context)!.coupleMap_recentre,
                 onPressed: _fit,
               ),
               const SizedBox(height: CoupleMapConfig.glassGap),
               GlassIconButton(
                 icon: Icons.list_alt_rounded,
-                tooltip: 'List',
+                tooltip: AppLocalizations.of(context)!.coupleMap_list,
                 onPressed:
                     () => showCoupleMapListSheet(context, relationshipId: rel),
               ),
               const SizedBox(height: CoupleMapConfig.glassGroupGap),
               GlassIconButton(
                 icon: Icons.add,
-                tooltip: 'Zoom in',
+                tooltip: AppLocalizations.of(context)!.coupleMap_zoomIn,
                 onPressed:
                     () => _controller?.zoomBy(1, animate: !_reduceMotion),
               ),
               const SizedBox(height: CoupleMapConfig.glassGap),
               GlassIconButton(
                 icon: Icons.remove,
-                tooltip: 'Zoom out',
+                tooltip: AppLocalizations.of(context)!.coupleMap_zoomOut,
                 onPressed:
                     () => _controller?.zoomBy(-1, animate: !_reduceMotion),
               ),
@@ -605,7 +609,7 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
                       const SizedBox(width: Spacing.md),
                       Expanded(
                         child: Text(
-                          'Stories you pin from the camera appear here',
+                          AppLocalizations.of(context)!.coupleMap_pinHint,
                           style: theme.textTheme.bodyMedium,
                         ),
                       ),

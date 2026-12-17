@@ -4,6 +4,7 @@ import 'package:attune/features/couple_map/presentation/providers/couple_map_pro
 import 'package:attune/features/couple_map/presentation/widgets/glass_surface.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class _MiniAvatar extends StatelessWidget {
   const _MiniAvatar({this.url, required this.initials});
@@ -129,7 +130,7 @@ class NoticeCard extends StatelessWidget {
           ),
           const SizedBox(width: Spacing.md),
           Expanded(
-            child: Text(noticeText(notice), style: theme.textTheme.bodyMedium),
+            child: Text(noticeText(AppLocalizations.of(context)!, notice), style: theme.textTheme.bodyMedium),
           ),
           if (onTap != null)
             Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
@@ -174,7 +175,7 @@ class RetryCard extends StatelessWidget {
                 const SizedBox(width: Spacing.md),
                 Expanded(
                   child: Text(
-                    "Couldn't load your map. Try again.",
+                    AppLocalizations.of(context)!.coupleMap_loadFailed,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
@@ -201,7 +202,7 @@ class LoadingCard extends StatelessWidget {
         ),
         const SizedBox(width: Spacing.md),
         Text(
-          'Loading your map…',
+          AppLocalizations.of(context)!.coupleMap_loading,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],

@@ -76,6 +76,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:uuid/uuid.dart';
 import 'package:video_player/video_player.dart';
 import 'package:attune/app/text_scale_policy.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A photo holds for exactly this long (spec §5.2). Not derived from
 /// anything server-side — there is no `duration_ms` for an image
@@ -832,9 +833,9 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
     ScaffoldMessenger.of(context)
       ..removeCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'That story is no longer available. Your reply is still here.',
+            AppLocalizations.of(context)!.stories_replyStillHere,
           ),
         ),
       );
@@ -914,7 +915,7 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
     // Fix round 1, F8: a live announcement on every item change.
     unawaited(
       SemanticsService.announce(
-        'Story ${index + 1} of ${items.length}',
+        AppLocalizations.of(context)!.stories_progressOf(index + 1, items.length),
         TextDirection.ltr,
       ),
     );
@@ -1175,7 +1176,9 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
     _setPaused(_PauseCause.accessibility, pausing);
     unawaited(
       SemanticsService.announce(
-        pausing ? 'Paused' : 'Playing',
+        pausing
+            ? AppLocalizations.of(context)!.stories_paused
+            : AppLocalizations.of(context)!.stories_playing,
         Directionality.of(context),
       ),
     );
@@ -1621,19 +1624,18 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
     final confirmed = await _showReelDialog<bool>(
       keepPausedAfter: (ok) => ok == true,
       (dialogContext) => AlertDialog(
-        title: const Text('Delete this story?'),
-        content: const Text(
-          'This removes it from the reel and the calendar permanently. '
-          'This cannot be undone.',
+        title: Text(AppLocalizations.of(context)!.stories_deleteStoryTitle),
+        content: Text(
+          AppLocalizations.of(context)!.stories_deleteStoryBody,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.stories_cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context)!.stories_delete),
           ),
         ],
       ),
@@ -1651,7 +1653,7 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
       if (mounted) {
         _releaseActionPause();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not delete this story.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.stories_deleteFailed)),
         );
       }
       return;
@@ -1710,16 +1712,16 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
     final confirmed = await _showReelDialog<bool>(
       keepPausedAfter: (ok) => ok == true,
       (dialogContext) => AlertDialog(
-        title: const Text('Remove from our map?'),
-        content: const Text('The story stays. Its place is removed for good.'),
+        title: Text(AppLocalizations.of(context)!.stories_removePlaceTitle),
+        content: Text(AppLocalizations.of(context)!.stories_removePlaceBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.stories_cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Remove'),
+            child: Text(AppLocalizations.of(context)!.stories_remove),
           ),
         ],
       ),
@@ -1734,7 +1736,7 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
       if (mounted) {
         _releaseActionPause();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't remove the place. Try again.")),
+          SnackBar(content: Text(AppLocalizations.of(context)!.stories_removePlaceFailed)),
         );
       }
       return;
@@ -1841,20 +1843,20 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
       _replyDraftId = null;
       _replyController.clear();
       _replyFocusNode.unfocus();
-      messenger.showSnackBar(const SnackBar(content: Text('Reply sent')));
+      messenger.showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.stories_replySent)));
     } else if (!_liveItems().any((i) => i.id == item.id)) {
       // Batch-5 review, Minor 2: its story went while the send was on its
       // way. Say so, as the deleted-while-typing path does; the text stays.
       messenger.showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'That story is no longer available. Your reply is still here.',
+            AppLocalizations.of(context)!.stories_replyStillHere,
           ),
         ),
       );
     } else {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not send your reply.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.stories_replyFailed)),
       );
     }
   }
@@ -1948,19 +1950,21 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
     // uses, since day mode can mix both partners' items.
     final isCurrentMine = perItemAuthor ? isAuthor : widget.isOwnReel;
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final authorLabel = isCurrentMine ? 'You' : (partnerName ?? 'Partner');
+    final authorLabel = isCurrentMine ? AppLocalizations.of(context)!.stories_you : (partnerName ?? AppLocalizations.of(context)!.stories_partner);
     final now = DateTime.now();
     final clockTime = occurredOn != null || _placesMode;
     // A map cluster mixes days, and a quoted story can be from any day:
     // those reels name the date too (final review #9).
     final withDate = _placesMode || widget.initialStoryItemId != null;
     final postedLabel = storyPostedLabel(
+      AppLocalizations.of(context)!,
       currentItem.createdAt,
       now: now,
       clockTime: clockTime,
       withDate: withDate,
     );
     final postedSpokenLabel = storyPostedSpokenLabel(
+      AppLocalizations.of(context)!,
       currentItem.createdAt,
       now: now,
       clockTime: clockTime,
@@ -1977,7 +1981,7 @@ class _StoryReelScreenState extends ConsumerState<StoryReelScreen> {
             !_placesMode &&
             isCurrentMine &&
             currentItem.hasBeenViewed
-        ? (partnerName ?? 'Partner')
+        ? (partnerName ?? AppLocalizations.of(context)!.stories_partner)
         : null;
     // Owner ruling 3: a partner's story I already watched shows faded in
     // the bars. A partner's view of MY story never fades it.
@@ -2248,7 +2252,7 @@ class _ReelBody extends StatelessWidget {
                               Icons.wrong_location_outlined,
                               color: Colors.white,
                             ),
-                            tooltip: 'Remove from map',
+                            tooltip: AppLocalizations.of(context)!.stories_removeFromMap,
                             onPressed: deleting ? null : onRemovePlace,
                           ),
                         if (onDelete != null)
@@ -2265,7 +2269,7 @@ class _ReelBody extends StatelessWidget {
                             ),
                             // Its own semantics node: the tooltip is its
                             // label.
-                            tooltip: 'Delete this story',
+                            tooltip: AppLocalizations.of(context)!.stories_deleteStory,
                             onPressed: deleting ? null : onDelete,
                           ),
                         IconButton(
@@ -2278,7 +2282,7 @@ class _ReelBody extends StatelessWidget {
                             Icons.close_rounded,
                             color: Colors.white,
                           ),
-                          tooltip: 'Close story',
+                          tooltip: AppLocalizations.of(context)!.stories_closeStory,
                           onPressed: onDismiss,
                         ),
                       ],
@@ -2364,8 +2368,8 @@ class _ReplyComposer extends StatelessWidget {
                 minLines: 1,
                 textInputAction: TextInputAction.send,
                 onSubmitted: sending ? null : (_) => onSend(),
-                decoration: const InputDecoration(
-                  hintText: 'Reply to story...',
+                decoration: InputDecoration(
+                  hintText: AppLocalizations.of(context)!.stories_replyHint,
                   hintStyle: TextStyle(color: Colors.white70),
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(
@@ -2378,7 +2382,7 @@ class _ReplyComposer extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Semantics(
-            label: 'Send reply',
+            label: AppLocalizations.of(context)!.stories_sendReply,
             button: true,
             child: IconButton(
               key: const ValueKey('story-reel-reply-send'),
@@ -2518,23 +2522,19 @@ class _GestureLayerState extends State<_GestureLayer> {
           // for a screen-reader user; only the close button and the
           // "Story N of M" label on the progress bars were exposed.
           container: true,
-          label: 'Story viewer',
+          label: AppLocalizations.of(context)!.stories_viewer,
           // Batch-5 review, Nit 4: on iPhone, VoiceOver's double-tap and
           // hold is a real touch hold (pause only while held); the toggle
           // is the Actions rotor's "Pause story".
           hint: defaultTargetPlatform == TargetPlatform.iOS
-              ? 'Swipe up or right for the next story, swipe down or left '
-                    'for the previous one. To pause or play, use the Pause '
-                    'story action.'
-              : 'Swipe up or right for the next story, swipe down or left '
-                    'for the previous one. Double-tap and hold to pause or '
-                    'play.',
+              ? AppLocalizations.of(context)!.stories_viewerHintIos
+              : AppLocalizations.of(context)!.stories_viewerHintOther,
           onIncrease: widget.onTapRight,
           onDecrease: widget.onTapLeft,
           onLongPress: widget.onTogglePause,
           customSemanticsActions: {
             CustomSemanticsAction(
-              label: widget.accessibilityPaused ? 'Play story' : 'Pause story',
+              label: widget.accessibilityPaused ? AppLocalizations.of(context)!.stories_playStory : AppLocalizations.of(context)!.stories_pauseStory,
             ): widget.onTogglePause,
           },
           onDismiss: widget.onDismiss,
@@ -2658,7 +2658,7 @@ class _ItemFailed extends StatelessWidget {
           ),
           const SizedBox(height: Spacing.sm),
           Text(
-            "Couldn't load this story.",
+            AppLocalizations.of(context)!.stories_loadStoryFailed,
             textAlign: TextAlign.center,
             style: textTheme.bodyLarge?.copyWith(color: Colors.white),
           ),
@@ -2670,14 +2670,14 @@ class _ItemFailed extends StatelessWidget {
                 key: const ValueKey('story-reel-retry'),
                 style: buttonStyle,
                 onPressed: onRetry,
-                child: const Text('Retry'),
+                child: Text(AppLocalizations.of(context)!.stories_retry),
               ),
               const SizedBox(width: Spacing.sm),
               TextButton(
                 key: const ValueKey('story-reel-next'),
                 style: buttonStyle,
                 onPressed: onNext,
-                child: const Text('Next'),
+                child: Text(AppLocalizations.of(context)!.stories_next),
               ),
             ],
           ),
@@ -2705,9 +2705,9 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        const Center(
+        Center(
           child: Text(
-            'No stories to show.',
+            AppLocalizations.of(context)!.stories_noneToShow,
             style: TextStyle(color: Colors.white70),
           ),
         ),
@@ -2717,7 +2717,7 @@ class _EmptyState extends StatelessWidget {
           child: SafeArea(
             child: IconButton(
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              tooltip: 'Close story',
+              tooltip: AppLocalizations.of(context)!.stories_closeStory,
               icon: const Icon(Icons.close_rounded, color: Colors.white),
               onPressed: onClose,
             ),
@@ -2742,8 +2742,8 @@ class _ErrorState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                "Couldn't load this story.",
+              Text(
+                AppLocalizations.of(context)!.stories_loadStoryFailed,
                 style: TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: Spacing.md),
@@ -2751,7 +2751,7 @@ class _ErrorState extends StatelessWidget {
                 key: const ValueKey('story-reel-error-retry'),
                 style: TextButton.styleFrom(foregroundColor: Colors.white),
                 onPressed: onRetry,
-                child: const Text('Try again'),
+                child: Text(AppLocalizations.of(context)!.stories_tryAgain),
               ),
             ],
           ),
@@ -2762,7 +2762,7 @@ class _ErrorState extends StatelessWidget {
           child: SafeArea(
             child: IconButton(
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              tooltip: 'Close story',
+              tooltip: AppLocalizations.of(context)!.stories_closeStory,
               icon: const Icon(Icons.close_rounded, color: Colors.white),
               onPressed: onClose,
             ),

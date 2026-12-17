@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Under a calendar month whose story counts could not be read (04 #5):
 /// the date cells then have no story avatars, which looked like a month
@@ -43,7 +44,7 @@ class StoryMonthLoadErrorRow extends ConsumerWidget {
             const SizedBox(width: Spacing.xs),
             Expanded(
               child: Text(
-                "Couldn't load this month's stories.",
+                AppLocalizations.of(context)!.timeline_monthStoriesFailed,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -53,7 +54,7 @@ class StoryMonthLoadErrorRow extends ConsumerWidget {
             // shows it landed and cannot fire twice (M-4).
             if (counts.isLoading)
               Semantics(
-                label: "Loading this month's stories",
+                label: AppLocalizations.of(context)!.timeline_loadingMonthStories,
                 child: const SizedBox.square(
                   dimension: 48,
                   child: Center(
@@ -68,7 +69,7 @@ class StoryMonthLoadErrorRow extends ConsumerWidget {
               TextButton(
                 onPressed: () => ref.invalidate(storyDayCountsProvider(key)),
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                child: const Text('Retry'),
+                child: Text(AppLocalizations.of(context)!.timeline_retry),
               ),
           ],
         ),

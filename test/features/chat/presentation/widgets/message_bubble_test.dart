@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/motion/shimmer.dart';
 import 'package:attune/features/chat/domain/services/chat_poster_prewarmer.dart';
 import 'package:attune/app/routing/app_router.dart';
@@ -89,7 +90,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: Column(
               children: [
@@ -133,7 +134,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: reply, parentIsMine: false),
           ),
@@ -183,7 +184,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           theme: darkTheme,
           home: Scaffold(
             body: MessageBubble(message: reply, parentIsMine: false),
@@ -217,7 +218,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: message, isStarred: true),
           ),
@@ -242,7 +243,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: message, isStarred: false),
           ),
@@ -268,7 +269,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(home: Scaffold(body: MessageBubble(message: edited))),
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: MessageBubble(message: edited))),
       ),
     );
 
@@ -292,7 +293,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: edited,
@@ -322,7 +323,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -359,7 +360,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: message, currentUserId: 'u1'),
           ),
@@ -419,7 +420,7 @@ void main() {
       Rect? flightSource;
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -481,7 +482,7 @@ void main() {
       late StateSetter setOuter;
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: StatefulBuilder(
               builder: (context, setState) {
@@ -539,7 +540,7 @@ void main() {
       }, currentUserId: 'u1');
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: deleted,
@@ -570,7 +571,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -630,7 +631,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: message, currentUserId: 'u1'),
           ),
@@ -660,7 +661,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: message, currentUserId: 'u1'),
           ),
@@ -694,7 +695,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           theme: ThemeData(colorScheme: scheme),
           home: Scaffold(
             body: MessageBubble(
@@ -779,7 +780,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -840,7 +841,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(body: MessageBubble(message: optimistic)),
           ),
         ),
@@ -869,7 +870,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(body: MessageBubble(message: canonical)),
           ),
         ),
@@ -895,7 +896,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: Column(
                 children: [
@@ -973,7 +974,7 @@ void main() {
 
     await tester.pumpWidget(
       withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(message: message, currentUserId: 'u1'),
           ),
@@ -1012,7 +1013,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -1052,7 +1053,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: MessageBubble(
                 message: message,
@@ -1095,7 +1096,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            child: MaterialApp(
+            child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: MessageBubble(
                   message: message,
@@ -1135,7 +1136,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -1217,7 +1218,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router),
         ),
       );
 
@@ -1261,7 +1262,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: MessageBubble(
                 message: message,
@@ -1298,7 +1299,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,
@@ -1351,7 +1352,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: MessageBubble(
                 message: message,
@@ -1396,7 +1397,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: MessageBubble(
                 message: message,
@@ -1445,7 +1446,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [chatRepositoryProvider.overrideWithValue(repo)],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: MessageBubble(
                 message: message,
@@ -1505,7 +1506,7 @@ void main() {
               ),
             ],
             child: withScreenUtil(
-              MaterialApp(
+              MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 home: Scaffold(body: MessageBubble(message: message)),
               ),
             ),
@@ -1532,7 +1533,7 @@ void main() {
 
         await tester.pumpWidget(
           withScreenUtil(
-            MaterialApp(
+            MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(body: MessageBubble(message: message)),
             ),
           ),

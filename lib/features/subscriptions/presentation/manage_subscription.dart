@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -22,8 +23,10 @@ final manageSubscriptionOpenerProvider = Provider<Future<bool> Function(Uri)>(
 );
 
 /// "Manage in the App Store" / "Manage in Google Play", by where it was bought.
-String manageLabel(MyPlan mine) =>
-    mine.isPlayStore ? 'Manage in Google Play' : 'Manage in the App Store';
+String manageLabel(AppLocalizations l, MyPlan mine) =>
+    mine.isPlayStore
+        ? l.subscriptions_manageGooglePlay
+        : l.subscriptions_manageAppStore;
 
 /// Attune can't cancel a store subscription; this opens the store's own
 /// page (RevenueCat's link for this account, else the store's general one).

@@ -17,6 +17,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 /// File (or directory prefix) -> the flags that gate every way to it.
 const _draftGates = <String, List<String>>{
@@ -31,6 +36,9 @@ const _draftGates = <String, List<String>>{
   ],
   // The victimisation list runs only with this flag (featureFlagEnabled).
   'supabase/functions/_shared/self_disclosure.ts': ['private_safety_check'],
+  // [DRAFT] lines moved into the language files (translation wave 8): the
+  // toolkit's self-soothing card. Gated by the same flag as its screen.
+  'lib/i10n/generated/': ['conflict_toolkit'],
 };
 
 /// ARB key prefix -> the flags that gate every screen showing that text.

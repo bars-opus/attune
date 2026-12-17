@@ -8,6 +8,9 @@ import 'package:attune/core/notifications/domain/entities/app_notification.dart'
 import 'package:attune/features/subscriptions/data/subscription_state.dart';
 import 'package:attune/features/subscriptions/presentation/manage_subscription.dart';
 import 'package:attune/features/subscriptions/presentation/paywall_copy.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 import 'package:attune/features/subscriptions/presentation/plan_screen.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/plan_note_card.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/trial_use_noter.dart';
@@ -17,6 +20,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'support/subscription_harness.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 const _d25 =
     'Your free month of Couples runs until Wednesday, January 20, 2027. '
@@ -120,7 +126,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text(paywallCouplesTitle), findsOneWidget);
+    expect(find.text(paywallCouplesTitle(_l10n)), findsOneWidget);
   });
 
   testWidgets('plan_row_subtitle_uses_note', (t) async {
@@ -200,7 +206,7 @@ void main() {
     expect(opened, hasLength(1));
     await t.tap(find.text('See Solo'));
     await t.pumpAndSettle();
-    expect(find.text(paywallSoloTitle), findsOneWidget);
+    expect(find.text(paywallSoloTitle(_l10n)), findsOneWidget);
   });
 
   testWidgets('flag_off_no_notes', (t) async {
@@ -238,7 +244,7 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
-    await t.pumpWidget(MaterialApp.router(routerConfig: router));
+    await t.pumpWidget(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router));
     await t.pumpAndSettle();
     buildNanoEmbryoNotificationConfig().onNotificationTap!(
       AppNotification(

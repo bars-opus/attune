@@ -12,6 +12,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../chat/domain/entities/message.dart';
@@ -109,7 +110,7 @@ class AttuneAssistBubble extends ConsumerWidget {
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                'Attune suggestion',
+                AppLocalizations.of(context)!.ai_attuneSuggestion,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: colorScheme.onSecondaryContainer,
                   fontWeight: FontWeight.w600,
@@ -130,7 +131,7 @@ class AttuneAssistBubble extends ConsumerWidget {
             ...payload.sources.map((source) => _SourceTile(source: source)),
             const SizedBox(height: 4),
             Text(
-              'Places by Mapbox',
+              AppLocalizations.of(context)!.ai_placesByMapbox,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: colorScheme.onSecondaryContainer.withValues(
                   alpha: 0.6,
@@ -248,7 +249,7 @@ class _AddToPlanningAffordance extends ConsumerWidget {
                   Icon(Icons.check_circle_outline, size: 16, color: color),
                   const SizedBox(width: 6),
                   Flexible(
-                    child: Text('Added to Planning',
+                    child: Text(AppLocalizations.of(context)!.ai_addedToPlanning,
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color)),
                   ),
                   Icon(Icons.chevron_right_rounded, size: 16, color: color),
@@ -311,8 +312,8 @@ class _AddButtonState extends ConsumerState<_AddButton> {
             : const Icon(Icons.add, size: 16),
         label: Text(
           widget.suggestedItem.kind == SuggestedPlanningItemKind.event
-              ? 'Add event to Planning'
-              : 'Add task to Planning',
+              ? AppLocalizations.of(context)!.ai_addEventToPlanning
+              : AppLocalizations.of(context)!.ai_addTaskToPlanning,
         ),
         style: OutlinedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 10),

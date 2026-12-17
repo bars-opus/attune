@@ -7,6 +7,11 @@ import 'package:attune/app/documentations/user_manual/data/hard_moment_docs.dart
 import 'package:attune/features/conflict_toolkit/data/toolkit_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 void main() {
   late BuildContext ctx;
@@ -62,7 +67,7 @@ void main() {
         .getFAQs(ctx)
         .firstWhere((f) => f.question == 'How might I use the repair phrases?')
         .answer;
-    for (final p in kRepairPhrases) {
+    for (final p in repairPhrases(_l10n)) {
       expect(repair, contains('"$p"'), reason: p);
     }
   });
@@ -81,6 +86,7 @@ void main() {
       text,
       contains(
         assembleApology(
+_l10n,
           did: 'forgot to pick you up from the station',
           cost: 'you waited in the cold for forty minutes and felt like an '
               'afterthought',
@@ -93,6 +99,7 @@ void main() {
       text,
       contains(
         assembleConversationStart(
+_l10n,
           observation: "weekend plans get made before we've talked",
           feeling: 'left out',
           need: 'fairness',

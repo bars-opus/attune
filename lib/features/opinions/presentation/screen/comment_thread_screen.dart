@@ -191,11 +191,10 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
         final text = error.toString();
         context.showInfoSnackbar(
           text.contains('not_editable')
-              ? 'That comment can no longer be edited — the 15-minute '
-                  'window has closed.'
+              ? AppLocalizations.of(context)!.opinions_commentEditClosed
               : text.contains('invalid_content')
-              ? 'A comment must be between 1 and 5000 characters.'
-              : 'Could not save that edit.',
+              ? AppLocalizations.of(context)!.opinions_commentLength
+              : AppLocalizations.of(context)!.opinions_editSaveFailed,
         );
       }
     } finally {
@@ -271,7 +270,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
   /// Returns true when the caller should stop.
   bool _blockedForGuest() {
     if (ref.read(currentUserIdProvider) != null) return false;
-    context.showErrorSnackbar('Sign in to perform this action');
+    context.showErrorSnackbar(AppLocalizations.of(context)!.opinions_signInNeeded);
     return true;
   }
 
@@ -302,9 +301,9 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.destructive,
-        title: 'Delete this comment?',
-        confirmText: 'Delete',
-        message: 'This cannot be undone.',
+        title: AppLocalizations.of(context)!.opinions_deleteCommentTitle,
+        confirmText: AppLocalizations.of(context)!.opinions_delete,
+        message: AppLocalizations.of(context)!.opinions_cannotUndo,
         onConfirm: () => completer.complete(true),
         onCancel: () => completer.complete(false),
       ),
@@ -352,7 +351,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
         }
       } else if (mounted) {
         print(e);
-        context.showErrorSnackbar('Failed to post comment: $e');
+        context.showErrorSnackbar(AppLocalizations.of(context)!.opinions_postCommentFailed(e.toString()));
       }
     }
   }
@@ -436,7 +435,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Opinion',
+                AppLocalizations.of(context)!.opinions_opinionWord,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -449,7 +448,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                     commentsAsync.valueOrNull?.length ??
                     widget.opinion.commentCount,
                 compact: true,
-                suffix: ' Comments',
+                suffix: AppLocalizations.of(context)!.opinions_commentsSuffix(commentsAsync.valueOrNull?.length ?? widget.opinion.commentCount),
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: colorScheme.onSurface.withOpacity(.4),
@@ -528,9 +527,9 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                           return Center(
                             child: EmptyStateWidget(
                               icon: Icons.comment,
-                              title: 'No comments yet',
+                              title: AppLocalizations.of(context)!.opinions_noComments,
                               subtitle:
-                                  'What do you think? Feel free to drop your opnion',
+                                  AppLocalizations.of(context)!.opinions_noCommentsSub,
                             ),
                           );
                         }
@@ -595,7 +594,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                                           text: TextSpan(
                                             children: [
                                               TextSpan(
-                                                text: 'Replying to',
+                                                text: AppLocalizations.of(context)!.opinions_replyingTo,
                                                 style: textTheme.bodySmall
                                                     ?.copyWith(
                                                       color:
@@ -648,7 +647,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                           focusNode: _commentFocusNode,
                           onSend: _postComment,
                           enabled: !_isSubmitting,
-                          hintText: 'Add a comment...',
+                          hintText: AppLocalizations.of(context)!.opinions_addComment,
                         ),
                       ],
                     ),
@@ -721,7 +720,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
               onTap: () => _revealMoreReplies(parentCommentId, totalReplies),
               behavior: HitTestBehavior.opaque,
               child: Text(
-                'See more',
+                AppLocalizations.of(context)!.opinions_seeMore,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: colorScheme.primary,
                   fontWeight: FontWeight.w600,
@@ -845,7 +844,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
               TextButton(
                 onPressed: _isSavingEdit ? null : _cancelEditingComment,
                 child: Text(
-                  'Cancel',
+                  AppLocalizations.of(context)!.opinions_cancel,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
@@ -855,7 +854,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                 onPressed:
                     _isSavingEdit ? null : () => _saveCommentEdit(comment),
                 child: Text(
-                  _isSavingEdit ? 'Saving…' : 'Save',
+                  _isSavingEdit ? AppLocalizations.of(context)!.opinions_saving : AppLocalizations.of(context)!.opinions_save,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -965,7 +964,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                       backgroundColor: colorScheme.primary,
                       foregroundColor: colorScheme.onPrimary,
                       icon: Icons.reply,
-                      label: 'Reply',
+                      label: AppLocalizations.of(context)!.opinions_reply,
                     ),
                   if (canEditComment)
                     SlidableAction(
@@ -973,7 +972,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                       backgroundColor: colorScheme.surfaceContainerHighest,
                       foregroundColor: colorScheme.onSurface,
                       icon: Icons.edit_outlined,
-                      label: 'Edit',
+                      label: AppLocalizations.of(context)!.opinions_edit,
                     ),
                 ],
               ),
@@ -993,7 +992,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
               backgroundColor: colorScheme.error,
               foregroundColor: colorScheme.onError,
               icon: Icons.flag_outlined,
-              label: 'Report',
+              label: AppLocalizations.of(context)!.opinions_report,
             ),
           if (isOwnComment)
             SlidableAction(
@@ -1009,7 +1008,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
               backgroundColor: colorScheme.error,
               foregroundColor: colorScheme.onError,
               icon: Icons.delete_outline,
-              label: 'Delete',
+              label: AppLocalizations.of(context)!.opinions_delete,
             ),
         ],
       ),
@@ -1068,7 +1067,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                         } catch (e) {
                           if (mounted) {
                             context.showErrorSnackbar(
-                              'Could not update your like.',
+                              AppLocalizations.of(context)!.opinions_likeFailed,
                             );
                           }
                         }
@@ -1086,7 +1085,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                                   : comment.content,
                             ),
                         child: Text(
-                          'Reply',
+                          AppLocalizations.of(context)!.opinions_reply,
                           style: textTheme.bodySmall?.copyWith(
                             color: colorScheme.primary,
                           ),
@@ -1140,23 +1139,23 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                       itemBuilder:
                           (context) => [
                             if (!isOwnComment)
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'report',
-                                child: Text('Report'),
+                                child: Text(AppLocalizations.of(context)!.opinions_report),
                               ),
                             // Own comment, still inside the 15-minute window.
                             // Duplicates the Edit swipe action deliberately —
                             // the swipe is discoverable only if you try it,
                             // same reason Delete appears in both places.
                             if (canEditComment)
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'edit',
-                                child: Text('Edit'),
+                                child: Text(AppLocalizations.of(context)!.opinions_edit),
                               ),
                             if (isOwnComment)
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(AppLocalizations.of(context)!.opinions_delete),
                               ),
                             // Spec 1 W9b: on every comment (flag on only).
                             if (ref.read(opinionsSafetyProvider))
@@ -1270,7 +1269,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
             // large text through; with it off, the dialog is as before.
             // Spec 1 W10a: flag off, they scroll once the text is scaled up.
             scrollable: safety || isTextScaledUp(context),
-            title: const Text('Report this comment'),
+            title: Text(AppLocalizations.of(context)!.opinions_reportThisComment),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1286,28 +1285,28 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
                   context,
                   ref,
                   commentId,
-                  'Identifies a real person',
+                  'Identifies a real person', // i18n-ignore: stored reason
                 ),
                 _buildReportOption(
                   context,
                   ref,
                   commentId,
-                  'Harmful or dangerous content',
+                  'Harmful or dangerous content', // i18n-ignore: stored reason
                 ),
                 _buildReportOption(
                   context,
                   ref,
                   commentId,
-                  'Explicit sexual content',
+                  'Explicit sexual content', // i18n-ignore: stored reason
                 ),
                 _buildReportOption(
                   context,
                   ref,
                   commentId,
-                  'Hate speech or discrimination',
+                  'Hate speech or discrimination', // i18n-ignore: stored reason
                 ),
-                _buildReportOption(context, ref, commentId, 'Spam'),
-                _buildReportOption(context, ref, commentId, 'Other'),
+                _buildReportOption(context, ref, commentId, 'Spam'), // i18n-ignore: stored reason
+                _buildReportOption(context, ref, commentId, 'Other'), // i18n-ignore: stored reason
               ],
             ),
           ),
@@ -1326,9 +1325,7 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
   ) {
     return ListTile(
       title: Text(
-        reason == atRiskReportReason
-            ? AppLocalizations.of(context)!.opinions_reportAtRisk
-            : reason,
+        opinionReportReasonLabel(AppLocalizations.of(context)!, reason),
       ),
       onTap: () async {
         Navigator.pop(context);
@@ -1352,8 +1349,8 @@ class _CommentThreadScreenState extends ConsumerState<CommentThreadScreen> {
         }
         // Implement comment report provider
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Thank you. We will review this within 24 hours.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.opinions_reportThanks24),
           ),
         );
       },

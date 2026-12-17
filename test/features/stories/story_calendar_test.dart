@@ -29,6 +29,7 @@
 // boundary is computed correctly (that boundary is the server RPC's job
 // and is out of this client-only suite's reach).
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -205,7 +206,7 @@ Widget _reelHarness(_FakeCalendarGateway gateway, {DateTime? occurredOn}) {
       // A delete evicts the story's media (Wave 4).
       chatImageCacheProvider.overrideWithValue(NoopImageCache()),
     ],
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       theme: AppTheme.lightTheme,
       home: Builder(
         builder: (context) => ElevatedButton(
@@ -259,7 +260,7 @@ void main() {
           // The row is the Agenda's (InfoRowWidget, sized by ScreenUtil).
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
-            builder: (_, __) => MaterialApp(
+            builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayRow(
@@ -306,7 +307,7 @@ void main() {
           // The row is the Agenda's (InfoRowWidget, sized by ScreenUtil).
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
-            builder: (_, __) => MaterialApp(
+            builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayCountRow(
@@ -344,7 +345,7 @@ void main() {
           // The row is the Agenda's (InfoRowWidget, sized by ScreenUtil).
           child: ScreenUtilInit(
             designSize: const Size(390, 844),
-            builder: (_, __) => MaterialApp(
+            builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayCountRow(
@@ -560,7 +561,7 @@ void main() {
             storyReadGatewayProvider.overrideWithValue(gateway),
             chatImageCacheProvider.overrideWithValue(NoopImageCache()),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.lightTheme,
             home: StoryReelScreen(
               relationshipId: _relationshipId,
@@ -722,7 +723,7 @@ void main() {
       addTearDown(container.dispose);
       return UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => const ConversationsScreen(),

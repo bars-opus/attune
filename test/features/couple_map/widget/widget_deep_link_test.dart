@@ -1,4 +1,5 @@
 // test/features/couple_map/widget/widget_deep_link_test.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -31,7 +32,7 @@ Future<GoRouter> pump(WidgetTester t, {String initial = '/'}) async {
       ),
     ],
   );
-  await t.pumpWidget(MaterialApp.router(routerConfig: router));
+  await t.pumpWidget(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router));
   await t.pumpAndSettle();
   return router;
 }

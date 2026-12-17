@@ -75,9 +75,6 @@ class LogMomentDetailsScreen extends ConsumerStatefulWidget {
 
 class _LogMomentDetailsScreenState
     extends ConsumerState<LogMomentDetailsScreen> {
-  static const String _reminderErrorMessage =
-      "Couldn't add that reminder — try again from Calendar.";
-
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
   final FocusNode _titleFocus = FocusNode();
@@ -127,22 +124,9 @@ class _LogMomentDetailsScreenState
   }
 
   String _getEventTypeDisplay() {
-    switch (_type) {
-      case null:
-        return 'Log a moment';
-      case 'milestone':
-        return 'Milestone';
-      case 'conflict':
-        return 'Conflict';
-      case 'highlight':
-        return 'Highlight';
-      case 'first':
-        return 'First';
-      case 'anniversary':
-        return 'Anniversary';
-      default:
-        return _type!;
-    }
+    final l = AppLocalizations.of(context)!;
+    final type = _type;
+    return type == null ? l.timeline_logAMoment : calendarEventTypeLabel(l, type);
   }
 
   /// The kind's colour, as the calendar shows it (owner 2026-12-08: one
@@ -161,11 +145,11 @@ class _LogMomentDetailsScreenState
   Future<void> _saveMoment() async {
     if (_isSubmitting) return;
     if (_type == null) {
-      context.showErrorSnackbar('Choose what kind of moment it is.');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.timeline_chooseType);
       return;
     }
     if (_titleController.text.trim().isEmpty) {
-      context.showErrorSnackbar('Give it a title.');
+      context.showErrorSnackbar(AppLocalizations.of(context)!.timeline_giveTitle);
       return;
     }
 
@@ -218,7 +202,7 @@ class _LogMomentDetailsScreenState
     } catch (_) {
       if (mounted) {
         context.showErrorSnackbar(
-          "Couldn't save that moment. Please try again.",
+          AppLocalizations.of(context)!.timeline_saveFailed,
         );
       }
     } finally {
@@ -230,10 +214,10 @@ class _LogMomentDetailsScreenState
     final shouldAdd = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Remind us to revisit this next year?',
-      message: "We'll nudge you both around this date each year.",
-      confirmText: 'Add it',
-      cancelText: 'Not now',
+      title: AppLocalizations.of(context)!.timeline_revisitTitle,
+      message: AppLocalizations.of(context)!.timeline_revisitBody,
+      confirmText: AppLocalizations.of(context)!.timeline_revisitYes,
+      cancelText: AppLocalizations.of(context)!.timeline_revisitNo,
     );
     if (shouldAdd != true || !mounted) return;
 
@@ -252,7 +236,7 @@ class _LogMomentDetailsScreenState
       );
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar(_reminderErrorMessage);
+      context.showErrorSnackbar(AppLocalizations.of(context)!.timeline_reminderFailed);
       return;
     }
 
@@ -265,7 +249,7 @@ class _LogMomentDetailsScreenState
           );
     } catch (_) {
       if (!mounted) return;
-      context.showErrorSnackbar(_reminderErrorMessage);
+      context.showErrorSnackbar(AppLocalizations.of(context)!.timeline_reminderFailed);
     }
   }
 
@@ -298,7 +282,7 @@ class _LogMomentDetailsScreenState
 
   bool _hasTitle() {
     if (_titleController.text.trim().isNotEmpty) return true;
-    setState(() => _titleError = 'Give it a title.');
+    setState(() => _titleError = AppLocalizations.of(context)!.timeline_giveTitle);
     _titleFocus.requestFocus();
     return false;
   }
@@ -314,7 +298,7 @@ class _LogMomentDetailsScreenState
         if (widget.eventType == null)
           SheetStep(
             id: 'kind',
-            title: 'What kind of moment?',
+            title: AppLocalizations.of(context)!.timeline_whatKind,
             // Choosing one moves on by itself: Next only shows once one is
             // chosen (coming back to change it).
             showAction: _type != null,
@@ -329,16 +313,19 @@ class _LogMomentDetailsScreenState
           ),
         SheetStep(
           id: 'what',
-          title: editing ? 'Edit ${_getEventTypeDisplay()}' : 'What happened?',
+          title:
+              editing
+                  ? AppLocalizations.of(context)!.timeline_editType(_getEventTypeDisplay())
+                  : AppLocalizations.of(context)!.timeline_whatHappenedTitle,
           tall: true,
           onNext: _hasTitle,
           child: _whatStep(),
         ),
-        SheetStep(id: 'when', title: 'When was it?', child: _whenStep()),
+        SheetStep(id: 'when', title: AppLocalizations.of(context)!.timeline_whenWasIt, child: _whenStep()),
         SheetStep(
           id: 'felt',
-          title: 'How did it feel?',
-          actionLabel: 'Save',
+          title: AppLocalizations.of(context)!.timeline_howDidItFeel,
+          actionLabel: AppLocalizations.of(context)!.timeline_save,
           onNext: () async {
             if (!_hasTitle()) return false;
             await _saveMoment();
@@ -365,7 +352,7 @@ class _LogMomentDetailsScreenState
         children: [
           for (final type in _types)
             AppChoiceCard(
-              label: calendarEventTypeLabel(type),
+              label: calendarEventTypeLabel(AppLocalizations.of(context)!, type),
               labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
@@ -385,7 +372,7 @@ class _LogMomentDetailsScreenState
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
           child: Text(
-            'Choose what kind of moment it is.',
+            AppLocalizations.of(context)!.timeline_chooseType,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Theme.of(context).colorScheme.error,
@@ -441,13 +428,13 @@ class _LogMomentDetailsScreenState
   Widget _whatFields(Color labelColor) {
     return FormSectionCard(
       headingBelow: true,
-      title: 'What happened',
-      hint: 'A short title you\'ll both recognise. The note is just for detail.',
+      title: AppLocalizations.of(context)!.timeline_whatHappened,
+      hint: AppLocalizations.of(context)!.timeline_whatHappenedSub,
       children: [
         AppTextFormField(
           controller: _titleController,
           focusNode: _titleFocus,
-          label: 'Title',
+          label: AppLocalizations.of(context)!.timeline_titleLabel,
           labelColor: labelColor,
           hintText: _getTitleHint(),
           errorText: _titleError,
@@ -460,9 +447,9 @@ class _LogMomentDetailsScreenState
         ),
         AppTextFormField(
           controller: _noteController,
-          label: 'Note (optional)',
+          label: AppLocalizations.of(context)!.timeline_noteLabel,
           labelColor: labelColor,
-          hintText: 'What happened? How did it feel?',
+          hintText: AppLocalizations.of(context)!.timeline_noteHint,
           maxLines: 4,
           maxLength: 300,
           textCapitalization: TextCapitalization.sentences,
@@ -478,12 +465,12 @@ class _LogMomentDetailsScreenState
       children: [
         FormSectionCard(
           headingBelow: true,
-          title: 'When',
-          hint: 'The day it happened. It can be years back.',
+          title: AppLocalizations.of(context)!.timeline_when,
+          hint: AppLocalizations.of(context)!.timeline_whenSub,
           children: [
             InfoRowWidget(
               key: const Key('momentDateRow'),
-              subtitle: 'Date',
+              subtitle: AppLocalizations.of(context)!.timeline_dateLabel,
               title: MyDateFormat.toDate(_selectedDate),
               icon: Icons.calendar_month,
               iconSize: 20.h,
@@ -500,12 +487,12 @@ class _LogMomentDetailsScreenState
         if (_type == 'conflict')
           FormSectionCard(
             headingBelow: true,
-            title: 'Who sees it',
+            title: AppLocalizations.of(context)!.timeline_whoSees,
             hint:
-                "Just for me keeps it off your partner's timeline. It still helps you look back.",
+                AppLocalizations.of(context)!.timeline_whoSeesSub,
             children: [
               InfoRowWidget(
-                title: 'Just for me',
+                title: AppLocalizations.of(context)!.timeline_justForMe,
                 subtitle: '',
                 icon: Icons.lock_outline_rounded,
                 iconSize: 20.h,
@@ -533,8 +520,8 @@ class _LogMomentDetailsScreenState
     final score = _moodScore;
     return FormSectionCard(
       headingBelow: true,
-      title: 'How it felt',
-      hint: 'Optional. Leave it if you\'d rather not say.',
+      title: AppLocalizations.of(context)!.timeline_howItFelt,
+      hint: AppLocalizations.of(context)!.timeline_howItFeltSub,
       children: [
         // The score, large, rolling as the slider moves.
         SizedBox(
@@ -555,7 +542,7 @@ class _LogMomentDetailsScreenState
               child:
                   score == null
                       ? Text(
-                        'Not set',
+                        AppLocalizations.of(context)!.timeline_notSet,
                         key: const ValueKey('felt-not-set'),
                         style: textTheme.titleMedium?.copyWith(
                           color: textTheme.bodySmall?.color,
@@ -599,10 +586,10 @@ class _LogMomentDetailsScreenState
           padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
           child: Row(
             children: [
-              Expanded(child: Text('Difficult', style: textTheme.bodySmall)),
+              Expanded(child: Text(AppLocalizations.of(context)!.timeline_moodDifficult, style: textTheme.bodySmall)),
               Expanded(
                 child: Text(
-                  'Amazing',
+                  AppLocalizations.of(context)!.timeline_moodAmazing,
                   style: textTheme.bodySmall,
                   textAlign: TextAlign.end,
                 ),
@@ -615,19 +602,20 @@ class _LogMomentDetailsScreenState
   }
 
   String _getTitleHint() {
+    final l = AppLocalizations.of(context)!;
     switch (_type) {
       case 'milestone':
-        return 'e.g., Got engaged, Moved in together';
+        return l.timeline_hintMilestone;
       case 'conflict':
-        return 'e.g., Fight about plans, Disagreement about money';
+        return l.timeline_hintConflict;
       case 'highlight':
-        return 'e.g., Perfect date night, She made me laugh';
+        return l.timeline_hintHighlight;
       case 'first':
-        return 'e.g., First kiss, First trip together';
+        return l.timeline_hintFirst;
       case 'anniversary':
-        return 'e.g., 1 year together, Dating anniversary';
+        return l.timeline_hintAnniversary;
       default:
-        return 'Enter a title';
+        return l.timeline_hintDefault;
     }
   }
 }

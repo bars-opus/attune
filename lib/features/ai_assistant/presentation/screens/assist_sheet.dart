@@ -23,6 +23,7 @@ import 'package:attune/features/ai_assistant/presentation/widgets/ai_error_notic
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/assistant_notice_card.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../chat/domain/entities/message.dart';
@@ -50,13 +51,6 @@ enum AssistKind {
   };
 }
 
-/// Spec §5.2's exact Nearby location disclosure copy. Must be shown
-/// BEFORE any OS permission prompt — see `_NearbyDisclosure` below,
-/// which renders this and offers Allow/Not now with no call to
-/// `RawLocationService` or the repository until Allow is tapped.
-const String kNearbyLocationDisclosure =
-    'Attune will use your approximate location to suggest nearby '
-    'places. This is only used for this request and is not stored.';
 
 /// Spec §11's exact expired-draft copy ("This suggestion expired—ask
 /// again" in the spec's own em-dash-less prose; rendered here with a
@@ -64,7 +58,6 @@ const String kNearbyLocationDisclosure =
 /// conventions elsewhere in the AI Assistant screens, e.g.
 /// AskAttuneModeSheet's own punctuation) — never a generic failure
 /// message, and never attempted via the RPC (see `_handleShare`).
-const String kDraftExpiredMessage = 'This suggestion expired — ask again';
 
 const int kIdeasInstructionMaxLength = 300;
 
@@ -174,7 +167,7 @@ class _AssistSheetState extends ConsumerState<AssistSheet> {
       // "it never posts stale content" is a proactive guarantee, so
       // this sheet enforces it proactively rather than trying to
       // recognize the failure after attempting to post.
-      setState(() => _shareErrorMessage = kDraftExpiredMessage);
+      setState(() => _shareErrorMessage = AppLocalizations.of(context)!.ai_draftExpired);
       return;
     }
 
@@ -216,29 +209,28 @@ class _AssistSheetState extends ConsumerState<AssistSheet> {
   }
 
   String _errorMessageFor(Object error) {
+    final l = AppLocalizations.of(context)!;
     return switch (error) {
       AssistantRateLimitedError(retryAfterSeconds: final seconds) =>
-        seconds != null
-            ? 'Try again in $seconds seconds.'
-            : 'Try again later.',
+        seconds != null ? l.ai_errTryAgainIn(seconds) : l.ai_errTryAgainLater,
       AssistantConsentRequiredError() =>
-        "Waiting for your partner's consent.",
+        l.ai_errConsentWaiting,
       AssistantLocationRequiredError() =>
-        'Location is required for Nearby suggestions.',
+        l.ai_errLocationRequired,
       AssistantNoResultsError() =>
-        "Couldn't find anything nearby — try again.",
+        l.ai_errNothingNearby,
       AssistantTargetUnavailableError() =>
-        'This message is no longer available.',
+        l.ai_errMessageGone,
       AssistantProviderUnavailableError() =>
-        "Attune couldn't reach its provider — try again.",
-      AssistantRequestInProgressError() => 'Already working on this — hang on.',
-      AssistantResultUnavailableError() => kDraftExpiredMessage,
+        l.ai_errProviderUnreachable,
+      AssistantRequestInProgressError() => l.ai_errBusy,
+      AssistantResultUnavailableError() => l.ai_draftExpired,
       AssistantUnsupportedRequestError() =>
-        "Attune can't help with that request.",
-      AssistantInvalidInputError() => 'Something about this request was invalid.',
-      AssistantUnauthenticatedError() => 'Please sign in and try again.',
-      AssistantInternalError() => 'Something went wrong — try again.',
-      _ => 'Something went wrong — try again.',
+        l.ai_errCannotHelp,
+      AssistantInvalidInputError() => l.ai_errInvalid,
+      AssistantUnauthenticatedError() => l.ai_errSignIn,
+      AssistantInternalError() => l.ai_errGeneric,
+      _ => l.ai_errGeneric,
     };
   }
 
@@ -249,7 +241,7 @@ class _AssistSheetState extends ConsumerState<AssistSheet> {
     return Scaffold(
       appBar: CircleAppBar(
         title: Text(
-          widget.kind == AssistKind.ideas ? 'Get ideas' : 'Nearby',
+          widget.kind == AssistKind.ideas ? AppLocalizations.of(context)!.ai_getIdeas : AppLocalizations.of(context)!.ai_nearby,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         leading: CircleBackButton(
@@ -343,20 +335,20 @@ class _IdeasInputState extends State<_IdeasInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Anything specific? (optional)',
+          AppLocalizations.of(context)!.ai_anythingSpecific,
           style: Theme.of(context).textTheme.titleSmall,
         ),
         const SizedBox(height: 8),
         AppTextFormField(
           controller: widget.controller,
           label: '',
-          semanticsLabel: 'Anything specific? (optional)',
+          semanticsLabel: AppLocalizations.of(context)!.ai_anythingSpecific,
           maxLines: 3,
           keyboardType: TextInputType.multiline,
           textInputAction: TextInputAction.newline,
-          hintText: 'e.g. something low-key, indoors',
+          hintText: AppLocalizations.of(context)!.ai_ideasHint,
           errorText: _overLimit
-              ? 'Keep it under $kIdeasInstructionMaxLength characters'
+              ? AppLocalizations.of(context)!.ai_instructionTooLong(kIdeasInstructionMaxLength)
               : null,
         ),
         const SizedBox(height: 16),
@@ -370,7 +362,7 @@ class _IdeasInputState extends State<_IdeasInput> {
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Generate'),
+              : Text(AppLocalizations.of(context)!.ai_generate),
         ),
       ],
     );
@@ -402,13 +394,13 @@ class _NearbyInput extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          kNearbyLocationDisclosure,
+          AppLocalizations.of(context)!.ai_nearbyDisclosure,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: () => onAllow(),
-          child: const Text('Allow'),
+          child: Text(AppLocalizations.of(context)!.ai_allow),
         ),
       ],
     );
@@ -452,7 +444,7 @@ class _DraftPreview extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Private preview — only you can see this',
+            AppLocalizations.of(context)!.ai_privatePreview,
             style: textTheme.labelMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -488,15 +480,15 @@ class _DraftPreview extends StatelessWidget {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Share in chat'),
+                    : Text(AppLocalizations.of(context)!.ai_shareInChat),
               ),
               OutlinedButton(
                 onPressed: sharing ? null : onEditAsMine,
-                child: const Text('Edit as my message'),
+                child: Text(AppLocalizations.of(context)!.ai_editAsMine),
               ),
               TextButton(
                 onPressed: sharing ? null : onClose,
-                child: const Text('Close'),
+                child: Text(AppLocalizations.of(context)!.ai_close),
               ),
             ],
           ),

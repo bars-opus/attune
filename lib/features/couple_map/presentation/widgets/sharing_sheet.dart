@@ -13,7 +13,7 @@ import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-const sharingErrorCopy = "Couldn't update your area. Try again.";
+String sharingErrorCopy(AppLocalizations l) => l.coupleMap_updateFailed;
 
 Future<void> showSharingSheet(
   BuildContext context, {
@@ -68,16 +68,16 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
     final confirmed = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Use where you are right now as your home area?',
-      message: 'It stays on this phone. Pins near it start off.',
-      confirmText: 'Use here',
-      cancelText: 'Cancel',
+      title: AppLocalizations.of(context)!.coupleMap_homeConfirmTitle,
+      message: AppLocalizations.of(context)!.coupleMap_homeConfirmBody,
+      confirmText: AppLocalizations.of(context)!.coupleMap_useHere,
+      cancelText: AppLocalizations.of(context)!.coupleMap_cancel,
     );
     if (confirmed != true || !mounted) return;
     final sample = await ref.read(presenceSamplerProvider).sample();
     if (!mounted) return;
     if (sample == null) {
-      context.showErrorSnackbar("Couldn't find where you are. Try again.");
+      context.showErrorSnackbar(AppLocalizations.of(context)!.coupleMap_homeNotFound);
       return;
     }
     final home = HomeArea(lat: sample.lat, lng: sample.lng);
@@ -104,10 +104,10 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
     final confirmed = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Remove all your places?',
-      message: 'Your stories stay.',
-      confirmText: 'Remove all',
-      cancelText: 'Cancel',
+      title: AppLocalizations.of(context)!.coupleMap_removeAllTitle,
+      message: AppLocalizations.of(context)!.coupleMap_removeAllBody,
+      confirmText: AppLocalizations.of(context)!.coupleMap_removeAll,
+      cancelText: AppLocalizations.of(context)!.coupleMap_cancel,
     );
     if (confirmed != true || !mounted) return;
     final container = ProviderScope.containerOf(context);
@@ -117,13 +117,12 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
           .clearMine(widget.relationshipId);
       if (mounted) {
         context.showSuccessSnackbar(switch (n) {
-          0 => 'No places to remove',
-          1 => 'Removed 1 place',
-          _ => 'Removed $n places',
+          0 => AppLocalizations.of(context)!.coupleMap_noPlacesToRemove,
+          _ => AppLocalizations.of(context)!.coupleMap_removedPlaces(n),
         });
       }
     } catch (_) {
-      if (mounted) context.showErrorSnackbar(sharingErrorCopy);
+      if (mounted) context.showErrorSnackbar(sharingErrorCopy(AppLocalizations.of(context)!));
     } finally {
       container.invalidate(storyPlacesProvider);
     }
@@ -147,7 +146,7 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
     } catch (_) {
       if (mounted) {
         onError?.call();
-        context.showErrorSnackbar(sharingErrorCopy);
+        context.showErrorSnackbar(sharingErrorCopy(AppLocalizations.of(context)!));
       }
     } finally {
       container.invalidate(coupleMapPresenceProvider(widget.relationshipId));
@@ -182,8 +181,8 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
             title: title,
             subtitle:
                 d == null
-                    ? 'Until you turn it back on'
-                    : 'Then back at your next open',
+                    ? AppLocalizations.of(context)!.coupleMap_untilTurnedOn
+                    : AppLocalizations.of(context)!.coupleMap_backNextOpen,
             icon: Icons.pause_outlined,
             showAvatar: false,
             showTrailingArrow: false,
@@ -205,7 +204,7 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const BottomSheetHeader(title: 'Sharing'),
+            BottomSheetHeader(title: AppLocalizations.of(context)!.coupleMap_sharing),
             CardInkWell(
               child: Column(
                 children: [
@@ -215,9 +214,9 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                     child: InfoRowWidget(
                       // M3's secondary-text colour: meets WCAG AA at 12 sp.
                       subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                      title: 'Share my approximate area',
+                      title: AppLocalizations.of(context)!.coupleMap_shareArea,
                       subtitle:
-                          'Your neighbourhood, never your address. Updates when you open Attune.',
+                          AppLocalizations.of(context)!.coupleMap_shareAreaSub,
                       icon: Icons.location_on_outlined,
                       isToggleItem: true,
                       toggleValue: _pendingOn ?? state.isOn,
@@ -240,27 +239,32 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                   ),
                   if (state.status == PresenceStatus.sharing) ...[
                     pauseRow(
-                      'Pause for 1 hour',
+                      AppLocalizations.of(context)!.coupleMap_pause1,
                       const Duration(hours: 1),
                       last: false,
                     ),
                     pauseRow(
-                      'Pause for 8 hours',
+                      AppLocalizations.of(context)!.coupleMap_pause8,
                       const Duration(hours: 8),
                       last: false,
                     ),
-                    pauseRow('Pause until I resume', null, last: true),
+                    pauseRow(AppLocalizations.of(context)!.coupleMap_pauseUntil, null, last: true),
                   ],
                   if (state.status == PresenceStatus.paused)
                     MergeSemantics(
                       child: InfoRowWidget(
                         // M3's secondary-text colour: meets WCAG AA at 12 sp.
                         subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                        title: 'Resume',
+                        title: AppLocalizations.of(context)!.coupleMap_resume,
                         subtitle:
                             left == null || left.isNegative
-                                ? 'Paused until you resume'
-                                : 'Paused · ${pauseRemainingLabel(left)} left',
+                                ? AppLocalizations.of(context)!.coupleMap_pausedUntilResume
+                                : AppLocalizations.of(context)!.coupleMap_pausedLeft(
+                                  pauseRemainingLabel(
+                                    AppLocalizations.of(context)!,
+                                    left,
+                                  ),
+                                ),
                         icon: Icons.play_arrow_rounded,
                         showAvatar: false,
                         showTrailingArrow: false,
@@ -280,7 +284,7 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                 Spacing.md,
               ),
               child: Text(
-                'Pausing hides you from each other. Nobody is told.',
+                AppLocalizations.of(context)!.coupleMap_pauseNote,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -294,8 +298,8 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                     child: InfoRowWidget(
                       // M3's secondary-text colour: meets WCAG AA at 12 sp.
                       subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                      title: widgetToggleTitle,
-                      subtitle: widgetToggleSubtitle,
+                      title: widgetToggleTitle(AppLocalizations.of(context)!),
+                      subtitle: widgetToggleSubtitle(AppLocalizations.of(context)!),
                       icon: Icons.widgets_outlined,
                       isToggleItem: true,
                       toggleValue: widgetOn,
@@ -322,9 +326,9 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                       child: InfoRowWidget(
                         // M3's secondary-text colour: meets WCAG AA at 12 sp.
                         subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                        title: 'Warn me near home',
+                        title: AppLocalizations.of(context)!.coupleMap_warnHome,
                         subtitle:
-                            'Uses where you are now. Kept on this phone only.',
+                            AppLocalizations.of(context)!.coupleMap_warnHomeSub,
                         icon: Icons.home_outlined,
                         showAvatar: false,
                         showTrailingArrow: false,
@@ -337,8 +341,8 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                     InfoRowWidget(
                       // M3's secondary-text colour: meets WCAG AA at 12 sp.
                       subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                      title: 'Home area set',
-                      subtitle: 'Pins near it start off',
+                      title: AppLocalizations.of(context)!.coupleMap_homeSet,
+                      subtitle: AppLocalizations.of(context)!.coupleMap_homeSetSub,
                       icon: Icons.home_outlined,
                       showAvatar: false,
                       showTrailingArrow: false,
@@ -349,8 +353,8 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                       child: InfoRowWidget(
                         // M3's secondary-text colour: meets WCAG AA at 12 sp.
                         subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                        title: 'Clear home area',
-                        subtitle: 'Forget it on this phone',
+                        title: AppLocalizations.of(context)!.coupleMap_clearHome,
+                        subtitle: AppLocalizations.of(context)!.coupleMap_clearHomeSub,
                         icon: Icons.home_work_outlined,
                         showAvatar: false,
                         showTrailingArrow: false,
@@ -364,8 +368,8 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
                     child: InfoRowWidget(
                       // M3's secondary-text colour: meets WCAG AA at 12 sp.
                       subTitleFontColor: theme.colorScheme.onSurfaceVariant,
-                      title: 'Remove all my places',
-                      subtitle: 'Your stories stay',
+                      title: AppLocalizations.of(context)!.coupleMap_removeAllMine,
+                      subtitle: AppLocalizations.of(context)!.coupleMap_removeAllMineSub,
                       icon: Icons.wrong_location_outlined,
                       showAvatar: false,
                       showTrailingArrow: false,

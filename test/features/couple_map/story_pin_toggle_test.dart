@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 // test/features/couple_map/story_pin_toggle_test.dart
 import 'package:attune/features/couple_map/data/couple_map_local_store.dart';
@@ -43,7 +44,7 @@ Future<StoryPinController?> _pump(
           resolver ?? FakeStoryPlaceResolver(place),
         ),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Scaffold(
           backgroundColor: Colors.black,
           body: StoryPinToggle(

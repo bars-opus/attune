@@ -4,9 +4,9 @@
 // place; the answers here are only for what no guide covers (signing in,
 // the account, linking, notifications).
 //
-// English only for now, like the guides.
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 @immutable
@@ -49,153 +49,154 @@ class HelpTopic {
   ];
 }
 
-const List<HelpTopic> helpTopics = [
+/// The Help centre topics, in the person's language.
+List<HelpTopic> helpTopicsOf(AppLocalizations l) => [
   HelpTopic(
     id: 'signing_in',
-    title: 'Signing in',
-    subtitle: 'Codes, numbers and being signed out',
+    title: l.help_signing_in_title,
+    subtitle: l.help_signing_in_subtitle,
     icon: Icons.login_rounded,
     answers: [
       (
-        "My code hasn't arrived",
-        'Check that the country and number are right, and that your phone has signal. When the countdown ends, tap "Send a new code". If WhatsApp is offered for your number, you can have the code sent there instead.',
+        l.help_signing_in_q1,
+        l.help_signing_in_a1,
       ),
       (
-        "It says my code is wrong",
-        'Use the newest code: asking for a new one replaces the one before. Check the number above the boxes too; "Wrong number? Change it" is under them.',
+        l.help_signing_in_q2,
+        l.help_signing_in_a2,
       ),
       (
-        "I've changed my phone number",
-        "You sign in with the number your account has, so contact support before you lose the old one if you can. We'll need to be sure the account is yours, and a date of birth on its own is never enough.",
+        l.help_signing_in_q3,
+        l.help_signing_in_a3,
       ),
       (
-        'Why was I signed out?',
-        'Your session may have ended, or the phone may have been signed out from another one ("Where you\'re signed in"). Sign in with the same number and your account is as you left it.',
+        l.help_signing_in_q4,
+        l.help_signing_in_a4,
       ),
       (
-        "It says my account is on hold",
-        "Sometimes we need to check an account before it can be used. If you think it's a mistake, contact support. A held account can still download its data or be deleted.",
+        l.help_signing_in_q5,
+        l.help_signing_in_a5,
       ),
       (
-        'It says Attune is for adults, but I am one',
-        'Attune is for people of 18 and over. If you entered the wrong date of birth, contact support.',
+        l.help_signing_in_q6,
+        l.help_signing_in_a6,
       ),
     ],
   ),
   HelpTopic(
     id: 'account',
-    title: 'Your account',
-    subtitle: 'Your details, a break, or leaving',
+    title: l.help_account_title,
+    subtitle: l.help_account_subtitle,
     icon: Icons.manage_accounts_outlined,
     answers: [
       (
-        'How do I change my name or photo?',
-        'Settings, then your profile.',
+        l.help_account_q1,
+        l.help_account_a1,
       ),
       (
-        'My date of birth is wrong',
-        'Settings, then Date of birth. You can fix it once, in the first days after you join; after that, contact support. Other people only ever see your age.',
+        l.help_account_q2,
+        l.help_account_a2,
       ),
       (
-        'Can I take a break without deleting my account?',
-        'Yes. You can pause a shared space, log out, or turn off chat notifications. None of these delete anything.',
+        l.help_account_q3,
+        l.help_account_a3,
       ),
       (
-        'How do I delete my account?',
-        "Settings, at the bottom: Delete account. It's permanent, so download your data first if you'd like a copy.",
+        l.help_account_q4,
+        l.help_account_a4,
       ),
     ],
     guides: ['howYouUseAttune'],
   ),
   HelpTopic(
     id: 'partner',
-    title: 'Linking with your partner',
-    subtitle: 'Invites and codes',
+    title: l.help_partner_title,
+    subtitle: l.help_partner_subtitle,
     icon: Icons.link_rounded,
     answers: [
       (
-        'How do I invite my partner?',
-        'Open the Chat tab and share your invite link or code. When they join with it, your private space opens.',
+        l.help_partner_q1,
+        l.help_partner_a1,
       ),
       (
-        "My partner's code doesn't work",
-        'Codes have 6 letters and numbers. Check it with the person who sent it. A code stops working once it has been used or has run out, so ask them for a new one.',
+        l.help_partner_q2,
+        l.help_partner_a2,
       ),
       (
-        'My partner joined but I still see the invite',
-        'Close Attune fully and open it again with an internet connection. If it still shows the invite, check that they used your newest code.',
+        l.help_partner_q3,
+        l.help_partner_a3,
       ),
     ],
     guides: ['aboutUs', 'relationshipLifecycle'],
   ),
   HelpTopic(
     id: 'chat',
-    title: 'Chat and messages',
-    subtitle: 'Sending, reading and privacy in your chat',
+    title: l.help_chat_title,
+    subtitle: l.help_chat_subtitle,
     icon: Icons.chat_bubble_outline_rounded,
     guides: ['chat', 'conflictTranslator', 'streaks'],
   ),
   HelpTopic(
     id: 'notifications',
-    title: 'Notifications',
-    subtitle: 'Getting them, and what they say',
+    title: l.help_notifications_title,
+    subtitle: l.help_notifications_subtitle,
     icon: Icons.notifications_none_rounded,
     answers: [
       (
-        "I'm not getting notifications",
-        'Open Settings, then Notifications. Check that they are on for this phone and that chat notifications are on. A focus mode or battery saver on your phone can also hold them back.',
+        l.help_notifications_q1,
+        l.help_notifications_a1,
       ),
       (
-        'Can a notification show what my partner wrote?',
-        'Only if you turn on "Show message previews" in Settings, then Notifications. Otherwise it says only that there is a new message.',
+        l.help_notifications_q2,
+        l.help_notifications_a2,
       ),
     ],
   ),
   HelpTopic(
     id: 'privacy',
-    title: 'Privacy and safety',
-    subtitle: 'Who sees what, and staying safe',
+    title: l.help_privacy_title,
+    subtitle: l.help_privacy_subtitle,
     icon: Icons.shield_outlined,
     guides: ['privacyData', 'safety', 'safetyCheck'],
   ),
   HelpTopic(
     id: 'dating',
-    title: 'Dating',
-    subtitle: 'Introductions, matches and your profile',
+    title: l.help_dating_title,
+    subtitle: l.help_dating_subtitle,
     icon: Icons.waving_hand_outlined,
     guides: ['datingMode'],
   ),
   HelpTopic(
     id: 'together',
-    title: 'Plans, journal and games',
-    subtitle: 'The things you do together',
+    title: l.help_together_title,
+    subtitle: l.help_together_subtitle,
     icon: Icons.event_note_outlined,
     guides: ['couplesJournal', 'planning', 'together', 'coupleMap', 'games'],
   ),
   HelpTopic(
     id: 'yourself',
-    title: 'Just for you',
-    subtitle: 'Your journal, quizzes and Healing',
+    title: l.help_yourself_title,
+    subtitle: l.help_yourself_subtitle,
     icon: Icons.spa_outlined,
     guides: ['reflectionJournal', 'healing', 'attachmentQuiz', 'loveLanguageQuiz'],
   ),
   HelpTopic(
     id: 'not_working',
-    title: "Something isn't working",
-    subtitle: 'Slow, stuck or not loading',
+    title: l.help_not_working_title,
+    subtitle: l.help_not_working_subtitle,
     icon: Icons.build_outlined,
     answers: [
       (
-        'A screen is stuck or will not load',
-        'Check your internet, then close Attune fully and open it again. Make sure you have the newest version.',
+        l.help_not_working_q1,
+        l.help_not_working_a1,
       ),
       (
-        'Will I lose anything if I reinstall?',
-        'What is already sent or saved is kept with your account. Drafts and anything still waiting to send on that phone can be lost, so let them finish first.',
+        l.help_not_working_q2,
+        l.help_not_working_a2,
       ),
       (
-        'How do I report a problem?',
-        'Settings, then Send feedback, and choose "Write to us". Tell us what you did and what happened.',
+        l.help_not_working_q3,
+        l.help_not_working_a3,
       ),
     ],
   ),

@@ -28,6 +28,7 @@
 // NO REAL-CLOCK WAITS: every wait is `tester.pump()`/`pumpAndSettle()`
 // inside the FakeAsync zone testWidgets already runs in.
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/chat/data/repositories/chat_repository.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
@@ -163,7 +164,7 @@ Widget _reelHarness({
       storyReadGatewayProvider.overrideWithValue(gateway),
       chatRepositoryProvider.overrideWithValue(chatRepository),
     ],
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       home: StoryReelScreen(
         relationshipId: _relationshipId,
         authorId: _partnerId,
@@ -202,7 +203,7 @@ Widget _bubbleHarness({
 }) {
   return ProviderScope(
     overrides: [storyReadGatewayProvider.overrideWithValue(gateway)],
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       home: Scaffold(body: MessageBubble(message: message)),
     ),
   );

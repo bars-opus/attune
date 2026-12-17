@@ -73,7 +73,7 @@ class StoryPlace {
     authorId: '${r['author_id']}',
     lat: (r['lat'] as num).toDouble(),
     lng: (r['lng'] as num).toDouble(),
-    label: '${r['label']}',
+    label: '${r['label']}', // i18n-ignore: server data, not text
     story: StoryItem.fromRow({
       ...r,
       'id': r['story_item_id'],
@@ -100,11 +100,11 @@ String placeLabel({String? neighbourhood, String? city}) {
   final n = neighbourhood?.trim();
   final c = city?.trim();
   if (n != null && n.isNotEmpty && c != null && c.isNotEmpty && n != c) {
-    return 'Near $n, $c';
+    return 'Near $n, $c'; // i18n-ignore: stored with the pin
   }
-  if (c != null && c.isNotEmpty) return 'Near $c';
-  if (n != null && n.isNotEmpty) return 'Near $n';
-  return 'Pinned place';
+  if (c != null && c.isNotEmpty) return 'Near $c'; // i18n-ignore: stored with the pin
+  if (n != null && n.isNotEmpty) return 'Near $n'; // i18n-ignore: stored with the pin
+  return 'Pinned place'; // i18n-ignore: stored with the pin
 }
 
 /// The optional, device-only home area (spec §3.3). Never leaves the device.

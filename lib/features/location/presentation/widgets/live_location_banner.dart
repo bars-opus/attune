@@ -6,6 +6,7 @@ import 'package:attune/features/location/domain/live_location.dart';
 import 'package:attune/features/location/presentation/providers/live_location_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The sender's banner in the chat while they share their live location:
 /// "You're sharing your location until 09:40 AM" with Stop. Only the person
@@ -73,7 +74,7 @@ class _LiveLocationBannerState extends ConsumerState<LiveLocationBanner> {
     // server is told when back online (the stop is owed).
     if (!stopped) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(content: Text(liveStopFailedSentence(endsAt))),
+        SnackBar(content: Text(liveStopFailedSentence(AppLocalizations.of(context)!, endsAt))),
       );
     }
   }
@@ -115,7 +116,7 @@ class _LiveLocationBannerState extends ConsumerState<LiveLocationBanner> {
       _rebuildAt(endsAt, now);
       child = _BannerCard(
         key: const ValueKey('live-banner'),
-        text: "You're sharing your location until ${liveUntilTime(endsAt)}",
+        text: AppLocalizations.of(context)!.location_bannerSharing(liveUntilTime(endsAt)),
         stopping: _stopping,
         onStop: () => unawaited(_stop(shareId!, endsAt!)),
       );
@@ -188,7 +189,7 @@ class _BannerCard extends StatelessWidget {
                 ),
               ),
               AppTextButton(
-                text: 'Stop',
+                text: AppLocalizations.of(context)!.location_stop,
                 alignment: Alignment.center,
                 minimumSize: const Size(44, 44),
                 textColor: scheme.onPrimaryContainer,

@@ -23,6 +23,7 @@ import 'package:attune/home/widgets/tabs_with_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// What the picker hands back after a place was sent (a photo added to it
 /// went in the same message, owner 2026-12-12). Or that a live share started (send location phase 2, ShareLiveLocationRow),
@@ -336,7 +337,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     await _choose(
       PickedPlace(
         kind: PickedPlaceKind.myLocation,
-        label: 'My location',
+        label: 'My location', // i18n-ignore: the place name is sent to the partner and stored
         lat: fix.lat,
         lng: fix.lng,
         city: where.city,
@@ -355,7 +356,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
       PickedPlace(
         kind: PickedPlaceKind.pin,
         label: clampPlaceText(
-          street.isEmpty ? 'Pinned location' : street,
+          street.isEmpty ? 'Pinned location' /* i18n-ignore: stored place name */ : street,
           PickedPlace.maxLabelLength,
         ),
         lat: pin.lat,
@@ -403,7 +404,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     final lat = resolved?.latitude;
     final lng = resolved?.longitude;
     if (resolved == null || lat == null || lng == null) {
-      _say("That place couldn't be found on the map. Try another one.");
+      _say(AppLocalizations.of(context)!.location_placeNotFound);
       return;
     }
     final street = suggestion.street?.trim() ?? '';
@@ -438,7 +439,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     _photo.value = null;
     final note = await showChatCardCaptionSheet(
       context,
-      hintText: 'Add a note',
+      hintText: AppLocalizations.of(context)!.location_addNote,
       preview:
           (close) => PlaceSendPreview(
             place: place,
@@ -465,8 +466,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
         if (!mounted) return;
         setState(() => _busy = false);
         _say(
-          "Your location wasn't sent because the photo couldn't be "
-          'uploaded. Check your connection and try again.',
+          AppLocalizations.of(context)!.location_sendPhotoFailed,
         );
         return;
       }
@@ -490,7 +490,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
       return;
     }
     setState(() => _busy = false);
-    _say("Your location wasn't sent. Check your connection and try again.");
+    _say(AppLocalizations.of(context)!.location_sendFailed);
   }
 
   void _say(String text) {
@@ -532,7 +532,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
             trailing: CircleIconButton(
               icon: Icons.refresh_rounded,
               size: 44,
-              tooltip: 'Find where you are again',
+              tooltip: AppLocalizations.of(context)!.location_refresh,
               onPressed: _locating || _busy ? null : _refresh,
             ),
           ),
@@ -554,12 +554,12 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
               contentSpacing: 0,
               tabs: [
                 AppTabItem(
-                  label: 'Precise location',
+                  label: AppLocalizations.of(context)!.location_preciseTab,
                   icon: Icons.my_location_rounded,
                   content: _preciseTab(context, theme, mapBuilder),
                 ),
                 AppTabItem(
-                  label: 'Nearby places',
+                  label: AppLocalizations.of(context)!.location_nearbyTab,
                   icon: Icons.storefront_outlined,
                   content: _nearbyTab(context),
                 ),
@@ -622,7 +622,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
                         CircleIconButton(
                           icon: Icons.info_outline_rounded,
                           size: 44,
-                          tooltip: 'What is shared',
+                          tooltip: AppLocalizations.of(context)!.location_whatIsShared,
                           onPressed: _explain,
                         ),
                         if (_fix != null) ...[
@@ -630,7 +630,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
                           CircleIconButton(
                             icon: Icons.near_me_outlined,
                             size: 44,
-                            tooltip: 'Go back to where you are',
+                            tooltip: AppLocalizations.of(context)!.location_backToMe,
                             onPressed: _recentre,
                           ),
                         ],
@@ -668,7 +668,7 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
         padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
         child: SearchFormField(
           controller: _query,
-          hintText: 'Search or enter an address',
+          hintText: AppLocalizations.of(context)!.location_searchHint,
           isLoading: _searching,
           inputFormatters: [LengthLimitingTextInputFormatter(120)],
           onChanged: _onQueryChanged,
@@ -701,8 +701,8 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     if (_offMyPosition) {
       rows.add(
         _PlaceRow(
-          title: 'Send this location',
-          subtitle: 'The point under the pin on the map',
+          title: AppLocalizations.of(context)!.location_sendThis,
+          subtitle: AppLocalizations.of(context)!.location_sendThisSub,
           icon: Icons.push_pin_outlined,
           onTap: _busy ? null : () => unawaited(_choosePin()),
         ),
@@ -710,23 +710,22 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     } else if (_fix != null) {
       rows.add(
         _PlaceRow(
-          title: 'Send your current location',
-          subtitle: accuracySentence(_fix!.accuracyM),
+          title: AppLocalizations.of(context)!.location_sendCurrent,
+          subtitle: accuracySentence(AppLocalizations.of(context)!, _fix!.accuracyM),
           icon: Icons.my_location_rounded,
           onTap: _busy ? null : () => unawaited(_chooseMine()),
         ),
       );
     } else if (_locating || access == null) {
-      rows.addAll(_skeletons(1, label: 'Finding where you are'));
+      rows.addAll(_skeletons(1, label: AppLocalizations.of(context)!.location_finding));
     } else if (_fixFailed) {
       rows.add(
-        const _Line(
-          "Your location couldn't be found just now. Tap refresh at the top "
-          'to try again, or search for a place in Nearby places.',
+        _Line(
+          AppLocalizations.of(context)!.location_notFoundNow,
         ),
       );
     } else {
-      rows.add(const _Line('Move the map to choose a point.'));
+      rows.add(_Line(AppLocalizations.of(context)!.location_moveMap));
     }
     rows.addAll(widget.leadingRows);
     return rows;
@@ -739,19 +738,19 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     final rows = <Widget>[];
 
     if (query.isNotEmpty) {
-      rows.add(const _Header('Search results'));
+      rows.add(_Header(AppLocalizations.of(context)!.location_searchResults));
       if (_searchFailed) {
         rows.add(
-          const _Line(
-            "Search isn't available right now. Try again in a moment.",
+          _Line(
+            AppLocalizations.of(context)!.location_searchUnavailable,
           ),
         );
       } else if (query.length < 2) {
-        rows.add(const _Line('Keep typing to search for a place.'));
+        rows.add(_Line(AppLocalizations.of(context)!.location_keepTyping));
       } else if (_results.isEmpty && _searching) {
         rows.addAll(_skeletons(2));
       } else if (_results.isEmpty) {
-        rows.add(const _Line('No places match that search.'));
+        rows.add(_Line(AppLocalizations.of(context)!.location_noMatch));
       }
       for (final r in _results) {
         final street = r.street?.trim() ?? '';
@@ -771,24 +770,22 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
 
     final access = _access;
     if (_nearbyLoading && (_nearby == null || _nearby!.isEmpty)) {
-      rows.addAll(_skeletons(3, label: 'Finding nearby places'));
+      rows.addAll(_skeletons(3, label: AppLocalizations.of(context)!.location_findingNearby));
     } else if (_nearbyFailed) {
       rows.add(
-        const _Line(
-          "Nearby places can't be shown right now. You can still search for "
-          'a place.',
+        _Line(
+          AppLocalizations.of(context)!.location_nearbyUnavailable,
         ),
       );
     } else if (_nearby != null && _nearby!.isEmpty) {
-      rows.add(const _Line('No nearby places found'));
+      rows.add(_Line(AppLocalizations.of(context)!.location_noNearby));
     } else if (_nearby == null &&
         _pin == null &&
         access != null &&
         access != LocationAccess.granted) {
       rows.add(
-        const _Line(
-          'Search for a place, or move the map in Precise location to '
-          'choose a point.',
+        _Line(
+          AppLocalizations.of(context)!.location_searchOrMove,
         ),
       );
     }
@@ -805,9 +802,9 @@ class _SendLocationSheetState extends ConsumerState<SendLocationSheet> {
     return rows;
   }
 
-  List<Widget> _skeletons(int n, {String label = 'Loading places'}) => [
+  List<Widget> _skeletons(int n, {String? label}) => [
     Semantics(
-      label: label,
+      label: label ?? AppLocalizations.of(context)!.location_loadingPlaces,
       child: Column(
         children: [
           for (var i = 0; i < n; i++)
@@ -953,16 +950,12 @@ class _LocationOffNote extends StatelessWidget {
       children: [
         Text(
           serviceOff
-              ? 'Location is turned off on this phone, so your current '
-                  'location is not shown. You can still search for a place, '
-                  'or turn location on in Settings.'
-              : "Attune can't see where you are, so your current location is "
-                  'not shown. You can still search for a place, or allow '
-                  'location for Attune in Settings.',
+              ? AppLocalizations.of(context)!.location_serviceOff
+              : AppLocalizations.of(context)!.location_noPermission,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         AppTextButton(
-          text: 'Open Settings',
+          text: AppLocalizations.of(context)!.location_openSettings,
           alignment: Alignment.centerLeft,
           minimumSize: const Size(44, 44),
           onPressed: onOpenSettings,
@@ -994,27 +987,19 @@ class _WhatIsShared extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const BottomSheetHeader(title: 'What is shared'),
+            BottomSheetHeader(title: AppLocalizations.of(context)!.location_whatIsShared),
             Text(
-              'Only the place you choose is sent, once, when you tap send. '
-              'Your partner sees it in the chat as a small map with its name '
-              'and your note, and can open it in Maps.',
+              AppLocalizations.of(context)!.location_explainOne,
               style: style,
             ),
             const SizedBox(height: Spacing.sm),
             Text(
-              'Attune never shares where you are on its own, and nothing '
-              'updates after you send it. Within 5 minutes of sending, you '
-              'can delete the message, and its place is deleted with it. '
-              'After that, it stays in the chat.',
+              AppLocalizations.of(context)!.location_explainTwo,
               style: style,
             ),
             const SizedBox(height: Spacing.sm),
             Text(
-              'If you choose to share your live location, your partner sees '
-              'where you are as you move, for 15 minutes, 1 hour or 8 hours. '
-              'Only your latest location is kept, and it is deleted when '
-              'sharing stops.',
+              AppLocalizations.of(context)!.location_explainThree,
               style: style,
             ),
           ],

@@ -99,7 +99,7 @@ class _DiscoverFeedScreenState extends ConsumerState<DiscoverFeedScreen> {
                   if (index == 0) {
                     final isAllSelected = selected.isEmpty;
                     return AppFilterChip(
-                      label: 'All',
+                      label: AppLocalizations.of(context)!.opinions_all,
 
                       selectedColor: colorScheme.primary.withOpacity(.8),
                       selected: isAllSelected,
@@ -158,8 +158,8 @@ class _DiscoverFeedScreenState extends ConsumerState<DiscoverFeedScreen> {
             child: Center(
               child: EmptyStateWidget(
                 icon: Icons.rate_review_outlined,
-                title: 'No opinions yet',
-                subtitle: 'Be the first to share your thoughts',
+                title: AppLocalizations.of(context)!.opinions_noOpinionsYet,
+                subtitle: AppLocalizations.of(context)!.opinions_discoverEmptySub,
                 onAction: () {
                   CreateContentChooser.show(
                     context: context,
@@ -167,7 +167,7 @@ class _DiscoverFeedScreenState extends ConsumerState<DiscoverFeedScreen> {
                     onOpinionPosted: () => ref.invalidate(discoverFeedProvider),
                   );
                 },
-                actionLabel: 'Write your first opinion',
+                actionLabel: AppLocalizations.of(context)!.opinions_writeFirst,
               ),
             ),
           ),

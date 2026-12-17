@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/data/models/ai_session_model.dart';
@@ -54,7 +55,7 @@ void main() {
           // MaterialApp.router, not MaterialApp: the header's tap handler
           // calls pushNamed, so a bare MaterialApp throws "No GoRouter
           // found in context" when a gesture reaches it.
-          child: MaterialApp.router(
+          child: MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             routerConfig: GoRouter(
               initialLocation: '/',
               routes: [

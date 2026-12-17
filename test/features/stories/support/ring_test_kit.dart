@@ -1,4 +1,5 @@
 // Shared doubles for the Wave 4 ring and calendar suites.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -290,7 +291,7 @@ Future<void> pumpRings(
         ),
         ...overrides,
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         theme: AppTheme.lightTheme,
         home: Directionality(
           textDirection: direction,

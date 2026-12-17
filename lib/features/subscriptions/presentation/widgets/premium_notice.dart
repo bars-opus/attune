@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Where a premium result would be: one calm line and "See plans" (Spec
 /// §8). Never an error colour, never a count or a deadline. Used for a
@@ -10,11 +11,12 @@ import 'package:flutter/material.dart';
 class PremiumNotice extends StatelessWidget {
   const PremiumNotice({
     super.key,
-    this.message = 'This is part of Plus.',
+    this.message,
     this.need = PremiumNeed.couples,
   });
 
-  final String message;
+  /// Overrides the default line.
+  final String? message;
   final PremiumNeed need;
 
   @override
@@ -33,14 +35,14 @@ class PremiumNotice extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            message,
+            message ?? AppLocalizations.of(context)!.subscriptions_partOfPlus,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSecondaryContainer,
             ),
           ),
           const SizedBox(height: Spacing.smMd),
           FlowSecondaryButton(
-            label: 'See plans',
+            label: AppLocalizations.of(context)!.subscriptions_seePlans,
             onPressed: () => showPremiumPaywall(context, need),
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:attune/core/utils/device_localizations.dart';
 // Send location fix pass (final review I-2, I-3): live location's app-level
 // triggers, warmed once from App.initState like the chat and story outbox
 // triggers. At app start, at every sign-in, on resume and when the network
@@ -99,7 +100,9 @@ class LiveLocationStartup {
       }
       await _ref
           .read(liveLocationControllerProvider.notifier)
-          .resume(share, chatName: record.chatName ?? 'your partner');
+          .resume(share, chatName:
+              record.chatName ??
+              deviceLocalizations().location_yourPartnerLower);
     } catch (_) {
       // Offline: the next trigger tries again.
     }

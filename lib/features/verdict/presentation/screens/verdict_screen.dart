@@ -1,16 +1,10 @@
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/verdict/data/models/services/verdict_service.dart';
 import 'package:attune/features/verdict/data/models/verdict.dart';
 import 'package:attune/features/verdict/presentation/providers/verdict_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-/// Spec 8 (F15 (1), P10): ATTUNE_RISK_SOLUTIONS §2.3 item 2, verbatim, on
-/// every shared conflict-adjacent insight.
-const kCoFramingLine =
-    'This is a pattern, not a verdict on either of you. Citing it as '
-    'evidence in an argument usually backfires — if you want to talk about '
-    "it, ask, don't quote.";
 
 class VerdictScreen extends ConsumerStatefulWidget {
   const VerdictScreen({super.key});
@@ -78,7 +72,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Your monthly summary'),
+        title: Text(AppLocalizations.of(context)!.verdict_title),
         centerTitle: true,
         leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
@@ -99,7 +93,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
               context,
               message:
                   state.message ??
-                  'Keep using Attune at your own pace and this summary will become available when there is enough to ground it.',
+                  AppLocalizations.of(context)!.verdict_notEnoughBody,
             ),
             VerdictLoadStatus.queued || VerdictLoadStatus.processing =>
               _buildQueuedState(context, state.message),
@@ -160,7 +154,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
             ),
           if (_showFull) ...[
             Gap(Spacing.xl.h),
-            _buildSectionTitle(context, 'Strengths'),
+            _buildSectionTitle(context, AppLocalizations.of(context)!.verdict_strengths),
             Gap(Spacing.md.h),
             ...verdict.strengths.map(
               (item) => _buildItemCard(
@@ -172,10 +166,11 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
               ),
             ),
             Gap(Spacing.xl.h),
-            _buildSectionTitle(context, 'Watch areas'),
+            _buildSectionTitle(context, AppLocalizations.of(context)!.verdict_watchAreas),
             Gap(Spacing.xs.h),
             Text(
-              kCoFramingLine,
+              // Spec 8 (F15 (1), P10): ATTUNE_RISK_SOLUTIONS §2.3 item 2, verbatim.
+              AppLocalizations.of(context)!.verdict_coFraming,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -192,7 +187,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
             ),
             if (verdict.oneAction.trim().isNotEmpty) ...[
               Gap(Spacing.xl.h),
-              _buildSectionTitle(context, 'One conversation starter'),
+              _buildSectionTitle(context, AppLocalizations.of(context)!.verdict_conversationStarter),
               Gap(Spacing.md.h),
               Container(
                 padding: EdgeInsets.all(Spacing.md.w),
@@ -223,7 +218,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
             ),
             Gap(Spacing.lg.h),
             AppButton(
-              label: 'Dismiss',
+              label: AppLocalizations.of(context)!.verdict_dismiss,
               onPressed: () async {
                 await ref
                     .read(verdictServiceProvider)
@@ -335,7 +330,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
             ),
             Gap(Spacing.md.h),
             Text(
-              'Not enough shared data yet',
+              AppLocalizations.of(context)!.verdict_notEnoughTitle,
               style: textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
@@ -347,7 +342,7 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
             ),
             Gap(Spacing.lg.h),
             AppButton(
-              label: 'Start a check-in',
+              label: AppLocalizations.of(context)!.verdict_startCheckIn,
               onPressed: () => Navigator.pop(context),
               size: ButtonSize.medium,
             ),
@@ -369,14 +364,14 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
             const CircularProgressIndicator(),
             Gap(Spacing.lg.h),
             Text(
-              'Your summary is being prepared',
+              AppLocalizations.of(context)!.verdict_preparing,
               style: textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             Gap(Spacing.sm.h),
             Text(
               message ??
-                  'Check back shortly to see the patterns reflected in your shared data.',
+                  AppLocalizations.of(context)!.verdict_preparingBody,
               style: textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -396,13 +391,13 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Your summary is unavailable right now.',
+              AppLocalizations.of(context)!.verdict_unavailable,
               style: textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             Gap(Spacing.sm.h),
             Text(
-              'Try again later.',
+              AppLocalizations.of(context)!.verdict_unavailableBody,
               style: textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -412,21 +407,6 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
     );
   }
 
-  String _formatPeriod(DateTime periodStart) {
-    const months = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-    return '${months[periodStart.month - 1]} ${periodStart.year}';
-  }
+  String _formatPeriod(DateTime periodStart) =>
+      MyDateFormat.toMonthYear(periodStart);
 }

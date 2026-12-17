@@ -5,6 +5,11 @@ import 'dart:io';
 import 'package:attune/features/couple_map/widget/domain/couple_widget_payload.dart';
 import 'package:attune/features/location/domain/distance_copy.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 const fixturePath =
     'test/features/couple_map/widget/fixtures/couple_widget_vectors.json';
@@ -130,7 +135,7 @@ Map<String, Object?> expectFor(String? raw) {
   final clock =
       off == null
           ? null
-          : '${formatClock(now.toUtc().add(Duration(minutes: off)))} there';
+          : '${formatClock(_l10n, now.toUtc().add(Duration(minutes: off)))} there';
   final headlineIsClock = clock != null && v.headline == clock;
   final clockLine = v.clockLine != null;
   return {

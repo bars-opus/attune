@@ -48,7 +48,7 @@ class OpinionMoreData {
     return [
       SettingsSection(
         id: 'opinion_actions',
-        title: 'Opinion',
+        title: AppLocalizations.of(context)!.opinions_opinionWord,
         items: [
           // Spec 1 W9b: "Need support now?" on every post, whatever it says
           // (opinions_safety_v1 only). The menu closes first.
@@ -72,7 +72,7 @@ class OpinionMoreData {
           if (!isOwnPost)
             SettingsConfig(
               id: 'report',
-              title: 'Report',
+              title: AppLocalizations.of(context)!.opinions_report,
               subtitle: '',
               icon: Icons.flag_outlined,
               type: SettingsItemType.destructive,
@@ -89,8 +89,8 @@ class OpinionMoreData {
           if (onHide != null)
             SettingsConfig(
               id: 'hide',
-              title: 'Hide this opinion',
-              subtitle: 'You will not see this in your feeds',
+              title: AppLocalizations.of(context)!.opinions_hide,
+              subtitle: AppLocalizations.of(context)!.opinions_hideSub,
               icon: Icons.visibility_off_outlined,
               type: SettingsItemType.action,
               iconColor: Theme.of(
@@ -105,8 +105,8 @@ class OpinionMoreData {
           if (!isOwnPost && onMute != null)
             SettingsConfig(
               id: 'mute',
-              title: 'Mute this person',
-              subtitle: 'Stop seeing their opinions',
+              title: AppLocalizations.of(context)!.opinions_mute,
+              subtitle: AppLocalizations.of(context)!.opinions_muteSub,
               icon: Icons.volume_off_outlined,
               type: SettingsItemType.action,
               iconColor: Theme.of(
@@ -121,8 +121,8 @@ class OpinionMoreData {
           if (canEdit)
             SettingsConfig(
               id: 'edit',
-              title: 'Edit',
-              subtitle: 'Within 15 minutes of posting',
+              title: AppLocalizations.of(context)!.opinions_edit,
+              subtitle: AppLocalizations.of(context)!.opinions_editSub,
               icon: Icons.edit_outlined,
               type: SettingsItemType.action,
               iconColor: Theme.of(
@@ -133,7 +133,7 @@ class OpinionMoreData {
             ),
           SettingsConfig(
             id: 'copy',
-            title: 'Copy text',
+            title: AppLocalizations.of(context)!.opinions_copyText,
             subtitle: '',
             icon: Icons.copy_outlined,
             type: SettingsItemType.action,
@@ -143,7 +143,7 @@ class OpinionMoreData {
             onTap: () async {
               await Clipboard.setData(ClipboardData(text: opinion.content));
               if (context.mounted) {
-                context.showInfoSnackbar('Copied to clipboard');
+                context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_copied);
               }
             },
             order: 4,
@@ -151,7 +151,7 @@ class OpinionMoreData {
           if (isOwnPost)
             SettingsConfig(
               id: 'delete',
-              title: 'Delete',
+              title: AppLocalizations.of(context)!.opinions_delete,
               subtitle: '',
               icon: Icons.delete_outline,
               type: SettingsItemType.destructive,
@@ -173,12 +173,12 @@ class OpinionMoreData {
   }) {
     // Reason list is the FORUM.md §8 set (matches the comment report dialog).
     const reasons = [
-      'Identifies a real person',
-      'Harmful or dangerous content',
-      'Explicit sexual content',
-      'Hate speech or discrimination',
-      'Spam',
-      'Other',
+      'Identifies a real person', // i18n-ignore: stored reason
+      'Harmful or dangerous content', // i18n-ignore: stored reason
+      'Explicit sexual content', // i18n-ignore: stored reason
+      'Hate speech or discrimination', // i18n-ignore: stored reason
+      'Spam', // i18n-ignore: stored reason
+      'Other', // i18n-ignore: stored reason
     ];
     // Spec 1 W9b: read once, as the list opens (opinions_safety_v1). The
     // at-risk reason comes first.
@@ -201,18 +201,17 @@ class OpinionMoreData {
                 Padding(
                   padding: EdgeInsets.all(Spacing.md.w),
                   child: Text(
-                    'Report this opinion',
+                    AppLocalizations.of(context)!.opinions_reportThisOpinion,
                     style: Theme.of(sheetContext).textTheme.titleMedium,
                   ),
                 ),
                 for (final reason in shown)
                   ListTile(
                     title: Text(
-                      reason == atRiskReportReason
-                          ? AppLocalizations.of(
-                            sheetContext,
-                          )!.opinions_reportAtRisk
-                          : reason,
+                      opinionReportReasonLabel(
+                        AppLocalizations.of(sheetContext)!,
+                        reason,
+                      ),
                     ),
                     onTap: () async {
                       Navigator.pop(sheetContext);
@@ -255,7 +254,7 @@ class OpinionMoreData {
                       );
                       if (context.mounted) {
                         context.showInfoSnackbar(
-                          'Thank you. We will review this within 24 hours.',
+                          AppLocalizations.of(context)!.opinions_reportThanks24,
                         );
                       }
                     },

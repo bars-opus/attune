@@ -7,6 +7,7 @@ import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Builds the controller (seam for tests).
 final storyPinControllerFactoryProvider =
@@ -95,16 +96,18 @@ class _PinToggleBodyState extends ConsumerState<_PinToggleBody> {
     if (c == null) return const SizedBox.shrink();
     final place = c.place;
     final sub = switch (c.notice) {
-      StoryPinNotice.paused => 'Your area is paused',
-      StoryPinNotice.nearHome => 'This looks near your home area',
-      StoryPinNotice.notFound => "Couldn't find this place",
-      StoryPinNotice.allowLocation => 'Allow location for Attune to pin places',
-      StoryPinNotice.turnOnLocation => 'Turn on location to pin places',
+      StoryPinNotice.paused => AppLocalizations.of(context)!.coupleMap_pinPaused,
+      StoryPinNotice.nearHome => AppLocalizations.of(context)!.coupleMap_pinNearHome,
+      StoryPinNotice.notFound => AppLocalizations.of(context)!.coupleMap_pinNotFound,
+      StoryPinNotice.allowLocation => AppLocalizations.of(context)!.coupleMap_pinAllow,
+      StoryPinNotice.turnOnLocation => AppLocalizations.of(context)!.coupleMap_pinTurnOn,
       null =>
         c.resolving
-            ? 'Finding this place…'
+            ? AppLocalizations.of(context)!.coupleMap_pinFinding
             : (c.on && place != null
-                ? (c.approximate ? '${place.label} · approximate' : place.label)
+                ? (c.approximate
+                    ? AppLocalizations.of(context)!.coupleMap_approximate(place.label)
+                    : place.label)
                 : null),
     };
     // "Allow location": the whole pill is the target — it asks again while
@@ -119,10 +122,13 @@ class _PinToggleBodyState extends ConsumerState<_PinToggleBody> {
     return Semantics(
       container: true,
       button: needsAllow,
-      label: sub == null ? 'Pin to our map' : 'Pin to our map. $sub',
+      label:
+          sub == null
+              ? AppLocalizations.of(context)!.coupleMap_pinToMap
+              : AppLocalizations.of(context)!.coupleMap_pinToMapSub(sub),
       hint:
           needsAllow
-              ? (c.canAsk ? 'Asks for location' : 'Opens Settings')
+              ? (c.canAsk ? AppLocalizations.of(context)!.coupleMap_asksLocation : AppLocalizations.of(context)!.coupleMap_opensSettings)
               : null,
       onTap: needsAllow ? allow : null,
       // The camera route has no Scaffold around this overlay; the Switch
@@ -167,7 +173,7 @@ class _PinToggleBodyState extends ConsumerState<_PinToggleBody> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Pin to our map',
+                                AppLocalizations.of(context)!.coupleMap_pinToMap,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -193,7 +199,7 @@ class _PinToggleBodyState extends ConsumerState<_PinToggleBody> {
                         // button, so a screen reader can still flip it.
                         Semantics(
                           container: needsAllow,
-                          label: needsAllow ? 'Pin to our map' : null,
+                          label: needsAllow ? AppLocalizations.of(context)!.coupleMap_pinToMap : null,
                           child: Switch(
                             value: c.on,
                             onChanged: (v) => c.setOn(v),

@@ -10,11 +10,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class TranslatorLimitReached implements Exception {
   const TranslatorLimitReached(this.message);
 
-  final String message;
+  /// The server's own words, or null when it sent none: the sheet then shows
+  /// its own translated limit line.
+  final String? message;
 }
-
-const kTranslatorLimitCopy =
-    "You've used the translator a lot today. Try again tomorrow.";
 
 /// What a failed translate call means to the sheet.
 Exception translatorFailure(Object error) {
@@ -22,7 +21,7 @@ Exception translatorFailure(Object error) {
     final details = error.details;
     final message = details is Map ? details['message'] : null;
     return TranslatorLimitReached(
-      message is String && message.isNotEmpty ? message : kTranslatorLimitCopy,
+      message is String && message.isNotEmpty ? message : null,
     );
   }
   if (error is TimeoutException) return Exception('TIMEOUT');

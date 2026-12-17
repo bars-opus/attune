@@ -24,8 +24,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fakes.dart';
 import 'widget/support/memory_widget_store.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 import '../location/presence_repository_test.dart'
     show FakePresenceGateway, FakeSampler;
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 class _NoReminders extends RemindersListNotifier {
   @override
@@ -93,7 +99,7 @@ Future<FakePresenceGateway> _pump(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: ValueListenableBuilder<bool>(
                   valueListenable: visible,
@@ -352,16 +358,16 @@ void main() {
     await _pump(t, const [_self]);
     // A toggle row isn't an InkWell (info_row_widget.dart): tap its switch.
     final toggle = find.descendant(
-      of: find.widgetWithText(InfoRowWidget, widgetToggleTitle),
+      of: find.widgetWithText(InfoRowWidget, widgetToggleTitle(_l10n)),
       matching: find.byType(Switch),
     );
     await t.ensureVisible(toggle);
     await t.pumpAndSettle();
-    expect(find.text(widgetPreviewLabel), findsNothing);
+    expect(find.text(widgetPreviewLabel(_l10n)), findsNothing);
     await t.tap(toggle);
     await t.pumpAndSettle();
     expect(await CoupleWidgetSync.isEnabled(), isTrue);
-    expect(find.text(widgetPreviewLabel), findsOneWidget);
+    expect(find.text(widgetPreviewLabel(_l10n)), findsOneWidget);
     await t.ensureVisible(toggle);
     await t.pumpAndSettle();
     await t.tap(toggle);

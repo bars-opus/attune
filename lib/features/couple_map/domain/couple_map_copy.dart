@@ -2,11 +2,13 @@ import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/domain/distance_copy.dart';
 import 'package:attune/features/location/domain/location_access.dart';
 import 'package:attune/features/location/domain/partner_distance.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 // widgets.dart (not foundation.dart): it also exports `characters`.
 import 'package:flutter/widgets.dart';
 
 /// The top-left chip: always visible, so you always know who can see you.
 String sharingChipLabel(
+  AppLocalizations l,
   PresenceState s, {
   required LocationAccess access,
   required String partnerName,
@@ -14,27 +16,27 @@ String sharingChipLabel(
 }) {
   switch (s.status) {
     case PresenceStatus.off:
-      return 'Off';
+      return l.coupleMap_chipOff;
     case PresenceStatus.paused:
       final until = s.pausedUntil;
-      if (until == null) return 'Paused';
+      if (until == null) return l.coupleMap_chipPaused;
       final left = until.difference(now);
       return left.isNegative || left == Duration.zero
-          ? 'Paused'
-          : 'Paused · ${pauseRemainingLabel(left)}';
+          ? l.coupleMap_chipPaused
+          : l.coupleMap_chipPausedFor(pauseRemainingLabel(l, left));
     case PresenceStatus.sharing:
-      if (access != LocationAccess.granted) return 'Location is off for Attune';
-      return 'Sharing my area with $partnerName';
+      if (access != LocationAccess.granted) return l.coupleMap_chipLocationOff;
+      return l.coupleMap_chipSharingWith(partnerName);
   }
 }
 
 /// "42 min", "1 h", "7 h 5 min". Rounded up, so it never says 0.
-String pauseRemainingLabel(Duration d) {
+String pauseRemainingLabel(AppLocalizations l, Duration d) {
   final mins = (d.inSeconds / 60).ceil().clamp(1, 1 << 30);
-  if (mins < 60) return '$mins min';
+  if (mins < 60) return l.coupleMap_minutes(mins);
   final h = mins ~/ 60;
   final m = mins % 60;
-  return m == 0 ? '$h h' : '$h h $m min';
+  return m == 0 ? l.coupleMap_hours(h) : l.coupleMap_hoursMinutes(h, m);
 }
 
 enum CoupleMapNotice { notSharing, locationOff, justYou }
@@ -53,12 +55,10 @@ CoupleMapNotice? coupleMapNotice(CoupleMapPresence p, LocationAccess access) {
   return CoupleMapNotice.justYou;
 }
 
-String noticeText(CoupleMapNotice n) => switch (n) {
-  CoupleMapNotice.notSharing =>
-    'See how far apart you are — shares your neighbourhood, never your address',
-  CoupleMapNotice.locationOff =>
-    'Turn on location for Attune to share your area',
-  CoupleMapNotice.justYou => 'Just you on the map right now',
+String noticeText(AppLocalizations l, CoupleMapNotice n) => switch (n) {
+  CoupleMapNotice.notSharing => l.coupleMap_noticeNotSharing,
+  CoupleMapNotice.locationOff => l.coupleMap_noticeLocationOff,
+  CoupleMapNotice.justYou => l.coupleMap_noticeJustYou,
 };
 
 @immutable
@@ -76,6 +76,7 @@ class DistanceCardCopy {
 }
 
 DistanceCardCopy distanceCardCopy(
+  AppLocalizations l,
   PartnerDistance d, {
   String? partnerName,
   int? myUtcOffsetMinutes,
@@ -84,20 +85,25 @@ DistanceCardCopy distanceCardCopy(
   if (d.tone == DistanceTone.together) {
     return DistanceCardCopy(
       headline:
-          d.partnerCity == null ? 'Together' : 'Together · ${d.partnerCity}',
+          d.partnerCity == null
+              ? l.coupleMap_together
+              : l.coupleMap_togetherIn(d.partnerCity!),
       details: '',
       together: true,
     );
   }
-  final copy = distanceCopy(d, partnerName: partnerName, now: now);
+  final copy = distanceCopy(l, d, partnerName: partnerName, now: now);
   final offset = d.partnerUtcOffsetMinutes;
   final segments = <String>[
-    if (!copy.headline.contains(' km')) '${formatKm(d.km)} apart',
-    if (d.partnerCity != null) 'in ${d.partnerCity}',
+    if (copy.headline != l.location_apart(formatKm(l, d.km)))
+      l.location_apart(formatKm(l, d.km)),
+    if (d.partnerCity != null) l.coupleMap_inCity(d.partnerCity!),
     if (offset != null &&
         offset != myUtcOffsetMinutes &&
-        !copy.headline.endsWith('where they are'))
-      '${formatClock(now.toUtc().add(Duration(minutes: offset)))} there',
+        !(d.tone == DistanceTone.distant))
+      l.location_clockThere(
+        formatClock(l, now.toUtc().add(Duration(minutes: offset))),
+      ),
   ];
   return DistanceCardCopy(
     headline: copy.headline,

@@ -13,6 +13,7 @@ import 'package:attune/features/location/domain/partner_distance.dart';
 /// untagged trip would silently lose the best part of the feature. Kept
 /// deliberately narrow instead -- only words that plainly mean travelling
 /// to each other. Anything ambiguous shows no countdown.
+// i18n-ignore: words matched against event titles, never shown.
 const _reunionWords = <String>[
   'visit',
   'visiting',
@@ -37,6 +38,7 @@ const _reunionWords = <String>[
 ///
 /// A work trip is still time apart; counting down to it would invert the
 /// meaning entirely.
+// i18n-ignore: words matched against event titles, never shown.
 const _notReunionWords = <String>[
   'work trip',
   'business trip',

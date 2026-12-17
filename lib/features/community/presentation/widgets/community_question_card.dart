@@ -44,7 +44,7 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to save: $e')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.community_saveFailed(e.toString()))),
         );
       }
     } finally {
@@ -52,16 +52,49 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
     }
   }
 
+  /// The question's game, as a person reads it.
+  String _typeDisplay(AppLocalizations l) {
+    switch (widget.question.type) {
+      case 'this_or_that':
+        return l.community_typeThisOrThat;
+      case 'truth_or_dare':
+        return widget.question.questionType == 'truth'
+            ? l.community_typeTruth
+            : l.community_typeDare;
+      default:
+        return '';
+    }
+  }
+
+  /// The question's tone, with its emoji.
+  String _toneDisplay(AppLocalizations l) {
+    switch (widget.question.tone) {
+      case 'connecting':
+        return l.community_toneConnecting;
+      case 'romantic':
+        return l.community_toneRomantic;
+      case 'playful':
+        return l.community_tonePlayful;
+      case 'spicy':
+        return l.community_toneSpicy;
+      case 'intimate':
+        return l.community_toneIntimate;
+      default:
+        return widget.question.tone;
+    }
+  }
+
   void _showReportDialog() {
+    final l = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Report question'),
-        content: const Text('Why are you reporting this question?'),
+        title: Text(l.community_reportTitle),
+        content: Text(l.community_reportWhy),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(l.community_cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -76,11 +109,11 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
               )).future);
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Thank you for reporting. We will review it.')),
+                  SnackBar(content: Text(l.community_reportThanks)),
                 );
               }
             },
-            child: const Text('Inappropriate'),
+            child: Text(l.community_reasonInappropriate),
           ),
           TextButton(
             onPressed: () async {
@@ -95,11 +128,11 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
               )).future);
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Thank you for reporting. We will review it.')),
+                  SnackBar(content: Text(AppLocalizations.of(context)!.community_reportThanks)),
                 );
               }
             },
-            child: const Text('Offensive'),
+            child: Text(l.community_reasonOffensive),
           ),
         ],
       ),
@@ -144,7 +177,7 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
                     Text(widget.question.typeIcon, style: const TextStyle(fontSize: 12)),
                     Gap(Spacing.xs.w),
                     Text(
-                      widget.question.typeDisplay,
+                      _typeDisplay(AppLocalizations.of(context)!),
                       style: textTheme.labelSmall?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -161,7 +194,7 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
                   borderRadius: BorderRadius.circular(BorderRadiusTokens.sm.r),
                 ),
                 child: Text(
-                  widget.question.toneDisplay,
+                  _toneDisplay(AppLocalizations.of(context)!),
                   style: textTheme.labelSmall?.copyWith(
                     color: widget.question.toneColor,
                   ),
@@ -174,8 +207,8 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
                 onSelected: (value) {
                   if (value == 'report') _showReportDialog();
                 },
-                itemBuilder: (context) => const [
-                  GlassMenuItem(value: 'report', label: 'Report'),
+                itemBuilder: (context) => [
+                  GlassMenuItem(value: 'report', label: AppLocalizations.of(context)!.community_report),
                 ],
               ),
             ],
@@ -200,7 +233,7 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
                   style: textTheme.bodySmall,
                 ),
                 Gap(Spacing.sm.w),
-                Text('vs', style: textTheme.bodySmall),
+                Text(AppLocalizations.of(context)!.community_vs, style: textTheme.bodySmall),
                 Gap(Spacing.sm.w),
                 Text(
                   '${widget.question.emojiB ?? ''} ${widget.question.optionB}',
@@ -214,14 +247,14 @@ class _CommunityQuestionCardState extends ConsumerState<CommunityQuestionCard> {
           Row(
             children: [
               Text(
-                'Used ${widget.question.communityUsageCount} times',
+                AppLocalizations.of(context)!.community_usedTimes(widget.question.communityUsageCount),
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withOpacity(0.5),
                 ),
               ),
               const Spacer(),
               AppButton(
-                label: _isSaved ? '✓ Saved' : 'Save →',
+                label: _isSaved ? AppLocalizations.of(context)!.community_saved : AppLocalizations.of(context)!.community_save,
                 onPressed: _isSaving ? null : _toggleSave,
                 size: ButtonSize.small,
                 width: 100.w,

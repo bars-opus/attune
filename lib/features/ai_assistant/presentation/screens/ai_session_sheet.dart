@@ -29,7 +29,7 @@
 //
 // So there is exactly ONE redirect widget, it is reached from exactly
 // ONE state field, and it renders the two shapes through ONE call:
-// `resolveCopy(genericRedirectCopy: kAiSessionGenericRedirectCopy)`.
+// `resolveCopy(genericRedirectCopy: AppLocalizations.of(context)!.ai_genericRedirect)`.
 // It never asks which shape it got, and it has nothing to ask with.
 // A widget test renders both shapes and compares the resulting trees
 // element by element; another reads this file's declarations and fails
@@ -46,6 +46,7 @@ import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -58,60 +59,6 @@ import '../providers/ai_assistant_providers.dart';
 import '../providers/ai_session_provider.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 import 'package:attune/features/subscriptions/data/premium_errors.dart';
-
-// ---------------------------------------------------------------------
-// Copy. Exported as constants so a test asserts the SAME string the
-// widget renders rather than a transcription that can drift.
-// ---------------------------------------------------------------------
-
-const String kAiSessionIdeasLabel = 'Ideas';
-const String kAiSessionNearbyLabel = 'Nearby';
-const String kAiSessionPrivateLabel = 'Just me';
-const String kAiSessionSharedLabel = 'Both of us';
-const String kAiSessionStartLabel = 'Start';
-const String kAiSessionApproveLabel = 'Approve and start';
-const String kAiSessionReReviewLabel = 'Review again';
-const String kAiSessionRefreshLabel = 'Check again';
-const String kAiSessionShareLabel = 'Share to chat';
-const String kAiSessionPublishLabel = 'Share with your partner';
-const String kAiSessionDiscardLabel = 'Discard';
-const String kAiSessionEndLabel = 'End session';
-const String kAiSessionIncludeWindowLabel = 'Include recent messages';
-const String kAiSessionTruncatedLabel = 'Shortened';
-
-/// Deliberately ABSENT from the sheet: there is no "Retry" for a
-/// `CONTEXT_CHANGED`. The remedy is always to re-review and approve the
-/// digest the server returns — a client cannot recompute the digest
-/// (gate 2), so a retry would resend one the server already rejected.
-/// Named here only so a test can assert it is nowhere on screen.
-const String kAiSessionRetryLabel = 'Retry';
-
-const String kAiSessionWaitingForPartnerMessage =
-    'Waiting for your partner to approve.';
-const String kAiSessionContextChangedMessage =
-    'The context changed. Review it again before starting.';
-const String kAiSessionEmptyTranscriptMessage =
-    'Nothing here yet. Ask for something below.';
-const String kAiSessionEndedMessage = 'This session has ended.';
-const String kAiSessionUnavailableMessage =
-    'Sessions are not available right now.';
-
-/// The copy an ordinary redirect shows.
-///
-/// **Passed to `resolveCopy` as the REQUIRED `genericRedirectCopy`**, so
-/// the call site gets back whichever string should be shown without
-/// ever learning which shape it received. It is required rather than
-/// defaulted on the model precisely so a caller cannot discover the
-/// server's copy by comparing against a known default.
-const String kAiSessionGenericRedirectCopy =
-    'I can help with ideas or places nearby. Want to try one of those?';
-
-/// §8.1 requires the safety-resources link be OFFERED, and
-/// `show_safety_resources` is constant-true on every path including the
-/// allowed one — so it is read from the field rather than hardcoded,
-/// and its value is never treated as a signal (being constant, it
-/// cannot be one).
-const String kAiSessionSafetyResourcesLabel = 'Support resources';
 
 // ---------------------------------------------------------------------
 // The sheet
@@ -451,8 +398,8 @@ class _AiSessionSheetState extends ConsumerState<AiSessionSheet> {
           // The clamped kind, so the title names the session that would
           // actually be started.
           kind == AiSessionKind.ideas
-              ? kAiSessionIdeasLabel
-              : kAiSessionNearbyLabel,
+              ? AppLocalizations.of(context)!.ai_ideas
+              : AppLocalizations.of(context)!.ai_nearby,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         actions: [
@@ -460,7 +407,7 @@ class _AiSessionSheetState extends ConsumerState<AiSessionSheet> {
               state.phase == AiSessionPhase.waitingForPartner)
             TextButton(
               onPressed: state.busy ? null : _controller.end,
-              child: const Text(kAiSessionEndLabel),
+              child: Text(AppLocalizations.of(context)!.ai_endSession),
             ),
         ],
       ),
@@ -518,10 +465,10 @@ class _AiSessionSheetState extends ConsumerState<AiSessionSheet> {
             onDiscard: _controller.discardStaged,
             onDismissRedirect: _controller.dismissRedirect,
           ),
-          AiSessionPhase.ended => const Center(
+          AiSessionPhase.ended => Center(
             child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text(kAiSessionEndedMessage),
+              child: Text(AppLocalizations.of(context)!.ai_sessionEnded),
             ),
           ),
         },
@@ -575,7 +522,7 @@ List<AiSessionVisibility> _offeredVisibilities(
 ///
 /// Returns [selected] unchanged when [offered] is EMPTY, because an
 /// empty list is the no-capability case and the caller renders
-/// [kAiSessionUnavailableMessage] instead of a Start button — there is
+/// [AppLocalizations.of(context)!.ai_sessionsUnavailable] instead of a Start button — there is
 /// nothing to clamp to, and inventing a value would be the opposite of
 /// failing closed. The caller must therefore still check for empty;
 /// this function deliberately does not decide that for it.
@@ -636,10 +583,10 @@ class _Preparation extends StatelessWidget {
     // a value for an empty list, so this is where the no-capability
     // case becomes the unavailable message instead of a Start button.
     if (kinds.isEmpty || visibilities.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text(kAiSessionUnavailableMessage),
+          child: Text(AppLocalizations.of(context)!.ai_sessionsUnavailable),
         ),
       );
     }
@@ -649,7 +596,7 @@ class _Preparation extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('What kind?', style: Theme.of(context).textTheme.titleSmall),
+          Text(AppLocalizations.of(context)!.ai_whatKind, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -658,8 +605,8 @@ class _Preparation extends StatelessWidget {
                 ChoiceChip(
                   label: Text(
                     candidate == AiSessionKind.ideas
-                        ? kAiSessionIdeasLabel
-                        : kAiSessionNearbyLabel,
+                        ? AppLocalizations.of(context)!.ai_ideas
+                        : AppLocalizations.of(context)!.ai_nearby,
                   ),
                   selected: kind == candidate,
                   onSelected: withSelectionHaptic((_) => onKind(candidate)),
@@ -667,7 +614,7 @@ class _Preparation extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-          Text('Who can see it?', style: Theme.of(context).textTheme.titleSmall),
+          Text(AppLocalizations.of(context)!.ai_whoCanSee, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -676,8 +623,8 @@ class _Preparation extends StatelessWidget {
                 ChoiceChip(
                   label: Text(
                     candidate == AiSessionVisibility.private
-                        ? kAiSessionPrivateLabel
-                        : kAiSessionSharedLabel,
+                        ? AppLocalizations.of(context)!.ai_justMe
+                        : AppLocalizations.of(context)!.ai_bothOfUs,
                   ),
                   selected: visibility == candidate,
                   onSelected: withSelectionHaptic((_) => onVisibility(candidate)),
@@ -696,7 +643,7 @@ class _Preparation extends StatelessWidget {
             const SizedBox(height: 16),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text(kAiSessionIncludeWindowLabel),
+              title: Text(AppLocalizations.of(context)!.ai_includeRecent),
               value: includeWindow,
               onChanged: onIncludeWindow,
             ),
@@ -714,7 +661,7 @@ class _Preparation extends StatelessWidget {
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text(kAiSessionStartLabel),
+                : Text(AppLocalizations.of(context)!.ai_start),
           ),
         ],
       ),
@@ -751,7 +698,7 @@ class _Approval extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Review what Attune will see', style: textTheme.titleSmall),
+          Text(AppLocalizations.of(context)!.ai_reviewWhatAttuneSees, style: textTheme.titleSmall),
           const SizedBox(height: 12),
           if (review != null) ...[
             if (review.target != null) ...[
@@ -772,7 +719,7 @@ class _Approval extends StatelessWidget {
                     // between calls.
                     if (snippet.truncated)
                       Text(
-                        kAiSessionTruncatedLabel,
+                        AppLocalizations.of(context)!.ai_shortened,
                         style: textTheme.labelSmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
@@ -784,7 +731,7 @@ class _Approval extends StatelessWidget {
           if (contextChanged) ...[
             const SizedBox(height: 16),
             Text(
-              kAiSessionContextChangedMessage,
+              AppLocalizations.of(context)!.ai_contextChanged,
               style: textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.error,
               ),
@@ -792,7 +739,7 @@ class _Approval extends StatelessWidget {
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: state.busy ? null : () => onReReview(),
-              child: const Text(kAiSessionReReviewLabel),
+              child: Text(AppLocalizations.of(context)!.ai_reviewAgain),
             ),
           ] else if (state.error != null) ...[
             const SizedBox(height: 16),
@@ -807,7 +754,7 @@ class _Approval extends StatelessWidget {
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text(kAiSessionApproveLabel),
+                : Text(AppLocalizations.of(context)!.ai_approveAndStart),
           ),
         ],
       ),
@@ -838,11 +785,11 @@ class _WaitingForPartner extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(kAiSessionWaitingForPartnerMessage),
+            Text(AppLocalizations.of(context)!.ai_waitingPartnerApprove),
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: state.busy ? null : () => onRefresh(),
-              child: const Text(kAiSessionRefreshLabel),
+              child: Text(AppLocalizations.of(context)!.ai_checkAgain),
             ),
             if (state.error != null) ...[
               const SizedBox(height: 16),
@@ -893,9 +840,9 @@ class _Transcript extends StatelessWidget {
                 // rendered as emptiness and NEVER as "ended" — doing
                 // that would turn the server's deliberate silence into
                 // a verdict the client is not entitled to draw.
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 24),
-                  child: Text(kAiSessionEmptyTranscriptMessage),
+                  child: Text(AppLocalizations.of(context)!.ai_emptyTranscript),
                 ),
               // Rendered IN THE SERVER'S ORDER, with each turn's own
               // ordinal carried through. Nothing indexes this list by
@@ -1052,7 +999,7 @@ class AiSessionAttuneBubble extends StatelessWidget {
               const SizedBox(height: 8),
               TextButton(
                 onPressed: onShare,
-                child: const Text(kAiSessionShareLabel),
+                child: Text(AppLocalizations.of(context)!.ai_shareToChat),
               ),
             ],
           ],
@@ -1088,7 +1035,7 @@ class _StagedCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Only you can see this', style: textTheme.labelMedium),
+          Text(AppLocalizations.of(context)!.ai_onlyYouCanSee, style: textTheme.labelMedium),
           const SizedBox(height: 8),
           Text(stage.replyText, style: textTheme.bodyMedium),
           for (final source in stage.sources)
@@ -1109,7 +1056,7 @@ class _StagedCard extends StatelessWidget {
             children: [
               FilledButton(
                 onPressed: busy ? null : onPublish,
-                child: const Text(kAiSessionPublishLabel),
+                child: Text(AppLocalizations.of(context)!.ai_shareWithPartner),
               ),
               // NOT presented as a free undo: the generation consumed
               // quota (the row only reached `staged` via
@@ -1117,7 +1064,7 @@ class _StagedCard extends StatelessWidget {
               // happened) and discarding is terminal and COUNTED.
               TextButton(
                 onPressed: busy ? null : onDiscard,
-                child: const Text(kAiSessionDiscardLabel),
+                child: Text(AppLocalizations.of(context)!.ai_discard),
               ),
             ],
           ),
@@ -1137,7 +1084,7 @@ class _StagedCard extends StatelessWidget {
 /// **IT NEVER ASKS WHICH IT GOT, AND IT HAS NOTHING TO ASK WITH.**
 ///
 ///   * the copy comes from ONE total call,
-///     `resolveCopy(genericRedirectCopy: kAiSessionGenericRedirectCopy)`,
+///     `resolveCopy(genericRedirectCopy: AppLocalizations.of(context)!.ai_genericRedirect)`,
 ///     whose generic argument is REQUIRED so this call site cannot
 ///     discover the server's string by comparing against a default;
 ///   * `copy` is private on the model, so `copy != null` cannot compile;
@@ -1203,7 +1150,7 @@ class AiSessionRedirectNotice extends StatelessWidget {
                   // THE ONE CALL. Total, and blind to which shape
                   // arrived.
                   redirect.resolveCopy(
-                    genericRedirectCopy: kAiSessionGenericRedirectCopy,
+                    genericRedirectCopy: AppLocalizations.of(context)!.ai_genericRedirect,
                   ),
                   style: textTheme.bodyMedium,
                 ),
@@ -1217,7 +1164,7 @@ class AiSessionRedirectNotice extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                mode == 'ideas' ? kAiSessionIdeasLabel : kAiSessionNearbyLabel,
+                mode == 'ideas' ? AppLocalizations.of(context)!.ai_ideas : AppLocalizations.of(context)!.ai_nearby,
                 style: textTheme.labelLarge,
               ),
             ),
@@ -1225,13 +1172,13 @@ class AiSessionRedirectNotice extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                kAiSessionSafetyResourcesLabel,
+                AppLocalizations.of(context)!.ai_supportResources,
                 style: textTheme.labelLarge,
               ),
             ),
           Align(
             alignment: Alignment.centerRight,
-            child: TextButton(onPressed: onDismiss, child: const Text('OK')),
+            child: TextButton(onPressed: onDismiss, child: Text(AppLocalizations.of(context)!.ai_ok)),
           ),
         ],
       ),
@@ -1247,41 +1194,41 @@ class AiSessionErrorNotice extends StatelessWidget {
 
   final Object error;
 
-  static String messageFor(Object error) {
+  static String messageFor(AppLocalizations l, Object error) {
     return switch (error) {
       // `state: "preparing"` is a SUCCESS, so this code never means
       // "waiting" — it belongs to a caller that tried to GENERATE
       // without approval.
       AiSessionApprovalRequiredError() =>
-        'Approve the context before asking for something.',
-      AiSessionContextChangedError() => kAiSessionContextChangedMessage,
-      AiSessionBusyError() => 'Already working on this — hang on.',
+        l.ai_errApprovalRequired,
+      AiSessionContextChangedError() => l.ai_contextChanged,
+      AiSessionBusyError() => l.ai_errBusy,
       AiSessionRequestConflictError() =>
-        'That request was already sent with different details.',
+        l.ai_errRequestConflict,
       AiSessionLimitReachedError() =>
-        "You've reached the limit for now — try again later.",
+        l.ai_errLimitReached,
       AiSessionRateLimitedError(retryAfterSeconds: final seconds) =>
-        seconds != null ? 'Try again in $seconds seconds.' : 'Try again later.',
-      AiSessionConsentRequiredError() => "Waiting for your partner's consent.",
-      AiSessionUnavailableError() => 'This session is no longer available.',
+        seconds != null ? l.ai_errTryAgainIn(seconds) : l.ai_errTryAgainLater,
+      AiSessionConsentRequiredError() => l.ai_errConsentWaiting,
+      AiSessionUnavailableError() => l.ai_errSessionGone,
       AiSessionContextTooLargeError() =>
-        'There is too much context — turn off recent messages and try again.',
-      AiSessionOverloadedError() => 'Attune is busy — try again shortly.',
+        l.ai_errContextTooLarge,
+      AiSessionOverloadedError() => l.ai_errOverloaded,
       AiSessionLocationRequiredError() =>
-        'Location is needed for nearby places.',
+        l.ai_errLocationNeeded,
       AiSessionLocationExpiredError() =>
-        'That location reading is stale — try again.',
-      AiSessionRequestFailedError() => "That didn't go through — try again.",
+        l.ai_errLocationStale,
+      AiSessionRequestFailedError() => l.ai_errRequestFailed,
       AiSessionProviderUnavailableError() =>
-        "Attune couldn't reach its provider — try again.",
+        l.ai_errProviderUnreachable,
       AiSessionResultUnavailableError() =>
-        'That result is no longer available.',
+        l.ai_errResultGone,
       AiSessionInvalidInputError() =>
-        'Something about this request was invalid.',
+        l.ai_errInvalid,
       // §12's kill path: the SERVER refusing, which is the authority.
-      AiSessionFeatureDisabledError() => kAiSessionUnavailableMessage,
-      AiSessionInternalError() => 'Something went wrong — try again.',
-      _ => 'Something went wrong — try again.',
+      AiSessionFeatureDisabledError() => l.ai_sessionsUnavailable,
+      AiSessionInternalError() => l.ai_errGeneric,
+      _ => l.ai_errGeneric,
     };
   }
 
@@ -1303,7 +1250,7 @@ class AiSessionErrorNotice extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              messageFor(error),
+              messageFor(AppLocalizations.of(context)!, error),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onErrorContainer,
               ),
@@ -1337,7 +1284,7 @@ class _InstructionField extends StatelessWidget {
               controller: controller,
               enabled: !busy,
               label: '',
-              hintText: 'Ask for something',
+              hintText: AppLocalizations.of(context)!.ai_askForSomething,
               fitContent: true,
               textInputAction: TextInputAction.done,
             ),

@@ -1,6 +1,7 @@
 // The full-screen map (owner, 2026-10-16): no app bar or tabs; a Back
 // button left of the sharing chip; every control clears the notch and the
 // home bar.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/couple_map/domain/couple_map_config.dart';
 import 'package:attune/features/couple_map/presentation/screens/couple_map_screen.dart';
 import 'package:attune/features/couple_map/presentation/widgets/sharing_chip.dart';
@@ -78,7 +79,7 @@ void main() {
                 TextButton(onPressed: onBack, child: Text('map for $rel')),
           ),
         ],
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Builder(
             builder:
                 (context) => Scaffold(

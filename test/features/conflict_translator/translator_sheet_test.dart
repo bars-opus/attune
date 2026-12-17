@@ -1,6 +1,7 @@
 // Spec 8 (P7, P8, M5; F15 (2)): the sheet offers NVC or plain words,
 // remembered on this device; a writer card replaces the rewrite; the
 // seventh need reads naturally.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/conflict_translator/data/models/translator_request.dart';
 import 'package:attune/features/conflict_translator/data/models/translator_response.dart';
@@ -44,7 +45,7 @@ Future<SharedPreferences> _pump(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: SingleChildScrollView(
                   child: TranslatorSheet(

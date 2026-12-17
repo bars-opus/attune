@@ -9,6 +9,7 @@ import 'package:attune/features/location/presentation/providers/live_location_pr
 import 'package:attune/features/location/presentation/widgets/send_location_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// "Share live location" at the top of the location picker
 /// (SendLocationSheet.leadingRows). The person picks 15 minutes, 1 hour or
@@ -59,18 +60,15 @@ class _ShareLiveLocationRowState extends ConsumerState<ShareLiveLocationRow> {
         ).pop(const SendLocationResult(liveShareStarted: true));
       case LiveStartOutcome.noAccess:
         _say(
-          "Attune can't see where you are, so your live location can't be "
-          'shared. To share it, allow location for Attune in Settings.',
+          AppLocalizations.of(context)!.location_liveNoAccess,
         );
       case LiveStartOutcome.noFix:
         _say(
-          "Your location couldn't be found just now, so nothing was shared. "
-          'Try again in a moment.',
+          AppLocalizations.of(context)!.location_liveNoFix,
         );
       case LiveStartOutcome.failed:
         _say(
-          "Your live location wasn't shared. Check your connection and try "
-          'again.',
+          AppLocalizations.of(context)!.location_liveFailed,
         );
       case LiveStartOutcome.cancelled:
         break;
@@ -87,12 +85,11 @@ class _ShareLiveLocationRowState extends ConsumerState<ShareLiveLocationRow> {
   Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(minHeight: 44),
     child: InfoRowWidget(
-      title: 'Share live location',
+      title: AppLocalizations.of(context)!.location_shareLive,
       subtitle:
           _busy
-              ? 'Finding where you are'
-              : 'Your partner sees where you are as you move, for as long '
-                  'as you choose',
+              ? AppLocalizations.of(context)!.location_finding
+              : AppLocalizations.of(context)!.location_shareLiveSub,
       icon: Icons.share_location_rounded,
       onTap: _busy ? null : () => unawaited(_share()),
       // An arrow: it leads to choosing how long (owner 2026-12-12).
@@ -152,8 +149,8 @@ class _LiveShareDurationSheetState extends State<LiveShareDurationSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BottomSheetHeader(
-              title: 'Share live location',
-              actionLabel: 'Share',
+              title: AppLocalizations.of(context)!.location_shareLive,
+              actionLabel: AppLocalizations.of(context)!.location_share,
               actionEnabled: _chosen != null,
               onPressed: () {
                 final chosen = _chosen;
@@ -161,23 +158,19 @@ class _LiveShareDurationSheetState extends State<LiveShareDurationSheet> {
               },
             ),
             Text(
-              'Your partner sees where you are in the chat, updating as you '
-              'move, until the time you choose. You can stop sharing at any '
-              'time.',
+              AppLocalizations.of(context)!.location_liveExplainOne,
               style: style,
             ),
             const SizedBox(height: Spacing.md),
             for (final d in LiveShareDuration.values)
               AppChoiceCard(
-                label: d.label,
+                label: d.label(AppLocalizations.of(context)!),
                 selected: _chosen == d,
                 onTap: () => setState(() => _chosen = d),
               ),
             const SizedBox(height: Spacing.sm),
             Text(
-              'Only your latest location is kept, and it is deleted when '
-              'sharing stops. Sharing also stops if you turn location off '
-              'or sign out.',
+              AppLocalizations.of(context)!.location_liveExplainTwo,
               style: secondary,
             ),
           ],

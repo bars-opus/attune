@@ -123,9 +123,9 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
           child: ErrorStateWidget.from(async.error!),
         );
       }
-      return const SizedBox(
+      return SizedBox(
         height: 200,
-        child: PlanningEntriesSkeleton(label: 'Loading this month'),
+        child: PlanningEntriesSkeleton(label: AppLocalizations.of(context)!.timeline_loadingMonth),
       );
     }
     // A reminder's logged memory on its day shows once, as the reminder.
@@ -171,8 +171,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
 
     String dayLead(DateTime day) {
       final diff = day.difference(today).inDays;
-      if (diff == 0) return 'Today';
-      if (diff == 1) return 'Tomorrow';
+      if (diff == 0) return AppLocalizations.of(context)!.timeline_today;
+      if (diff == 1) return AppLocalizations.of(context)!.timeline_tomorrow;
       return DateFormat('EEE d MMM').format(day);
     }
 
@@ -194,8 +194,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
         padding: Spacing.allMd,
         child: EmptyStateWidget(
           icon: Icons.calendar_today_outlined,
-          title: 'Nothing in $monthName yet.',
-          subtitle: 'Tap + to add a moment, a reminder or a plan.',
+          title: AppLocalizations.of(context)!.timeline_emptyMonth(monthName),
+          subtitle: AppLocalizations.of(context)!.timeline_emptyMonthSub,
         ),
       );
     }
@@ -211,7 +211,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
       final last = w * 7 > lastDay ? lastDay : w * 7;
       final range = '$first–$last $shortMonth';
       final current = thisMonth && weekOf(today) == w;
-      return current ? 'This week · $range' : 'Week $w · $range';
+      return current ? AppLocalizations.of(context)!.timeline_thisWeek(range) : AppLocalizations.of(context)!.timeline_weekRange(w, range);
     }
 
     final weeks = [
@@ -253,7 +253,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                   padding: const EdgeInsets.only(right: Spacing.xs),
                   child: AppFilterChip(
                     key: ValueKey('week-chip-${w ?? 'all'}'),
-                    label: w == null ? 'All' : 'Week $w',
+                    label: w == null ? AppLocalizations.of(context)!.timeline_all : AppLocalizations.of(context)!.timeline_week(w),
                     selected: week == w,
                     // Lighter than the neutral page behind it.
                     backgroundColor: Theme.of(context).colorScheme.surface,
@@ -283,7 +283,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                 key: ValueKey('week-empty-$week'),
                 padding: const EdgeInsets.all(Spacing.lg),
                 child: Text(
-                  'Nothing in week $week.',
+                  AppLocalizations.of(context)!.timeline_emptyWeek(week ?? 0),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -336,7 +336,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
     return relationshipIdAsync.when(
       data: (relationshipId) {
         if (relationshipId == null) {
-          return const Center(child: Text('No active relationship found'));
+          return Center(child: Text(AppLocalizations.of(context)!.timeline_noRelationship));
         }
 
         // Live: a partner's new moment or reminder refetches this screen.
@@ -474,7 +474,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                         (error, stack) => Center(
                           child: ErrorStateWidget(
                             title: '',
-                            subtitle: 'Error loading calendar: $error',
+                            subtitle: AppLocalizations.of(context)!.timeline_loadFailed(error.toString()),
                           ),
                         ),
                   ),

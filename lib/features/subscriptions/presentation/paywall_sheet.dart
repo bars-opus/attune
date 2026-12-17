@@ -76,6 +76,7 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
   }
 
   Future<void> _buy(PlanPackage p, String? changeFrom) async {
+    final l = AppLocalizations.of(context)!;
     setState(() {
       _busy = p.productId;
       _inline = null;
@@ -86,20 +87,21 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
     if (!mounted) return;
     switch (outcome) {
       case PurchaseOutcome.purchased:
-        Navigator.of(context).pop(paywallPurchased);
+        Navigator.of(context).pop(paywallPurchased(l));
       case PurchaseOutcome.pending:
-        Navigator.of(context).pop(paywallPending);
+        Navigator.of(context).pop(paywallPending(l));
       case PurchaseOutcome.cancelled:
         setState(() => _busy = null);
       case PurchaseOutcome.failed:
         setState(() {
           _busy = null;
-          _inline = paywallFailed;
+          _inline = paywallFailed(l);
         });
     }
   }
 
   Future<void> _restore() async {
+    final l = AppLocalizations.of(context)!;
     setState(() {
       _busy = 'restore';
       _inline = null;
@@ -108,19 +110,20 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
       final found = await ref.read(subscriptionControllerProvider).restore();
       if (!mounted) return;
       if (found) {
-        Navigator.of(context).pop(paywallRestored);
+        Navigator.of(context).pop(paywallRestored(l));
         return;
       }
-      setState(() => _inline = paywallNothingToRestore);
+      setState(() => _inline = paywallNothingToRestore(l));
     } catch (e) {
       debugPrint('paywall_restore_failed: ${e.runtimeType}');
-      if (mounted) setState(() => _inline = paywallRestoreFailed);
+      if (mounted) setState(() => _inline = paywallRestoreFailed(l));
     }
     if (mounted) setState(() => _busy = null);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final state =
         ref.watch(subscriptionStateProvider).valueOrNull ??
@@ -154,7 +157,7 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
         padding: EdgeInsets.only(bottom: Spacing.lg.h),
         children: [
           BottomSheetHeader(
-            title: couples ? paywallCouplesTitle : paywallSoloTitle,
+            title: couples ? paywallCouplesTitle(l) : paywallSoloTitle(l),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
@@ -162,53 +165,53 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (couples) ...[
-                  line(paywallCouplesWhat),
+                  line(paywallCouplesWhat(l)),
                   if (relId != null)
-                    line(paywallCouplesCovers(coupleLabel(coupleName))),
+                    line(paywallCouplesCovers(l, coupleLabel(coupleName))),
                 ] else ...[
-                  line(paywallSoloWhat),
+                  line(paywallSoloWhat(l)),
                   if (relId != null)
-                    line(paywallSoloJustYou(coupleInSentence(coupleName))),
+                    line(paywallSoloJustYou(l, coupleInSentence(coupleName))),
                 ],
                 if (state.source == PlanSource.trial && trialEnds != null)
                   line(
-                    paywallTrialLine(MyDateFormat.toDate(trialEnds.toLocal())),
+                    paywallTrialLine(l, MyDateFormat.toDate(trialEnds.toLocal())),
                     style: text.bodyMedium,
                   ),
                 Gap(Spacing.md),
                 if (covered)
                   line(
-                    paywallCoveredBy(
-                      state.covererName ?? 'Your partner',
+                    paywallCoveredBy(l, 
+                      state.covererName ?? l.subscriptions_yourPartner,
                       coupleLabel(coupleName),
                     ),
                   )
                 else if (alreadyHas)
-                  line(paywallAlreadyHave(_kind))
+                  line(paywallAlreadyHave(l, _kind))
                 else if (!available)
-                  line(paywallUnavailable)
+                  line(paywallUnavailable(l))
                 else if (_loadFailed) ...[
-                  line(paywallLoadFailed),
+                  line(paywallLoadFailed(l)),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton(
                       onPressed: _busy == null ? _load : null,
-                      child: const Text(paywallRetry),
+                      child: Text(paywallRetry(l)),
                     ),
                   ),
                 ] else if (_packages == null)
                   Padding(
                     padding: EdgeInsets.all(Spacing.md.w),
-                    child: const Center(
+                    child: Center(
                       child: CircularProgressIndicator(
-                        semanticsLabel: 'Loading plans',
+                        semanticsLabel: AppLocalizations.of(context)!.subscriptions_loadingPlans,
                       ),
                     ),
                   )
                 else ...[
                   if (otherStorePlan != null) ...[
                     line(
-                      paywallOtherStore(
+                      paywallOtherStore(l, 
                         otherStorePlan.entitlement,
                         play: otherStorePlan.isPlayStore,
                       ),
@@ -219,7 +222,7 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
                       child: TextButton(
                         onPressed:
                             () => openManageSubscription(ref, otherStorePlan),
-                        child: Text(manageLabel(otherStorePlan)),
+                        child: Text(manageLabel(l, otherStorePlan)),
                       ),
                     ),
                   ],
@@ -240,15 +243,15 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
                     if (available && !covered)
                       TextButton(
                         onPressed: _busy == null ? _restore : null,
-                        child: const Text(paywallRestore),
+                        child: Text(paywallRestore(l)),
                       ),
                     TextButton(
                       onPressed: () => showTermsSheet(context),
-                      child: const Text(paywallTerms),
+                      child: Text(paywallTerms(l)),
                     ),
                     TextButton(
                       onPressed: () => showPrivacySheet(context),
-                      child: const Text(paywallPrivacy),
+                      child: Text(paywallPrivacy(l)),
                     ),
                   ],
                 ),
@@ -261,6 +264,7 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
   }
 
   List<Widget> _buyButtons(String? changeFrom) {
+    final l = AppLocalizations.of(context)!;
     final mine = _packages!.where((p) => p.kind == _kind);
     final annual = mine.where((p) => p.period == PlanPeriod.annual).firstOrNull;
     final monthly =
@@ -270,18 +274,18 @@ class _PaywallSheetState extends ConsumerState<PaywallSheet> {
       if (changeFrom != null && _kind == PlanKind.couples)
         Padding(
           padding: EdgeInsets.only(bottom: Spacing.sm.h),
-          child: Text(paywallUpgradeLine, style: text.bodyMedium),
+          child: Text(paywallUpgradeLine(l), style: text.bodyMedium),
         ),
       if (annual != null)
         FlowPrimaryButton(
-          label: paywallAnnualPrice(annual.priceString),
+          label: paywallAnnualPrice(l, annual.priceString),
           busy: _busy == annual.productId,
           onPressed: _busy == null ? () => _buy(annual, changeFrom) : null,
         ),
       if (annual != null && monthly != null) Gap(Spacing.sm),
       if (monthly != null)
         FlowSecondaryButton(
-          label: paywallMonthlyPrice(monthly.priceString),
+          label: paywallMonthlyPrice(l, monthly.priceString),
           busy: _busy == monthly.productId,
           onPressed: _busy == null ? () => _buy(monthly, changeFrom) : null,
         ),

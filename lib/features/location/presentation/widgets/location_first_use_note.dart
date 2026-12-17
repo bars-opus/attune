@@ -6,6 +6,7 @@ import 'package:attune/features/location/data/location_safety_note_store.dart';
 import 'package:attune/features/location/domain/location_request.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Before the first live share and the first request (send location
 /// phase 3): the first-use note, once per person. True to go on; false
@@ -75,12 +76,12 @@ class LocationFirstUseNote extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BottomSheetHeader(
-                title: 'Before you ask or share',
+                title: AppLocalizations.of(context)!.location_beforeYouAsk,
                 close: true,
                 onPressed: () => Navigator.of(context).pop(false),
               ),
               Text(
-                locationFirstUseNoteText,
+                locationFirstUseNoteText(AppLocalizations.of(context)!),
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: scheme.onSurface,
                 ),
@@ -96,12 +97,12 @@ class LocationFirstUseNote extends StatelessWidget {
                   ),
                   onPressed: () => openSupport(context),
                   icon: const Icon(Icons.support_outlined, size: 20),
-                  label: const Text('See support options'),
+                  label: Text(AppLocalizations.of(context)!.location_seeSupport),
                 ),
               ),
               const SizedBox(height: Spacing.xs),
               Text(
-                locationEmergencyText,
+                locationEmergencyText(AppLocalizations.of(context)!),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurface.withValues(
                     alpha: OpacityTokens.secondaryText,
@@ -114,7 +115,7 @@ class LocationFirstUseNote extends StatelessWidget {
                   minimumSize: const Size.fromHeight(48),
                 ),
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Continue'),
+                child: Text(AppLocalizations.of(context)!.location_continue),
               ),
               const SizedBox(height: Spacing.sm),
               TextButton(
@@ -123,7 +124,7 @@ class LocationFirstUseNote extends StatelessWidget {
                   foregroundColor: scheme.onSurface,
                 ),
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Not now'),
+                child: Text(AppLocalizations.of(context)!.location_notNow),
               ),
             ],
           ),

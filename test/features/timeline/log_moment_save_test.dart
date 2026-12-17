@@ -189,7 +189,7 @@ void main() {
     final (created, results) = await openSheet(t);
     expect(find.text('What kind of moment?'), findsOneWidget);
     for (final type in ['milestone', 'highlight', 'conflict', 'first', 'anniversary']) {
-      expect(find.widgetWithText(AppChoiceCard, calendarEventTypeLabel(type)), findsOneWidget);
+      expect(find.widgetWithText(AppChoiceCard, calendarEventTypeLabel(lookupAppLocalizations(const Locale('en')), type)), findsOneWidget);
     }
     // Fresh: no Next until a kind is chosen (choosing moves on).
     expect(find.text('Next'), findsNothing);

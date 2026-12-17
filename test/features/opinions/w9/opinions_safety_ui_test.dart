@@ -9,6 +9,7 @@
 // the report lists let large text through; the failure is announced and
 // at least 4.5:1 in both themes.
 //   flutter test --update-goldens test/features/opinions/w9/opinions_safety_ui_test.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/feature_flag_refresher.dart';
 import 'package:attune/app/theme/app_theme.dart';
@@ -641,7 +642,7 @@ void main() {
             return true;
           }),
         ],
-        child: const MaterialApp(home: FeatureFlagRefresher(child: SizedBox())),
+        child: const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: FeatureFlagRefresher(child: SizedBox())),
       ),
     );
     await tester.pumpAndSettle();

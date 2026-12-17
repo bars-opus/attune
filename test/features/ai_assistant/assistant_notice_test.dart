@@ -1,6 +1,8 @@
 // Spec 8 (research 06 F15 (2)-(3), B10; plan review C3, I17): the fixed
 // cards the deterministic pre-check returns, the always-on Understand
 // footer and the handoff to "a trained outside perspective".
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'ai_copy.dart';
 import 'package:attune/core/services/app_privacy_cover.dart';
 import 'package:attune/features/ai_assistant/data/models/understand_result_model.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
@@ -39,7 +41,7 @@ Future<void> _pump(WidgetTester t, dynamic result, {bool b10 = true}) async {
       aiAssistantRepositoryProvider.overrideWithValue(AiAssistantRepository(_Gateway(result))),
       safetySelfCheckEnabledProvider.overrideWith((ref) async => b10),
     ],
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       home: AppPrivacyCover(
         child: UnderstandSheet(
           message: Message(

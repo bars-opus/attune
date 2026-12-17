@@ -1,4 +1,5 @@
 // test/features/couple_map/sharing_chip_test.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/couple_map/presentation/widgets/sharing_chip.dart';
 import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 Future<void> _pump(WidgetTester t, Widget w) => t.pumpWidget(
   ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: Scaffold(body: Center(child: w))),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: Center(child: w))),
   ),
 );
 

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -239,7 +240,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     Future<void> pumpLayer({required bool posting}) => tester.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         builder:
             (context, child) => MediaQuery(
               data: MediaQuery.of(

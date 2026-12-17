@@ -9,6 +9,7 @@
 // a deliberate mismatch (ordinary content + attune_assist origin, and
 // AI-suggestion-shaped content + user origin) specifically to prove the
 // check is genuinely on the field.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/presentation/providers/ai_assistant_providers.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/attune_assist_bubble.dart';
@@ -109,7 +110,7 @@ Widget _wrap(Widget child, {AiAssistantGateway? gateway}) {
           AiAssistantRepository(gateway),
         ),
     ],
-    child: MaterialApp(home: Scaffold(body: child)),
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: child)),
   );
 }
 
@@ -275,7 +276,7 @@ void main() {
             aiAssistantRepositoryProvider.overrideWithValue(AiAssistantRepository(gateway)),
             ...planningOverrides(planning),
           ],
-          child: withScreenUtil(MaterialApp(home: Scaffold(body: AttuneAssistBubble(message: message)))),
+          child: withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: AttuneAssistBubble(message: message)))),
         ));
         await tester.pumpAndSettle();
         await tester.tap(find.textContaining('Added to Planning'));

@@ -11,7 +11,7 @@ class MomentsList extends StatelessWidget {
   final String currentUserId;
   final DateTime currentMonth;
   final Function(DateTime) onDateSelected;
-  final String partnerName;
+  final String? partnerName;
 
   const MomentsList({
     super.key,
@@ -19,7 +19,7 @@ class MomentsList extends StatelessWidget {
     required this.currentUserId,
     required this.currentMonth,
     required this.onDateSelected,
-    this.partnerName = 'Partner',
+    this.partnerName,
   });
 
   @override
@@ -27,9 +27,9 @@ class MomentsList extends StatelessWidget {
     if (events.isEmpty) {
       return EmptyStateWidget(
         icon: Icons.calendar_today_outlined,
-        title: 'Your relationship story starts here.',
+        title: AppLocalizations.of(context)!.timeline_listEmptyTitle,
         subtitle:
-            'Log your first moment — a milestone,\na highlight, or even a conflict you\nworked through together.',
+            AppLocalizations.of(context)!.timeline_listEmptySub,
       );
     }
 

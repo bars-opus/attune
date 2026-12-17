@@ -31,6 +31,7 @@ import 'package:attune/features/timeline/presentation/widgets/calendar_day_indic
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// One row per calendar day that has at least one story
 /// (`list_story_day_counts` omits days with zero, spec §5.5) —
@@ -84,13 +85,13 @@ class StoryDayRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
-    final label = itemCount == 1 ? '1 story' : '$itemCount stories';
+    final label = AppLocalizations.of(context)!.timeline_storyCount(itemCount);
     final lines = togetherRowLines(context);
     // The Agenda's row (TogetherItemRow's look): a tinted circle, the
     // count, and the day.
     return Semantics(
       button: true,
-      label: 'Stories from this day, $label',
+      label: AppLocalizations.of(context)!.timeline_storiesFromDay(label),
       excludeSemantics: true,
       child: InfoRowWidget(
         padding: const EdgeInsets.symmetric(
@@ -108,7 +109,7 @@ class StoryDayRow extends ConsumerWidget {
         iconColor: colorScheme.primary,
         backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
         title: label,
-        subtitle: MyDateFormat.join([if (lead != null) lead!, 'Stories']),
+        subtitle: MyDateFormat.join([if (lead != null) lead!, AppLocalizations.of(context)!.timeline_storiesWord]),
         titleMaxLines: lines.title,
         subTitleMaxLines: lines.subtitle,
         showDivider: !last,

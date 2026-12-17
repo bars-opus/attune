@@ -95,7 +95,7 @@ Future<void> openAddFlow(
     case AddChoice.moment:
       final saved = await showMomentSheet(context, day: day);
       if (saved == true && context.mounted) {
-        context.showSuccessSnackbar('Moment saved.');
+        context.showSuccessSnackbar(AppLocalizations.of(context)!.timeline_momentSaved);
       }
     case AddChoice.reminder:
       await showReminderSheet(context, initialDate: day);
@@ -166,43 +166,43 @@ class AddMomentOrReminderSheet {
       if (choices.contains(AddChoice.event))
         (
           AddChoice.event,
-          'Add to the calendar',
-          'A time to keep: dinner at 7, the dentist, a busy afternoon',
+          AppLocalizations.of(context)!.timeline_addCalendar,
+          AppLocalizations.of(context)!.timeline_addCalendarSub,
           Icons.event_rounded,
         ),
       if (choices.contains(AddChoice.plan))
         (
           AddChoice.plan,
-          'Start a plan',
-          'Lists, a budget and a countdown, in Planning',
+          AppLocalizations.of(context)!.timeline_startPlan,
+          AppLocalizations.of(context)!.timeline_startPlanSub,
           Icons.checklist_rounded,
         ),
       if (choices.contains(AddChoice.moment))
         (
           AddChoice.moment,
-          'Log a moment',
-          'A milestone, conflict, highlight...',
+          AppLocalizations.of(context)!.timeline_logAMoment,
+          AppLocalizations.of(context)!.timeline_logAMomentSub,
           Icons.auto_awesome_outlined,
         ),
       if (choices.contains(AddChoice.reminder))
         (
           AddChoice.reminder,
-          'Add a reminder',
-          'Anniversary, birthday, or any date',
+          AppLocalizations.of(context)!.timeline_addReminder,
+          AppLocalizations.of(context)!.timeline_addReminderSub,
           Icons.notifications_none_rounded,
         ),
       if (choices.contains(AddChoice.noticed))
         (
           AddChoice.noticed,
-          'I noticed…',
-          'A thank-you for something specific',
+          AppLocalizations.of(context)!.timeline_iNoticed,
+          AppLocalizations.of(context)!.timeline_iNoticedSub,
           Icons.eco_outlined,
         ),
       if (choices.contains(AddChoice.win))
         (
           AddChoice.win,
-          'Share a win',
-          'Good news, big or small',
+          AppLocalizations.of(context)!.timeline_shareWin,
+          AppLocalizations.of(context)!.timeline_shareWinSub,
           Icons.emoji_events_outlined,
         ),
     ];
@@ -233,7 +233,7 @@ class AddMomentOrReminderSheet {
         if (day != null)
           GlassMenuItem<AddChoice?>(
             value: null,
-            label: 'Add to ${MyDateFormat.toDate(day)}',
+            label: AppLocalizations.of(context)!.timeline_addToDay(MyDateFormat.toDate(day)),
             enabled: false,
           ),
         for (final (value, title, subtitle, icon) in options)

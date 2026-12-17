@@ -33,6 +33,7 @@
 /// produced a signed URL yet.
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/stories/data/story_outbox_record.dart';
@@ -178,7 +179,7 @@ class StoryRingsRow extends ConsumerWidget {
             : null,
         onTap: onOpenMine,
         onTapPlus: onCapture,
-        semanticLabel: storyRingMineLabel(count),
+        semanticLabel: storyRingMineLabel(AppLocalizations.of(context)!, count),
       );
     } else if (myPending == null && mySegmentCount > 0) {
       myRing = _MineRing(
@@ -214,8 +215,8 @@ class StoryRingsRow extends ConsumerWidget {
             : () => _showStillPosting(context),
         onTapPlus: onCapture,
         semanticLabel: pending != null
-            ? storyRingPostingLabel(posted)
-            : storyRingAddLabel,
+            ? storyRingPostingLabel(AppLocalizations.of(context)!, posted)
+            : storyRingAddLabel(AppLocalizations.of(context)!),
       );
     }
 
@@ -304,7 +305,7 @@ class StoryRingsRow extends ConsumerWidget {
   void _showStillPosting(BuildContext context) {
     ScaffoldMessenger.maybeOf(context)
       ?..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text(storyRingStillPostingCopy)));
+      ..showSnackBar(SnackBar(content: Text(storyRingStillPostingCopy(AppLocalizations.of(context)!))));
   }
 }
 
@@ -349,6 +350,7 @@ class _PartnerRing extends ConsumerWidget {
       thumbnailCacheKey: summary.newestThumbnailKey,
       onTap: onTap,
       semanticLabel: storyRingPartnerLabel(
+        AppLocalizations.of(context)!,
         partnerName,
         active: summary.activeCount,
         unviewed: summary.unviewedCount,
@@ -409,7 +411,7 @@ class _MineRing extends ConsumerWidget {
       localThumbnailBytes: justPosted,
       onTap: onTap,
       onTapPlus: onTapPlus,
-      semanticLabel: storyRingMineLabel(segmentCount),
+      semanticLabel: storyRingMineLabel(AppLocalizations.of(context)!, segmentCount),
     );
   }
 }

@@ -35,6 +35,7 @@
 /// unviewed, faded once seen").
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -568,7 +569,7 @@ class _PlusBadge extends StatelessWidget {
     );
     return Semantics(
       container: true,
-      label: storyRingAddLabel,
+      label: storyRingAddLabel(AppLocalizations.of(context)!),
       button: true,
       child: centered
           ? button

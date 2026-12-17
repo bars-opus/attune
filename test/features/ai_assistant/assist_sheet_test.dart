@@ -16,6 +16,7 @@
 //    there is no `AssistantError` subtype for "expired" among the 12
 //    codes, so the sheet cannot distinguish it from any other RPC
 //    failure AFTER calling shareDraft; it must know BEFORE calling).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/data/repositories/assistant_error.dart';
 import 'package:attune/features/ai_assistant/data/services/raw_location_service.dart';
@@ -158,7 +159,7 @@ Future<ProviderContainer> _pumpIdeasSheet(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: AssistSheet(
           message: _message(),
           kind: AssistKind.ideas,
@@ -192,7 +193,7 @@ Future<ProviderContainer> _pumpNearbySheet(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: AssistSheet(
           message: _message(),
           kind: AssistKind.nearby,

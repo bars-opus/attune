@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +20,11 @@ class SubscriptionDeleteNotice extends ConsumerWidget {
     if (state == null || !state.enabled || mine == null) {
       return const SizedBox.shrink();
     }
-    final plan = mine.entitlement == PlanKind.couples ? 'Couples' : 'Solo';
+    final l = AppLocalizations.of(context)!;
+    final plan =
+        mine.entitlement == PlanKind.couples
+            ? l.subscriptions_planCouples
+            : l.subscriptions_planSolo;
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: Spacing.md),
@@ -27,7 +32,7 @@ class SubscriptionDeleteNotice extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            "Deleting your account doesn't cancel your $plan plan — the store keeps charging until you cancel it.",
+            l.subscriptions_deleteNotice(plan),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w600,
@@ -36,7 +41,7 @@ class SubscriptionDeleteNotice extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => openManageSubscription(ref, mine),
-            child: const Text('Manage subscription'),
+            child: Text(l.subscriptions_manage),
           ),
         ],
       ),

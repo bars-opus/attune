@@ -6,6 +6,11 @@ import 'package:attune/features/couple_map/widget/presentation/couple_widget_pub
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 class _Publisher extends Fake implements CoupleWidgetPublisher {
   @override
@@ -17,7 +22,7 @@ Future<_Publisher> pump(WidgetTester t, CoupleWidgetPreview? value) async {
   await t.pumpWidget(
     ProviderScope(
       overrides: [coupleWidgetPublisherProvider.overrideWithValue(p)],
-      child: const MaterialApp(home: Scaffold(body: CoupleWidgetPreviewCard())),
+      child: const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: CoupleWidgetPreviewCard())),
     ),
   );
   return p;
@@ -39,7 +44,7 @@ void main() {
           Uint8List.fromList(kTransparentPng),
         ),
       );
-      expect(find.text(widgetPreviewLabel), findsOneWidget);
+      expect(find.text(widgetPreviewLabel(_l10n)), findsOneWidget);
       expect(find.text('Together tomorrow'), findsOneWidget);
       expect(find.text('5.1k km apart'), findsOneWidget);
       expect(find.text('3:15pm there'), findsOneWidget);
@@ -58,8 +63,8 @@ void main() {
   testWidgets('one platform instruction line', (t) async {
     await pump(t, null);
     expect(
-      find.text(widgetHowToIos).evaluate().length +
-          find.text(widgetHowToAndroid).evaluate().length,
+      find.text(widgetHowToIos(_l10n)).evaluate().length +
+          find.text(widgetHowToAndroid(_l10n)).evaluate().length,
       1,
     );
   });

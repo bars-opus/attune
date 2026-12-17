@@ -200,7 +200,7 @@ void main() {
         File(
           'lib/features/location/presentation/widgets/partner_distance_row.dart',
         ).readAsStringSync();
-    expect(source.contains('Share how far apart you are'), isTrue);
+    expect(source.contains('location_shareDistance,'), isTrue);
     expect(source.contains('startSharing(relationshipId)'), isTrue);
   });
 

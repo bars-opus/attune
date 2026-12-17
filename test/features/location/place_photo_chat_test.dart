@@ -1,6 +1,7 @@
 // A place sent with a photo (owner 2026-12-12): one bubble, the photo a
 // small square beside the place's name; tapping it opens the photo viewer
 // (the chat's onImageTap), never Maps.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
@@ -50,7 +51,7 @@ Future<List<Message>> _pump(WidgetTester tester, Message message) async {
         placeMapTokenProvider.overrideWithValue(''),
       ],
       child: withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: MessageBubble(
               message: message,

@@ -25,11 +25,11 @@ class RepairTray extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const ToolkitSheetTitle(title: 'Repair'),
+              ToolkitSheetTitle(title: AppLocalizations.of(context)!.toolkit_hm_repair),
               Gap(Spacing.sm.h),
               // Full-width rows, so each phrase wraps at large text sizes
               // rather than fading out (final review m-6).
-              for (final phrase in kRepairPhrases)
+              for (final phrase in repairPhrases(AppLocalizations.of(context)!))
                 Padding(
                   padding: EdgeInsets.only(top: Spacing.sm.h),
                   child: ListTile(

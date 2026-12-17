@@ -1,5 +1,6 @@
 // Camera and preparer doubles for the Wave 2 story-camera suites. The older
 // capture_camera_test.dart / story_camera_test.dart keep their own.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -262,7 +263,7 @@ Future<void> pumpStoryCamera(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp.router(routerConfig: router),
+      child: MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router),
     ),
   );
   await tester.tap(find.text('open'));

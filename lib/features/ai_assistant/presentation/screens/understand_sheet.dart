@@ -42,6 +42,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/assistant_notice_card.dart';
 import 'package:attune/features/safety/presentation/outside_perspective_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../chat/domain/entities/message.dart';
@@ -51,20 +52,6 @@ import '../../data/repositories/assistant_error.dart';
 import '../providers/ai_assistant_providers.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 
-/// Spec §6.1's exact uncertainty-forward framing: shown alongside EVERY
-/// `ok` result, regardless of `confidence` — not only when confidence is
-/// low. See `_ResultBody` below, which renders this unconditionally for
-/// both `UnderstandConfidence` values.
-const String kUnderstandUncertaintyFraming =
-    'Attune cannot know what your partner meant. These are possible '
-    'readings, not an answer.';
-
-/// Spec §6.1's generic "can't help with this" wording for every
-/// `cannot_help` reason alike (`insufficient_context` / `unsafe_to_infer`
-/// / `unsupported`) — the UI does not branch on which reason it got, so
-/// the reason itself is never rendered as a distinguishing signal.
-const String kUnderstandCannotHelpMessage =
-    "Attune can't offer a read on this message.";
 
 class UnderstandSheet extends ConsumerStatefulWidget {
   const UnderstandSheet({super.key, required this.message});
@@ -125,28 +112,27 @@ class _UnderstandSheetState extends ConsumerState<UnderstandSheet> {
   }
 
   String _errorMessageFor(Object error) {
+    final l = AppLocalizations.of(context)!;
     return switch (error) {
       AssistantRateLimitedError(retryAfterSeconds: final seconds) =>
-        seconds != null
-            ? 'Try again in $seconds seconds.'
-            : 'Try again later.',
+        seconds != null ? l.ai_errTryAgainIn(seconds) : l.ai_errTryAgainLater,
       AssistantConsentRequiredError() =>
-        "Waiting for your partner's consent.",
+        l.ai_errConsentWaiting,
       AssistantTargetUnavailableError() =>
-        'This message is no longer available.',
+        l.ai_errMessageGone,
       AssistantProviderUnavailableError() =>
-        "Attune couldn't reach its provider — try again.",
+        l.ai_errProviderUnreachable,
       AssistantRequestInProgressError() =>
-        'Already working on this — hang on.',
+        l.ai_errBusy,
       AssistantResultUnavailableError() =>
-        "This result is no longer available — try again.",
+        l.ai_errResultGoneTryAgain,
       AssistantUnsupportedRequestError() =>
-        "Attune can't help with that request.",
+        l.ai_errCannotHelp,
       AssistantInvalidInputError() =>
-        'Something about this request was invalid.',
-      AssistantUnauthenticatedError() => 'Please sign in and try again.',
-      AssistantInternalError() => 'Something went wrong — try again.',
-      _ => 'Something went wrong — try again.',
+        l.ai_errInvalid,
+      AssistantUnauthenticatedError() => l.ai_errSignIn,
+      AssistantInternalError() => l.ai_errGeneric,
+      _ => l.ai_errGeneric,
     };
   }
 
@@ -157,7 +143,7 @@ class _UnderstandSheetState extends ConsumerState<UnderstandSheet> {
     return Scaffold(
       appBar: CircleAppBar(
         title: Text(
-          'Possible ways to read this',
+          AppLocalizations.of(context)!.ai_possibleWaysToRead,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         leading: CircleBackButton(
@@ -230,13 +216,13 @@ class _ClearedNotice extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'This read was cleared when you left Attune, to keep it private.',
+          AppLocalizations.of(context)!.ai_readCleared,
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: Spacing.md),
         OutlinedButton(
           onPressed: onReadAgain,
-          child: const Text('Read it again'),
+          child: Text(AppLocalizations.of(context)!.ai_readItAgain),
         ),
       ],
     );
@@ -278,7 +264,7 @@ class _ResultBody extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  kUnderstandUncertaintyFraming,
+                  AppLocalizations.of(context)!.ai_uncertaintyFraming,
                   style: textTheme.bodyMedium,
                 ),
               ),
@@ -286,7 +272,7 @@ class _ResultBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text('Possible readings', style: textTheme.titleSmall),
+        Text(AppLocalizations.of(context)!.ai_possibleReadings, style: textTheme.titleSmall),
         const SizedBox(height: 8),
         for (final reading in result.possibleReadings)
           Padding(
@@ -294,7 +280,7 @@ class _ResultBody extends StatelessWidget {
             child: Text(reading, style: textTheme.bodyLarge),
           ),
         const SizedBox(height: 16),
-        Text('You could say', style: textTheme.titleSmall),
+        Text(AppLocalizations.of(context)!.ai_youCouldSay, style: textTheme.titleSmall),
         const SizedBox(height: 8),
         for (final option in result.responseOptions)
           Container(
@@ -324,7 +310,7 @@ class _CannotHelpBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      kUnderstandCannotHelpMessage,
+      AppLocalizations.of(context)!.ai_cannotReadMessage,
       style: Theme.of(context).textTheme.bodyMedium,
     );
   }
@@ -367,7 +353,7 @@ class _SafetyResourcesLink extends StatelessWidget {
           color: colorScheme.onSurfaceVariant,
         ),
         label: Text(
-          'Safety Resources',
+          AppLocalizations.of(context)!.ai_safetyResources,
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
             color: colorScheme.onSurfaceVariant,
           ),
@@ -377,11 +363,6 @@ class _SafetyResourcesLink extends StatelessWidget {
   }
 }
 
-/// Research 06 F15 (3), verbatim.
-const kUnderstandFooter =
-    'These are guesses from the words alone. Only they know what they meant. '
-    'If this is about trust, a trained outside perspective helps more than a '
-    'reading.';
 
 class _OutsidePerspectiveFooter extends ConsumerWidget {
   const _OutsidePerspectiveFooter();
@@ -393,7 +374,7 @@ class _OutsidePerspectiveFooter extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          kUnderstandFooter,
+          AppLocalizations.of(context)!.ai_understandFooter,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurfaceVariant,
           ),
@@ -407,7 +388,7 @@ class _OutsidePerspectiveFooter extends ConsumerWidget {
                     builder: (_) => const OutsidePerspectiveScreen(),
                   ),
                 ),
-            child: const Text('A trained outside perspective'),
+            child: Text(AppLocalizations.of(context)!.ai_trainedPerspective),
           ),
       ],
     );

@@ -16,27 +16,25 @@ import 'package:attune/features/stories/data/story_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/app/text_scale_policy.dart';
 
-String _stories(int n) => '$n ${n == 1 ? 'story' : 'stories'}';
-
 /// 48 dp targets for the screen's buttons, whatever the theme says.
 const _target = Size(Spacing.xxl, Spacing.xxl);
 
-String _kind(PastStoryItem item) => item.isVideo ? 'video' : 'photo';
+String _kind(PastStoryItem item) => item.isVideo ? 'video' : 'photo'; // i18n-ignore: picks the wording, never shown
 
 /// What a failed delete says. UNAVAILABLE means the space was resumed while
 /// deleting: its stories are back on the calendar and deleted there.
-({String message, bool retry}) _deleteFailure(Object error) {
+({String message, bool retry}) _deleteFailure(AppLocalizations l, Object error) {
   if (error is StoryApiError && error.code == 'UNAVAILABLE') {
     return (
-      message: 'This space is open again. Delete these from the calendar.',
+      message: l.stories_pastOpenAgain,
       retry: false,
     );
   }
   if (error is StoryApiError && error.code != StoryErrorCodes.network) {
-    return (message: "Couldn't delete. Please try again.", retry: true);
+    return (message: l.stories_pastDeleteFailed, retry: true);
   }
   return (
-    message: "Couldn't delete. Check your connection, then try again.",
+    message: l.stories_pastDeleteOffline,
     retry: true,
   );
 }
@@ -65,8 +63,8 @@ class PastChapterStoriesEntry extends ConsumerWidget {
         child: ListTile(
           minVerticalPadding: Spacing.sm,
           leading: Icon(Icons.auto_stories_outlined, size: IconSizes.md),
-          title: const Text('Your stories from past chapters'),
-          subtitle: Text('${_stories(total)} only you can see and delete'),
+          title: Text(AppLocalizations.of(context)!.stories_pastTitle),
+          subtitle: Text(AppLocalizations.of(context)!.stories_pastSubtitle(total)),
           trailing: Icon(Icons.chevron_right, size: IconSizes.md),
           onTap:
               () => Navigator.of(context).push(
@@ -83,11 +81,6 @@ class PastChapterStoriesEntry extends ConsumerWidget {
 class PastChapterStoriesScreen extends ConsumerWidget {
   const PastChapterStoriesScreen({super.key});
 
-  static const intro =
-      "Stories you posted in a shared space that's paused or has ended. "
-      'Nobody can see them now. They stay until you delete them; a space '
-      'that has ended is deleted, with its stories, 12 months after it closes.';
-
   @override
   Widget build(BuildContext context, WidgetRef ref) => KeepsDefaultTextSize(
     // Spec 1 W10a (B6 I-3): pushed outside GoRouter and not audited yet.
@@ -100,29 +93,29 @@ class PastChapterStoriesScreen extends ConsumerWidget {
     final async = ref.watch(pastStoryChaptersProvider);
     final children = <Widget>[
       Text(
-        intro,
+        AppLocalizations.of(context)!.stories_pastIntro,
         style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       ),
       Gap(Spacing.lg.h),
     ];
     async.when(
-      loading: () => children.add(_spinner('Loading your stories')),
+      loading: () => children.add(_spinner(AppLocalizations.of(context)!.stories_loadingYours)),
       error:
           (_, __) => children.addAll([
-            Text("Couldn't load your stories.", style: text.bodyLarge),
+            Text(AppLocalizations.of(context)!.stories_loadYoursFailed, style: text.bodyLarge),
             Gap(Spacing.sm.h),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(minimumSize: _target),
                 onPressed: () => ref.invalidate(pastStoryChaptersProvider),
-                child: const Text('Try again'),
+                child: Text(AppLocalizations.of(context)!.stories_tryAgain),
               ),
             ),
           ]),
       data: (chapters) {
         if (chapters.isEmpty) {
-          children.add(Text('Nothing left here.', style: text.bodyLarge));
+          children.add(Text(AppLocalizations.of(context)!.stories_pastNothingLeft, style: text.bodyLarge));
           return;
         }
         for (final chapter in chapters) {
@@ -138,7 +131,7 @@ class PastChapterStoriesScreen extends ConsumerWidget {
       },
     );
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Stories from past chapters')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.stories_pastScreenTitle)),
       body: ListView(padding: EdgeInsets.all(Spacing.lg.w), children: children),
     );
   }
@@ -171,10 +164,10 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
 
   void _showFailure(Object error, VoidCallback again) {
     if (!mounted) return;
-    final f = _deleteFailure(error);
+    final f = _deleteFailure(AppLocalizations.of(context)!, error);
     context.showErrorSnackbar(
       f.message,
-      actionLabel: f.retry ? 'Try again' : null,
+      actionLabel: f.retry ? AppLocalizations.of(context)!.stories_tryAgain : null,
       onAction: f.retry ? again : null,
     );
   }
@@ -188,14 +181,12 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
     final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Delete these stories?',
+      title: AppLocalizations.of(context)!.stories_pastDeleteTitle,
       message:
           widget.chapter.canDownload
-              ? 'Your ${_stories(n)} from this space will be deleted for good. '
-                  'If you want a copy, download your data first.'
-              : "These can't be downloaded any more. Your ${_stories(n)} "
-                  'from this space will be deleted for good.',
-      confirmText: 'Delete',
+              ? AppLocalizations.of(context)!.stories_pastDeleteCanDownload(n)
+              : AppLocalizations.of(context)!.stories_pastDeleteNoDownload(n),
+      confirmText: AppLocalizations.of(context)!.stories_delete,
     );
     if (ok != true || !mounted) return;
     setState(() => _busy = true);
@@ -207,11 +198,11 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
       );
       if (mounted) {
         if (left <= 0) {
-          context.showSuccessSnackbar('Deleted.');
+          context.showSuccessSnackbar(AppLocalizations.of(context)!.stories_pastDeleted);
         } else {
           context.showErrorSnackbar(
-            'Not all deleted: ${_stories(left)} are left. Try again.',
-            actionLabel: 'Try again',
+            AppLocalizations.of(context)!.stories_pastNotAll(left),
+            actionLabel: AppLocalizations.of(context)!.stories_tryAgain,
             onAction: () => unawaited(_deleteAll()),
           );
         }
@@ -230,9 +221,9 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
     final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Delete this story?',
-      message: 'It will be deleted for good.',
-      confirmText: 'Delete',
+      title: AppLocalizations.of(context)!.stories_pastDeleteOneTitle,
+      message: AppLocalizations.of(context)!.stories_pastDeleteOneBody,
+      confirmText: AppLocalizations.of(context)!.stories_delete,
     );
     if (ok != true || !mounted) return;
     final container = ProviderScope.containerOf(context, listen: false);
@@ -255,8 +246,10 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
     final range =
         c.firstOn == c.lastOn
             ? MyDateFormat.toDateShort(c.firstOn)
-            : '${MyDateFormat.toDateShort(c.firstOn)} to '
-                '${MyDateFormat.toDateShort(c.lastOn)}';
+            : AppLocalizations.of(context)!.stories_pastRange(
+              MyDateFormat.toDateShort(c.firstOn),
+              MyDateFormat.toDateShort(c.lastOn),
+            );
     final items =
         _open ? ref.watch(pastStoryItemsProvider(c.relationshipId)) : null;
     return CardInkWell(
@@ -266,10 +259,13 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(pastStoryChapterTitle(c), style: text.titleMedium),
+            Text(pastStoryChapterTitle(AppLocalizations.of(context)!, c), style: text.titleMedium),
             Gap(Spacing.xs.h),
             Text(
-              MyDateFormat.join([_stories(c.storyCount), range]),
+              MyDateFormat.join([
+                AppLocalizations.of(context)!.stories_countStories(c.storyCount),
+                range,
+              ]),
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Gap(Spacing.md.h),
@@ -285,17 +281,17 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
                   ),
                   onPressed: _busy ? null : _deleteAll,
                   child: Text(
-                    _busy ? 'Deleting…' : 'Delete all ${c.storyCount}',
+                    _busy ? AppLocalizations.of(context)!.stories_pastDeleting : AppLocalizations.of(context)!.stories_pastDeleteAll(c.storyCount),
                     semanticsLabel:
                         _busy
-                            ? 'Deleting your stories'
-                            : 'Delete all ${_stories(c.storyCount)}',
+                            ? AppLocalizations.of(context)!.stories_pastDeletingSem
+                            : AppLocalizations.of(context)!.stories_pastDeleteAllSem(c.storyCount),
                   ),
                 ),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(minimumSize: _target),
                   onPressed: () => setState(() => _open = !_open),
-                  child: Text(_open ? 'Hide them' : 'See them'),
+                  child: Text(_open ? AppLocalizations.of(context)!.stories_hideThem : AppLocalizations.of(context)!.stories_seeThem),
                 ),
               ],
             ),
@@ -305,21 +301,21 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
                 loading:
                     () => Padding(
                       padding: const EdgeInsets.all(Spacing.md),
-                      child: _spinner('Loading your stories'),
+                      child: _spinner(AppLocalizations.of(context)!.stories_loadingYours),
                     ),
                 error:
                     (_, __) => Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: Spacing.sm.w,
                       children: [
-                        Text("Couldn't load them.", style: text.bodyMedium),
+                        Text(AppLocalizations.of(context)!.stories_couldntLoadThem, style: text.bodyMedium),
                         TextButton(
                           style: TextButton.styleFrom(minimumSize: _target),
                           onPressed:
                               () => ref.invalidate(
                                 pastStoryItemsProvider(c.relationshipId),
                               ),
-                          child: const Text('Try again'),
+                          child: Text(AppLocalizations.of(context)!.stories_tryAgain),
                         ),
                       ],
                     ),
@@ -339,13 +335,13 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
                             title: Text(
                               MyDateFormat.join([
                                 MyDateFormat.toDate(item.occurredOn),
-                                item.isVideo ? 'Video' : 'Photo',
+                                item.isVideo ? AppLocalizations.of(context)!.stories_video : AppLocalizations.of(context)!.stories_photo,
                               ]),
                             ),
                             trailing:
                                 _deleting.contains(item.id)
                                     ? Semantics(
-                                      label: 'Deleting',
+                                      label: AppLocalizations.of(context)!.stories_deleting,
                                       liveRegion: true,
                                       child: SizedBox.fromSize(
                                         size: _target,
@@ -362,8 +358,10 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
                                     )
                                     : IconButton(
                                       tooltip:
-                                          'Delete the ${_kind(item)} from '
-                                          '${MyDateFormat.toDate(item.occurredOn)}',
+                                          AppLocalizations.of(context)!.stories_pastDeleteItem(
+                                        _kind(item),
+                                        MyDateFormat.toDate(item.occurredOn),
+                                      ),
                                       constraints: BoxConstraints.tight(
                                         _target,
                                       ),

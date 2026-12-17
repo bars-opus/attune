@@ -1,3 +1,4 @@
+import 'package:attune/core/utils/device_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/location/data/live_location_repository.dart';
@@ -214,7 +215,10 @@ class LiveLocationController extends Notifier<LiveLocationSession?> {
     final until = liveUntilTime(share.endsAt);
     _fixes = _tracker
         .watch(
-          notificationText: 'Sharing your location with $chatName until $until',
+          notificationText: deviceLocalizations().location_notifText(
+            chatName,
+            until,
+          ),
         )
         .listen(
           _onFix,

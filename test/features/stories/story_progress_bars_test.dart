@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/stories/presentation/widgets/story_progress_bars.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ Future<void> _pump(
   int current = 1,
 }) {
   return tester.pumpWidget(
-    MaterialApp(
+    MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       theme: theme,
       home: Scaffold(
         backgroundColor: Colors.black,

@@ -14,6 +14,7 @@
 //    modeled here as no draft/understand request being issued, since
 //    this sheet's own tiles are the only place such a call could start
 //    from).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/presentation/providers/ai_assistant_providers.dart';
 import 'package:attune/features/ai_assistant/presentation/screens/ask_attune_mode_sheet.dart';
@@ -69,7 +70,7 @@ Future<ProviderContainer> _pumpSheet(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(home: AskAttuneModeSheet(message: message)),
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: AskAttuneModeSheet(message: message)),
     ),
   );
   await tester.pump(const Duration(milliseconds: 60));

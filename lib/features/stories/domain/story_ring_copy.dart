@@ -1,66 +1,70 @@
-/// Screen-reader labels and short copy for the story rings (03 L2). Kept
-/// in one place so the open l10n extraction gate can lift them together.
+/// Screen-reader labels and short copy for the story rings (03 L2). The
+/// words live in the l10n files; this keeps the choosing in one place.
 library;
 
-String _items(int n) => n == 1 ? '1 item' : '$n items';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The `+` (camera) on my ring.
-const String storyRingAddLabel = 'Add to your story';
+String storyRingAddLabel(AppLocalizations l) => l.stories_ringAdd;
 
 /// My ring with posted stories: "Your story, 3 items".
-String storyRingMineLabel(int active) => 'Your story, ${_items(active)}';
+String storyRingMineLabel(AppLocalizations l, int active) =>
+    l.stories_ringMine(active);
 
 /// My ring while a story posts: "Your story, posting, 2 posted".
-String storyRingPostingLabel(int posted) =>
-    posted > 0 ? 'Your story, posting, $posted posted' : 'Your story, posting';
+String storyRingPostingLabel(AppLocalizations l, int posted) =>
+    posted > 0 ? l.stories_ringPostingCount(posted) : l.stories_ringPosting;
 
 /// The partner's ring: "Ama's story, 2 new of 5", or, all seen,
 /// "Ama's story, 5 items, all seen".
 String storyRingPartnerLabel(
+  AppLocalizations l,
   String name, {
   required int active,
   required int unviewed,
 }) {
   final fresh = unviewed.clamp(0, active);
   return fresh == 0
-      ? "$name's story, ${_items(active)}, all seen"
-      : "$name's story, $fresh new of $active";
+      ? l.stories_ringPartnerAllSeen(name, active)
+      : l.stories_ringPartnerNew(name, fresh, active);
 }
 
 /// A calendar day's ring: "Your stories from this day, 2 items".
-String storyDayRingLabel({
+String storyDayRingLabel(
+  AppLocalizations l, {
   required bool mine,
   required int count,
   String? partnerName,
 }) {
-  final whose = mine ? 'Your' : "${partnerName ?? 'Your partner'}'s";
-  return '$whose stories from this day, ${_items(count)}';
+  if (mine) return l.stories_dayRingMine(count);
+  return partnerName == null
+      ? l.stories_dayRingPartnerUnknown(count)
+      : l.stories_dayRingPartner(partnerName, count);
 }
 
 /// Under the rings when a read failed (03 M3).
-({String title, String line}) storyRingsLoadErrorCopy({
+({String title, String line}) storyRingsLoadErrorCopy(
+  AppLocalizations l, {
   required bool showingLastKnown,
   required bool online,
 }) => (
   title:
       !online
-          ? "You're offline"
+          ? l.stories_ringsOffline
           : showingLastKnown
-          ? "Couldn't refresh your stories"
-          : "Couldn't load your stories",
+          ? l.stories_ringsRefreshFailed
+          : l.stories_ringsLoadFailed,
   line:
       showingLastKnown
-          ? 'Showing the last ones this phone saw.'
+          ? l.stories_ringsShowingLast
           : online
-          ? 'Try again in a moment.'
-          : "They'll load when you're back online.",
+          ? l.stories_ringsTryAgain
+          : l.stories_ringsLoadOnline,
 );
 
 /// A ring whose only story is still posting (03 L1).
-const String storyRingStillPostingCopy =
-    "Still posting. It'll be here in a moment.";
+String storyRingStillPostingCopy(AppLocalizations l) => l.stories_stillPosting;
 
 /// Stories queued for a relationship that is not the one shown (03 M6).
-String storyOrphanedPostsCopy(int count) => count == 1
-    ? "A story for a previous relationship couldn't be posted."
-    : "$count stories for a previous relationship couldn't be posted.";
+String storyOrphanedPostsCopy(AppLocalizations l, int count) =>
+    l.stories_orphaned(count);

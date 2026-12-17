@@ -1,6 +1,7 @@
 // Send location, phase 3: request location (spec 2026-12-11). A soft ask,
 // one per hour, with no answered, declined or seen state.
 import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 enum LocationRequestStatus { sent, tooSoon, notOpen, failed }
 
@@ -16,16 +17,15 @@ class LocationRequestOutcome {
 
 /// The hour's refusal, as a plain sentence (MyDateFormat.toTime, the
 /// app's time format).
-String locationRequestTooSoonSentence(DateTime nextAt) =>
-    'You asked a little while ago. You can ask again after '
-    '${MyDateFormat.toTime(nextAt.toLocal())}.';
+String locationRequestTooSoonSentence(AppLocalizations l, DateTime nextAt) =>
+    l.location_requestTooSoon(MyDateFormat.toTime(nextAt.toLocal()));
 
 /// A paused or ended couple, or a chat that is not a couple's.
-const locationRequestNotOpenSentence =
-    "You can't ask where your partner is in this chat right now.";
+String locationRequestNotOpenSentence(AppLocalizations l) =>
+    l.location_requestNotOpen;
 
-const locationRequestFailedSentence =
-    "Your request wasn't sent. Check your connection and try again.";
+String locationRequestFailedSentence(AppLocalizations l) =>
+    l.location_requestFailed;
 
 /// The partner's name to use in a sentence, or null when there is none to
 /// use (empty, or a generic stand-in like "Your partner").
@@ -33,36 +33,37 @@ String? locationPartnerName(String? raw) {
   final name = raw?.trim();
   if (name == null || name.isEmpty) return null;
   final lower = name.toLowerCase();
-  if (lower == 'your partner' || lower == 'partner') return null;
+  if (lower == 'your partner' || lower == 'partner') return null; // i18n-ignore: matches a stand-in name, never shown
   return name;
 }
 
 /// The request card's words. The one asked: "Kofi would like to know where
 /// you are". The one asking: "You asked Ama where they are". No status.
-String locationRequestCardText({
+String locationRequestCardText(
+  AppLocalizations l, {
   required bool isMine,
   required String? partnerName,
 }) {
   final name = locationPartnerName(partnerName);
   if (isMine) {
-    return 'You asked ${name ?? 'your partner'} where they are';
+    return name == null
+        ? l.location_youAskedPartner
+        : l.location_youAskedName(name);
   }
-  return '${name ?? 'Your partner'} would like to know where you are';
+  return name == null
+      ? l.location_partnerWouldLikePartner
+      : l.location_partnerWouldLikeName(name);
 }
 
 /// Shown once before the first live share and the first request.
-const locationFirstUseNoteText =
-    'Share your location only because you want to. No one, including your '
-    'partner, should pressure you into it. If you feel pressured or unsafe, '
-    'help is here.';
+String locationFirstUseNoteText(AppLocalizations l) =>
+    l.location_firstUseNote;
 
-const locationEmergencyText =
-    'In an emergency, call your local emergency number. Attune is not an '
-    'emergency service.';
+String locationEmergencyText(AppLocalizations l) => l.location_emergency;
 
 /// The private note for someone asked 3 or more times in a day.
-const frequentRequestNoteText =
-    'Being asked often where you are? You never have to share.';
+String frequentRequestNoteText(AppLocalizations l) =>
+    l.location_frequentRequestNote;
 
 /// How long "put away" keeps the frequent-request note hidden.
 const frequentRequestNoteHiddenFor = Duration(hours: 24);

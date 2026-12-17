@@ -87,24 +87,6 @@ class TimelineEventModel {
     };
   }
 
-  String get eventTypeDisplay {
-    if (isWin) return 'Win';
-    switch (eventType) {
-      case 'milestone':
-        return 'Milestone';
-      case 'conflict':
-        return 'Conflict';
-      case 'highlight':
-        return 'Highlight';
-      case 'first':
-        return 'First';
-      case 'anniversary':
-        return 'Anniversary';
-      default:
-        return eventType;
-    }
-  }
-
   Color eventTypeColor(ColorScheme colorScheme) {
     switch (eventType) {
       case 'milestone':

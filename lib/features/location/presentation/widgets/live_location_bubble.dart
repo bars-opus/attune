@@ -9,6 +9,7 @@ import 'package:attune/features/location/presentation/widgets/place_update_bubbl
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A live share in the chat, for both people: "Kofi is sharing live
 /// location · until 09:40 AM" over a map picture of the latest point that
@@ -93,7 +94,7 @@ class _LiveLocationMessageBubbleState
     if (!mounted) return;
     if (!stopped) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(content: Text(liveStopFailedSentence(share.endsAt))),
+        SnackBar(content: Text(liveStopFailedSentence(AppLocalizations.of(context)!, share.endsAt))),
       );
     }
     ref.invalidate(liveLocationShareProvider(_key));
@@ -128,12 +129,12 @@ class _LiveLocationMessageBubbleState
       final until = liveUntilTime(share.endsAt);
       title =
           widget.isMine
-              ? "You're sharing live location · until $until"
-              : '${widget.senderName} is sharing live location · until $until';
+              ? AppLocalizations.of(context)!.location_bubbleMineUntil(until)
+              : AppLocalizations.of(context)!.location_bubbleTheirsUntil(widget.senderName, until);
     } else if (ended) {
-      title = 'Live location ended';
+      title = AppLocalizations.of(context)!.location_bubbleEnded;
     } else {
-      title = 'Live location';
+      title = AppLocalizations.of(context)!.location_bubbleTitle;
     }
 
     final heading = Row(
@@ -165,15 +166,15 @@ class _LiveLocationMessageBubbleState
     // a plain warning on the partner's card (a still phone keeps sending
     // keep-alive points, so silence means the phone stopped).
     final pointAt = live ? share.pointAt : null;
-    final updated = pointAt == null ? null : liveUpdatedSentence(pointAt, now);
+    final updated = pointAt == null ? null : liveUpdatedSentence(AppLocalizations.of(context)!, pointAt, now);
     final stale = pointAt != null && liveIsStale(pointAt, now);
     final secondary = textTheme.bodySmall?.copyWith(
       color: colour.withValues(alpha: 0.8),
     );
     final mapLabel =
         widget.isMine
-            ? 'Your live location'
-            : "${widget.senderName}'s location";
+            ? AppLocalizations.of(context)!.location_bubbleMapMine
+            : AppLocalizations.of(context)!.location_bubbleMapTheirs(widget.senderName);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,8 +182,8 @@ class _LiveLocationMessageBubbleState
         if (showMap) ...[
           Semantics(
             button: true,
-            label: 'A map of $mapLabel',
-            hint: 'Opens it in Maps',
+            label: AppLocalizations.of(context)!.location_mapOf(mapLabel),
+            hint: AppLocalizations.of(context)!.location_opensInMaps,
             excludeSemantics: true,
             onTap: () => unawaited(_open(share, mapLabel)),
             child: InkWell(
@@ -208,14 +209,13 @@ class _LiveLocationMessageBubbleState
         if (stale && !widget.isMine) ...[
           const SizedBox(height: Spacing.xs),
           Text(
-            "${widget.senderName}'s phone hasn't sent an update for a while, "
-            'so this may not be where they are now.',
+            AppLocalizations.of(context)!.location_bubbleStale(widget.senderName),
             style: secondary,
           ),
         ],
         if (live && widget.isMine)
           AppTextButton(
-            text: 'Stop sharing',
+            text: AppLocalizations.of(context)!.location_stopSharing,
             alignment: Alignment.centerLeft,
             minimumSize: const Size(44, 44),
             textColor: colour,

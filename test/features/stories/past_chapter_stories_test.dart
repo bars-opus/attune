@@ -1,6 +1,7 @@
 // test/features/stories/past_chapter_stories_test.dart
 // Stories Wave 5 (05 #3): after an ending, an author finds their own stories
 // on Download my data and can delete them, all at once or one by one.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/date_formatter.dart';
@@ -13,6 +14,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 final _ended = DateTime(2026, 9, 12);
 
@@ -91,7 +96,7 @@ Future<void> _pump(
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: home),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home),
       ),
     ),
   );
@@ -141,7 +146,7 @@ void main() {
       expect(
         find.text(
           pastStoryChapterTitle(
-            PastStoryChapter(
+            _l10n, PastStoryChapter(
               relationshipId: 'r-old',
               status: 'ended',
               endedAt: _ended,
@@ -255,7 +260,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
                 builder:
                     (context, child) => MediaQuery(
                       data: MediaQuery.of(
@@ -416,7 +421,7 @@ void main() {
     expect(c.canDownload, isFalse); // absent (an older server) means no
     expect(c.endedAt, isNull);
     expect(c.firstOn, DateTime(2026, 3, 1));
-    expect(pastStoryChapterTitle(c), 'A paused space');
+    expect(pastStoryChapterTitle(_l10n, c), 'A paused space');
     final i = PastStoryItem.fromRow({
       'id': 's1',
       'media_type': 'video',

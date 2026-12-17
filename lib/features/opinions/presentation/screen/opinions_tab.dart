@@ -178,7 +178,7 @@ class _OpinionsSectionState extends ConsumerState<_OpinionsSection>
                     children: [
                       AppIconButton(
                         icon: Icons.add,
-                        tooltip: 'add opinions',
+                        tooltip: AppLocalizations.of(context)!.opinions_addTooltip,
                         onPressed: () {
                           CreateContentChooser.show(
                             context: context,
@@ -258,7 +258,7 @@ class _OpinionsSectionState extends ConsumerState<_OpinionsSection>
                     // composer, not here.
                     AppIconButton(
                       icon: Icons.tag_sharp,
-                      tooltip: 'Tags',
+                      tooltip: AppLocalizations.of(context)!.opinions_tags,
                       onPressed: () {
                         BottomSheetUtils.showDocumentationBottomSheet(
                           widget: TagSearchScreen(),
@@ -281,9 +281,9 @@ class _OpinionsSectionState extends ConsumerState<_OpinionsSection>
               ),
               SliverToBoxAdapter(
                 child: SimpleTabs(
-                  tabs: const [
-                    AppTabItem(label: 'Following'),
-                    AppTabItem(label: 'Discover'),
+                  tabs: [
+                    AppTabItem(label: AppLocalizations.of(context)!.opinions_tabFollowing),
+                    AppTabItem(label: AppLocalizations.of(context)!.opinions_tabDiscover),
                   ],
                   controller: _innerTabController,
                   scrollable: false,

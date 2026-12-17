@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/couple_map/widget/data/couple_widget_sync.dart';
 import 'package:attune/features/couple_map/widget/domain/couple_widget_payload.dart';
 import 'package:attune/features/couple_map/widget/presentation/couple_widget_publisher.dart';
@@ -10,13 +11,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const widgetToggleTitle = 'Show distance on my home screen';
-const widgetToggleSubtitle = 'No names or places. Cleared by quick exit.';
-const widgetPreviewLabel = 'Your home screen shows roughly this';
-const widgetHowToIos =
-    'Touch and hold your home screen, tap +, then find Attune';
-const widgetHowToAndroid =
-    'Touch and hold your home screen, tap Widgets, then find Attune';
+String widgetToggleTitle(AppLocalizations l) => l.coupleMap_widgetToggle;
+String widgetToggleSubtitle(AppLocalizations l) => l.coupleMap_widgetToggleSub;
+String widgetPreviewLabel(AppLocalizations l) => l.coupleMap_widgetPreview;
+String widgetHowToIos(AppLocalizations l) => l.coupleMap_widgetHowToIos;
+String widgetHowToAndroid(AppLocalizations l) => l.coupleMap_widgetHowToAndroid;
 
 /// This phone's opt-in (spec §2 ruling 1). Off by default.
 class CoupleWidgetEnabled extends AsyncNotifier<bool> {
@@ -79,14 +78,14 @@ class CoupleWidgetPreviewCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widgetPreviewLabel, style: muted),
+          Text(widgetPreviewLabel(AppLocalizations.of(context)!), style: muted),
           const SizedBox(height: Spacing.sm),
           ValueListenableBuilder<CoupleWidgetPreview?>(
             valueListenable: publisher.preview,
             builder: (context, value, _) {
               final view =
                   value?.view ??
-                  const CoupleWidgetView(
+                  CoupleWidgetView(
                     headline: neutralHeadline,
                     neutral: true,
                   );
@@ -145,7 +144,9 @@ class CoupleWidgetPreviewCard extends ConsumerWidget {
           ),
           const SizedBox(height: Spacing.sm),
           Text(
-            Platform.isIOS ? widgetHowToIos : widgetHowToAndroid,
+            Platform.isIOS
+                ? widgetHowToIos(AppLocalizations.of(context)!)
+                : widgetHowToAndroid(AppLocalizations.of(context)!),
             style: muted,
           ),
         ],

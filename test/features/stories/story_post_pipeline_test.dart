@@ -22,6 +22,11 @@ import 'package:video_compress/video_compress.dart' show VideoQuality;
 
 import 'support/capture_fakes.dart';
 import 'support/outbox_fakes.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 void main() {
   late Directory dir;
@@ -286,16 +291,16 @@ void main() {
 
   test('prepare failures carry a reason', () {
     expect(
-      storyPrepareFailureMessage('media_too_long', CapturedMediaType.video),
+      storyPrepareFailureMessage(_l10n, 'media_too_long', CapturedMediaType.video),
       'That video is longer than a minute.',
     );
     expect(
-      storyPrepareFailureMessage('anything-else', CapturedMediaType.image),
+      storyPrepareFailureMessage(_l10n, 'anything-else', CapturedMediaType.image),
       'That could not be posted.',
     );
     expect(
       storyPrepareFailureMessage(
-        'media_decode_failed',
+        _l10n, 'media_decode_failed',
         CapturedMediaType.image,
       ),
       contains('photo'),
@@ -604,15 +609,15 @@ void main() {
 
     test('copy for the new codes', () {
       expect(
-        storyPrepareFailureMessage('not_saved', CapturedMediaType.image),
+        storyPrepareFailureMessage(_l10n, 'not_saved', CapturedMediaType.image),
         "That photo couldn't be saved. Try again.",
       );
       expect(
-        storyPrepareFailureMessage('place_dropped', CapturedMediaType.image),
+        storyPrepareFailureMessage(_l10n, 'place_dropped', CapturedMediaType.image),
         "Shared without a place. We couldn't find where you are in time.",
       );
       expect(
-        storyPrepareRetryMessage(CapturedMediaType.video),
+        storyPrepareRetryMessage(_l10n, CapturedMediaType.video),
         "Couldn't prepare that video. Tap Share to try again.",
       );
     });

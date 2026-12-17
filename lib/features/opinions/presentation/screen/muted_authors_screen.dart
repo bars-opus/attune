@@ -27,7 +27,7 @@ class MutedAuthorsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Muted', style: TextStyle(fontSize: 18)),
+        title: Text(AppLocalizations.of(context)!.opinions_mutedTitle, style: TextStyle(fontSize: 18)),
         leading: AppIconButton(
           icon: Icons.arrow_back,
           onPressed: () => Navigator.pop(context),
@@ -62,16 +62,15 @@ class MutedAuthorsScreen extends ConsumerWidget {
       // same reason the feed screens use these physics.
       return CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        slivers: const [
+        slivers: [
           SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
               child: EmptyStateWidget(
                 icon: Icons.volume_off_outlined,
-                title: 'No one muted',
+                title: AppLocalizations.of(context)!.opinions_noOneMuted,
                 subtitle:
-                    'Mute someone from the menu on their opinion to stop '
-                    'seeing their posts in your feeds.',
+                    AppLocalizations.of(context)!.opinions_noOneMutedSub,
               ),
             ),
           ),
@@ -86,10 +85,10 @@ class MutedAuthorsScreen extends ConsumerWidget {
         final author = muted[index];
         return ListTile(
           title: Text(author.authorHandle),
-          subtitle: Text('Muted ${_formatMutedAt(author.mutedAt)}'),
+          subtitle: Text(AppLocalizations.of(context)!.opinions_mutedWhen(_formatMutedAt(AppLocalizations.of(context)!, author.mutedAt))),
           trailing: TextButton(
             onPressed: () => _unmute(context, ref, author.authorHandle),
-            child: const Text('Unmute'),
+            child: Text(AppLocalizations.of(context)!.opinions_unmute),
           ),
         );
       },
@@ -104,21 +103,21 @@ class MutedAuthorsScreen extends ConsumerWidget {
     try {
       await unmuteAuthor(ref, authorHandle: authorHandle);
       if (!context.mounted) return;
-      context.showInfoSnackbar('Unmuted. Their posts can appear again.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_unmuted);
     } catch (_) {
       if (!context.mounted) return;
-      context.showInfoSnackbar('Could not unmute that person.');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.opinions_unmuteFailed);
     }
   }
 
   /// Same relative-time shape OpinionCard uses for post timestamps, so a mute
   /// date reads the same way a post date does elsewhere in this feature.
-  String _formatMutedAt(DateTime date) {
+  String _formatMutedAt(AppLocalizations l, DateTime date) {
     final diff = DateTime.now().difference(date);
-    if (diff.inDays > 7) return '${(diff.inDays / 7).floor()}w ago';
-    if (diff.inDays > 0) return '${diff.inDays}d ago';
-    if (diff.inHours > 0) return '${diff.inHours}h ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes}m ago';
-    return 'just now';
+    if (diff.inDays > 7) return l.opinions_agoWeeks((diff.inDays / 7).floor());
+    if (diff.inDays > 0) return l.opinions_agoDays(diff.inDays);
+    if (diff.inHours > 0) return l.opinions_agoHours(diff.inHours);
+    if (diff.inMinutes > 0) return l.opinions_agoMinutes(diff.inMinutes);
+    return l.opinions_justNow;
   }
 }

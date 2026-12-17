@@ -102,7 +102,7 @@ class CalendarStrip extends StatelessWidget {
                 ),
               if (onShowAll != null)
                 IconButton(
-                  tooltip: 'All months',
+                  tooltip: AppLocalizations.of(context)!.timeline_allMonths,
                   icon: const Icon(Icons.calendar_view_month_rounded),
                   onPressed: onShowAll,
                 ),
@@ -115,7 +115,11 @@ class CalendarStrip extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children:
-                ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day) {
+                [
+                  // Monday first; the letters come from the phone's language.
+                  for (final i in const [1, 2, 3, 4, 5, 6, 0])
+                    MaterialLocalizations.of(context).narrowWeekdays[i],
+                ].map((day) {
                   return SizedBox(
                     width: 40,
                     child: Text(

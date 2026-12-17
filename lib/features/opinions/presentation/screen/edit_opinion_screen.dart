@@ -61,7 +61,7 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
 
   String _getRemainingCharacters() {
     final remaining = maxContentLength - _controller.text.length;
-    return '$remaining characters remaining';
+    return AppLocalizations.of(context)!.opinions_charsLeft(remaining);
   }
 
   /// Also requires the text to have actually CHANGED, unlike the compose
@@ -100,7 +100,7 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
         metrics.bump(reason.metric);
         if (mounted) setState(() => _filterReason = reason);
       } else if (mounted) {
-        context.showInfoSnackbar(_editErrorMessage(error));
+        context.showInfoSnackbar(_editErrorMessage(AppLocalizations.of(context)!, error));
       }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -120,7 +120,7 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
           backgroundColor: Colors.transparent,
           automaticallyImplyLeading: true,
           title: Text(
-            'Edit opinion',
+            AppLocalizations.of(context)!.opinions_editOpinion,
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -130,7 +130,7 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
             Padding(
               padding: EdgeInsets.only(right: Spacing.md.w),
               child: AppButton(
-                label: 'Save',
+                label: AppLocalizations.of(context)!.opinions_save,
                 onPressed: _isSaveEnabled() ? _save : null,
                 size: ButtonSize.medium,
                 width: 90.w,
@@ -147,7 +147,7 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
               AppTextFormField(
                 controller: _controller,
                 focusNode: _focusNode,
-                hintText: 'Say what you mean…',
+                hintText: AppLocalizations.of(context)!.opinions_editHint,
                 maxLines: 6,
                 minLines: 3,
                 maxLength: maxContentLength,
@@ -172,8 +172,7 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
               // one rule of this screen, and finding out it closed only on a
               // rejected Save would be a worse way to learn it.
               Text(
-                'Edits are allowed within 15 minutes of posting. '
-                'Edited posts show an "edited" label.',
+                AppLocalizations.of(context)!.opinions_editRule,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.5),
                 ),
@@ -192,13 +191,13 @@ class _EditOpinionScreenState extends ConsumerState<EditOpinionScreen> {
 /// `not_editable` deliberately covers three server-side cases (not owner,
 /// removed, window closed) with one message — the window is the only one a
 /// user acting through this screen can actually hit, so that is what it names.
-String _editErrorMessage(Object error) {
+String _editErrorMessage(AppLocalizations l, Object error) {
   final text = error.toString();
   if (text.contains('not_editable')) {
-    return 'That post can no longer be edited — the 15-minute window has closed.';
+    return l.opinions_postEditClosed;
   }
   if (text.contains('invalid_content')) {
-    return 'Your opinion must be between 1 and 5000 characters.';
+    return l.opinions_opinionLength;
   }
-  return 'Could not save that edit.';
+  return l.opinions_editSaveFailed;
 }

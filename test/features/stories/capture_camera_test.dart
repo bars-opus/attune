@@ -12,6 +12,7 @@
 // (same CameraPlatform.instance seam, no change to shipped code) with
 // takePicture() added, since the streak suite never needed it.
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -213,7 +214,7 @@ void main() {
 
   Widget buildHarness(Widget screen) {
     return ProviderScope(
-      child: MaterialApp(home: screen),
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: screen),
     );
   }
 
@@ -822,7 +823,7 @@ void main() {
       CameraPlatform.instance = platform;
       addTearDown(() => foreground(tester));
       await tester.pumpWidget(ProviderScope(
-        child: MaterialApp(home: const CaptureCameraScreen(allow: CaptureKinds.photoAndVideo)),
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: const CaptureCameraScreen(allow: CaptureKinds.photoAndVideo)),
       ));
       background(tester); // iOS shows the camera prompt: willResignActive
       foreground(tester);

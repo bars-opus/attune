@@ -1,6 +1,7 @@
 // Send location, phase 1: the place bubble in the chat. A small static map
 // picture (Mapbox Static Images, cached; no live map per bubble), the name
 // and the note; a tap opens Maps at the point.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/location/data/nearby_places.dart';
 import 'package:attune/features/location/data/place_update_reader.dart';
 import 'package:attune/features/location/domain/place_map_links.dart';
@@ -47,7 +48,7 @@ Future<(List<(String, String)>, _Reader)> _pump(
         }),
       ],
       child: withScreenUtil(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Scaffold(
             body: Center(
               child: SizedBox(

@@ -4,6 +4,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/stories/domain/captured_media.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The take, full bleed, with Retake and Share (owner ruling 1, overriding
 /// spec §6.1's "the outbox is the review"). A fixed black media surface in
@@ -39,7 +40,7 @@ class StoryReviewLayer extends StatelessWidget {
               File(media.path),
               key: const ValueKey('story-review-image'),
               fit: BoxFit.cover,
-              semanticLabel: 'Your photo, not shared yet',
+              semanticLabel: AppLocalizations.of(context)!.stories_reviewPhoto,
               // A take that cannot be shown (unreadable, or already
               // cleaned up as the review closes) must not throw or block
               // Share.
@@ -54,7 +55,7 @@ class StoryReviewLayer extends StatelessWidget {
             )
             : video != null && video.value.isInitialized
             ? Semantics(
-              label: 'Your video, not shared yet',
+              label: AppLocalizations.of(context)!.stories_reviewVideo,
               child: FittedBox(
                 fit: BoxFit.cover,
                 clipBehavior: Clip.hardEdge,
@@ -65,13 +66,13 @@ class StoryReviewLayer extends StatelessWidget {
                 ),
               ),
             )
-            : const Center(
+            : Center(
               // A preview that will not open must not block Share.
               child: Icon(
                 Icons.videocam_rounded,
                 size: IconSizes.xl,
                 color: Colors.white70,
-                semanticLabel: 'Your video, not shared yet',
+                semanticLabel: AppLocalizations.of(context)!.stories_reviewVideo,
               ),
             );
 
@@ -88,7 +89,7 @@ class StoryReviewLayer extends StatelessWidget {
               child: IconButton(
                 key: const ValueKey('story-review-close'),
                 iconSize: IconSizes.lg,
-                tooltip: 'Discard',
+                tooltip: AppLocalizations.of(context)!.stories_discard,
                 onPressed: onClose,
                 icon: const Icon(Icons.close_rounded, color: Colors.white),
               ),
@@ -156,9 +157,9 @@ class StoryReviewLayer extends StatelessWidget {
     // An icon button's padding (16 + 24), icon and gap, plus slack.
     const chrome = 16 + 24 + IconSizes.md + Spacing.sm + Spacing.sm;
     final longest = [
-      'Retake',
-      'Share',
-      'Sharing…',
+      AppLocalizations.of(context)!.stories_retake,
+      AppLocalizations.of(context)!.stories_share,
+      AppLocalizations.of(context)!.stories_sharing,
     ].map(labelWidth).reduce((a, b) => a > b ? a : b);
     final sideBySide = (longest + chrome) * 2 + Spacing.md <= maxWidth;
     // Stacked and still too long: the words matter more than the icons.
@@ -185,13 +186,13 @@ class StoryReviewLayer extends StatelessWidget {
               onPressed: posting ? null : onRetake,
               style: retakeStyle,
               icon: const Icon(Icons.refresh_rounded, size: IconSizes.md),
-              label: label('Retake'),
+              label: label(AppLocalizations.of(context)!.stories_retake),
             )
             : OutlinedButton(
               key: retakeKey,
               onPressed: posting ? null : onRetake,
               style: retakeStyle,
-              child: label('Retake'),
+              child: label(AppLocalizations.of(context)!.stories_retake),
             );
     final shareStyle = FilledButton.styleFrom(
       minimumSize: const Size.fromHeight(48),
@@ -204,7 +205,7 @@ class StoryReviewLayer extends StatelessWidget {
     // is on its way (batch-7 review M4).
     final shareLabel = Semantics(
       liveRegion: posting,
-      child: label(posting ? 'Sharing…' : 'Share'),
+      child: label(posting ? AppLocalizations.of(context)!.stories_sharing : AppLocalizations.of(context)!.stories_share),
     );
     const shareKey = ValueKey('story-review-share');
     final share =

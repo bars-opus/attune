@@ -40,6 +40,7 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
   }
 
   String? get _text => assembleConversationStart(
+    AppLocalizations.of(context)!,
     observation: _observation.text,
     feeling: _feeling.text,
     need: _need,
@@ -83,20 +84,20 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ToolkitSheetTitle(
-              title: 'Start a conversation',
-              subtitle: 'What happened, not who they are.',
+            ToolkitSheetTitle(
+              title: AppLocalizations.of(context)!.toolkit_hm_start,
+              subtitle: AppLocalizations.of(context)!.toolkit_start_subtitle,
             ),
-            _field(_observation, 'start-observation', 'What happened', 'When '),
-            _field(_feeling, 'start-feeling', 'How it felt', 'I feel '),
+            _field(_observation, 'start-observation', AppLocalizations.of(context)!.toolkit_start_whatHappened, AppLocalizations.of(context)!.toolkit_start_whenPrefix),
+            _field(_feeling, 'start-feeling', AppLocalizations.of(context)!.toolkit_start_howFelt, AppLocalizations.of(context)!.toolkit_start_feelPrefix),
             Gap(Spacing.md.h),
-            Text('What I need', style: text.labelLarge),
+            Text(AppLocalizations.of(context)!.toolkit_start_whatNeed, style: text.labelLarge),
             Gap(Spacing.xs.h),
             Wrap(
               spacing: Spacing.sm.w,
               runSpacing: Spacing.xs.h,
               children: [
-                for (final entry in kConversationNeeds.entries)
+                for (final entry in conversationNeeds(AppLocalizations.of(context)!).entries)
                   ChoiceChip(
                     label: Text(entry.value),
                     selected: _need == entry.key,
@@ -105,7 +106,7 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
                   ),
               ],
             ),
-            _field(_request, 'start-request', 'What I am asking', 'Would you '),
+            _field(_request, 'start-request', AppLocalizations.of(context)!.toolkit_start_whatAsking, AppLocalizations.of(context)!.toolkit_start_wouldYouPrefix),
             if (preview != null) ...[
               Gap(Spacing.md.h),
               Text(preview, style: text.bodyMedium),
@@ -116,7 +117,7 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
                   preview == null
                       ? null
                       : () => Navigator.pop(context, preview),
-              child: const Text('Add to message'),
+              child: Text(AppLocalizations.of(context)!.toolkit_addToMessage),
             ),
           ],
         ),

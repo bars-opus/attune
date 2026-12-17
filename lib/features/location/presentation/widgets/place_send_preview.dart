@@ -5,6 +5,7 @@ import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/features/location/domain/send_location.dart';
 import 'package:attune/features/location/presentation/widgets/place_update_bubble.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The place as it will be sent, in the note step (showChatCardCaptionSheet):
 /// the map picture, the name, the sheet's close, and "Add a photo".
@@ -59,7 +60,7 @@ class PlaceSendPreview extends StatelessWidget {
             CircleIconButton(
               icon: Icons.close,
               size: 44,
-              tooltip: 'Close',
+              tooltip: AppLocalizations.of(context)!.location_close,
               onPressed: onClose,
             ),
           ],
@@ -75,7 +76,7 @@ class PlaceSendPreview extends StatelessWidget {
                   style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
                   onPressed: _pick,
                   icon: const Icon(Icons.add_photo_alternate_outlined),
-                  label: const Text('Add a photo'),
+                  label: Text(AppLocalizations.of(context)!.location_addPhoto),
                 ),
               );
             }
@@ -98,13 +99,13 @@ class PlaceSendPreview extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: Spacing.sm),
-                const Expanded(
-                  child: Text('The photo will be sent with the place.'),
+                Expanded(
+                  child: Text(AppLocalizations.of(context)!.location_photoSentNote),
                 ),
                 TextButton(
                   style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
                   onPressed: () => photo.value = null,
-                  child: const Text('Remove the photo'),
+                  child: Text(AppLocalizations.of(context)!.location_removePhoto),
                 ),
               ],
             );

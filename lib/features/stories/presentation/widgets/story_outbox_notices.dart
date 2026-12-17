@@ -5,6 +5,7 @@
 /// closed.
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -22,17 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 String _noun(CapturedMediaType t) =>
-    t == CapturedMediaType.image ? 'photo' : 'video';
-
-/// Shown when Cancel comes too late: finalize was sent, or the story has
-/// already left the queue (batch-3 review N1).
-const String storyAlreadyPostedCopy =
-    'It has already posted. You can delete it from your story.';
-
-/// Discard on a previous relationship's story whose finalize was already
-/// sent (batch-4 review #4).
-const String storyOrphanMayHavePostedCopy =
-    'It may already have posted — check your story.';
+    t == CapturedMediaType.image ? 'photo' : 'video'; // i18n-ignore: picks the wording, never shown
 
 Future<bool> _confirm(
   BuildContext context, {
@@ -111,6 +102,7 @@ class StoryRingsLoadErrorNotice extends ConsumerWidget {
       }
     });
     final copy = storyRingsLoadErrorCopy(
+      AppLocalizations.of(context)!,
       showingLastKnown: showingLastKnown,
       online: online,
     );
@@ -166,13 +158,13 @@ class StoryRingsLoadErrorNotice extends ConsumerWidget {
                     dimension: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      semanticsLabel: 'Loading your stories',
+                      semanticsLabel: AppLocalizations.of(context)!.stories_loadingYours,
                     ),
                   ),
                 ),
               )
             else
-              _NoticeAction(label: 'Retry', onPressed: onRetry),
+              _NoticeAction(label: AppLocalizations.of(context)!.stories_retry, onPressed: onRetry),
           ],
         ),
       ),
@@ -270,18 +262,18 @@ class StoryPendingNotice extends ConsumerWidget {
     return _NoticeRow(
       icon: Icons.cloud_upload_outlined,
       color: colors.onSurfaceVariant,
-      text: storyPendingStatus(record),
+      text: storyPendingStatus(AppLocalizations.of(context)!, record),
       actions: [
         if (record.state != StoryOutboxState.finalizing)
           _NoticeAction(
-            label: 'Cancel',
+            label: AppLocalizations.of(context)!.stories_cancel,
             onPressed: () => unawaited(_cancel(context, ref)),
           )
         else if (storyFinalizingMayBeStuck(record))
           // Never Cancel (it may be live), but not stuck forever either
           // (final review #3d): Discard, saying it may already have posted.
           _NoticeAction(
-            label: 'Discard',
+            label: AppLocalizations.of(context)!.stories_discard,
             onPressed: () => unawaited(_discardStuck(context, ref)),
           ),
       ],
@@ -292,12 +284,11 @@ class StoryPendingNotice extends ConsumerWidget {
     final notifier = ref.read(storyOutboxProvider.notifier);
     final ok = await _confirm(
       context,
-      title: 'Discard this ${_noun(record.mediaType)}?',
+      title: AppLocalizations.of(context)!.stories_discardTitle(_noun(record.mediaType)),
       body:
-          "It may already have posted. Check your story first. If it hasn't, "
-          "it can't be recovered.",
-      keep: 'Keep',
-      destroy: 'Discard',
+          AppLocalizations.of(context)!.stories_discardStuckBody,
+      keep: AppLocalizations.of(context)!.stories_keep,
+      destroy: AppLocalizations.of(context)!.stories_discard,
     );
     if (ok) await notifier.discard(record.clientStoryId);
   }
@@ -305,12 +296,13 @@ class StoryPendingNotice extends ConsumerWidget {
   Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final notifier = ref.read(storyOutboxProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
+    final l = AppLocalizations.of(context)!;
     final ok = await _confirm(
       context,
-      title: 'Cancel this story?',
-      body: "It hasn't been posted yet.",
-      keep: 'Keep posting',
-      destroy: 'Cancel story',
+      title: AppLocalizations.of(context)!.stories_cancelStoryTitle,
+      body: AppLocalizations.of(context)!.stories_cancelStoryBody,
+      keep: AppLocalizations.of(context)!.stories_keepPosting,
+      destroy: AppLocalizations.of(context)!.stories_cancelStory,
     );
     if (!ok) return;
     final outcome = await notifier.cancel(record.clientStoryId);
@@ -320,7 +312,7 @@ class StoryPendingNotice extends ConsumerWidget {
       case StoryCancelOutcome.alreadyPosting:
       case StoryCancelOutcome.notFound:
         messenger.showSnackBar(
-          const SnackBar(content: Text(storyAlreadyPostedCopy)),
+          SnackBar(content: Text(l.stories_alreadyPosted)),
         );
     }
   }
@@ -345,7 +337,7 @@ class StoryFailedNotice extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     final notifier = ref.read(storyOutboxProvider.notifier);
-    final copy = storyOutboxFailureCopy(record.lastErrorCode, record.mediaType);
+    final copy = storyOutboxFailureCopy(AppLocalizations.of(context)!, record.lastErrorCode, record.mediaType);
     return _NoticeRow(
       icon: Icons.error_outline_rounded,
       color: colors.error,
@@ -353,18 +345,18 @@ class StoryFailedNotice extends ConsumerWidget {
       actions: [
         if (copy.canRetry)
           _NoticeAction(
-            label: 'Retry',
+            label: AppLocalizations.of(context)!.stories_retry,
             onPressed: () => unawaited(notifier.retry(record.clientStoryId)),
           ),
         _NoticeAction(
-          label: 'Discard',
+          label: AppLocalizations.of(context)!.stories_discard,
           onPressed: () async {
             final ok = await _confirm(
               context,
-              title: 'Discard this ${_noun(record.mediaType)}?',
-              body: "It hasn't been posted, and it can't be recovered.",
-              keep: 'Keep',
-              destroy: 'Discard',
+              title: AppLocalizations.of(context)!.stories_discardTitle(_noun(record.mediaType)),
+              body: AppLocalizations.of(context)!.stories_discardNotPosted,
+              keep: AppLocalizations.of(context)!.stories_keep,
+              destroy: AppLocalizations.of(context)!.stories_discard,
             );
             if (ok) await notifier.discard(record.clientStoryId);
           },
@@ -396,22 +388,23 @@ class StoryOrphanedPostsNotice extends ConsumerWidget {
     if (orphans.isEmpty) return const SizedBox.shrink();
     final notifier = ref.read(storyOutboxProvider.notifier);
     final one = orphans.length == 1;
+    final l = AppLocalizations.of(context)!;
     final notice = _NoticeRow(
       icon: Icons.error_outline_rounded,
       color: Theme.of(context).colorScheme.error,
-      text: storyOrphanedPostsCopy(orphans.length),
+      text: storyOrphanedPostsCopy(AppLocalizations.of(context)!, orphans.length),
       actions: [
         _NoticeAction(
-          label: 'Discard',
+          label: AppLocalizations.of(context)!.stories_discard,
           onPressed: () async {
             final ok = await _confirm(
               context,
-              title: one ? 'Discard this story?' : 'Discard these stories?',
+              title: one ? AppLocalizations.of(context)!.stories_discardOneTitle : AppLocalizations.of(context)!.stories_discardManyTitle,
               body: one
-                  ? "It hasn't been posted, and it can't be recovered."
-                  : "They haven't been posted, and they can't be recovered.",
-              keep: 'Keep',
-              destroy: 'Discard',
+                  ? AppLocalizations.of(context)!.stories_discardNotPosted
+                  : AppLocalizations.of(context)!.stories_discardManyBody,
+              keep: AppLocalizations.of(context)!.stories_keep,
+              destroy: AppLocalizations.of(context)!.stories_discard,
             );
             if (!ok || !context.mounted) return;
             final messenger = ScaffoldMessenger.maybeOf(context);
@@ -429,7 +422,7 @@ class StoryOrphanedPostsNotice extends ConsumerWidget {
             }
             if (tooLate) {
               messenger?.showSnackBar(
-                const SnackBar(content: Text(storyOrphanMayHavePostedCopy)),
+                SnackBar(content: Text(l.stories_mayHavePosted)),
               );
             }
           },
@@ -469,10 +462,10 @@ class StoryPrepareFailedNotice extends ConsumerWidget {
     return _NoticeRow(
       icon: shared ? Icons.location_off_outlined : Icons.error_outline_rounded,
       color: shared ? colors.onSurfaceVariant : colors.error,
-      text: storyPostNoticeMessage(notice.code, notice.mediaType),
+      text: storyPostNoticeMessage(AppLocalizations.of(context)!, notice.code, notice.mediaType),
       actions: [
         _NoticeAction(
-          label: 'OK',
+          label: AppLocalizations.of(context)!.stories_ok,
           onPressed:
               () => ref.read(storyPostNoticeProvider.notifier).state = null,
         ),

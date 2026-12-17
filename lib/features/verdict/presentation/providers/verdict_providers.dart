@@ -37,7 +37,7 @@ final verdictLoadProvider = FutureProvider<VerdictLoadState>((ref) async {
       status: VerdictLoadStatus.unavailable,
       periodStart: period.start,
       periodEnd: period.end,
-      message: 'No active relationship found.',
+      message: 'No active relationship found.', // i18n-ignore: never shown; the unavailable state ignores message
     );
   }
 
