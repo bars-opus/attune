@@ -11,6 +11,8 @@ const Map<String, String> kDictationDefaultRegion = {
   'de': 'DE',
   'it': 'IT',
   'pt': 'BR',
+  'hi': 'IN',
+  'ar': 'SA',
 };
 
 ({String language, String region}) _parts(String id) {

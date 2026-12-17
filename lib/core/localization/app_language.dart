@@ -202,6 +202,18 @@ const List<AppLanguage> supportedLanguages = [
     name: 'Portuguese',
     flag: '🇵🇹',
     nativeName: 'Português',
+  ),  AppLanguage(
+    code: 'hi',
+    name: 'Hindi',
+    flag: '🇮🇳',
+    nativeName: 'हिन्दी',
+  ),
+  // Right to left: MaterialApp's localization delegates flip the layout.
+  AppLanguage(
+    code: 'ar',
+    name: 'Arabic',
+    flag: '🇸🇦',
+    nativeName: 'العربية',
   ),
 ];
 
@@ -281,8 +293,8 @@ AppLanguage? findLanguageByCode(String code) {
 /// - To add regional support, add entries like 'en_US', 'es_ES'
 ///
 /// RTL Languages:
-/// - Current implementation supports LTR languages only
-/// - For RTL (Arabic, Hebrew), additional textDirection handling needed
+/// - Arabic is right to left: the app's localization delegates set the
+///   text direction from the locale, so layouts flip on their own
 ///
 /// ============================================================================
 /// PERFORMANCE NOTES
