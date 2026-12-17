@@ -11003,4 +11003,187 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get games_paintBall_resumeGame => 'Resume game';
+
+  @override
+  String get games_constellation_title => 'Constellation';
+
+  @override
+  String get games_constellation_restart => 'Restart';
+
+  @override
+  String get games_constellation_madeTogether => 'You made this together.';
+
+  @override
+  String games_constellation_turn(String player) {
+    return '$player\'s turn';
+  }
+
+  @override
+  String games_constellation_progress(int played, int total) {
+    return '$played of $total';
+  }
+
+  @override
+  String get games_constellation_again => 'Again';
+
+  @override
+  String get games_constellation_tapStar => 'Tap a glowing star.';
+
+  @override
+  String get games_dotsAndBoxes_title => 'Dots and Boxes';
+
+  @override
+  String get games_dotsAndBoxes_newGame => 'New game';
+
+  @override
+  String games_dotsAndBoxes_result(String first, int firstScore, String second, int secondScore) {
+    return '$first took $firstScore, $second took $secondScore.';
+  }
+
+  @override
+  String get games_dotsAndBoxes_hintChoose => 'Tap a gap to choose a line.';
+
+  @override
+  String get games_dotsAndBoxes_hintConfirm => 'Tap it again to draw it.';
+
+  @override
+  String games_dotsAndBoxes_gamesWon(int count) {
+    return '$count won';
+  }
+
+  @override
+  String get games_loveMap_openError => 'Could not open your Love Map. Please try again.';
+
+  @override
+  String get games_loveMap_nothingNew => 'Nothing new right now. More prompts arrive each week.';
+
+  @override
+  String get games_loveMap_subjectPrompt => 'Answer honestly about yourself — your partner is trying to read you.';
+
+  @override
+  String get games_loveMap_hintSubject => 'What\'s actually true for you right now?';
+
+  @override
+  String get games_loveMap_hintGuess => 'What do you think they would say?';
+
+  @override
+  String get games_loveMap_submit => 'Submit';
+
+  @override
+  String get games_loveMap_youSaid => 'You said';
+
+  @override
+  String games_loveMap_partnerSaid(String name) {
+    return '$name said';
+  }
+
+  @override
+  String get games_loveMap_sixMonthsAgo => 'Six months ago you said';
+
+  @override
+  String games_loveMap_newCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String games_loveMap_coverage(int answered, int total) {
+    return 'You know $answered of $total answers';
+  }
+
+  @override
+  String get games_mirror_subjectPrompt => 'Answer honestly about yourself — your partner is trying to read you.';
+
+  @override
+  String get games_mirror_hintSubject => 'What\'s actually true for you right now?';
+
+  @override
+  String get games_mirror_hintGuess => 'What do you think they would say?';
+
+  @override
+  String get games_mirror_submit => 'Submit';
+
+  @override
+  String get games_mirror_youSaid => 'You said';
+
+  @override
+  String games_mirror_partnerGuessed(String name) {
+    return '$name guessed';
+  }
+
+  @override
+  String get games_mirror_readRight => 'Did they read you right?';
+
+  @override
+  String get games_mirror_notQuite => 'Not quite';
+
+  @override
+  String get games_mirror_yes => 'Yes';
+
+  @override
+  String get games_scenario_situationLabel => 'the situation';
+
+  @override
+  String get games_scenario_unavailable => 'This question is unavailable right now.';
+
+  @override
+  String get games_scenario_whatWouldYouDo => 'what would you do?';
+
+  @override
+  String get games_slidingScale_submit => 'Submit';
+
+  @override
+  String get games_session_startError => 'Could not start this game. Please try again.';
+
+  @override
+  String get games_session_leaveTitle => 'Leave this game?';
+
+  @override
+  String get games_session_leaveBody => 'Your answers so far are discarded, and you can start the game again whenever you like.';
+
+  @override
+  String get games_session_leave => 'Leave';
+
+  @override
+  String get games_session_leaveTooltip => 'Leave this game';
+
+  @override
+  String get games_session_invitationSent => 'Invitation sent.';
+
+  @override
+  String get games_session_invitationNoRush => 'The game starts when they open it. There is no rush and no clock.';
+
+  @override
+  String get games_session_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_session_sameAnswer => 'you both said the same thing';
+
+  @override
+  String get games_session_you => 'You';
+
+  @override
+  String get games_session_partner => 'Partner';
+
+  @override
+  String get games_session_theEnd => 'that is the end';
+
+  @override
+  String games_session_scoreOf(int total) {
+    return 'of $total times you read them right';
+  }
+
+  @override
+  String get games_session_showedUp => 'You both showed up for that one.';
+
+  @override
+  String get games_session_done => 'Done';
+
+  @override
+  String get games_session_notAvailable => 'This game is not available yet.';
+
+  @override
+  String get games_session_answerSaved => 'Your answer is saved. You can carry on in the chat — we will let you know when they answer.';
+
+  @override
+  String get games_session_noAnswer => 'No answer recorded.';
 }

@@ -2,6 +2,7 @@ import 'package:attune/features/games/mirror/presentation/screens/mirror_questio
 import 'package:attune/features/games/scenario/presentation/screens/scenario_question_screen.dart';
 import 'package:attune/features/games/session_games/data/models/session_game_question.dart';
 import 'package:attune/features/games/sliding_scale/presentation/screens/sliding_scale_question_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Chooses the answer-input screen for a game type.
@@ -46,7 +47,9 @@ class SessionGameRouterScreen extends StatelessWidget {
       default:
         // An unknown type means seed data ran ahead of the client. Show a
         // plain message rather than a blank screen or a crash.
-        return const Center(child: Text('This game is not available yet.'));
+        return Center(
+          child: Text(AppLocalizations.of(context)!.games_session_notAvailable),
+        );
     }
   }
 }

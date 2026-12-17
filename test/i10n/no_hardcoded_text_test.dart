@@ -23,6 +23,13 @@ const doneAreas = <String>[
   'features/games/this_or_that',
   'features/games/truth_or_dare',
   'features/games/paint_ball',
+  'features/games/constellation',
+  'features/games/dots_and_boxes',
+  'features/games/love_map',
+  'features/games/mirror',
+  'features/games/scenario',
+  'features/games/sliding_scale',
+  'features/games/session_games',
 ];
 
 /// Literals allowed in a done area, by file (relative to the repo root).

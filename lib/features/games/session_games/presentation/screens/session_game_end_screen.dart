@@ -2,6 +2,7 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/session_games/presentation/widgets/session_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -51,6 +52,7 @@ class _SessionGameEndScreenState extends ConsumerState<SessionGameEndScreen> {
       gameType: SessionGameTypeScope.of(context),
     );
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     final score = widget.yourScore;
     final total = widget.totalRounds;
 
@@ -62,7 +64,7 @@ class _SessionGameEndScreenState extends ConsumerState<SessionGameEndScreen> {
           const SizedBox(height: 32),
           Center(
             child: SessionGameStageLabel(
-              text: 'that is the end',
+              text: l.games_session_theEnd,
               color: palette.accent,
             ),
           ),
@@ -100,7 +102,7 @@ class _SessionGameEndScreenState extends ConsumerState<SessionGameEndScreen> {
                   // never as a verdict on either person (§11.1, and
                   // §8.4's "no diagnosis language").
                   Text(
-                    'of $total times you read them right',
+                    l.games_session_scoreOf(total),
                     textAlign: TextAlign.center,
                     style: textTheme.bodyMedium?.copyWith(
                       color: palette.mutedInk,
@@ -113,7 +115,7 @@ class _SessionGameEndScreenState extends ConsumerState<SessionGameEndScreen> {
           ] else ...[
             Center(
               child: Text(
-                'You both showed up for that one.',
+                l.games_session_showedUp,
                 textAlign: TextAlign.center,
                 style: textTheme.titleMedium?.copyWith(color: palette.ink),
               ),
@@ -121,7 +123,7 @@ class _SessionGameEndScreenState extends ConsumerState<SessionGameEndScreen> {
             const SizedBox(height: 28),
           ],
           SessionGamePrimaryAction(
-            label: 'Done',
+            label: l.games_session_done,
             icon: Icons.check_rounded,
             onPressed: widget.onDone,
           ),

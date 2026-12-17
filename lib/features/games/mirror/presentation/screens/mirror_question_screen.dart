@@ -1,4 +1,5 @@
 import 'package:attune/features/games/session_games/data/models/session_game_question.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Captures either this user's guess at their partner's current state, or
@@ -51,6 +52,7 @@ class _MirrorQuestionScreenState extends State<MirrorQuestionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -63,8 +65,7 @@ class _MirrorQuestionScreenState extends State<MirrorQuestionScreen> {
             // themselves, and that gets stored as the "truth" about
             // them.
             Text(
-              'Answer honestly about yourself — your partner is trying '
-              'to read you.',
+              l.games_mirror_subjectPrompt,
               style: Theme.of(context).textTheme.labelLarge,
               textAlign: TextAlign.center,
             ),
@@ -82,15 +83,15 @@ class _MirrorQuestionScreenState extends State<MirrorQuestionScreen> {
             maxLines: 3,
             decoration: InputDecoration(
               hintText: widget.isSubject
-                  ? "What's actually true for you right now?"
-                  : 'What do you think they would say?',
+                  ? l.games_mirror_hintSubject
+                  : l.games_mirror_hintGuess,
               border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 24),
           FilledButton(
             onPressed: _submit,
-            child: const Text('Submit'),
+            child: Text(l.games_mirror_submit),
           ),
         ],
       ),

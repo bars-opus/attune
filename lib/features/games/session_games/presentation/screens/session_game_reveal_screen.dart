@@ -2,6 +2,8 @@ import 'package:attune/features/games/session_games/data/repositories/session_ga
 import 'package:attune/features/games/session_games/presentation/widgets/session_game_ui.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
@@ -46,6 +48,7 @@ class _SessionGameRevealScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     // Defensive: the caller should only build this once bothAnswered is
     // true, but rendering nulls as empty rather than "null" keeps a
     // mistake from displaying something that looks like an answer.
@@ -77,7 +80,7 @@ class _SessionGameRevealScreenState
           if (matched) ...[
             Center(
               child: SessionGameStageLabel(
-                text: 'you both said the same thing',
+                text: l.games_session_sameAnswer,
                 icon: Icons.favorite_rounded,
                 color: palette.accent,
               ),
@@ -85,21 +88,21 @@ class _SessionGameRevealScreenState
             const SizedBox(height: 18),
           ],
           SessionGameAnswerCard(
-            speaker: 'You',
+            speaker: l.games_session_you,
             answer: yours,
             isYours: true,
             matched: matched,
           ),
           const SizedBox(height: 14),
           SessionGameAnswerCard(
-            speaker: partnerNameOr(ref),
+            speaker: partnerNameOr(ref, fallback: l.games_session_partner),
             answer: theirs,
             isYours: false,
             matched: matched,
           ),
           const SizedBox(height: 32),
           SessionGamePrimaryAction(
-            label: 'Next',
+            label: GameText.next(l),
             icon: Icons.arrow_forward_rounded,
             onPressed: widget.onNext,
           ),

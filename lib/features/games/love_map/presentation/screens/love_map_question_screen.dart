@@ -1,4 +1,5 @@
 import 'package:attune/features/games/love_map/domain/love_map_selection.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// One Love Map prompt.
@@ -43,6 +44,7 @@ class _LoveMapQuestionScreenState extends State<LoveMapQuestionScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -52,8 +54,7 @@ class _LoveMapQuestionScreenState extends State<LoveMapQuestionScreen> {
             children: [
               if (widget.isSubject) ...[
                 Text(
-                  'Answer honestly about yourself — '
-                  'your partner is trying to read you.',
+                  l.games_loveMap_subjectPrompt,
                   style: textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
@@ -67,14 +68,14 @@ class _LoveMapQuestionScreenState extends State<LoveMapQuestionScreen> {
                 decoration: InputDecoration(
                   border: const OutlineInputBorder(),
                   hintText: widget.isSubject
-                      ? "What's actually true for you right now?"
-                      : 'What do you think they would say?',
+                      ? l.games_loveMap_hintSubject
+                      : l.games_loveMap_hintGuess,
                 ),
               ),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: _submit,
-                child: const Text('Submit'),
+                child: Text(l.games_loveMap_submit),
               ),
             ],
           ),

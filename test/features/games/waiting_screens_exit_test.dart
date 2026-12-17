@@ -65,7 +65,7 @@ void main() {
 
     expect(source.contains('onLeaveToChat'), isTrue);
     expect(
-      source.contains('Back to chat'),
+      source.contains('games_platform_backToChat'),
       isTrue,
       reason: 'the player must be able to leave before the grace window',
     );

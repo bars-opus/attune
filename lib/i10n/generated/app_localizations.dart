@@ -19122,6 +19122,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume game'**
   String get games_paintBall_resumeGame;
+
+  /// Constellation prototype: the screen's title, the game's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Constellation'**
+  String get games_constellation_title;
+
+  /// Constellation prototype: app bar button that starts the picture again.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get games_constellation_restart;
+
+  /// Constellation prototype: heading when the two players finish the picture.
+  ///
+  /// In en, this message translates to:
+  /// **'You made this together.'**
+  String get games_constellation_madeTogether;
+
+  /// Constellation prototype: whose turn it is; {player} is the player's letter, A or B, on this pass-and-play screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{player}\'s turn'**
+  String games_constellation_turn(String player);
+
+  /// Constellation prototype: how many moves have been played out of the picture's total, shown beside whose turn it is.
+  ///
+  /// In en, this message translates to:
+  /// **'{played} of {total}'**
+  String games_constellation_progress(int played, int total);
+
+  /// Constellation prototype: button on the finished picture that starts a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get games_constellation_again;
+
+  /// Constellation prototype: hint under the sky telling the player how to move.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a glowing star.'**
+  String get games_constellation_tapStar;
+
+  /// Dots and Boxes prototype: the screen's title, the game's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots and Boxes'**
+  String get games_dotsAndBoxes_title;
+
+  /// Dots and Boxes prototype: app bar button that clears the board.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get games_dotsAndBoxes_newGame;
+
+  /// Dots and Boxes prototype: the final score, winner first; {first} and {second} are the players' letters, A or B, and the scores are boxes taken.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} took {firstScore}, {second} took {secondScore}.'**
+  String games_dotsAndBoxes_result(String first, int firstScore, String second, int secondScore);
+
+  /// Dots and Boxes prototype: hint under the board before a line is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a gap to choose a line.'**
+  String get games_dotsAndBoxes_hintChoose;
+
+  /// Dots and Boxes prototype: hint after a line is chosen; tapping the same gap again draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap it again to draw it.'**
+  String get games_dotsAndBoxes_hintConfirm;
+
+  /// Dots and Boxes prototype: under a player's score, how many games they have won on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} won'**
+  String games_dotsAndBoxes_gamesWon(int count);
+
+  /// Love Map: shown when the open prompts could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open your Love Map. Please try again.'**
+  String get games_loveMap_openError;
+
+  /// Love Map: shown when every open prompt has been answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new right now. More prompts arrive each week.'**
+  String get games_loveMap_nothingNew;
+
+  /// Love Map: above the question when the viewer is the one being asked about, so they answer about themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer honestly about yourself — your partner is trying to read you.'**
+  String get games_loveMap_subjectPrompt;
+
+  /// Love Map: hint in the answer field when the viewer answers about themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s actually true for you right now?'**
+  String get games_loveMap_hintSubject;
+
+  /// Love Map: hint in the answer field when the viewer guesses their partner's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you think they would say?'**
+  String get games_loveMap_hintGuess;
+
+  /// Love Map: button that sends the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get games_loveMap_submit;
+
+  /// Love Map reveal: label over the viewer's own answer.
+  ///
+  /// In en, this message translates to:
+  /// **'You said'**
+  String get games_loveMap_youSaid;
+
+  /// Love Map reveal: label over the partner's answer; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said'**
+  String games_loveMap_partnerSaid(String name);
+
+  /// Love Map reveal: label over the viewer's own answer to the same prompt six months ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Six months ago you said'**
+  String get games_loveMap_sixMonthsAgo;
+
+  /// Love Map card in the games hub: how many prompts are new.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String games_loveMap_newCount(int count);
+
+  /// Love Map card in the games hub: how much of the map the couple has filled in, never a score.
+  ///
+  /// In en, this message translates to:
+  /// **'You know {answered} of {total} answers'**
+  String games_loveMap_coverage(int answered, int total);
+
+  /// Mirror: above the question when the viewer is the one being asked about, so they answer about themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer honestly about yourself — your partner is trying to read you.'**
+  String get games_mirror_subjectPrompt;
+
+  /// Mirror: hint in the answer field when the viewer answers about themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s actually true for you right now?'**
+  String get games_mirror_hintSubject;
+
+  /// Mirror: hint in the answer field when the viewer guesses what their partner would say.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you think they would say?'**
+  String get games_mirror_hintGuess;
+
+  /// Mirror: button that sends the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get games_mirror_submit;
+
+  /// Mirror judge step: label over the viewer's own answer.
+  ///
+  /// In en, this message translates to:
+  /// **'You said'**
+  String get games_mirror_youSaid;
+
+  /// Mirror judge step: label over the partner's guess; {name} is the partner's name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} guessed'**
+  String games_mirror_partnerGuessed(String name);
+
+  /// Mirror judge step: the question the viewer answers about their partner's guess.
+  ///
+  /// In en, this message translates to:
+  /// **'Did they read you right?'**
+  String get games_mirror_readRight;
+
+  /// Mirror judge step: button saying the partner's guess was not right.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get games_mirror_notQuite;
+
+  /// Mirror judge step: button saying the partner's guess was right.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get games_mirror_yes;
+
+  /// Scenario: small label over the situation card; the screen shows it in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'the situation'**
+  String get games_scenario_situationLabel;
+
+  /// Scenario: shown when a situation arrives with no answers to choose from.
+  ///
+  /// In en, this message translates to:
+  /// **'This question is unavailable right now.'**
+  String get games_scenario_unavailable;
+
+  /// Scenario: small label over the answers; the screen shows it in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'what would you do?'**
+  String get games_scenario_whatWouldYouDo;
+
+  /// Sliding Scale: button that sends the chosen number.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get games_slidingScale_submit;
+
+  /// Mirror, Scenario and Sliding Scale: shown when the game could not be started or a round could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start this game. Please try again.'**
+  String get games_session_startError;
+
+  /// Mirror, Scenario and Sliding Scale: title of the dialog that confirms leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this game?'**
+  String get games_session_leaveTitle;
+
+  /// Mirror, Scenario and Sliding Scale: body of the dialog that confirms leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers so far are discarded, and you can start the game again whenever you like.'**
+  String get games_session_leaveBody;
+
+  /// Mirror, Scenario and Sliding Scale: button in the leave dialog that ends the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get games_session_leave;
+
+  /// Mirror, Scenario and Sliding Scale: tooltip of the close button in the app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this game'**
+  String get games_session_leaveTooltip;
+
+  /// Mirror, Scenario and Sliding Scale: heading when the viewer's invitation is still waiting on their partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent.'**
+  String get games_session_invitationSent;
+
+  /// Mirror, Scenario and Sliding Scale: under Invitation sent, saying what happens next.
+  ///
+  /// In en, this message translates to:
+  /// **'The game starts when they open it. There is no rush and no clock.'**
+  String get games_session_invitationNoRush;
+
+  /// Mirror, Scenario and Sliding Scale: button that takes the invitation back.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_session_cancelInvitation;
+
+  /// Mirror, Scenario and Sliding Scale reveal: small label when both answers match; the screen shows it in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'you both said the same thing'**
+  String get games_session_sameAnswer;
+
+  /// Mirror, Scenario and Sliding Scale reveal: label over the viewer's answer; the screen shows it in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_session_you;
+
+  /// Mirror, Scenario and Sliding Scale: stands in for the partner's name while it loads or when it is unset, over their answer and in the judge step.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get games_session_partner;
+
+  /// Mirror, Scenario and Sliding Scale end screen: small label at the top; the screen shows it in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'that is the end'**
+  String get games_session_theEnd;
+
+  /// Mirror end screen: under the viewer's own score, which is shown as a large number just above; {total} is how many rounds they guessed.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total} times you read them right'**
+  String games_session_scoreOf(int total);
+
+  /// Scenario and Sliding Scale end screen: the closing line, with no score.
+  ///
+  /// In en, this message translates to:
+  /// **'You both showed up for that one.'**
+  String get games_session_showedUp;
+
+  /// Mirror, Scenario and Sliding Scale end screen: button that closes the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get games_session_done;
+
+  /// Mirror, Scenario and Sliding Scale: shown when the app does not know the question's game.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is not available yet.'**
+  String get games_session_notAvailable;
+
+  /// Mirror, Scenario and Sliding Scale: under Waiting for your partner, after the viewer has answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is saved. You can carry on in the chat — we will let you know when they answer.'**
+  String get games_session_answerSaved;
+
+  /// Mirror, Scenario and Sliding Scale reveal: shown in place of an answer that is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer recorded.'**
+  String get games_session_noAnswer;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

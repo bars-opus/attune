@@ -1,3 +1,5 @@
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The comparison: what was guessed against what is true.
@@ -8,7 +10,7 @@ import 'package:flutter/material.dart';
 /// produced.
 class LoveMapRevealScreen extends StatelessWidget {
   const LoveMapRevealScreen({
-    this.partnerName = 'Your partner',
+    this.partnerName,
     super.key,
     required this.yourAnswer,
     required this.theirAnswer,
@@ -22,8 +24,8 @@ class LoveMapRevealScreen extends StatelessWidget {
   final bool isSubject;
 
   /// What to call the other player, passed in by the Consumer that
-  /// renders this.
-  final String partnerName;
+  /// renders this. Null reads as "Your partner".
+  final String? partnerName;
 
   /// The subject's own answer from a previous round of this question, when
   /// it has come round again after six months.
@@ -34,6 +36,8 @@ class LoveMapRevealScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
+    final name = partnerName ?? l.games_platform_partnerLabelStart;
     final previous = previousAnswer;
 
     return Scaffold(
@@ -43,11 +47,11 @@ class LoveMapRevealScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('You said', style: textTheme.labelLarge),
+              Text(l.games_loveMap_youSaid, style: textTheme.labelLarge),
               const SizedBox(height: 4),
               Text(yourAnswer, textAlign: TextAlign.center),
               const SizedBox(height: 24),
-              Text('$partnerName said', style: textTheme.labelLarge),
+              Text(l.games_loveMap_partnerSaid(name), style: textTheme.labelLarge),
               const SizedBox(height: 4),
               Text(theirAnswer, textAlign: TextAlign.center),
 
@@ -56,14 +60,17 @@ class LoveMapRevealScreen extends StatelessWidget {
               // into a lookup and defeat the §8.4 hidden reveal.
               if (isSubject && previous != null) ...[
                 const SizedBox(height: 24),
-                Text('Six months ago you said', style: textTheme.labelLarge),
+                Text(
+                  l.games_loveMap_sixMonthsAgo,
+                  style: textTheme.labelLarge,
+                ),
                 const SizedBox(height: 4),
                 Text(previous, textAlign: TextAlign.center),
               ],
 
               if (onNext != null) ...[
                 const SizedBox(height: 32),
-                FilledButton(onPressed: onNext, child: const Text('Next')),
+                FilledButton(onPressed: onNext, child: Text(GameText.next(l))),
               ],
             ],
           ),

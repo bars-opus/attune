@@ -4,6 +4,8 @@ import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/features/games/session_games/data/repositories/session_game_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'package:attune/features/games/session_games/presentation/widgets/session_game_ui.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderSubscription;
 
@@ -164,6 +166,7 @@ class _SessionGameWaitingScreenState extends State<SessionGameWaitingScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
 
     return Center(
       child: Padding(
@@ -177,14 +180,16 @@ class _SessionGameWaitingScreenState extends State<SessionGameWaitingScreen> {
             // of the screen.
             const SessionGameWaitingMark(),
             const SizedBox(height: 20),
-            Text('Waiting for your partner', style: textTheme.titleMedium),
+            Text(
+              GameText.waitingForPartner(l),
+              style: textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             // Says what happens next, so the wait does not read as a
             // stuck screen. Their answer is already saved; nothing is
             // lost by leaving.
             Text(
-              'Your answer is saved. You can carry on in the chat — '
-              'we will let you know when they answer.',
+              l.games_session_answerSaved,
               textAlign: TextAlign.center,
               style: textTheme.bodySmall,
             ),
@@ -195,7 +200,7 @@ class _SessionGameWaitingScreenState extends State<SessionGameWaitingScreen> {
             if (widget.onLeaveToChat != null)
               TextButton(
                 onPressed: _leaveToChat,
-                child: const Text('Back to chat'),
+                child: Text(l.games_platform_backToChat),
               ),
           ],
         ),

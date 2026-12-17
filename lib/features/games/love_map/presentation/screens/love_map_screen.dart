@@ -3,14 +3,13 @@ import 'package:attune/features/games/love_map/data/repositories/love_map_reposi
 import 'package:attune/features/games/love_map/domain/love_map_selection.dart';
 import 'package:attune/features/games/love_map/presentation/screens/love_map_question_screen.dart';
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final loveMapRepositoryProvider = Provider<LoveMapRepository>(
   (ref) => LoveMapRepository(),
 );
-
-const _genericError = 'Could not open your Love Map. Please try again.';
 
 /// The Love Map itself: whichever prompts are currently open.
 ///
@@ -26,7 +25,7 @@ class LoveMapScreen extends ConsumerStatefulWidget {
 
 class _LoveMapScreenState extends ConsumerState<LoveMapScreen> {
   bool _loading = true;
-  String? _error;
+  bool _failed = false;
   List<LoveMapRound> _rounds = const [];
   Map<String, LoveMapQuestion> _questions = const {};
   int _index = 0;
@@ -47,7 +46,7 @@ class _LoveMapScreenState extends ConsumerState<LoveMapScreen> {
       if (userId == null || relationshipId == null) {
         setState(() {
           _loading = false;
-          _error = _genericError;
+          _failed = true;
         });
         return;
       }
@@ -70,7 +69,7 @@ class _LoveMapScreenState extends ConsumerState<LoveMapScreen> {
       // Never surface the raw error: it can carry row contents.
       setState(() {
         _loading = false;
-        _error = _genericError;
+        _failed = true;
       });
     }
   }
@@ -96,16 +95,17 @@ class _LoveMapScreenState extends ConsumerState<LoveMapScreen> {
         body: Center(child: CircularProgressIndicator()),
       );
     }
-    if (_error != null) {
-      return Scaffold(body: Center(child: Text(_error!)));
+    final l = AppLocalizations.of(context)!;
+    if (_failed) {
+      return Scaffold(body: Center(child: Text(l.games_loveMap_openError)));
     }
     if (_index >= _rounds.length) {
-      return const Scaffold(
+      return Scaffold(
         body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Text(
-              'Nothing new right now. More prompts arrive each week.',
+              l.games_loveMap_nothingNew,
               textAlign: TextAlign.center,
             ),
           ),
@@ -116,7 +116,7 @@ class _LoveMapScreenState extends ConsumerState<LoveMapScreen> {
     final round = _rounds[_index];
     final question = _questions[round.questionId];
     if (question == null) {
-      return const Scaffold(body: Center(child: Text(_genericError)));
+      return Scaffold(body: Center(child: Text(l.games_loveMap_openError)));
     }
 
     final userId = ref.read(currentUserProvider)?.id;
