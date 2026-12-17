@@ -9,11 +9,14 @@ import 'package:attune/features/healing/presentation/screens/healing_journey_scr
 import 'package:attune/features/healing/presentation/widgets/healing_stage_notes.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_count.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/flow_harness.dart';
 import 'w9e/support/healing_fakes.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 Future<void> _pump(WidgetTester t, int stage) async {
   final repo =
@@ -82,14 +85,14 @@ void main() {
   // partner" here, so no note says it.
   test('no stage note speaks of a former partner', () {
     for (final stage in [0, 1, 2, 3, 4, 5]) {
-      for (final note in healingStageNotes(stage)) {
+      for (final note in healingStageNotes(_en, stage)) {
         expect(note.text, isNot(contains('partner')), reason: 'stage $stage');
       }
     }
   });
 
   test('readiness says its 7 questions, its time and its 7-day retake', () {
-    final first = healingStageNotes(5).first.text;
+    final first = healingStageNotes(_en, 5).first.text;
     expect(first, contains('7 questions'));
     expect(first, contains('about 2 minutes'));
     // The cooldown the app enforces, so the note cannot drift from it.

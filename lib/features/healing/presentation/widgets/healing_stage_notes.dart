@@ -1,4 +1,6 @@
 import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/features/healing/data/models/healing_journey.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -26,90 +28,59 @@ IconData healingStageIcon(int stage) => switch (stage) {
 /// share, so the icon flies between them (owner 2026-12-17).
 String healingStageIconHeroTag(int stage) => 'healing-stage-icon-$stage';
 
-const _privateToYou = HealingStageNote(
-  HealingNoteKind.privacy,
-  'Only you can see this. No one is told that you started a journey, how '
-  'far you have got or what you wrote.',
-);
+HealingStageNote _privateToYou(AppLocalizations loc) =>
+    HealingStageNote(HealingNoteKind.privacy, loc.healing_notePrivateToYou);
 
-const _onlyYours = HealingStageNote(
-  HealingNoteKind.privacy,
-  'It uses only what belongs to you: your own answers and your own quiz '
-  'results.',
-);
+HealingStageNote _onlyYours(AppLocalizations loc) =>
+    HealingStageNote(HealingNoteKind.privacy, loc.healing_noteOnlyYours);
 
-const _supportFirst = HealingStageNote(
-  HealingNoteKind.info,
-  'If your reflection sounds like you are going through something very '
-  'hard, Attune shows you a way to reach support instead of writing this.',
-);
+HealingStageNote _supportFirst(AppLocalizations loc) =>
+    HealingStageNote(HealingNoteKind.info, loc.healing_noteSupportFirst);
 
-const _neverDecides = HealingStageNote(
-  HealingNoteKind.info,
-  'Healing never decides when you can date, and nothing from it is used to '
-  'introduce you to anyone.',
-);
+HealingStageNote _neverDecides(AppLocalizations loc) =>
+    HealingStageNote(HealingNoteKind.info, loc.healing_noteNeverDecides);
 
 /// What the current stage involves, under the stage circles (owner
 /// 2026-12-17). Every line restates the Healing manual (healing_docs.dart);
 /// change both together. Stage 0 is a finished journey. No note says
 /// "former partner": someone who never dated on Attune reads these too
 /// (owner 2026-12-17).
-List<HealingStageNote> healingStageNotes(int stage) => switch (stage) {
-  1 => const [
-    HealingStageNote(
-      HealingNoteKind.info,
-      '3 short questions, one at a time, about 5 minutes in all. You can '
-      'leave any of them blank, and come back whenever you like.',
-    ),
-    _privateToYou,
-    HealingStageNote(
-      HealingNoteKind.warning,
-      'Healing is not therapy or a diagnosis. If things feel very hard, '
-      '"Need support now?" is at the end of your reflection.',
-    ),
-  ],
-  2 => const [
-    HealingStageNote(
-      HealingNoteKind.info,
-      'One grounded, non-blaming observation drawn from your own answers. '
-      'It only appears when there is enough to say something meaningful.',
-    ),
-    _onlyYours,
-    _supportFirst,
-  ],
-  3 => const [
-    HealingStageNote(
-      HealingNoteKind.info,
-      'A look at your own tendencies from your quiz results, labelled as '
-      'self-report. It is never a fixed diagnosis.',
-    ),
-    _onlyYours,
-  ],
-  4 => const [
-    HealingStageNote(
-      HealingNoteKind.info,
-      'A short, tentative summary focused entirely on you. You can '
-      'disagree with any of it.',
-    ),
-    _onlyYours,
-    _supportFirst,
-  ],
-  5 => const [
-    HealingStageNote(
-      HealingNoteKind.info,
-      '7 questions about how you feel today, about 2 minutes in all. It is '
-      'not a test you can pass or fail, and you can take it again every 7 '
-      'days.',
-    ),
-    HealingStageNote(
-      HealingNoteKind.privacy,
-      'Your readiness score is yours alone. No one else is shown it.',
-    ),
-    _neverDecides,
-  ],
-  _ => const [_neverDecides, _privateToYou],
-};
+List<HealingStageNote> healingStageNotes(AppLocalizations loc, int stage) =>
+    switch (stage) {
+      1 => [
+        HealingStageNote(HealingNoteKind.info, loc.healing_noteStage1How),
+        _privateToYou(loc),
+        HealingStageNote(HealingNoteKind.warning, loc.healing_noteNotTherapy),
+      ],
+      2 => [
+        HealingStageNote(HealingNoteKind.info, loc.healing_noteStage2Observation),
+        _onlyYours(loc),
+        _supportFirst(loc),
+      ],
+      3 => [
+        HealingStageNote(HealingNoteKind.info, loc.healing_noteStage3Tendencies),
+        _onlyYours(loc),
+      ],
+      4 => [
+        HealingStageNote(HealingNoteKind.info, loc.healing_noteStage4Summary),
+        _onlyYours(loc),
+        _supportFirst(loc),
+      ],
+      5 => [
+        HealingStageNote(
+          HealingNoteKind.info,
+          loc.healing_noteStage5Readiness(
+            HealingJourney.readinessRetakeCooldown.inDays,
+          ),
+        ),
+        HealingStageNote(
+          HealingNoteKind.privacy,
+          loc.healing_noteReadinessPrivate,
+        ),
+        _neverDecides(loc),
+      ],
+      _ => [_neverDecides(loc), _privateToYou(loc)],
+    };
 
 /// One note as the app's semantic container: info in blue, privacy in the
 /// primary green with a lock, a warning in amber.

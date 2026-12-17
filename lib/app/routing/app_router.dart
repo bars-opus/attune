@@ -155,6 +155,7 @@ import 'package:attune/features/couple_profile/presentation/about_us_entry.dart'
 import 'package:attune/home/home_location.dart';
 import 'package:attune/home/home_screen.dart';
 import 'package:flutter/foundation.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:attune/features/quiz/presentation/quiz_result_route.dart';
@@ -974,8 +975,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
                 final args =
                     routeExtra<({AttachmentResult result, String quizType})>(state);
                 if (args == null) {
-                  return const Scaffold(
-                    body: Center(child: Text('Result unavailable.')),
+                  return Scaffold(
+                    body: Center(
+                      child: Text(AppLocalizations.of(context)!.app_resultUnavailable),
+                    ),
                   );
                 }
                 return QuizResultScreen(
@@ -1033,8 +1036,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             builder: (context) {
                 final result = routeExtra<ConflictStyleResult>(state);
                 if (result == null) {
-                  return const Scaffold(
-                    body: Center(child: Text('Result unavailable.')),
+                  return Scaffold(
+                    body: Center(
+                      child: Text(AppLocalizations.of(context)!.app_resultUnavailable),
+                    ),
                   );
                 }
                 return ClinicalQuizGate(
@@ -1069,8 +1074,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             builder: (context) {
                 final result = routeExtra<LoveLanguageResult>(state);
                 if (result == null) {
-                  return const Scaffold(
-                    body: Center(child: Text('Result unavailable.')),
+                  return Scaffold(
+                    body: Center(
+                      child: Text(AppLocalizations.of(context)!.app_resultUnavailable),
+                    ),
                   );
                 }
                 return LoveLanguageResultScreen(
@@ -1127,8 +1134,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             builder: (context) {
                 final result = routeExtra<CommunicationStyleResult>(state);
                 if (result == null) {
-                  return const Scaffold(
-                    body: Center(child: Text('Result unavailable.')),
+                  return Scaffold(
+                    body: Center(
+                      child: Text(AppLocalizations.of(context)!.app_resultUnavailable),
+                    ),
                   );
                 }
                 return ClinicalQuizGate(
@@ -1147,8 +1156,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         builder: (context, state) {
           final args = routeExtra<({String quizType, String partnerId})>(state);
           if (args == null) {
-            return const Scaffold(
-              body: Center(child: Text('Result unavailable.')),
+            return Scaffold(
+              body: Center(
+                child: Text(AppLocalizations.of(context)!.app_resultUnavailable),
+              ),
             );
           }
           return PartnerQuizResultScreen(

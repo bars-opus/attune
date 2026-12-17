@@ -8,6 +8,7 @@ import 'package:attune/app/documentations/user_manual/data/attachment_styles_doc
 import 'package:attune/app/documentations/user_manual/data/documentation_groups.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,13 +17,18 @@ void main() {
 
   Future<void> grab(WidgetTester tester) async {
     await tester.pumpWidget(
-      Builder(
-        builder: (c) {
-          ctx = c;
-          return const SizedBox();
-        },
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (c) {
+            ctx = c;
+            return const SizedBox();
+          },
+        ),
       ),
     );
+    await tester.pumpAndSettle();
   }
 
   String allText() {

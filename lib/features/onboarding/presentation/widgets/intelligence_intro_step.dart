@@ -13,26 +13,25 @@ class IntelligenceIntroStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
     return OnboardingStepFrame(
-      title: 'A closer look',
+      title: loc.onboarding_introTitle,
       icon: Icons.auto_awesome_outlined,
       subtitle:
-          'You two have a real rhythm going. This is optional, and skipping it costs you nothing.',
+          loc.onboarding_introSubtitle,
       child: Column(
         children: [
           Gap(Spacing.xl.h),
           Text(
-            'Three short questions help Attune understand what matters to '
-            'you in this relationship, so what it shows you fits the two of '
-            'you, not a generic average.',
+            loc.onboarding_introBodyAnchors,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           Gap(Spacing.xl.h),
           AppButton(
             textColor: colorScheme.surface,
-            label: 'Continue',
+            label: loc.commonContinue,
             onPressed: onNext,
             size: ButtonSize.small,
             height: OnboardingTokens.actionButtonHeight.h,

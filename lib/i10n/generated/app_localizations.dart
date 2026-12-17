@@ -64012,6 +64012,762 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Strongly agree'**
   String get quiz_stronglyAgreeOneLine;
+
+  /// Button on the last screen of the second set of questions, under 'Just for you': opens the attachment quiz from Know yourself.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the attachment quiz'**
+  String get onboarding_ask2RevealAttachmentQuiz;
+
+  /// Body text on the first screen of the second set of questions, explaining why the three questions are being asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Three short questions help Attune understand what matters to you in this relationship, so what it shows you fits the two of you, not a generic average.'**
+  String get onboarding_introBodyAnchors;
+
+  /// Small line under a quiz name in the Know yourself sheet on Me once that quiz has been taken; tapping opens the saved result.
+  ///
+  /// In en, this message translates to:
+  /// **'View your result'**
+  String get profile_viewYourResult;
+
+  /// Title of the second row on Me's Know yourself card; opens the sheet with the love, communication and conflict quizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand how you love'**
+  String get me_knowYourselfLoveTitle;
+
+  /// Line under 'Understand how you love' on Me's Know yourself card, once the communication and conflict quizzes are available.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving, communication style and conflict style'**
+  String get me_knowYourselfLoveLine;
+
+  /// Line under 'Understand how you love' on Me's Know yourself card while the communication and conflict quizzes are not yet available.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving, with communication and conflict style coming soon'**
+  String get me_knowYourselfLoveLineSoon;
+
+  /// Privacy note under the Healing stage circles (stages 1 and finished): nobody else sees the journey. Privacy copy, keep every condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this. No one is told that you started a journey, how far you have got or what you wrote.'**
+  String get healing_notePrivateToYou;
+
+  /// Privacy note under the Healing stage circles (stages 2 to 4): what the stage draws on. Privacy copy.
+  ///
+  /// In en, this message translates to:
+  /// **'It uses only what belongs to you: your own answers and your own quiz results.'**
+  String get healing_noteOnlyYours;
+
+  /// Safety note under the Healing stage circles (stages 2 and 4): support is offered instead of the generated text when a reflection sounds very hard. Safety copy, keep it exact.
+  ///
+  /// In en, this message translates to:
+  /// **'If your reflection sounds like you are going through something very hard, Attune shows you a way to reach support instead of writing this.'**
+  String get healing_noteSupportFirst;
+
+  /// Note under the Healing stage circles (stage 5 and finished): Healing has no say in Dating and is not used for introductions. Privacy copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing never decides when you can date, and nothing from it is used to introduce you to anyone.'**
+  String get healing_noteNeverDecides;
+
+  /// Note under the Healing stage circles at stage 1: how the reflection works.
+  ///
+  /// In en, this message translates to:
+  /// **'3 short questions, one at a time, about 5 minutes in all. You can leave any of them blank, and come back whenever you like.'**
+  String get healing_noteStage1How;
+
+  /// Warning note under the Healing stage circles at stage 1. The quoted words match the support button at the end of the reflection. Safety copy, keep it exact.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing is not therapy or a diagnosis. If things feel very hard, \"Need support now?\" is at the end of your reflection.'**
+  String get healing_noteNotTherapy;
+
+  /// Note under the Healing stage circles at stage 2: what the observation is.
+  ///
+  /// In en, this message translates to:
+  /// **'One grounded, non-blaming observation drawn from your own answers. It only appears when there is enough to say something meaningful.'**
+  String get healing_noteStage2Observation;
+
+  /// Note under the Healing stage circles at stage 3: pattern awareness is self-report, not a diagnosis. Clinical wording, keep it exact.
+  ///
+  /// In en, this message translates to:
+  /// **'A look at your own tendencies from your quiz results, labelled as self-report. It is never a fixed diagnosis.'**
+  String get healing_noteStage3Tendencies;
+
+  /// Note under the Healing stage circles at stage 4: what the summary is.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, tentative summary focused entirely on you. You can disagree with any of it.'**
+  String get healing_noteStage4Summary;
+
+  /// Note under the Healing stage circles at stage 5: the readiness check-in. {days} is the whole days to wait before it can be taken again (7).
+  ///
+  /// In en, this message translates to:
+  /// **'7 questions about how you feel today, about 2 minutes in all. It is not a test you can pass or fail, and you can take it again every {days} days.'**
+  String healing_noteStage5Readiness(int days);
+
+  /// Privacy note under the Healing stage circles at stage 5: the readiness score is never shown to anyone else. Privacy copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your readiness score is yours alone. No one else is shown it.'**
+  String get healing_noteReadinessPrivate;
+
+  /// Title in the header row of the Healing journey screen once all five stages are done.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey complete'**
+  String get healing_journeyCompleteTitle;
+
+  /// Line under the title in the header row of the Healing journey screen once all five stages are done.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been through every stage. Take your time with what you found.'**
+  String get healing_journeyCompleteLine;
+
+  /// Subtitle under the title on the Healing reflection screen: the reflection is private. Privacy copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment to reflect on what you learned. This is private to you, and your answers are never shared.'**
+  String get healing_reflectionSubtitle;
+
+  /// Button on the last of the three Healing reflection questions: saves the answers and finishes the stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete reflection'**
+  String get healing_reflectionCompleteLabel;
+
+  /// Shown on a quiz result page when the result could not be passed to it, for example after the app was reopened on that page.
+  ///
+  /// In en, this message translates to:
+  /// **'Result unavailable.'**
+  String get app_resultUnavailable;
+
+  /// Text button on a feature intro (its brief, Docs and FAQs pages) that leaves the intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip intro'**
+  String get core_skipIntro;
+
+  /// User manual text (content) for the item 'attach_result_shows'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result includes a named type (like \"Secure\" or \"Secure, leaning anxious\") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.'**
+  String get manual_attachResultShowsContentUpdated;
+
+  /// User manual text (content) for the item 'attach_private_default'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result is private to you. Your partner never sees it, and it can\'t be shared, even by mistake.'**
+  String get manual_attachPrivateDefaultContentUpdated;
+
+  /// User manual text (subtitle) for the item 'attach_learn_more'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What attachment styles are'**
+  String get manual_attachLearnMoreSubtitle;
+
+  /// User manual text (content) for the item 'attach_link_styles'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'The four styles, how they meet, and how they change'**
+  String get manual_attachLinkStylesContent;
+
+  /// User manual text (answer) for the item 'faq_attach_partner_sees'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Your attachment result is private to you, and it can\'t be shared.'**
+  String get manual_faqAttachPartnerSeesAnswerUpdated;
+
+  /// User manual text (answer) for the item 'faq_attach_retake'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, any time. Your new result replaces the old one.'**
+  String get manual_faqAttachRetakeAnswerUpdated;
+
+  /// User manual text (get_title) for the item 'module'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment styles, a deep dive'**
+  String get manual_attachmentStylesTitle;
+
+  /// User manual text (get_subtitle) for the item 'module'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What the four styles are, how they meet, and how they change'**
+  String get manual_attachmentStylesSubtitle;
+
+  /// User manual text (title) for the item 'attach_styles_what'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What attachment is'**
+  String get manual_attachStylesWhatTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_what'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the idea comes from'**
+  String get manual_attachStylesWhatSubtitle;
+
+  /// User manual text (content) for the item 'attach_styles_what_bond'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment is the bond we form with the people we rely on most. The idea comes from the psychiatrist John Bowlby, who saw that we are born wanting to stay close to someone who protects us: a safe place to come back to when we are scared, and a secure base to set out from when we are not.'**
+  String get manual_attachStylesWhatBond;
+
+  /// User manual text (content) for the item 'attach_styles_what_models'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'From many small moments of being looked after, or not, we build quiet expectations about closeness: whether we are worth caring for, and whether other people will be there. Bowlby called these working models, and we carry them into our adult relationships.'**
+  String get manual_attachStylesWhatModels;
+
+  /// User manual text (content) for the item 'attach_styles_what_history'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'In the 1970s, the psychologist Mary Ainsworth watched how one-year-olds reacted when a parent left the room for a few minutes and came back, and she found a few clear patterns. In 1987, Cindy Hazan and Phillip Shaver showed that adults in love relationships tend to follow similar patterns.'**
+  String get manual_attachStylesWhatHistory;
+
+  /// User manual text (title) for the item 'attach_styles_measures'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What your quiz measures'**
+  String get manual_attachStylesMeasuresTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_measures'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Two sliding scales, not fixed types'**
+  String get manual_attachStylesMeasuresSubtitle;
+
+  /// User manual text (content) for the item 'attach_styles_measures_scales'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, researchers measure attachment on two sliding scales rather than as fixed types.'**
+  String get manual_attachStylesMeasuresScales;
+
+  /// User manual text (bullet1) for the item 'attach_styles_measures_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**Worry about closeness:** how much you fear being rejected or left.'**
+  String get manual_attachStylesMeasuresListBullet1;
+
+  /// User manual text (bullet2) for the item 'attach_styles_measures_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**Comfort with closeness:** how easy it is to depend on someone, and to let them depend on you.'**
+  String get manual_attachStylesMeasuresListBullet2;
+
+  /// User manual text (content) for the item 'attach_styles_measures_corners'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'The four attachment styles are four corners of that picture. Most people are not in a corner. That is why your result can say something like \"Secure, leaning avoidant\": it names the corner you are closest to and the way you lean.'**
+  String get manual_attachStylesMeasuresCorners;
+
+  /// User manual text (title) for the item 'attach_styles_four'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'The four styles'**
+  String get manual_attachStylesFourTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_four'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure, anxious, avoidant and fearful-avoidant'**
+  String get manual_attachStylesFourSubtitle;
+
+  /// User manual text (content) for the item 'attach_styles_secure'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'You feel at ease being close and at ease being apart, and you generally trust that someone who cares about you will be there. Secure doesn\'t mean perfect: secure people still argue and get hurt, but they tend to come back to each other afterwards.'**
+  String get manual_attachStylesSecure;
+
+  /// User manual text (content) for the item 'attach_styles_secure_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** your partner says they need a quiet evening alone. You feel a flicker of disappointment, make plans with a friend, and look forward to seeing them tomorrow.'**
+  String get manual_attachStylesSecureExample;
+
+  /// User manual text (content) for the item 'attach_styles_anxious'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'You want a lot of closeness and reassurance, and you are quick to notice signs of distance. You may worry that your partner doesn\'t love you as much as you love them. Clear, warm reassurance tends to help a great deal.'**
+  String get manual_attachStylesAnxious;
+
+  /// User manual text (title) for the item 'attach_styles_anxious'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious (also called preoccupied)'**
+  String get manual_attachStylesAnxiousTitle;
+
+  /// User manual text (content) for the item 'attach_styles_anxious_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** your partner replies \"ok\" instead of their usual message, and you spend the evening wondering whether they are upset with you.'**
+  String get manual_attachStylesAnxiousExample;
+
+  /// User manual text (content) for the item 'attach_styles_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'You value your independence and rely mostly on yourself. Depending on someone, or being depended on, can feel uncomfortable. Under pressure, you may want to pull back, and practical help often feels more comforting than talking about feelings.'**
+  String get manual_attachStylesAvoidant;
+
+  /// User manual text (title) for the item 'attach_styles_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoidant (also called dismissive)'**
+  String get manual_attachStylesAvoidantTitle;
+
+  /// User manual text (content) for the item 'attach_styles_avoidant_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** you\'re having a hard week at work but keep it to yourself, because asking for support feels like a burden.'**
+  String get manual_attachStylesAvoidantExample;
+
+  /// User manual text (content) for the item 'attach_styles_fearful'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'You want closeness and are wary of it at the same time, so you may feel torn: drawn in, then pulling away just as things get close. This pattern is more common in people who had frightening or unpredictable experiences, but having it doesn\'t mean something bad happened to you, and many people with hard pasts are secure.'**
+  String get manual_attachStylesFearful;
+
+  /// User manual text (content) for the item 'attach_styles_fearful_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** you start writing an honest message about how you feel, then delete it in case it pushes your partner away.'**
+  String get manual_attachStylesFearfulExample;
+
+  /// User manual text (title) for the item 'attach_styles_common'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'How common each style is'**
+  String get manual_attachStylesCommonTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_common'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Roughly half or more of adults are mostly secure'**
+  String get manual_attachStylesCommonSubtitle;
+
+  /// User manual text (content) for the item 'attach_styles_common_numbers'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'In large studies, roughly half to about 60% of adults come out as mostly secure, and the rest are spread across the anxious and avoidant patterns. In one national survey of over 8,000 adults in the United States, 59% were secure, 25% avoidant and 11% anxious. The numbers shift with the questionnaire, the country, the age group and even the decade.'**
+  String get manual_attachStylesCommonNumbers;
+
+  /// User manual text (title) for the item 'attach_styles_change'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Your style can change'**
+  String get manual_attachStylesChangeTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_change'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly stable, but not fixed'**
+  String get manual_attachStylesChangeSubtitle;
+
+  /// User manual text (content) for the item 'attach_styles_change_intro'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment is fairly stable, but it isn\'t fixed.'**
+  String get manual_attachStylesChangeIntro;
+
+  /// User manual text (bullet1) for the item 'attach_styles_change_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**With time:** worry about closeness tends to be highest in young adulthood and to ease with age.'**
+  String get manual_attachStylesChangeListBullet1;
+
+  /// User manual text (bullet2) for the item 'attach_styles_change_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**With a relationship:** across a study that followed people for decades, being in a relationship went along with less worry and more comfort with closeness at every stage of life.'**
+  String get manual_attachStylesChangeListBullet2;
+
+  /// User manual text (bullet3) for the item 'attach_styles_change_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**With a partner who responds well:** when a partner handles insecure moments with care, people can slowly revise what they expect from closeness.'**
+  String get manual_attachStylesChangeListBullet3;
+
+  /// User manual text (bullet4) for the item 'attach_styles_change_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**With help:** couples therapy, including Emotionally Focused Therapy, helps many couples, and in studies of it, worry and distance in the relationship eased as couples grew happier.'**
+  String get manual_attachStylesChangeListBullet4;
+
+  /// User manual text (title) for the item 'attach_styles_pairings'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'When two styles meet'**
+  String get manual_attachStylesPairingsTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_pairings'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Common patterns, not predictions'**
+  String get manual_attachStylesPairingsSubtitle;
+
+  /// User manual text (content) for the item 'attach_styles_pairings_intro'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Most research looks at each partner\'s own scores, and both partners\' worry and distance tend to lower how happy a relationship feels. Research on particular pairings is thinner, and the largest study so far, across 43 groups of couples, found that the mix of the two partners matters much less than how each person feels about the relationship itself. So read the pairings below as common patterns, not predictions.'**
+  String get manual_attachStylesPairingsIntro;
+
+  /// User manual text (content) for the item 'attach_styles_secure_secure'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Both partners bring the strengths of security, which tends to make hard conversations easier to repair. It isn\'t a guarantee: what matters most is how you treat each other.'**
+  String get manual_attachStylesSecureSecure;
+
+  /// User manual text (title) for the item 'attach_styles_secure_secure'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure with secure'**
+  String get manual_attachStylesSecureSecureTitle;
+
+  /// User manual text (content) for the item 'attach_styles_secure_secure_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** one of you forgets an anniversary dinner. The other says they\'re hurt, there\'s an apology and a rebooked dinner, and it\'s over by the weekend.'**
+  String get manual_attachStylesSecureSecureExample;
+
+  /// User manual text (content) for the item 'attach_styles_secure_anxious'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What calms anxious worry is commitment, warmth, and not hitting back in a disagreement. A secure partner is often well placed to offer that, though no partner can fix another\'s worry for them.'**
+  String get manual_attachStylesSecureAnxious;
+
+  /// User manual text (title) for the item 'attach_styles_secure_anxious'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure with anxious'**
+  String get manual_attachStylesSecureAnxiousTitle;
+
+  /// User manual text (content) for the item 'attach_styles_secure_anxious_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** after a quiet day, one of you asks \"Are we OK?\" The other answers warmly and specifically, \"Yes, I was just tired, and I loved our walk,\" and the worry eases.'**
+  String get manual_attachStylesSecureAnxiousExample;
+
+  /// User manual text (content) for the item 'attach_styles_secure_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What calms avoidant discomfort is different: gentle requests that respect independence, room to think, and practical support.'**
+  String get manual_attachStylesSecureAvoidant;
+
+  /// User manual text (title) for the item 'attach_styles_secure_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure with avoidant'**
+  String get manual_attachStylesSecureAvoidantTitle;
+
+  /// User manual text (content) for the item 'attach_styles_secure_avoidant_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** one of you raises a problem gently, starting with what\'s going well, and gives the other time to think. They come back the next day ready to talk.'**
+  String get manual_attachStylesSecureAvoidantExample;
+
+  /// User manual text (content) for the item 'attach_styles_anxious_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'This pairing is common, and research has found that it can last a long time even when both partners are unhappy in it. It often comes with a painful cycle: one partner reaches for closeness, the other pulls back, and each reaction makes the other stronger. The popular book Attached calls this the anxious-avoidant trap. It is a pattern you can work on together, not a sign the relationship is doomed.'**
+  String get manual_attachStylesAnxiousAvoidant;
+
+  /// User manual text (title) for the item 'attach_styles_anxious_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious with avoidant'**
+  String get manual_attachStylesAnxiousAvoidantTitle;
+
+  /// User manual text (content) for the item 'attach_styles_anxious_avoidant_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** one of you texts more when the other goes quiet. The quieter one feels crowded and goes quieter still.'**
+  String get manual_attachStylesAnxiousAvoidantExample;
+
+  /// User manual text (content) for the item 'attach_styles_anxious_anxious'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Little research has looked at this pairing, so this is a likely pattern rather than a finding: both partners need a lot of reassurance, so good days can feel very close, and a small slight can spark worry on both sides at once.'**
+  String get manual_attachStylesAnxiousAnxious;
+
+  /// User manual text (title) for the item 'attach_styles_anxious_anxious'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious with anxious'**
+  String get manual_attachStylesAnxiousAnxiousTitle;
+
+  /// User manual text (content) for the item 'attach_styles_avoidant_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Little research has looked at this pairing either, so this too is a likely pattern rather than a finding: life can run smoothly with lots of independence, but hard feelings may rarely get said, and the couple can drift apart.'**
+  String get manual_attachStylesAvoidantAvoidant;
+
+  /// User manual text (title) for the item 'attach_styles_avoidant_avoidant'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoidant with avoidant'**
+  String get manual_attachStylesAvoidantAvoidantTitle;
+
+  /// User manual text (content) for the item 'attach_styles_pursue_withdraw'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'In any pairing, one of the most studied conflict patterns is when one partner presses for change while the other goes quiet or leaves the room. It is linked to unhappier relationships, and either partner can take either role, depending on whose concern is on the table. The therapist Sue Johnson calls it the Protest Polka and sees the pressing as a protest against feeling disconnected.'**
+  String get manual_attachStylesPursueWithdraw;
+
+  /// User manual text (content) for the item 'attach_styles_pursue_withdraw_example'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**For example:** one of you raises the chores again, the other says \"Fine, whatever\" and leaves the room, and next time the first raises it louder.'**
+  String get manual_attachStylesPursueWithdrawExample;
+
+  /// User manual text (title) for the item 'attach_styles_not'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'What attachment style is not'**
+  String get manual_attachStylesNotTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_not'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a diagnosis, and never an excuse'**
+  String get manual_attachStylesNotSubtitle;
+
+  /// User manual text (bullet1) for the item 'attach_styles_not_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**It isn\'t a diagnosis.** It describes patterns in how you handle closeness, and no style is bad.'**
+  String get manual_attachStylesNotListBullet1;
+
+  /// User manual text (bullet2) for the item 'attach_styles_not_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**It\'s a snapshot.** Your answers can shift from week to week, with age, and with different partners.'**
+  String get manual_attachStylesNotListBullet2;
+
+  /// User manual text (bullet3) for the item 'attach_styles_not_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'**It never explains away harm.** Attachment can explain why closeness feels hard. It never excuses controlling, threatening or violent behaviour.'**
+  String get manual_attachStylesNotListBullet3;
+
+  /// User manual text (content) for the item 'attach_styles_not_safety'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'If you feel unsafe, help is here'**
+  String get manual_attachStylesNotSafetyContent;
+
+  /// User manual text (title) for the item 'attach_styles_sources'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get manual_attachStylesSourcesTitle;
+
+  /// User manual text (subtitle) for the item 'attach_styles_sources'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'The research and books behind this guide'**
+  String get manual_attachStylesSourcesSubtitle;
+
+  /// User manual text (bullet1) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowlby, J. (1988). A Secure Base. Routledge.'**
+  String get manual_attachStylesSourcesListBullet1;
+
+  /// User manual text (bullet2) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Ainsworth, M. D. S., Blehar, M. C., Waters, E., & Wall, S. (1978). Patterns of Attachment. Erlbaum.'**
+  String get manual_attachStylesSourcesListBullet2;
+
+  /// User manual text (bullet3) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524.'**
+  String get manual_attachStylesSourcesListBullet3;
+
+  /// User manual text (bullet4) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.'**
+  String get manual_attachStylesSourcesListBullet4;
+
+  /// User manual text (bullet5) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraley, R. C., Hudson, N. W., Heffernan, M. E., & Segal, N. (2015). Are adult attachment styles categorical or dimensional? Journal of Personality and Social Psychology, 109(2), 354–368.'**
+  String get manual_attachStylesSourcesListBullet5;
+
+  /// User manual text (bullet6) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Mickelson, K. D., Kessler, R. C., & Shaver, P. R. (1997). Adult attachment in a nationally representative sample. Journal of Personality and Social Psychology, 73(5).'**
+  String get manual_attachStylesSourcesListBullet6;
+
+  /// User manual text (bullet7) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraley, R. C. (2002). Attachment stability from infancy to adulthood. Personality and Social Psychology Review, 6(2), 123–151.'**
+  String get manual_attachStylesSourcesListBullet7;
+
+  /// User manual text (bullet8) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Chopik, W. J., Edelstein, R. S., & Grimm, K. J. (2019). Longitudinal changes in attachment orientation over a 59-year period. Journal of Personality and Social Psychology, 116(4), 598–611.'**
+  String get manual_attachStylesSourcesListBullet8;
+
+  /// User manual text (bullet9) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriaga, X. B., Kumashiro, M., Simpson, J. A., & Overall, N. C. (2018). Revising working models across time. Personality and Social Psychology Review, 22(1), 71–96.'**
+  String get manual_attachStylesSourcesListBullet9;
+
+  /// User manual text (bullet10) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Simpson, J. A., & Overall, N. C. (2014). Partner buffering of attachment insecurity. Current Directions in Psychological Science, 23(1), 54–59.'**
+  String get manual_attachStylesSourcesListBullet10;
+
+  /// User manual text (bullet11) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Kirkpatrick, L. A., & Davis, K. E. (1994). Attachment style, gender, and relationship stability. Journal of Personality and Social Psychology, 66(3), 502–512.'**
+  String get manual_attachStylesSourcesListBullet11;
+
+  /// User manual text (bullet12) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Joel, S., Eastwick, P. W., et al. (2020). Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies. PNAS, 117(32), 19061–19071.'**
+  String get manual_attachStylesSourcesListBullet12;
+
+  /// User manual text (bullet13) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. Journal of Personality and Social Psychology, 59(1), 73–81.'**
+  String get manual_attachStylesSourcesListBullet13;
+
+  /// User manual text (bullet14) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Spencer, C. M., Keilholtz, B. M., & Stith, S. M. (2021). The association between attachment styles and physical intimate partner violence. Family Process, 60(1), 270–284.'**
+  String get manual_attachStylesSourcesListBullet14;
+
+  /// User manual text (bullet15) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.'**
+  String get manual_attachStylesSourcesListBullet15;
+
+  /// User manual text (bullet16) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Levine, A., & Heller, R. S. F. (2010). Attached. Tarcher/Penguin. (Popular book.)'**
+  String get manual_attachStylesSourcesListBullet16;
+
+  /// User manual text (bullet17) for the item 'attach_styles_sources_list'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Johnson, S. (2008). Hold Me Tight. (Popular book by the developer of Emotionally Focused Therapy.)'**
+  String get manual_attachStylesSourcesListBullet17;
+
+  /// User manual text (question) for the item 'faq_attach_styles_leaning'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does my result say \"leaning\"?'**
+  String get manual_faqAttachStylesLeaningQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_leaning'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Researchers measure attachment on two sliding scales, worry about closeness and comfort with closeness, and find no clear line between types. Most people sit somewhere between the four corners, so your result names the style you are closest to and the way you lean, rather than a made-up blend.'**
+  String get manual_faqAttachStylesLeaningAnswer;
+
+  /// User manual text (question) for the item 'faq_attach_styles_better'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Is one style better than the others?'**
+  String get manual_faqAttachStylesBetterQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_better'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'No style is bad, and none of them is a diagnosis. On average, less worry and more comfort with closeness go along with happier relationships, but the effect is modest, and secure people still argue and get hurt.'**
+  String get manual_faqAttachStylesBetterAnswer;
+
+  /// User manual text (question) for the item 'faq_attach_styles_people'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I have a different style with different people?'**
+  String get manual_faqAttachStylesPeopleQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_people'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Researchers measure how people relate in general and with one particular person separately, because the two can differ. You might feel secure with a close friend and more anxious with a partner, and your answers can also shift from week to week.'**
+  String get manual_faqAttachStylesPeopleAnswer;
+
+  /// User manual text (question) for the item 'faq_attach_styles_fail'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my style mean my relationship will fail?'**
+  String get manual_faqAttachStylesFailQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_fail'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The largest study so far, across 43 groups of couples, found that how each person feels about the relationship matters much more than the mix of styles. Even the anxious-with-avoidant pairing can last a long time, and its pursue-and-withdraw cycle is something couples can work on together.'**
+  String get manual_faqAttachStylesFailAnswer;
+
+  /// User manual text (question) for the item 'faq_attach_styles_childhood'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Did my childhood decide my style?'**
+  String get manual_faqAttachStylesChildhoodQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_childhood'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Early experiences matter, but they don\'t decide it. Attachment is only fairly stable from childhood to adulthood, it keeps shifting with age and relationships, and many people who had hard childhoods are secure.'**
+  String get manual_faqAttachStylesChildhoodAnswer;
+
+  /// User manual text (question) for the item 'faq_attach_styles_partner'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Can a partner change my style?'**
+  String get manual_faqAttachStylesPartnerQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_partner'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'A partner can help. When a partner handles insecure moments with care, people can slowly revise what they expect from closeness. But no partner can fix another person\'s worry or distance for them; it changes over time, from both sides.'**
+  String get manual_faqAttachStylesPartnerAnswer;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_disorganised'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'They are related, but not the same. \"Disorganised\" describes how some young children behave when a parent leaves and comes back, as watched in a research setting. Fearful-avoidant describes how an adult answers questions about closeness. The two are measured in different ways and shouldn\'t be treated as one thing.'**
+  String get manual_faqAttachStylesDisorganisedAnswer;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_control'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Research finds only small links between insecure attachment and harming a partner, and most people with an insecure style never do. Attachment can explain why closeness feels hard, but it never excuses controlling, threatening or violent behaviour. If you feel unsafe, the Safety guide shows where to get help.'**
+  String get manual_faqAttachStylesControlAnswer;
+
+  /// User manual text (question) for the item 'faq_attach_styles_diagnosis'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my attachment style a diagnosis?'**
+  String get manual_faqAttachStylesDiagnosisQuestion;
+
+  /// User manual text (answer) for the item 'faq_attach_styles_diagnosis'. Copied word for word from the owner-approved attachment copy; research and clinical claims, a clinician reviews them before launch.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Attachment style describes patterns in how you handle closeness. The only attachment conditions doctors diagnose are rare ones in children, and they are something different.'**
+  String get manual_faqAttachStylesDiagnosisAnswer;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

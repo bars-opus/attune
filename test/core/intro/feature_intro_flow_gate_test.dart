@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +56,8 @@ void main() {
 
   Widget buildTestable(SeenFeatureIntroStore store) {
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: ScreenUtilInit(
         designSize: const Size(800, 600),
         builder: (_, __) => FeatureIntroFlowGate(

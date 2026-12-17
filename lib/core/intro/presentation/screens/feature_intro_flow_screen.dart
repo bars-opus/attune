@@ -74,6 +74,7 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: colorScheme.neutral,
       appBar: CircleAppBar(
@@ -95,7 +96,7 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
         // the brief page does.
         // Swaps with the page, no roll (owner 2026-12-16).
         title: Text(
-          const ['', 'Docs', 'FAQs'][_pageIndex],
+          ['', loc.healing_docsTooltip, loc.manual_tabFaqs][_pageIndex],
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -103,7 +104,7 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
         ),
         centerTitle: false,
         actions: [
-          AppTextButton(text: 'Skip intro', onPressed: widget.onComplete),
+          AppTextButton(text: loc.core_skipIntro, onPressed: widget.onComplete),
         ],
       ),
       body: Column(
@@ -174,7 +175,7 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
                     label:
                         _pageIndex == _pageCount - 1
                             ? widget.launchLabel
-                            : 'Continue',
+                            : loc.commonContinue,
                     onPressed: () {
                       if (_pageIndex == _pageCount - 1) {
                         widget.onComplete();

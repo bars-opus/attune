@@ -35,6 +35,7 @@ class AnswerPromptCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final muted = colorScheme.onSurface.withValues(alpha: 0.5);
@@ -52,9 +53,9 @@ class AnswerPromptCard extends StatelessWidget {
             controller: controller,
             // The label carries the question itself, sized up from the
             // default 14sp so it reads as a heading over the field.
-            label: '$prompt\n',
+            label: '$prompt\n', // i18n-ignore: the question, already translated
             labelFontSize: 18.sp,
-            hintText: 'Type your answer',
+            hintText: loc.onboarding_anchorsStepHint,
             maxLines: 4,
             maxLength: maxLength,
             textInputAction: textInputAction,
@@ -66,7 +67,7 @@ class AnswerPromptCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Examples',
+                loc.onboarding_anchorsStepExamples,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: muted,
                   fontWeight: FontWeight.w600,

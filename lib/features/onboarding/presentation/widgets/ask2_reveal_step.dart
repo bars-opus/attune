@@ -33,6 +33,7 @@ class Ask2RevealStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final admire = _anchor(0);
@@ -45,38 +46,38 @@ class Ask2RevealStep extends StatelessWidget {
         children: [
           Text(label, style: text.labelLarge?.copyWith(color: colorScheme.onSurfaceVariant)),
           Gap(Spacing.xs.h),
-          Text('“$value”', style: text.titleMedium),
+          Text(loc.onboarding_ask2RevealQuote(value), style: text.titleMedium),
         ],
       ),
     );
 
     return OnboardingStepFrame(
-      title: "You're both in",
+      title: loc.onboarding_ask2RevealTitle,
       icon: Icons.favorite_outline,
-      subtitle: 'Here is what you said matters to you.',
+      subtitle: loc.onboarding_ask2RevealSubtitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Gap(Spacing.lg.h),
-          if (admire != null) reflected('You admire', admire),
-          if (hope != null) reflected('You hope for more of', hope),
+          if (admire != null) reflected(loc.onboarding_ask2RevealAdmire, admire),
+          if (hope != null) reflected(loc.onboarding_ask2RevealHope, hope),
           Gap(Spacing.md.h),
-          Text('Something for tonight', style: text.titleSmall),
+          Text(loc.onboarding_ask2RevealTonight, style: text.titleSmall),
           Gap(Spacing.sm.h),
-          OutlinedButton(onPressed: onLoveMap, child: const Text('A Love map round')),
+          OutlinedButton(onPressed: onLoveMap, child: Text(loc.onboarding_ask2RevealLoveMap)),
           Gap(Spacing.sm.h),
-          OutlinedButton(onPressed: onThisOrThat, child: const Text('This or That')),
+          OutlinedButton(onPressed: onThisOrThat, child: Text(loc.onboarding_ask2RevealThisOrThat)),
           Gap(Spacing.lg.h),
-          Text('Just for you', style: text.titleSmall),
+          Text(loc.help_yourself_title, style: text.titleSmall),
           Gap(Spacing.sm.h),
           OutlinedButton(
             onPressed: onAttachmentQuiz,
-            child: const Text('Take the attachment quiz'),
+            child: Text(loc.onboarding_ask2RevealAttachmentQuiz),
           ),
           Gap(Spacing.xl.h),
           AppButton(
             textColor: colorScheme.surface,
-            label: 'Done',
+            label: loc.commonDone,
             onPressed: onDone,
             size: ButtonSize.small,
             height: OnboardingTokens.actionButtonHeight.h,

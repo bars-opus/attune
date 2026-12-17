@@ -35370,4 +35370,384 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quiz_stronglyAgreeOneLine => 'Strongly agree';
+
+  @override
+  String get onboarding_ask2RevealAttachmentQuiz => 'Take the attachment quiz';
+
+  @override
+  String get onboarding_introBodyAnchors => 'Three short questions help Attune understand what matters to you in this relationship, so what it shows you fits the two of you, not a generic average.';
+
+  @override
+  String get profile_viewYourResult => 'View your result';
+
+  @override
+  String get me_knowYourselfLoveTitle => 'Understand how you love';
+
+  @override
+  String get me_knowYourselfLoveLine => 'What feels loving, communication style and conflict style';
+
+  @override
+  String get me_knowYourselfLoveLineSoon => 'What feels loving, with communication and conflict style coming soon';
+
+  @override
+  String get healing_notePrivateToYou => 'Only you can see this. No one is told that you started a journey, how far you have got or what you wrote.';
+
+  @override
+  String get healing_noteOnlyYours => 'It uses only what belongs to you: your own answers and your own quiz results.';
+
+  @override
+  String get healing_noteSupportFirst => 'If your reflection sounds like you are going through something very hard, Attune shows you a way to reach support instead of writing this.';
+
+  @override
+  String get healing_noteNeverDecides => 'Healing never decides when you can date, and nothing from it is used to introduce you to anyone.';
+
+  @override
+  String get healing_noteStage1How => '3 short questions, one at a time, about 5 minutes in all. You can leave any of them blank, and come back whenever you like.';
+
+  @override
+  String get healing_noteNotTherapy => 'Healing is not therapy or a diagnosis. If things feel very hard, \"Need support now?\" is at the end of your reflection.';
+
+  @override
+  String get healing_noteStage2Observation => 'One grounded, non-blaming observation drawn from your own answers. It only appears when there is enough to say something meaningful.';
+
+  @override
+  String get healing_noteStage3Tendencies => 'A look at your own tendencies from your quiz results, labelled as self-report. It is never a fixed diagnosis.';
+
+  @override
+  String get healing_noteStage4Summary => 'A short, tentative summary focused entirely on you. You can disagree with any of it.';
+
+  @override
+  String healing_noteStage5Readiness(int days) {
+    return '7 questions about how you feel today, about 2 minutes in all. It is not a test you can pass or fail, and you can take it again every $days days.';
+  }
+
+  @override
+  String get healing_noteReadinessPrivate => 'Your readiness score is yours alone. No one else is shown it.';
+
+  @override
+  String get healing_journeyCompleteTitle => 'Journey complete';
+
+  @override
+  String get healing_journeyCompleteLine => 'You have been through every stage. Take your time with what you found.';
+
+  @override
+  String get healing_reflectionSubtitle => 'Take a moment to reflect on what you learned. This is private to you, and your answers are never shared.';
+
+  @override
+  String get healing_reflectionCompleteLabel => 'Complete reflection';
+
+  @override
+  String get app_resultUnavailable => 'Result unavailable.';
+
+  @override
+  String get core_skipIntro => 'Skip intro';
+
+  @override
+  String get manual_attachResultShowsContentUpdated => 'Your result includes a named type (like \"Secure\" or \"Secure, leaning anxious\") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.';
+
+  @override
+  String get manual_attachPrivateDefaultContentUpdated => 'Your result is private to you. Your partner never sees it, and it can\'t be shared, even by mistake.';
+
+  @override
+  String get manual_attachLearnMoreSubtitle => 'What attachment styles are';
+
+  @override
+  String get manual_attachLinkStylesContent => 'The four styles, how they meet, and how they change';
+
+  @override
+  String get manual_faqAttachPartnerSeesAnswerUpdated => 'No. Your attachment result is private to you, and it can\'t be shared.';
+
+  @override
+  String get manual_faqAttachRetakeAnswerUpdated => 'Yes, any time. Your new result replaces the old one.';
+
+  @override
+  String get manual_attachmentStylesTitle => 'Attachment styles, a deep dive';
+
+  @override
+  String get manual_attachmentStylesSubtitle => 'What the four styles are, how they meet, and how they change';
+
+  @override
+  String get manual_attachStylesWhatTitle => 'What attachment is';
+
+  @override
+  String get manual_attachStylesWhatSubtitle => 'Where the idea comes from';
+
+  @override
+  String get manual_attachStylesWhatBond => 'Attachment is the bond we form with the people we rely on most. The idea comes from the psychiatrist John Bowlby, who saw that we are born wanting to stay close to someone who protects us: a safe place to come back to when we are scared, and a secure base to set out from when we are not.';
+
+  @override
+  String get manual_attachStylesWhatModels => 'From many small moments of being looked after, or not, we build quiet expectations about closeness: whether we are worth caring for, and whether other people will be there. Bowlby called these working models, and we carry them into our adult relationships.';
+
+  @override
+  String get manual_attachStylesWhatHistory => 'In the 1970s, the psychologist Mary Ainsworth watched how one-year-olds reacted when a parent left the room for a few minutes and came back, and she found a few clear patterns. In 1987, Cindy Hazan and Phillip Shaver showed that adults in love relationships tend to follow similar patterns.';
+
+  @override
+  String get manual_attachStylesMeasuresTitle => 'What your quiz measures';
+
+  @override
+  String get manual_attachStylesMeasuresSubtitle => 'Two sliding scales, not fixed types';
+
+  @override
+  String get manual_attachStylesMeasuresScales => 'Today, researchers measure attachment on two sliding scales rather than as fixed types.';
+
+  @override
+  String get manual_attachStylesMeasuresListBullet1 => '**Worry about closeness:** how much you fear being rejected or left.';
+
+  @override
+  String get manual_attachStylesMeasuresListBullet2 => '**Comfort with closeness:** how easy it is to depend on someone, and to let them depend on you.';
+
+  @override
+  String get manual_attachStylesMeasuresCorners => 'The four attachment styles are four corners of that picture. Most people are not in a corner. That is why your result can say something like \"Secure, leaning avoidant\": it names the corner you are closest to and the way you lean.';
+
+  @override
+  String get manual_attachStylesFourTitle => 'The four styles';
+
+  @override
+  String get manual_attachStylesFourSubtitle => 'Secure, anxious, avoidant and fearful-avoidant';
+
+  @override
+  String get manual_attachStylesSecure => 'You feel at ease being close and at ease being apart, and you generally trust that someone who cares about you will be there. Secure doesn\'t mean perfect: secure people still argue and get hurt, but they tend to come back to each other afterwards.';
+
+  @override
+  String get manual_attachStylesSecureExample => '**For example:** your partner says they need a quiet evening alone. You feel a flicker of disappointment, make plans with a friend, and look forward to seeing them tomorrow.';
+
+  @override
+  String get manual_attachStylesAnxious => 'You want a lot of closeness and reassurance, and you are quick to notice signs of distance. You may worry that your partner doesn\'t love you as much as you love them. Clear, warm reassurance tends to help a great deal.';
+
+  @override
+  String get manual_attachStylesAnxiousTitle => 'Anxious (also called preoccupied)';
+
+  @override
+  String get manual_attachStylesAnxiousExample => '**For example:** your partner replies \"ok\" instead of their usual message, and you spend the evening wondering whether they are upset with you.';
+
+  @override
+  String get manual_attachStylesAvoidant => 'You value your independence and rely mostly on yourself. Depending on someone, or being depended on, can feel uncomfortable. Under pressure, you may want to pull back, and practical help often feels more comforting than talking about feelings.';
+
+  @override
+  String get manual_attachStylesAvoidantTitle => 'Avoidant (also called dismissive)';
+
+  @override
+  String get manual_attachStylesAvoidantExample => '**For example:** you\'re having a hard week at work but keep it to yourself, because asking for support feels like a burden.';
+
+  @override
+  String get manual_attachStylesFearful => 'You want closeness and are wary of it at the same time, so you may feel torn: drawn in, then pulling away just as things get close. This pattern is more common in people who had frightening or unpredictable experiences, but having it doesn\'t mean something bad happened to you, and many people with hard pasts are secure.';
+
+  @override
+  String get manual_attachStylesFearfulExample => '**For example:** you start writing an honest message about how you feel, then delete it in case it pushes your partner away.';
+
+  @override
+  String get manual_attachStylesCommonTitle => 'How common each style is';
+
+  @override
+  String get manual_attachStylesCommonSubtitle => 'Roughly half or more of adults are mostly secure';
+
+  @override
+  String get manual_attachStylesCommonNumbers => 'In large studies, roughly half to about 60% of adults come out as mostly secure, and the rest are spread across the anxious and avoidant patterns. In one national survey of over 8,000 adults in the United States, 59% were secure, 25% avoidant and 11% anxious. The numbers shift with the questionnaire, the country, the age group and even the decade.';
+
+  @override
+  String get manual_attachStylesChangeTitle => 'Your style can change';
+
+  @override
+  String get manual_attachStylesChangeSubtitle => 'Fairly stable, but not fixed';
+
+  @override
+  String get manual_attachStylesChangeIntro => 'Attachment is fairly stable, but it isn\'t fixed.';
+
+  @override
+  String get manual_attachStylesChangeListBullet1 => '**With time:** worry about closeness tends to be highest in young adulthood and to ease with age.';
+
+  @override
+  String get manual_attachStylesChangeListBullet2 => '**With a relationship:** across a study that followed people for decades, being in a relationship went along with less worry and more comfort with closeness at every stage of life.';
+
+  @override
+  String get manual_attachStylesChangeListBullet3 => '**With a partner who responds well:** when a partner handles insecure moments with care, people can slowly revise what they expect from closeness.';
+
+  @override
+  String get manual_attachStylesChangeListBullet4 => '**With help:** couples therapy, including Emotionally Focused Therapy, helps many couples, and in studies of it, worry and distance in the relationship eased as couples grew happier.';
+
+  @override
+  String get manual_attachStylesPairingsTitle => 'When two styles meet';
+
+  @override
+  String get manual_attachStylesPairingsSubtitle => 'Common patterns, not predictions';
+
+  @override
+  String get manual_attachStylesPairingsIntro => 'Most research looks at each partner\'s own scores, and both partners\' worry and distance tend to lower how happy a relationship feels. Research on particular pairings is thinner, and the largest study so far, across 43 groups of couples, found that the mix of the two partners matters much less than how each person feels about the relationship itself. So read the pairings below as common patterns, not predictions.';
+
+  @override
+  String get manual_attachStylesSecureSecure => 'Both partners bring the strengths of security, which tends to make hard conversations easier to repair. It isn\'t a guarantee: what matters most is how you treat each other.';
+
+  @override
+  String get manual_attachStylesSecureSecureTitle => 'Secure with secure';
+
+  @override
+  String get manual_attachStylesSecureSecureExample => '**For example:** one of you forgets an anniversary dinner. The other says they\'re hurt, there\'s an apology and a rebooked dinner, and it\'s over by the weekend.';
+
+  @override
+  String get manual_attachStylesSecureAnxious => 'What calms anxious worry is commitment, warmth, and not hitting back in a disagreement. A secure partner is often well placed to offer that, though no partner can fix another\'s worry for them.';
+
+  @override
+  String get manual_attachStylesSecureAnxiousTitle => 'Secure with anxious';
+
+  @override
+  String get manual_attachStylesSecureAnxiousExample => '**For example:** after a quiet day, one of you asks \"Are we OK?\" The other answers warmly and specifically, \"Yes, I was just tired, and I loved our walk,\" and the worry eases.';
+
+  @override
+  String get manual_attachStylesSecureAvoidant => 'What calms avoidant discomfort is different: gentle requests that respect independence, room to think, and practical support.';
+
+  @override
+  String get manual_attachStylesSecureAvoidantTitle => 'Secure with avoidant';
+
+  @override
+  String get manual_attachStylesSecureAvoidantExample => '**For example:** one of you raises a problem gently, starting with what\'s going well, and gives the other time to think. They come back the next day ready to talk.';
+
+  @override
+  String get manual_attachStylesAnxiousAvoidant => 'This pairing is common, and research has found that it can last a long time even when both partners are unhappy in it. It often comes with a painful cycle: one partner reaches for closeness, the other pulls back, and each reaction makes the other stronger. The popular book Attached calls this the anxious-avoidant trap. It is a pattern you can work on together, not a sign the relationship is doomed.';
+
+  @override
+  String get manual_attachStylesAnxiousAvoidantTitle => 'Anxious with avoidant';
+
+  @override
+  String get manual_attachStylesAnxiousAvoidantExample => '**For example:** one of you texts more when the other goes quiet. The quieter one feels crowded and goes quieter still.';
+
+  @override
+  String get manual_attachStylesAnxiousAnxious => 'Little research has looked at this pairing, so this is a likely pattern rather than a finding: both partners need a lot of reassurance, so good days can feel very close, and a small slight can spark worry on both sides at once.';
+
+  @override
+  String get manual_attachStylesAnxiousAnxiousTitle => 'Anxious with anxious';
+
+  @override
+  String get manual_attachStylesAvoidantAvoidant => 'Little research has looked at this pairing either, so this too is a likely pattern rather than a finding: life can run smoothly with lots of independence, but hard feelings may rarely get said, and the couple can drift apart.';
+
+  @override
+  String get manual_attachStylesAvoidantAvoidantTitle => 'Avoidant with avoidant';
+
+  @override
+  String get manual_attachStylesPursueWithdraw => 'In any pairing, one of the most studied conflict patterns is when one partner presses for change while the other goes quiet or leaves the room. It is linked to unhappier relationships, and either partner can take either role, depending on whose concern is on the table. The therapist Sue Johnson calls it the Protest Polka and sees the pressing as a protest against feeling disconnected.';
+
+  @override
+  String get manual_attachStylesPursueWithdrawExample => '**For example:** one of you raises the chores again, the other says \"Fine, whatever\" and leaves the room, and next time the first raises it louder.';
+
+  @override
+  String get manual_attachStylesNotTitle => 'What attachment style is not';
+
+  @override
+  String get manual_attachStylesNotSubtitle => 'Not a diagnosis, and never an excuse';
+
+  @override
+  String get manual_attachStylesNotListBullet1 => '**It isn\'t a diagnosis.** It describes patterns in how you handle closeness, and no style is bad.';
+
+  @override
+  String get manual_attachStylesNotListBullet2 => '**It\'s a snapshot.** Your answers can shift from week to week, with age, and with different partners.';
+
+  @override
+  String get manual_attachStylesNotListBullet3 => '**It never explains away harm.** Attachment can explain why closeness feels hard. It never excuses controlling, threatening or violent behaviour.';
+
+  @override
+  String get manual_attachStylesNotSafetyContent => 'If you feel unsafe, help is here';
+
+  @override
+  String get manual_attachStylesSourcesTitle => 'Sources';
+
+  @override
+  String get manual_attachStylesSourcesSubtitle => 'The research and books behind this guide';
+
+  @override
+  String get manual_attachStylesSourcesListBullet1 => 'Bowlby, J. (1988). A Secure Base. Routledge.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet2 => 'Ainsworth, M. D. S., Blehar, M. C., Waters, E., & Wall, S. (1978). Patterns of Attachment. Erlbaum.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet3 => 'Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet4 => 'Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet5 => 'Fraley, R. C., Hudson, N. W., Heffernan, M. E., & Segal, N. (2015). Are adult attachment styles categorical or dimensional? Journal of Personality and Social Psychology, 109(2), 354–368.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet6 => 'Mickelson, K. D., Kessler, R. C., & Shaver, P. R. (1997). Adult attachment in a nationally representative sample. Journal of Personality and Social Psychology, 73(5).';
+
+  @override
+  String get manual_attachStylesSourcesListBullet7 => 'Fraley, R. C. (2002). Attachment stability from infancy to adulthood. Personality and Social Psychology Review, 6(2), 123–151.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet8 => 'Chopik, W. J., Edelstein, R. S., & Grimm, K. J. (2019). Longitudinal changes in attachment orientation over a 59-year period. Journal of Personality and Social Psychology, 116(4), 598–611.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet9 => 'Arriaga, X. B., Kumashiro, M., Simpson, J. A., & Overall, N. C. (2018). Revising working models across time. Personality and Social Psychology Review, 22(1), 71–96.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet10 => 'Simpson, J. A., & Overall, N. C. (2014). Partner buffering of attachment insecurity. Current Directions in Psychological Science, 23(1), 54–59.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet11 => 'Kirkpatrick, L. A., & Davis, K. E. (1994). Attachment style, gender, and relationship stability. Journal of Personality and Social Psychology, 66(3), 502–512.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet12 => 'Joel, S., Eastwick, P. W., et al. (2020). Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies. PNAS, 117(32), 19061–19071.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet13 => 'Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. Journal of Personality and Social Psychology, 59(1), 73–81.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet14 => 'Spencer, C. M., Keilholtz, B. M., & Stith, S. M. (2021). The association between attachment styles and physical intimate partner violence. Family Process, 60(1), 270–284.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet15 => 'Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.';
+
+  @override
+  String get manual_attachStylesSourcesListBullet16 => 'Levine, A., & Heller, R. S. F. (2010). Attached. Tarcher/Penguin. (Popular book.)';
+
+  @override
+  String get manual_attachStylesSourcesListBullet17 => 'Johnson, S. (2008). Hold Me Tight. (Popular book by the developer of Emotionally Focused Therapy.)';
+
+  @override
+  String get manual_faqAttachStylesLeaningQuestion => 'Why does my result say \"leaning\"?';
+
+  @override
+  String get manual_faqAttachStylesLeaningAnswer => 'Researchers measure attachment on two sliding scales, worry about closeness and comfort with closeness, and find no clear line between types. Most people sit somewhere between the four corners, so your result names the style you are closest to and the way you lean, rather than a made-up blend.';
+
+  @override
+  String get manual_faqAttachStylesBetterQuestion => 'Is one style better than the others?';
+
+  @override
+  String get manual_faqAttachStylesBetterAnswer => 'No style is bad, and none of them is a diagnosis. On average, less worry and more comfort with closeness go along with happier relationships, but the effect is modest, and secure people still argue and get hurt.';
+
+  @override
+  String get manual_faqAttachStylesPeopleQuestion => 'Can I have a different style with different people?';
+
+  @override
+  String get manual_faqAttachStylesPeopleAnswer => 'Yes. Researchers measure how people relate in general and with one particular person separately, because the two can differ. You might feel secure with a close friend and more anxious with a partner, and your answers can also shift from week to week.';
+
+  @override
+  String get manual_faqAttachStylesFailQuestion => 'Does my style mean my relationship will fail?';
+
+  @override
+  String get manual_faqAttachStylesFailAnswer => 'No. The largest study so far, across 43 groups of couples, found that how each person feels about the relationship matters much more than the mix of styles. Even the anxious-with-avoidant pairing can last a long time, and its pursue-and-withdraw cycle is something couples can work on together.';
+
+  @override
+  String get manual_faqAttachStylesChildhoodQuestion => 'Did my childhood decide my style?';
+
+  @override
+  String get manual_faqAttachStylesChildhoodAnswer => 'Early experiences matter, but they don\'t decide it. Attachment is only fairly stable from childhood to adulthood, it keeps shifting with age and relationships, and many people who had hard childhoods are secure.';
+
+  @override
+  String get manual_faqAttachStylesPartnerQuestion => 'Can a partner change my style?';
+
+  @override
+  String get manual_faqAttachStylesPartnerAnswer => 'A partner can help. When a partner handles insecure moments with care, people can slowly revise what they expect from closeness. But no partner can fix another person\'s worry or distance for them; it changes over time, from both sides.';
+
+  @override
+  String get manual_faqAttachStylesDisorganisedAnswer => 'They are related, but not the same. \"Disorganised\" describes how some young children behave when a parent leaves and comes back, as watched in a research setting. Fearful-avoidant describes how an adult answers questions about closeness. The two are measured in different ways and shouldn\'t be treated as one thing.';
+
+  @override
+  String get manual_faqAttachStylesControlAnswer => 'No. Research finds only small links between insecure attachment and harming a partner, and most people with an insecure style never do. Attachment can explain why closeness feels hard, but it never excuses controlling, threatening or violent behaviour. If you feel unsafe, the Safety guide shows where to get help.';
+
+  @override
+  String get manual_faqAttachStylesDiagnosisQuestion => 'Is my attachment style a diagnosis?';
+
+  @override
+  String get manual_faqAttachStylesDiagnosisAnswer => 'No. Attachment style describes patterns in how you handle closeness. The only attachment conditions doctors diagnose are rare ones in children, and they are something different.';
 }

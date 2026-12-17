@@ -7,6 +7,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/me/presentation/widgets/your_space_section.dart';
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
 import 'package:attune/features/quiz/presentation/open_quiz.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
@@ -41,7 +42,7 @@ class KnowYourselfCard extends ConsumerWidget {
           Semantics(
             header: true,
             child: Text(
-              'Know yourself',
+              loc.profile_knowYourselfTitle,
               style: theme.textTheme.titleMedium?.copyWith(
                 color: theme.colorScheme.onSurface,
                 fontWeight: FontWeight.w600,
@@ -53,9 +54,17 @@ class KnowYourselfCard extends ConsumerWidget {
           // line; the attachment icon either way (owner 2026-12-17).
           SpaceRow(
             key: const ValueKey('first-quiz-row'),
-            title: savedAttachment?.displayName ?? loc.flow_firstQuiz,
+            title:
+                savedAttachment == null
+                    ? loc.flow_firstQuiz
+                    : attachmentDisplayName(loc, savedAttachment.resultType),
             subtitle:
-                savedAttachment?.poeticDescription ?? loc.flow_firstQuizLine,
+                savedAttachment == null
+                    ? loc.flow_firstQuizLine
+                    : attachmentPoeticDescription(
+                      loc,
+                      savedAttachment.resultType,
+                    ),
             subtitleMaxLines: 2,
             icon: Icons.all_inclusive,
             divider: true,
@@ -63,13 +72,11 @@ class KnowYourselfCard extends ConsumerWidget {
           ),
           SpaceRow(
             key: const ValueKey('know-yourself-love-row'),
-            title: 'Understand how you love',
+            title: loc.me_knowYourselfLoveTitle,
             subtitle:
                 signedOff
-                    ? 'What feels loving, communication style and conflict '
-                        'style'
-                    : 'What feels loving, with communication and conflict '
-                        'style coming soon',
+                    ? loc.me_knowYourselfLoveLine
+                    : loc.me_knowYourselfLoveLineSoon,
             subtitleMaxLines: 2,
             icon: Icons.volunteer_activism_outlined,
             onTap: () => openQuizzes(context, showAttachment: false),

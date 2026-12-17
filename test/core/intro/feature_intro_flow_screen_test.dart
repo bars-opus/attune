@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,6 +61,8 @@ class _FakeDocs implements DocumentationModule {
 void main() {
   Widget buildTestable({required VoidCallback onComplete}) {
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: ScreenUtilInit(
         designSize: const Size(800, 600),
         builder: (_, __) => FeatureIntroFlowScreen(
@@ -147,6 +150,8 @@ void main() {
   // Owner 2026-12-16: a close at the top that leaves the intro, and the
   // platform's back arrow beside the bottom button.
   Widget pushed({TargetPlatform? platform}) => MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     theme: ThemeData(platform: platform),
     home: ScreenUtilInit(
       designSize: const Size(800, 600),

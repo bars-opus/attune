@@ -8,6 +8,7 @@ import 'package:attune/app/documentations/user_manual/widgets/faq_widget.dart';
 import 'package:attune/app/documentations/user_manual/widgets/manual_widget.dart';
 import 'package:attune/core/utils/exports/export_screens.dart'
     show BottomSheetUtils;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,7 +17,11 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _app(Widget home) => ProviderScope(
   child: ScreenUtilInit(
     designSize: const Size(375, 812),
-    builder: (_, __) => MaterialApp(home: home),
+    builder: (_, __) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: home,
+    ),
   ),
 );
 

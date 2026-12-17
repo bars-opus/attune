@@ -15,7 +15,7 @@ import '../providers/healing_providers.dart';
 import '../widgets/healing_stage_notes.dart';
 import '../widgets/healing_support.dart';
 
-/// Same index order as [_reflectionPrompts]. Mirrors onboarding's
+/// Same index order as [_reflectionPrompt]. Mirrors onboarding's
 /// personalAnchorPrompts/personalAnchorExamples pattern (see
 /// onboarding_models.dart) — every free-text, "answer these in your own
 /// words" step in the app shows a heading, the question, the field, then
@@ -24,29 +24,41 @@ import '../widgets/healing_support.dart';
 /// constants file: unlike the onboarding anchors (reused across
 /// AnchorsStep, Ask2Flow, and FAQ copy), these prompts have exactly one
 /// call site.
-const _reflectionPrompts = <String>[
-  'What do you want to understand about what happened?',
-  'What did you learn about yourself?',
-  'What would you like to carry forward?',
-];
+const _reflectionPromptCount = 3;
 
-const _reflectionExamples = <List<String>>[
-  [
-    'Whether it ended because of something fixable or something fundamental',
-    'My part in how things went, not just theirs',
-    'Why I stayed as long as I did',
-  ],
-  [
-    'I go quiet instead of saying what I actually need',
-    'I mistook intensity for closeness',
-    'I\'m more capable of being alone than I thought',
-  ],
-  [
-    'Speaking up earlier instead of waiting until I\'m resentful',
-    'That it\'s okay to need reassurance sometimes',
-    'A clearer sense of what I won\'t compromise on next time',
-  ],
-];
+String _reflectionPrompt(AppLocalizations loc, int index) {
+  switch (index) {
+    case 0:
+      return loc.healing_reflectionQ1;
+    case 1:
+      return loc.healing_reflectionQ2;
+    default:
+      return loc.healing_reflectionQ3;
+  }
+}
+
+List<String> _reflectionExamplesFor(AppLocalizations loc, int index) {
+  switch (index) {
+    case 0:
+      return [
+        loc.healing_reflectionEx1a,
+        loc.healing_reflectionEx1b,
+        loc.healing_reflectionEx1c,
+      ];
+    case 1:
+      return [
+        loc.healing_reflectionEx2a,
+        loc.healing_reflectionEx2b,
+        loc.healing_reflectionEx2c,
+      ];
+    default:
+      return [
+        loc.healing_reflectionEx3a,
+        loc.healing_reflectionEx3b,
+        loc.healing_reflectionEx3c,
+      ];
+  }
+}
 
 class HealingReflectionScreen extends ConsumerStatefulWidget {
   final HealingJourney journey;
@@ -62,9 +74,9 @@ class _HealingReflectionScreenState
     extends ConsumerState<HealingReflectionScreen> {
   // Same shape as AnchorsStep's own `controllers` field — one
   // TextEditingController per prompt, same index order as
-  // _reflectionPrompts/_reflectionExamples.
+  // _reflectionPrompt/_reflectionExamplesFor.
   final _controllers = List.generate(
-    _reflectionPrompts.length,
+    _reflectionPromptCount,
     (_) => TextEditingController(),
   );
   bool _isSaving = false;
@@ -73,7 +85,7 @@ class _HealingReflectionScreenState
   /// quizzes (owner 2026-12-17).
   int _index = 0;
 
-  bool get _isLast => _index == _reflectionPrompts.length - 1;
+  bool get _isLast => _index == _reflectionPromptCount - 1;
 
   void _go(int to) {
     FocusScope.of(context).unfocus();
@@ -124,13 +136,23 @@ class _HealingReflectionScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Progress saved')));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.healing_reflectionSaved),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to save: $e')));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.healing_saveFailed('$e'),
+            ),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -160,7 +182,13 @@ class _HealingReflectionScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to complete: $e')));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.healing_completeFailed('$e'),
+            ),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -170,7 +198,8 @@ class _HealingReflectionScreenState
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final total = _reflectionPrompts.length;
+    final loc = AppLocalizations.of(context)!;
+    final total = _reflectionPromptCount;
 
     return PopScope(
       // Back goes a prompt back; what was written stays in its field.
@@ -189,7 +218,7 @@ class _HealingReflectionScreenState
               Padding(
                 padding: EdgeInsets.only(right: Spacing.md.w),
                 child: PillTextButton(
-                  label: 'Save',
+                  label: loc.healing_reflectionSave,
                   onPressed: _isSaving ? () {} : _saveProgress,
                 ),
               ),
@@ -204,10 +233,8 @@ class _HealingReflectionScreenState
               // Free text, nothing scored: the quizzes' frame and count,
               // with the shared prompt card (owner 2026-12-17).
               child: OnboardingStepFrame(
-                title: 'Reflection',
-                subtitle:
-                    'Take a moment to reflect on what you learned. This is '
-                    'private to you, and your answers are never shared.',
+                title: loc.healing_reflectionTitle,
+                subtitle: loc.healing_reflectionSubtitle,
                 subtitleFontSize: 14,
                 icon: healingStageIcon(1),
                 iconHeroTag: healingStageIconHeroTag(1),
@@ -217,8 +244,8 @@ class _HealingReflectionScreenState
                 child: AnswerPromptCard(
                   key: ValueKey(_index),
                   number: _index + 1,
-                  prompt: _reflectionPrompts[_index],
-                  examples: _reflectionExamples[_index],
+                  prompt: _reflectionPrompt(loc, _index),
+                  examples: _reflectionExamplesFor(loc, _index),
                   controller: _controllers[_index],
                   maxLength: 500,
                   framed: false,
@@ -229,7 +256,10 @@ class _HealingReflectionScreenState
                       AppButton(
                         animateButton: false,
                         textColor: colorScheme.surface,
-                        label: _isLast ? 'Complete reflection' : 'Next',
+                        label:
+                            _isLast
+                                ? loc.healing_reflectionCompleteLabel
+                                : loc.core_next,
                         onPressed:
                             _isLast
                                 ? (_isSaving ? null : _completeStage)
@@ -243,7 +273,7 @@ class _HealingReflectionScreenState
                         Gap(Spacing.sm.h),
                         AppTextButton(
                           alignment: Alignment.center,
-                          text: 'Back',
+                          text: loc.flow_back,
                           fontSize: 12,
                           onPressed: () => _go(_index - 1),
                         ),
@@ -251,7 +281,7 @@ class _HealingReflectionScreenState
                       Gap(Spacing.sm.h),
                       AppTextButton(
                         alignment: Alignment.center,
-                        text: 'Skip for now',
+                        text: loc.healing_skipForNow,
                         fontSize: 12,
                         onPressed: () => Navigator.pop(context),
                       ),

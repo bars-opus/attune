@@ -140,7 +140,7 @@ class QuizSpectrumStrip extends StatelessWidget {
       alignment: Alignment.topCenter,
       children: [
         // The room: two invisible lines in the same style and text scale.
-        Opacity(opacity: 0, child: Text('\n', maxLines: 2, style: style)),
+        Opacity(opacity: 0, child: Text('\n', maxLines: 2, style: style)), // i18n-ignore: a blank line, no words
         if (label.contains(' '))
           line
         else

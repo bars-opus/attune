@@ -34,10 +34,10 @@ class AnchorsStep extends StatelessWidget {
       child: OnboardingStepFrame(
         title:
             mode == OnboardingMode.couples
-                ? 'Relationship anchors'
-                : 'Personal anchors',
+                ? loc.onboarding_anchorsStepTitleCouples
+                : loc.onboarding_anchorsStepTitlePersonal,
         icon: Icons.anchor_outlined,
-        subtitle: 'These answers give Attune its first real context.',
+        subtitle: loc.onboarding_anchorsStepSubtitle,
         child: Column(
           children: [
             AppDivider(), Gap(Spacing.xl.h),
@@ -64,7 +64,7 @@ class AnchorsStep extends StatelessWidget {
             ),
             Gap(Spacing.xl.h),
             AppButton(
-              label: 'Continue',
+              label: loc.commonContinue,
               textColor: colorScheme.surface,
               onPressed: () => _submit(context),
               size: ButtonSize.small,

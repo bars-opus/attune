@@ -4,7 +4,10 @@ import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
+import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
+import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import '../providers/healing_providers.dart';
 
 class HealingPatternAwarenessScreen extends ConsumerStatefulWidget {
@@ -95,49 +98,75 @@ class _HealingPatternAwarenessScreenState
     }
   }
 
-  String _getAttachmentDisplay(dynamic attachment) {
-    if (attachment == null) return 'Not taken yet';
+  String _getAttachmentDisplay(AppLocalizations loc, dynamic attachment) {
+    if (attachment == null) return loc.healing_notTakenYet;
     if (attachment is Map<String, dynamic>) {
       final primary = attachment['primary'];
       final secondary = attachment['secondary'];
       if (primary is String && secondary is String && secondary.isNotEmpty) {
-        return '${_titleCase(primary)} with ${_titleCase(secondary)} traits';
+        return loc.healing_styleWithTraits(
+          _attachmentName(loc, primary),
+          _attachmentName(loc, secondary),
+        );
       }
       if (primary is String) {
-        return '${_titleCase(primary)} tendency';
+        return loc.healing_styleTendency(_attachmentName(loc, primary));
       }
-      return attachment['display_name'] ?? 'Not taken yet';
+      return attachment['display_name'] ?? loc.healing_notTakenYet;
     }
-    return 'Not taken yet';
+    return loc.healing_notTakenYet;
   }
 
-  String _getCommunicationDisplay(dynamic communication) {
-    if (communication == null) return 'Not taken yet';
+  String _getCommunicationDisplay(AppLocalizations loc, dynamic communication) {
+    if (communication == null) return loc.healing_notTakenYet;
     if (communication is Map<String, dynamic>) {
       final primary =
           communication['primary_style'] ?? communication['primary'];
       if (primary is String) {
-        return '${_titleCase(primary)} tendency';
+        return loc.healing_styleTendency(_communicationName(loc, primary));
       }
-      return communication['display_name'] ?? 'Not taken yet';
+      return communication['display_name'] ?? loc.healing_notTakenYet;
     }
-    return 'Not taken yet';
+    return loc.healing_notTakenYet;
   }
 
-  String _getConflictDisplay(dynamic conflict) {
-    if (conflict == null) return 'Not taken yet';
+  String _getConflictDisplay(AppLocalizations loc, dynamic conflict) {
+    if (conflict == null) return loc.healing_notTakenYet;
     if (conflict is Map<String, dynamic>) {
       final primary = conflict['primary'];
       final secondary = conflict['secondary'];
       if (primary is String && secondary is String && secondary.isNotEmpty) {
-        return '${_titleCase(primary)} with ${_titleCase(secondary)} support';
+        return loc.healing_styleWithSupport(
+          _conflictName(loc, primary),
+          _conflictName(loc, secondary),
+        );
       }
       if (primary is String) {
-        return '${_titleCase(primary)} tendency';
+        return loc.healing_styleTendency(_conflictName(loc, primary));
       }
-      return conflict['display_name'] ?? 'Not taken yet';
+      return conflict['display_name'] ?? loc.healing_notTakenYet;
     }
-    return 'Not taken yet';
+    return loc.healing_notTakenYet;
+  }
+
+  /// The quiz style names in the person's language; an unknown key reads
+  /// as before (title case).
+  String _attachmentName(AppLocalizations loc, String key) => switch (key) {
+    'secure' => loc.quiz_spectrumSecure,
+    'anxious' => loc.quiz_spectrumAnxious,
+    'avoidant' => loc.quiz_spectrumAvoidant,
+    'fearful' => loc.quiz_spectrumFearful,
+    _ => _titleCase(key),
+  };
+
+  String _communicationName(AppLocalizations loc, String key) {
+    final name = CommunicationStyleResult.displayNameOf(loc, key);
+    return name == key ? _titleCase(key) : name;
+  }
+
+  String _conflictName(AppLocalizations loc, String key) {
+    final name = ConflictStyleResult.displayNameOf(loc, key);
+    return name == key ? _titleCase(key) : name;
   }
 
   String _titleCase(String value) {
@@ -159,27 +188,14 @@ class _HealingPatternAwarenessScreenState
     }
 
     final local = value.toLocal();
-    const monthNames = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${monthNames[local.month - 1]} ${local.day}, ${local.year}';
+    return DateFormat.yMMMd().format(local);
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     if (_isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -190,14 +206,16 @@ class _HealingPatternAwarenessScreenState
     final conflict = _profileData?['conflict_style'];
 
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Pattern awareness'), centerTitle: true),
+      appBar: CircleAppBar(title: Text(loc.healing_stageTitlePatternAwareness),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: EdgeInsets.all(Spacing.lg.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Stage 3 of 5',
+              loc.healing_stageOfFive(3),
               style: textTheme.labelSmall?.copyWith(
                 color: colorScheme.primary,
                 fontWeight: FontWeight.w600,
@@ -205,14 +223,14 @@ class _HealingPatternAwarenessScreenState
             ),
             Gap(Spacing.md.h),
             Text(
-              'Here is what to watch for next time:',
+              loc.healing_patternsHeading,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             Gap(Spacing.sm.h),
             Text(
-              'These are patterns, not labels. You can grow and change.',
+              loc.healing_patternsNote,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -221,12 +239,15 @@ class _HealingPatternAwarenessScreenState
 
             // Attachment style
             _buildPatternCard(
-              label: 'Attachment style',
-              value: _getAttachmentDisplay(attachment),
+              label: loc.healing_attachmentStyle,
+              value: _getAttachmentDisplay(loc, attachment),
               source:
                   attachment != null
-                      ? 'Based on your attachment quiz${_formatCompletedAt('attachment') != null ? '${MyDateFormat.separator}${_formatCompletedAt('attachment')}' : ''}'
-                      : 'Complete your attachment quiz for insights',
+                      ? MyDateFormat.join([
+                        loc.healing_basedOnAttachmentQuiz,
+                        _formatCompletedAt('attachment') ?? '',
+                      ])
+                      : loc.healing_completeAttachmentQuiz,
               colorScheme: colorScheme,
               textTheme: textTheme,
               isMissing: attachment == null,
@@ -235,12 +256,15 @@ class _HealingPatternAwarenessScreenState
 
             // Communication style
             _buildPatternCard(
-              label: 'Communication tendency',
-              value: _getCommunicationDisplay(communication),
+              label: loc.healing_communicationTendency,
+              value: _getCommunicationDisplay(loc, communication),
               source:
                   communication != null
-                      ? 'Based on your communication quiz${_formatCompletedAt('communication') != null ? '${MyDateFormat.separator}${_formatCompletedAt('communication')}' : ''}'
-                      : 'Complete your communication quiz for insights',
+                      ? MyDateFormat.join([
+                        loc.healing_basedOnCommunicationQuiz,
+                        _formatCompletedAt('communication') ?? '',
+                      ])
+                      : loc.healing_completeCommunicationQuiz,
               colorScheme: colorScheme,
               textTheme: textTheme,
               isMissing: communication == null,
@@ -249,12 +273,15 @@ class _HealingPatternAwarenessScreenState
 
             // Conflict style
             _buildPatternCard(
-              label: 'In conflict, you tend to:',
-              value: _getConflictDisplay(conflict),
+              label: loc.healing_conflictTendency,
+              value: _getConflictDisplay(loc, conflict),
               source:
                   conflict != null
-                      ? 'Based on your conflict quiz${_formatCompletedAt('conflict') != null ? '${MyDateFormat.separator}${_formatCompletedAt('conflict')}' : ''}'
-                      : 'Complete your conflict quiz for insights',
+                      ? MyDateFormat.join([
+                        loc.healing_basedOnConflictQuiz,
+                        _formatCompletedAt('conflict') ?? '',
+                      ])
+                      : loc.healing_completeConflictQuiz,
               colorScheme: colorScheme,
               textTheme: textTheme,
               isMissing: conflict == null,
@@ -266,7 +293,7 @@ class _HealingPatternAwarenessScreenState
               children: [
                 Expanded(
                   child: AppButton(
-                    label: 'Skip for now',
+                    label: loc.healing_skipForNow,
                     onPressed: () => Navigator.pop(context),
                     size: ButtonSize.medium,
                     customColor: colorScheme.surfaceContainerHighest,
@@ -276,7 +303,7 @@ class _HealingPatternAwarenessScreenState
                 Gap(Spacing.md.w),
                 Expanded(
                   child: AppButton(
-                    label: 'Continue →',
+                    label: loc.healing_continueArrow,
                     onPressed: _completeStage,
                     size: ButtonSize.medium,
                   ),
