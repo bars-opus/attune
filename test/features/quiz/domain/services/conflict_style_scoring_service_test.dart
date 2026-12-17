@@ -1,8 +1,12 @@
+import 'dart:ui' show Locale;
 // test/features/quiz/domain/services/conflict_style_scoring_service_test.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
 import 'package:attune/features/quiz/domain/services/conflict_style_scoring_service.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('ConflictStyleScoringService', () {
@@ -96,7 +100,7 @@ void main() {
 
       expect(result.isTied, true);
       expect(result.isMixed, false);
-      expect(result.getSummary(), contains('tied'));
+      expect(result.getSummary(_en), contains('tied'));
     });
 
     test('Separation between 0 and 10 produces mixed copy', () {
@@ -113,7 +117,7 @@ void main() {
 
       expect(result.isMixed, true);
       expect(result.isTied, false);
-      expect(result.getSummary(), contains('mixed pattern'));
+      expect(result.getSummary(_en), contains('mixed pattern'));
     });
 
     test('Separation >= 10 produces clear copy', () {
@@ -130,7 +134,7 @@ void main() {
 
       expect(result.isMixed, false);
       expect(result.isTied, false);
-      expect(result.getSummary(), contains('lean most toward'));
+      expect(result.getSummary(_en), contains('lean most toward'));
     });
 
     test('Missing answers are rejected', () {

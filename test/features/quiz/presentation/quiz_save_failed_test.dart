@@ -2,6 +2,7 @@
 // result" with no reason. Its save wrote to tables the app may only read;
 // it now saves through save_communication_quiz_result, as the other
 // quizzes do, and a failed save shows the technical detail too.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
@@ -14,10 +15,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+final _en = lookupAppLocalizations(const Locale('en'));
+
 void main() {
   test('the detail names the error and its code', () {
     expect(
       quizSaveErrorDetail(
+        _en,
         const PostgrestException(
           message: 'permission denied for table quiz_responses',
           code: '42501',
@@ -26,10 +30,10 @@ void main() {
       'permission denied for table quiz_responses (42501)',
     );
     expect(
-      quizSaveErrorDetail(const SocketException('Failed host lookup')),
+      quizSaveErrorDetail(_en, const SocketException('Failed host lookup')),
       contains('Failed host lookup'),
     );
-    expect(quizSaveErrorDetail(Exception('x' * 500)).length, lessThan(260));
+    expect(quizSaveErrorDetail(_en, Exception('x' * 500)).length, lessThan(260));
   });
 
   test('the communication save goes through the server function, never '
@@ -63,7 +67,9 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
                 home: CommunicationStyleLoadingScreen(
                   result: CommunicationStyleResult.fromJson(const {}),
                   answers: const {},

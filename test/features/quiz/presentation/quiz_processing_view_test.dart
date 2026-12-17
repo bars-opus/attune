@@ -2,6 +2,7 @@
 // glow page's backdrop with the shape that morphs between a circle and a
 // box (AnimatedCircle), not the old green circle; the result then fades
 // in. The same for every quiz.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/widgets/animated_circle.dart';
 import 'package:attune/core/widgets/glow_sheet_scroll.dart';
@@ -17,7 +18,9 @@ import 'package:go_router/go_router.dart';
 Widget _app(Widget child, {ThemeData? theme}) => ProviderScope(
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(theme: theme, home: child),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: theme, home: child),
   ),
 );
 
@@ -97,7 +100,9 @@ void main() {
       ProviderScope(
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => MaterialApp.router(routerConfig: router),
+          builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router),
         ),
       ),
     );

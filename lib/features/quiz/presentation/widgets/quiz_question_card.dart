@@ -30,8 +30,8 @@ class QuizQuestionCard extends StatefulWidget {
     required this.onChanged,
     this.description,
     this.points = 5,
-    this.lowLabel = 'No, not really',
-    this.highLabel = 'Yes, definitely',
+    this.lowLabel,
+    this.highLabel,
     this.collapsedDescriptionLines = 2,
     this.heroTag,
     this.footer,
@@ -50,8 +50,8 @@ class QuizQuestionCard extends StatefulWidget {
   final ValueChanged<int> onChanged;
 
   final int points;
-  final String lowLabel;
-  final String highLabel;
+  final String? lowLabel;
+  final String? highLabel;
   final int collapsedDescriptionLines;
 
   /// Distinct per question so consecutive cards don't share a flight. Defaults
@@ -114,7 +114,7 @@ class _QuizQuestionCardState extends State<QuizQuestionCard> {
                 ),
                 Gap(Spacing.xs.h),
                 Text(
-                  'Read more',
+                  AppLocalizations.of(context)!.quiz_readMore,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w700,
@@ -227,8 +227,8 @@ class _QuizQuestionDetail extends StatefulWidget {
   final int? value;
   final ValueChanged<int> onChanged;
   final int points;
-  final String lowLabel;
-  final String highLabel;
+  final String? lowLabel;
+  final String? highLabel;
 
   @override
   State<_QuizQuestionDetail> createState() => _QuizQuestionDetailState();
@@ -302,7 +302,7 @@ class _QuizQuestionDetailState extends State<_QuizQuestionDetail> {
                         ),
                         Gap(Spacing.md.h),
                         Text(
-                          _answerHint(),
+                          _answerHint(AppLocalizations.of(context)!),
                           style: Theme.of(
                             context,
                           ).textTheme.bodySmall?.copyWith(
@@ -327,8 +327,11 @@ class _QuizQuestionDetailState extends State<_QuizQuestionDetail> {
   /// Prompts are phrased as direct questions ("Do you...?", "Can you...?"),
   /// so this reads naturally as the answer to whatever was just asked without
   /// needing to restate or rephrase the prompt itself.
-  String _answerHint() {
-    return 'If that\'s a clear yes, pick "${widget.highLabel}". If it\'s a clear no, pick "${widget.lowLabel}". Anywhere in between is fine too — go with whatever\'s closest.';
+  String _answerHint(AppLocalizations loc) {
+    return loc.quiz_answerHint(
+      widget.highLabel ?? loc.quiz_scaleHigh,
+      widget.lowLabel ?? loc.quiz_scaleLow,
+    );
   }
 }
 

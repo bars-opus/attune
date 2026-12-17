@@ -62,7 +62,7 @@ class QuizProcessingView extends StatelessWidget {
                     Semantics(
                       label: semanticsLabel,
                       child: Text(
-                        'Analysing your answers...',
+                        AppLocalizations.of(context)!.quiz_analysing,
                         textAlign: TextAlign.center,
                         style: textTheme.titleMedium?.copyWith(
                           color: palette.text,

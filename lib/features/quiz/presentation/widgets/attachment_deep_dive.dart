@@ -7,9 +7,6 @@
 import 'package:attune/app/documentations/user_manual/data/attachment_styles_docs.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
-/// The link's words on the attachment result.
-const attachmentDeepDiveLink = 'A deep dive into attachment styles';
-
 /// Opens the guide in the sheet, as the Hard moment sheet opens its own.
 /// The link sits on the page's dark top, so the sheet opens from the
 /// navigator's context: it takes the app's own theme, light or dark, not
@@ -30,11 +27,12 @@ class AttachmentDeepDiveLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final info =
         AppColors(Theme.of(context).brightness == Brightness.dark).info;
+    final label = AppLocalizations.of(context)!.quiz_attachmentDeepDiveLink;
     return Center(
       child: Semantics(
         link: true,
         button: true,
-        label: attachmentDeepDiveLink,
+        label: label,
         excludeSemantics: true,
         onTap: () => showAttachmentDeepDive(context),
         child: InkWell(
@@ -48,7 +46,7 @@ class AttachmentDeepDiveLink extends StatelessWidget {
               child: Center(
                 widthFactor: 1,
                 child: Text(
-                  attachmentDeepDiveLink,
+                  label,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: info,

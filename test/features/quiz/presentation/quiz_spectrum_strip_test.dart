@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_result_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 Widget _host(Animation<double> a) => ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (_, __) => MaterialApp(
+      builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
         home: Scaffold(
           body: QuizSpectrumStrip(
             animation: a,
@@ -84,7 +87,9 @@ void main() {
     await t.pumpWidget(
       ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => const MaterialApp(
+        builder: (_, __) => const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
           home: Scaffold(
             body: QuizSpectrumStrip(
               animation: AlwaysStoppedAnimation(1),

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/motion/petal_bloom.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,9 @@ Widget _host({
 }) {
   return ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
       home: MediaQuery(
         data: MediaQueryData(
           size: const Size(390, 844),

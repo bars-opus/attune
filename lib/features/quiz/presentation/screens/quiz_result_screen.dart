@@ -6,6 +6,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/line_with_read_more.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
 import 'package:attune/features/quiz/presentation/widgets/attachment_data_use.dart';
 import 'package:attune/features/quiz/presentation/widgets/attachment_deep_dive.dart';
@@ -65,11 +66,12 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
   @override
   Widget build(BuildContext context) {
     final r = widget.result;
+    final loc = AppLocalizations.of(context)!;
     final shares = {
-      'Secure': r.securePercentage,
-      'Anxious': r.anxiousPercentage,
-      'Avoidant': r.avoidantPercentage,
-      'Fearful': r.fearfulPercentage,
+      loc.quiz_spectrumSecure: r.securePercentage,
+      loc.quiz_spectrumAnxious: r.anxiousPercentage,
+      loc.quiz_spectrumAvoidant: r.avoidantPercentage,
+      loc.quiz_spectrumFearful: r.fearfulPercentage,
     };
     final top = shares.values.reduce((a, b) => a > b ? a : b);
     return QuizResultPage(
@@ -78,9 +80,9 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
         // Your card (owner 2026-12-16).
         QuizResultReveal(
           icon: Icons.all_inclusive,
-          eyebrow: 'Your attachment style',
-          title: r.displayName,
-          subtitle: r.poeticDescription,
+          eyebrow: loc.quiz_attachmentYourStyle,
+          title: attachmentDisplayName(loc, r.resultType),
+          subtitle: attachmentPoeticDescription(loc, r.resultType),
           reveal: widget.reveal,
           onRevealed: _onRevealed,
         ),
@@ -108,6 +110,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
   Widget _details(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     final info = AppColors(
       Theme.of(context).brightness == Brightness.dark,
     ).info;
@@ -127,9 +130,8 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
           // The link opens what happens to this result (owner
           // 2026-12-16), in place of a Read more.
           child: LineWithReadMore(
-            line:
-                'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.',
-            linkLabel: attachmentDataUseTitle,
+            line: loc.quiz_attachmentSnapshot,
+            linkLabel: loc.quiz_attachmentDataUseTitle,
             linkColor: info,
             ownLine: true,
             style: textTheme.bodySmall,
@@ -140,7 +142,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
         Gap(Spacing.md.h),
         // Instrument caveat (Spec 5, research 06 §3 F9).
         Text(
-          AttachmentResult.caveat,
+          loc.quiz_attachmentCaveat,
           textAlign: TextAlign.center,
           style: textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurfaceVariant,
@@ -164,7 +166,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
         SizedBox(
           width: double.infinity,
           child: AppButton(
-            label: 'Retake quiz',
+            label: AppLocalizations.of(context)!.quiz_retake,
             onPressed: () => _retakeQuiz(),
             size: ButtonSize.medium,
             variant: ButtonVariant.outline,

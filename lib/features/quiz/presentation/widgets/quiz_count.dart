@@ -11,11 +11,12 @@ class QuizCount extends StatelessWidget {
     super.key,
     required this.current,
     required this.total,
-    this.noun = 'Question',
+    this.stage = false,
   });
 
-  /// What screen readers count: "Question 1 of 18", "Stage 1 of 5".
-  final String noun;
+  /// What screen readers count: "Question 1 of 18", or "Stage 1 of 5"
+  /// when [stage] is true (Healing's journey).
+  final bool stage;
 
   /// 1-based.
   final int current;
@@ -24,8 +25,11 @@ class QuizCount extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final loc = AppLocalizations.of(context)!;
     return Semantics(
-      label: '$noun $current of $total',
+      label: stage
+          ? loc.quiz_countStage(current, total)
+          : loc.quiz_countQuestion(current, total),
       excludeSemantics: true,
       child: AnimatedRollingCounter(
         count: current,

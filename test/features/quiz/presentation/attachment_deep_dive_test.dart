@@ -3,6 +3,7 @@
 // manual guide); the deep dive into the result sits under the buttons. Every factual line traces to
 // docs/superpowers/research/2026-12-17-attachment-education/sources.md;
 // the text is docs/superpowers/specs/2026-12-17-attachment-deep-dive-copy.md.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/app_colors.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
@@ -18,6 +19,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 final _result = AttachmentResult(
   anxietyScore: 20,
@@ -54,7 +57,9 @@ Widget _app() {
     ],
     child: ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (_, __) => MaterialApp.router(routerConfig: router),
+      builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router),
     ),
   );
 }
@@ -72,7 +77,7 @@ Future<void> _open(WidgetTester t) async {
 void main() {
   testWidgets('a blue link under the bars opens the deep dive into attachment styles', (t) async {
     await _open(t);
-    final link = find.text(attachmentDeepDiveLink);
+    final link = find.text(_en.quiz_attachmentDeepDiveLink);
     expect(link, findsOneWidget);
     // Under the bars, on the dark: the info blue of the dark theme.
     expect(
@@ -86,7 +91,7 @@ void main() {
     expect(
       t.getSemantics(link),
       matchesSemantics(
-        label: attachmentDeepDiveLink,
+        label: _en.quiz_attachmentDeepDiveLink,
         isLink: true,
         isButton: true,
         hasTapAction: true,

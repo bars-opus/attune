@@ -2,6 +2,7 @@
 // intro (the big icon, the title as large and bold as "Welcome To …",
 // its line, its words), the Start quiz button at the bottom; no Docs or
 // FAQs pages.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/intro/presentation/widgets/intro_brief_layout.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/quiz/presentation/screens/quiz_entry_screen.dart';
@@ -16,7 +17,9 @@ Future<void> _pump(WidgetTester tester, String type) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (_, __) => QuizEntryScreen(quizType: type),

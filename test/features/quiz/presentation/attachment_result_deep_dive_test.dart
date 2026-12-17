@@ -3,6 +3,7 @@
 // docs/superpowers/specs/2026-12-17-attachment-result-deep-dive-copy.md;
 // every factual line traces to
 // docs/superpowers/research/2026-12-17-attachment-education/sources.md.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/features/quiz/domain/services/attachment_scoring_service.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
@@ -15,6 +16,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 const _types = [
   'secure',
@@ -53,7 +56,9 @@ Widget _app(String type, {ThemeData? theme}) {
     ],
     child: ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (_, __) => MaterialApp.router(theme: theme, routerConfig: router),
+      builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: theme, routerConfig: router),
     ),
   );
 }
@@ -96,7 +101,7 @@ void main() {
   group('the text for each result', () {
     test('every result has a deep dive, scenarios and FAQs', () {
       for (final t in _types) {
-        final c = attachmentResultDeepDive(t);
+        final c = attachmentResultDeepDive(_en, t);
         expect(c.deepDive, isNotEmpty, reason: t);
         expect(c.everyday, isNotEmpty, reason: t);
         expect(c.faqs, isNotEmpty, reason: t);
@@ -110,8 +115,8 @@ void main() {
     });
 
     test('a lean result: its nearest style, plus "Your lean" and one FAQ', () {
-      final lean = attachmentResultDeepDive('secure_avoidant');
-      final secure = attachmentResultDeepDive('secure');
+      final lean = attachmentResultDeepDive(_en, 'secure_avoidant');
+      final secure = attachmentResultDeepDive(_en, 'secure');
       expect(lean.deepDive.first.heading, 'What your result means');
       expect(lean.deepDive[1].heading, 'Your lean');
       expect(
@@ -139,7 +144,7 @@ void main() {
 
     test('which style each result builds on, with its own true scale line', () {
       List<String> rest(String t, int skip) => [
-        for (final b in attachmentResultDeepDive(t).deepDive.skip(skip)) b.text,
+        for (final b in attachmentResultDeepDive(_en, t).deepDive.skip(skip)) b.text,
       ];
       // After its own meaning line and its lean, a lean result reads as its
       // nearest style after that style's meaning line.
@@ -149,7 +154,7 @@ void main() {
       expect(rest('avoidant_anxious', 2), rest('avoidant', 1));
       // The meaning line matches the scores (never "low on both" for a lean).
       String meaning(String t) =>
-          attachmentResultDeepDive(t).deepDive.first.text;
+          attachmentResultDeepDive(_en, t).deepDive.first.text;
       expect(
         meaning('secure_avoidant'),
         'You scored low on worry about closeness and near the middle on '
@@ -162,16 +167,16 @@ void main() {
     test('pairings: four for each style, fearful ones say they are a likely '
         'pattern', () {
       for (final t in const ['secure', 'anxious', 'avoidant', 'fearful']) {
-        expect(attachmentResultDeepDive(t).pairings, hasLength(4), reason: t);
+        expect(attachmentResultDeepDive(_en, t).pairings, hasLength(4), reason: t);
       }
-      for (final p in attachmentResultDeepDive('fearful').pairings.skip(1)) {
+      for (final p in attachmentResultDeepDive(_en, 'fearful').pairings.skip(1)) {
         expect(p.text, contains('rather than a finding'), reason: p.heading);
       }
     });
 
     test('it never says what the research does not support', () {
       for (final t in _types) {
-        final all = attachmentResultDeepDiveText(t).toLowerCase();
+        final all = attachmentResultDeepDiveText(_en, t).toLowerCase();
         for (final s in const [
           'secure-avoidant',
           'anxious-secure',
@@ -217,7 +222,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 1100));
       await t.pumpAndSettle();
       // The list builds the sheet once it's near the screen.
-      await _scrollTo(t, find.text(attachmentResultDeepDiveTitle));
+      await _scrollTo(t, find.text(_en.quiz_deepDiveTitle));
       final sheet = t.widget<Container>(
         find
             .descendant(
@@ -231,7 +236,7 @@ void main() {
         dark.colorScheme.surface,
       );
       expect(
-        Theme.of(t.element(find.text(attachmentResultDeepDiveTitle))).brightness,
+        Theme.of(t.element(find.text(_en.quiz_deepDiveTitle))).brightness,
         Brightness.dark,
       );
     });
@@ -241,10 +246,10 @@ void main() {
         'in practice', (t) async {
       await _openSection(t, 'secure_avoidant');
       expect(find.byType(AttachmentResultDeepDiveSection), findsOneWidget);
-      expect(find.text(attachmentResultDeepDiveTitle), findsOneWidget);
+      expect(find.text(_en.quiz_deepDiveTitle), findsOneWidget);
       // Centred (owner 2026-12-17).
       expect(
-        t.widget<Text>(find.text(attachmentResultDeepDiveTitle)).textAlign,
+        t.widget<Text>(find.text(_en.quiz_deepDiveTitle)).textAlign,
         TextAlign.center,
       );
       for (final tab in const ['Deep dive', 'Scenarios', 'FAQs']) {

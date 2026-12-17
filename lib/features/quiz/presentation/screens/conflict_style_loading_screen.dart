@@ -80,8 +80,8 @@ class _ConflictStyleLoadingScreenState
   }
 
   @override
-  Widget build(BuildContext context) => const QuizProcessingView(
-    caption: 'Understanding how you respond to conflict',
-    semanticsLabel: 'Saving your conflict style result',
+  Widget build(BuildContext context) => QuizProcessingView(
+    caption: AppLocalizations.of(context)!.quiz_loadingConflict,
+    semanticsLabel: AppLocalizations.of(context)!.quiz_loadingConflictSemantics,
   );
 }

@@ -158,7 +158,9 @@ void main() {
     ) async {
       final opened = <({String name, Object? extra})>[];
       await t.pumpWidget(
-        MaterialApp.router(
+        MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
           routerConfig: _router(
             Scaffold(
               body: Builder(

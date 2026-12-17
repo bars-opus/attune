@@ -1,6 +1,7 @@
 // Owner 2026-12-16: under each quiz's title, a two-line explanation of the
 // quiz instead of "Question 1 of 18"; at the far right a plain "1/18" that
 // rolls to the next number when the card changes.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/widgets/animated_rolling_counter.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
@@ -30,7 +31,9 @@ Future<void> _open(WidgetTester t, Widget screen, {bool settle = true}) async {
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: screen),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: screen),
       ),
     ),
   );

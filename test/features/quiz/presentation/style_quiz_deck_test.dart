@@ -1,6 +1,7 @@
 // Owner 2026-12-16: Communication style and Conflict style use the same
 // one-question card as the attachment quiz, each statement with a Read
 // more story. Scoring and the 1-7 agree scale are unchanged.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:convert';
 
 import 'package:attune/core/providers/shared_prefs_provider.dart';
@@ -17,6 +18,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 Future<void> _open(
   WidgetTester t,
@@ -36,7 +39,9 @@ Future<void> _open(
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: screen),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: screen),
       ),
     ),
   );
@@ -65,12 +70,12 @@ void _situationOnly(List<QuestionData> questions, RegExp styleWords) {
   final banned = RegExp(r'\b(healthy|unhealthy|should|better|worse)\b',
       caseSensitive: false);
   for (final q in questions) {
-    final d = q.description;
-    expect(d, isNotNull, reason: q.text);
+    final d = q.descriptionFor?.call(_en);
+    expect(d, isNotNull, reason: q.textFor(_en));
     expect(d!.trim().split(RegExp(r'\s+')).length, greaterThan(15),
-        reason: q.text);
-    expect(banned.hasMatch(d), isFalse, reason: '${q.text}: $d');
-    expect(styleWords.hasMatch(d), isFalse, reason: '${q.text}: $d');
+        reason: q.textFor(_en));
+    expect(banned.hasMatch(d), isFalse, reason: '${q.textFor(_en)}: $d');
+    expect(styleWords.hasMatch(d), isFalse, reason: '${q.textFor(_en)}: $d');
   }
 }
 
@@ -97,8 +102,8 @@ void main() {
         await _open(t, screen);
         expect(find.text(name), findsOneWidget);
         expect(_at(1, total), findsOneWidget);
-        expect(find.text(questions[0].text), findsOneWidget);
-        expect(find.text(questions[1].text), findsNothing);
+        expect(find.text(questions[0].textFor(_en)), findsOneWidget);
+        expect(find.text(questions[1].textFor(_en)), findsNothing);
         expect(find.text('Read more'), findsOneWidget);
         expect(find.textContaining('Strongly disagree'), findsOneWidget);
       });

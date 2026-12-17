@@ -102,7 +102,7 @@ class HealingJourneyScreen extends ConsumerWidget {
                   trailing: QuizCount(
                     current: journey.isFullyComplete ? 5 : currentStage,
                     total: 5,
-                    noun: 'Stage',
+                    stage: true,
                   ),
                   showAvatar: false,
                   showDivider: false,

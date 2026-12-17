@@ -1,6 +1,7 @@
 // Spec 5 (R5-6, R5-7): the communication and conflict quizzes wait for
 // clinical sign-off (quiz_clinical_signoff, default off); "Know yourself"
 // sits on the person's own profile only.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
@@ -19,7 +20,9 @@ Widget _app(Widget home, {required bool signedOff, bool scroll = true}) => Provi
   ],
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: scroll ? Scaffold(body: SingleChildScrollView(child: home)) : home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: scroll ? Scaffold(body: SingleChildScrollView(child: home)) : home),
   ),
 );
 

@@ -68,8 +68,9 @@ class _CommunicationStyleLoadingScreenState
   }
 
   @override
-  Widget build(BuildContext context) => const QuizProcessingView(
-    caption: 'Understanding how you communicate',
-    semanticsLabel: 'Saving your communication style result',
+  Widget build(BuildContext context) => QuizProcessingView(
+    caption: AppLocalizations.of(context)!.quiz_loadingCommunication,
+    semanticsLabel:
+        AppLocalizations.of(context)!.quiz_loadingCommunicationSemantics,
   );
 }

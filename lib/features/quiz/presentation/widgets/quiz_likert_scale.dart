@@ -67,20 +67,26 @@ class QuizScaleLegend extends StatelessWidget {
   const QuizScaleLegend({
     super.key,
     this.points = 5,
-    this.lowLabel = 'No, not really',
-    this.highLabel = 'Yes, definitely',
+    this.lowLabel,
+    this.highLabel,
   });
 
   final int points;
-  final String lowLabel;
-  final String highLabel;
+  /// Null reads as the default no / yes wording.
+  final String? lowLabel;
+  final String? highLabel;
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Align(
       alignment: Alignment.topLeft,
       child: Text(
-        '1 = $lowLabel, \n$points = $highLabel',
+        loc.quiz_scaleLegend(
+          lowLabel ?? loc.quiz_scaleLow,
+          points,
+          highLabel ?? loc.quiz_scaleHigh,
+        ),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),

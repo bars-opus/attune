@@ -13,46 +13,46 @@ class QuizEntryScreen extends ConsumerWidget {
 
   const QuizEntryScreen({super.key, required this.quizType});
 
-  String get _title {
+  String _title(AppLocalizations loc) {
     switch (quizType) {
       case 'attachment':
-        return 'Attachment style';
+        return loc.quiz_attachmentStyleTitle;
       case 'love_language':
-        return 'What feels loving';
+        return loc.quiz_loveLanguageTitle;
       case 'communication':
-        return 'Communication style';
+        return loc.quiz_communicationStyleTitle;
       case 'conflict':
-        return 'Conflict style';
+        return loc.quiz_conflictStyleTitle;
       default:
-        return 'Quiz';
+        return loc.quiz_titleDefault;
     }
   }
 
-  String get _questionCount {
+  String _questionCount(AppLocalizations loc) {
     switch (quizType) {
       case 'attachment':
-        return '25 questions · about 5 minutes';
+        return loc.quiz_questionCount(25, 5);
       case 'love_language':
-        return 'Five ratings · under a minute';
+        return loc.quiz_loveLanguageCount;
       case 'communication':
-        return '20 questions · about 4 minutes';
+        return loc.quiz_questionCount(20, 4);
       case 'conflict':
-        return '18 questions · about 4 minutes';
+        return loc.quiz_questionCount(18, 4);
       default:
         return '';
     }
   }
 
-  String get _description {
+  String _description(AppLocalizations loc) {
     switch (quizType) {
       case 'attachment':
-        return 'This quiz helps you understand how you tend to show up in relationships — and why.';
+        return loc.quiz_entryAttachment;
       case 'love_language':
-        return 'What feels loving to you right now. Based on a popular framework, not a science. Change it any time.';
+        return loc.quiz_entryLoveLanguage;
       case 'communication':
-        return 'Understand your natural communication patterns under different conditions.';
+        return loc.quiz_entryCommunication;
       case 'conflict':
-        return 'This reflection can help you notice approaches you may use during disagreement. Your response can change with the situation, relationship, culture, and sense of safety.';
+        return loc.quiz_entryConflict;
       default:
         return '';
     }
@@ -94,6 +94,7 @@ class QuizEntryScreen extends ConsumerWidget {
   // and Start quiz at the bottom; no Docs or FAQs.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final quiet = textTheme.bodySmall?.copyWith(
@@ -112,13 +113,11 @@ class QuizEntryScreen extends ConsumerWidget {
             child: IntroBriefLayout(
               icon: _icon,
               iconHeroTag: quizIconHeroTag(quizType),
-              title: _title,
-              subtitle: _questionCount,
+              title: _title(loc),
+              subtitle: _questionCount(loc),
               subtitleColor: colorScheme.primary,
               paragraph:
-                  '$_description\n\nThere are no right or wrong answers. '
-                  'Answer how you actually feel, not how you think you '
-                  'should feel.',
+                  '${_description(loc)}\n\n${loc.quiz_entryNoRightAnswers}',
               footer: [
                 Gap(Spacing.lg.h),
                 Row(
@@ -132,7 +131,7 @@ class QuizEntryScreen extends ConsumerWidget {
                     const SizedBox(width: Spacing.xs),
                     Flexible(
                       child: Text(
-                        'Your result is private. You choose whether to share it.',
+                        loc.quiz_entryPrivate,
                         style: quiet,
                         textAlign: TextAlign.center,
                       ),
@@ -147,7 +146,7 @@ class QuizEntryScreen extends ConsumerWidget {
             child: Padding(
               padding: EdgeInsets.all(Spacing.lg.w),
               child: AppButton(
-                label: 'Start quiz',
+                label: loc.profile_startQuiz,
                 onPressed: () => _start(context),
                 size: ButtonSize.large,
                 width: double.infinity,

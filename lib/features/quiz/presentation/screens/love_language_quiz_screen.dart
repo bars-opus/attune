@@ -110,11 +110,12 @@ class _LoveLanguageQuizScreenState
   Widget build(BuildContext context) {
     // Saving: the analysing screen every quiz shows (owner 2026-12-17).
     if (_saving && !_changing) {
-      return const QuizProcessingView(
-        caption: 'Understanding how you give and receive love',
-        semanticsLabel: 'Saving your love language result',
+      return QuizProcessingView(
+        caption: AppLocalizations.of(context)!.quiz_loadingLove,
+        semanticsLabel: AppLocalizations.of(context)!.quiz_loadingLoveSemantics,
       );
     }
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -131,10 +132,8 @@ class _LoveLanguageQuizScreenState
             // The other quizzes' header: icon, title, what it is about
             // (owner 2026-12-17).
             InfoRowWidget(
-              title: 'What feels loving',
-              subtitle:
-                  'What feels loving to you right now? Rate each one. You can '
-                  'change it any time.',
+              title: loc.quiz_loveLanguageTitle,
+              subtitle: loc.quiz_loveIntro,
               icon: Icons.volunteer_activism_outlined,
               iconSize: 40.h,
               avatarRadius: 25.h,
@@ -150,7 +149,7 @@ class _LoveLanguageQuizScreenState
             // 2026-12-17).
             Gap(Spacing.lg.h),
             Text(
-              LoveLanguageResult.frameworkNote,
+              loc.quiz_frameworkNote,
               textAlign: TextAlign.center,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
@@ -165,10 +164,10 @@ class _LoveLanguageQuizScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
             for (final way in LovingWay.values) ...[
-              Text(way.label, style: textTheme.titleMedium),
+              Text(way.labelFor(loc), style: textTheme.titleMedium),
               Gap(Spacing.xs.h),
               Text(
-                way.example,
+                way.exampleFor(loc),
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -184,7 +183,7 @@ class _LoveLanguageQuizScreenState
                       ButtonSegment(
                         value: rating,
                         label: Text(
-                          rating.label,
+                          rating.labelFor(loc),
                           key: ValueKey('loving-${way.key}-${rating.name}'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -210,7 +209,7 @@ class _LoveLanguageQuizScreenState
               ),
               Gap(Spacing.lg.h),
             ],
-            Text('Especially (optional)', style: textTheme.titleMedium),
+            Text(loc.quiz_loveEspeciallyOptional, style: textTheme.titleMedium),
             Gap(Spacing.sm.h),
             Wrap(
               spacing: Spacing.sm.w,
@@ -218,7 +217,7 @@ class _LoveLanguageQuizScreenState
               children: [
                 for (final m in LovingMoment.values)
                   FilterChip(
-                    label: Text(m.label),
+                    label: Text(m.labelFor(loc)),
                     selected: _moments.contains(m),
                     onSelected:
                         withSelectionHaptic((on) => setState(
@@ -247,8 +246,11 @@ class _LoveLanguageQuizScreenState
             // Why Save waits, then how far along (owner 2026-12-17).
             Text(
               _ratings.isEmpty
-                  ? 'Rate at least one to save'
-                  : '${_ratings.length} of ${LovingWay.values.length} rated',
+                  ? loc.quiz_loveRateOne
+                  : loc.quiz_loveRatedCount(
+                      _ratings.length,
+                      LovingWay.values.length,
+                    ),
               textAlign: TextAlign.center,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
@@ -256,7 +258,7 @@ class _LoveLanguageQuizScreenState
             ),
             Gap(Spacing.sm.h),
             AppButton(
-              label: 'Save',
+              label: loc.commonSave,
               onPressed: _saving || _ratings.isEmpty ? null : _save,
               // Changing answers saves in place, busy on the button.
               isLoading: _saving && _changing,

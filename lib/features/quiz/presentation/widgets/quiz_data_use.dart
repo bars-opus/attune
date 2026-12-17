@@ -70,71 +70,54 @@ class QuizDataUseLink extends StatelessWidget {
 }
 
 /// Conflict and communication: the same promises, named for the quiz.
-List<QuizDataUseNote> styleQuizDataUse(String quiz) => [
+List<QuizDataUseNote> styleQuizDataUse(AppLocalizations loc, String quiz) => [
   QuizDataUseNote(
-    'Private unless you share it',
-    'Only you see your $quiz result unless you choose Share with partner. '
-        'Then your partner sees your scores and summary, never your answers '
-        'or earlier results, and you can stop sharing at any time.',
+    loc.quiz_dataUseStyle1Title,
+    loc.quiz_dataUseStyle1Body(quiz),
     Icons.lock_outline,
   ),
-  const QuizDataUseNote(
-    'Where it shows up',
-    'It is on this page and in Know yourself. If you use Healing, it '
-        'appears in Pattern awareness and helps write your healing portrait '
-        'and your reflection on the relationship.',
+  QuizDataUseNote(
+    loc.quiz_dataUseStyle2Title,
+    loc.quiz_dataUseStyle2Body,
     Icons.info_outline,
   ),
-  const QuizDataUseNote(
-    'When AI reads it',
-    'Healing sends your main style to our AI provider, together with what '
-        'you wrote there, so it can write your portrait and reflection. If '
-        'you share the result with your partner, it also goes into Your '
-        'monthly summary, which our AI provider writes for you both.',
+  QuizDataUseNote(
+    loc.quiz_dataUseStyle3Title,
+    loc.quiz_dataUseStyle3Body,
     Icons.auto_awesome_outlined,
   ),
-  const QuizDataUseNote(
-    'What it is never used for',
-    'It is never part of the analysis of your conversations, your chat or '
-        'your Pulse score.',
+  QuizDataUseNote(
+    loc.quiz_dataUseStyle4Title,
+    loc.quiz_dataUseStyle4Body,
     Icons.block_outlined,
   ),
-  const QuizDataUseNote(
-    'Yours to change or remove',
-    'You can retake the quiz whenever you like, and the new result replaces '
-        'this one. Your results are included when you download your data, '
-        'and they are deleted when you delete your account.',
+  QuizDataUseNote(
+    loc.quiz_dataUseStyle5Title,
+    loc.quiz_dataUseStyle5Body,
     Icons.tune,
   ),
 ];
 
 /// What feels loving: never read by AI.
-const lovingDataUse = [
+List<QuizDataUseNote> lovingDataUseNotes(AppLocalizations loc) => [
   QuizDataUseNote(
-    'Private unless you share it',
-    'Only you see your answers unless you choose Share with partner. Then '
-        'your partner sees your current answers, and you can stop sharing at '
-        'any time.',
+    loc.quiz_dataUseStyle1Title,
+    loc.quiz_dataUseLove1Body,
     Icons.lock_outline,
   ),
   QuizDataUseNote(
-    'Where it shows up',
-    'It is on this page, in Know yourself and in the "Where you\'re '
-        'starting" card in your journal\'s Patterns tab.',
+    loc.quiz_dataUseStyle2Title,
+    loc.quiz_dataUseLove2Body,
     Icons.info_outline,
   ),
   QuizDataUseNote(
-    'Never sent to AI',
-    'Nothing in the app sends your answers to AI. They are never part of '
-        'Your monthly summary, the analysis of your conversations, your chat '
-        'or your Pulse score.',
+    loc.quiz_dataUseLove3Title,
+    loc.quiz_dataUseLove3Body,
     Icons.block_outlined,
   ),
   QuizDataUseNote(
-    'Yours to change or remove',
-    'You can change your answers whenever you like. They are included when '
-        'you download your data, and they are deleted when you delete your '
-        'account.',
+    loc.quiz_dataUseStyle5Title,
+    loc.quiz_dataUseLove4Body,
     Icons.tune,
   ),
 ];

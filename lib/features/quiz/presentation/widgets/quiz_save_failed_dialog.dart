@@ -10,12 +10,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The technical detail of a failed save: the server's message and code, or
 /// the error itself, cut to a few lines.
-String quizSaveErrorDetail(Object error) {
+String quizSaveErrorDetail(AppLocalizations loc, Object error) {
   final detail = switch (error) {
     PostgrestException(:final message, :final code) =>
       code == null || code.isEmpty ? message : '$message ($code)',
     AuthException(:final message) => message,
-    SocketException(:final message) => 'No connection: $message',
+    SocketException(:final message) => loc.quiz_saveFailedNoConnection(message),
     _ => error.toString().replaceFirst('Exception: ', ''),
   };
   return detail.length > 240 ? '${detail.substring(0, 240)}…' : detail;
@@ -33,19 +33,17 @@ Future<void> showQuizSaveFailedDialog(
   barrierDismissible: false,
   builder: (dialogContext) {
     final theme = Theme.of(dialogContext);
+    final loc = AppLocalizations.of(dialogContext)!;
     return AlertDialog(
-      title: const Text('Could not save your result'),
+      title: Text(loc.quiz_saveFailedTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Your answers are still saved on this device. You can try again '
-            'now, or go back and try again later.',
-          ),
+          Text(loc.quiz_saveFailedBodyNow),
           const SizedBox(height: Spacing.md),
           SelectableText(
-            'Details: ${quizSaveErrorDetail(error)}',
+            loc.quiz_saveFailedDetails(quizSaveErrorDetail(loc, error)),
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -58,14 +56,14 @@ Future<void> showQuizSaveFailedDialog(
             Navigator.pop(dialogContext);
             onBack();
           },
-          child: const Text('Back'),
+          child: Text(loc.quiz_back),
         ),
         TextButton(
           onPressed: () {
             Navigator.pop(dialogContext);
             onRetry();
           },
-          child: const Text('Try again'),
+          child: Text(loc.quiz_tryAgain),
         ),
       ],
     );

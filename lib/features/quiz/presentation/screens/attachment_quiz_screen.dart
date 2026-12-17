@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/attachment_quiz_screen.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/features/quiz/data/attachment_questions.dart';
@@ -88,17 +89,22 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
       barrierDismissible: false,
       builder:
           (context) => AlertDialog(
-            title: const Text('Continue where you left off?'),
+            title: Text(AppLocalizations.of(context)!.quiz_resumeTitle),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'You completed ${saved.answeredCount} of ${saved.totalQuestions} questions.',
+                  AppLocalizations.of(context)!.quiz_resumeAnswered(
+                    saved.answeredCount,
+                    saved.totalQuestions,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Last saved: ${_formatDate(saved.lastUpdated)}',
+                  AppLocalizations.of(context)!.quiz_resumeLastSaved(
+                    _formatDate(saved.lastUpdated),
+                  ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -109,7 +115,7 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
                   Navigator.pop(context);
                   _startFresh();
                 },
-                child: const Text('Start over'),
+                child: Text(AppLocalizations.of(context)!.quiz_startOver),
               ),
               TextButton(
                 onPressed: () {
@@ -119,7 +125,7 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.primary,
                 ),
-                child: const Text('Continue'),
+                child: Text(AppLocalizations.of(context)!.commonContinue),
               ),
             ],
           ),
@@ -179,12 +185,13 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   }
 
   Future<void> _showExitConfirmation() async {
+    final loc = AppLocalizations.of(context)!;
     final exit = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Exit quiz?',
-      message: 'Your progress will be saved. You can continue later.',
-      confirmText: 'Exit',
+      title: loc.quiz_exitTitle,
+      message: loc.quiz_exitBody,
+      confirmText: loc.quiz_exitConfirm,
     );
     if (!exit || !mounted) return;
     _saveProgress();
@@ -194,8 +201,8 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   Future<void> _submitQuiz() async {
     if (_questions.any((q) => _answers[q.globalIndex] == null)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please answer all questions before submitting.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.quiz_answerAll),
         ),
       );
       return;
@@ -224,20 +231,20 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   }
 
   String _formatDate(DateTime date) {
+    final loc = AppLocalizations.of(context)!;
     final now = DateTime.now();
     final diff = now.difference(date);
-    if (diff.inDays > 0) return '${diff.inDays} days ago';
-    if (diff.inHours > 0) return '${diff.inHours} hours ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes} minutes ago';
-    return 'just now';
+    if (diff.inDays > 0) return loc.quiz_savedDaysAgo(diff.inDays);
+    if (diff.inHours > 0) return loc.quiz_savedHoursAgo(diff.inHours);
+    if (diff.inMinutes > 0) return loc.quiz_savedMinutesAgo(diff.inMinutes);
+    return loc.quiz_savedJustNow;
   }
 
   @override
   Widget build(BuildContext context) => QuizDeckBody(
-    title: 'Attachment style',
+    title: AppLocalizations.of(context)!.quiz_attachmentStyleTitle,
     quizType: widget.quizType,
-    about:
-        'How you feel about closeness, distance and reassurance with a partner.',
+    about: AppLocalizations.of(context)!.quiz_attachmentAbout,
     icon: Icons.all_inclusive,
     questions: _questions,
     index: _index,

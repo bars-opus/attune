@@ -2,6 +2,7 @@
 // the person on "Understanding how you show up in relationships" forever.
 // The same "Could not save your result" question as the conflict quiz:
 // Try again saves again; Back returns to the quiz.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/data/repositories/quiz_repository.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
@@ -67,7 +68,9 @@ Future<List<AttachmentResult>> _open(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
               home: Builder(
                 builder:
                     (context) => Scaffold(

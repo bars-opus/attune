@@ -112,7 +112,7 @@ Future<OnboardingJournal> pumpOnboardingJournal(
         builder:
             (_, s) => _Stub(
               'Loving result screen: '
-              '${(s.extra! as LoveLanguageResult).summary}',
+              '${(s.extra! as LoveLanguageResult).summaryFor(lookupAppLocalizations(const Locale('en')))}',
             ),
       ),
       GoRoute(

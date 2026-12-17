@@ -34443,4 +34443,931 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manual_legalReadMore => 'Read More';
+
+  @override
+  String get quiz_attachmentQ2Situation => 'You\'re sick, or having a rough week, and you need help. How comfortable is it to lean on your partner — not whether you could cope alone, but whether relying on them feels safe?';
+
+  @override
+  String get quiz_attachmentQ4Plain => 'I find it hard to let myself depend on my partner.';
+
+  @override
+  String get quiz_attachmentQ4Situation => 'Something upset you today. Do you want to sit with it alone until you\'ve figured it out — or do you want to call your partner and talk it through right away?';
+
+  @override
+  String get quiz_attachmentQ5Situation => 'Something small hurt you today, or something made you really happy. When your partner asks how your day was, do you tell them what you actually felt — or give the short version and keep the rest to yourself?';
+
+  @override
+  String get quiz_attachmentQ8Situation => 'A quiet evening together, and the talk turns personal: a fear, an old memory, something you\'re unsure about. Does it come out easily — or do you change the subject, make a joke, or keep it light?';
+
+  @override
+  String get quiz_attachmentQ9Plain => 'I worry a lot that my partner will leave me.';
+
+  @override
+  String get quiz_attachmentQ9Situation => 'Nothing has gone wrong. Still, you find yourself picturing the day they decide to leave, or reading small things as signs it\'s coming. How much of your mind does that worry take up?';
+
+  @override
+  String get quiz_attachmentQ10Situation => 'You care about this person and things are going well. Even so, is there a part of you that holds back — keeping some things unsaid, ready in case it goes wrong? Or do you let them all the way in?';
+
+  @override
+  String get quiz_attachmentQ11Situation => 'They\'ve got a weekend away with friends, a trip for work, an evening you\'re not part of. While they\'re gone, does it sit fine with you — or do you keep wondering where they are and whether they\'re alright?';
+
+  @override
+  String get quiz_attachmentQ12Plain => 'I feel smothered when a relationship gets close too fast.';
+
+  @override
+  String get quiz_attachmentQ12Situation => 'It\'s early, and they\'re keen: messages every hour, plans for next month, \"I miss you\" after two days. Does that feel lovely — or does it feel like the walls are closing in and you need to step back?';
+
+  @override
+  String get quiz_attachmentQ13Situation => 'You\'ve just had a bad fight. Do you assume you\'ll find your way back to each other, and that they\'re still on your side — or does it feel like something might not recover?';
+
+  @override
+  String get quiz_attachmentQ14Situation => 'They say they\'ll be home by eight, or that the message was from a work friend. Do you take their word for it and move on — or does part of you keep checking, keeping a little doubt in reserve?';
+
+  @override
+  String get quiz_attachmentQ15Situation => 'They said \"fine\" — but something in how they said it was different. Or they forgot to ask about your day. Do small moments like that pass by — or do they land as a sign that you matter less to them?';
+
+  @override
+  String get quiz_attachmentQ16Situation => 'Being really known by someone: they see you tired, unsure, upset, not at your best. Does that kind of closeness feel easy and natural to you — or does it feel like hard work, or something to manage?';
+
+  @override
+  String get quiz_attachmentQ17Plain => 'I often feel I want more closeness than my partner does.';
+
+  @override
+  String get quiz_attachmentQ17Situation => 'You\'d like to talk every evening; they\'re happy with every few days. You want to share everything; they share less. How often do you feel you\'re the one reaching for more closeness than they are?';
+
+  @override
+  String get quiz_attachmentQ18Situation => 'Think of how much of your life your partner really sees: your friends, your worries, your plans, your bad days. Do you let them into all of it — or keep some rooms closed, even when nothing is wrong?';
+
+  @override
+  String get quiz_attachmentQ19Plain => 'I rarely worry that my partner will leave me.';
+
+  @override
+  String get quiz_attachmentQ19Situation => 'Things are good between you. Do you simply enjoy it — or does a quiet fear of being left sit in the background, even when there\'s no sign of it at all?';
+
+  @override
+  String get quiz_attachmentQ20Situation => 'You\'re about to tell them something real — something you\'re ashamed of, or a need you\'ve never said out loud. In that moment, does it feel like relief — or like standing there with no armour on?';
+
+  @override
+  String get quiz_attachmentQ21Plain => 'I sometimes feel I value my partner more than they value me.';
+
+  @override
+  String get quiz_attachmentQ21Situation => 'You remembered the small thing they mentioned, planned the evening, sent the first message. Do you sometimes feel you put in more than you get back — that they matter more to you than you do to them?';
+
+  @override
+  String get quiz_attachmentQ22Situation => 'Your partner knows your past, your money worries, the embarrassing story, what you\'re really like when you\'re stressed. How comfortable are you with them knowing most things about you, not only the parts you choose to show?';
+
+  @override
+  String get quiz_attachmentQ23Plain => 'I get anxious when my partner is slow to reply.';
+
+  @override
+  String get quiz_attachmentQ25Plain => 'Most of the time, I feel at ease in my relationship.';
+
+  @override
+  String get quiz_attachmentQ25Situation => 'An ordinary week with no big problems. Do you feel settled and at ease in the relationship — or still a little on alert, rereading the chat at midnight and checking for signs that something is off?';
+
+  @override
+  String get quiz_communicationQ1Plain => 'I say what I need clearly and directly.';
+
+  @override
+  String get quiz_communicationQ1Situation => 'Plans for the weekend are being made and you\'d really like a quiet night in. Do you say that plainly — \"I\'d like us to stay in on Saturday\" — or hint, wait, and hope someone picks up on it?';
+
+  @override
+  String get quiz_communicationQ2Plain => 'I keep my real feelings to myself to avoid a disagreement.';
+
+  @override
+  String get quiz_communicationQ2Situation => 'You say \"I don\'t mind\" when you do mind. You skip mentioning the thing that hurt because the evening is going well. How often do you keep what you really feel to yourself so things stay smooth?';
+
+  @override
+  String get quiz_communicationQ3Plain => 'When I strongly disagree, I cut the other person off before they finish.';
+
+  @override
+  String get quiz_communicationQ3Situation => 'You\'re in the middle of a disagreement and they\'re explaining their side, but you can already see where it\'s going. Do you wait until they\'ve finished — or does your answer come out before they get there?';
+
+  @override
+  String get quiz_communicationQ4Plain => 'When I\'m frustrated, I sometimes use sarcasm instead of saying what\'s wrong.';
+
+  @override
+  String get quiz_communicationQ4Situation => 'They\'re late again, and you\'re annoyed. Instead of saying so, does something like \"oh, glad you could make it\" come out — a joke with an edge, rather than the plain words?';
+
+  @override
+  String get quiz_communicationQ5Plain => 'I can set a boundary in a respectful way.';
+
+  @override
+  String get quiz_communicationQ5Situation => 'Someone close keeps calling late at night, or borrowing things without asking. Can you tell them what isn\'t okay for you, kindly and clearly — or does it feel too hard to say, or come out sharper than you meant?';
+
+  @override
+  String get quiz_communicationQ6Plain => 'I find it hard to say no, even when I don\'t want to agree.';
+
+  @override
+  String get quiz_communicationQ6Situation => 'A friend asks for a favour you don\'t have time for, or your partner wants to go somewhere you\'d rather not. When you don\'t want to agree, how easy is it to actually say no?';
+
+  @override
+  String get quiz_communicationQ7Plain => 'When something goes wrong, I\'m quick to point at what the other person did wrong.';
+
+  @override
+  String get quiz_communicationQ7Situation => 'The booking fell through, the bill was missed, the plan went wrong. In the first moments, where does your mind go — to fixing it, or to what the other person did that caused it?';
+
+  @override
+  String get quiz_communicationQ8Plain => 'Sometimes I say yes to something, then hold it against the other person later.';
+
+  @override
+  String get quiz_communicationQ8Situation => 'You said yes to their family visiting, or to the plan you didn\'t love. Later, does it come out sideways — a sigh, a comment, a cooler evening — rather than at the time you agreed?';
+
+  @override
+  String get quiz_communicationQ9Plain => 'I make room for the other person\'s view while I explain mine.';
+
+  @override
+  String get quiz_communicationQ9Situation => 'They say \"when you did that, it bothered me.\" Can you stay curious about how it felt for them while still explaining what you meant — or does your mind jump straight to defending yourself?';
+
+  @override
+  String get quiz_communicationQ10Plain => 'I keep quiet about a problem, even when it matters to me.';
+
+  @override
+  String get quiz_communicationQ10Situation => 'There\'s something that keeps bothering you: the chores, the money, how often you see their friends. It matters to you. Do you bring it up — or keep waiting for the right moment that never quite comes?';
+
+  @override
+  String get quiz_communicationQ11Plain => 'When I\'m frustrated, my words can get harsh or cold.';
+
+  @override
+  String get quiz_communicationQ11Situation => 'You\'re tired, frustrated, and the conversation isn\'t going well. Do your words stay the way you\'d normally talk — or do they get cutting, short, or dismissive of what they\'re saying?';
+
+  @override
+  String get quiz_communicationQ12Plain => 'Sometimes I go quiet on purpose to show I\'m unhappy, instead of saying why.';
+
+  @override
+  String get quiz_communicationQ12Situation => 'Something they did upset you. Instead of telling them, do you go quiet on purpose — shorter replies, less warmth, not answering — so they feel it without you saying what\'s wrong?';
+
+  @override
+  String get quiz_communicationQ13Plain => 'I can disagree without attacking who the other person is.';
+
+  @override
+  String get quiz_communicationQ13Situation => '\"I need a heads-up when plans change\" versus \"you always do this to me.\" Same frustration, different sentence. When you disagree, do you stay on the issue — or does it become about the kind of person they are?';
+
+  @override
+  String get quiz_communicationQ14Plain => 'I put my own needs aside, even when I\'d rather speak up.';
+
+  @override
+  String get quiz_communicationQ14Situation => 'You\'d like to see your own friends this weekend, or you need a night to rest, but their plan is already set. Do you say what you\'d prefer — or quietly put your own needs aside again?';
+
+  @override
+  String get quiz_communicationQ15Plain => 'When I feel strongly about something, I take over the conversation.';
+
+  @override
+  String get quiz_communicationQ15Situation => 'A topic comes up that you care a lot about. Do you leave room for them to speak and finish their thoughts — or do you end up doing most of the talking and steering where it goes?';
+
+  @override
+  String get quiz_communicationQ16Plain => 'When I feel hurt, I sometimes make a sideways dig.';
+
+  @override
+  String get quiz_communicationQ16Situation => 'They forgot something that mattered to you. Instead of saying \"that hurt,\" does it come out as a side comment later — \"well, some of us remember these things\" — in front of them or others?';
+
+  @override
+  String get quiz_communicationQ17Situation => 'You ask them to call you when they land. They forget. Do you just tell them you\'d like it next time — or do they get the cold shoulder, a lecture, or a guilt trip about it later?';
+
+  @override
+  String get quiz_communicationQ18Plain => 'I find it hard to speak up when others might disagree.';
+
+  @override
+  String get quiz_communicationQ18Situation => 'At a family meal or with friends, the conversation turns and you see it differently. If you think people might disagree with you, how hard is it to say what you actually think?';
+
+  @override
+  String get quiz_communicationQ19Plain => 'When we argue, I blame the other person for how they act.';
+
+  @override
+  String get quiz_communicationQ19Situation => 'In the middle of an argument, do you find yourself listing what they did — \"you never help,\" \"you always forget\" — or do you stick to what happened and how it felt for you?';
+
+  @override
+  String get quiz_communicationQ20Plain => 'Instead of raising a problem directly, I let my frustration show in other ways.';
+
+  @override
+  String get quiz_communicationQ20Situation => 'Something\'s bothering you, but you don\'t bring it up. Still, it shows: doors close a little harder, you sigh, you\'re slower to reply. Do you let the frustration leak out instead of saying what it is?';
+
+  @override
+  String get quiz_conflictQ1Plain => 'When we disagree, I try to understand what each of us is really worried about.';
+
+  @override
+  String get quiz_conflictQ1Situation => 'You\'re in the middle of an argument about money or plans. Can you still listen and think clearly enough to ask what\'s really worrying them — or does your mind stay on winning your own side of it?';
+
+  @override
+  String get quiz_conflictQ2Plain => 'When the result really matters to me, I push hard for what I want.';
+
+  @override
+  String get quiz_conflictQ2Situation => 'Where you\'ll spend the holidays, a big purchase, a move — and you care a lot how it turns out. Do you push hard for what you want, or hold it more loosely?';
+
+  @override
+  String get quiz_conflictQ3Plain => 'Sometimes I step back from a disagreement instead of dealing with it right away.';
+
+  @override
+  String get quiz_conflictQ3Situation => 'Right after a fight they ask \"what\'s wrong?\" Can you answer then — or do you need an hour, or a night, before the words are even there and you\'re ready to talk it through?';
+
+  @override
+  String get quiz_conflictQ4Plain => 'Sometimes I let go of what I want to keep the peace.';
+
+  @override
+  String get quiz_conflictQ4Situation => 'You\'d rather go to the beach; they want the mountains. Things are calm and you don\'t want to spoil that. How often do you let go of what you wanted just to keep the peace?';
+
+  @override
+  String get quiz_conflictQ5Plain => 'I look for a middle ground we can both accept.';
+
+  @override
+  String get quiz_conflictQ5Situation => 'You want to spend more; they want to save. You want to see family every weekend; they want fewer visits. Do you look for something in the middle you can both live with?';
+
+  @override
+  String get quiz_conflictQ6Plain => 'I take time to find an answer that gives each of us what matters most.';
+
+  @override
+  String get quiz_conflictQ6Situation => 'A disagreement about chores or plans could be settled fast, but it would leave one of you unhappy. Do you take the time to keep talking until there\'s an answer that works for both of you?';
+
+  @override
+  String get quiz_conflictQ7Plain => 'When we disagree, I argue hard for what I believe is right.';
+
+  @override
+  String get quiz_conflictQ7Situation => 'You\'re sure you\'re right about the decision in front of you. In the discussion, do you argue your case strongly and keep making it — or say your piece once and let it be?';
+
+  @override
+  String get quiz_conflictQ8Plain => 'When a hard talk feels pointless or like too much, I put it off.';
+
+  @override
+  String get quiz_conflictQ8Situation => 'A conversation about something hard is coming up, and you\'re tired or it already feels like too much. Do you put it off until another time — or have it now, even when it\'s heavy?';
+
+  @override
+  String get quiz_conflictQ9Plain => 'I may go along with what the other person wants, even when I want something else.';
+
+  @override
+  String get quiz_conflictQ9Situation => 'Where to eat, which film, whose friends to see this weekend. When they prefer something different, how often do you just go along with their choice?';
+
+  @override
+  String get quiz_conflictQ10Plain => 'I\'m willing to give up part of what I want so we can agree.';
+
+  @override
+  String get quiz_conflictQ10Situation => 'You wanted two weeks away; they wanted one. To agree, would you settle for ten days — giving up part of what you hoped for so you can both move on?';
+
+  @override
+  String get quiz_conflictQ11Plain => 'I invite an open talk so we can solve the problem together.';
+
+  @override
+  String get quiz_conflictQ11Situation => 'Something isn\'t working between you — the evenings, the money, the housework. Do you invite them to talk it through together, openly, rather than deciding it on your own?';
+
+  @override
+  String get quiz_conflictQ12Plain => 'When time is short, I\'m happy to push for a clear decision.';
+
+  @override
+  String get quiz_conflictQ12Situation => 'The flight needs booking tonight, or the landlord needs an answer today. When there\'s no time for long talks, are you comfortable pushing for a clear decision now?';
+
+  @override
+  String get quiz_conflictQ13Plain => 'When I\'m not ready to keep going, I pull back from the disagreement.';
+
+  @override
+  String get quiz_conflictQ13Situation => 'Things get heated and you go blank. No words, maybe you want to leave the room, or you feel far away while they\'re still talking. Do you step out of the disagreement until you\'re ready to come back to it?';
+
+  @override
+  String get quiz_conflictQ14Plain => 'I may give in because the relationship matters more to me than the issue.';
+
+  @override
+  String get quiz_conflictQ14Situation => 'It\'s a small issue, but you see it differently. Thinking of the two of you, does keeping things good between you matter more to you than getting your way on this one?';
+
+  @override
+  String get quiz_conflictQ15Plain => 'I suggest we both shift a little so we can move on.';
+
+  @override
+  String get quiz_conflictQ15Situation => 'You\'re both stuck on your own answer. Do you suggest you each give a little — \"I\'ll do this if you do that\" — so you can move on together?';
+
+  @override
+  String get quiz_conflictQ16Plain => 'I work with the other person to find a new answer neither of us thought of at first.';
+
+  @override
+  String get quiz_conflictQ16Situation => 'Neither of your first ideas works for both of you. Do you work on it together until something new comes up — an option neither of you had thought of at the start?';
+
+  @override
+  String get quiz_conflictQ17Plain => 'I hold my ground when something I believe in is at stake.';
+
+  @override
+  String get quiz_conflictQ17Situation => 'Something touches a value that matters deeply to you: honesty, how you treat family, how money is used. In a disagreement about it, do you hold firm — or does it feel open to give way?';
+
+  @override
+  String get quiz_conflictQ18Plain => 'I\'d rather leave some disagreements alone than sort out every one.';
+
+  @override
+  String get quiz_conflictQ18Situation => 'Some things you\'ll never fully agree on: politics, a relative, how tidy the kitchen needs to be. Do you let some of those differences rest — or does each one need sorting out?';
+
+  @override
+  String quiz_countQuestion(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String quiz_countStage(int current, int total) {
+    return 'Stage $current of $total';
+  }
+
+  @override
+  String quiz_spectrumItemSemantics(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
+  String quiz_saveFailedDetails(String detail) {
+    return 'Details: $detail';
+  }
+
+  @override
+  String quiz_saveFailedNoConnection(String message) {
+    return 'No connection: $message';
+  }
+
+  @override
+  String get quiz_saveFailedBodyNow => 'Your answers are still saved on this device. You can try again now, or go back and try again later.';
+
+  @override
+  String get quiz_retakeConfirmTitle => 'Retake the quiz?';
+
+  @override
+  String get quiz_retakeConfirmBody => 'Your new answers will replace this result. Until you finish, this result stays as it is.';
+
+  @override
+  String get quiz_retakeConfirmKeep => 'Keep this result';
+
+  @override
+  String get quiz_attachmentAbout => 'How you feel about closeness, distance and reassurance with a partner.';
+
+  @override
+  String get quiz_communicationAbout => 'How you say what you need, and how you listen when it matters.';
+
+  @override
+  String get quiz_conflictAbout => 'What you tend to do when the two of you disagree about something.';
+
+  @override
+  String get quiz_loadingLove => 'Understanding how you give and receive love';
+
+  @override
+  String get quiz_loadingLoveSemantics => 'Saving your love language result';
+
+  @override
+  String get quiz_lovingWayWordsExample => 'Hearing \"thank you\", \"I\'m proud of you\" or \"I missed you\".';
+
+  @override
+  String get quiz_lovingWayTimeExample => 'Full attention: a walk, a meal, phones put away.';
+
+  @override
+  String get quiz_lovingWayHelpExample => 'Someone taking a task off your plate without being asked.';
+
+  @override
+  String get quiz_lovingWayTouchExample => 'A hug, holding hands, sitting close.';
+
+  @override
+  String get quiz_lovingWayGiftsExample => 'Something small that says \"I thought of you\", like your favourite snack.';
+
+  @override
+  String get quiz_lovingMomentInlineStressed => 'when stressed';
+
+  @override
+  String get quiz_lovingMomentInlineSad => 'when sad';
+
+  @override
+  String get quiz_lovingMomentInlineCelebrating => 'when celebrating';
+
+  @override
+  String get quiz_lovingMomentInlineEveryday => 'every day';
+
+  @override
+  String quiz_lovingEspeciallyList(String moments) {
+    return 'Especially $moments.';
+  }
+
+  @override
+  String get quiz_loveHelpALot => 'These help a lot right now.';
+
+  @override
+  String get quiz_loveHelpALittle => 'These help a little right now.';
+
+  @override
+  String get quiz_loveSeeFramework => 'See the framework';
+
+  @override
+  String get quiz_loveDataUseLink => 'How your answers are used';
+
+  @override
+  String get quiz_loveRateOne => 'Rate at least one to save';
+
+  @override
+  String quiz_loveRatedCount(int rated, int total) {
+    return '$rated of $total rated';
+  }
+
+  @override
+  String get quiz_attachmentDataUseTitle => 'How your attachment result is used';
+
+  @override
+  String get quiz_attachmentDeepDiveLink => 'A deep dive into attachment styles';
+
+  @override
+  String quiz_shareConfirmBodyMonthly(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'conflict': 'They will see your five tendency scores and summary. They will not see your individual answers or previous results. It will also be part of Your monthly summary, which our AI provider writes for you both. You can stop sharing at any time.',
+        'communication': 'They will see your four tendency scores and summary. They will not see your individual answers or previous results. It will also be part of Your monthly summary, which our AI provider writes for you both. You can stop sharing at any time.',
+        'other': 'They will see your current quiz result and summary. They will not see your individual answers or previous results. You can stop sharing at any time.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quiz_attachmentLeanName_anxiousSecure => 'Secure, leaning anxious';
+
+  @override
+  String get quiz_commYourStyle => 'Your communication style';
+
+  @override
+  String get quiz_conflictYourStyle => 'Your conflict style';
+
+  @override
+  String get quiz_commDataUseLink => 'How your communication result is used';
+
+  @override
+  String get quiz_conflictDataUseLink => 'How your conflict result is used';
+
+  @override
+  String get quiz_attachmentPractice_fearful3Soft => 'A steady, caring relationship and support such as therapy can both help trust grow over time';
+
+  @override
+  String get quiz_attachmentPractice_anxiousAvoidant3Soft => 'Be patient and kind with yourself — patterns like this can ease over time, especially with a partner who responds with care';
+
+  @override
+  String get quiz_attachmentLeanName_secureAvoidant => 'Secure, leaning avoidant';
+
+  @override
+  String get quiz_attachmentLeanName_anxiousAvoidant => 'Anxious, leaning fearful-avoidant';
+
+  @override
+  String get quiz_attachmentLeanName_avoidantAnxious => 'Avoidant, leaning fearful-avoidant';
+
+  @override
+  String get quiz_attachmentLeanName_fearfulSecure => 'Between all four styles';
+
+  @override
+  String get quiz_dataUseStyle1Title => 'Private unless you share it';
+
+  @override
+  String get quiz_dataUseStyle2Title => 'Where it shows up';
+
+  @override
+  String get quiz_dataUseStyle2Body => 'It is on this page and in Know yourself. If you use Healing, it appears in Pattern awareness and helps write your healing portrait and your reflection on the relationship.';
+
+  @override
+  String get quiz_dataUseStyle3Title => 'When AI reads it';
+
+  @override
+  String get quiz_dataUseStyle3Body => 'Healing sends your main style to our AI provider, together with what you wrote there, so it can write your portrait and reflection. If you share the result with your partner, it also goes into Your monthly summary, which our AI provider writes for you both.';
+
+  @override
+  String get quiz_dataUseStyle4Title => 'What it is never used for';
+
+  @override
+  String get quiz_dataUseStyle4Body => 'It is never part of the analysis of your conversations, your chat or your Pulse score.';
+
+  @override
+  String get quiz_dataUseStyle5Title => 'Yours to change or remove';
+
+  @override
+  String get quiz_dataUseStyle5Body => 'You can retake the quiz whenever you like, and the new result replaces this one. Your results are included when you download your data, and they are deleted when you delete your account.';
+
+  @override
+  String get quiz_dataUseLove1Body => 'Only you see your answers unless you choose Share with partner. Then your partner sees your current answers, and you can stop sharing at any time.';
+
+  @override
+  String get quiz_dataUseLove2Body => 'It is on this page, in Know yourself and in the \"Where you\'re starting\" card in your journal\'s Patterns tab.';
+
+  @override
+  String get quiz_dataUseLove3Title => 'Never sent to AI';
+
+  @override
+  String get quiz_dataUseLove3Body => 'Nothing in the app sends your answers to AI. They are never part of Your monthly summary, the analysis of your conversations, your chat or your Pulse score.';
+
+  @override
+  String get quiz_dataUseLove4Body => 'You can change your answers whenever you like. They are included when you download your data, and they are deleted when you delete your account.';
+
+  @override
+  String quiz_dataUseStyle1Body(String quiz) {
+    String _temp0 = intl.Intl.selectLogic(
+      quiz,
+      {
+        'conflict': 'Only you see your conflict result unless you choose Share with partner. Then your partner sees your scores and summary, never your answers or earlier results, and you can stop sharing at any time.',
+        'other': 'Only you see your communication result unless you choose Share with partner. Then your partner sees your scores and summary, never your answers or earlier results, and you can stop sharing at any time.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quiz_dataUseAttachment1Title => 'Only you can see it';
+
+  @override
+  String get quiz_dataUseAttachment1Body => 'Your attachment result is private to you. Your partner never sees it, and there is no way to share it, even by mistake.';
+
+  @override
+  String get quiz_dataUseAttachment2Body => 'It shapes the \"Where you\'re starting\" card in your journal\'s Patterns tab. If you use Healing, it also helps write your healing portrait and your reflection on the relationship.';
+
+  @override
+  String get quiz_dataUseAttachment3Body => 'Only Healing sends your result to our AI provider, together with what you wrote there, so it can write your portrait and reflection for you. Nothing else in the app sends it to AI.';
+
+  @override
+  String get quiz_dataUseAttachment4Body => 'It is never part of your couple\'s shared readout, the analysis of your conversations, your chat or your Pulse score.';
+
+  @override
+  String get quiz_dataUseAttachment5Body => 'You can retake the quiz whenever you like, and the new result replaces the old one. It is included when you download your data, and it is deleted when you delete your account.';
+
+  @override
+  String get quiz_deepDive_snapshot_block1_heading => 'This is a snapshot';
+
+  @override
+  String get quiz_deepDive_snapshot_block1_text => 'Your result is how you answered today, not a fixed label. Attachment is fairly stable, but it shifts with age, with relationships, and with a partner who responds with care, and you might answer differently about a different person. It isn\'t a diagnosis, and no style is bad.';
+
+  @override
+  String get quiz_deepDive_scenariosTop_value => 'These are everyday examples, not predictions. People with any style can have warm, lasting relationships.';
+
+  @override
+  String get quiz_deepDive_controlFaq_faq1_question => 'Can attachment explain a partner\'s controlling behaviour?';
+
+  @override
+  String get quiz_deepDive_controlFaq_faq1_answer => 'No. Research finds only small links between insecure attachment and harming a partner, and most people with an insecure style never do. Attachment can explain why closeness feels hard, but it never excuses controlling, threatening or violent behaviour.';
+
+  @override
+  String get quiz_deepDive_secure_meaning => 'You scored low on both of the things the quiz measures: you don\'t worry much about being rejected or left, and you\'re comfortable depending on someone and letting them depend on you.';
+
+  @override
+  String get quiz_deepDive_secure_block1_heading => 'How it tends to feel';
+
+  @override
+  String get quiz_deepDive_secure_block1_text => 'You feel at ease being close and at ease being apart, and you generally trust that someone who cares about you will be there.';
+
+  @override
+  String get quiz_deepDive_secure_block2_heading => 'What it doesn\'t mean';
+
+  @override
+  String get quiz_deepDive_secure_block2_text => 'Secure doesn\'t mean perfect. Secure people still argue and get hurt; the difference is that they tend to come back to each other afterwards.';
+
+  @override
+  String get quiz_deepDive_secure_block3_heading => 'Why it helps';
+
+  @override
+  String get quiz_deepDive_secure_block3_text => 'On average, less worry and more comfort with closeness go along with happier relationships, though the effect is modest. Security can also make it easier to offer what calms a partner\'s worry or discomfort, such as warmth, steadiness and room to think.';
+
+  @override
+  String get quiz_deepDive_secure_everyday1 => 'your partner says they need a quiet evening alone. You feel a flicker of disappointment, make plans with a friend, and look forward to seeing them tomorrow.';
+
+  @override
+  String get quiz_deepDive_secure_everyday2 => 'after a disagreement about money, you say \"I got sharp earlier, sorry. Can we try again?\" and you both go back to the problem.';
+
+  @override
+  String get quiz_deepDive_secure_everyday3 => 'your partner is away for a week. You text when you think of them, and you don\'t read anything into a slow reply.';
+
+  @override
+  String get quiz_deepDive_secure_pairing1_heading => 'With a partner who is also secure';
+
+  @override
+  String get quiz_deepDive_secure_pairing1_text => 'Both of you bring the strengths of security, which tends to make hard conversations easier to repair. It isn\'t a guarantee: what matters most is how you treat each other.';
+
+  @override
+  String get quiz_deepDive_secure_pairing1_example => 'one of you forgets an anniversary dinner. The other says they\'re hurt, there\'s an apology and a rebooked dinner, and it\'s over by the weekend.';
+
+  @override
+  String get quiz_deepDive_secure_pairing2_heading => 'With a partner who leans anxious';
+
+  @override
+  String get quiz_deepDive_secure_pairing2_text => 'What calms anxious worry is commitment, warmth, and not hitting back in a disagreement, and you may be well placed to offer that. You can\'t fix someone\'s worry for them, but clear, specific reassurance tends to help.';
+
+  @override
+  String get quiz_deepDive_secure_pairing2_example => 'after a quiet day, they ask \"Are we OK?\" You answer warmly and specifically, \"Yes, I was just tired, and I loved our walk,\" and the worry eases.';
+
+  @override
+  String get quiz_deepDive_secure_pairing3_heading => 'With a partner who leans avoidant';
+
+  @override
+  String get quiz_deepDive_secure_pairing3_text => 'What calms avoidant discomfort is different: gentle requests that respect independence, room to think, and practical support rather than a lot of talk about feelings.';
+
+  @override
+  String get quiz_deepDive_secure_pairing3_example => 'you raise a problem gently, starting with what\'s going well, and give them time to think. They come back the next day ready to talk.';
+
+  @override
+  String get quiz_deepDive_secure_pairing4_heading => 'With a partner who leans fearful-avoidant';
+
+  @override
+  String get quiz_deepDive_secure_pairing4_text => 'Little research looks at this pairing, so this is a likely pattern rather than a finding: someone who wants closeness and is wary of it may pull back just as things get close. Steady, patient care over time is what helps people revise what they expect from closeness.';
+
+  @override
+  String get quiz_deepDive_secure_faq1_question => 'Does secure mean I\'m doing everything right?';
+
+  @override
+  String get quiz_deepDive_secure_faq1_answer => 'No. It means you tend to feel at ease with closeness and with time apart. Secure people still have hard days, argue and get hurt.';
+
+  @override
+  String get quiz_deepDive_secure_faq2_question => 'Can I stop being secure?';
+
+  @override
+  String get quiz_deepDive_secure_faq2_answer => 'Attachment is fairly stable but not fixed, so your answers can shift, for example during a stressful time or in a relationship that feels uncertain. That\'s normal, and it can shift back.';
+
+  @override
+  String get quiz_deepDive_secure_faq3_question => 'Can being secure help my partner feel more secure?';
+
+  @override
+  String get quiz_deepDive_secure_faq3_answer => 'It can help. When a partner handles insecure moments with care, people can slowly revise what they expect from closeness. But no one can fix another person\'s worry or distance for them; it changes over time, from both sides.';
+
+  @override
+  String get quiz_deepDive_anxious_meaning => 'You scored higher on worry about closeness and lower on discomfort with it: you want a lot of closeness, and you can worry about being rejected or left.';
+
+  @override
+  String get quiz_deepDive_anxious_block1_text => 'You\'re quick to notice signs of distance, and you may worry that your partner doesn\'t love you as much as you love them. You can feel emotional highs and lows, and sometimes jealousy.';
+
+  @override
+  String get quiz_deepDive_anxious_block2_heading => 'What helps';
+
+  @override
+  String get quiz_deepDive_anxious_block2_text => 'Clear, warm reassurance tends to help a great deal, and so does a partner\'s visible commitment and not hitting back in a disagreement.';
+
+  @override
+  String get quiz_deepDive_anxious_block3_heading => 'It can ease';
+
+  @override
+  String get quiz_deepDive_anxious_block3_text => 'Worry about closeness tends to be highest in young adulthood and to ease with age, and being in a steady relationship goes along with less worry at every stage of life.';
+
+  @override
+  String get quiz_deepDive_anxious_everyday1 => 'your partner replies \"ok\" instead of their usual message, and you spend the evening wondering whether they are upset with you.';
+
+  @override
+  String get quiz_deepDive_anxious_everyday2 => 'you notice you check whether they\'ve seen your message, and you feel calmer the moment they reply warmly.';
+
+  @override
+  String get quiz_deepDive_anxious_everyday3 => 'when they make plans with friends, part of you worries it means they\'d rather be elsewhere, even though they invited you.';
+
+  @override
+  String get quiz_deepDive_anxious_pairing1_heading => 'With a secure partner';
+
+  @override
+  String get quiz_deepDive_anxious_pairing1_text => 'Steady warmth and commitment from a partner tend to calm anxious worry.';
+
+  @override
+  String get quiz_deepDive_anxious_pairing1_example => 'after a quiet day, you ask \"Are we OK?\" They answer warmly and specifically, and the worry eases.';
+
+  @override
+  String get quiz_deepDive_anxious_pairing2_text => 'This pairing is common, and research has found it can last a long time even when both partners are unhappy in it. It often comes with a cycle: one reaches for closeness, the other pulls back, and each reaction makes the other stronger. It is a pattern you can work on together, not a sign the relationship is doomed.';
+
+  @override
+  String get quiz_deepDive_anxious_pairing2_example => 'you text more when they go quiet. They feel crowded and go quieter still.';
+
+  @override
+  String get quiz_deepDive_anxious_pairing3_heading => 'With a partner who also leans anxious';
+
+  @override
+  String get quiz_deepDive_anxious_pairing3_text => 'Little research has looked at this pairing, so this is a likely pattern rather than a finding: you both need a lot of reassurance, so good days can feel very close, and a small slight can spark worry on both sides at once.';
+
+  @override
+  String get quiz_deepDive_anxious_pairing4_text => 'Little research looks at this pairing either, so this is a likely pattern rather than a finding: your wish for closeness can meet someone who wants it too but pulls back when it arrives, which can feel confusing on both sides.';
+
+  @override
+  String get quiz_deepDive_anxious_faq1_question => 'Is it needy to want reassurance?';
+
+  @override
+  String get quiz_deepDive_anxious_faq1_answer => 'No. Wanting closeness and reassurance is part of how attachment works, and research finds that a partner\'s warmth and commitment really do calm anxious worry.';
+
+  @override
+  String get quiz_deepDive_anxious_faq2_question => 'Why do small things affect me so much?';
+
+  @override
+  String get quiz_deepDive_anxious_faq2_answer => 'Being quick to notice signs of distance is a core part of the anxious pattern, so small signals can carry a lot of weight.';
+
+  @override
+  String get quiz_deepDive_anxious_faq3_question => 'Will I always feel this way?';
+
+  @override
+  String get quiz_deepDive_anxious_faq3_answer => 'Not necessarily. Worry about closeness tends to ease with age and in steady relationships, and couples therapy helps many people.';
+
+  @override
+  String get quiz_deepDive_avoidant_meaning => 'You scored higher on discomfort with closeness and lower on worry: you value your independence, and depending on someone, or being depended on, can feel uncomfortable.';
+
+  @override
+  String get quiz_deepDive_avoidant_block1_text => 'You rely mostly on yourself, and under pressure you may want to pull back. Practical help often feels more comforting than talking about feelings.';
+
+  @override
+  String get quiz_deepDive_avoidant_block2_text => 'Requests that feel gentle and respect your independence tend to land better than pressure, and so does time to think before a hard conversation.';
+
+  @override
+  String get quiz_deepDive_avoidant_block3_heading => 'It can change';
+
+  @override
+  String get quiz_deepDive_avoidant_block3_text => 'Discomfort with closeness tends to ease slowly with age, and being in a relationship goes along with more comfort with closeness at every stage of life.';
+
+  @override
+  String get quiz_deepDive_avoidant_everyday1 => 'your partner wants to talk about \"where this is going\", and you suddenly feel the urge to change the subject or get busy.';
+
+  @override
+  String get quiz_deepDive_avoidant_everyday2 => 'you\'re having a hard week at work but keep it to yourself, because asking for support feels like a burden.';
+
+  @override
+  String get quiz_deepDive_avoidant_everyday3 => 'you feel closer when your partner helps with something practical than when they ask how you\'re feeling.';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing1_text => 'A partner who raises things gently and gives you room to think tends to make hard conversations easier.';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing1_example => 'they raise a problem gently, starting with what\'s going well, and give you time. You come back the next day ready to talk.';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing2_text => 'This pairing is common and can last a long time, but it often comes with a cycle: one reaches for closeness, the other pulls back, and each reaction makes the other stronger. It is a pattern you can work on together, not a sign the relationship is doomed.';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing2_example => 'they text more when you go quiet. You feel crowded and go quieter still.';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing3_heading => 'With a partner who also leans avoidant';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing3_text => 'Little research has looked at this pairing, so this is a likely pattern rather than a finding: life can run smoothly with lots of independence, but hard feelings may rarely get said, and you can drift apart.';
+
+  @override
+  String get quiz_deepDive_avoidant_pairing4_text => 'Little research looks at this pairing either, so this is a likely pattern rather than a finding: you may both step back when things get close, and hard feelings can go unsaid.';
+
+  @override
+  String get quiz_deepDive_avoidant_faq1_question => 'Does avoidant mean I don\'t care?';
+
+  @override
+  String get quiz_deepDive_avoidant_faq1_answer => 'No. It describes discomfort with depending on someone, not a lack of feeling. Many people with an avoidant pattern care deeply and show it in practical ways.';
+
+  @override
+  String get quiz_deepDive_avoidant_faq2_question => 'Why do I want space when things get serious?';
+
+  @override
+  String get quiz_deepDive_avoidant_faq2_answer => 'Pulling back under pressure is a core part of the avoidant pattern, and requests that feel like pressure tend to make it stronger. For example: you might say \"I need a little time, and I\'ll come back to this,\" so the pause doesn\'t feel like a door closing.';
+
+  @override
+  String get quiz_deepDive_avoidant_faq3_question => 'Can I become more comfortable with closeness?';
+
+  @override
+  String get quiz_deepDive_avoidant_faq3_answer => 'Yes, slowly. Comfort with closeness tends to grow with age and in steady relationships, and couples therapy helps many couples.';
+
+  @override
+  String get quiz_deepDive_fearful_meaning => 'You scored higher on both things the quiz measures: you want closeness and worry about it, and you\'re also uncomfortable depending on someone.';
+
+  @override
+  String get quiz_deepDive_fearful_block1_text => 'You want closeness and are wary of it at the same time, so you may feel torn: drawn in, then pulling away just as things get close.';
+
+  @override
+  String get quiz_deepDive_fearful_block2_heading => 'Where it can come from';
+
+  @override
+  String get quiz_deepDive_fearful_block2_text => 'This pattern is more common in people who had frightening or unpredictable experiences, but having it doesn\'t mean something bad happened to you, and many people with hard pasts are secure.';
+
+  @override
+  String get quiz_deepDive_fearful_block3_text => 'When a partner handles insecure moments with care, people can slowly revise what they expect from closeness, and couples therapy helps many people.';
+
+  @override
+  String get quiz_deepDive_fearful_everyday1 => 'a great weekend together leaves you feeling exposed, and on Monday you find yourself pulling away without quite knowing why.';
+
+  @override
+  String get quiz_deepDive_fearful_everyday2 => 'you want your partner to reassure you, but when they do, part of you doesn\'t trust it.';
+
+  @override
+  String get quiz_deepDive_fearful_everyday3 => 'you start writing an honest message about how you feel, then delete it in case it pushes them away.';
+
+  @override
+  String get quiz_deepDive_fearful_pairing1_text => 'Steady, patient care over time is what helps people revise what they expect from closeness.';
+
+  @override
+  String get quiz_deepDive_fearful_pairing2_text => 'Little research looks at this pairing, so this is a likely pattern rather than a finding: their wish for closeness can meet your wariness, which can feel confusing on both sides.';
+
+  @override
+  String get quiz_deepDive_fearful_pairing4_heading => 'With a partner who also leans fearful-avoidant';
+
+  @override
+  String get quiz_deepDive_fearful_pairing4_text => 'Again a likely pattern rather than a finding: you may both want closeness and both pull back from it, which can feel confusing on both sides.';
+
+  @override
+  String get quiz_deepDive_fearful_faq1_question => 'Does this mean something bad happened to me?';
+
+  @override
+  String get quiz_deepDive_fearful_faq1_answer => 'No. This pattern is more common after frightening or unpredictable experiences, but it doesn\'t prove anything happened, and many people with hard pasts are secure.';
+
+  @override
+  String get quiz_deepDive_fearful_faq2_question => 'Is fearful-avoidant the same as \"disorganised\"?';
+
+  @override
+  String get quiz_deepDive_fearful_faq2_answer => 'They are related, but not the same. \"Disorganised\" describes how some young children behave when a parent leaves and comes back, as watched in a research setting. Fearful-avoidant describes how an adult answers questions about closeness.';
+
+  @override
+  String get quiz_deepDive_fearful_faq3_question => 'Can it change?';
+
+  @override
+  String get quiz_deepDive_fearful_faq3_answer => 'Yes. A steady, caring relationship and support such as therapy can both help trust grow over time.';
+
+  @override
+  String get quiz_deepDive_lean_anxiousSecure_meaning => 'You scored near the middle on worry about closeness and low on discomfort with it.';
+
+  @override
+  String get quiz_deepDive_lean_anxiousSecure_lean => 'You\'re closest to secure, with a little more worry about closeness than most secure people. You may notice distance more quickly, and reassurance helps you settle back into your steady self.';
+
+  @override
+  String get quiz_deepDive_lean_anxiousSecure_faq1_question => 'What does \"leaning anxious\" add?';
+
+  @override
+  String get quiz_deepDive_lean_anxiousSecure_faq1_answer => 'You\'re mostly at ease with closeness, but in uncertain moments worry can rise, and warm reassurance tends to help.';
+
+  @override
+  String get quiz_deepDive_lean_secureAvoidant_meaning => 'You scored low on worry about closeness and near the middle on discomfort with it.';
+
+  @override
+  String get quiz_deepDive_lean_secureAvoidant_lean => 'You\'re closest to secure, with a little more need for space than most secure people. You can be close when you choose to, and time to yourself helps you feel like yourself.';
+
+  @override
+  String get quiz_deepDive_lean_secureAvoidant_faq1_question => 'What does \"leaning avoidant\" add?';
+
+  @override
+  String get quiz_deepDive_lean_secureAvoidant_faq1_answer => 'You\'re mostly at ease with closeness, but you guard your independence, and gentle requests that respect it tend to land better than pressure.';
+
+  @override
+  String get quiz_deepDive_lean_anxiousAvoidant_meaning => 'You scored high on worry about closeness and near the middle on discomfort with it.';
+
+  @override
+  String get quiz_deepDive_lean_anxiousAvoidant_lean => 'You\'re closest to anxious, and you also have some discomfort with closeness: part of you reaches for closeness, and part of you is wary of it.';
+
+  @override
+  String get quiz_deepDive_lean_anxiousAvoidant_faq1_question => 'What does \"leaning fearful-avoidant\" add?';
+
+  @override
+  String get quiz_deepDive_lean_anxiousAvoidant_faq1_answer => 'Alongside worry about closeness, you may sometimes pull back from it. Noticing that push and pull is a useful first step.';
+
+  @override
+  String get quiz_deepDive_lean_avoidantAnxious_meaning => 'You scored near the middle on worry about closeness and high on discomfort with it.';
+
+  @override
+  String get quiz_deepDive_lean_avoidantAnxious_lean => 'You\'re closest to avoidant, and you also have some worry about closeness: you value your independence, and when something threatens a bond you care about, worry can rise quickly.';
+
+  @override
+  String get quiz_deepDive_lean_avoidantAnxious_faq1_answer => 'Alongside needing space, you may sometimes worry about losing closeness. Both can be true at once.';
+
+  @override
+  String get quiz_deepDive_between_block1_heading => 'What your result means';
+
+  @override
+  String get quiz_deepDive_between_block1_text => 'You scored near the middle on both things the quiz measures, so no single style stands out. Researchers find most people sit somewhere between the four corners rather than in one of them.';
+
+  @override
+  String get quiz_deepDive_between_block2_text => 'You may feel at ease with closeness some of the time, and a little worried or a little guarded at other times, depending on the person and the moment.';
+
+  @override
+  String get quiz_deepDive_between_block3_heading => 'It can move';
+
+  @override
+  String get quiz_deepDive_between_block3_text => 'Attachment shifts with age, with relationships, and with a partner who responds with care, so your answers may lean one way or another over time.';
+
+  @override
+  String get quiz_deepDive_between_everydayIntro => 'Which of these feels most like you? You may recognise a little of several.';
+
+  @override
+  String get quiz_deepDive_between_pairing1_heading => 'The pursue-and-withdraw cycle';
+
+  @override
+  String get quiz_deepDive_between_pairing1_text => 'In any pairing, one of the most studied conflict patterns is when one partner presses for change while the other goes quiet. Either partner can take either role, depending on whose concern is on the table.';
+
+  @override
+  String get quiz_deepDive_between_faq1_question => 'Why don\'t I have a clear style?';
+
+  @override
+  String get quiz_deepDive_between_faq1_answer => 'Because attachment is measured on two sliding scales, and you sit near the middle of both. That\'s common and isn\'t a problem.';
+
+  @override
+  String get quiz_deepDive_between_faq2_question => 'Should I retake the quiz?';
+
+  @override
+  String get quiz_deepDive_between_faq2_answer => 'You can retake it whenever you like. Your answers may shift with time and with different relationships, and the new result replaces the old one.';
+
+  @override
+  String get quiz_deepDive_yourLeanHeading => 'Your lean';
+
+  @override
+  String get quiz_deepDiveForExample => 'For example: ';
+
+  @override
+  String get quiz_deepDiveEverydayHeading => 'In everyday moments';
+
+  @override
+  String get quiz_deepDiveUnsafeLine => 'If you feel unsafe,';
+
+  @override
+  String get quiz_deepDiveHelpIsHere => 'help is here';
+
+  @override
+  String get quiz_deepDiveTitle => 'A deep dive into your result';
+
+  @override
+  String get quiz_deepDiveTabDeepDive => 'Deep dive';
+
+  @override
+  String get quiz_deepDiveTabScenarios => 'Scenarios';
+
+  @override
+  String get quiz_stronglyDisagreeOneLine => 'Strongly disagree';
+
+  @override
+  String get quiz_stronglyAgreeOneLine => 'Strongly agree';
 }

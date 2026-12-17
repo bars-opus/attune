@@ -1,5 +1,10 @@
 // lib/features/quiz/providers/quiz_providers.dart
 
+import 'dart:ui' show Locale;
+
+import 'package:attune/core/providers/locale_provider.dart' show currentLocaleProvider;
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart'
     show currentUserProvider;
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
@@ -317,6 +322,17 @@ class QuizCompletionStatus {
   });
 }
 
+/// The words for the quiz status lines, in the app's language (the provider
+/// has no BuildContext). A locale the app has no words for falls back to
+/// English; it never hides the person's completed quizzes.
+AppLocalizations quizStatusLocalizations(Locale locale) {
+  try {
+    return lookupAppLocalizations(locale);
+  } catch (_) {
+    return lookupAppLocalizations(const Locale('en'));
+  }
+}
+
 // Get all quizzes status for the current user
 final userQuizzesStatusProvider = FutureProvider<
   Map<String, QuizCompletionStatus>
@@ -327,6 +343,7 @@ final userQuizzesStatusProvider = FutureProvider<
   final supabase = ref.read(supabaseClientProvider);
   final userId = supabase.auth.currentUser?.id;
   if (userId == null) return {};
+  final loc = quizStatusLocalizations(ref.watch(currentLocaleProvider));
 
   final profileRes =
       await supabase
@@ -337,7 +354,7 @@ final userQuizzesStatusProvider = FutureProvider<
           .eq('user_id', userId)
           .maybeSingle();
 
-  return quizStatusesFrom(profileRes);
+  return quizStatusesFrom(profileRes, loc);
 });
 
 /// The nine result types the attachment quiz gives (attachment_scoring_service).
@@ -356,7 +373,11 @@ const _attachmentTypes = {
 /// Each quiz's status from the psych_profiles row. A quiz is done only when
 /// its result is really there, so a tap opens a full result or the quiz's
 /// start, never an empty result (owner 2026-12-17).
-Map<String, QuizCompletionStatus> quizStatusesFrom(Map<String, dynamic>? row) {
+Map<String, QuizCompletionStatus> quizStatusesFrom(
+  Map<String, dynamic>? row, [
+  AppLocalizations? words,
+]) {
+  final loc = words ?? quizStatusLocalizations(const Locale('en'));
   final completedQuizzes = row?['completed_quizzes'] as List? ?? [];
   final result = <String, QuizCompletionStatus>{};
 
@@ -381,7 +402,7 @@ Map<String, QuizCompletionStatus> quizStatusesFrom(Map<String, dynamic>? row) {
     );
     result['attachment'] = QuizCompletionStatus(
       completed: true,
-      displayName: attachmentResult.displayName,
+      displayName: attachmentDisplayName(loc, attachmentResult.resultType),
       result: attachmentResult,
     );
   } else {
@@ -400,7 +421,7 @@ Map<String, QuizCompletionStatus> quizStatusesFrom(Map<String, dynamic>? row) {
         completedQuizzes.contains('love_language') &&
         loveLanguageData != null &&
         loveLanguageData.ratings.isNotEmpty,
-    displayName: loveLanguageData?.summary,
+    displayName: loveLanguageData?.summaryFor(loc),
     loveLanguageResult: loveLanguageData,
   );
 
@@ -422,7 +443,7 @@ Map<String, QuizCompletionStatus> quizStatusesFrom(Map<String, dynamic>? row) {
                 communicationData.aggressive +
                 communicationData.passiveAggressive >
             0,
-    displayName: communicationData?.getPrimaryDisplay(),
+    displayName: communicationData?.getPrimaryDisplay(loc),
     communicationStyleResult: communicationData,
   );
   final conflictData =
@@ -446,8 +467,8 @@ Map<String, QuizCompletionStatus> quizStatusesFrom(Map<String, dynamic>? row) {
         conflictData == null
             ? null
             : conflictData.isTied || conflictData.isMixed
-            ? conflictData.getMixedDisplay()
-            : conflictData.getPrimaryDisplay(),
+            ? conflictData.getMixedDisplay(loc)
+            : conflictData.getPrimaryDisplay(loc),
     conflictStyleResult: conflictData,
   );
 

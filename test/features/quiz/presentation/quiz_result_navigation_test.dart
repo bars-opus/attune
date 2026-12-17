@@ -3,6 +3,8 @@
 // loading step, the result) and lands wherever the person came from: the
 // journal, the relationship space, or Me (the first route, as today).
 // Retake leaves the quiz flow and starts it again on top of the opener.
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
@@ -13,6 +15,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 final _result = AttachmentResult(
   anxietyScore: 20,
@@ -132,7 +136,7 @@ GoRouter _router() => GoRouter(
 );
 
 Future<GoRouter> _pump(WidgetTester t) async {
-  t.view.physicalSize = const Size(1170, 4000);
+  t.view.physicalSize = const Size(1170, 6000);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
   SharedPreferences.setMockInitialValues({});
@@ -145,7 +149,9 @@ Future<GoRouter> _pump(WidgetTester t) async {
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp.router(routerConfig: router),
+        builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router),
       ),
     ),
   );
@@ -174,7 +180,7 @@ Future<void> _finishQuiz(WidgetTester t) async {
 Future<void> _revealed(WidgetTester t) async {
   await t.pump(const Duration(seconds: 3));
   await t.pumpAndSettle();
-  expect(find.text('Steady.'), findsOneWidget);
+  expect(find.text(attachmentPoeticDescription(_en, 'secure')), findsOneWidget);
 }
 
 void main() {

@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/communication_style_quiz_screen.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:convert';
@@ -75,17 +76,15 @@ class _CommunicationStyleQuizScreenState
       barrierDismissible: false,
       builder:
           (context) => AlertDialog(
-            title: const Text('Continue where you left off?'),
-            content: const Text(
-              'You have a communication style quiz in progress.',
-            ),
+            title: Text(AppLocalizations.of(context)!.quiz_resumeTitle),
+            content: Text(AppLocalizations.of(context)!.quiz_resumeCommunication),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                   _startFresh();
                 },
-                child: const Text('Start over'),
+                child: Text(AppLocalizations.of(context)!.quiz_startOver),
               ),
               TextButton(
                 onPressed: () {
@@ -95,7 +94,7 @@ class _CommunicationStyleQuizScreenState
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.primary,
                 ),
-                child: const Text('Continue'),
+                child: Text(AppLocalizations.of(context)!.commonContinue),
               ),
             ],
           ),
@@ -161,12 +160,13 @@ class _CommunicationStyleQuizScreenState
       return;
     }
 
+    final loc = AppLocalizations.of(context)!;
     final exit = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Exit quiz?',
-      message: 'Your progress will be saved. You can continue later.',
-      confirmText: 'Exit',
+      title: loc.quiz_exitTitle,
+      message: loc.quiz_exitBody,
+      confirmText: loc.quiz_exitConfirm,
     );
     if (!exit || !mounted) return;
     _saveProgress();
@@ -177,8 +177,8 @@ class _CommunicationStyleQuizScreenState
     final totalQuestions = _questions.length;
     if (_answers.length != totalQuestions) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please answer all questions before submitting.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.quiz_answerAll),
         ),
       );
       return;
@@ -189,8 +189,8 @@ class _CommunicationStyleQuizScreenState
       final value = _answers[i];
       if (value == null || value < 1 || value > 7) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Invalid answer detected. Please retry.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quiz_invalidAnswer),
           ),
         );
         return;
@@ -221,10 +221,9 @@ class _CommunicationStyleQuizScreenState
 
   @override
   Widget build(BuildContext context) => QuizDeckBody(
-    title: 'Communication style',
+    title: AppLocalizations.of(context)!.quiz_communicationStyleTitle,
     quizType: 'communication',
-    about:
-        'How you say what you need, and how you listen when it matters.',
+    about: AppLocalizations.of(context)!.quiz_communicationAbout,
     icon: Icons.forum_outlined,
     questions: _questions,
     index: _index,

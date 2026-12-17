@@ -21,8 +21,8 @@ class QuizDeckQuestion extends StatelessWidget {
     required this.onNext,
     this.description,
     this.points = 5,
-    this.lowLabel = 'No, not really',
-    this.highLabel = 'Yes, definitely',
+    this.lowLabel,
+    this.highLabel,
     this.heroPrefix = 'quiz',
     this.iconHeroTag,
   });
@@ -51,8 +51,10 @@ class QuizDeckQuestion extends StatelessWidget {
   final VoidCallback? onBack;
   final VoidCallback onNext;
   final int points;
-  final String lowLabel;
-  final String highLabel;
+  /// The ends of the scale; the app's own "No, not really" and "Yes,
+  /// definitely" when null.
+  final String? lowLabel;
+  final String? highLabel;
 
   /// One Hero tag per question, so advancing does not try to fly the
   /// previous question's card into the next one's.
@@ -60,6 +62,7 @@ class QuizDeckQuestion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final isLastQuestion = questionIndex == totalQuestions - 1;
     final colorScheme = Theme.of(context).colorScheme;
     final hasAnswered = value != null;
@@ -96,7 +99,7 @@ class QuizDeckQuestion extends StatelessWidget {
               AppButton(
                 animateButton: false,
                 textColor: colorScheme.surface,
-                label: isLastQuestion ? 'Finish quiz' : 'Next',
+                label: isLastQuestion ? loc.onboarding_quizFinish : loc.core_next,
                 // Gated: you cannot advance past a question you never
                 // answered, so the answers stored are real.
                 onPressed: hasAnswered ? onNext : null,
@@ -108,7 +111,7 @@ class QuizDeckQuestion extends StatelessWidget {
                 Gap(Spacing.sm.h),
                 AppTextButton(
                   alignment: Alignment.center,
-                  text: 'Back',
+                  text: loc.quiz_back,
                   fontSize: 12,
                   onPressed: onBack,
                 ),

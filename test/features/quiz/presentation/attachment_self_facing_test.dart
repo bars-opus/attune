@@ -1,6 +1,7 @@
 // Spec 5 (research 06 §3 F9 (3)): the attachment result is about you. It
 // carries the instrument caveat, it is never shared, and a partner cannot
 // open one.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/profile/widgets/know_yourself_section.dart';
@@ -17,6 +18,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 const _caveat =
     "Written for a general population; if you're autistic or ADHD some "
@@ -40,7 +43,9 @@ Widget _appRouter(GoRouter router, List<Override> overrides) =>
       overrides: overrides,
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp.router(routerConfig: router),
+        builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router),
       ),
     );
 
@@ -48,7 +53,9 @@ Widget _app(Widget home, List<Override> overrides) => ProviderScope(
   overrides: overrides,
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: home),
   ),
 );
 
@@ -131,7 +138,7 @@ void main() {
     // carries the caveat (tested above).
     expect(opened, [(name: 'attachmentQuizResult', extra: _result)]);
     expect(find.byType(BottomSheet), findsNothing);
-    expect(AttachmentResult.caveat, _caveat);
+    expect(_en.quiz_attachmentCaveat, _caveat);
   });
 
   testWidgets('the Quizzes sheet centres its Know yourself title (owner 2026-12-17)', (t) async {

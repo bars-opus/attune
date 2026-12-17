@@ -3,6 +3,7 @@
 // quizzes (What feels loving, attachment), never the clinical-gated two,
 // and shows a finished one as a first private insight, in self-facing
 // words.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/ui/motion/settle_in.dart';
@@ -81,7 +82,9 @@ Map<String, QuizCompletionStatus> _statuses({
       loving || lovingResult != null
           ? QuizCompletionStatus(
             completed: true,
-            displayName: (lovingResult ?? _loving).summary,
+            displayName: (lovingResult ?? _loving).summaryFor(
+              lookupAppLocalizations(const Locale('en')),
+            ),
             loveLanguageResult: lovingResult ?? _loving,
           )
           : QuizCompletionStatus(completed: false),

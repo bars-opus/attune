@@ -1,6 +1,7 @@
 // Owner 2026-12-16: all four quiz results open on "your card". Right after
 // finishing, the card is revealed first and the rest follows; opened again
 // later, everything is there at once.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
@@ -21,6 +22,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 final _attachment = AttachmentResult(
   anxietyScore: 2,
@@ -75,7 +78,9 @@ Widget _app(Widget home) => ProviderScope(
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: home),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: home),
       ),
     );
 
@@ -98,7 +103,7 @@ void main() {
       'what feels loving',
       LoveLanguageResultScreen(result: _loving),
       'Change',
-      LoveLanguageResult.frameworkNote,
+      _en.quiz_frameworkNote,
     ),
   ]) {
     testWidgets('$name: a clear gap between $button and what follows',
@@ -137,7 +142,7 @@ void main() {
     await t.pumpWidget(_app(LoveLanguageResultScreen(result: _loving)));
     await t.pump(const Duration(milliseconds: 900));
     await t.pumpAndSettle();
-    final note = find.text(LoveLanguageResult.frameworkNote);
+    final note = find.text(_en.quiz_frameworkNote);
     expect(note, findsOneWidget);
     expect(t.widget<Text>(note).textAlign, TextAlign.center);
     final y = [

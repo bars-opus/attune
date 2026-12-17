@@ -1,6 +1,7 @@
 // Owner 2026-12-16: the enlarged Read more card is the neutral colour and
 // closes with the circle close button (was a white Done pill). The question
 // and its scenario read larger, on the card and in the enlarged view.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
@@ -18,7 +19,9 @@ Future<void> _pump(WidgetTester t) async {
     ScreenUtilInit(
       designSize: const Size(390, 844),
       builder:
-          (_, __) => MaterialApp(
+          (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
             home: Scaffold(
               body: QuizQuestionCard(
                 questionNumber: 1,

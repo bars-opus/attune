@@ -2,6 +2,7 @@
 // LateInitializationError: the progress store was read in the first frame
 // while it was still being fetched. It comes from the app's preferences
 // now, there from the start.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:convert';
 
 import 'package:attune/core/providers/shared_prefs_provider.dart';
@@ -21,7 +22,9 @@ Future<void> _open(WidgetTester t, Map<String, Object> stored) async {
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => const MaterialApp(
+            (_, __) => const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
               home: AttachmentQuizScreen(quizType: 'attachment'),
             ),
       ),

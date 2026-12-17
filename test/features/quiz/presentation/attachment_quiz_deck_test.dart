@@ -1,6 +1,7 @@
 // Owner 2026-12-16: Know yourself's attachment quiz is one question per card
 // (Ask 2's deck), each with a Read more story so people understand the
 // statement. The 1-7 agree scale and the scoring stay as they were.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:convert';
 
 import 'package:attune/core/providers/shared_prefs_provider.dart';
@@ -13,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 Future<void> _open(WidgetTester t, [Map<String, Object> stored = const {}]) async {
   // A phone, as the deck is laid out for (the test default is 800x600).
@@ -27,7 +30,9 @@ Future<void> _open(WidgetTester t, [Map<String, Object> stored = const {}]) asyn
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => const MaterialApp(
+            (_, __) => const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
               home: AttachmentQuizScreen(quizType: 'attachment'),
             ),
       ),
@@ -55,8 +60,8 @@ void main() {
   ) async {
     await _open(t);
     expect(_at(1, 25), findsOneWidget);
-    expect(find.text(questions[0].text), findsOneWidget);
-    expect(find.text(questions[1].text), findsNothing);
+    expect(find.text(questions[0].textFor(_en)), findsOneWidget);
+    expect(find.text(questions[1].textFor(_en)), findsNothing);
     expect(find.text('Read more'), findsOneWidget);
     expect(find.textContaining('Strongly disagree'), findsOneWidget);
     expect(
@@ -76,7 +81,7 @@ void main() {
     await t.tap(find.text('Next'));
     await t.pumpAndSettle();
     expect(_at(2, 25), findsOneWidget);
-    expect(find.text(questions[1].text), findsOneWidget);
+    expect(find.text(questions[1].textFor(_en)), findsOneWidget);
 
     await t.tap(find.text('Back'));
     await t.pumpAndSettle();
@@ -105,10 +110,10 @@ void main() {
       caseSensitive: false,
     );
     for (final q in questions) {
-      final d = q.description;
-      expect(d, isNotNull, reason: q.text);
-      expect(d!.trim().split(RegExp(r'\s+')).length, greaterThan(15), reason: q.text);
-      expect(banned.hasMatch(d), isFalse, reason: '${q.text}: $d');
+      final d = q.descriptionFor?.call(_en);
+      expect(d, isNotNull, reason: q.textFor(_en));
+      expect(d!.trim().split(RegExp(r'\s+')).length, greaterThan(15), reason: q.textFor(_en));
+      expect(banned.hasMatch(d), isFalse, reason: '${q.textFor(_en)}: $d');
     }
   });
 
@@ -124,7 +129,9 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
-              (_, __) => MaterialApp(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
                 builder:
                     (context, child) => MediaQuery(
                       data: MediaQuery.of(

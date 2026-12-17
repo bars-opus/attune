@@ -1,6 +1,7 @@
 // The shared deck card (owner 2026-12-16): moved from Ask 2's quiz step,
 // whose card Know yourself's quizzes now use. Driven here with the
 // attachment quiz's statements and Read more stories.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/data/attachment_questions.dart';
 import 'package:attune/features/quiz/domain/models/question_data.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_deck_question.dart';
@@ -12,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 /// Pumps the quiz step with a given answer list and reports whether Next is
 /// tappable and whether the taps landed.
@@ -25,7 +28,9 @@ Future<({bool nextEnabled, List<int> changes})> _pumpStep(
 
   await tester.pumpWidget(
     ProviderScope(
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
@@ -88,7 +93,9 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -127,7 +134,9 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -175,7 +184,9 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -223,7 +234,9 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
             home: ScreenUtilInit(
               designSize: const Size(390, 844),
               builder:
@@ -352,7 +365,9 @@ class _AdvancingDeckHarnessState extends State<_AdvancingDeckHarness> {
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
@@ -406,8 +421,8 @@ class _Step extends StatelessWidget {
       icon: Icons.all_inclusive,
       questionIndex: questionIndex,
       totalQuestions: _questions.length,
-      prompt: q.text,
-      description: q.description,
+      prompt: q.textFor(_en),
+      description: q.descriptionFor?.call(_en),
       value: answers[questionIndex],
       onChanged: onChanged,
       onBack: onBack,

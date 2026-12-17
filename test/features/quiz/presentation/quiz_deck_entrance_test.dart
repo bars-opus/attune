@@ -1,6 +1,7 @@
 // Owner 2026-12-16: when a quiz opens, the cards rise from the bottom one
 // after another (the back card first, the question card last), the reverse
 // of the drop on Next. No shake. Reduce motion: the stack is simply there.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/animations/shake_transition.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
@@ -33,7 +34,9 @@ Future<void> _open(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => const MaterialApp(
+            (_, __) => const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        
               home: AttachmentQuizScreen(quizType: 'attachment'),
             ),
       ),

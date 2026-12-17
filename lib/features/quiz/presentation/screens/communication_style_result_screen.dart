@@ -61,9 +61,10 @@ class _CommunicationStyleResultScreenState
 
   @override
   Widget build(BuildContext context) {
-    final primaryDisplay = widget.result.getPrimaryDisplay();
-    final summary = widget.result.getSummary();
-    final description = widget.result.getDescription();
+    final loc = AppLocalizations.of(context)!;
+    final primaryDisplay = widget.result.getPrimaryDisplay(loc);
+    final summary = widget.result.getSummary(loc);
+    final description = widget.result.getDescription(loc);
     final sortedData = widget.result.spectrumData;
 
     return QuizResultPage(
@@ -72,7 +73,7 @@ class _CommunicationStyleResultScreenState
         // Your card (owner 2026-12-16).
         QuizResultReveal(
           icon: Icons.forum_outlined,
-          eyebrow: 'Your communication style',
+          eyebrow: loc.quiz_commYourStyle,
           title: primaryDisplay,
           subtitle: summary,
           reveal: widget.reveal,
@@ -84,7 +85,7 @@ class _CommunicationStyleResultScreenState
           items: [
             for (final item in sortedData)
               QuizSpectrumItem(
-                label: item['label'] as String,
+                label: CommunicationStyleResult.displayNameOf(loc, item['key'] as String),
                 value: item['value'] as int,
                 main: item['key'] == widget.result.primary,
               ),
@@ -103,7 +104,7 @@ class _CommunicationStyleResultScreenState
               children: [
                 // Description
                 Text(
-                  'What this means',
+                  loc.quiz_whatThisMeans,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -124,7 +125,7 @@ class _CommunicationStyleResultScreenState
  iconColor: colorScheme.primary,
  textTheme: textTheme,
  child: Text(
-                          'This reflects how you answered today. Communication can change with context, safety, culture, and relationship dynamics.',
+                          loc.quiz_commLimitation,
                           style: textTheme.bodySmall,
                         ),
 ),
@@ -140,7 +141,7 @@ class _CommunicationStyleResultScreenState
                 SizedBox(
                   width: double.infinity,
                   child: AppButton(
-                    label: 'Retake quiz',
+                    label: loc.quiz_retake,
                     onPressed: () async {
                       if (!await confirmRetake(context)) return;
                       if (!context.mounted) return;
@@ -154,8 +155,8 @@ class _CommunicationStyleResultScreenState
                 // (owner 2026-12-17).
                 Gap(Spacing.lg.h),
                 QuizDataUseLink(
-                  label: 'How your communication result is used',
-                  notes: styleQuizDataUse('communication'),
+                  label: loc.quiz_commDataUseLink,
+                  notes: styleQuizDataUse(loc, 'communication'),
                 ),
               ],
                   );

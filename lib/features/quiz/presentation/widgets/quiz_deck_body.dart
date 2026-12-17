@@ -3,6 +3,7 @@ import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_scope.dart';
 import 'package:attune/features/quiz/domain/models/question_data.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_deck_question.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The tag a quiz's intro icon and its header icon share, so the icon flies
@@ -54,6 +55,7 @@ class QuizDeckBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final question = questions[index];
+    final loc = AppLocalizations.of(context)!;
     return PopScope(
       // Back goes a question back; on the first it asks before leaving.
       canPop: false,
@@ -75,8 +77,8 @@ class QuizDeckBody extends StatelessWidget {
               icon: icon,
               questionIndex: index,
               totalQuestions: questions.length,
-              prompt: question.text,
-              description: question.description,
+              prompt: question.textFor(loc),
+              description: question.descriptionFor?.call(loc),
               value: answers[question.globalIndex],
               onChanged: (v) => onAnswer(question.globalIndex, v),
               onBack: index == 0 ? null : onPrevious,
@@ -84,8 +86,8 @@ class QuizDeckBody extends StatelessWidget {
               // The instruments' own 1-7 agree scale: the prompts are
               // statements, and the scoring reads 1-7.
               points: 7,
-              lowLabel: 'Strongly disagree',
-              highLabel: 'Strongly agree',
+              lowLabel: loc.quiz_stronglyDisagreeOneLine,
+              highLabel: loc.quiz_stronglyAgreeOneLine,
               heroPrefix: heroPrefix,
               iconHeroTag: quizIconHeroTag(quizType),
             ),

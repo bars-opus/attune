@@ -1,6 +1,7 @@
 // Spec 5 (R5-5, A2): "What feels loving to me right now" replaces the love
 // language typology. Five ratings, optional moments, changeable any time; no
 // primary, no "your love language is"; old (v1) results still render.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/domain/models/love_language_result.dart';
 import 'package:attune/features/quiz/presentation/screens/love_language_quiz_screen.dart';
 import 'package:attune/features/quiz/presentation/screens/love_language_result_screen.dart';
@@ -14,10 +15,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+final _en = lookupAppLocalizations(const Locale('en'));
+
 Widget _app(Widget home) => ProviderScope(
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: home),
   ),
 );
 
@@ -59,9 +64,9 @@ void main() {
     });
 
     test('the summary names what helps a lot, never a type', () {
-      expect(_v2.summary, 'A lot: words, help');
+      expect(_v2.summaryFor(_en), 'A lot: words, help');
       final none = LoveLanguageResult(ratings: const {}, moments: const {}, updatedAt: DateTime.utc(2026));
-      expect(none.summary, 'Not set yet');
+      expect(none.summaryFor(_en), 'Not set yet');
     });
   });
 
@@ -159,7 +164,7 @@ void main() {
 
   test('several moments read as one sentence', () {
     expect(
-      lovingMomentsSentence({
+      lovingMomentsSentence(_en, {
         LovingMoment.everyday,
         LovingMoment.stressed,
         LovingMoment.celebrating,
@@ -167,7 +172,7 @@ void main() {
       'Especially when stressed, when celebrating and every day.',
     );
     expect(
-      lovingMomentsSentence({LovingMoment.sad, LovingMoment.stressed}),
+      lovingMomentsSentence(_en, {LovingMoment.sad, LovingMoment.stressed}),
       'Especially when stressed and when sad.',
     );
   });
@@ -183,7 +188,7 @@ void main() {
       onSaved: (_) {},
     )));
     await t.pumpAndSettle();
-    final note = find.text(LoveLanguageResult.frameworkNote);
+    final note = find.text(_en.quiz_frameworkNote);
     expect(t.widget<Text>(note).textAlign, TextAlign.center);
     final above =
         t.getTopLeft(note).dy - t.getBottomLeft(find.byType(InfoRowWidget)).dy;
@@ -205,9 +210,9 @@ void main() {
     )));
     await t.pumpAndSettle();
     for (final way in LovingWay.values) {
-      expect(way.example, isNotEmpty, reason: way.key);
-      final label = t.getBottomLeft(find.text(way.label)).dy;
-      final example = t.getTopLeft(find.text(way.example)).dy;
+      expect(way.exampleFor(_en), isNotEmpty, reason: way.key);
+      final label = t.getBottomLeft(find.text(way.labelFor(_en))).dy;
+      final example = t.getTopLeft(find.text(way.exampleFor(_en))).dy;
       final first = t
           .getTopLeft(find.byKey(ValueKey('loving-${way.key}-notReally')))
           .dy;
@@ -330,7 +335,9 @@ void main() {
     await t.pumpWidget(ProviderScope(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(navigatorKey: nav, home: const Text('Home')),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        navigatorKey: nav, home: const Text('Home')),
       ),
     ));
     nav.currentState!.push(MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Profile'))));

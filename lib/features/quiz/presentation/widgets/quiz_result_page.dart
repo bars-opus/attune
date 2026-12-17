@@ -172,7 +172,10 @@ class QuizSpectrumStrip extends StatelessWidget {
               Expanded(
                 child: Semantics(
                   container: true,
-                  label: '${item.label}, ${item.valueLabel ?? '${item.value}%'}',
+                  label: AppLocalizations.of(context)!.quiz_spectrumItemSemantics(
+                    item.label,
+                    item.valueLabel ?? '${item.value}%',
+                  ),
                   excludeSemantics: true,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

@@ -1,7 +1,9 @@
+import 'dart:ui' show Locale;
 // Owner 2026-12-16: the three Know yourself quizzes in plain wording
 // (docs/superpowers/specs/2026-12-16-quiz-wording-rewrite.md). Only the
 // words change: every item keeps its dimension and scoring direction.
 // Communication and Conflict move to instrument version 2.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/quiz/data/attachment_questions.dart';
@@ -9,6 +11,8 @@ import 'package:attune/features/quiz/data/communication_style_questions.dart';
 import 'package:attune/features/quiz/data/conflict_style_questions.dart';
 import 'package:attune/features/quiz/domain/models/question_data.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _en = lookupAppLocalizations(const Locale('en'));
 
 const _conflict = <int, String>{
   0: 'When we disagree, I try to understand what each of us is really worried about.',
@@ -145,7 +149,7 @@ void _check(
   for (final q in qs) {
     if (wording.containsKey(q.globalIndex)) {
       expect(
-        q.text,
+        q.textFor(_en),
         wording[q.globalIndex],
         reason: 'item ${q.globalIndex + 1}',
       );

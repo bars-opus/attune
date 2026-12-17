@@ -37,28 +37,29 @@ class _LoveLanguageResultScreenState
 
   /// The card's line: the ways that help most, as one phrase
   /// ("Words, time together and help"), never a type.
-  (String, String?) _cardLine() {
-    for (final (rating, note) in const [
-      (LovingRating.aLot, 'These help a lot right now.'),
-      (LovingRating.aLittle, 'These help a little right now.'),
+  (String, String?) _cardLine(AppLocalizations loc) {
+    for (final (rating, note) in [
+      (LovingRating.aLot, loc.quiz_loveHelpALot),
+      (LovingRating.aLittle, loc.quiz_loveHelpALittle),
     ]) {
-      final ways = result.rated(rating).map((w) => w.label).toList();
+      final ways = result.rated(rating);
       if (ways.isEmpty) continue;
-      final phrase = ways.length == 1
-          ? ways.first
-          : '${ways.sublist(0, ways.length - 1).join(', ')} and '
-              '${ways.last.toLowerCase()}';
-      final rest = phrase.substring(1).toLowerCase();
-      return ('${phrase[0]}$rest', note);
+      // The first way as its own name, the rest inside the phrase.
+      final phrase = lovingJoin(loc, [
+        ways.first.labelFor(loc),
+        for (final w in ways.skip(1)) w.inlineLabelFor(loc),
+      ]);
+      return (phrase, note);
     }
-    return ('Not set yet', null);
+    return (loc.quiz_lovingSummaryNone, null);
   }
 
   @override
   Widget build(BuildContext context) {
     final isInCouplesMode =
         ref.watch(userRelationshipModeProvider).valueOrNull == 'couples';
-    final (title, subtitle) = _cardLine();
+    final loc = AppLocalizations.of(context)!;
+    final (title, subtitle) = _cardLine(loc);
 
     return QuizResultPage(
       // Back to wherever it was opened from (final review M-3).
@@ -67,7 +68,7 @@ class _LoveLanguageResultScreenState
         // Your card (owner 2026-12-16).
         QuizResultReveal(
           icon: Icons.volunteer_activism_outlined,
-          eyebrow: 'What feels loving to me right now',
+          eyebrow: loc.quiz_loveResultTitle,
           title: title,
           subtitle: subtitle,
           reveal: widget.reveal,
@@ -85,7 +86,7 @@ class _LoveLanguageResultScreenState
             items: [
               for (final way in LovingWay.values)
                 QuizSpectrumItem(
-                  label: way.label,
+                  label: way.labelFor(loc),
                   value: switch (result.ratings[way]) {
                     LovingRating.aLot => 100,
                     LovingRating.aLittle => 55,
@@ -93,7 +94,7 @@ class _LoveLanguageResultScreenState
                   },
                   main: result.ratings[way] == LovingRating.aLot,
                   valueLabel: (result.ratings[way] ?? LovingRating.notReally)
-                      .label,
+                      .labelFor(loc),
                 ),
             ],
           ),
@@ -112,12 +113,13 @@ class _LoveLanguageResultScreenState
   Widget _details(BuildContext context, bool isInCouplesMode) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (result.fromEarlierVersion) ...[
           Text(
-            'From your earlier answers. Change them any time.',
+            loc.quiz_loveEarlier,
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -127,7 +129,7 @@ class _LoveLanguageResultScreenState
         // One plain sentence, not chips (owner 2026-12-17).
         if (result.moments.isNotEmpty) ...[
           Text(
-            lovingMomentsSentence(result.moments),
+            lovingMomentsSentence(loc, result.moments),
             textAlign: TextAlign.center,
             style: textTheme.bodyLarge,
           ),
@@ -138,7 +140,7 @@ class _LoveLanguageResultScreenState
           Gap(Spacing.md.h),
         ],
         AppButton(
-          label: 'Change',
+          label: loc.quiz_loveChange,
           onPressed: () => context.pushReplacementNamed(
             'loveLanguageQuiz',
             extra: result,
@@ -152,7 +154,7 @@ class _LoveLanguageResultScreenState
         // a link to read about it, then how the answers are used.
         Gap(Spacing.lg.h),
         Text(
-          LoveLanguageResult.frameworkNote,
+          loc.quiz_frameworkNote,
           textAlign: TextAlign.center,
           style: textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurfaceVariant,
@@ -162,7 +164,7 @@ class _LoveLanguageResultScreenState
           child: TextButton(
             onPressed: () => frameworkPageOpener(loveLanguagesFrameworkUrl),
             child: Text(
-              'See the framework',
+              loc.quiz_loveSeeFramework,
               style: textTheme.bodySmall?.copyWith(
                 color: AppColors(
                   Theme.of(context).brightness == Brightness.dark,
@@ -172,9 +174,9 @@ class _LoveLanguageResultScreenState
             ),
           ),
         ),
-        const QuizDataUseLink(
-          label: 'How your answers are used',
-          notes: lovingDataUse,
+        QuizDataUseLink(
+          label: loc.quiz_loveDataUseLink,
+          notes: lovingDataUseNotes(loc),
         ),
       ],
     );
@@ -190,13 +192,14 @@ class LovingWayGroups {
 
   List<Widget> build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     return [
       for (final rating in LovingRating.values.reversed)
         if (result.rated(rating).isNotEmpty) ...[
-          Text(rating.label, style: textTheme.titleMedium),
+          Text(rating.labelFor(loc), style: textTheme.titleMedium),
           Gap(Spacing.xs.h),
           Text(
-            result.rated(rating).map((w) => w.label).join(', '),
+            result.rated(rating).map((w) => w.labelFor(loc)).join(', '),
             style: textTheme.bodyLarge,
           ),
           Gap(Spacing.lg.h),
