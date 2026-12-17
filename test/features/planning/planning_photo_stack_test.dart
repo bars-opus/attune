@@ -6,6 +6,7 @@ import 'package:attune/features/planning/presentation/screens/planning_entry_scr
 import 'package:attune/features/planning/presentation/widgets/photo_block_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
@@ -24,7 +25,7 @@ FakePlanningGateway _gateway(List<String> paths) => FakePlanningGateway({
 
 Widget _app(FakePlanningGateway g, {PlanningPhotoPicker? picker}) => ProviderScope(
       overrides: [...planningOverrides(g), if (picker != null) planningPhotoPickerProvider.overrideWithValue(picker)],
-      child: withScreenUtil(const MaterialApp(home: _screen)),
+      child: withScreenUtil(MaterialApp(localizationsDelegates: appLocalizationsDelegates, home: _screen)),
     );
 
 void main() {

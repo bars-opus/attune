@@ -11,6 +11,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/widgets/info_pill.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -105,7 +106,7 @@ class _DateSurpriseShuffleState extends ConsumerState<DateSurpriseShuffle> {
     return SizedBox(
       width: double.infinity,
       child: Semantics(
-        label: 'Finding a date idea',
+        label: AppLocalizations.of(context)!.planning_surpriseFinding,
         liveRegion: true,
         excludeSemantics: true,
         child: Padding(
@@ -146,7 +147,7 @@ class _DateSurpriseShuffleState extends ConsumerState<DateSurpriseShuffle> {
               ),
               const Gap(Spacing.md),
               Text(
-                'Picking a date for you…',
+                AppLocalizations.of(context)!.planning_surprisePicking,
                 key: const ValueKey('surprise-shuffle-text'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
@@ -227,8 +228,9 @@ class _DateSurpriseRevealState extends ConsumerState<DateSurpriseReveal>
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final pick = widget.pick;
-    final about = pick.about;
-    final tries = pick.library?.activities.take(3).toList() ?? const <String>[];
+    final l = AppLocalizations.of(context)!;
+    final about = pick.about(l);
+    final tries = pick.library?.activities(l).take(3).toList() ?? const <String>[];
     final tone = planningTone(context, planningIdeaColor(pick.title));
     final pop = CurvedAnimation(
       parent: _in,
@@ -309,14 +311,14 @@ class _DateSurpriseRevealState extends ConsumerState<DateSurpriseReveal>
           Center(
             child:
                 pick.matched
-                    ? const InfoPill(
+                    ? InfoPill(
                       icon: Icons.favorite_rounded,
-                      label: 'You both liked this',
+                      label: l.planning_pickBothLiked,
                     )
                     : pick.library != null
                     ? InfoPill(
                       icon: pick.library!.section.icon,
-                      label: pick.library!.section.label,
+                      label: pick.library!.section.label(AppLocalizations.of(context)!),
                     )
                     : const SizedBox.shrink(),
           ),
@@ -353,7 +355,7 @@ class _DateSurpriseRevealState extends ConsumerState<DateSurpriseReveal>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Things to try', style: theme.textTheme.labelLarge),
+                  Text(l.planning_surpriseThingsToTry, style: theme.textTheme.labelLarge),
                   const Gap(Spacing.xs),
                   for (final t in tries)
                     Padding(

@@ -1,5 +1,7 @@
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
+import 'package:attune/features/planning/presentation/planning_ui.dart' as ui show planningSummaryLine;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -27,11 +29,18 @@ void main() {
     }
   });
 
-  test('date ranges format for humans', () {
-    expect(formatPlanningRange(null, null), 'Pick a date');
-    expect(formatPlanningRange(DateTime(2026, 3, 3), null), 'Mar 3, 2026');
-    expect(formatPlanningRange(DateTime(2026, 3, 3), DateTime(2026, 3, 13)), 'Mar 3 – Mar 13, 2026');
-    expect(formatPlanningRange(DateTime(2026, 12, 30), DateTime(2027, 1, 2)), 'Dec 30, 2026 – Jan 2, 2027');
+  testWidgets('date ranges format for humans', (tester) async {
+    late BuildContext context;
+    await tester.pumpWidget(planningTestApp(FakePlanningGateway(), Builder(
+      builder: (c) {
+        context = c;
+        return const SizedBox();
+      },
+    )));
+    expect(formatPlanningRange(context, null, null), 'Pick a date');
+    expect(formatPlanningRange(context, DateTime(2026, 3, 3), null), 'Mar 3, 2026');
+    expect(formatPlanningRange(context, DateTime(2026, 3, 3), DateTime(2026, 3, 13)), 'Mar 3 – Mar 13, 2026');
+    expect(formatPlanningRange(context, DateTime(2026, 12, 30), DateTime(2027, 1, 2)), 'Dec 30, 2026 – Jan 2, 2027');
   });
 
   testWidgets('planningConfirm: confirm returns true; tapping outside returns false (no hang)', (tester) async {
@@ -59,7 +68,15 @@ void main() {
     expect(result, isTrue);
   });
 
-  test('the Conversations line for each Planning summary', () {
+  testWidgets('the Conversations line for each Planning summary', (tester) async {
+    late AppLocalizations l;
+    await tester.pumpWidget(planningTestApp(FakePlanningGateway(), Builder(
+      builder: (c) {
+        l = AppLocalizations.of(c)!;
+        return const SizedBox();
+      },
+    )));
+    String planningSummaryLine(PlanningSummary? s) => ui.planningSummaryLine(l, s);
     expect(planningSummaryLine(null), 'Start planning together');
     expect(planningSummaryLine(PlanningSummary(kind: PlanningSummaryKind.overdue, entryId: 'e',
         title: 'Eggs', contextDate: DateTime(2026, 11, 8))), 'Eggs was due Nov 8');

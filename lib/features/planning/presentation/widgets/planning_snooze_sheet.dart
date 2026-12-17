@@ -1,6 +1,7 @@
 // "Remind me again" (plan
 // docs/superpowers/plans/2026-12-04-planning-workspace-round1.md, Task 12):
 // offered once when a plan is opened from a single-item reminder push.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -28,6 +29,7 @@ class _SnoozeSheet extends StatelessWidget {
     final hour = now.add(const Duration(hours: 1));
     final morning = DateTime(now.year, now.month, now.day + 1, 9);
     final primary = Theme.of(context).colorScheme.primary;
+    final l = AppLocalizations.of(context)!;
     Widget row(IconData icon, String title, DateTime at) => InfoRowWidget(
       icon: icon,
       showAvatar: false,
@@ -52,12 +54,12 @@ class _SnoozeSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BottomSheetHeader(
-              title: 'Remind me again',
-              actionLabel: 'Not now',
+              title: l.planning_snoozeTitle,
+              actionLabel: l.planning_snoozeNotNow,
               onPressed: () => Navigator.of(context).pop(),
             ),
-            row(Icons.schedule_rounded, 'In 1 hour', hour),
-            row(Icons.wb_sunny_outlined, 'Tomorrow morning', morning),
+            row(Icons.schedule_rounded, l.planning_snoozeInHour, hour),
+            row(Icons.wb_sunny_outlined, l.planning_snoozeTomorrow, morning),
           ],
         ),
       ),

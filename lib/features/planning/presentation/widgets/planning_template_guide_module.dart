@@ -6,6 +6,7 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../domain/planning_feature_notes.dart';
@@ -48,27 +49,31 @@ class PlanningTemplateGuideModule implements DocumentationModule {
   int get order => 0;
 
   @override
-  String getTitle(BuildContext context) => guide.title;
+  String getTitle(BuildContext context) =>
+      guide.title(AppLocalizations.of(context)!);
 
   @override
-  String getSubtitle(BuildContext context) => guide.note;
+  String getSubtitle(BuildContext context) =>
+      guide.note(AppLocalizations.of(context)!);
 
   @override
-  List<ManualSection> getSections(BuildContext context) => [
+  List<ManualSection> getSections(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
     ManualSection(
       id: '$id.about',
       // The guide's name heads it: the sheet shows no title of its own.
-      title: guide.title,
-      subtitle: "What it's for",
+      title: guide.title(l),
+      subtitle: l.planning_guideSectionAbout,
       icon: Icons.lightbulb_outline_rounded,
       contents: [
-        ManualContent(id: '$id.about.text', title: '', content: guide.about),
+        ManualContent(id: '$id.about.text', title: '', content: guide.about(l)),
       ],
     ),
     if (_steps.isNotEmpty)
       ManualSection(
         id: '$id.steps',
-        title: 'How to use it',
+        title: l.planning_guideSectionSteps,
         icon: Icons.format_list_numbered_rounded,
         order: 1,
         contents: [
@@ -76,7 +81,7 @@ class PlanningTemplateGuideModule implements DocumentationModule {
             ManualContent(
               id: '$id.steps.$i',
               title: '',
-              content: step.text,
+              content: step.text(l),
               numberPrefix: '${i + 1}',
               order: i,
             ),
@@ -85,7 +90,7 @@ class PlanningTemplateGuideModule implements DocumentationModule {
     if (blockNotes.isNotEmpty)
       ManualSection(
         id: '$id.blocks',
-        title: 'The blocks in your ${guide.thing}',
+        title: guide.blocksTitle(l),
         icon: Icons.widgets_outlined,
         order: 2,
         contents: [
@@ -101,7 +106,7 @@ class PlanningTemplateGuideModule implements DocumentationModule {
     if (_tips.isNotEmpty)
       ManualSection(
         id: '$id.tips',
-        title: 'Tips',
+        title: l.planning_guideSectionTips,
         icon: Icons.tips_and_updates_outlined,
         order: 3,
         contents: [
@@ -109,26 +114,30 @@ class PlanningTemplateGuideModule implements DocumentationModule {
             ManualContent(
               id: '$id.tips.$i',
               title: '',
-              content: tip.text,
+              content: tip.text(l),
               type: ManualContentType.tip,
               order: i,
             ),
         ],
       ),
-  ];
+    ];
+  }
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => [
-    for (final (i, f)
-        in [
-          for (final f in guide.faqs)
-            if (_shown(f.needs)) f,
-        ].indexed)
-      FAQModel(
-        id: '$id.faq.$i',
-        question: f.question,
-        answer: f.answer,
-        order: i,
-      ),
-  ];
+  List<FAQModel> getFAQs(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
+      for (final (i, f)
+          in [
+            for (final f in guide.faqs)
+              if (_shown(f.needs)) f,
+          ].indexed)
+        FAQModel(
+          id: '$id.faq.$i',
+          question: f.question(l),
+          answer: f.answer(l),
+          order: i,
+        ),
+    ];
+  }
 }

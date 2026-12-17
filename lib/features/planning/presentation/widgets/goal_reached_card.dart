@@ -2,6 +2,7 @@
 // docs/superpowers/plans/2026-12-05-planning-workspace-round5.md, Task 13):
 // the petals once for each of you — whoever added the last bit — then a
 // card at the top of the plan with "Share a win".
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -20,9 +21,9 @@ import '../planning_providers.dart';
 import '../planning_workspace_flag.dart';
 import 'planning_block_motion.dart';
 
-/// "We reached: {title}", cut at a whole character to Share a win's 80.
-String planningWinTitle(String title) {
-  final full = 'We reached: $title'.characters;
+/// "We reached: {title}" (in the app's language), cut at a whole character to Share a win's 80.
+String planningWinTitle(AppLocalizations l, String title) {
+  final full = l.planning_goalReachedWinTitle(title).characters;
   return full.length <= 80 ? full.toString() : full.take(80).toString();
 }
 
@@ -93,6 +94,7 @@ class GoalReachedCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final couple = coupleLabel(ref.watch(coupleNameProvider(relationshipId)).valueOrNull);
@@ -108,9 +110,9 @@ class GoalReachedCard extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(Spacing.md),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Goal reached', style: theme.textTheme.titleMedium?.copyWith(color: scheme.onPrimaryContainer)),
+            Text(l.planning_goalReachedTitle, style: theme.textTheme.titleMedium?.copyWith(color: scheme.onPrimaryContainer)),
             const Gap(Spacing.xs),
-            Text('$couple reached "$title"',
+            Text(l.planning_goalReachedBody(couple, title),
                 style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onPrimaryContainer)),
             const Gap(Spacing.sm),
             Wrap(
@@ -120,14 +122,14 @@ class GoalReachedCard extends ConsumerWidget {
               children: [
                 if (wins)
                   AppButton(
-                    label: 'Share a win',
+                    label: l.planning_goalReachedShare,
                     onPressed: () => showShareWinSheet(
                       context,
                       relationshipId: relationshipId,
-                      initialTitle: planningWinTitle(title),
+                      initialTitle: planningWinTitle(l, title),
                     ),
                   ),
-                TextButton(onPressed: onClose, child: const Text('Close')),
+                TextButton(onPressed: onClose, child: Text(l.planning_goalReachedClose)),
               ],
             ),
           ]),

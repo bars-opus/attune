@@ -5,6 +5,7 @@ import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/notes/note_sections.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'package:gap/gap.dart';
 
@@ -211,13 +212,14 @@ class _PlanningCategoryScreenState
       await repo.updateBlock(
         id: text.id,
         version: text.version,
-        payload: {...text.payload, 'delta': dateIdeaPlanDelta(text.payload['delta'] as List? ?? const [], idea)},
+        payload: {...text.payload, 'delta': dateIdeaPlanDelta(AppLocalizations.of(context)!, text.payload['delta'] as List? ?? const [], idea)},
       );
     } catch (_) {}
   }
 
   Future<void> _menu(_Menu action) async {
     final repo = ref.read(planningRepositoryProvider);
+    final l = AppLocalizations.of(context)!;
     try {
       switch (action) {
         case _Menu.closed:
@@ -261,20 +263,18 @@ class _PlanningCategoryScreenState
         case _Menu.reset:
           final ok = await planningConfirm(
             context,
-            title: 'Reset the template?',
-            message:
-                'New plans will start from Attune\'s version. Plans you already made are not changed.',
-            confirmText: 'Reset',
+            title: l.planning_catScrResetTitle,
+            message: l.planning_catScrResetBody,
+            confirmText: l.planning_catScrResetConfirm,
           );
           if (ok) await repo.resetTemplate(_category.id);
         case _Menu.delete:
           final n = _category.entryCount;
           final ok = await planningConfirm(
             context,
-            title:
-                'Delete ${_category.name} and its $n ${n == 1 ? 'plan' : 'plans'}?',
-            message: 'You can ask support to restore it within 30 days.',
-            confirmText: 'Delete',
+            title: l.planning_catScrDeleteTitle(_category.name, n),
+            message: l.planning_catScrDeleteBody,
+            confirmText: l.planning_catScrDeleteConfirm,
             destructive: true,
           );
           if (!ok) return;
@@ -294,6 +294,7 @@ class _PlanningCategoryScreenState
     // Round 7: the ideas bank is the card above, never a plan row.
     final r7 = ref.watch(planningWorkspaceR7OnProvider);
     final dateNights = r7 && _category.seedKey == 'date_nights';
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: CircleAppBar(
         centerTitle: false,
@@ -307,37 +308,37 @@ class _PlanningCategoryScreenState
 
         actions: [
           GlassMenuButton<_Menu>(
-            tooltip: 'Category options',
+            tooltip: l.planning_catScrOptionsTooltip,
             circleIcon: Icons.more_vert, // vertical in app bars, on every platform
             onSelected: _menu,
             itemBuilder:
                 (_) => [
-                  const GlassMenuItem(
+                  GlassMenuItem(
                     value: _Menu.closed,
-                    label: 'Done & archived',
+                    label: l.planning_catScrMenuClosed,
                   ),
                   if (_category.templateEntryId != null && !_isNotes)
-                    const GlassMenuItem(
+                    GlassMenuItem(
                       value: _Menu.editTemplate,
-                      label: 'Edit template',
+                      label: l.planning_catScrMenuEditTemplate,
                     ),
-                  const GlassMenuItem(
+                  GlassMenuItem(
                     value: _Menu.edit,
-                    label: 'Rename or restyle',
+                    label: l.planning_catScrMenuEdit,
                   ),
                   GlassMenuItem(
                     value: _Menu.hide,
-                    label: _category.hidden ? 'Show on Planning' : 'Hide',
+                    label: _category.hidden ? l.planning_catScrMenuShow : l.planning_catScrMenuHide,
                   ),
                   if (_category.isStarter && !_isNotes)
-                    const GlassMenuItem(
+                    GlassMenuItem(
                       value: _Menu.reset,
-                      label: 'Reset template',
+                      label: l.planning_catScrMenuReset,
                     ),
                   if (_category.deletable)
-                    const GlassMenuItem(
+                    GlassMenuItem(
                       value: _Menu.delete,
-                      label: 'Delete category',
+                      label: l.planning_catScrMenuDelete,
                       destructive: true,
                     ),
                 ],
@@ -345,7 +346,7 @@ class _PlanningCategoryScreenState
         ],
       ),
       floatingActionButton: Tooltip(
-        message: _isNotes ? 'New note' : 'New plan',
+        message: _isNotes ? l.planning_catScrNewNote : l.planning_catScrNewPlan,
         child: AppFab(
           heroTag: 'planning-new-plan',
           onPressed: _isNotes ? _newNote : _newEntry,
@@ -356,7 +357,7 @@ class _PlanningCategoryScreenState
         skipLoadingOnReload: true,
         loading:
             () => PlanningEntriesSkeleton(
-              label: _isNotes ? 'Loading notes' : 'Loading plans',
+              label: _isNotes ? l.planning_catScrLoadingNotes : l.planning_catScrLoadingPlans,
             ),
         error:
             (e, _) => PlanningErrorState(
@@ -399,7 +400,7 @@ class _PlanningCategoryScreenState
                           onOpen: _openEntry,
                         ),
                       ),
-                    ..._entryTiles(s, _open, _category, _openEntry, hideBank: r7, empty: [
+                    ..._entryTiles(l, s, _open, _category, _openEntry, hideBank: r7, empty: [
                     if ([...s.entries, ...s.pinned].every((e) => r7 && e.isDateBank))
                       // The app's empty state, centred in the screen.
                       ConstrainedBox(
@@ -423,22 +424,22 @@ class _PlanningCategoryScreenState
                           child: PlanningEmptyState(
                             icon: planningIcon(_category.icon),
                             message:
-                                _isNotes ? 'No notes yet' : 'No plans here yet',
+                                _isNotes ? l.planning_catScrNoNotes : l.planning_catScrNoPlans,
                             detail:
                                 _isNotes
-                                    ? "Write something down; you'll both see it."
-                                    : "Start a plan and you'll both see it here.",
-                            actionLabel: _isNotes ? 'Write one' : 'Start one',
+                                    ? l.planning_catScrNoNotesDetail
+                                    : l.planning_catScrNoPlansDetail,
+                            actionLabel: _isNotes ? l.planning_catScrWriteOne : l.planning_catScrStartOne,
                             onAction: _isNotes ? _newNote : _newEntry,
                           ),
                         ),
                       ),
                     ]),
                     if (s.loadingMore)
-                      const SliverToBoxAdapter(
+                      SliverToBoxAdapter(
                         child: Padding(
                         padding: Spacing.allMd,
-                        child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
+                        child: PlanningRowsCardSkeleton(rows: const [0.55, 0.4], label: l.planning_catScrLoadingMore),
                       ),
                       ),
                     if (s.loadMoreFailed)
@@ -451,7 +452,7 @@ class _PlanningCategoryScreenState
                                       planningEntriesProvider(_open).notifier,
                                     )
                                     .loadMore(),
-                        child: const Text('Could not load more. Try again'),
+                        child: Text(l.planning_catScrLoadMoreFailed),
                       ),
                       ),
                   ],
@@ -478,8 +479,9 @@ class _ClosedEntriesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Round 7 (final review M4): the ideas bank is never a finished plan.
     final r7 = ref.watch(planningWorkspaceR7OnProvider);
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
-    appBar: CircleAppBar(title: const Text('Done & archived')),
+    appBar: CircleAppBar(title: Text(l.planning_catScrMenuClosed)),
     body: ref
         .watch(planningEntriesProvider(args))
         .when(
@@ -502,12 +504,12 @@ class _ClosedEntriesScreen extends ConsumerWidget {
                 ),
                 sliver: SliverMainAxisGroup(
                 slivers: [
-                  ..._entryTiles(s, args, category, onOpen, hideBank: r7, empty: [
+                  ..._entryTiles(l, s, args, category, onOpen, hideBank: r7, empty: [
                   if ([...s.entries, ...s.pinned].every((e) => r7 && e.isDateBank))
-                    const Padding(
-                      key: ValueKey('planning-empty'),
+                    Padding(
+                      key: const ValueKey('planning-empty'),
                       padding: Spacing.allMd,
-                      child: Center(child: Text('Nothing finished yet')),
+                      child: Center(child: Text(l.planning_catScrNothingFinished)),
                     ),
                   ]),
                 ],
@@ -531,6 +533,7 @@ class _ClosedEntriesScreen extends ConsumerWidget {
 /// too, when it was the last), Undo opens it again in place, and with the
 /// screen's AnimatedKeyedTravel a pinned plan glides up into Pinned.
 List<Widget> _entryTiles(
+  AppLocalizations l,
   PlanningEntriesState s,
   PlanningEntriesArgs args,
   PlanningCategory category,
@@ -562,7 +565,7 @@ List<Widget> _entryTiles(
     SliverToBoxAdapter(child: AnimatedKeyedColumn(children: empty)),
     NoteSectionsSliver(
       sections: [
-        if (pinned.isNotEmpty) section('Pinned', pinned),
+        if (pinned.isNotEmpty) section(l.planning_catScrPinned, pinned),
         for (final g in planningDateSections(entries, now))
           section(g.title, g.entries),
       ],
@@ -599,9 +602,9 @@ class _EntryTile extends ConsumerWidget {
     final parts = [
       planningRowDate(entry.lastActivityAt, now),
       if (entry.dateStart != null)
-        formatPlanningRange(entry.dateStart, entry.dateEnd),
+        formatPlanningRange(context, entry.dateStart, entry.dateEnd),
       if (entry.checklistTotal > 0)
-        '${entry.checklistDone} of ${entry.checklistTotal} done',
+        AppLocalizations.of(context)!.planning_catScrChecklistDone(entry.checklistDone, entry.checklistTotal),
     ];
     // Held here, not read at Undo: the row has left the list by then.
     final ctl = ref.read(planningEntriesProvider(args).notifier);
@@ -692,7 +695,7 @@ class _DateNightsHeader extends ConsumerWidget {
               showAvatar: false,
               iconSize: 24,
               iconColor: Theme.of(context).colorScheme.primary,
-              title: 'Previous dates',
+              title: AppLocalizations.of(context)!.planning_catScrPreviousDates,
               subtitle: '',
               padding: const EdgeInsets.symmetric(
                 horizontal: Spacing.md,
@@ -780,13 +783,13 @@ class _LovedNudgeState extends ConsumerState<_LovedNudge> {
                     const Gap(Spacing.sm),
                     Expanded(
                       child: Text(
-                        'How was ${row.title}? Add what you loved.',
+                        AppLocalizations.of(context)!.planning_catScrLovedNudge(row.title),
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),
                     TextButton(
                       onPressed: () => _notNow(row!.entryId),
-                      child: const Text('Not now'),
+                      child: Text(AppLocalizations.of(context)!.flow_notNow),
                     ),
                   ],
                 ),
@@ -811,17 +814,18 @@ class _DateIdeasCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final args = (relationshipId: relationshipId, categoryId: category.id);
+    final l = AppLocalizations.of(context)!;
     final nights = ref.watch(planningDateNightsProvider(args));
     if (nights.isLoading && !nights.hasValue) {
-      return const PlanningRowsCardSkeleton(
-        rows: [0.4, 0.8],
-        label: 'Loading date ideas',
+      return PlanningRowsCardSkeleton(
+        rows: const [0.4, 0.8],
+        label: l.planning_catScrLoadingDateIdeas,
       );
     }
     final data = nights.valueOrNull;
     final hasMatches = data?.hasMatches ?? false;
     final surprise = AppButton(
-      label: 'Surprise us',
+      label: l.planning_catScrSurpriseUs,
       iconData: Icons.casino_outlined,
       // Any idea, liked or not (owner 2026-12-08).
       onPressed:
@@ -838,7 +842,7 @@ class _DateIdeasCard extends ConsumerWidget {
               ),
     );
     final browse = AppButton(
-      label: 'Browse ideas',
+      label: l.planning_catScrBrowseIdeas,
       variant: ButtonVariant.outline,
       onPressed: data == null ? null : () => onOpen(data.ideasEntryId),
     );
@@ -856,10 +860,9 @@ class _DateIdeasCard extends ConsumerWidget {
             // Not a heart: the app bar has one (owner 2026-12-07).
             icon: Icons.nightlife_rounded,
             iconColor: scheme.primary,
-            title: 'Ready for a date night?',
+            title: l.planning_catScrReadyTitle,
             titleBuilder: (title) => Semantics(header: true, child: title),
-            subtitle:
-                "Browse ideas and plan one you'll both love, or tap Surprise us and we'll pick one for you.",
+            subtitle: l.planning_catScrReadyBody,
             subTitleMaxLines: 4,
             padding: EdgeInsets.zero,
             showDivider: false,
@@ -871,7 +874,7 @@ class _DateIdeasCard extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: () => ref.invalidate(planningDateNightsProvider(args)),
-                child: const Text('Could not load ideas. Try again'),
+                child: Text(l.planning_catScrIdeasRetry),
               ),
             )
           else ...[
@@ -892,7 +895,7 @@ class _DateIdeasCard extends ConsumerWidget {
             if (!hasMatches) ...[
               const Gap(Spacing.sm),
               Text(
-                'Like ideas as you browse. Your likes stay private until you both like the same one.',
+                l.planning_catScrLikesPrivate,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: scheme.outline,
                 ),
@@ -917,11 +920,12 @@ class _DateLogScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final log = ref.watch(planningDateLogProvider(args));
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Previous dates')),
+      appBar: CircleAppBar(title: Text(l.planning_catScrPreviousDates)),
       body: log.when(
         skipLoadingOnReload: true,
-        loading: () => const PlanningEntriesSkeleton(label: 'Loading'),
+        loading: () => PlanningEntriesSkeleton(label: l.planning_catScrLoading),
         error:
             (e, _) => PlanningErrorState(
               error: e,
@@ -933,7 +937,7 @@ class _DateLogScreen extends ConsumerWidget {
               child: Padding(
                 padding: Spacing.allMd,
                 child: Text(
-                  "Date nights you've had will show here.",
+                  l.planning_catScrNoDatesYet,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: scheme.outline),
                 ),
@@ -958,16 +962,16 @@ class _DateLogScreen extends ConsumerWidget {
                 if (s.loadMoreFailed) {
                   return TextButton(
                     onPressed: ctl.loadMore,
-                    child: const Text('Could not load more. Try again'),
+                    child: Text(l.planning_catScrLoadMoreFailed),
                   );
                 }
                 // The end of the list is on screen: fetch the next page.
                 WidgetsBinding.instance.addPostFrameCallback(
                   (_) => ctl.loadMore(),
                 );
-                return const Padding(
+                return Padding(
                   padding: Spacing.allMd,
-                  child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
+                  child: PlanningRowsCardSkeleton(rows: const [0.55, 0.4], label: l.planning_catScrLoadingMore),
                 );
               }
               final r = s.rows[i];
@@ -993,7 +997,7 @@ class _DateLogScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
                 title: r.title,
                 subtitle: MyDateFormat.join([
-                  formatPlanningRange(r.dateStart, r.dateEnd),
+                  formatPlanningRange(context, r.dateStart, r.dateEnd),
                   r.placeName ?? '',
                 ]),
                 titleMaxLines: 2,

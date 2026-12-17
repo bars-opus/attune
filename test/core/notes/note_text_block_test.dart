@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:attune/features/planning/presentation/widgets/note_text_block.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_doc_scope.dart';
 import 'package:flutter/material.dart';
@@ -14,9 +16,9 @@ class _Saver extends NoteTextSaver {
   @override
   int get maxPayloadBytes => 16384;
   @override
-  String get goneMessage => 'Gone.';
+  String goneMessage(AppLocalizations l) => 'Gone.';
   @override
-  String get conflictTitle => 'You changed this on another device';
+  String conflictTitle(AppLocalizations l) => 'You changed this on another device';
   @override
   Future<NoteSaveResult> save(String blockId, int version, List<Map<String, dynamic>> ops) async {
     saves.add(ops);
@@ -36,7 +38,7 @@ Future<_Saver> _pump(WidgetTester t, {bool showSecond = true}) async {
   final doc = PlanningDocController();
   addTearDown(doc.dispose);
   await t.pumpWidget(ProviderScope(
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: appLocalizationsDelegates, 
       home: Scaffold(
         body: PlanningDocScope(
           controller: doc,

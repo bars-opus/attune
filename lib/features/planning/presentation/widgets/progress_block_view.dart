@@ -35,10 +35,11 @@ import 'planning_block_picker.dart';
 import 'planning_progress_bar.dart';
 import 'planning_rolling_amount.dart';
 import 'package:attune/core/ui/text/large_text.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The pace line in two parts — its lead (bold) and the rest — or null
 /// when there's nothing to say (no date, nothing to do, or reached).
-(String, String)? _paceLine(PlanningProgress p, String defaultCurrency) {
+(String, String)? _paceLine(AppLocalizations l, PlanningProgress p, String defaultCurrency) {
   // A habit starts fresh every Monday: no finish line, so no pace.
   if (p.isHabit) return null;
   final pace = planningGoalPace(
@@ -49,21 +50,21 @@ import 'package:attune/core/ui/text/large_text.dart';
     today: DateTime.now(),
   );
   String qty(int n) => p.isChecklist
-      ? '$n ${n == 1 ? 'step' : 'steps'}'
+      ? l.planning_progressStepCount(n)
       : (p.isMoney ? formatPlanningMoney(n, p.currency ?? defaultCurrency) : '$n');
   return switch (pace) {
     null || PaceReached() => null,
     PaceNotStarted() => (
-        p.isChecklist ? 'Tick off a first step' : 'Add a first amount',
-        'to see your pace',
+        p.isChecklist ? l.planning_progressPaceFirstStepLead : l.planning_progressPaceFirstAmountLead,
+        l.planning_progressPaceFirstRest,
       ),
-    PaceOverdue() => ('The date has passed', 'pick a new one when you\'re ready'),
-    PaceDueToday(:final left) => ('The date is today', '${qty(left)} to go'),
-    PaceOnTrack(:final by) => ('On track', 'for ${MyDateFormat.toDateShort(by)}'),
-    PaceAhead(:final finish) => ('Ahead of pace', 'done by ${MyDateFormat.toDateShort(finish)} at this rate'),
+    PaceOverdue() => (l.planning_progressPaceOverdueLead, l.planning_progressPaceOverdueRest),
+    PaceDueToday(:final left) => (l.planning_progressPaceTodayLead, l.planning_progressPaceTodayRest(qty(left))),
+    PaceOnTrack(:final by) => (l.planning_progressPaceOnTrackLead, l.planning_progressPaceOnTrackRest(MyDateFormat.toDateShort(by))),
+    PaceAhead(:final finish) => (l.planning_progressPaceAheadLead, l.planning_progressPaceAheadRest(MyDateFormat.toDateShort(finish))),
     PaceBehind(:final amount, :final perDay) => (
-        'A little behind',
-        'about ${qty(amount)} a ${perDay ? 'day' : 'week'} would get you there',
+        l.planning_progressPaceBehindLead,
+        perDay ? l.planning_progressPaceBehindDayRest(qty(amount)) : l.planning_progressPaceBehindWeekRest(qty(amount)),
       ),
   };
 }
@@ -80,7 +81,7 @@ class PlanningGoalPaceLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = block.progress;
-    final line = p == null ? null : _paceLine(p, defaultCurrency);
+    final line = p == null ? null : _paceLine(AppLocalizations.of(context)!, p, defaultCurrency);
     if (line == null) return const SizedBox.shrink();
     final theme = Theme.of(context);
     // The verdict on its own line, then the detail; room before the card.
@@ -100,25 +101,31 @@ class PlanningGoalPaceLine extends StatelessWidget {
 // ---- a goal's kind (Round 5) ----
 
 /// The four kinds a goal can be, as the picker shows them.
-const _goalKinds = [
+List<PlanningLinkOption> _goalKinds(AppLocalizations l) => [
   PlanningLinkOption(
-      id: 'money', title: 'Reach an amount', subtitle: 'Add money toward a target', icon: Icons.savings_outlined),
+      id: 'money',
+      title: l.planning_progressKindMoneyTitle,
+      subtitle: l.planning_progressKindMoneySubtitle,
+      icon: Icons.savings_outlined),
   PlanningLinkOption(
       id: 'count',
-      title: 'Reach a number',
-      subtitle: 'Workouts, books, anything you count',
+      title: l.planning_progressKindCountTitle,
+      subtitle: l.planning_progressKindCountSubtitle,
       icon: Icons.exposure_plus_1_rounded),
   PlanningLinkOption(
       id: 'checklist',
-      title: 'Finish steps',
-      subtitle: "Fills up as this plan's checklist is ticked",
+      title: l.planning_progressKindChecklistTitle,
+      subtitle: l.planning_progressKindChecklistSubtitle,
       icon: Icons.checklist_rounded),
   PlanningLinkOption(
-      id: 'habit', title: 'Build a habit', subtitle: 'A few times a week, fresh every Monday', icon: Icons.repeat_rounded),
+      id: 'habit',
+      title: l.planning_progressKindHabitTitle,
+      subtitle: l.planning_progressKindHabitSubtitle,
+      icon: Icons.repeat_rounded),
 ];
 
 /// The same four, for the New plan question (planning_starter_question_step).
-const planningGoalKinds = _goalKinds;
+List<PlanningLinkOption> planningGoalKinds(AppLocalizations l) => _goalKinds(l);
 
 /// A goal's kind id (money, count, checklist, habit).
 String planningGoalKindOf(PlanningProgress p) =>
@@ -148,17 +155,22 @@ Map<String, dynamic> planningGoalKindPayload(String kind) => switch (kind) {
 Future<String?> askPlanningGoalKind(BuildContext context, {String? current, Set<String>? allowed}) =>
     pickPlanningLink(
       context,
-      title: 'What kind of goal?',
+      title: AppLocalizations.of(context)!.planning_progressKindPickerTitle,
       current: current,
-      options: [for (final k in _goalKinds) if (allowed == null || allowed.contains(k.id)) k],
+      options: [for (final k in _goalKinds(AppLocalizations.of(context)!)) if (allowed == null || allowed.contains(k.id)) k],
     );
 
 /// A habit's "Times a week" (1 to 7), or null when cancelled.
 Future<int?> askPlanningTimesAWeek(BuildContext context) async {
   final fields = await showDialog<Map<String, dynamic>>(
     context: context,
-    builder: (_) =>
-        const _AmountDialog(title: 'Times a week', label: 'Times a week', action: 'Save', currency: null, example: 3, max: 7),
+    builder: (_) => _AmountDialog(
+        title: AppLocalizations.of(context)!.planning_progressTimesAWeek,
+        label: AppLocalizations.of(context)!.planning_progressTimesAWeek,
+        action: AppLocalizations.of(context)!.commonSave,
+        currency: null,
+        example: 3,
+        max: 7),
   );
   return fields?['amount_minor'] as int?;
 }
@@ -191,11 +203,11 @@ Future<void> changePlanningGoalKind(
       if (fresh != null) await ctl.setTarget(fresh, perWeek, null);
     }
   } on PlanningStaleVersion {
-    if (context.mounted) context.showInfoSnackbar('Your partner just changed the progress. Showing theirs.');
+    if (context.mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressPartnerChangedProgress);
   } on PlanningInvalidInput catch (e) {
     if (!context.mounted) return;
     if (e.field == 'mode') {
-      context.showInfoSnackbar("That kind can't hold what's already added.");
+      context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressKindCantHold);
     } else {
       showPlanningError(context, e);
     }
@@ -231,20 +243,20 @@ class ProgressBlockView extends ConsumerWidget {
   final String? meId;
 
   /// "You", the partner's first name, or "Someone" for a member who left.
-  String _who(String? userId, String? me) {
-    if (userId != null && userId == me) return 'You';
+  String _who(AppLocalizations l, String? userId, String? me) {
+    if (userId != null && userId == me) return l.planning_progressWhoYou;
     final m = members.where((m) => m.id == userId).firstOrNull;
-    if (m == null) return 'Someone';
-    return planningFirstName(m.displayName) ?? (m.displayName.isEmpty ? 'Someone' : m.displayName);
+    if (m == null) return l.planning_progressWhoSomeone;
+    return planningFirstName(m.displayName) ?? (m.displayName.isEmpty ? l.planning_progressWhoSomeone : m.displayName);
   }
 
   /// When it was added: a time today, otherwise the date. A habit mark
   /// counts for its day.
-  String _when(PlanningItem item, DateTime today) {
+  String _when(AppLocalizations l, PlanningItem item, DateTime today) {
     final added = item.createdAt.toLocal();
     final day = item.countsFor ?? added;
     if (planningSameDay(day, today)) {
-      return planningSameDay(added, today) ? MyDateFormat.toTime(added) : 'Today';
+      return planningSameDay(added, today) ? MyDateFormat.toTime(added) : l.planning_progressToday;
     }
     return MyDateFormat.toDateShort(day);
   }
@@ -256,7 +268,11 @@ class ProgressBlockView extends ConsumerWidget {
     final fields = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (_) => _AmountDialog(
-          title: 'Add to the goal', label: 'Amount', action: 'Add', withNote: true, example: 50,
+          title: AppLocalizations.of(context)!.planning_progressAddTitle,
+          label: AppLocalizations.of(context)!.planning_progressAmount,
+          action: AppLocalizations.of(context)!.planning_progressAdd,
+          withNote: true,
+          example: 50,
           currency: p.isMoney ? (p.currency ?? defaultCurrency) : null),
     );
     if (fields == null || !context.mounted) return;
@@ -274,9 +290,13 @@ class ProgressBlockView extends ConsumerWidget {
     final fields = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (_) => _AmountDialog(
-          title: 'Deduct from the goal', label: 'Amount', action: 'Deduct', withNote: true, example: 20,
-          noteHint: 'What it was for',
-          helper: '${_amount(p, p.current)} in this goal',
+          title: AppLocalizations.of(context)!.planning_progressDeductTitle,
+          label: AppLocalizations.of(context)!.planning_progressAmount,
+          action: AppLocalizations.of(context)!.planning_progressDeduct,
+          withNote: true,
+          example: 20,
+          noteHint: AppLocalizations.of(context)!.planning_progressDeductNoteHint,
+          helper: AppLocalizations.of(context)!.planning_progressInGoal(_amount(p, p.current)),
           max: p.current, currency: currency),
     );
     if (fields == null || !context.mounted) return;
@@ -295,7 +315,11 @@ class ProgressBlockView extends ConsumerWidget {
       context: context,
       builder: (_) => _AmountDialog(
           // With a target set, it opens filled in (owner 2026-12-06).
-          title: change ? 'Change the target' : 'Set the target', label: 'Target', action: 'Save',
+          title: change
+              ? AppLocalizations.of(context)!.planning_progressChangeTargetTitle
+              : AppLocalizations.of(context)!.planning_progressSetTargetTitle,
+          label: AppLocalizations.of(context)!.planning_progressTargetLabel,
+          action: AppLocalizations.of(context)!.commonSave,
           currency: currency, example: 1000, initial: p.target),
     );
     if (fields == null || !context.mounted) return;
@@ -303,7 +327,7 @@ class ProgressBlockView extends ConsumerWidget {
       await ref.read(planningEntryProvider(args).notifier).setTarget(block, fields['amount_minor'] as int, currency);
     } on PlanningStaleVersion {
       if (context.mounted) {
-        context.showInfoSnackbar('Your partner just changed the target. Showing theirs.');
+        context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressPartnerChangedTarget);
       }
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
@@ -316,14 +340,16 @@ class ProgressBlockView extends ConsumerWidget {
     final current = block.progress!.checklistBlockId;
     final picked = await pickPlanningLink(
       context,
-      title: 'Track',
+      title: AppLocalizations.of(context)!.planning_progressTrackTitle,
       current: current,
       options: [
         for (final l in lists)
           PlanningLinkOption(
             id: l.id,
-            title: l.title ?? 'Checklist',
-            subtitle: l.items.isEmpty ? 'No steps yet' : '${l.items.length} steps',
+            title: l.title ?? AppLocalizations.of(context)!.planning_progressChecklistDefault,
+            subtitle: l.items.isEmpty
+                ? AppLocalizations.of(context)!.planning_progressNoStepsYet
+                : AppLocalizations.of(context)!.planning_progressStepCount(l.items.length),
             icon: Icons.checklist_rounded,
           ),
       ],
@@ -335,7 +361,7 @@ class ProgressBlockView extends ConsumerWidget {
         'checklist_block_id': picked,
       });
     } on PlanningStaleVersion {
-      if (context.mounted) context.showInfoSnackbar('Your partner just changed the progress. Showing theirs.');
+      if (context.mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressPartnerChangedProgress);
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
     }
@@ -351,13 +377,14 @@ class ProgressBlockView extends ConsumerWidget {
       return;
     }
     if (!context.mounted) return;
-    context.showInfoSnackbar('Removed', actionLabel: 'Undo', onAction: () async {
+    context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressRemoved,
+        actionLabel: AppLocalizations.of(context)!.todos_undo, onAction: () async {
       try {
         await ctl.restoreItem(block.id, item.id, index: index);
       } on PlanningHabitDayTaken catch (e) {
         // The day was counted again while this mark was away (final review M3).
         if (!context.mounted) return;
-        context.showInfoSnackbar(_takenMessage(e, meId ?? ref.read(planningCurrentUserIdProvider)));
+        context.showInfoSnackbar(_takenMessage(context, e, meId ?? ref.read(planningCurrentUserIdProvider)));
         ref.invalidate(planningEntryProvider(args));
       } catch (e) {
         if (context.mounted) showPlanningError(context, e);
@@ -367,12 +394,13 @@ class ProgressBlockView extends ConsumerWidget {
 
   /// "Kofi already counted that day - 07:40 PM" (a date when not today);
   /// "Already counted for that day" when the server didn't say who.
-  String _takenMessage(PlanningHabitDayTaken e, String? me) {
+  String _takenMessage(BuildContext context, PlanningHabitDayTaken e, String? me) {
+    final l = AppLocalizations.of(context)!;
     final at = e.at?.toLocal();
-    if (e.by == null || at == null) return 'Already counted for that day';
+    if (e.by == null || at == null) return l.planning_progressCountedAlready;
     final now = DateTime.now();
     final when = planningSameDay(at, now) ? MyDateFormat.toTime(at) : MyDateFormat.toDateShort(at);
-    return MyDateFormat.join(['${_who(e.by, me)} already counted that day', when]);
+    return MyDateFormat.join([l.planning_progressCountedAlreadyBy(_who(l, e.by, me)), when]);
   }
 
   DateTime _today(WidgetRef ref) {
@@ -388,7 +416,7 @@ class ProgressBlockView extends ConsumerWidget {
     } on PlanningHabitDayTaken catch (e) {
       if (!context.mounted) return;
       // Who counted it and when (final review M8).
-      context.showInfoSnackbar(_takenMessage(e, meId ?? ref.read(planningCurrentUserIdProvider)));
+      context.showInfoSnackbar(_takenMessage(context, e, meId ?? ref.read(planningCurrentUserIdProvider)));
       // Someone else counted it first: show theirs.
       ref.invalidate(planningEntryProvider(args));
     } catch (e) {
@@ -403,14 +431,16 @@ class ProgressBlockView extends ConsumerWidget {
     bool taken(DateTime d) => p.markedDays.any((m) => planningSameDay(m, d));
     final picked = await pickPlanningLink(
       context,
-      title: 'Which day?',
+      title: AppLocalizations.of(context)!.planning_progressWhichDay,
       current: null,
       options: [
         for (final (i, d) in days.indexed)
           PlanningLinkOption(
             id: planningYmd(d),
-            title: i == 0 ? 'Today' : (i == 1 ? 'Yesterday' : MyDateFormat.toDateShort(d)),
-            subtitle: taken(d) ? 'Already counted' : '',
+            title: i == 0
+                ? AppLocalizations.of(context)!.planning_progressToday
+                : (i == 1 ? AppLocalizations.of(context)!.planning_progressYesterday : MyDateFormat.toDateShort(d)),
+            subtitle: taken(d) ? AppLocalizations.of(context)!.planning_progressAlreadyCounted : '',
             icon: taken(d) ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
           ),
       ],
@@ -418,7 +448,7 @@ class ProgressBlockView extends ConsumerWidget {
     if (picked == null || !context.mounted) return;
     final day = days.firstWhere((d) => planningYmd(d) == picked);
     if (taken(day)) {
-      context.showInfoSnackbar('Already counted for that day');
+      context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressCountedAlready);
       return;
     }
     await _markHabit(context, ref, day: day);
@@ -430,7 +460,7 @@ class ProgressBlockView extends ConsumerWidget {
     try {
       await ref.read(planningEntryProvider(args).notifier).setTarget(block, n, null);
     } on PlanningStaleVersion {
-      if (context.mounted) context.showInfoSnackbar('Your partner just changed the target. Showing theirs.');
+      if (context.mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_progressPartnerChangedTarget);
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
     }
@@ -445,7 +475,9 @@ class ProgressBlockView extends ConsumerWidget {
     final per = p.perWeek;
     final todayMark = block.items.where((i) => i.countsFor != null && planningSameDay(i.countsFor!, today)).firstOrNull;
     final countedToday = todayMark != null || p.markedDays.any((d) => planningSameDay(d, today));
-    final summary = per == null ? '${p.current} this week' : '${p.current} of $per this week';
+    final l = AppLocalizations.of(context)!;
+    final summary =
+        per == null ? l.planning_progressThisWeek(p.current) : l.planning_progressThisWeekOf(p.current, per);
     final weekStart = p.weekStart ?? planningWeekStart(today);
     // This week's marks only: the dots carry the week, the chart the weeks before.
     final thisWeek = [
@@ -454,7 +486,7 @@ class ProgressBlockView extends ConsumerWidget {
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Expanded(child: Text(block.title ?? 'Progress', style: theme.textTheme.titleMedium)),
+        Expanded(child: Text(block.title ?? AppLocalizations.of(context)!.planning_progressDefaultTitle, style: theme.textTheme.titleMedium)),
         if (menu != null) menu!,
       ]),
       const Gap(Spacing.sm),
@@ -468,7 +500,9 @@ class ProgressBlockView extends ConsumerWidget {
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: PlanningRollingCount(count: p.current, suffix: per == null ? ' this week' : ' of $per this week'),
+            child: PlanningRollingCount(count: p.current, suffix: per == null
+                    ? ' ${l.planning_progressThisWeekSuffix}'
+                    : ' ${l.planning_progressThisWeekOfSuffix(per)}'),
           ),
         ),
       ]),
@@ -476,14 +510,14 @@ class ProgressBlockView extends ConsumerWidget {
       if (p.weekDone)
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
-          child: Text("That's this week done", style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
+          child: Text(l.planning_progressWeekDone, style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
         ),
       _ProgressChart(block: block, value: (v) => '$v'),
       const Gap(Spacing.md),
       _HabitWeek(days: planningWeekDays(weekStart), marked: p.markedDays, today: today),
       const Gap(Spacing.md),
       AppButton(
-        label: countedToday ? 'Counted today' : 'Did it today',
+        label: countedToday ? l.planning_progressCountedToday : l.planning_progressDidItToday,
         iconData: Icons.check_rounded,
         isDisabled: countedToday,
         onPressed: () => _markHabit(context, ref),
@@ -492,26 +526,26 @@ class ProgressBlockView extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
           child: Text(
-            MyDateFormat.join([_who(todayMark.createdBy, me), MyDateFormat.toTime(todayMark.createdAt.toLocal())]),
+            MyDateFormat.join([_who(l, todayMark.createdBy, me), MyDateFormat.toTime(todayMark.createdAt.toLocal())]),
             style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ),
       Wrap(spacing: Spacing.sm, children: [
-        TextButton(onPressed: () => _anotherDay(context, ref, p, today), child: const Text('Another day')),
-        TextButton(onPressed: () => _timesAWeek(context, ref), child: const Text('Times a week')),
+        TextButton(onPressed: () => _anotherDay(context, ref, p, today), child: Text(l.planning_progressAnotherDay)),
+        TextButton(onPressed: () => _timesAWeek(context, ref), child: Text(l.planning_progressTimesAWeek)),
       ]),
       _contributions(context, ref, p, thisWeek, today, whoWhen: true),
-      ..._checkin(ref, p, me),
+      ..._checkin(context, ref, p, me),
     ]);
   }
 
   /// Round 5: the weekly "How's it going?" prompt (only to me, only when
   /// mine for this week is missing) and the goal's story.
-  List<Widget> _checkin(WidgetRef ref, PlanningProgress p, String? me) => [
+  List<Widget> _checkin(BuildContext context, WidgetRef ref, PlanningProgress p, String? me) => [
         if (p.checkinOn && p.myCheckinThisWeek == null)
           _CheckinPrompt(args: args, block: block),
         if (p.checkins.isNotEmpty)
-          _GoalStory(args: args, block: block, me: me, who: (id) => _who(id, me)),
+          _GoalStory(args: args, block: block, me: me, who: (id) => _who(AppLocalizations.of(context)!, id, me)),
       ];
 
   /// Each contribution, newest last; swipe right to take one back. One
@@ -546,7 +580,7 @@ class ProgressBlockView extends ConsumerWidget {
       if (whoWhen && block.itemsMore)
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
-          child: Text('Showing the latest 60',
+          child: Text(AppLocalizations.of(context)!.planning_progressLatest60,
               style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
         ),
     ]);
@@ -556,10 +590,14 @@ class ProgressBlockView extends ConsumerWidget {
       {required bool whoWhen, required String? me}) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l = AppLocalizations.of(context)!;
     final minor = item.amountMinor ?? 0;
     // Below zero: deducted (owner 2026-12-06), with a true minus sign.
     final out = minor < 0;
-    final label = Text(item.text.isEmpty ? (p.isHabit ? 'Counted' : out ? 'Deducted' : 'Added') : item.text,
+    final label = Text(
+        item.text.isEmpty
+            ? (p.isHabit ? l.planning_progressRowCounted : out ? l.planning_progressRowDeducted : l.planning_progressRowAdded)
+            : item.text,
         style: TextStyle(color: item.text.isEmpty ? scheme.outline : null));
     final amount = out ? '−${_amount(p, -minor)}' : '+${_amount(p, minor)}';
     final row = ConstrainedBox(
@@ -569,7 +607,7 @@ class ProgressBlockView extends ConsumerWidget {
           child: whoWhen
               ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   label,
-                  Text(MyDateFormat.join([_who(item.createdBy, me), _when(item, today)]),
+                  Text(MyDateFormat.join([_who(l, item.createdBy, me), _when(l, item, today)]),
                       style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
                 ])
               : label,
@@ -589,10 +627,10 @@ class ProgressBlockView extends ConsumerWidget {
     if (!whoWhen) return row;
     return Semantics(
       label: p.isHabit
-          ? 'Counted, added by ${_who(item.createdBy, me)}, ${_when(item, today)}'
+          ? l.planning_progressSemCounted(_who(l, item.createdBy, me), _when(l, item, today))
           : out
-              ? '${_amount(p, -minor)} deducted by ${_who(item.createdBy, me)}, ${_when(item, today)}'
-              : '$amount, added by ${_who(item.createdBy, me)}, ${_when(item, today)}',
+              ? l.planning_progressSemDeducted(_amount(p, -minor), _who(l, item.createdBy, me), _when(l, item, today))
+              : l.planning_progressSemAdded(amount, _who(l, item.createdBy, me), _when(l, item, today)),
       excludeSemantics: true,
       child: row,
     );
@@ -610,12 +648,15 @@ class ProgressBlockView extends ConsumerWidget {
         if (b.type == PlanningBlockType.checklist) b,
     ];
     final tracked = lists.where((l) => l.id == p.checklistBlockId).firstOrNull;
+    final l = AppLocalizations.of(context)!;
     final summary = p.isChecklist
-        ? (p.total == 0 ? 'Add steps to a checklist in this plan' : '${p.done} of ${p.total} done')
-        : (p.target == null ? '${_amount(p, p.current)} so far' : '${_amount(p, p.current)} of ${_amount(p, p.target!)}');
+        ? (p.total == 0 ? l.planning_progressAddStepsPrompt : l.planning_progressStepsDone(p.done, p.total))
+        : (p.target == null
+            ? l.planning_progressSoFar(_amount(p, p.current))
+            : l.planning_progressAmountOf(_amount(p, p.current), _amount(p, p.target!)));
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Expanded(child: Text(block.title ?? 'Progress', style: theme.textTheme.titleMedium)),
+        Expanded(child: Text(block.title ?? AppLocalizations.of(context)!.planning_progressDefaultTitle, style: theme.textTheme.titleMedium)),
         if (menu != null) menu!,
       ]),
       // No bar at the top (owner 2026-12-06): the line says how far, and
@@ -623,7 +664,7 @@ class ProgressBlockView extends ConsumerWidget {
       // Room above and below how far (owner 2026-12-06).
       const Gap(Spacing.md),
       Semantics(
-        label: '$summary, ${(p.fraction * 100).round()} percent',
+        label: l.planning_progressSemSummary(summary, (p.fraction * 100).round()),
         excludeSemantics: true,
         // How far, as 3/7, and the percent at the other end, larger and
         // bold (owner 2026-12-06). No percent without a target.
@@ -635,11 +676,11 @@ class ProgressBlockView extends ConsumerWidget {
                     ? PlanningRollingMoney(
                         minor: p.current,
                         currency: p.currency ?? defaultCurrency,
-                        suffix: p.target == null ? ' so far' : ' / ${_amount(p, p.target!)}',
+                        suffix: p.target == null ? ' ${l.planning_progressSoFarSuffix}' : ' / ${_amount(p, p.target!)}',
                       )
                     : PlanningRollingCount(
                         count: p.current,
-                        suffix: p.target == null ? ' so far' : '/${_amount(p, p.target!)}',
+                        suffix: p.target == null ? ' ${l.planning_progressSoFarSuffix}' : '/${_amount(p, p.target!)}',
                       ),
           ),
           if (p.isChecklist ? p.total > 0 : p.target != null) ...[
@@ -653,11 +694,11 @@ class ProgressBlockView extends ConsumerWidget {
       ),
       const Gap(Spacing.md),
       if (p.isComplete)
-        Text('Reached 🎉', style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
+        Text(l.planning_progressReached, style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
       if (r5)
         _ProgressChart(
           block: block,
-          value: (v) => p.isChecklist ? '$v ${v == 1 ? 'step' : 'steps'}' : _amount(p, v),
+          value: (v) => p.isChecklist ? l.planning_progressStepCount(v) : _amount(p, v),
         ),
       // No "By: Target date" row (owner 2026-12-06): the pace line above
       // the card and the plan's own date already say it.
@@ -675,16 +716,15 @@ class ProgressBlockView extends ConsumerWidget {
       if (p.isChecklist && tracked != null) ...[
         const Gap(Spacing.md),
         Builder(builder: (context) {
-          final name = tracked.title ?? 'Checklist';
+          final name = tracked.title ?? l.planning_progressChecklistDefault;
           final choose = lists.length > 1;
-          final title = 'Follows your $name checklist';
-          final body = 'Each item you tick on $name counts as one step toward this goal.'
-              '${choose ? ' Tap to follow a different checklist.' : ''}';
+          final title = l.planning_progressFollowsTitle(name);
+          final body = choose ? l.planning_progressFollowsBodyChoose(name) : l.planning_progressFollowsBody(name);
           final onTap = choose ? () => _pickChecklist(context, ref, lists) : null;
           return Semantics(
             container: true,
             button: choose,
-            label: '$title. $body',
+            label: l.planning_progressFollowsSem(title, body),
             onTap: onTap,
             excludeSemantics: true,
             child: GestureDetector(
@@ -712,7 +752,7 @@ class ProgressBlockView extends ConsumerWidget {
             TextButton.icon(
                 key: const ValueKey('goal-add'),
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Add'),
+                label: Text(l.planning_progressAdd),
                 onPressed: () => _add(context, ref, p)),
             // Only with something in it to deduct.
             if (p.current > 0)
@@ -722,12 +762,12 @@ class ProgressBlockView extends ConsumerWidget {
                   // (owner 2026-12-06).
                   style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
                   icon: const Icon(Icons.remove_rounded),
-                  label: const Text('Deduct'),
+                  label: Text(l.planning_progressDeduct),
                   onPressed: () => _takeOut(context, ref, p)),
             TextButton(
                 key: const ValueKey('goal-target'),
                 onPressed: () => _setTarget(context, ref, p),
-                child: Text(p.target == null ? 'Set target' : 'Change target')),
+                child: Text(p.target == null ? l.planning_progressSetTarget : l.planning_progressChangeTarget)),
           ];
           if (isTextScaledUp(context)) return Wrap(spacing: Spacing.sm, children: buttons);
           // Add and Deduct at their size; the target gets the rest, so
@@ -737,7 +777,7 @@ class ProgressBlockView extends ConsumerWidget {
             Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: buttons.last)),
           ]);
         }),
-      if (r5) ..._checkin(ref, p, meId ?? ref.watch(planningCurrentUserIdProvider)),
+      if (r5) ..._checkin(context, ref, p, meId ?? ref.watch(planningCurrentUserIdProvider)),
     ]);
   }
 }
@@ -753,14 +793,14 @@ class _AmountDialog extends StatefulWidget {
     this.example = 0,
     this.max,
     this.initial,
-    this.noteHint = 'Birthday money',
+    this.noteHint,
     this.helper,
   });
   final String title;
 
   /// Filled in to start (a target being changed).
   final int? initial;
-  final String noteHint;
+  final String? noteHint;
 
   /// A line under the amount ("GHS 70.00 in this goal").
   final String? helper;
@@ -808,6 +848,7 @@ class _AmountDialogState extends State<_AmountDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final parsed = _parsed;
     final max = widget.max;
     final valid = parsed != null && parsed > 0 && (max == null || parsed <= max);
@@ -833,14 +874,14 @@ class _AmountDialogState extends State<_AmountDialog> {
           AppTextFormField(
             controller: _note,
             dictation: true,
-            label: 'Note (optional)',
-            hintText: widget.noteHint,
+            label: l.planning_progressNoteLabel,
+            hintText: widget.noteHint ?? l.planning_progressNoteHintDefault,
             textInputAction: TextInputAction.done,
             inputFormatters: [CodePointLengthFormatter(120)],
           ),
       ]),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.commonCancel)),
         FilledButton(
           onPressed: valid
               ? () {
@@ -884,7 +925,9 @@ class _HabitWeek extends StatelessWidget {
             final filled = marked.any((m) => planningSameDay(m, d));
             final isToday = planningSameDay(d, today);
             return Semantics(
-              label: '${DateFormat('EEEE').format(d)}, ${filled ? 'counted' : 'not yet'}',
+              label: filled
+                  ? AppLocalizations.of(context)!.planning_progressDaySemCounted(DateFormat('EEEE').format(d))
+                  : AppLocalizations.of(context)!.planning_progressDaySemNotYet(DateFormat('EEEE').format(d)),
               excludeSemantics: true,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 AnimatedContainer(
@@ -934,7 +977,7 @@ class _ProgressChart extends ConsumerWidget {
     Widget section(Widget chart) => Padding(
           padding: const EdgeInsets.only(top: Spacing.md),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Progress over time', style: theme.textTheme.titleSmall),
+            Text(AppLocalizations.of(context)!.planning_progressOverTime, style: theme.textTheme.titleSmall),
             const Gap(Spacing.sm),
             chart,
           ]),
@@ -942,7 +985,7 @@ class _ProgressChart extends ConsumerWidget {
     if (h == null) {
       return async.isLoading ? section(const SchimmerSkeleton(height: 220)) : const SizedBox.shrink();
     }
-    final summary = planningHistorySummary(h, value: value, date: MyDateFormat.toDateShort);
+    final summary = planningHistorySummary(AppLocalizations.of(context)!, h, value: value, date: MyDateFormat.toDateShort);
     if (h.isHabit) {
       if (h.weeks.isEmpty) return const SizedBox.shrink();
       // Taller than the default (owner 2026-12-06).
@@ -1020,16 +1063,16 @@ class _CheckinPromptState extends ConsumerState<_CheckinPrompt> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Spacing.md, Spacing.md, Spacing.md, Spacing.xs),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text("How's it going?", style: theme.textTheme.titleSmall),
+            Text(AppLocalizations.of(context)!.planning_progressCheckinTitle, style: theme.textTheme.titleSmall),
             const Gap(Spacing.xs),
-            Text('Add a line for this week',
+            Text(AppLocalizations.of(context)!.planning_progressCheckinBody,
                 style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
             Wrap(spacing: Spacing.sm, children: [
               TextButton(
                 onPressed: () => showGoalCheckinSheet(context, args: widget.args, block: widget.block),
-                child: const Text('Add'),
+                child: Text(AppLocalizations.of(context)!.planning_progressAdd),
               ),
-              TextButton(onPressed: () => _later(key), child: const Text('Not this week')),
+              TextButton(onPressed: () => _later(key), child: Text(AppLocalizations.of(context)!.planning_progressCheckinNotThisWeek)),
             ]),
           ]),
         ),
@@ -1065,7 +1108,7 @@ class _GoalStoryState extends State<_GoalStory> {
       key: const ValueKey('goal-story'),
       padding: const EdgeInsets.only(top: Spacing.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text("How it's been going", style: theme.textTheme.titleSmall),
+        Text(AppLocalizations.of(context)!.planning_progressStoryTitle, style: theme.textTheme.titleSmall),
         const Gap(Spacing.xs),
         AnimatedKeyedColumn(children: [
           for (final c in shown)
@@ -1080,7 +1123,7 @@ class _GoalStoryState extends State<_GoalStory> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('${planningFeelingEmoji(c.feeling)}  ${c.line}', style: theme.textTheme.bodyLarge),
                       Text(
-                        MyDateFormat.join([widget.who(c.userId), 'Week of ${MyDateFormat.toDateShort(c.weekStart)}']),
+                        MyDateFormat.join([widget.who(c.userId), AppLocalizations.of(context)!.planning_progressWeekOf(MyDateFormat.toDateShort(c.weekStart))]),
                         style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                       ),
                     ]),
@@ -1095,7 +1138,7 @@ class _GoalStoryState extends State<_GoalStory> {
             ),
         ]),
         if (!_all && all.length > 4)
-          TextButton(onPressed: () => setState(() => _all = true), child: const Text('Show all')),
+          TextButton(onPressed: () => setState(() => _all = true), child: Text(AppLocalizations.of(context)!.planning_progressShowAll)),
       ]),
     );
   }

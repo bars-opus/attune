@@ -9,6 +9,7 @@ import 'package:attune/core/contacts/contact_card.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart'
     show
         ChatController,
@@ -108,10 +109,12 @@ Future<void> sendPlanningContactInChat(
   final sent = await send(ref, relationshipId, card);
   if (!context.mounted) return;
   if (sent) {
-    context.showInfoSnackbar('${card.name} was sent to $chatName.');
+    context.showInfoSnackbar(
+      AppLocalizations.of(context)!.planning_contactShareSent(card.name, chatName),
+    );
   } else {
     context.showErrorSnackbar(
-      'Your chat isn’t available right now, so the contact wasn’t sent.',
+      AppLocalizations.of(context)!.planning_contactShareContactFailed,
     );
   }
 }
@@ -128,7 +131,7 @@ List<ContactExtraAction> planningSendInChatAction(
   if (ref.read(planningContactSendEnabledProvider).valueOrNull ?? false)
     ContactExtraAction(
       key: const ValueKey('contact-send-in-chat'),
-      label: 'Send in chat',
+      label: AppLocalizations.of(context)!.planning_contactShareSendInChat,
       icon: Icons.send_outlined,
       onTap: () => sendPlanningContactInChat(context, ref, relationshipId, card),
     ),
@@ -200,10 +203,12 @@ Future<void> sendPlanningPlanInChat(
   final sent = await send(ref, relationshipId, plan);
   if (!context.mounted) return;
   if (sent) {
-    context.showInfoSnackbar('${plan.title} was sent to $chatName.');
+    context.showInfoSnackbar(
+      AppLocalizations.of(context)!.planning_contactShareSent(plan.title, chatName),
+    );
   } else {
     context.showErrorSnackbar(
-      'Your chat isn’t available right now, so the plan wasn’t sent.',
+      AppLocalizations.of(context)!.planning_contactSharePlanFailed,
     );
   }
 }

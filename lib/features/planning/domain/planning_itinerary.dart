@@ -7,6 +7,7 @@ import 'package:flutter/material.dart' show DateUtils;
 
 import '../data/planning_models.dart';
 import 'planning_days.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Trips longer than this show only the days that have rows.
 const planningItineraryFillDays = 31;
@@ -103,10 +104,10 @@ List<PlanningItineraryDay> planningItineraryGroups(
 }
 
 /// "Day 1 - Sun, 14 Mar", "Sat, 20 Mar" outside the trip, or "No day yet".
-String planningItineraryHeader(PlanningItineraryDay g) {
-  if (g.day == null) return 'No day yet';
+String planningItineraryHeader(AppLocalizations l, PlanningItineraryDay g) {
+  if (g.day == null) return l.planning_itineraryNoDay;
   final date = MyDateFormat.toDateShort(g.day!);
   return g.dayNumber == null
       ? date
-      : MyDateFormat.join(['Day ${g.dayNumber}', date]);
+      : MyDateFormat.join([l.planning_itineraryDayNumber(g.dayNumber!), date]);
 }

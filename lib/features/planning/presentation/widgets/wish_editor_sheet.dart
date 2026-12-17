@@ -10,6 +10,7 @@ import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -34,11 +35,16 @@ Future<void> showWishEditor(
   required String currency,
 }) {
   final ctl = ref.read(planningEntryProvider(args).notifier);
+  // Read now: the save callback runs after an await.
+  final l = AppLocalizations.of(context)!;
   return BottomSheetUtils.showDocumentationBottomSheet<void>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
     widget: WishEditor(
-      title: wish == null ? 'Add a wish' : 'Edit wish',
+      title:
+          wish == null
+              ? AppLocalizations.of(context)!.planning_wishEditorAddWish
+              : AppLocalizations.of(context)!.planning_wishEditorEditWish,
       currency: wish?.currency ?? currency,
       name: wish?.text ?? '',
       url: wish?.url,
@@ -52,13 +58,11 @@ Future<void> showWishEditor(
           return null;
         } on PlanningStaleVersion {
           if (context.mounted) {
-            context.showInfoSnackbar(
-              'This wish just changed. Showing the latest.',
-            );
+            context.showInfoSnackbar(l.planning_wishEditorChanged);
           }
           return null;
         } catch (e) {
-          return planningErrorMessage(mapPlanningError(e));
+          return planningErrorText(l, mapPlanningError(e));
         }
       },
     ),
@@ -76,11 +80,16 @@ Future<void> showWishIdeaEditor(
   required String partner,
 }) {
   final ctl = ref.read(planningEntryProvider(args).notifier);
+  // Read now: the save callback runs after an await.
+  final l = AppLocalizations.of(context)!;
   return BottomSheetUtils.showDocumentationBottomSheet<void>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
     widget: WishEditor(
-      title: idea == null ? 'Add an idea for $partner' : 'Edit idea',
+      title:
+          idea == null
+              ? AppLocalizations.of(context)!.planning_wishEditorAddIdea(partner)
+              : AppLocalizations.of(context)!.planning_wishEditorEditIdea,
       currency: currency,
       name: idea?.text ?? '',
       url: idea?.url,
@@ -100,7 +109,7 @@ Future<void> showWishIdeaEditor(
         } on PlanningStaleVersion {
           return null;
         } catch (e) {
-          return planningErrorMessage(mapPlanningError(e));
+          return planningErrorText(l, mapPlanningError(e));
         }
       },
     ),
@@ -174,13 +183,13 @@ class _WishEditorState extends State<WishEditor> {
   }
 
   String? get _nameError =>
-      _tried && _name.text.trim().isEmpty ? 'Name the wish' : null;
+      _tried && _name.text.trim().isEmpty ? AppLocalizations.of(context)!.planning_wishEditorNameError : null;
   String? get _urlError =>
-      _url.text.trim().isEmpty ? null : planningUrlError(_url.text);
+      _url.text.trim().isEmpty ? null : planningUrlError(context, _url.text);
   int? get _priceMinor => parsePlanningMoney(_price.text, widget.currency);
   String? get _priceError =>
       _price.text.trim().isNotEmpty && _priceMinor == null
-          ? 'Enter a price like 12.50'
+          ? AppLocalizations.of(context)!.planning_wishEditorPriceError
           : null;
 
   Future<void> _submit() async {
@@ -219,6 +228,7 @@ class _WishEditorState extends State<WishEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final labelColor = scheme.onSurface.withValues(alpha: 0.6);
     final nameError = _nameError;
@@ -236,7 +246,7 @@ class _WishEditorState extends State<WishEditor> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           BottomSheetHeader(
-            actionLabel: 'Save',
+            actionLabel: l.planning_wishEditorSave,
             title: widget.title,
             onPressed: _submit,
           ),
@@ -252,8 +262,8 @@ class _WishEditorState extends State<WishEditor> {
                     dictation: true,
                     autofocus: widget.name.isEmpty,
                     textCapitalization: TextCapitalization.sentences,
-                    label: 'Name',
-                    hintText: 'Headphones, a weekend away…',
+                    label: l.planning_wishEditorName,
+                    hintText: l.planning_wishEditorNameHint,
                     labelColor: labelColor,
                     height: height(nameError),
                     errorText: nameError,
@@ -266,8 +276,8 @@ class _WishEditorState extends State<WishEditor> {
                     keyboardType: TextInputType.url,
                     autocorrect: false,
                     enableSuggestions: false,
-                    label: 'Link (optional)',
-                    hintText: 'shop.example/item',
+                    label: l.planning_wishEditorLink,
+                    hintText: l.planning_wishEditorLinkHint,
                     labelColor: labelColor,
                     height: height(urlError),
                     errorText: urlError,
@@ -283,7 +293,7 @@ class _WishEditorState extends State<WishEditor> {
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
                     ],
-                    label: 'Price (optional)',
+                    label: l.planning_wishEditorPrice,
                     hintText: planningMoneyHint(widget.currency),
                     suffixText: widget.currency,
                     labelColor: labelColor,
@@ -300,8 +310,8 @@ class _WishEditorState extends State<WishEditor> {
                     keyboardType: TextInputType.multiline,
                     minLines: 2,
                     maxLines: 6,
-                    label: 'Size, colour or notes',
-                    hintText: 'Medium, in blue',
+                    label: l.planning_wishEditorNotes,
+                    hintText: l.planning_wishEditorNotesHint,
                     labelColor: labelColor,
                     inputFormatters: [CodePointLengthFormatter(2000)],
                   ),
@@ -316,7 +326,7 @@ class _WishEditorState extends State<WishEditor> {
                           children: [
                             Expanded(
                               child: Text(
-                                'Most wanted',
+                                l.planning_wishEditorMostWanted,
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
                             ),

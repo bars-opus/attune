@@ -1,6 +1,8 @@
 // Contacts phase 2: the Planning Contacts block — the model's wire form,
 // the rows, add (from the phone's picker), edit, remove with Undo, Send in
 // chat, reorder, offline adds, and the Insert entry.
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/core/contacts/contact_card.dart';
 import 'package:attune/core/contacts/contact_picker.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
@@ -19,6 +21,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../chat/support/chat_test_harness.dart' show activeConversation;
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -198,7 +202,7 @@ void main() {
       expect(b.type, PlanningBlockType.contacts);
       expect(b.title, 'Suppliers');
       expect(planningFeatureOf(b), PlanningFeature.contacts);
-      final note = planningFeatureNote(PlanningFeature.contacts);
+      final note = planningFeatureNote(_en, PlanningFeature.contacts);
       expect(note.body, isNot(contains(RegExp(r'\d'))));
     });
 
@@ -215,12 +219,13 @@ void main() {
     });
 
     test('Insert offers Contacts', () {
+      final l = lookupAppLocalizations(const Locale('en'));
       final tool =
-          planningBlockTools
+          planningBlockTools(l)
               .where((t) => t.$1 == PlanningBlockType.contacts)
               .single;
       expect(tool.$3, 'Contacts');
-      expect(planningBlockLabel(PlanningBlockType.contacts), 'Contacts');
+      expect(planningBlockLabel(l, PlanningBlockType.contacts), 'Contacts');
     });
   });
 
@@ -249,13 +254,13 @@ void main() {
       // The rows never show a number or an address.
       expect(find.textContaining('4567'), findsNothing);
       expect(find.textContaining('@'), findsNothing);
-      expect(find.text(planningContactsEmpty), findsNothing);
+      expect(find.text(AppLocalizationsEn().planning_contactsEmpty), findsNothing);
     },
   );
 
   testWidgets('empty: a helpful sentence and Add a contact', (tester) async {
     await _pump(tester, _gateway(items: const []));
-    expect(find.text(planningContactsEmpty), findsOneWidget);
+    expect(find.text(AppLocalizationsEn().planning_contactsEmpty), findsOneWidget);
     expect(find.text('Add a contact'), findsWidgets);
   });
 
@@ -286,7 +291,7 @@ void main() {
     });
     expect(find.text('Yaw Boateng'), findsOneWidget);
     expect(find.text('Photographer'), findsOneWidget);
-    expect(find.text(planningContactsEmpty), findsNothing);
+    expect(find.text(AppLocalizationsEn().planning_contactsEmpty), findsNothing);
   });
 
   testWidgets('add offline: the row shows at once and waits in the outbox', (
@@ -461,6 +466,6 @@ void main() {
     await tester.pumpAndSettle();
     await _tap(tester, find.text('Contacts'));
     expect(g.callsTo('add_planning_block').single['p_block_type'], 'contacts');
-    expect(find.text(planningContactsEmpty), findsOneWidget);
+    expect(find.text(AppLocalizationsEn().planning_contactsEmpty), findsOneWidget);
   });
 }

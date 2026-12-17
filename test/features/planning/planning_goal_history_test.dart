@@ -1,7 +1,10 @@
 // Planning workspace Round 5, Task 7: the history read, the habit week
 // maths and the chart series / summary (no names, ever).
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/domain/goal_history.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _en = AppLocalizationsEn();
 
 void main() {
   group('week buckets at the boundary', () {
@@ -57,6 +60,7 @@ void main() {
   test('summary for a number goal', () {
     expect(
       planningHistorySummary(
+        _en,
         numeric,
         value: (v) => '$v',
         date: d,
@@ -76,6 +80,7 @@ void main() {
     });
     expect(
       planningHistorySummary(
+        _en,
         steps,
         value: (v) => '$v steps',
         date: d,
@@ -99,7 +104,7 @@ void main() {
     });
     expect(habit.isHabit, isTrue);
     expect(habit.weeks.length, 12);
-    final text = planningHistorySummary(habit, value: (v) => '$v', date: d);
+    final text = planningHistorySummary(_en, habit, value: (v) => '$v', date: d);
     expect(text, 'This week 3 of 5; 12 weeks shown');
     expect(text, isNot(matches(RegExp(r'Ama|Kofi|You'))));
   });

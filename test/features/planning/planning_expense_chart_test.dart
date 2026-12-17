@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/charts/app_pie_chart.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
@@ -14,6 +15,8 @@ import '../../helpers/info_row_value.dart';
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 
+final _en = AppLocalizationsEn();
+
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
 Map<String, dynamic> _expense(String id, String text, int minor, {String currency = 'GHS', String paidBy = 'u-a'}) =>
@@ -25,7 +28,7 @@ PlanningItem _item(String id, String text, int minor, {String currency = 'GHS', 
 void main() {
   group('planningExpenseChart', () {
     test('one slice per line in whole units, biggest first, each paid or not', () {
-      final c = planningExpenseChart([
+      final c = planningExpenseChart(_en, [
         _item('1', 'Hotel', 20000),
         _item('2', 'Taxi', 1500, paid: true),
         _item('3', 'Taxi', 500),
@@ -39,7 +42,7 @@ void main() {
     });
 
     test('past eight lines the smallest share one Other slice, paid only if all of them are', () {
-      final c = planningExpenseChart([for (var i = 1; i <= 10; i++) _item('$i', 'x$i', i * 100, paid: i <= 2)])!;
+      final c = planningExpenseChart(_en, [for (var i = 1; i <= 10; i++) _item('$i', 'x$i', i * 100, paid: i <= 2)])!;
       expect(c.slices, hasLength(8));
       expect(c.slices.last.label, 'Other');
       expect(c.slices.last.value, 1.0 + 2.0 + 3.0);
@@ -48,6 +51,7 @@ void main() {
 
     test("with a budget left in the same currency, a last slice shows what's left", () {
       final c = planningExpenseChart(
+        _en,
         [for (var i = 1; i <= 10; i++) _item('$i', 'x$i', i * 100)],
         budgetLeft: (minor: 50000, currency: 'GHS'),
       )!;
@@ -58,17 +62,17 @@ void main() {
 
     test('no budget slice when the budget is used up or in another currency', () {
       final items = [_item('1', 'Hotel', 20000), _item('2', 'Taxi', 1500)];
-      expect(planningExpenseChart(items, budgetLeft: (minor: 0, currency: 'GHS'))!.slices, hasLength(2));
-      expect(planningExpenseChart(items, budgetLeft: (minor: 5000, currency: 'USD'))!.slices, hasLength(2));
+      expect(planningExpenseChart(_en, items, budgetLeft: (minor: 0, currency: 'GHS'))!.slices, hasLength(2));
+      expect(planningExpenseChart(_en, items, budgetLeft: (minor: 5000, currency: 'USD'))!.slices, hasLength(2));
     });
 
     test('fewer than two amounts is not worth a chart', () {
-      expect(planningExpenseChart([_item('1', 'Hotel', 20000)]), isNull);
-      expect(planningExpenseChart([]), isNull);
+      expect(planningExpenseChart(_en, [_item('1', 'Hotel', 20000)]), isNull);
+      expect(planningExpenseChart(_en, []), isNull);
     });
 
     test('with several currencies it charts the one with most spent, and says others are left out', () {
-      final c = planningExpenseChart([
+      final c = planningExpenseChart(_en, [
         _item('1', 'Hotel', 20000),
         _item('2', 'Taxi', 1500),
         _item('3', 'Visa', 5000, currency: 'USD'),

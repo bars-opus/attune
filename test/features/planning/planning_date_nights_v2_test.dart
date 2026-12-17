@@ -1,4 +1,5 @@
 // Date nights v2 (docs/superpowers/plans/2026-12-07-date-nights-v2.md).
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
@@ -19,6 +20,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 Map<String, dynamic> _idea(String id, String label, {String? note, String? url, Map<String, dynamic>? preview}) => {
   ...fakeItemJson(id: id, text: label),
@@ -81,8 +84,8 @@ void main() {
     test("Date nights asks When's the date?", () {
       final q = planningStarterQuestion('date_nights');
       expect(q, isA<DateQuestion>());
-      expect(q!.prompt, "When's the date?");
-      expect((q as DateQuestion).label, 'The date');
+      expect(q!.prompt(_en), "When's the date?");
+      expect((q as DateQuestion).label(_en), 'The date');
     });
   });
 

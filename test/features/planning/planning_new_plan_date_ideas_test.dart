@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // New plan in Date nights (owner 2026-12-07): the + stays fast for couples
 // who know what they're doing, and helps the ones who don't. The title
 // suggests library ideas (a picked one fills "The plan" with what it is and
@@ -12,6 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _l = lookupAppLocalizations(const Locale('en'));
 
 PlanningCategory _cat(String seedKey) => PlanningCategory.fromJson(
   fakeCategoryJson(
@@ -98,17 +101,17 @@ void main() {
 
   group('dateIdeaSuggestions', () {
     test('a word starting with what was typed; title starts first', () {
-      final s = dateIdeaSuggestions('bowl');
-      expect(s.first.title, 'Bowling');
+      final s = dateIdeaSuggestions(_l, 'bowl');
+      expect(s.first.title(_l), 'Bowling');
     });
 
     test('one letter, or a title that already is an idea: none', () {
-      expect(dateIdeaSuggestions('b'), isEmpty);
-      expect(dateIdeaSuggestions('Bowling'), isEmpty);
+      expect(dateIdeaSuggestions(_l, 'b'), isEmpty);
+      expect(dateIdeaSuggestions(_l, 'Bowling'), isEmpty);
     });
 
     test('at most three', () {
-      expect(dateIdeaSuggestions('st').length, lessThanOrEqualTo(3));
+      expect(dateIdeaSuggestions(_l, 'st').length, lessThanOrEqualTo(3));
     });
   });
 
@@ -118,6 +121,7 @@ void main() {
       () {
         final idea = dateIdeaNamed('Bowling')!;
         final d = dateIdeaPlanDelta(
+          _l,
           (_planText['payload'] as Map)['delta'] as List,
           idea,
         );
@@ -128,10 +132,10 @@ void main() {
             'attributes': {'header': 2},
           },
         ]);
-        expect(d[2], {'insert': '${idea.about}\n'});
+        expect(d[2], {'insert': '${idea.about(_l)}\n'});
         expect(
           d.where((o) => (o['attributes'] as Map?)?['list'] == 'bullet').length,
-          idea.activities.length,
+          idea.activities(_l).length,
         );
         expect(
           d.last['insert'],
@@ -162,7 +166,7 @@ void main() {
     final delta = (update['p_payload'] as Map)['delta'] as List;
     expect(
       delta.any(
-        (o) => (o as Map)['insert'] == '${dateIdeaNamed('Bowling')!.about}\n',
+        (o) => (o as Map)['insert'] == '${dateIdeaNamed('Bowling')!.about(_l)}\n',
       ),
       isTrue,
     );

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -55,10 +56,10 @@ abstract class NoteTextSaver {
   int get maxPayloadBytes;
 
   /// Said when the block turns out to be gone.
-  String get goneMessage;
+  String goneMessage(AppLocalizations l);
 
   /// The conflict sheet's title.
-  String get conflictTitle;
+  String conflictTitle(AppLocalizations l);
 
   /// Called from the block's build: watch whatever the saver needs.
   void watch(WidgetRef ref) {}
@@ -91,14 +92,14 @@ class NoteTextBlock extends ConsumerStatefulWidget {
     required this.version,
     required this.saverFor,
     this.autofocus = false,
-    this.placeholder = 'Write something…',
+    this.placeholder,
   });
   final String blockId;
   final List<Map<String, dynamic>> delta;
   final int version;
   final NoteTextSaver Function(WidgetRef ref) saverFor;
   final bool autofocus;
-  final String placeholder;
+  final String? placeholder;
 
   static const debounce = Duration(seconds: 1);
 
@@ -271,8 +272,9 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
     return false;
   }
 
-  void _snack(String message) {
-    if (mounted) context.showInfoSnackbar(message);
+  /// The message is built only while mounted (no lookup on a gone context).
+  void _snack(String Function(AppLocalizations l) message) {
+    if (mounted) context.showInfoSnackbar(message(AppLocalizations.of(context)!));
   }
 
   Future<bool> _save({bool quiet = false}) {
@@ -293,10 +295,10 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
     // Two server limits apply: characters of text AND payload bytes. Non-Latin
     // text and emoji reach the byte cap first.
     if (_tooBig(clean)) {
-      if (!quiet && mounted) context.showWarningSnackbar('That text is too long to save. Split it into two blocks.');
+      if (!quiet && mounted) context.showWarningSnackbar(AppLocalizations.of(context)!.planning_noteTooLong);
       return false;
     }
-    if (clean.changed && !quiet) _snack('Some formatting is not supported here and was removed.');
+    if (clean.changed && !quiet) _snack((l) => l.planning_noteFormattingRemoved);
     _dirty = false;
     try {
       final result = await _saver.save(widget.blockId, _baseVersion, clean.ops);
@@ -321,7 +323,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
   }
 
   Future<bool> _resolve(NoteConflict theirs, List<Map<String, dynamic>> mine) async {
-    final choice = await showConflictSheet(context, theirs: theirs.plainText, title: _saver.conflictTitle);
+    final choice = await showConflictSheet(context, theirs: theirs.plainText, title: _saver.conflictTitle(AppLocalizations.of(context)!));
     if (!mounted || choice == null) return false;
     switch (choice) {
       case ConflictChoice.keepMine:
@@ -330,7 +332,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
         return _saveOnce(quiet: false);
       case ConflictChoice.copyMine:
         await Clipboard.setData(ClipboardData(text: deltaPlainText(mine)));
-        _snack('Your text is copied.');
+        _snack((l) => l.planning_noteCopied);
         _useTheirs(theirs);
         return true;
       case ConflictChoice.useTheirs:
@@ -386,7 +388,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
             controller: _controller,
             focusNode: _focus,
             scrollController: _scroll,
-            config: planningQuillEditorConfig(context, placeholder: widget.placeholder, editable: true),
+            config: planningQuillEditorConfig(context, placeholder: widget.placeholder ?? AppLocalizations.of(context)!.planning_noteWritePlaceholder, editable: true),
           ),
         ),
       ),

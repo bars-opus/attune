@@ -2,6 +2,7 @@
 // plan, as Planning lists them (each category's icon in its colour, hidden
 // ones left out). Picking one opens that category with its New plan sheet,
 // so the plan is made exactly as it would be from Planning.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
@@ -53,13 +54,14 @@ class PlanningCategoryPickerSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final async = ref.watch(planningHomeProvider(relationshipId));
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const BottomSheetHeader(title: 'Start a plan', showAction: false),
+        BottomSheetHeader(title: l.planning_startPlanTitle, showAction: false),
         Padding(
           padding: const EdgeInsets.fromLTRB(
             Spacing.lg,
@@ -68,7 +70,7 @@ class PlanningCategoryPickerSheet extends ConsumerWidget {
             Spacing.sm,
           ),
           child: Text(
-            'Which kind of plan? It opens in Planning, ready for lists, a budget and a countdown.',
+            l.planning_startPlanIntro,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -79,9 +81,9 @@ class PlanningCategoryPickerSheet extends ConsumerWidget {
             skipLoadingOnReload: true,
             loading:
                 // Planning's skeleton, never a spinner.
-                () => const SizedBox(
+                () => SizedBox(
                   height: 240,
-                  child: PlanningEntriesSkeleton(label: 'Loading categories'),
+                  child: PlanningEntriesSkeleton(label: l.planning_homeLoadingCategories),
                 ),
             error:
                 (e, _) => Padding(
@@ -89,13 +91,13 @@ class PlanningCategoryPickerSheet extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text("Couldn't load your plans."),
+                      Text(l.planning_startPlanLoadError),
                       TextButton(
                         onPressed:
                             () => ref.invalidate(
                               planningHomeProvider(relationshipId),
                             ),
-                        child: const Text('Try again'),
+                        child: Text(l.errorRetry),
                       ),
                     ],
                   ),

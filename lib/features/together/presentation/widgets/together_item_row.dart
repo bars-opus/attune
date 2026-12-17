@@ -4,6 +4,7 @@ import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -60,7 +61,8 @@ String togetherWhoLabel(
         color: look.color,
         label: type == null || type == PlanningEventType.other
             ? name
-            : type.label,
+            // English until the Together wave gives this row a context.
+            : type.label(AppLocalizationsEn()),
       );
   }
   return (

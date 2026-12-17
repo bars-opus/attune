@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/app_date_range_picker.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
@@ -30,7 +31,7 @@ class DatePollBlockView extends ConsumerWidget {
   Future<void> _suggest(BuildContext context, WidgetRef ref) async {
     final now = DateTime.now();
     final r = await showAppDateRangePicker(
-        context: context, firstDate: DateTime(now.year - 1), lastDate: DateTime(now.year + 5), helpText: 'Suggest dates');
+        context: context, firstDate: DateTime(now.year - 1), lastDate: DateTime(now.year + 5), helpText: AppLocalizations.of(context)!.planning_datePollSuggest);
     if (r == null || !context.mounted) return;
     await _guard(context, () => ref.read(planningEntryProvider(args).notifier).addPollOption(block.id, r.start, r.end));
   }
@@ -45,20 +46,21 @@ class DatePollBlockView extends ConsumerWidget {
       return; // nothing was removed, so there is nothing to undo
     }
     if (!context.mounted) return;
-    context.showInfoSnackbar('Dates removed',
-        actionLabel: 'Undo', onAction: () => ctl.restoreItem(block.id, option.id, index: index));
+    context.showInfoSnackbar(AppLocalizations.of(context)!.planning_datePollRemoved,
+        actionLabel: AppLocalizations.of(context)!.todos_undo, onAction: () => ctl.restoreItem(block.id, option.id, index: index));
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l = AppLocalizations.of(context)!;
     final me = ref.watch(planningCurrentUserIdProvider);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(block.title ?? 'Date poll', style: theme.textTheme.titleMedium),
+      Text(block.title ?? l.planning_toolTrayDatePoll, style: theme.textTheme.titleMedium),
       const Gap(Spacing.xs),
       if (block.items.isEmpty)
-        Text('Suggest a few dates and vote on what works.', style: TextStyle(color: scheme.outline)),
+        Text(l.planning_datePollEmpty, style: TextStyle(color: scheme.outline)),
       // A removed date closes up, a suggested one opens, Undo puts it back
       // in place (AnimatedKeyedColumn).
       AnimatedKeyedColumn(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -83,7 +85,7 @@ class DatePollBlockView extends ConsumerWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Expanded(
-                  child: Text(formatPlanningRange(option.dateStart, option.dateEnd), style: theme.textTheme.bodyLarge),
+                  child: Text(formatPlanningRange(context, option.dateStart, option.dateEnd), style: theme.textTheme.bodyLarge),
                 ),
                 // Initials, not colour alone, say who it works for.
                 for (final m in members)
@@ -91,7 +93,7 @@ class DatePollBlockView extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(left: Spacing.xs),
                       child: Semantics(
-                        label: 'Works for ${m.displayName}',
+                        label: l.planning_datePollWorksFor(m.displayName),
                         excludeSemantics: true,
                         child: CircleAvatar(
                           radius: 13,
@@ -104,7 +106,7 @@ class DatePollBlockView extends ConsumerWidget {
               const Gap(Spacing.xs),
               Wrap(spacing: Spacing.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 FilterChip(
-                  label: const Text('Works for me'),
+                  label: Text(l.planning_datePollWorksForMe),
                   selected: option.votes.contains(me),
                   onSelected: withSelectionHaptic((v) => _guard(
                       context, () => ref.read(planningEntryProvider(args).notifier).vote(block.id, option, v))),
@@ -112,7 +114,7 @@ class DatePollBlockView extends ConsumerWidget {
                 if (members.isNotEmpty && members.every((m) => option.votes.contains(m.id)))
                   FilledButton.tonalIcon(
                     icon: const Icon(Icons.lock_outline_rounded),
-                    label: const Text('Lock it in'),
+                    label: Text(l.planning_countdownLockIt),
                     onPressed: () => _guard(
                         context, () => ref.read(planningEntryProvider(args).notifier).lockPoll(block.id, option.id)),
                   ),
@@ -126,7 +128,7 @@ class DatePollBlockView extends ConsumerWidget {
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             icon: const Icon(Icons.date_range_rounded),
-            label: const Text('Suggest dates'),
+            label: Text(l.planning_datePollSuggest),
             onPressed: () => _suggest(context, ref),
           ),
         ),

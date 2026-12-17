@@ -1,7 +1,10 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart' show Locale;
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:attune/features/subscriptions/data/premium_errors.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Every failure the Planning repository throws. The server raises
 /// `planning:<code>` with a JSON HINT (migration 20261012200100); this
@@ -142,39 +145,43 @@ Map<String, dynamic> _decodeHint(String? hint) {
 }
 
 /// User-facing copy (checklist 5.1, 5.5): actionable, no internals.
-String planningErrorMessage(PlanningError error) => switch (error) {
-      PlanningUnauthorized(inactive: true) => 'Planning is closed for this relationship.',
-      PlanningUnauthorized() => 'Please sign in again to keep planning.',
-      // The screens show the localized copy (flow_accountNotReady).
-      PlanningAccountNotReady() => 'Finish setting up your account first.',
-      PlanningNotFound() => 'That was removed by your partner.',
-      PlanningStaleVersion() => 'Your partner just changed this.',
-      PlanningLimitReached(limit: 'blocks_per_entry') => 'This page is full. Remove a block to add another.',
-      PlanningLimitReached(limit: 'items_per_block') => 'This list is full. Start a new list to add more.',
-      PlanningLimitReached(limit: 'categories') => 'You have the most categories allowed. Hide or delete one first.',
-      PlanningLimitReached(limit: 'text_plain_chars') => 'That text is too long. Split it into two blocks.',
-      PlanningLimitReached(limit: 'pinned_per_category') => 'You can pin up to 20 plans here. Unpin one to pin this.',
-      PlanningLimitReached(limit: 'table_rows') => 'This table is full (500 rows). Start a new table to add more.',
-      PlanningLimitReached(limit: 'contributions') => 'This goal is full (5,000 entries). Start a new one to keep going.',
-      PlanningHabitDayTaken() => 'Already counted for that day.',
-      PlanningPickDuplicate() => "That's already on the list.",
-      PlanningGoalBelowZero() => 'That would take this goal below zero. Take back a "Deducted" line first.',
-      PlanningLimitReached(limit: 'photos_per_block') => 'A photo block holds 10 photos. Add another photo block.',
-      PlanningLimitReached() => 'That is over the limit. Make it shorter and try again.',
-      PlanningInvalidInput(field: 'title') => 'Give it a title (up to 120 characters).',
-      PlanningInvalidInput(field: 'name') => 'Give it a name (up to 40 characters).',
-      PlanningInvalidInput(field: 'text') => 'Write something (up to 500 characters).',
-      PlanningInvalidInput(field: 'attribute') => 'Some formatting is not supported. Remove it and save again.',
-      PlanningInvalidInput(field: 'url') => 'Enter a web address starting with http:// or https://.',
-      PlanningInvalidInput(field: 'amount_minor' || 'expense') => 'Enter what it was for and an amount like 12.50.',
-      PlanningInvalidInput(field: 'split_share_minor') => "Their share can't be more than the amount.",
-      PlanningInvalidInput(field: 'split_pct' || 'split') => 'Enter a percentage from 0 to 100',
-      PlanningInvalidInput(field: 'repeat') => 'A bill can repeat every month only.',
-      PlanningInvalidInput(field: 'label') => 'Give it a name (up to 120 characters).',
-      PlanningInvalidInput(field: 'currency') => 'Pick a currency.',
-      PlanningInvalidInput(field: 'columns') => 'Give every column a name (up to 40 characters).',
-      PlanningInvalidInput(field: 'path') => "That photo couldn't be added. Try another one.",
-      PlanningInvalidInput() => 'That could not be saved. Check it and try again.',
-      PlanningNetwork() => 'Could not reach Attune. Check your connection and try again.',
-      PlanningPremiumRequired() => 'This is part of Plus.',
+String planningErrorText(AppLocalizations l, PlanningError error) => switch (error) {
+      PlanningUnauthorized(inactive: true) => l.planning_errClosed,
+      PlanningUnauthorized() => l.planning_errSignInAgain,
+      PlanningAccountNotReady() => l.flow_accountNotReady,
+      PlanningNotFound() => l.planning_errRemovedByPartner,
+      PlanningStaleVersion() => l.planning_errPartnerChangedThis,
+      PlanningLimitReached(limit: 'blocks_per_entry') => l.planning_errLimitBlocksPerEntry,
+      PlanningLimitReached(limit: 'items_per_block') => l.planning_errLimitItemsPerBlock,
+      PlanningLimitReached(limit: 'categories') => l.planning_errLimitCategories,
+      PlanningLimitReached(limit: 'text_plain_chars') => l.planning_errLimitTextTooLong,
+      PlanningLimitReached(limit: 'pinned_per_category') => l.planning_errLimitPinned,
+      PlanningLimitReached(limit: 'table_rows') => l.planning_errLimitTableRows,
+      PlanningLimitReached(limit: 'contributions') => l.planning_errLimitContributions,
+      PlanningHabitDayTaken() => l.planning_errHabitDayTaken,
+      PlanningPickDuplicate() => l.planning_errPickDuplicate,
+      PlanningGoalBelowZero() => l.planning_errGoalBelowZero,
+      PlanningLimitReached(limit: 'photos_per_block') => l.planning_errLimitPhotos,
+      PlanningLimitReached() => l.planning_errLimitGeneric,
+      PlanningInvalidInput(field: 'title') => l.planning_errInvalidTitle,
+      PlanningInvalidInput(field: 'name') => l.planning_errInvalidName,
+      PlanningInvalidInput(field: 'text') => l.planning_errInvalidText,
+      PlanningInvalidInput(field: 'attribute') => l.planning_errInvalidAttribute,
+      PlanningInvalidInput(field: 'url') => l.planning_errInvalidUrl,
+      PlanningInvalidInput(field: 'amount_minor' || 'expense') => l.planning_errInvalidAmount,
+      PlanningInvalidInput(field: 'split_share_minor') => l.planning_errInvalidSplitShare,
+      PlanningInvalidInput(field: 'split_pct' || 'split') => l.planning_errInvalidSplitPct,
+      PlanningInvalidInput(field: 'repeat') => l.planning_errInvalidRepeat,
+      PlanningInvalidInput(field: 'label') => l.planning_errInvalidLabel,
+      PlanningInvalidInput(field: 'currency') => l.planning_errInvalidCurrency,
+      PlanningInvalidInput(field: 'columns') => l.planning_errInvalidColumns,
+      PlanningInvalidInput(field: 'path') => l.planning_errInvalidPhoto,
+      PlanningInvalidInput() => l.planning_errInvalidGeneric,
+      PlanningNetwork() => l.planning_errNetworkError,
+      PlanningPremiumRequired() => l.planning_errPlusRequired,
     };
+
+/// Same copy for call sites with no BuildContext, in the app's default
+/// language (English). Prefer [planningErrorText] with the context's l10n.
+String planningErrorMessage(PlanningError error) =>
+    planningErrorText(lookupAppLocalizations(const Locale('en')), error);

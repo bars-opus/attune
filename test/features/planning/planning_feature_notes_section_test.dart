@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
 import 'package:attune/features/planning/domain/planning_template_guides.dart';
 import 'package:attune/features/subscriptions/data/subscription_state.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/subscriptions/presentation/subscription_providers.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ import 'support/planning_test_app.dart';
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 // The note's heading names the category (owner 2026-12-10).
-final _heading = planningTemplateGuide('groceries').heading;
+final _heading = planningTemplateGuide('groceries').heading(_en);
 const _note = ValueKey('planning-guide-note');
 const _readMore = ValueKey('planning-guide-read-more');
 
@@ -68,6 +69,8 @@ Future<void> _toEnd(WidgetTester t) async {
   await t.pumpAndSettle();
 }
 
+final _en = AppLocalizationsEn();
+
 void main() {
   testWidgets(
     'groceries plan: heading and the shop note after the last block',
@@ -110,9 +113,9 @@ void main() {
     );
     await t.pumpAndSettle();
     await _toEnd(t);
-    expect(find.text(planningTemplateGuide(null).heading), findsOneWidget);
+    expect(find.text(planningTemplateGuide(null).heading(_en)), findsOneWidget);
     expect(
-      find.text(planningTemplateGuide(null).note),
+      find.text(planningTemplateGuide(null).note(_en)),
       findsOneWidget,
     );
   });
@@ -132,7 +135,7 @@ void main() {
     await t.pumpAndSettle();
     await _toEnd(t);
     // A gallery template with no guide of its own: the general one.
-    expect(find.text(planningTemplateGuide('wedding').heading), findsOneWidget);
+    expect(find.text(planningTemplateGuide('wedding').heading(_en)), findsOneWidget);
   });
 
   testWidgets('home not loaded: starter notes from the seed key', (t) async {
@@ -166,7 +169,7 @@ void main() {
     expect(
       t.getSemantics(find.byKey(_readMore)),
       matchesSemantics(
-        label: 'Read more: ${guide.title}',
+        label: 'Read more: ${guide.title(_en)}',
         isButton: true,
         hasTapAction: true,
       ),
@@ -187,11 +190,11 @@ void main() {
         of: find.byType(DocumentationTabView),
         matching: find.text(text, skipOffstage: false),
       );
-      expect(inGuide(guide.title), findsOneWidget);
+      expect(inGuide(guide.title(_en)), findsOneWidget);
       expect(inGuide("What it's for"), findsOneWidget);
-      expect(inGuide(guide.about), findsOneWidget);
+      expect(inGuide(guide.about(_en)), findsOneWidget);
       expect(inGuide('How to use it'), findsOneWidget);
-      expect(inGuide(guide.steps.first.text), findsOneWidget);
+      expect(inGuide(guide.steps.first.text(_en)), findsOneWidget);
       // What this plan's own blocks do, further down the guide.
       await t.scrollUntilVisible(
         inGuide('At the shop'),
@@ -203,7 +206,7 @@ void main() {
             )
             .first,
       );
-      expect(inGuide('The blocks in your ${guide.thing}'), findsOneWidget);
+      expect(inGuide(guide.blocksTitle(_en)), findsOneWidget);
       expect(inGuide('At the shop'), findsOneWidget);
       expect(find.text('FAQs'), findsOneWidget);
       expect(t.takeException(), isNull);
@@ -251,17 +254,17 @@ void main() {
 
     testWidgets('without Plus: why a new plan started blank', (t) async {
       await openFaqs(t, PremiumTier.none);
-      expect(find.text(planningTemplatePlusFaq.question), findsOneWidget);
+      expect(find.text(planningTemplatePlusFaq.question(_en)), findsOneWidget);
     });
 
     testWidgets('with Couples: not asked', (t) async {
       await openFaqs(t, PremiumTier.couples);
-      expect(find.text(planningTemplatePlusFaq.question), findsNothing);
+      expect(find.text(planningTemplatePlusFaq.question(_en)), findsNothing);
     });
 
     testWidgets('subscriptions off: not asked', (t) async {
       await openFaqs(t, PremiumTier.none, on: false);
-      expect(find.text(planningTemplatePlusFaq.question), findsNothing);
+      expect(find.text(planningTemplatePlusFaq.question(_en)), findsNothing);
     });
   });
 }

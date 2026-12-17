@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../planning_providers.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import '../planning_ui.dart';
 import '../widgets/planning_recent.dart';
 import '../widgets/planning_skeletons.dart';
@@ -33,7 +34,7 @@ class PlanningRecentScreen extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         centerTitle: false,
         title: Text(
-          'Recent',
+          AppLocalizations.of(context)!.planning_recentTitle,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -59,7 +60,7 @@ class PlanningRecentScreen extends ConsumerWidget {
                   .arrange(s.pinned, s.entries);
               final groups = [
                 if (shown.pinned.isNotEmpty)
-                  (title: 'Pinned', items: shown.pinned),
+                  (title: AppLocalizations.of(context)!.planning_recentPinned, items: shown.pinned),
                 for (final g in noteDateSections(
                   shown.rest,
                   (e) => e.entry.lastActivityAt,
@@ -119,10 +120,10 @@ class PlanningRecentScreen extends ConsumerWidget {
                               ],
                             ),
                             if (s.loadingMore)
-                              const SliverToBoxAdapter(
+                              SliverToBoxAdapter(
                                 child: Padding(
-                                  padding: EdgeInsets.all(Spacing.md),
-                                  child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
+                                  padding: const EdgeInsets.all(Spacing.md),
+                                  child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: AppLocalizations.of(context)!.planning_recentLoadingMore),
                                 ),
                               ),
                           ],

@@ -3,6 +3,7 @@
 // circle, the event's name under it (tap to rename) and its kind (tap to
 // change); the pills on the sheet below. Date nights back to the plain
 // header.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/features/planning/domain/planning_event_type.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
@@ -12,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
@@ -90,8 +93,8 @@ void main() {
       ],
       reason: 'the server\'s planning_v2_event_types()',
     );
-    expect(PlanningEventType.wedding.whenPrompt, "When's the wedding?");
-    expect(PlanningEventType.other.whenPrompt, "When's the day?");
+    expect(PlanningEventType.wedding.whenPrompt(_en), "When's the wedding?");
+    expect(PlanningEventType.other.whenPrompt(_en), "When's the day?");
   });
 
   testWidgets('an event opens on its cover: the icon, the name, its kind', (

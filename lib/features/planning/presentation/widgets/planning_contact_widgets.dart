@@ -3,6 +3,7 @@
 // a table's Contact column and a to-do / checklist item. All of them are
 // built on the shared contact pieces in lib/core/contacts (the avatar, the
 // form that chooses from the phone or takes it typed in, the call link).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/contacts/contact_actions_sheet.dart';
 import 'package:attune/core/contacts/contact_avatar.dart';
@@ -36,17 +37,19 @@ class PlanningContactField extends StatelessWidget {
   final String? label;
 
   Future<void> _edit(BuildContext context) async {
+    final l = AppLocalizations.of(context)!;
     final card = await showContactFormSheet(
       context,
       initial: contact,
-      title: contact == null ? 'Add a contact' : 'Edit contact',
-      saveLabel: contact == null ? 'Add' : 'Save',
+      title: contact == null ? l.planning_contactFieldAdd : l.planning_contactFieldEdit,
+      saveLabel: contact == null ? l.planning_contactFieldAddSave : l.commonSave,
     );
     if (card != null && card != contact) onChanged(card);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final card = contact;
     return InfoRowWidget(
@@ -59,10 +62,10 @@ class PlanningContactField extends StatelessWidget {
       padAvatarTop: false,
       iconSize: 20.h,
       iconColor: scheme.primary,
-      title: card?.name ?? (label == null ? 'Add a contact' : label!),
+      title: card?.name ?? (label == null ? l.planning_contactFieldAdd : label!),
       subtitle:
           card == null
-              ? (label == null ? '' : 'No contact yet')
+              ? (label == null ? '' : l.planning_contactFieldNone)
               : (card.displayRole ?? label ?? ''),
       padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
       showDivider: false,
@@ -72,7 +75,7 @@ class PlanningContactField extends StatelessWidget {
               ? null
               : IconButton(
                 key: const ValueKey('planning-contact-field-clear'),
-                tooltip: 'Remove ${card.name}',
+                tooltip: l.planning_contactFieldRemove(card.name),
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () => onChanged(null),
               ),
@@ -95,11 +98,12 @@ class PlanningContactCallButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final c = card;
     final phone = c?.firstPhone;
     if (c == null || phone == null) return const SizedBox.shrink();
     return IconButton(
-      tooltip: 'Call ${c.name}',
+      tooltip: l.planning_contactCall(c.name),
       icon: Icon(
         Icons.call_outlined,
         color: Theme.of(context).colorScheme.primary,
@@ -131,7 +135,7 @@ class PlanningContactChip extends StatelessWidget {
     container: true,
     button: true,
     label: card.name,
-    hint: 'Opens what you can do with this contact',
+    hint: AppLocalizations.of(context)!.planning_contactChipHint,
     excludeSemantics: true,
     child: InkWell(
       onTap: onTap,

@@ -19,11 +19,13 @@ import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/widgets/wheel_picker_sheet.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../data/planning_models.dart';
@@ -102,15 +104,14 @@ Future<PlanningItemEdit?> showPlanningItemDetails(
 enum _RepeatKind { never, daily, weekly, monthly, days }
 
 const _units = ['pcs', 'kg', 'g', 'L', 'ml', 'pack'];
-const _weekdays = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
+
+/// Weekday [d] (1 = Monday) in the app's language: full, or short.
+String _weekdayName(BuildContext context, int d, {bool short = false}) {
+  final locale = Localizations.localeOf(context).toString();
+  // 1 Jan 2024 was a Monday.
+  final day = DateTime(2024, 1, d);
+  return (short ? DateFormat.E(locale) : DateFormat.EEEE(locale)).format(day);
+}
 const _maxSteps = 20;
 
 class PlanningItemDetailsSheet extends ConsumerStatefulWidget {
@@ -220,7 +221,8 @@ class _PlanningItemDetailsSheetState
       widget.members.where((m) => m.id != widget.meId).firstOrNull;
 
   String _firstName(PlanningMember? m) =>
-      planningFirstName(m?.displayName) ?? 'your partner';
+      planningFirstName(m?.displayName) ??
+      AppLocalizations.of(context)!.planning_itemDetailsYourPartner;
 
   double? get _quantityValue =>
       double.tryParse(_quantity.text.trim().replaceAll(',', '.'));
@@ -321,7 +323,7 @@ class _PlanningItemDetailsSheetState
     // The app's outlined button, in the error colour.
     return AppButton(
       key: const ValueKey('item-details-delete'),
-      label: 'Delete',
+      label: AppLocalizations.of(context)!.planning_itemDetailsDelete,
       variant: ButtonVariant.outline,
       prefixIcon: Icons.delete_outline_rounded,
       prefixIconColor: scheme.error,
@@ -361,7 +363,7 @@ class _PlanningItemDetailsSheetState
     final t = _time ?? const TimeOfDay(hour: 9, minute: 0);
     final picked = await showWheelPickerSheet(
       context,
-      title: 'Remind me at',
+      title: AppLocalizations.of(context)!.planning_itemDetailsRemindMeAt,
       mode: WheelPickerMode.time,
       initial: DateTime(2000, 1, 1, t.hour, t.minute),
       minimum: DateTime(2000, 1, 1),
@@ -390,7 +392,10 @@ class _PlanningItemDetailsSheetState
         SegmentedButton<String>(
           segments: [
             // One line each, cut with an ellipsis (a long couple name).
-            ButtonSegment(value: widget.meId, label: _oneLine('Me')),
+            ButtonSegment(
+              value: widget.meId,
+              label: _oneLine(AppLocalizations.of(context)!.planning_itemDetailsWhoMe),
+            ),
             if (partner != null)
               ButtonSegment(value: partner.id, label: _oneLine(partnerName)),
             ButtonSegment(value: '', label: _oneLine(couple)),
@@ -408,7 +413,9 @@ class _PlanningItemDetailsSheetState
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              '$partnerName will be asked when you save',
+              AppLocalizations.of(context)!.planning_itemDetailsAskedOnSave(
+                partnerName,
+              ),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -417,7 +424,9 @@ class _PlanningItemDetailsSheetState
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               icon: const Icon(Icons.front_hand_outlined),
-              label: Text('Ask $partnerName'),
+              label: Text(
+                AppLocalizations.of(context)!.planning_itemDetailsAsk(partnerName),
+              ),
               onPressed:
                   () => setState(() {
                     _askPartner = true;
@@ -438,14 +447,14 @@ class _PlanningItemDetailsSheetState
     final couple = coupleLabel(
       ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull,
     );
+    final l = AppLocalizations.of(context)!;
     if (partner == null) {
-      return 'Choose "$couple" when it\'s for both of you.';
+      return l.planning_itemDetailsWhoHintSolo(couple);
     }
     final name = _firstName(partner);
-    return [
-      'Pick who will do it, or "$couple" if either of you can.',
-      if (on && widget.asks) 'Ask $name sends it to $name to accept or decline.',
-    ].join(' ');
+    return on && widget.asks
+        ? l.planning_itemDetailsWhoHintPickAsk(couple, name)
+        : l.planning_itemDetailsWhoHintPick(couple);
   }
 
   Widget _dueRow() => InfoRowWidget(
@@ -454,7 +463,11 @@ class _PlanningItemDetailsSheetState
     iconSize: 20.h,
     iconColor: Theme.of(context).colorScheme.primary,
     title:
-        _due == null ? 'Add a due date' : 'Due ${formatPlanningRange(_due, null)}',
+        _due == null
+            ? AppLocalizations.of(context)!.planning_itemDetailsAddDueDate
+            : AppLocalizations.of(context)!.planning_itemDetailsDue(
+              formatPlanningRange(context, _due, null),
+            ),
     subtitle: '',
     padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
     showDivider: false,
@@ -463,7 +476,7 @@ class _PlanningItemDetailsSheetState
         _due == null
             ? null
             : IconButton(
-              tooltip: 'Clear due date',
+              tooltip: AppLocalizations.of(context)!.planning_itemDetailsClearDueDate,
               icon: const Icon(Icons.close_rounded),
               onPressed:
                   () => setState(() {
@@ -489,11 +502,16 @@ class _PlanningItemDetailsSheetState
   /// Round 3: the price of one ("Price per kg" once a unit is chosen).
   Widget _priceField() => AppTextFormField(
     controller: _price,
-    label: _unit == null ? 'Price each' : 'Price per $_unit',
+    label:
+        _unit == null
+            ? AppLocalizations.of(context)!.planning_itemDetailsPriceEach
+            : AppLocalizations.of(context)!.planning_itemDetailsPricePerUnit(
+              _unit!,
+            ),
     hintText: planningMoneyHint(widget.currency!),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     suffixText: widget.currency,
-    errorText: _tried && _priceBad ? 'Type a price' : null,
+    errorText: _tried && _priceBad ? AppLocalizations.of(context)!.planning_itemDetailsPriceError : null,
     onChanged: (_) => setState(() {}),
   );
 
@@ -508,7 +526,9 @@ class _PlanningItemDetailsSheetState
       child: GlassSelect<String>(
         value: _aisle,
         items: [for (final a in choices) (a, a)],
-        decoration: const InputDecoration(labelText: 'Aisle'),
+        decoration: InputDecoration(
+          labelText: AppLocalizations.of(context)!.planning_itemDetailsAisle,
+        ),
         onChanged: (a) => setState(() => _aisle = a),
       ),
     );
@@ -516,7 +536,7 @@ class _PlanningItemDetailsSheetState
 
   Widget _quantityAndUnit() {
     final units = <(String?, String)>[
-      (null, 'No unit'),
+      (null, AppLocalizations.of(context)!.planning_itemDetailsNoUnit),
       for (final u in _units) (u, u),
       if (_unit != null && !_units.contains(_unit)) (_unit, _unit!),
     ];
@@ -528,7 +548,7 @@ class _PlanningItemDetailsSheetState
         Expanded(
           child: AppTextFormField(
             controller: _quantity,
-            label: 'Quantity',
+            label: AppLocalizations.of(context)!.planning_itemDetailsQuantity,
             labelColor: labelColor,
             hintText: '2',
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -537,7 +557,7 @@ class _PlanningItemDetailsSheetState
                 RegExp(r'^\d{0,8}([.,]\d{0,2})?'),
               ),
             ],
-            errorText: _tried && _quantityBad ? 'Type a number' : null,
+            errorText: _tried && _quantityBad ? AppLocalizations.of(context)!.planning_itemDetailsQuantityError : null,
             onChanged: (_) => setState(() {}),
           ),
         ),
@@ -547,7 +567,7 @@ class _PlanningItemDetailsSheetState
           child: GlassSelect<String?>(
             value: _unit,
             items: units,
-            fieldLabel: 'Unit',
+            fieldLabel: AppLocalizations.of(context)!.planning_itemDetailsUnit,
             labelColor: labelColor,
             onChanged: (u) => setState(() => _unit = u),
           ),
@@ -577,8 +597,7 @@ class _PlanningItemDetailsSheetState
   Widget _turnsRow() {
     final scheme = Theme.of(context).colorScheme;
     final partner = _firstName(_partner);
-    final current = _assignee == widget.meId ? 'you' : partner;
-    final other = _assignee == widget.meId ? partner : 'you';
+    final l = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -592,7 +611,7 @@ class _PlanningItemDetailsSheetState
                 children: [
                   Icon(Icons.swap_horiz_rounded, color: scheme.primary),
                   const Gap(Spacing.md),
-                  const Expanded(child: Text('Take turns')),
+                  Expanded(child: Text(l.planning_itemDetailsTakeTurns)),
                   Switch(value: _turns, onChanged: _setTurns),
                 ],
               ),
@@ -601,7 +620,9 @@ class _PlanningItemDetailsSheetState
         ),
         if (_turns)
           Text(
-            "Swaps between $current and $other each time it's done",
+            _assignee == widget.meId
+                ? l.planning_itemDetailsTurnsYouFirst(partner)
+                : l.planning_itemDetailsTurnsPartnerFirst(partner),
             style: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
@@ -624,7 +645,9 @@ class _PlanningItemDetailsSheetState
               color: Theme.of(context).colorScheme.primary,
             ),
             const Gap(Spacing.md),
-            const Expanded(child: Text('Important')),
+            Expanded(
+              child: Text(AppLocalizations.of(context)!.planning_itemDetailsImportant),
+            ),
             Switch(
               value: _important,
               onChanged: (v) => setState(() => _important = v),
@@ -636,22 +659,23 @@ class _PlanningItemDetailsSheetState
   );
 
   Widget _repeatField() {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         GlassSelect<_RepeatKind>(
           value: _repeat,
-          items: const [
-            (_RepeatKind.never, 'Never'),
-            (_RepeatKind.daily, 'Every day'),
-            (_RepeatKind.weekly, 'Every week'),
-            (_RepeatKind.monthly, 'Every month'),
-            (_RepeatKind.days, 'Chosen days'),
+          items: [
+            (_RepeatKind.never, l.planning_itemDetailsRepeatNever),
+            (_RepeatKind.daily, l.planning_itemDetailsRepeatDaily),
+            (_RepeatKind.weekly, l.planning_itemDetailsRepeatWeekly),
+            (_RepeatKind.monthly, l.planning_itemDetailsRepeatMonthly),
+            (_RepeatKind.days, l.planning_itemDetailsRepeatDays),
           ],
-          decoration: const InputDecoration(
-            labelText: 'Repeat',
-            prefixIcon: Icon(Icons.repeat_rounded),
+          decoration: InputDecoration(
+            labelText: l.planning_itemDetailsRepeat,
+            prefixIcon: const Icon(Icons.repeat_rounded),
           ),
           onChanged: _setRepeat,
         ),
@@ -659,7 +683,7 @@ class _PlanningItemDetailsSheetState
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              'No due date yet, so it starts today.',
+              l.planning_itemDetailsStartsToday,
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
@@ -679,11 +703,13 @@ class _PlanningItemDetailsSheetState
                     button: true,
                     label:
                         _days.contains(d)
-                            ? '${_weekdays[d - 1]}, selected'
-                            : _weekdays[d - 1],
+                            ? l.planning_itemDetailsDaySelected(
+                              _weekdayName(context, d),
+                            )
+                            : _weekdayName(context, d),
                     excludeSemantics: true,
                     child: FilterChip(
-                      label: Text(_weekdays[d - 1].substring(0, 3)),
+                      label: Text(_weekdayName(context, d, short: true)),
                       selected: _days.contains(d),
                       showCheckmark: false,
                       onSelected:
@@ -703,6 +729,7 @@ class _PlanningItemDetailsSheetState
   }
 
   Widget _reminderField() {
+    final l = AppLocalizations.of(context)!;
     final timed =
         _reminder == PlanningReminder.dayOf ||
         _reminder == PlanningReminder.dayBefore;
@@ -712,18 +739,18 @@ class _PlanningItemDetailsSheetState
       children: [
         GlassSelect<PlanningReminder>(
           value: _reminder,
-          items: const [
-            (PlanningReminder.byDefault, 'On the day, in the morning'),
-            (PlanningReminder.dayOf, 'On the day, at a set time'),
-            (PlanningReminder.dayBefore, 'The day before, at a set time'),
-            (PlanningReminder.none, 'No reminder'),
+          items: [
+            (PlanningReminder.byDefault, l.planning_itemDetailsReminderMorning),
+            (PlanningReminder.dayOf, l.planning_itemDetailsReminderDayOf),
+            (PlanningReminder.dayBefore, l.planning_itemDetailsReminderDayBefore),
+            (PlanningReminder.none, l.planning_itemDetailsReminderNone),
           ],
           decoration: InputDecoration(
-            labelText: 'Reminder',
+            labelText: l.planning_itemDetailsReminder,
             prefixIcon: const Icon(Icons.notifications_none_rounded),
             helperText:
                 _due == null && _reminder != PlanningReminder.none
-                    ? 'Add a due date above to get this reminder.'
+                    ? l.planning_itemDetailsReminderNeedsDue
                     : null,
           ),
           onChanged: (r) => setState(() => _reminder = r),
@@ -736,7 +763,9 @@ class _PlanningItemDetailsSheetState
             iconSize: 20.h,
             iconColor: Theme.of(context).colorScheme.primary,
             title:
-                'Remind at ${MyDateFormat.toTime(DateTime(2000, 1, 1, t.hour, t.minute))}',
+                l.planning_itemDetailsRemindAt(
+                  MyDateFormat.toTime(DateTime(2000, 1, 1, t.hour, t.minute)),
+                ),
             subtitle: '',
             padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
             showDivider: false,
@@ -748,6 +777,7 @@ class _PlanningItemDetailsSheetState
   }
 
   Widget _stepsField() {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -777,7 +807,7 @@ class _PlanningItemDetailsSheetState
                 ),
               ),
               IconButton(
-                tooltip: 'Remove step',
+                tooltip: l.planning_itemDetailsRemoveStep,
                 icon: const Icon(Icons.close_rounded),
                 onPressed:
                     () => setState(() => _steps = [..._steps]..removeAt(i)),
@@ -788,8 +818,8 @@ class _PlanningItemDetailsSheetState
           AppTextFormField(
             controller: _step,
             focusNode: _stepFocus,
-            label: 'New step',
-            hintText: 'Add a step',
+            label: l.planning_itemDetailsNewStep,
+            hintText: l.planning_itemDetailsAddStep,
             inputFormatters: [CodePointLengthFormatter(200)],
             buildCounter: codePointCounter(_step, 200),
             textInputAction: TextInputAction.done,
@@ -797,7 +827,7 @@ class _PlanningItemDetailsSheetState
           )
         else
           Text(
-            '$_maxSteps steps at most.',
+            l.planning_itemDetailsStepsMax(_maxSteps),
             style: Theme.of(context).textTheme.bodySmall,
           ),
       ],
@@ -806,6 +836,7 @@ class _PlanningItemDetailsSheetState
 
   Widget? _footer(bool on) {
     if (!on) return null;
+    final l = AppLocalizations.of(context)!;
     final item = widget.item;
     String? nameOf(String? id) => planningFirstName(
       widget.members.where((m) => m.id == id).firstOrNull?.displayName,
@@ -813,15 +844,18 @@ class _PlanningItemDetailsSheetState
     final lines = <String>[
       if (item.createdAt.year > 1970)
         MyDateFormat.join([
-          if (nameOf(item.createdBy) case final n?) 'Added by $n' else 'Added',
+          if (nameOf(item.createdBy) case final n?)
+            l.planning_itemDetailsAddedBy(n)
+          else
+            l.planning_itemDetailsAdded,
           MyDateFormat.toDate(item.createdAt.toLocal()),
         ]),
       if (_base.repeat != null && item.lastDone != null)
         MyDateFormat.join([
           if (nameOf(item.lastDone!.by) case final n?)
-            'Last done by $n'
+            l.planning_itemDetailsLastDoneBy(n)
           else
-            'Last done',
+            l.planning_itemDetailsLastDone,
           MyDateFormat.toDate(item.lastDone!.at.toLocal()),
         ]),
     ];
@@ -840,6 +874,7 @@ class _PlanningItemDetailsSheetState
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final on = ref.watch(planningWorkspaceOnProvider);
     final labelColor = Theme.of(
       context,
@@ -859,7 +894,9 @@ class _PlanningItemDetailsSheetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // No title; Save saves. Stays put while the fields scroll.
-            BottomSheetHeader(title: '', actionLabel: 'Save', onPressed: _save),
+            BottomSheetHeader(title: '', actionLabel: l.planning_itemDetailsSave,
+              onPressed: _save,
+            ),
             Flexible(
               child: SingleChildScrollView(
                 // A small gap under Save before the first card.
@@ -877,20 +914,20 @@ class _PlanningItemDetailsSheetState
                     // how it works (owner 2026-12-06).
                     FormSectionCard(
                       icon: Icons.edit_note_rounded,
-                      title: 'The item',
+                      title: l.planning_itemDetailsCardItem,
                       hint: on
-                          ? 'What it is and how much you need. Turn on Important to keep it at the top of its section.'
+                          ? l.planning_itemDetailsCardItemHint
                           : null,
                       children: [
                         AppTextFormField(
                           controller: _text,
                           dictation: true,
-                          label: 'Item',
-                          hintText: 'Milk',
+                          label: l.planning_itemDetailsItemLabel,
+                          hintText: l.planning_itemDetailsItemHint,
                           labelColor: labelColor,
                           errorText:
                               _tried && _text.text.trim().isEmpty
-                                  ? 'Type the item'
+                                  ? l.planning_itemDetailsItemError
                                   : null,
                           inputFormatters: [CodePointLengthFormatter(500)],
                           buildCounter: codePointCounter(_text, 500),
@@ -905,18 +942,18 @@ class _PlanningItemDetailsSheetState
                     ),
                     FormSectionCard(
                       icon: Icons.view_agenda_outlined,
-                      title: 'Where it goes',
+                      title: l.planning_itemDetailsCardWhere,
                       hint: widget.aisles != null
-                          ? 'Pick its aisle and your list follows the shop, so you can go round in order.'
-                          : 'Give it a section, like Dairy, and it sits with the other dairy items in your list.',
+                          ? l.planning_itemDetailsCardWhereAisleHint
+                          : l.planning_itemDetailsCardWhereSectionHint,
                       children: [
                         if (widget.aisles != null)
                           _aisleField()
                         else
                           AppTextFormField(
                             controller: _section,
-                            label: 'Section (optional)',
-                            hintText: 'Like Produce or Dairy',
+                            label: l.planning_itemDetailsSectionLabel,
+                            hintText: l.planning_itemDetailsSectionHint,
                             labelColor: labelColor,
                             textInputAction: TextInputAction.done,
                             inputFormatters: [CodePointLengthFormatter(40)],
@@ -926,16 +963,16 @@ class _PlanningItemDetailsSheetState
                     ),
                     FormSectionCard(
                       icon: Icons.people_outline_rounded,
-                      title: "Who's on it",
+                      title: l.planning_itemDetailsCardWho,
                       hint: _whoHint(on),
                       children: [_who(on)],
                     ),
                     FormSectionCard(
                       icon: Icons.event_rounded,
-                      title: 'When',
+                      title: l.planning_itemDetailsCardWhen,
                       hint: on
-                          ? 'Add a due date to get a reminder. Repeat brings it back each time it\'s ticked off.'
-                          : 'A due date shows when it needs doing.',
+                          ? l.planning_itemDetailsCardWhenHint
+                          : l.planning_itemDetailsCardWhenHintBasic,
                       children: [
                         // Room between the heading row and the date, and
                         // between each choice: the labels sit on the borders.
@@ -953,16 +990,16 @@ class _PlanningItemDetailsSheetState
                     if (on) ...[
                       FormSectionCard(
                         icon: Icons.checklist_rounded,
-                        title: 'Steps',
-                        hint: 'Break it into smaller steps and tick each off as you go.',
+                        title: l.planning_itemDetailsCardSteps,
+                        hint: l.planning_itemDetailsCardStepsHint,
                         children: [_stepsField()],
                       ),
                       // Contacts phase 3: one contact, added from the phone
                       // or typed in; the item then shows a call button.
                       FormSectionCard(
                         icon: Icons.contact_phone_outlined,
-                        title: 'Contact',
-                        hint: 'Who to call about it, like the plumber. When they have a number, the item shows a call button.',
+                        title: l.planning_itemDetailsCardContact,
+                        hint: l.planning_itemDetailsCardContactHint,
                         children: [
                           PlanningContactField(
                             contact: _contact,
@@ -972,15 +1009,15 @@ class _PlanningItemDetailsSheetState
                       ),
                       FormSectionCard(
                         icon: Icons.sticky_note_2_outlined,
-                        title: 'Notes',
-                        hint: 'Anything worth remembering: a brand, a size, a link.',
+                        title: l.planning_itemDetailsCardNotes,
+                        hint: l.planning_itemDetailsCardNotesHint,
                         children: [
                           AppTextFormField(
                             controller: _notes,
                             dictation: true,
                             // The card's title names it.
                             label: '',
-                            hintText: 'Anything worth remembering',
+                            hintText: l.planning_itemDetailsNotesHint,
                             minLines: 2,
                             maxLines: 6,
                             keyboardType: TextInputType.multiline,

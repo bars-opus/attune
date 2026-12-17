@@ -7,6 +7,7 @@ import 'package:attune/core/utils/date_formatter.dart';
 import '../data/planning_models.dart';
 import 'planning_item_details.dart';
 import 'planning_money.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The other partner's share of [amountMinor]: [shareMinor] when set, else
 /// [pct] percent rounded half up, else half (rounded down). The exact mirror
@@ -79,17 +80,16 @@ bool planningBillDueSettled(PlanningItem i) =>
 /// What's coming, beside an unpaid line with a due date: "Overdue",
 /// "Due today", "Due in N days" up to a week away; null otherwise (paid
 /// now, no due date, or further off).
-String? planningBillDueTag(PlanningItem i, DateTime today) {
+String? planningBillDueTag(AppLocalizations l, PlanningItem i, DateTime today) {
   final due = i.dueDate;
   if (due == null || planningBillDueSettled(i)) return null;
   final days =
       DateTime(due.year, due.month, due.day)
           .difference(DateTime(today.year, today.month, today.day))
           .inDays;
-  if (days < 0) return 'Overdue';
-  if (days == 0) return 'Due today';
-  if (days == 1) return 'Due in 1 day';
-  if (days <= 7) return 'Due in $days days';
+  if (days < 0) return l.todos_overdue;
+  if (days == 0) return l.planning_billDueToday;
+  if (days <= 7) return l.planning_billDueInDays(days);
   return null;
 }
 
@@ -101,7 +101,7 @@ bool planningBlockHasBills(PlanningBlock b) =>
 /// "Last top-up 3 days ago - GH₵200.00" ("today", "yesterday"; past a month
 /// its date): a top-up line's last top-up, by the day it was made, with
 /// what it was. Null before the first.
-String? planningTopupLabel(PlanningItem i, DateTime now) {
+String? planningTopupLabel(AppLocalizations l, PlanningItem i, DateTime now) {
   final last = i.lastDone;
   if (last == null) return null;
   final at = last.dueDate ?? last.at.toLocal();
@@ -110,14 +110,14 @@ String? planningTopupLabel(PlanningItem i, DateTime now) {
   // A bill period still to come (a bill made a top-up) isn't a top-up.
   if (days < 0) return null;
   final when = switch (days) {
-    0 => 'today',
-    1 => 'yesterday',
-    <= 30 => '$days days ago',
-    _ => 'on ${MyDateFormat.toDayMonth(day)}',
+    0 => l.planning_topupToday,
+    1 => l.planning_topupYesterday,
+    <= 30 => l.planning_topupDaysAgo(days),
+    _ => l.planning_topupOnDate(MyDateFormat.toDayMonth(day)),
   };
   final minor = last.amountMinor ?? i.amountMinor;
   return MyDateFormat.join([
-    'Last top-up $when',
+    when,
     if (minor != null && i.currency != null)
       formatPlanningMoney(minor, i.currency!),
   ]);
@@ -126,13 +126,17 @@ String? planningTopupLabel(PlanningItem i, DateTime now) {
 /// "Paid for December - Kofi": the month the last payment was for, and
 /// [who] paid it (left out when no one is named). Only for a bill with a
 /// payment.
-String planningBillPaidLabel(PlanningItem i, {required String? who}) {
+String planningBillPaidLabel(
+  AppLocalizations l,
+  PlanningItem i, {
+  required String? who,
+}) {
   final paidFor = i.lastDone?.dueDate;
   return MyDateFormat.join([
     if (paidFor != null)
-      'Paid for ${MyDateFormat.toMonth(paidFor)}'
+      l.planning_billPaidFor(MyDateFormat.toMonth(paidFor))
     else
-      'Paid',
+      l.planning_billPaid,
     if (who != null) who,
   ]);
 }

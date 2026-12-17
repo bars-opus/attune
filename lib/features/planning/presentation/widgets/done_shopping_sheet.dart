@@ -1,6 +1,7 @@
 // "Done shopping" (Planning workspace Round 3, plan
 // docs/superpowers/plans/2026-12-05-planning-workspace-round3.md, Task 7):
 // what the shop came to, and whether to log it as a shared expense.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
@@ -54,7 +55,8 @@ class _DoneShoppingSheetState extends State<DoneShoppingSheet> {
 
   int? get _minor => parsePlanningMoney(_total.text, widget.currency);
 
-  String? get _error => _tried && _log && (_minor == null || _minor! < 1) ? 'Type the total' : null;
+  String? _error(AppLocalizations l) =>
+      _tried && _log && (_minor == null || _minor! < 1) ? l.planning_doneShoppingTotalError : null;
 
   @override
   void dispose() {
@@ -72,14 +74,15 @@ class _DoneShoppingSheetState extends State<DoneShoppingSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final target = widget.target;
     // With no trip (started offline) the server picks: no claim either way.
     final where = target == null
-        ? "Goes to Home & bills if you have it, or this plan's expenses"
+        ? l.planning_doneShoppingGoesUnknown
         : target.homeBills
-        ? 'Goes to ${target.title} in Home & bills'
-        : "Goes to this plan's expenses";
+        ? l.planning_doneShoppingGoesBills(target.title)
+        : l.planning_doneShoppingGoesPlan;
     // A tap on any blank part of the sheet puts the keyboard away.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -89,7 +92,7 @@ class _DoneShoppingSheetState extends State<DoneShoppingSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          BottomSheetHeader(title: 'Done shopping', actionLabel: 'Done', onPressed: _done),
+          BottomSheetHeader(title: l.planning_doneShoppingTitle, actionLabel: l.commonDone, onPressed: _done),
           Flexible(
             child: SingleChildScrollView(
               child: Column(
@@ -100,11 +103,11 @@ class _DoneShoppingSheetState extends State<DoneShoppingSheet> {
                     controller: _total,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                    label: 'What it came to',
+                    label: l.planning_doneShoppingTotalLabel,
                     hintText: planningMoneyHint(widget.currency),
                     suffixText: widget.currency,
                     labelColor: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                    errorText: _error,
+                    errorText: _error(l),
                     onChanged:
                         (_) => setState(() {
                           // Typing a total means logging it, unless you said no.
@@ -117,7 +120,7 @@ class _DoneShoppingSheetState extends State<DoneShoppingSheet> {
                       constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
                       child: Row(
                         children: [
-                          Expanded(child: Text('Log it as a shared expense', style: theme.textTheme.bodyLarge)),
+                          Expanded(child: Text(l.planning_doneShoppingLog, style: theme.textTheme.bodyLarge)),
                           Switch.adaptive(
                             value: _log,
                             onChanged:

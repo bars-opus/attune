@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/app_date_range_picker.dart';
@@ -26,15 +27,15 @@ import 'countdown_panel.dart';
 import 'planning_block_picker.dart';
 
 /// "12 days", "Tomorrow", "Today" — counted on this device's calendar.
-String planningCountdownLabel(DateTime target, DateTime today) {
+String planningCountdownLabel(AppLocalizations l, DateTime target, DateTime today) {
   // Calendar days, so a clock change never loses one (final review I3).
   final days = planningDayDiff(target, today);
   return switch (days) {
-    0 => 'Today',
-    1 => 'Tomorrow',
-    > 1 => '$days days',
-    -1 => 'Yesterday',
-    _ => '${-days} days ago',
+    0 => l.planning_countdownToday,
+    1 => l.planning_countdownTomorrow,
+    > 1 => l.planning_countdownDaysAway(days),
+    -1 => l.planning_countdownYesterday,
+    _ => l.planning_countdownDaysAgo(-days),
   };
 }
 
@@ -113,25 +114,25 @@ class _CountdownBody extends ConsumerWidget {
     final following = block.dateStart == null ? block.countdownDateBlockId : null;
     final picked = await pickPlanningLink(
       context,
-      title: 'Count to',
+      title: AppLocalizations.of(context)!.planning_countdownChooseTitle,
       current: following,
       options: [
         for (final d in dates)
           PlanningLinkOption(
             id: d.id,
-            title: d.title ?? 'Date',
-            subtitle: formatPlanningRange(d.dateStart, d.dateEnd),
+            title: d.title ?? AppLocalizations.of(context)!.planning_countdownDateFallback,
+            subtitle: formatPlanningRange(context, d.dateStart, d.dateEnd),
             icon: Icons.event_rounded,
           ),
-        const PlanningLinkOption(
+        PlanningLinkOption(
           id: _single,
-          title: 'A single date',
+          title: AppLocalizations.of(context)!.planning_countdownSingleDate,
           subtitle: '',
           icon: Icons.today_rounded,
         ),
-        const PlanningLinkOption(
+        PlanningLinkOption(
           id: _range,
-          title: 'A start and an end date',
+          title: AppLocalizations.of(context)!.planning_countdownDateRange,
           subtitle: '',
           icon: Icons.date_range_rounded,
         ),
@@ -176,7 +177,7 @@ class _CountdownBody extends ConsumerWidget {
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
-          'Your partner just changed the countdown. Showing theirs.',
+          AppLocalizations.of(context)!.planning_countdownPartnerChangedCountdown,
         );
       }
     } catch (e) {
@@ -199,25 +200,25 @@ class _CountdownBody extends ConsumerWidget {
   ) async {
     final picked = await pickPlanningLink(
       context,
-      title: date.title ?? 'Date',
+      title: date.title ?? AppLocalizations.of(context)!.planning_countdownDateFallback,
       current: null,
       options: [
-        const PlanningLinkOption(
+        PlanningLinkOption(
           id: _single,
-          title: 'A single date',
+          title: AppLocalizations.of(context)!.planning_countdownSingleDate,
           subtitle: '',
           icon: Icons.today_rounded,
         ),
-        const PlanningLinkOption(
+        PlanningLinkOption(
           id: _range,
-          title: 'A start and an end date',
+          title: AppLocalizations.of(context)!.planning_countdownDateRange,
           subtitle: '',
           icon: Icons.date_range_rounded,
         ),
         if (date.dateStart != null)
-          const PlanningLinkOption(
+          PlanningLinkOption(
             id: _remove,
-            title: 'Remove the date',
+            title: AppLocalizations.of(context)!.planning_countdownRemoveDate,
             subtitle: '',
             icon: Icons.event_busy_rounded,
           ),
@@ -254,7 +255,7 @@ class _CountdownBody extends ConsumerWidget {
       await ref.read(planningEntryProvider(args).notifier).setDate(date, start, end);
     } on PlanningStaleVersion {
       if (context.mounted) {
-        context.showInfoSnackbar('Your partner just changed this date. Showing theirs.');
+        context.showInfoSnackbar(AppLocalizations.of(context)!.planning_countdownPartnerChangedDate);
       }
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
@@ -267,10 +268,10 @@ class _CountdownBody extends ConsumerWidget {
   /// null while the date is still being picked. The date itself sits on the
   /// heading line ([_dateLine]); the panel says it only when it says
   /// something else ("Day 3 of 5").
-  Widget? _panel(WidgetRef ref, VoidCallback onTap) {
+  Widget? _panel(BuildContext context, AppLocalizations loc, WidgetRef ref, VoidCallback onTap) {
     final today = ref.watch(planningTodayProvider);
     final state = planningCountdownState(block, detail, today);
-    final title = block.title ?? 'Countdown';
+    final title = block.title ?? loc.planning_countdownDefaultTitle;
     PlanningCountdownPanel build(String chip, String line, int lit, int total, String days, {bool show = false}) =>
         PlanningCountdownPanel(
           title: title,
@@ -279,38 +280,42 @@ class _CountdownBody extends ConsumerWidget {
           onTap: onTap,
           lit: lit,
           total: total,
-          semanticsLabel: 'Countdown, $title. $chip, $line. $days',
+          semanticsLabel: loc.planning_countdownSemantics(title, chip, line, days),
         );
     switch (state) {
       case PlanningCountdownCounting(:final days, :final target):
         final l = planningCountdownLines(addedAt: block.createdAt, target: target, today: today, maxLines: _everyDay);
-        final chip = switch (days) { 0 => 'Today', 1 => 'Tomorrow', _ => '$days days to go' };
+        final chip = switch (days) {
+          0 => loc.planning_countdownToday,
+          1 => loc.planning_countdownTomorrow,
+          _ => loc.planning_countdownDaysToGo(days),
+        };
         return build(chip, MyDateFormat.toDate(target), l.lit, l.total,
-            '${l.gone} of ${l.totalDays} ${l.totalDays == 1 ? 'day' : 'days'} gone.');
+            loc.planning_countdownDaysGone(l.gone, l.totalDays));
       case PlanningCountdownTogether(:final dayNumber, :final totalDays):
-        return build('Together now', 'Day $dayNumber of $totalDays', dayNumber, totalDays,
-            '$dayNumber of $totalDays ${totalDays == 1 ? 'day' : 'days'} together.', show: true);
+        return build(loc.planning_countdownTogetherNow, loc.planning_countdownDayOf(dayNumber, totalDays), dayNumber, totalDays,
+            loc.planning_countdownDaysTogether(dayNumber, totalDays), show: true);
       case PlanningCountdownPast(:final daysAgo, :final target):
         // Counted from the last day, so a visit shows its whole range.
         final end = detail.blocks.where((b) => b.id == block.countdownDateBlockId).firstOrNull?.dateEnd;
         final l = planningCountdownLines(addedAt: block.createdAt, target: target, today: today, maxLines: _everyDay);
         return build(
-          daysAgo == 1 ? '1 day ago' : '$daysAgo days ago',
-          end == null || DateUtils.isSameDay(end, target) ? MyDateFormat.toDate(target) : formatPlanningRange(target, end),
+          loc.planning_countdownDaysAgo(daysAgo),
+          end == null || DateUtils.isSameDay(end, target) ? MyDateFormat.toDate(target) : formatPlanningRange(context, target, end),
           l.total,
           l.total,
-          'All its days have gone.',
+          loc.planning_countdownAllDaysGone,
         );
       // No date yet: the panel, empty, with Pick a date (owner 2026-12-06).
       case PlanningCountdownNoDate():
         return PlanningCountdownPanel(
           title: title,
-          chip: 'No date yet',
+          chip: loc.planning_countdownNoDateYet,
           lit: 0,
           total: 0,
           onTap: onTap,
-          action: 'Pick a date',
-          semanticsLabel: 'Countdown, $title. No date yet. Pick a date.',
+          action: loc.planning_countdownPickDate,
+          semanticsLabel: loc.planning_countdownNoDateSemantics(title),
         );
       default:
         return null;
@@ -319,17 +324,18 @@ class _CountdownBody extends ConsumerWidget {
 
   /// The heading line: the date it counts to (a range for a trip), from
   /// its Date block, else the computed target.
-  String? _dateLine(PlanningBlock? counted) {
+  String? _dateLine(BuildContext context, PlanningBlock? counted) {
     final start = counted?.dateStart ?? block.countdownTarget;
     if (start == null) return null;
     final end = counted?.dateEnd;
     return end == null || DateUtils.isSameDay(end, start)
         ? MyDateFormat.toDate(start)
-        : formatPlanningRange(start, end);
+        : formatPlanningRange(context, start, end);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final target = block.countdownTarget;
@@ -346,7 +352,7 @@ class _CountdownBody extends ConsumerWidget {
     // Once there is a date, the panel (owner 2026-12-06): it carries the
     // title itself.
     void choose() => _chooseDate(context, ref, dates);
-    final panel = r7 ? _panel(ref, choose) : null;
+    final panel = r7 ? _panel(context, loc, ref, choose) : null;
     // What it counts to; with more than one date, tap to choose another.
     InfoRowWidget linkRow(String text) => InfoRowWidget(
       // No icon (owner 2026-12-06): the words line up with the panel's
@@ -365,8 +371,8 @@ class _CountdownBody extends ConsumerWidget {
     // Its own When (hidden as a block) needs no "Counts to" (owner 2026-12-07).
     final countsTo = counted == null || (r7 && planningCountdownMergedDate(block, detail) != null)
         ? null
-        : linkRow('Counts to: ${counted.title ?? 'Date'}');
-    final dateLine = _dateLine(counted);
+        : linkRow(loc.planning_countdownCountsTo(counted.title ?? loc.planning_countdownDateFallback));
+    final dateLine = _dateLine(context, counted);
     final dateRow = dateLine == null ? null : linkRow(dateLine);
     // Owner 2026-12-06: the date on the menu's line, left; the panel under
     // both, the card's full width.
@@ -400,7 +406,7 @@ class _CountdownBody extends ConsumerWidget {
           children: [
             Expanded(
               child: Text(
-                block.title ?? 'Countdown',
+                block.title ?? loc.planning_countdownDefaultTitle,
                 style: theme.textTheme.titleMedium,
               ),
             ),
@@ -417,15 +423,15 @@ class _CountdownBody extends ConsumerWidget {
           _R7State(args: args, block: block, detail: detail)
         else if (target == null) ...[
           Text(
-            'Pick a date',
+            loc.planning_countdownPickDate,
             style: theme.textTheme.headlineSmall?.copyWith(
               color: scheme.outline,
             ),
           ),
           Text(
             waitingOnPoll
-                ? 'Lock a date in the poll and the countdown starts.'
-                : 'Add a date to this plan and the countdown starts.',
+                ? loc.planning_countdownAddDateHintPoll
+                : loc.planning_countdownAddDateHint,
             style: TextStyle(color: scheme.outline),
           ),
         ] else ...[
@@ -438,7 +444,7 @@ class _CountdownBody extends ConsumerWidget {
                 ).difference(DateUtils.dateOnly(DateTime.now())).inDays;
             if (days == 0) {
               return Text(
-                'Today',
+                loc.planning_countdownToday,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   color: scheme.primary,
                   fontWeight: FontWeight.w700,
@@ -448,8 +454,8 @@ class _CountdownBody extends ConsumerWidget {
             }
             return AppDaysCount(
               count: days.abs(),
-              top: days.abs() == 1 ? 'day' : 'days',
-              bottom: days > 0 ? 'to go' : 'ago',
+              top: loc.planning_countdownDayUnit(days.abs()),
+              bottom: days > 0 ? loc.planning_countdownToGoCaption : loc.planning_countdownAgoCaption,
               roll: true,
             );
           }(),
@@ -483,6 +489,7 @@ class _R7State extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final state = planningCountdownState(
@@ -492,7 +499,7 @@ class _R7State extends ConsumerWidget {
     );
     // A headline and a quiet line, read as one label.
     Widget said(String headline, String line, {Color? colour}) => Semantics(
-      label: 'Countdown. $headline. $line',
+      label: loc.planning_countdownSaid(headline, line),
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -514,11 +521,11 @@ class _R7State extends ConsumerWidget {
 
     return switch (state) {
       PlanningCountdownNoDate() => said(
-        'Pick a date',
-        'Add a date to this plan and the countdown starts.',
+        loc.planning_countdownPickDate,
+        loc.planning_countdownAddDateHint,
       ),
       PlanningCountdownPickDates(:final poll, :final stage, :final ready) => () {
-        final pollTitle = poll.title ?? 'the poll';
+        final pollTitle = poll.title ?? loc.planning_countdownThePoll;
         if (stage == PlanningPollStage.ready && ready != null) {
           final couple = coupleLabel(
             ref.watch(coupleNameProvider(args.relationshipId)).valueOrNull,
@@ -527,8 +534,8 @@ class _R7State extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               said(
-                '${formatPlanningRange(ready.dateStart, ready.dateEnd)} works for $couple',
-                'Lock it in and the countdown starts.',
+                loc.planning_countdownReadyWorks(formatPlanningRange(context, ready.dateStart, ready.dateEnd), couple),
+                loc.planning_countdownLockStarts,
                 colour: scheme.primary,
               ),
               const Gap(Spacing.sm),
@@ -540,15 +547,15 @@ class _R7State extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             said(
-              'Pick your dates',
+              loc.planning_countdownPickYourDates,
               stage == PlanningPollStage.empty
-                  ? 'Suggest a few dates in $pollTitle and the countdown starts.'
-                  : 'Mark the dates that work for you in $pollTitle.',
+                  ? loc.planning_countdownSuggestDates(pollTitle)
+                  : loc.planning_countdownMarkDates(pollTitle),
             ),
             TextButton(
               key: const ValueKey('planning-countdown-go-to'),
               onPressed: () => _goToBlock(context, poll.id),
-              child: Text('Go to $pollTitle'),
+              child: Text(loc.planning_countdownGoTo(pollTitle)),
             ),
           ],
         );
@@ -558,7 +565,7 @@ class _R7State extends ConsumerWidget {
         children: [
           if (days == 0)
             Text(
-              'Today',
+              loc.planning_countdownToday,
               style: theme.textTheme.headlineMedium?.copyWith(
                 color: scheme.primary,
                 fontWeight: FontWeight.w700,
@@ -568,8 +575,8 @@ class _R7State extends ConsumerWidget {
           else
             AppDaysCount(
               count: days,
-              top: days == 1 ? 'day' : 'days',
-              bottom: 'to go',
+              top: loc.planning_countdownDayUnit(days),
+              bottom: loc.planning_countdownToGoCaption,
               roll: true,
             ),
           date(MyDateFormat.toDate(target)),
@@ -577,19 +584,19 @@ class _R7State extends ConsumerWidget {
       ),
       // Calm: no petals, just where the visit is.
       PlanningCountdownTogether(:final dayNumber, :final totalDays) => Semantics(
-        label: 'Countdown. Together now. Day $dayNumber of $totalDays',
+        label: loc.planning_countdownTogetherSemantics(dayNumber, totalDays),
         excludeSemantics: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Together now',
+              loc.planning_countdownTogetherNow,
               style: theme.textTheme.headlineMedium?.copyWith(
                 color: scheme.primary,
                 height: 1.1,
               ),
             ),
-            date('Day $dayNumber of $totalDays'),
+            date(loc.planning_countdownDayOf(dayNumber, totalDays)),
           ],
         ),
       ),
@@ -605,14 +612,14 @@ class _R7State extends ConsumerWidget {
           children: [
             AppDaysCount(
               count: daysAgo,
-              top: daysAgo == 1 ? 'day' : 'days',
-              bottom: 'ago',
+              top: loc.planning_countdownDayUnit(daysAgo),
+              bottom: loc.planning_countdownAgoCaption,
               roll: true,
             ),
             date(
               end == null || DateUtils.isSameDay(end, target)
                   ? MyDateFormat.toDate(target)
-                  : formatPlanningRange(target, end),
+                  : formatPlanningRange(context, target, end),
             ),
           ],
         );
@@ -657,7 +664,7 @@ class _LockButtonState extends ConsumerState<_LockButton> {
   @override
   Widget build(BuildContext context) => AppButton(
     key: const ValueKey('planning-countdown-lock'),
-    label: 'Lock it in',
+    label: AppLocalizations.of(context)!.planning_countdownLockIt,
     isLoading: _busy,
     onPressed: _busy ? null : _lock,
   );

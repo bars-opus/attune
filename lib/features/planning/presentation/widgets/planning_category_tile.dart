@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -37,6 +38,7 @@ class PlanningCategoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
     final n = category.entryCount;
@@ -55,7 +57,7 @@ class PlanningCategoryTile extends StatelessWidget {
         // No Hero here (owner, 2026-10-16): with Recent at the top, the name
         // flying into the category screen looked wrong.
         title: category.name,
-        subtitle: n == 1 ? '1 plan' : '$n plans',
+        subtitle: l.planning_categoryTilePlans(n),
         showDivider: false,
         onTap: onOpen,
         trailing: Row(
@@ -64,7 +66,7 @@ class PlanningCategoryTile extends StatelessWidget {
             if (category.hasNew) const PlanningNewDot(),
             if (showMenu)
               GlassMenuButton<_TileAction>(
-                tooltip: 'More for ${category.name}',
+                tooltip: l.planning_categoryTileMore(category.name),
                 // PopupMenuButton's own icon and colour.
                 icon: Icon(
                   Icons.adaptive.more,
@@ -80,29 +82,29 @@ class PlanningCategoryTile extends StatelessWidget {
                     },
                 itemBuilder:
                     (_) => [
-                      const GlassMenuItem(
+                      GlassMenuItem(
                         value: _TileAction.open,
-                        label: 'Open',
+                        label: l.planning_categoryTileOpen,
                       ),
                       if (onMoveUp != null)
-                        const GlassMenuItem(
+                        GlassMenuItem(
                           value: _TileAction.up,
-                          label: 'Move up',
+                          label: l.planning_categoryTileMoveUp,
                         ),
                       if (onMoveDown != null)
-                        const GlassMenuItem(
+                        GlassMenuItem(
                           value: _TileAction.down,
-                          label: 'Move down',
+                          label: l.planning_categoryTileMoveDown,
                         ),
                       if (onHide != null)
-                        const GlassMenuItem(
+                        GlassMenuItem(
                           value: _TileAction.hide,
-                          label: 'Hide',
+                          label: l.planning_categoryTileHide,
                         ),
                       if (onUnhide != null)
-                        const GlassMenuItem(
+                        GlassMenuItem(
                           value: _TileAction.unhide,
-                          label: 'Show again',
+                          label: l.planning_categoryTileShow,
                         ),
                     ],
               ),

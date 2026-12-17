@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/flags/journal_offline_search_flag.dart';
@@ -59,9 +60,9 @@ class JournalTextSaver extends NoteTextSaver {
   @override
   int get maxPayloadBytes => _outbox != null ? 1000000 : 16384;
   @override
-  String get goneMessage => 'This part was removed on another device.';
+  String goneMessage(AppLocalizations l) => 'This part was removed on another device.';
   @override
-  String get conflictTitle => 'You changed this on another device';
+  String conflictTitle(AppLocalizations l) => 'You changed this on another device';
 
   /// Tracked by the visit too: leaving while this is on its way waits for
   /// it before reflecting (otherwise the reflection reads the old text).

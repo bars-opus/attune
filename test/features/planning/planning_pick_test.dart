@@ -1,9 +1,12 @@
 // Planning workspace Round 6, Task 7: the pick list's sections.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_pick.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
+
+final _en = AppLocalizationsEn();
 
 PlanningItem pick(String id, String label, {bool mine = false, String? matchedAt, String? note}) =>
     PlanningItem.fromJson({
@@ -44,7 +47,7 @@ void main() {
   });
 
   test('match labels', () {
-    expect(planningPickMatchLabel(PlanningPickKind.names), 'You both love this');
-    expect(planningPickMatchLabel(PlanningPickKind.ideas), 'You both liked this');
+    expect(planningPickMatchLabel(_en, PlanningPickKind.names), 'You both love this');
+    expect(planningPickMatchLabel(_en, PlanningPickKind.ideas), 'You both liked this');
   });
 }

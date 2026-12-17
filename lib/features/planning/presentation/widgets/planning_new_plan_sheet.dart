@@ -15,6 +15,7 @@
 // answer in the same create call.
 import 'package:attune/features/planning/domain/planning_title_hint.dart';
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/dictation/dictation_machine.dart'
     show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
@@ -289,7 +290,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       firstDate: DateTime(now.year - 5),
       lastDate: DateTime(now.year + 10, 12, 31),
       initialDateRange: _range,
-      helpText: 'Your dates',
+      helpText: AppLocalizations.of(context)!.planning_newPlanDatesHelp,
     );
     if (r != null && mounted) {
       setState(() {
@@ -318,6 +319,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final q = _question;
     // Arriving on a step: no "choose one" left from before.
     void fresh() {
@@ -340,7 +342,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       if (_asks)
         SheetStep(
           id: 'question',
-          title: q!.prompt,
+          title: q!.prompt(l),
           tall: q is BudgetQuestion,
           onNext: _questionNext,
           onArrive: fresh,
@@ -358,7 +360,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       if (_asks && _asksWhere)
         SheetStep(
           id: 'where',
-          title: 'Where are you going?',
+          title: l.planning_newPlanWhereTitle,
           onNext: _lastNext,
           onArrive: fresh,
           child: _wherePage(context),
@@ -366,7 +368,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       if (_asks && _asksWhen)
         SheetStep(
           id: 'when',
-          title: _eventType?.whenPrompt ?? "When's the day?",
+          title: _eventType?.whenPrompt(l) ?? l.planning_newPlanWhenTitle,
           onNext: _lastNext,
           onArrive: fresh,
           child: _whenPage(context),
@@ -387,14 +389,19 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
             keyboardRoom: st.keyboardRoom,
             onNext: st.onNext,
             onArrive: st.onArrive,
-            actionLabel: i == last && !waitsForKind ? 'Create' : 'Next',
+            actionLabel:
+                i == last && !waitsForKind
+                    ? l.planning_newPlanCreate
+                    : l.planning_newPlanNext,
             child: st.child,
           ),
       ],
     );
   }
 
-  Widget _titlePage(BuildContext context) => Column(
+  Widget _titlePage(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -402,15 +409,15 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
         controller: _title,
         dictation: true,
         autofocus: true,
-        label: 'Title',
+        label: l.planning_newPlanTitleLabel,
         // An example that fits this kind of plan (owner 2026-12-12).
-        hintText: planningTitleHint(widget.templateKey),
+        hintText: planningTitleHint(l, widget.templateKey),
         labelColor: Theme.of(
           context,
         ).colorScheme.onSurface.withValues(alpha: 0.6),
         errorText:
             _triedTitle && _title.text.trim().isEmpty
-                ? 'Give it a title'
+                ? l.planning_newPlanTitleError
                 : null,
         textInputAction: TextInputAction.done,
         inputFormatters: [CodePointLengthFormatter(120)],
@@ -420,7 +427,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
             (_) => setState(() {
               final idea = _idea;
               if (idea != null &&
-                  dateIdeaNameKey(_title.text) != dateIdeaNameKey(idea.title)) {
+                  dateIdeaNameKey(_title.text) != dateIdeaNameKey(idea.title(AppLocalizations.of(context)!))) {
                 _idea = null;
               }
             }),
@@ -434,20 +441,24 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
             value: true,
             label:
                 _templateLocked
-                    ? const Row(
+                    ? Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Flexible(child: Text('Use template')),
-                        SizedBox(width: Spacing.xs),
-                        PlusChip(semanticsLabel: 'Use template, Plus feature'),
+                        Flexible(
+                          child: Text(l.planning_newPlanUseTemplate),
+                        ),
+                        const SizedBox(width: Spacing.xs),
+                        PlusChip(
+                          semanticsLabel: l.planning_newPlanUseTemplatePlus,
+                        ),
                       ],
                     )
-                    : const Text('Use template'),
+                    : Text(l.planning_newPlanUseTemplate),
             icon: const Icon(Icons.auto_awesome_rounded),
           ),
-          const ButtonSegment(
+          ButtonSegment(
             value: false,
-            label: Text('Start blank'),
+            label: Text(l.planning_newPlanStartBlank),
             icon: Icon(Icons.note_add_outlined),
           ),
         ],
@@ -469,21 +480,23 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       const Gap(Spacing.md),
     ],
   );
+  }
 
   /// Date nights: library ideas matching the title, and a way to browse
   /// them all (owner 2026-12-07).
   List<Widget> _ideaHelp(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final picked = _idea;
-    final ideas = picked == null ? dateIdeaSuggestions(_title.text) : const <DateIdea>[];
+    final ideas = picked == null ? dateIdeaSuggestions(l, _title.text) : const <DateIdea>[];
     return [
       if (picked != null) ...[
         const Gap(Spacing.xs),
         Semantics(
           liveRegion: true,
           child: Text(
-            "We'll add what ${picked.title.toLowerCase()} is about and things to try to the plan.",
+            l.planning_newPlanIdeaPicked(picked.title(l).toLowerCase()),
             key: const ValueKey('new-plan-idea-picked'),
             style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
@@ -506,8 +519,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
                   showAvatar: false,
                   iconSize: 20,
                   iconColor: planningTextTone(idea.section.color, theme.brightness),
-                  title: idea.title,
-                  subtitle: idea.section.label,
+                  title: idea.title(l),
+                  subtitle: idea.section.label(AppLocalizations.of(context)!),
                   showDivider: i < ideas.length - 1,
                   disableTrailing: true,
                   onTap: () => _pickIdea(idea),
@@ -522,7 +535,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
           child: TextButton.icon(
             key: const ValueKey('new-plan-browse-ideas'),
             icon: const Icon(Icons.lightbulb_outline_rounded),
-            label: const Text('Need an idea? Browse ideas'),
+            label: Text(l.planning_newPlanBrowseIdeas),
             onPressed: _browseIdeas,
           ),
         ),
@@ -530,8 +543,9 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   }
 
   void _pickIdea(DateIdea idea) {
-    _title.text = idea.title;
-    _title.selection = TextSelection.collapsed(offset: idea.title.length);
+    final name = idea.title(AppLocalizations.of(context)!);
+    _title.text = name;
+    _title.selection = TextSelection.collapsed(offset: name.length);
     setState(() {
       _idea = idea;
       _triedTitle = false;
@@ -545,6 +559,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   }
 
   Widget _questionPage(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final q = _question!;
     return _questionFrame(
@@ -552,7 +567,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       children: switch (q) {
         GoalQuestion() => [
           _choices(scheme, [
-            for (final k in planningGoalKinds)
+            for (final k in planningGoalKinds(AppLocalizations.of(context)!))
               (
                 option: k,
                 selected: _kind == k.id,
@@ -565,19 +580,21 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
             (
               option: PlanningLinkOption(
                 id: 'known',
-                title: 'I know them',
+                title: l.planning_newPlanDatesKnown,
                 subtitle:
-                    _range == null ? 'Pick the dates' : _rangeText(_range!),
+                    _range == null
+                        ? l.planning_newPlanPickDates
+                        : _rangeText(_range!),
                 icon: Icons.date_range_rounded,
               ),
               selected: _range != null,
               onTap: _pickRange,
             ),
             (
-              option: const PlanningLinkOption(
+              option: PlanningLinkOption(
                 id: 'later',
-                title: 'Not yet',
-                subtitle: 'Choose them together in the plan',
+                title: l.planning_newPlanDatesLater,
+                subtitle: l.planning_newPlanDatesLaterSubtitle,
                 icon: Icons.schedule_rounded,
               ),
               selected: _notYet,
@@ -590,15 +607,15 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
             ),
           ]),
         ],
-        DateQuestion(:final label) => [
+        final DateQuestion dateQ => [
           _choices(scheme, [
             (
               option: PlanningLinkOption(
                 id: 'date',
-                title: label,
+                title: dateQ.label(l),
                 subtitle:
                     _date == null
-                        ? 'Pick the date'
+                        ? l.planning_newPlanPickDate
                         : MyDateFormat.toDate(_date!),
                 icon: Icons.event_rounded,
               ),
@@ -620,7 +637,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
         TimesAWeekQuestion() => [_timesAWeek(scheme)],
         BudgetQuestion() => [
           _amountField(
-            label: 'Budget',
+            label: l.planning_newPlanBudget,
             hint: planningMoneyHint(widget.currency, 100),
           ),
         ],
@@ -629,14 +646,18 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   }
 
   /// Goals' detail step, asked in the header.
-  String get _detailPrompt => switch (_kind) {
-    'money' => 'How much are you saving toward?',
-    'count' => 'What number are you aiming for?',
-    'checklist' => 'When do you want it done?',
-    _ => 'How many times a week?',
-  };
+  String get _detailPrompt {
+    final l = AppLocalizations.of(context)!;
+    return switch (_kind) {
+      'money' => l.planning_newPlanDetailMoney,
+      'count' => l.planning_newPlanDetailCount,
+      'checklist' => l.planning_newPlanDetailChecklist,
+      _ => l.planning_newPlanDetailHabit,
+    };
+  }
 
   Widget _detailPage(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final money = _kind == 'money';
     return _questionFrame(
@@ -664,7 +685,10 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
                   // Target and so far side by side; stacked with large text.
                   _pair(
                     _amountField(
-                      label: money ? 'Target' : 'Target number',
+                      label:
+                          money
+                              ? l.planning_newPlanTarget
+                              : l.planning_newPlanTargetNumber,
                       hint:
                           money
                               ? planningMoneyHint(widget.currency, 1000)
@@ -674,7 +698,10 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
                       key: const ValueKey('starter-current'),
                       controller: _current,
                       focusNode: null,
-                      label: money ? 'Saved so far' : 'Done so far',
+                      label:
+                          money
+                              ? l.planning_newPlanSavedSoFar
+                              : l.planning_newPlanDoneSoFar,
                       hint: money ? planningMoneyHint(widget.currency, 0) : '0',
                     ),
                   ),
@@ -705,6 +732,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   /// Trips' third page: where they're going, from the app's place search.
   /// Optional: Create without it makes the plan as the template has it.
   Widget _wherePage(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     return _questionFrame(
       context,
@@ -713,8 +741,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
           (
             option: PlanningLinkOption(
               id: 'place',
-              title: 'Destination',
-              subtitle: _place?.name ?? 'Search for a place',
+              title: l.planning_newPlanDestination,
+              subtitle: _place?.name ?? l.planning_newPlanSearchPlace,
               icon: Icons.place_outlined,
             ),
             selected: _place != null,
@@ -728,6 +756,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   /// Events' third page: the day, when they know it. Optional: Create
   /// without it makes the event with no date yet.
   Widget _whenPage(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final type = _eventType;
@@ -738,9 +767,11 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
           (
             option: PlanningLinkOption(
               id: 'day',
-              title: 'The day',
+              title: l.planning_newPlanTheDay,
               subtitle:
-                  _date == null ? 'Pick the date' : MyDateFormat.toDate(_date!),
+                  _date == null
+                      ? l.planning_newPlanPickDate
+                      : MyDateFormat.toDate(_date!),
               icon: type?.icon ?? Icons.event_rounded,
             ),
             selected: _date != null,
@@ -749,7 +780,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
         ]),
         const Gap(Spacing.sm),
         Text(
-          'Not sure yet? Create it now and add the day later.',
+          l.planning_newPlanWhenLater,
           key: const ValueKey('new-plan-when-later'),
           style: theme.textTheme.bodySmall?.copyWith(
             color: scheme.onSurfaceVariant,
@@ -777,7 +808,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       showAvatar: false,
       iconSize: 20,
       iconColor: scheme.primary,
-      title: 'Target date',
+      title: AppLocalizations.of(context)!.planning_newPlanTargetDate,
       subtitle: MyDateFormat.toDate(_goalDate),
       showDivider: false,
       trailing: Icon(Icons.chevron_right_rounded, color: scheme.outline),
@@ -801,6 +832,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
     BuildContext context, {
     required List<Widget> children,
   }) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Column(
@@ -814,14 +846,14 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
           Semantics(
             liveRegion: true,
             child: Text(
-              'Choose one, or tap Skip',
+              l.planning_newPlanChooseOne,
               style: theme.textTheme.bodyMedium?.copyWith(color: scheme.error),
             ),
           ),
         ],
         const Gap(Spacing.lg),
         AppButton(
-          label: 'Skip',
+          label: l.planning_newPlanSkip,
           variant: ButtonVariant.outline,
           // On where they're going, Skip keeps the dates given.
           // On when's the day, Skip keeps the kind chosen.
@@ -843,7 +875,10 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   String _rangeText(DateTimeRange r) =>
       DateUtils.isSameDay(r.start, r.end)
           ? MyDateFormat.toDateShort(r.start)
-          : '${MyDateFormat.toDateShort(r.start)} to ${MyDateFormat.toDateShort(r.end)}';
+          : AppLocalizations.of(context)!.planning_newPlanRange(
+            MyDateFormat.toDateShort(r.start),
+            MyDateFormat.toDateShort(r.end),
+          );
 
   /// The choices on one flat card, as the app's link picker shows them.
   Widget _choices(
@@ -874,7 +909,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
                     ? Icon(
                       Icons.check_rounded,
                       color: scheme.primary,
-                      semanticLabel: 'Selected',
+                      semanticLabel:
+                          AppLocalizations.of(context)!.planning_newPlanSelected,
                     )
                     : const SizedBox.shrink(),
             onTap: r.onTap,
@@ -926,7 +962,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
           for (var n = 1; n <= 7; n++)
             Center(
               child: Text(
-                n == 1 ? 'Once a week' : '$n times a week',
+                AppLocalizations.of(context)!.planning_newPlanTimesAWeek(n),
                 style: TextStyle(color: scheme.onSurface),
               ),
             ),

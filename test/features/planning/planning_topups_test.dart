@@ -1,6 +1,7 @@
 // Home & bills v2, Task 4 (docs/superpowers/plans/2026-12-08-home-bills.md):
 // prepaid top-ups. A top-up line has no due date and is never paid off; its
 // action is "Top up" (amount + who paid), and it reads "Last top-up …".
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
@@ -14,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'planning_bills_v2_test.dart' show billJson;
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
+
+final _en = AppLocalizationsEn();
 
 String _m(int minor) => formatPlanningMoney(minor, 'GHS');
 
@@ -101,7 +104,7 @@ void main() {
         topupJson('k', 'Power', lastDay: '2026-12-07', lastMinor: 20000),
       );
       expect(
-        planningTopupLabel(i, today),
+        planningTopupLabel(_en, i, today),
         'Last top-up 3 days ago - ${_m(20000)}',
       );
     });
@@ -109,6 +112,7 @@ void main() {
     test('today and yesterday', () {
       expect(
         planningTopupLabel(
+          _en,
           _item(topupJson('k', 'P', lastDay: '2026-12-10')),
           today,
         ),
@@ -116,6 +120,7 @@ void main() {
       );
       expect(
         planningTopupLabel(
+          _en,
           _item(topupJson('k', 'P', lastDay: '2026-12-09')),
           today,
         ),
@@ -124,7 +129,7 @@ void main() {
     });
 
     test('nothing before the first top-up', () {
-      expect(planningTopupLabel(_item(topupJson('k', 'P')), today), isNull);
+      expect(planningTopupLabel(_en, _item(topupJson('k', 'P')), today), isNull);
     });
   });
 
@@ -238,7 +243,7 @@ void main() {
           'amount_minor': 20000,
         },
       });
-      expect(planningTopupLabel(i, today), isNull);
+      expect(planningTopupLabel(_en, i, today), isNull);
     });
 
     test('the budget breakdown leaves top-ups out (minor 4)', () {
@@ -257,7 +262,7 @@ void main() {
         fakeBlockJson(id: 'g', type: 'budget'),
       );
       final chart =
-          planningBudgetChart(budget, [budget, expenses], planCurrency: 'GHS')!;
+          planningBudgetChart(_en, budget, [budget, expenses], planCurrency: 'GHS')!;
       expect([for (final x in chart.slices) x.label], ['Water', 'Internet']);
     });
 

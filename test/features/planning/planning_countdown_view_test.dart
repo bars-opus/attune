@@ -203,6 +203,7 @@ void main() {
       });
       await _pump(tester, g);
       final range = formatPlanningRange(
+        tester.element(find.byType(Scaffold).first),
         DateTime(2027, 3, 14),
         DateTime(2027, 3, 18),
       );

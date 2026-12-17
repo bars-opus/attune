@@ -1,5 +1,6 @@
 // Planning workspace Round 5, Task 13: reaching a goal — petals once for
 // each of you, the celebration marked seen, a card with Share a win.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
@@ -200,10 +201,11 @@ void main() {
   });
 
   test('a long title is cut to 80', () {
-    final w = planningWinTitle('x' * 120);
+    final l = lookupAppLocalizations(const Locale('en'));
+    final w = planningWinTitle(l, 'x' * 120);
     expect(w.length, 80);
     expect(w.startsWith('We reached: '), isTrue);
-    expect(planningWinTitle('👩‍❤️‍👨' * 60).runes.isNotEmpty, isTrue);
+    expect(planningWinTitle(l, '👩‍❤️‍👨' * 60).runes.isNotEmpty, isTrue);
   });
 
   testWidgets('quiet: no bloom, the card', (t) async {

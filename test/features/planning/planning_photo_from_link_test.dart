@@ -8,6 +8,7 @@ import 'package:attune/features/planning/presentation/widgets/photo_block_view.d
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 
@@ -67,7 +68,7 @@ void main() {
     await t.pumpWidget(planningTestApp(_gateway([]), _screen, media: media));
     await t.pumpAndSettle();
     await _paste(t, 'https://a.example/page');
-    expect(find.text(planningPhotoLinkMessage('no_image')), findsOneWidget);
+    expect(find.text(planningPhotoLinkMessage(AppLocalizationsEn(), 'no_image')), findsOneWidget);
     expect(find.byType(StackedMediaCards), findsNothing);
     expect(
       find.text('Add from a link'),
@@ -90,23 +91,23 @@ void main() {
   });
 
   test('every failure reads as something to do', () {
-    expect(planningPhotoLinkMessage('limit_reached'), contains('10'));
-    expect(planningPhotoLinkMessage('rate_limited'), contains('minute'));
-    expect(planningPhotoLinkMessage('too_large'), contains('too big'));
-    expect(planningPhotoLinkMessage('not_found'), contains('removed'));
+    expect(planningPhotoLinkMessage(AppLocalizationsEn(), 'limit_reached'), contains('10'));
+    expect(planningPhotoLinkMessage(AppLocalizationsEn(), 'rate_limited'), contains('minute'));
+    expect(planningPhotoLinkMessage(AppLocalizationsEn(), 'too_large'), contains('too big'));
+    expect(planningPhotoLinkMessage(AppLocalizationsEn(), 'not_found'), contains('removed'));
     expect(
-      planningPhotoLinkMessage('still_working'),
+      planningPhotoLinkMessage(AppLocalizationsEn(), 'still_working'),
       contains('appear here'),
       reason: 'a timeout must not invite a retry that adds it twice',
     );
     expect(
-      planningPhotoLinkMessage('no_image'),
+      planningPhotoLinkMessage(AppLocalizationsEn(), 'no_image'),
       contains("Couldn't find a picture"),
     );
     // Not the link's fault: no hunt for another address.
     for (final code in ['failed', 'internal', 'unexpected']) {
       expect(
-        planningPhotoLinkMessage(code),
+        planningPhotoLinkMessage(AppLocalizationsEn(), code),
         allOf(contains('Try again'), isNot(contains('address'))),
         reason: code,
       );

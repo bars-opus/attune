@@ -1,11 +1,14 @@
 // Planning workspace Round 6, Task 7: the split share mirror, repeating
 // bills, and totals that count this month's paid bills.
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
 import 'package:attune/features/planning/domain/planning_bills.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
+
+final _en = AppLocalizationsEn();
 
 PlanningItem bill({
   String id = 'b1',
@@ -70,7 +73,7 @@ void main() {
   test('planningIsRepeatingBill and the paid label', () {
     expect(planningIsRepeatingBill(bill()), isTrue);
     expect(planningIsRepeatingBill(bill(repeat: false)), isFalse);
-    expect(planningBillPaidLabel(bill(paidFor: '2026-12-01'), who: 'Kofi'), 'Paid for December - Kofi');
+    expect(planningBillPaidLabel(_en, bill(paidFor: '2026-12-01'), who: 'Kofi'), 'Paid for December - Kofi');
   });
 
   test('planningExpenseTotals with today counts this month\'s paid bills', () {

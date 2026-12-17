@@ -3,6 +3,8 @@
 // shows.
 import 'package:attune/features/planning/domain/planning_template_guides.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_template_guide_module.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,17 +26,19 @@ const _templates = [
   'wishlist',
 ];
 
+final AppLocalizations _l = AppLocalizationsEn();
+
 int _words(String s) => s.trim().split(RegExp(r'\s+')).length;
 
 Iterable<String> _allText(PlanningTemplateGuide g) => [
-  g.title,
-  g.heading,
-  g.thing,
-  g.note,
-  g.about,
-  for (final l in g.steps) l.text,
-  for (final l in g.tips) l.text,
-  for (final f in g.faqs) ...[f.question, f.answer],
+  g.title(_l),
+  g.heading(_l),
+  g.blocksTitle(_l),
+  g.note(_l),
+  g.about(_l),
+  for (final l in g.steps) l.text(_l),
+  for (final l in g.tips) l.text(_l),
+  for (final f in g.faqs) ...[f.question(_l), f.answer(_l)],
 ];
 
 void main() {
@@ -51,9 +55,9 @@ void main() {
     () {
       for (final g in planningTemplateGuides.values) {
         // Fluid, but still a short line on the plan (owner 2026-12-10).
-        expect(_words(g.note), lessThanOrEqualTo(25), reason: '${g.key} note');
-        expect(g.heading, startsWith('How '), reason: '${g.key} heading');
-        expect(g.heading, isNot(contains('this plan')), reason: g.key);
+        expect(_words(g.note(_l)), lessThanOrEqualTo(25), reason: '${g.key} note');
+        expect(g.heading(_l), startsWith('How '), reason: '${g.key} heading');
+        expect(g.heading(_l), isNot(contains('this plan')), reason: g.key);
       }
       for (final key in _templates) {
         final g = planningTemplateGuides[key]!;
@@ -94,41 +98,53 @@ void main() {
       final g = planningTemplateGuides[key]!;
       final lines = [
         for (final l in [...g.steps, ...g.tips])
-          if (l.needs.isEmpty) l.text,
+          if (l.needs.isEmpty) l.text(_l),
         for (final f in g.faqs)
-          if (f.needs.isEmpty) f.answer,
+          if (f.needs.isEmpty) f.answer(_l),
       ];
       expect(lines.where((l) => l.contains(title)), hasLength(1), reason: key);
     }
   });
 
   testWidgets('a line needing a switch that is off is left out', (t) async {
-    const g = PlanningTemplateGuide(
+    final g = PlanningTemplateGuide(
       key: 'k',
-      title: 'Guide',
-      heading: 'How a guide works',
-      thing: 'guide',
-      note: 'A note.',
-      about: 'About.',
+      title: (l) => 'Guide',
+      heading: (l) => 'How a guide works',
+      blocksTitle: (l) => 'The blocks in your guide',
+      note: (l) => 'A note.',
+      about: (l) => 'About.',
       steps: [
-        (text: 'Always.', needs: <PlanningGuideFlag>{}),
-        (text: 'Needs R7.', needs: {PlanningGuideFlag.r7}),
+        (text: (l) => 'Always.', needs: <PlanningGuideFlag>{}),
+        (text: (l) => 'Needs R7.', needs: {PlanningGuideFlag.r7}),
       ],
       tips: [
-        (text: 'Tip with R2.', needs: {PlanningGuideFlag.r2}),
+        (text: (l) => 'Tip with R2.', needs: {PlanningGuideFlag.r2}),
       ],
       faqs: [
-        (question: 'Q1?', answer: 'A1.', needs: <PlanningGuideFlag>{}),
-        (question: 'Q2?', answer: 'A2.', needs: {PlanningGuideFlag.r7}),
+        (
+          question: (l) => 'Q1?',
+          answer: (l) => 'A1.',
+          needs: <PlanningGuideFlag>{},
+        ),
+        (
+          question: (l) => 'Q2?',
+          answer: (l) => 'A2.',
+          needs: {PlanningGuideFlag.r7},
+        ),
       ],
     );
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
-        builder: (c) {
-          context = c;
-          return const SizedBox();
-        },
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
       ),
     );
     List<String> contents(PlanningTemplateGuideModule m) => [
@@ -136,11 +152,11 @@ void main() {
         for (final c in s.contents) c.content,
     ];
 
-    const on = PlanningTemplateGuideModule(guide: g, blockNotes: []);
+    final on = PlanningTemplateGuideModule(guide: g, blockNotes: []);
     expect(contents(on), containsAll(['Always.', 'Needs R7.', 'Tip with R2.']));
     expect(on.getFAQs(context).map((f) => f.question), ['Q1?', 'Q2?']);
 
-    const off = PlanningTemplateGuideModule(
+    final off = PlanningTemplateGuideModule(
       guide: g,
       blockNotes: [],
       off: {PlanningGuideFlag.r7, PlanningGuideFlag.r2},

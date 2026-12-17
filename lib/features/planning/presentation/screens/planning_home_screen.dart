@@ -568,6 +568,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
   Widget build(BuildContext context) {
     // Planning, the couple's Together calendar (embedded, so it has no app
     // bar of its own), and — behind couple_map_enabled — the couple map.
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     // The journal's guide; Planning's own page is under its Related tab.
@@ -626,12 +627,12 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           // (owner 2026-12-08); it works once the journal has.
           CircleIconButton(
             icon: Icons.search_rounded,
-            tooltip: 'Search plans',
+            tooltip: loc.planning_homeSearchTooltip,
             onPressed: ready ? _openSearch : null,
           ),
           CircleIconButton(
             icon: Icons.notes_rounded,
-            tooltip: 'About the couples journal',
+            tooltip: loc.planning_homeAboutTooltip,
             onPressed: () {
               BottomSheetUtils.showDocumentationBottomSheet(
                 context: context,
@@ -656,12 +657,12 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
             child: TabsWithContent(
         tabs: [
           AppTabItem(
-            label: 'Planning',
+            label: loc.planning_homeTabPlanning,
             icon: Icons.checklist_rounded,
             content: _untilReady(gate, _categories),
           ),
           AppTabItem(
-            label: 'Calendar',
+            label: loc.planning_homeTabCalendar,
             icon: Icons.calendar_month_rounded,
             // The couple's Together hub (Together plan 1b R1).
             content: _untilReady(
@@ -671,7 +672,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           ),
           if (mapEnabled)
             AppTabItem(
-              label: 'Map',
+              label: loc.homeMapTabLabel,
               icon: Icons.map_outlined,
               // Seen only mid-swipe: the map opens as the swipe settles.
               content: _untilReady(gate, (_) => const _MapPeek()),
@@ -714,7 +715,9 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
   /// tabs above never wait.
   Widget _untilReady(_SetupGate gate, Widget Function(BuildContext) content) {
     if (gate == _SetupGate.loading) {
-      return const PlanningEntriesSkeleton(label: 'Loading categories');
+      return PlanningEntriesSkeleton(
+        label: AppLocalizations.of(context)!.planning_homeLoadingCategories,
+      );
     }
     if (gate == _SetupGate.failed) {
       return PlanningErrorState(error: _setupGateError(), onRetry: _refresh);
@@ -723,11 +726,15 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
   }
 
   Widget _categories(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final async = ref.watch(planningHomeProvider(widget.relationshipId));
     return async.when(
       skipLoadingOnReload: true,
-      loading: () => const PlanningEntriesSkeleton(label: 'Loading categories'),
+      loading:
+          () => PlanningEntriesSkeleton(
+            label: loc.planning_homeLoadingCategories,
+          ),
       error: (e, _) => PlanningErrorState(error: e, onRetry: _refresh),
       data: (cats) {
         _askPartnerTicksOnce();
@@ -878,7 +885,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                         _showHidden
                             ? Icons.expand_less_rounded
                             : Icons.expand_more_rounded,
-                    title: 'Hidden (${hidden.length})',
+                    title: loc.planning_homeHiddenCount(hidden.length),
                     subtitle: '',
                     showDivider: false,
                     disableTrailing: true,
@@ -907,7 +914,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                 InfoRowWidget(
                   padding: _rowPadding,
                   icon: Icons.add_rounded,
-                  title: 'New category',
+                  title: loc.planning_homeNewCategory,
                   subtitle: '',
                   showDivider: false,
                   disableTrailing: true,
@@ -916,9 +923,8 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                 const Gap(Spacing.xl),
                 // What both partners should know about a shared journal.
                 SemanticContainerWidget(
-                  title: 'Shared by both of you',
-                  content:
-                      'Everything here is shared: either of you can add, edit or delete any plan, and you both see every change. For thoughts just for you, use your Reflection Journal — only you can see it.',
+                  title: loc.planning_homeSharedTitle,
+                  content: loc.planning_homeSharedBody,
                   icon: Icons.people_outline,
                   backgroundColor: colorScheme.warning.withValues(alpha: 0.1),
                   borderColor: colorScheme.warning,
@@ -927,9 +933,8 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                 ),
                 const Gap(Spacing.md),
                 SemanticContainerWidget(
-                  title: 'Done with a plan?',
-                  content:
-                      'Mark it done, or choose "Put away gently" in its menu to archive it quietly — no one is notified, its reminders stop, and Reopen brings it back.',
+                  title: loc.planning_homeDoneTitle,
+                  content: loc.planning_homeDoneBody,
                   icon: Icons.lightbulb_outline,
                   backgroundColor: colorScheme.success.withValues(alpha: 0.1),
                   borderColor: colorScheme.success,
@@ -998,6 +1003,7 @@ class _NewCategoryChooser extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final gallery = ref.watch(planningGalleryProvider(relationshipId));
     final theme = Theme.of(context);
     // Subscriptions phase 3: ideas are templates; marked while locked.
@@ -1043,7 +1049,7 @@ class _NewCategoryChooser extends ConsumerWidget {
       for (var i = 0; i < group.length; i++)
         idea(group[i], last: i == group.length - 1),
     ]);
-    const startFromAnIdea = 'Start from an idea';
+    final startFromAnIdea = loc.planning_homeStartFromIdea;
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -1060,15 +1066,15 @@ class _NewCategoryChooser extends ConsumerWidget {
                 Spacing.md,
                 Spacing.sm,
               ),
-              child: Text('New category', style: theme.textTheme.titleLarge),
+              child: Text(loc.planning_homeNewCategory, style: theme.textTheme.titleLarge),
             ),
             // Room between the title and Blank category (owner 2026-12-04).
             const SizedBox(height: Spacing.md),
             InfoRowWidget(
               padding: _rowPadding,
               icon: Icons.add_rounded,
-              title: 'Blank category',
-              subtitle: 'Name it and build its template yourself',
+              title: loc.planning_homeBlankCategory,
+              subtitle: loc.planning_homeBlankCategoryHint,
               showDivider: false,
               showTrailingArrow: true,
               onTap: () => Navigator.pop(context, _blankCategory),
@@ -1080,19 +1086,17 @@ class _NewCategoryChooser extends ConsumerWidget {
                   () => [
                     heading(startFromAnIdea),
                     // The journal's loading look (owner 2026-12-04).
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: Spacing.md),
-                      child: PlanningRowsCardSkeleton(label: 'Loading ideas'),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
+                      child: PlanningRowsCardSkeleton(label: loc.planning_homeLoadingIdeas),
                     ),
                   ],
               error:
                   (_, __) => [
                     heading(startFromAnIdea),
-                    const Padding(
+                    Padding(
                       padding: _rowPadding,
-                      child: Text(
-                        "Ideas couldn't load. You can still start a blank category.",
-                      ),
+                      child: Text(loc.planning_homeIdeasError),
                     ),
                   ],
               data: (ideas) {
@@ -1107,12 +1111,12 @@ class _NewCategoryChooser extends ConsumerWidget {
                 ];
                 return [
                   if (suggested.isNotEmpty) ...[
-                    heading('Suggested for you'),
+                    heading(loc.planning_homeSuggestedForYou),
                     ideaCard(suggested),
                   ],
                   if (more.isNotEmpty) ...[
                     heading(
-                      suggested.isEmpty ? startFromAnIdea : 'More ideas',
+                      suggested.isEmpty ? startFromAnIdea : loc.planning_homeMoreIdeas,
                     ),
                     ideaCard(more),
                   ],
@@ -1132,6 +1136,7 @@ class _MapPeek extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     return ColoredBox(
@@ -1143,7 +1148,7 @@ class _MapPeek extends StatelessWidget {
             Icon(Icons.map_outlined, size: 40, color: muted),
             const SizedBox(height: Spacing.sm),
             Text(
-              'Opening the map…',
+              loc.planning_homeOpeningMap,
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
           ],

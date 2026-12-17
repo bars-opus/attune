@@ -7,6 +7,7 @@
 // form (choose from the phone or type it in) and the actions sheet. The rows
 // move as a checklist's do: they grow in, fold away when removed and glide
 // back on Undo, and a handle (or Move up / Move down) reorders them.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/contacts/contact_actions_sheet.dart';
 import 'package:attune/core/contacts/contact_avatar.dart';
@@ -26,11 +27,6 @@ import '../planning_contact_share.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import 'planning_item_meta.dart' show PlanningItemBox;
-
-/// What an empty Contacts block says.
-const planningContactsEmpty =
-    'Keep the people this plan needs here, like the caterer or the hotel, '
-    'so either of you can call them in one tap.';
 
 class ContactsBlockView extends ConsumerStatefulWidget {
   const ContactsBlockView({
@@ -77,8 +73,8 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
   Future<void> _add() async {
     final card = await showContactFormSheet(
       context,
-      title: 'Add a contact',
-      saveLabel: 'Add',
+      title: AppLocalizations.of(context)!.planning_tableAddContactTitle,
+      saveLabel: AppLocalizations.of(context)!.planning_tableAddContactSave,
     );
     if (card == null || !mounted) return;
     // One id for this contact, so a retry can't add it twice.
@@ -90,14 +86,14 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
     final card = await showContactFormSheet(
       context,
       initial: item.contact,
-      title: 'Edit contact',
-      saveLabel: 'Save',
+      title: AppLocalizations.of(context)!.planning_tableEditContact,
+      saveLabel: AppLocalizations.of(context)!.commonSave,
     );
     if (card == null || !mounted || card == item.contact) return;
     try {
       await _ctl.saveContact(widget.block.id, existing: item, card: card);
     } on PlanningStaleVersion {
-      if (mounted) context.showInfoSnackbar(planningItemChangedMessage);
+      if (mounted) context.showInfoSnackbar(planningItemChangedMessage(context));
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     }
@@ -108,8 +104,8 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
     await _guard(() => _ctl.deleteItem(widget.block.id, item.id));
     if (!mounted) return;
     context.showInfoSnackbar(
-      'Removed ${item.contact?.name ?? item.text}',
-      actionLabel: 'Undo',
+      AppLocalizations.of(context)!.planning_contactsRemoved(item.contact?.name ?? item.text),
+      actionLabel: AppLocalizations.of(context)!.planning_entryUndo,
       onAction:
           () => _guard(
             () => _ctl.restoreItem(widget.block.id, item.id, index: index),
@@ -132,13 +128,13 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
         ),
         ContactExtraAction(
           key: const ValueKey('contact-edit'),
-          label: 'Edit contact',
+          label: AppLocalizations.of(context)!.planning_tableEditContact,
           icon: Icons.edit_outlined,
           onTap: () => _edit(item),
         ),
         ContactExtraAction(
           key: const ValueKey('contact-remove'),
-          label: 'Remove from this plan',
+          label: AppLocalizations.of(context)!.planning_contactsRemoveFromPlan,
           icon: Icons.delete_outline_rounded,
           onTap: () => _remove(item),
         ),
@@ -209,15 +205,15 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
                       container: true,
                       button: true,
                       label: summary,
-                      hint: 'Opens what you can do with this contact',
+                      hint: AppLocalizations.of(context)!.planning_contactsOpenHint,
                       excludeSemantics: true,
                       onTap: () => _open(item),
                       customSemanticsActions: {
                         if (up)
-                          const CustomSemanticsAction(label: 'Move up'):
+                          CustomSemanticsAction(label: AppLocalizations.of(context)!.planning_entScrBlockUp):
                               () => _reorder(item, -1),
                         if (down)
-                          const CustomSemanticsAction(label: 'Move down'):
+                          CustomSemanticsAction(label: AppLocalizations.of(context)!.planning_entScrBlockDown):
                               () => _reorder(item, 1),
                       },
                       child: InkWell(
@@ -261,7 +257,7 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
                   if (phone != null) ...[
                     IconButton(
                       key: ValueKey('contact-quick-call-${item.id}'),
-                      tooltip: 'Call ${card.name}',
+                      tooltip: AppLocalizations.of(context)!.planning_contactCall(card.name),
                       icon: Icon(Icons.call_outlined, color: scheme.primary),
                       onPressed:
                           () => openContactLink(
@@ -272,7 +268,7 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
                     ),
                     IconButton(
                       key: ValueKey('contact-quick-text-${item.id}'),
-                      tooltip: 'Send a text to ${card.name}',
+                      tooltip: AppLocalizations.of(context)!.planning_contactsText(card.name),
                       icon: Icon(Icons.sms_outlined, color: scheme.primary),
                       onPressed:
                           () => openContactLink(
@@ -301,7 +297,7 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
                               _dragDy = 0;
                             }),
                         child: Tooltip(
-                          message: 'Reorder',
+                          message: AppLocalizations.of(context)!.planning_checklistReorder,
                           child: Padding(
                             padding: const EdgeInsets.all(Spacing.smMd),
                             child: Icon(
@@ -335,7 +331,7 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
           children: [
             Expanded(
               child: Text(
-                widget.block.title ?? 'Contacts',
+                widget.block.title ?? AppLocalizations.of(context)!.planning_toolTrayContacts,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w400,
                 ),
@@ -350,7 +346,7 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
             key: const ValueKey('contacts-empty'),
             padding: const EdgeInsets.only(bottom: Spacing.sm),
             child: Text(
-              planningContactsEmpty,
+              AppLocalizations.of(context)!.planning_contactsEmpty,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -371,7 +367,7 @@ class _ContactsBlockViewState extends ConsumerState<ContactsBlockView> {
           child: TextButton.icon(
             key: const ValueKey('contacts-add'),
             icon: const Icon(Icons.person_add_alt_outlined),
-            label: const Text('Add a contact'),
+            label: Text(AppLocalizations.of(context)!.planning_tableAddContactTitle),
             onPressed: _add,
           ),
         ),

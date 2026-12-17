@@ -3,6 +3,8 @@
 // it is tested without widgets. Nothing here knows who did what: the
 // history carries no user (no scorecards).
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// get_planning_progress_history: points for a number or steps goal, or the
 /// last 12 weeks for a habit.
 class PlanningProgressHistory {
@@ -78,6 +80,7 @@ List<({DateTime at, double y})> planningChartSeries(PlanningProgressHistory h, {
 /// What a screen reader hears for a goal's chart: the couple's numbers
 /// only, never a name. [value] formats an amount ("GHS 35.00", "3 steps").
 String planningHistorySummary(
+  AppLocalizations l,
   PlanningProgressHistory h, {
   required String Function(int) value,
   required String Function(DateTime) date,
@@ -86,14 +89,20 @@ String planningHistorySummary(
   if (h.isHabit) {
     final last = h.weeks.isEmpty ? 0 : h.weeks.last.count;
     final per = h.perWeek;
-    final week = per == null ? 'This week $last' : 'This week $last of $per';
-    return '$week; ${h.weeks.length} weeks shown';
+    return per == null
+        ? l.planning_historyThisWeek(last, h.weeks.length)
+        : l.planning_historyThisWeekOf(last, per, h.weeks.length);
   }
   final series = planningChartSeries(h, now: now ?? DateTime.now());
-  if (series.isEmpty) return 'No progress yet';
+  if (series.isEmpty) return l.planning_historyNoProgress;
   final first = series.first;
   final last = h.points.last;
   final target = last.total;
-  return 'From ${value(first.y.round())} on ${date(first.at)} to ${value(last.value)} on ${date(last.at)}'
-      '${target == null ? '' : ', target ${value(target)}'}';
+  final from = value(first.y.round());
+  final fromDate = date(first.at);
+  final to = value(last.value);
+  final toDate = date(last.at);
+  return target == null
+      ? l.planning_historyFromTo(from, fromDate, to, toDate)
+      : l.planning_historyFromToTarget(from, fromDate, to, toDate, value(target));
 }

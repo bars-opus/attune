@@ -3,6 +3,7 @@ import 'package:attune/features/planning/presentation/screens/planning_entry_scr
 import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
@@ -19,6 +20,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: planningOverrides(g),
       child: withScreenUtil(MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -49,6 +51,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: planningOverrides(g),
       child: withScreenUtil(MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(

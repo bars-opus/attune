@@ -8,6 +8,7 @@ import 'package:attune/core/ui/glass/glass_buttons.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/location/map_launcher_helper.dart';
 import 'package:attune/core/widgets/photo_source_sheet.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -190,6 +191,7 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final paths = widget.block?.photoPaths ?? const <String>[];
     final media = MediaQuery.of(context);
     final scheme = Theme.of(context).colorScheme;
@@ -215,8 +217,7 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
                     paths.isEmpty
                         // No photo yet: a grey blank; the camera adds one.
                         ? Semantics(
-                          label:
-                              'No cover photo yet. Use the camera to add one.',
+                          label: l.planning_tripCoverNone,
                           child: ColoredBox(
                             key: const ValueKey('trip-cover-blank'),
                             color: scheme.surfaceContainerHighest,
@@ -225,8 +226,11 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
                         : Semantics(
                           label:
                               paths.length == 1
-                                  ? 'Cover photo. Double tap to open.'
-                                  : 'Cover photo ${index + 1} of ${paths.length}. Swipe for more. Double tap to open.',
+                                  ? l.planning_tripCoverOne
+                                  : l.planning_tripCoverMany(
+                                    index + 1,
+                                    paths.length,
+                                  ),
                           child: PageView.builder(
                             key: const ValueKey('trip-cover-pages'),
                             controller: _pages,
@@ -328,7 +332,7 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
                     if (place != null) ...[
                       GlassCapsuleButton(
                         key: const ValueKey('trip-cover-map'),
-                        label: 'See on map',
+                        label: l.planning_tripCoverSeeOnMap,
                         icon: Icons.map_outlined,
                         onPressed: () => tripCoverOpenMaps(place),
                       ),
@@ -347,25 +351,25 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
                             opacity: _busy ? 0.5 : 1,
                             child: GlassMenuButton<_CoverMenu>(
                               key: _cameraKey,
-                              tooltip: 'Edit cover',
+                              tooltip: l.planning_tripCoverEdit,
                               circleIcon: Icons.photo_camera_outlined,
                               onSelected: _menu,
                               itemBuilder:
                                   (_) => [
-                                    if (paths.length < 10) ...const [
+                                    if (paths.length < 10) ...[
                                       GlassMenuItem(
                                         value: _CoverMenu.add,
-                                        label: 'Add photos',
+                                        label: l.planning_tripCoverAddPhotos,
                                       ),
                                       GlassMenuItem(
                                         value: _CoverMenu.link,
-                                        label: 'Add from a link',
+                                        label: l.planning_tripCoverAddFromLink,
                                       ),
                                     ],
                                     if (paths.isNotEmpty)
-                                      const GlassMenuItem(
+                                      GlassMenuItem(
                                         value: _CoverMenu.remove,
-                                        label: 'Remove this photo',
+                                        label: l.planning_tripCoverRemove,
                                         destructive: true,
                                         dividerAbove: true,
                                       ),
