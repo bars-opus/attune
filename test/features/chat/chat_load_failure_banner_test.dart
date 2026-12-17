@@ -82,7 +82,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(
-      find.text('1 message queued. They will send when you reconnect.'),
+      find.text('1 message queued. It will send when you reconnect.'),
       findsOneWidget,
     );
     expect(find.text('Could not sync'), findsNothing);

@@ -178,7 +178,7 @@ List<HelpTopic> helpTopicsOf(AppLocalizations l) => [
     title: l.help_yourself_title,
     subtitle: l.help_yourself_subtitle,
     icon: Icons.spa_outlined,
-    guides: ['reflectionJournal', 'healing', 'attachmentQuiz', 'loveLanguageQuiz'],
+    guides: ['reflectionJournal', 'healing', 'attachmentStyleQuiz', 'loveLanguageQuiz'],
   ),
   HelpTopic(
     id: 'not_working',

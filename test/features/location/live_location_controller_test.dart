@@ -21,6 +21,9 @@ import 'package:attune/features/location/presentation/providers/live_location_pr
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:ui' show Locale;
+
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -66,11 +69,16 @@ void main() {
 
   test('the durations are 15 minutes, 1 hour and 8 hours, nothing else', () {
     expect(LiveShareDuration.values.map((d) => d.minutes), [15, 60, 480]);
-    expect(LiveShareDuration.values.map((d) => d.label), [
+    expect(
+      LiveShareDuration.values.map(
+        (d) => d.label(lookupAppLocalizations(const Locale('en'))),
+      ),
+      [
       'For 15 minutes',
       'For 1 hour',
       'For 8 hours',
-    ]);
+      ],
+    );
   });
 
   test('a start sends the chosen minutes and the fix, then follows the '

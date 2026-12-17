@@ -283,6 +283,10 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
     final countryText =
         country == null
             ? loc.flow_phoneChooseCountry
+            // In a right-to-left layout the "+233" is isolated, so its
+            // plus sign stays in front (2026-12-17, Arabic).
+            : Directionality.of(context) == TextDirection.rtl
+            ? '${country.flag}  \u2066${country.dialCode}\u2069'
             : '${country.flag}  ${country.dialCode}';
     if (_countryShown.text != countryText) _countryShown.text = countryText;
     // The country: the app's text field, read-only, opening the list. A

@@ -1759,7 +1759,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String flow_codeSubtitle(String number) {
-    return 'أرسلنا رمزًا من 6 أرقام إلى $number.';
+    return 'أرسلنا رمزًا من 6 أرقام إلى ⁦$number⁩.';
   }
 
   @override
@@ -1867,7 +1867,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String flow_whatsAppTitle(String number) {
-    return 'هل WhatsApp مفعّل على الرقم $number؟';
+    return 'هل WhatsApp مفعّل على الرقم ⁦$number⁩؟';
   }
 
   @override
@@ -1887,7 +1887,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String flow_codeCalling(String number) {
-    return 'نتصل بالرقم $number الآن. يُقرأ الرمز مرتين.';
+    return 'نتصل بالرقم ⁦$number⁩ الآن. يُقرأ الرمز مرتين.';
   }
 
   @override
@@ -3028,7 +3028,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String flow_freshStartBody(String phone) {
-    return 'سنرسل رمزًا جديدًا إلى $phone.';
+    return 'سنرسل رمزًا جديدًا إلى ⁦$phone⁩.';
   }
 
   @override
@@ -3230,12 +3230,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String support_call(String number) {
-    return 'اتصال بالرقم $number';
+    return 'اتصال بالرقم ⁦$number⁩';
   }
 
   @override
   String support_text(String number) {
-    return 'رسالة نصية إلى $number';
+    return 'رسالة نصية إلى ⁦$number⁩';
   }
 
   @override
@@ -3246,7 +3246,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String support_callConfirmTitle(String number) {
-    return 'هل تريد الاتصال بالرقم $number؟';
+    return 'هل تريد الاتصال بالرقم ⁦$number⁩؟';
   }
 
   @override
@@ -3257,7 +3257,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String support_textConfirmTitle(String number) {
-    return 'هل تريد إرسال رسالة نصية إلى $number؟';
+    return 'هل تريد إرسال رسالة نصية إلى ⁦$number⁩؟';
   }
 
   @override

@@ -47,6 +47,11 @@ const _draftGates = <String, List<String>>{
 const _arbDraftGates = <String, List<String>>{
   'safety_checkItem': ['private_safety_check'],
   'safety_outside': ['private_safety_check'],
+  // Waves 8 and 9 moved these drafts too, from files gated above: the
+  // toolkit's self-soothing card and Ask Attune's notice card.
+  'toolkit_selfSoothing': ['conflict_toolkit'],
+  'ai_supporterDraft': ['private_safety_check'],
+  'ai_writerDraft': ['private_safety_check'],
 };
 
 /// Every ARB value carrying "[DRAFT]", as "path#key" -> key.
