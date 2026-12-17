@@ -11,6 +11,7 @@ import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Truth or Dare's own palette.
@@ -154,7 +155,7 @@ class TruthOrDareScaffold extends StatelessWidget {
   const TruthOrDareScaffold({
     super.key,
     required this.child,
-    this.title = 'Truth or Dare',
+    this.title,
     this.roundNumber,
     this.totalRounds,
     this.tone,
@@ -165,7 +166,7 @@ class TruthOrDareScaffold extends StatelessWidget {
   });
 
   final Widget child;
-  final String title;
+  final String? title;
   final int? roundNumber;
   final int? totalRounds;
   final String? tone;
@@ -200,7 +201,7 @@ class TruthOrDareScaffold extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: GameScaffold(
         theme: truthOrDareTheme,
-        title: title,
+        title: title ?? AppLocalizations.of(context)!.games_platform_name_truthOrDare,
         onBack: onBack,
         onSettings:
             () => openGameSettings(

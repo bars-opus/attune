@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -133,6 +134,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     final partner = _partnerName;
 
@@ -145,12 +147,12 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (widget.onPrevious != null) ...[
-            GameSecondaryButton(label: 'Previous', onTap: widget.onPrevious),
+            GameSecondaryButton(label: l.games_thisOrThat_previous, onTap: widget.onPrevious),
             const SizedBox(height: 10),
           ],
           // Under Previous, just above the hidden line (owner 2026-12-14).
           Text(
-            'No wrong answer. Pick the one that feels true first.',
+            l.games_thisOrThat_noWrongAnswer,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: GameTheme.onGround,
@@ -159,7 +161,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
           ),
           const SizedBox(height: 4),
           Text(
-            'Your answers stay hidden until you have both locked in.',
+            l.games_thisOrThat_answersHidden,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: palette.mutedInk,
@@ -195,7 +197,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Waiting to connect. Your picks are saved on this device.',
+                              l.games_thisOrThat_waitingToConnect,
                               style: Theme.of(
                                 context,
                               ).textTheme.bodySmall?.copyWith(
@@ -218,21 +220,22 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
         replay: _coachReplay,
         steps: [
           GameCoachStep(
-            text: 'Tap the THIS card or the THAT card to choose.',
+            text: l.games_thisOrThat_coach1,
             target: _headsKey,
             ring: false,
           ),
           GameCoachStep(
             text:
-                'Answer all ten, then lock them in. ${partner ?? 'Your '
-                    'partner'} sees nothing until you have both locked in.',
+                l.games_thisOrThat_coach2(
+                  partner ?? l.games_platform_partnerLabelStart,
+                ),
             target: _headsKey,
             ring: false,
           ),
           // Back at the cards: a step that pointed at nothing would put its
           // bubble at the top, over the question on a small phone.
           GameCoachStep(
-            text: 'When you have both locked in, every answer turns over.',
+            text: l.games_thisOrThat_coach3,
             target: _headsKey,
             ring: false,
           ),

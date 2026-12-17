@@ -69,6 +69,7 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
     final currentUserId = ref.watch(paintBallCurrentUserIdProvider);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     final session = state.session;
 
     // An incoming invite: an existing 'invited' session this user did NOT
@@ -94,12 +95,12 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Paint Ball'),
+        title: Text(l.games_platform_name_paintBall),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           IconButton(
-            tooltip: 'Paint Ball history',
+            tooltip: l.games_paintBall_historyTitle,
             icon: const Icon(Icons.history_rounded),
             onPressed: () => unawaited(_openHistory()),
           ),
@@ -115,14 +116,14 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
           ),
           children: [
             Text(
-              'Paint Ball',
+              l.games_platform_name_paintBall,
               style: textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             Gap(Spacing.sm.h),
             Text(
-              'A quick read on the person you know best',
+              l.games_paintBall_lobbyTagline,
               style: textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -151,16 +152,14 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
               child: Column(
                 children: [
                   Text(
-                    'How it works',
+                    l.games_paintBall_howItWorks,
                     style: textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   Gap(Spacing.sm.h),
                   Text(
-                    'Choose where to hide and where you think your partner hid. '
-                    'A correct read removes one life; every reveal gives you a '
-                    'clue for the next turn.',
+                    l.games_paintBall_howItWorksBody,
                     style: textTheme.bodySmall,
                     textAlign: TextAlign.center,
                   ),
@@ -168,9 +167,9 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      _buildFeature('3', 'Lives', colorScheme),
-                      _buildFeature('2', 'Choices', colorScheme),
-                      _buildFeature('1', 'Prompt', colorScheme),
+                      _buildFeature('3', l.games_paintBall_featureLives, colorScheme),
+                      _buildFeature('2', l.games_paintBall_featureChoices, colorScheme),
+                      _buildFeature('1', l.games_paintBall_featurePrompt, colorScheme),
                     ],
                   ),
                 ],
@@ -178,15 +177,15 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
             ),
             Gap(Spacing.xl.h),
             if (session == null) ...[
-              Text('Choose your tone', style: textTheme.titleMedium),
+              Text(l.games_paintBall_chooseTone, style: textTheme.titleMedium),
               Gap(Spacing.sm.h),
               Wrap(
                 spacing: Spacing.sm.w,
                 runSpacing: Spacing.sm.h,
                 children: [
-                  _buildToneChip('Playful', 'playful'),
-                  _buildToneChip('Connecting', 'connecting'),
-                  _buildToneChip('Romantic', 'romantic'),
+                  _buildToneChip(l.games_paintBall_tonePlayful, 'playful'),
+                  _buildToneChip(l.games_paintBall_toneConnecting, 'connecting'),
+                  _buildToneChip(l.games_paintBall_toneRomantic, 'romantic'),
                 ],
               ),
               Gap(Spacing.md.h),
@@ -196,10 +195,8 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
                 onChanged: (value) {
                   setState(() => _allowPartnerPrompts = value);
                 },
-                title: const Text('Include shared partner prompts'),
-                subtitle: const Text(
-                  'If none fit this tone, Attune uses its own prompt instead.',
-                ),
+                title: Text(l.games_paintBall_includePartnerPrompts),
+                subtitle: Text(l.games_paintBall_includePartnerPromptsHint),
               ),
               Gap(Spacing.lg.h),
             ],
@@ -220,13 +217,13 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
                 child: Text(
                   session.isInvited
                       ? isIncomingInvite
-                          ? 'Your partner invited you to play at the ${session.tone} tone.'
-                          : 'Invitation sent. Your partner can answer whenever they are ready.'
+                          ? l.games_paintBall_invitedAtTone(session.tone)
+                          : l.games_paintBall_invitationSent
                       : session.hasPendingPenalty
-                      ? 'Penalty is ready.'
+                      ? l.games_paintBall_penaltyReady
                       : session.isActive
-                      ? 'Game in progress.'
-                      : 'Session complete.',
+                      ? l.games_paintBall_gameInProgress
+                      : l.games_paintBall_sessionComplete,
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -245,7 +242,7 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
               // nothing to say, and the system back gesture already
               // does that.
               AppButton(
-                label: 'Cancel invitation',
+                label: l.games_paintBall_cancelInvitation,
                 onPressed: () async {
                   await notifier.declineSession(session!.sessionId);
                   if (!context.mounted) return;
@@ -258,7 +255,10 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
               )
             else
               AppButton(
-                label: session == null ? 'Start game' : 'Resume game',
+                label:
+                    session == null
+                        ? l.games_paintBall_startGame
+                        : l.games_paintBall_resumeGame,
                 onPressed: () async {
                   if (session != null) {
                     await _routeForPhase(state.phase, session.sessionId);
@@ -275,9 +275,9 @@ class _PaintBallLobbyScreenState extends ConsumerState<PaintBallLobbyScreen> {
                 animateButton: !reduceMotionOf(context),
               ),
             Gap(Spacing.sm.h),
-            if (state.errorMessage != null)
+            if (state.hasError)
               Text(
-                state.errorMessage!,
+                paintBallErrorText(l, state)!,
                 style: textTheme.bodySmall?.copyWith(color: colorScheme.error),
               ),
           ],

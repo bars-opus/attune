@@ -10,6 +10,7 @@ import 'package:attune/features/games/this_or_that/presentation/providers/this_o
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_artwork.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -129,16 +130,21 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
       if (ref.read(gamePrefsProvider).haptics) {
         ref.read(hapticsProvider).light();
       }
-      final partner = thisOrThatPartnerLabel(widget.partnerName);
+      final l = AppLocalizations.of(context)!;
+      final partner = thisOrThatPartnerLabel(l, widget.partnerName);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('A gentle nudge was sent to $partner.')),
+        SnackBar(content: Text(l.games_thisOrThat_nudgeSent(partner))),
       );
       setState(() => _showRemindButton = false);
       _scheduleReminder(const Duration(hours: 4));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('The reminder could not be sent yet.')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_reminderFailed,
+          ),
+        ),
       );
     } finally {
       if (mounted) setState(() => _isSendingReminder = false);
@@ -149,7 +155,8 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
     // "your partner" when the name is not known, never "Partner".
-    final partner = thisOrThatPartnerLabel(widget.partnerName);
+    final l = AppLocalizations.of(context)!;
+    final partner = thisOrThatPartnerLabel(l, widget.partnerName);
     // No count of the partner's answers (owner 2026-12-14): nobody is
     // watched or hurried.
 
@@ -194,7 +201,7 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
                 // Not "is answering": the app cannot tell whether the
                 // partner is in the game now (owner 2026-12-14).
                 Text(
-                  'Waiting for $partner',
+                  l.games_thisOrThat_waitingFor(partner),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     color: palette.ink,
@@ -204,7 +211,7 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Your answers are locked in',
+                  l.games_thisOrThat_captionLockedIn,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: GameTheme.onGround,
@@ -214,7 +221,7 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'The reveal opens as soon as they lock theirs in.',
+                  l.games_thisOrThat_revealOpens,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: palette.mutedInk,
@@ -227,7 +234,9 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
                   GameSecondaryButton(
                     // While it is on its way the button says so, and takes no
                     // second tap.
-                    label: _isSendingReminder ? 'Sending…' : 'Nudge $partner',
+                    label: _isSendingReminder
+                            ? l.games_thisOrThat_sending
+                            : l.games_thisOrThat_nudge(partner),
                     onTap: _isSendingReminder ? null : _sendReminder,
                   ),
                 ],
@@ -238,25 +247,23 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
   }
 
   Future<void> _showExitConfirmation() async {
+    final l = AppLocalizations.of(context)!;
     final exit = await showDialog<bool>(
       context: context,
       builder:
           (context) => thisOrThatDarkTheme(
             context,
             child: AlertDialog(
-              title: const Text('Leave for now?'),
-              content: const Text(
-                'Your answers are locked in. You can come back when your '
-                'partner has answered theirs.',
-              ),
+              title: Text(l.games_thisOrThat_leaveForNowTitle),
+              content: Text(l.games_thisOrThat_leaveForNowBody),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
-                  child: const Text('Keep waiting'),
+                  child: Text(l.games_thisOrThat_keepWaiting),
                 ),
                 FilledButton(
                   onPressed: () => Navigator.pop(context, true),
-                  child: const Text('Leave game'),
+                  child: Text(l.games_thisOrThat_leaveGame),
                 ),
               ],
             ),

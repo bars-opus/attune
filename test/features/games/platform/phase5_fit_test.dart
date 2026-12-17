@@ -758,7 +758,7 @@ Map<String, _Screen> _platformScreens(String? partnerName) {
           partnerName: partnerName,
           loadingHold: hold,
         )['question_empty']!,
-        thirtySixEndJourneyLabel,
+        thirtySixEndJourneyLabel(en),
       ),
       theme: thirtySixTheme,
     ),

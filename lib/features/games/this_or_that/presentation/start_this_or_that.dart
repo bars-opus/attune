@@ -1,6 +1,7 @@
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_play_state.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
@@ -17,6 +18,7 @@ Future<String?> startThisOrThat(
   required String tone,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l = AppLocalizations.of(context)!;
   final String? relationshipId;
   try {
     relationshipId = await ref.read(currentRelationshipIdProvider.future);
@@ -26,16 +28,14 @@ Future<String?> startThisOrThat(
     if (!context.mounted) return null;
     ref.invalidate(currentRelationshipIdProvider);
     messenger.showSnackBar(
-      const SnackBar(content: Text('The game could not start. Try again.')),
+      SnackBar(content: Text(l.games_thisOrThat_couldNotStart)),
     );
     return null;
   }
   if (relationshipId == null) {
     if (!context.mounted) return null;
     messenger.showSnackBar(
-      const SnackBar(
-        content: Text('This game unlocks when a relationship is active.'),
-      ),
+      SnackBar(content: Text(l.games_thisOrThat_needsRelationship)),
     );
     return null;
   }
@@ -58,19 +58,19 @@ Future<String?> startThisOrThat(
             dialogContext,
             child: AlertDialog(
               icon: const Icon(Icons.favorite_outline_rounded),
-              title: const Text('Choose Intimate together'),
-              content: const Text(
-                'This tone includes adult questions for committed couples. Your partner will also be asked before the game begins.',
+              title: Text(l.games_thisOrThat_intimateDialogTitle),
+              content: Text(
+                l.games_thisOrThat_intimateDialogBody,
                 textAlign: TextAlign.center,
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Not now'),
+                  child: Text(l.games_thisOrThat_notNow),
                 ),
                 FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Continue'),
+                  child: Text(l.games_thisOrThat_continue),
                 ),
               ],
             ),
@@ -94,7 +94,7 @@ Future<String?> startThisOrThat(
     }
     if (context.mounted) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('The game could not start. Try again.')),
+        SnackBar(content: Text(l.games_thisOrThat_couldNotStart)),
       );
     }
     return null;

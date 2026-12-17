@@ -1,3 +1,4 @@
+import '../support/en.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -839,7 +840,7 @@ void main() {
     expect(chapter.rounds, hasLength(12));
 
     Widget screen(ThirtySixStepKind kind, [ThirtySixRoundView? round]) =>
-        thirtySixStepScreen(ThirtySixStep(kind, round), chapter, onBack: back);
+        thirtySixStepScreen(ThirtySixStep(kind, round), chapter, onBack: back, l: en);
 
     final drawn = {
       for (final kind in ThirtySixStepKind.values)
@@ -912,6 +913,7 @@ void main() {
               ThirtySixStep(ThirtySixStepKind.waiting, removed.rounds.single),
               removed,
               onBack: back,
+              l: en,
             )
             as ThirtySixWaitingScreen;
     expect(emptyWait.answerText, '');
@@ -928,6 +930,7 @@ void main() {
         const ThirtySixStep(ThirtySixStepKind.notFound),
         null,
         onBack: back,
+        l: en,
       ),
       isA<ThirtySixStatusScreen>(),
     );

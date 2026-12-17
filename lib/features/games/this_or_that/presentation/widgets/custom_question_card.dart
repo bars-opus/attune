@@ -2,6 +2,7 @@
 
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/games/this_or_that/data/models/custom_question.dart';
+import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,18 +22,18 @@ class CustomQuestionCard extends ConsumerWidget {
     this.onReported,
   });
 
-  String get _toneDisplay {
+  String _toneDisplay(AppLocalizations l) {
     switch (question.tone) {
       case 'connecting':
-        return '💙 Connecting';
+        return '💙 ${thisOrThatToneName(l, 'connecting')}';
       case 'romantic':
-        return '❤️ Romantic';
+        return '❤️ ${thisOrThatToneName(l, 'romantic')}';
       case 'playful':
-        return '😄 Playful';
+        return '😄 ${thisOrThatToneName(l, 'playful')}';
       case 'spicy':
-        return '🔥 Spicy';
+        return '🔥 ${thisOrThatToneName(l, 'spicy')}';
       case 'intimate':
-        return '🌙 Intimate';
+        return '🌙 ${thisOrThatToneName(l, 'intimate')}';
       default:
         return question.tone;
     }
@@ -40,6 +41,7 @@ class CustomQuestionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -67,7 +69,7 @@ class CustomQuestionCard extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(BorderRadiusTokens.sm.r),
                 ),
                 child: Text(
-                  _toneDisplay,
+                  _toneDisplay(l),
                   style: textTheme.labelSmall?.copyWith(
                     color: colorScheme.primary,
                   ),
@@ -83,22 +85,22 @@ class CustomQuestionCard extends ConsumerWidget {
                         context: context,
                         builder:
                             (context) => AlertDialog(
-                              title: const Text('Delete question?'),
-                              content: const Text(
-                                'This question will be removed for both you and your partner.',
+                              title: Text(l.games_thisOrThat_deleteQuestionTitle),
+                              content: Text(
+                                l.games_thisOrThat_deleteQuestionBody,
                               ),
                               actions: [
                                 TextButton(
                                   onPressed:
                                       () => Navigator.pop(context, false),
-                                  child: const Text('Cancel'),
+                                  child: Text(l.games_thisOrThat_cancel),
                                 ),
                                 TextButton(
                                   onPressed: () => Navigator.pop(context, true),
                                   style: TextButton.styleFrom(
                                     foregroundColor: Colors.red,
                                   ),
-                                  child: const Text('Delete'),
+                                  child: Text(l.games_thisOrThat_delete),
                                 ),
                               ],
                             ),
@@ -121,15 +123,15 @@ class CustomQuestionCard extends ConsumerWidget {
                   },
                   itemBuilder:
                       (context) => [
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: 'toggle_privacy',
-                          child: Text('Share with partner / Make private'),
+                          child: Text(l.games_thisOrThat_shareOrPrivate),
                         ),
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: 'delete',
                           child: Text(
-                            'Delete',
-                            style: TextStyle(color: Colors.red),
+                            l.games_thisOrThat_delete,
+                            style: const TextStyle(color: Colors.red),
                           ),
                         ),
                       ],
@@ -143,14 +145,12 @@ class CustomQuestionCard extends ConsumerWidget {
                         context: context,
                         builder:
                             (context) => AlertDialog(
-                              title: const Text('Report question'),
-                              content: const Text(
-                                'Why are you reporting this question?',
-                              ),
+                              title: Text(l.games_thisOrThat_reportQuestion),
+                              content: Text(l.games_thisOrThat_reportBody),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(context, null),
-                                  child: const Text('Cancel'),
+                                  child: Text(l.games_thisOrThat_cancel),
                                 ),
                                 TextButton(
                                   onPressed:
@@ -158,12 +158,12 @@ class CustomQuestionCard extends ConsumerWidget {
                                         context,
                                         'inappropriate',
                                       ),
-                                  child: const Text('Inappropriate'),
+                                  child: Text(l.games_thisOrThat_inappropriate),
                                 ),
                                 TextButton(
                                   onPressed:
                                       () => Navigator.pop(context, 'offensive'),
-                                  child: const Text('Offensive'),
+                                  child: Text(l.games_thisOrThat_offensive),
                                 ),
                               ],
                             ),
@@ -180,8 +180,11 @@ class CustomQuestionCard extends ConsumerWidget {
                     }
                   },
                   itemBuilder:
-                      (context) => const [
-                        PopupMenuItem(value: 'report', child: Text('Report')),
+                      (context) => [
+                        PopupMenuItem(
+                          value: 'report',
+                          child: Text(l.games_thisOrThat_report),
+                        ),
                       ],
                 ),
             ],
@@ -204,7 +207,7 @@ class CustomQuestionCard extends ConsumerWidget {
           Gap(Spacing.sm.h),
           // Usage count
           Text(
-            'Used ${question.timesUsed} time${question.timesUsed != 1 ? 's' : ''}',
+            l.games_thisOrThat_usedTimes(question.timesUsed),
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.5),
             ),

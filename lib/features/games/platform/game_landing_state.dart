@@ -32,7 +32,6 @@ class GameLandingState {
     required this.status,
     this.sessionId,
     this.partnerName,
-    this.caption,
     this.captionOf,
     this.canRemind = false,
     this.moveKnown = true,
@@ -46,15 +45,13 @@ class GameLandingState {
   /// Named on the button while waiting. Null falls back to "your partner".
   final String? partnerName;
 
-  /// Where the game stands, such as "Round 3 of 10". Shown under the button.
-  final String? caption;
-
-  /// [caption] in the reader's language: said when the page is drawn, for a
-  /// caption built where there is no BuildContext. Wins over [caption].
+  /// Where the game stands, such as "Round 3 of 10", shown under the button
+  /// and said when the page is drawn, in the reader's language (built where
+  /// there is no BuildContext).
   final String Function(AppLocalizations l)? captionOf;
 
   /// The caption to show, in the reader's language.
-  String? captionFor(AppLocalizations l) => captionOf?.call(l) ?? caption;
+  String? captionFor(AppLocalizations l) => captionOf?.call(l);
 
   /// Whether a reminder can be sent right now. Only read while waiting.
   final bool canRemind;

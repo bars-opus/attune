@@ -50,26 +50,26 @@ Map<String, dynamic> _answerRow(
 void main() {
   test('the chapter names and titles', () {
     expect(thirtySixChapters.map((c) => c.number), [1, 2, 3]);
-    expect(thirtySixChapterName(1), 'Warm Up');
-    expect(thirtySixChapterName(2), 'Deeper');
-    expect(thirtySixChapterName(3), 'Vulnerable');
-    expect(thirtySixChapterName(4), 'Chapter 4');
-    expect(thirtySixChapterTitle(2), 'Chapter 2: Deeper');
-    expect(thirtySixChapterTitle(4), 'Chapter 4');
+    expect(thirtySixChapterName(en, 1), 'Warm Up');
+    expect(thirtySixChapterName(en, 2), 'Deeper');
+    expect(thirtySixChapterName(en, 3), 'Vulnerable');
+    expect(thirtySixChapterName(en, 4), 'Chapter 4');
+    expect(thirtySixChapterTitle(en, 2), 'Chapter 2: Deeper');
+    expect(thirtySixChapterTitle(en, 4), 'Chapter 4');
     expect(
-      thirtySixChapterDescription(1),
+      thirtySixChapterDescription(en, 1),
       "The conversation starts here. Let's get comfortable together.",
     );
     expect(
-      thirtySixChapterDescription(2),
+      thirtySixChapterDescription(en, 2),
       'You have warmed up together. Chapter 2 goes deeper.',
     );
     expect(
-      thirtySixChapterDescription(3),
+      thirtySixChapterDescription(en, 3),
       'You have gone deeper than most couples do. '
       'Chapter 3 is the most vulnerable.',
     );
-    expect(thirtySixChapterDescription(4), '');
+    expect(thirtySixChapterDescription(en, 4), '');
   });
 
   test(

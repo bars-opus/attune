@@ -1,8 +1,10 @@
+import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,20 +16,21 @@ class SessionDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sessionAsync = ref.watch(sessionProvider(sessionId));
+    final l = AppLocalizations.of(context)!;
 
     return sessionAsync.when(
       loading: () => const _RecapLoadingScreen(),
       error:
           (_, __) => _RecapStatusScreen(
-            title: 'Recap unavailable',
-            message: 'We could not load this game just yet.',
+            title: l.games_thisOrThat_recapUnavailable,
+            message: l.games_thisOrThat_recapLoadBody,
             onRetry: () => ref.invalidate(sessionProvider(sessionId)),
           ),
       data: (session) {
         if (session == null) {
-          return const _RecapStatusScreen(
-            title: 'Game not found',
-            message: 'This recap may have been removed from your view.',
+          return _RecapStatusScreen(
+            title: l.games_thisOrThat_gameNotFound,
+            message: l.games_thisOrThat_gameNotFoundBody,
           );
         }
 
@@ -41,8 +44,8 @@ class SessionDetailScreen extends ConsumerWidget {
           loading: () => const _RecapLoadingScreen(),
           error:
               (_, __) => _RecapStatusScreen(
-                title: 'Recap unavailable',
-                message: 'We could not identify both players.',
+                title: l.games_thisOrThat_recapUnavailable,
+                message: l.games_thisOrThat_recapPlayersBody,
                 onRetry:
                     () => ref.invalidate(
                       relationshipMembersProvider(session.relationshipId),
@@ -54,8 +57,8 @@ class SessionDetailScreen extends ConsumerWidget {
               loading: () => const _RecapLoadingScreen(),
               error:
                   (_, __) => _RecapStatusScreen(
-                    title: 'Rounds unavailable',
-                    message: 'Your game is safe. Try loading the recap again.',
+                    title: l.games_thisOrThat_roundsUnavailable,
+                    message: l.games_thisOrThat_roundsUnavailableBody,
                     onRetry:
                         () => ref.invalidate(sessionRoundsProvider(sessionId)),
                   ),
@@ -87,11 +90,12 @@ class _SessionRecap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
+    final l = AppLocalizations.of(context)!;
     final completed = rounds.where((round) => round.bothAnswered).toList();
     final showPercentage = session.matchPercentage >= 60;
 
     return ThisOrThatGameScaffold(
-      title: 'Game recap',
+      title: l.games_thisOrThat_recapTitle,
       child: Column(
         children: [
           Container(
@@ -105,15 +109,15 @@ class _SessionRecap extends StatelessWidget {
             child: Column(
               children: [
                 ThisOrThatStageLabel(
-                  text: _toneLabel(session.tone),
+                  text: _toneLabel(l, session.tone),
                   icon: Icons.auto_awesome_rounded,
                   color: palette.thisColor,
                 ),
                 const SizedBox(height: 12),
                 Text(
                   showPercentage
-                      ? '${session.matchCount} shared picks'
-                      : 'A game worth talking about',
+                      ? l.games_thisOrThat_sharedPicks(session.matchCount)
+                      : l.games_thisOrThat_gameWorthTalking,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     color: palette.ink,
@@ -124,8 +128,11 @@ class _SessionRecap extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   showPercentage
-                      ? '${session.matchPercentage.round()}% matched across ${completed.length} rounds'
-                      : '${completed.length} rounds, with plenty to discover in the differences',
+                      ? l.games_thisOrThat_matchedAcross(
+                        session.matchPercentage.round(),
+                        completed.length,
+                      )
+                      : l.games_thisOrThat_roundsDifferences(completed.length),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: palette.mutedInk,
@@ -141,7 +148,7 @@ class _SessionRecap extends StatelessWidget {
                 completed.isEmpty
                     ? Center(
                       child: Text(
-                        'No completed rounds to show.',
+                        l.games_thisOrThat_noCompletedRounds,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: palette.mutedInk,
                         ),
@@ -163,9 +170,9 @@ class _SessionRecap extends StatelessWidget {
     );
   }
 
-  static String _toneLabel(String tone) {
-    if (tone.isEmpty) return 'Game';
-    return '${tone[0].toUpperCase()}${tone.substring(1)} game';
+  static String _toneLabel(AppLocalizations l, String tone) {
+    if (tone.isEmpty) return l.games_thisOrThat_game;
+    return l.games_thisOrThat_toneGame(thisOrThatToneName(l, tone));
   }
 }
 
@@ -178,6 +185,7 @@ class _RoundRecapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
+    final l = AppLocalizations.of(context)!;
     final yourAnswer = isPartnerA ? round.answerA : round.answerB;
     final partnerAnswer = isPartnerA ? round.answerB : round.answerA;
     final yourText = isPartnerA ? round.answerAText : round.answerBText;
@@ -197,7 +205,7 @@ class _RoundRecapCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                'ROUND ${round.roundNumber}',
+                l.games_thisOrThat_roundNumber(round.roundNumber).toUpperCase(),
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   color: palette.mutedInk,
                   fontWeight: FontWeight.w800,
@@ -214,7 +222,7 @@ class _RoundRecapCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            round.displayQuestionText,
+            round.displayQuestionTextIn(l),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: palette.ink,
               fontWeight: FontWeight.w800,
@@ -230,15 +238,15 @@ class _RoundRecapCard extends StatelessWidget {
             maxCardHeight: 150,
             captionColor: palette.mutedInk,
             left: ThisOrThatCardPick(
-              owner: 'You',
+              owner: l.games_thisOrThat_ownerYou,
               side: _sideOf(yourAnswer),
-              answer: yourText ?? 'No answer',
+              answer: yourText ?? l.games_thisOrThat_noAnswer,
               emoji: _emojiFor(round, yourAnswer),
             ),
             right: ThisOrThatCardPick(
-              owner: 'Partner',
+              owner: l.games_thisOrThat_ownerPartner,
               side: _sideOf(partnerAnswer),
-              answer: partnerText ?? 'No answer',
+              answer: partnerText ?? l.games_thisOrThat_noAnswer,
               emoji: _emojiFor(round, partnerAnswer),
             ),
           ),
@@ -262,9 +270,9 @@ class _RecapLoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ThisOrThatGameScaffold(
-      title: 'Game recap',
-      child: Center(child: ThisOrThatWaitingMark(size: 104)),
+    return ThisOrThatGameScaffold(
+      title: AppLocalizations.of(context)!.games_thisOrThat_recapTitle,
+      child: const Center(child: ThisOrThatWaitingMark(size: 104)),
     );
   }
 }
@@ -284,7 +292,7 @@ class _RecapStatusScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
     return ThisOrThatGameScaffold(
-      title: 'Game recap',
+      title: AppLocalizations.of(context)!.games_thisOrThat_recapTitle,
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -312,7 +320,7 @@ class _RecapStatusScreen extends StatelessWidget {
               FilledButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded),
-                label: const Text('Try again'),
+                label: Text(AppLocalizations.of(context)!.games_thisOrThat_tryAgain),
               ),
             ],
           ],

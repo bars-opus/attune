@@ -15792,6 +15792,3336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for you'**
   String get games_wordHunt_inviteWaitingForYou;
+
+  /// 36 Questions: how-to-play rule 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Three chapters of twelve questions. Each chapter goes a little deeper.'**
+  String get games_thirtySix_howToPlay1;
+
+  /// 36 Questions: how-to-play rule 2.
+  ///
+  /// In en, this message translates to:
+  /// **'You each answer the same question, in your own words.'**
+  String get games_thirtySix_howToPlay2;
+
+  /// 36 Questions: how-to-play rule 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers are shown once you have each answered, never before.'**
+  String get games_thirtySix_howToPlay3;
+
+  /// 36 Questions: how-to-play rule 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer at your own pace: you never wait to go on to the next question.'**
+  String get games_thirtySix_howToPlay4;
+
+  /// 36 Questions: how-to-play rule 5.
+  ///
+  /// In en, this message translates to:
+  /// **'A chapter has two skips between you.'**
+  String get games_thirtySix_howToPlay5;
+
+  /// 36 Questions: how-to-play rule 6.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. A chapter can wait for days.'**
+  String get games_thirtySix_howToPlay6;
+
+  /// 36 Questions: landing page row and title of the journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get games_thirtySix_yourJourney;
+
+  /// 36 Questions: landing page row that opens the questions shared by the community.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get games_thirtySix_fromCommunity;
+
+  /// 36 Questions: subtitle of a chapter row that cannot start until an earlier chapter is done.
+  ///
+  /// In en, this message translates to:
+  /// **'After Chapter {number}'**
+  String games_thirtySix_afterChapter(int number);
+
+  /// 36 Questions: subtitle of the first chapter row before any journey has started.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get games_thirtySix_startHere;
+
+  /// 36 Questions: subtitle of a finished chapter row.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get games_thirtySix_completed;
+
+  /// 36 Questions: subtitle of the chapter row that is being played.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get games_thirtySix_inProgress;
+
+  /// 36 Questions: subtitle of the chapter row that comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get games_thirtySix_next;
+
+  /// 36 Questions: subtitle of a chapter row in a journey that was ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get games_thirtySix_ended;
+
+  /// 36 Questions: subtitle of the next chapter row on the journey screen; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite {name}'**
+  String games_thirtySix_invitePartner(String name);
+
+  /// 36 Questions: name of chapter 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Up'**
+  String get games_thirtySix_chapterName1;
+
+  /// 36 Questions: name of chapter 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Deeper'**
+  String get games_thirtySix_chapterName2;
+
+  /// 36 Questions: name of chapter 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Vulnerable'**
+  String get games_thirtySix_chapterName3;
+
+  /// 36 Questions: line under the title of chapter 1, before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation starts here. Let\'s get comfortable together.'**
+  String get games_thirtySix_chapterDesc1;
+
+  /// 36 Questions: line under the title of chapter 2, before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'You have warmed up together. Chapter 2 goes deeper.'**
+  String get games_thirtySix_chapterDesc2;
+
+  /// 36 Questions: line under the title of chapter 3, before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'You have gone deeper than most couples do. Chapter 3 is the most vulnerable.'**
+  String get games_thirtySix_chapterDesc3;
+
+  /// 36 Questions: name of a chapter with no known name.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String games_thirtySix_chapterNumbered(int number);
+
+  /// 36 Questions: title of a chapter: its number and its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}: {name}'**
+  String games_thirtySix_chapterTitle(int number, String name);
+
+  /// 36 Questions: landing caption between chapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} is next'**
+  String games_thirtySix_captionNext(int number);
+
+  /// 36 Questions: landing caption for an invitation whose questions are not read yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String games_thirtySix_captionChapter(int number);
+
+  /// 36 Questions: landing caption for an invitation from the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} · {total} questions'**
+  String games_thirtySix_captionQuestions(int number, int total);
+
+  /// 36 Questions: landing caption when answers revealed while the viewer was away.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} · {count, plural, =1{1 answer to read} other{{count} answers to read}}'**
+  String games_thirtySix_captionAnswersToRead(int number, int count);
+
+  /// 36 Questions: landing caption when a question is waiting for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} · Question {question} of {total}'**
+  String games_thirtySix_captionQuestionOf(int number, int question, int total);
+
+  /// 36 Questions: landing caption when the viewer answered everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} · All {total} answered'**
+  String games_thirtySix_captionAllAnswered(int number, int total);
+
+  /// 36 Questions: landing caption when every answer has been revealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} · Ready to finish'**
+  String games_thirtySix_captionReady(int number);
+
+  /// 36 Questions: shown when a journey is started with no active relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Games unlock only for an active relationship.'**
+  String get games_thirtySix_startNeedsRelationship;
+
+  /// 36 Questions: shown when every chapter of the journey is done.
+  ///
+  /// In en, this message translates to:
+  /// **'This journey has no chapter left to start.'**
+  String get games_thirtySix_startNoChapterLeft;
+
+  /// 36 Questions: shown when the chapter invitation failed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation could not be sent. Try again.'**
+  String get games_thirtySix_startInvitationNotSent;
+
+  /// 36 Questions: title of the question before a new journey begins.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new journey?'**
+  String get games_thirtySix_startNewJourneyTitle;
+
+  /// 36 Questions: body of the new journey question; {partner} and {partnerStart} are the partner name, or your partner / Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {partner} begin again at Chapter 1. {partnerStart} gets an invitation.'**
+  String games_thirtySix_startNewJourneyBody(String partner, String partnerStart);
+
+  /// 36 Questions: confirm button of the new journey question.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get games_thirtySix_startYes;
+
+  /// 36 Questions: title of the question before a chapter invitation is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite {partner} to Chapter {number}?'**
+  String games_thirtySix_inviteTitle(String partner, int number);
+
+  /// 36 Questions: body of the chapter invitation question.
+  ///
+  /// In en, this message translates to:
+  /// **'{chapterTitle}. {count} questions, about 20 minutes.'**
+  String games_thirtySix_inviteBody(String chapterTitle, int count);
+
+  /// 36 Questions: confirm button of the chapter invitation question.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get games_thirtySix_sendInvitation;
+
+  /// 36 Questions: decline button of the questions in this game.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get games_thirtySix_notNow;
+
+  /// 36 Questions: Leave row in the settings sheet, and the button that ends the journey for both.
+  ///
+  /// In en, this message translates to:
+  /// **'End journey'**
+  String get games_thirtySix_endJourney;
+
+  /// 36 Questions: title of the question before the journey is ended.
+  ///
+  /// In en, this message translates to:
+  /// **'End this journey?'**
+  String get games_thirtySix_endJourneyTitle;
+
+  /// 36 Questions: body of the end journey question while a chapter is being played.
+  ///
+  /// In en, this message translates to:
+  /// **'The journey ends for you and {partner}, and the chapter in play with it. A new journey starts again from Chapter 1.'**
+  String games_thirtySix_endJourneyBodyInPlay(String partner);
+
+  /// 36 Questions: body of the end journey question between chapters.
+  ///
+  /// In en, this message translates to:
+  /// **'The journey ends for you and {partner}. A new journey starts again from Chapter 1.'**
+  String games_thirtySix_endJourneyBodyBetween(String partner);
+
+  /// 36 Questions: button that keeps the journey instead of ending it.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get games_thirtySix_keepGoing;
+
+  /// 36 Questions: shown when the chapter cannot be found.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter could not be found.'**
+  String get games_thirtySix_chapterNotFound;
+
+  /// 36 Questions: heading when an invitation ran out.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has ended'**
+  String get games_thirtySix_invitationEnded;
+
+  /// 36 Questions: heading when the chapter was ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter has ended'**
+  String get games_thirtySix_chapterEnded;
+
+  /// 36 Questions: line under the invitation ended heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations last 48 hours. Start the chapter again from 36 Questions.'**
+  String get games_thirtySix_invitationEndedBody;
+
+  /// 36 Questions: line under the chapter ended heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from 36 Questions whenever you like.'**
+  String get games_thirtySix_chapterEndedBody;
+
+  /// 36 Questions: status pill on the invitation the partner sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_thirtySix_waitingForYou;
+
+  /// 36 Questions: heading of the invitation the partner sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} invited you to {chapterTitle}'**
+  String games_thirtySix_invitedYouTo(String partner, String chapterTitle);
+
+  /// 36 Questions: status pill on the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get games_thirtySix_invitationSent;
+
+  /// 36 Questions: heading of the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent to {partner}'**
+  String games_thirtySix_invitationSentTo(String partner);
+
+  /// 36 Questions: line under the invitation sent heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{chapterTitle}. This invitation expires in 48 hours. You can start answering now.'**
+  String games_thirtySix_invitationSentBody(String chapterTitle);
+
+  /// 36 Questions: button that opens the first question before the partner joins.
+  ///
+  /// In en, this message translates to:
+  /// **'Start answering'**
+  String get games_thirtySix_startAnswering;
+
+  /// 36 Questions: button that cancels the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_thirtySix_cancelInvitation;
+
+  /// 36 Questions: shown when the viewer cancels an invitation the partner just accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} had already joined. The chapter has started.'**
+  String games_thirtySix_alreadyJoined(String partner);
+
+  /// 36 Questions: fact chip on an invitation: how many questions a chapter has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String games_thirtySix_factQuestions(int count);
+
+  /// 36 Questions: fact chip on an invitation: how long a chapter takes.
+  ///
+  /// In en, this message translates to:
+  /// **'About 20 minutes'**
+  String get games_thirtySix_factMinutes;
+
+  /// 36 Questions: button that starts a chapter after its introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get games_thirtySix_begin;
+
+  /// 36 Questions: line under the chapter introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions · about 20 minutes'**
+  String games_thirtySix_chapterLength(int count);
+
+  /// 36 Questions: title of the dialog on the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave for now?'**
+  String get games_thirtySix_leaveForNowTitle;
+
+  /// 36 Questions: body of the leave dialog on the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is saved. The game stays in your chat, and you can pick it up from there.'**
+  String get games_thirtySix_leaveForNowBody;
+
+  /// 36 Questions: button that leaves the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get games_thirtySix_leave;
+
+  /// 36 Questions: button that goes on to another open question.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get games_thirtySix_nextQuestion;
+
+  /// 36 Questions: button that reads the chapter again to show the answers.
+  ///
+  /// In en, this message translates to:
+  /// **'See the answers'**
+  String get games_thirtySix_seeTheAnswers;
+
+  /// 36 Questions: button that opens the answers already revealed.
+  ///
+  /// In en, this message translates to:
+  /// **'See answers so far'**
+  String get games_thirtySix_seeAnswersSoFar;
+
+  /// 36 Questions: label over the viewer's own answer, and over the answer field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get games_thirtySix_yourAnswer;
+
+  /// 36 Questions: heading on the waiting screen once both answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} has answered'**
+  String games_thirtySix_partnerHasAnswered(String partner);
+
+  /// 36 Questions: line under the heading once both answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are ready.'**
+  String get games_thirtySix_answersReady;
+
+  /// 36 Questions: line on the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} sees your answer once they have answered.'**
+  String games_thirtySix_partnerSeesOnceAnswered(String partner);
+
+  /// 36 Questions: label over the viewer's own answer.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_thirtySix_you;
+
+  /// 36 Questions: said in place of an answer that was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer was removed.'**
+  String get games_thirtySix_answerRemoved;
+
+  /// 36 Questions: said in place of the partner's answer before they answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} has not answered yet.'**
+  String games_thirtySix_partnerNotAnsweredYet(String partner);
+
+  /// 36 Questions: title of the dialog shown for a very short answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Short answer'**
+  String get games_thirtySix_shortAnswerTitle;
+
+  /// 36 Questions: body of the short answer dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is quite short. A sentence or two is enough.\n\nDo you want to submit it anyway?'**
+  String get games_thirtySix_shortAnswerBody;
+
+  /// 36 Questions: button that goes back to the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep writing'**
+  String get games_thirtySix_keepWriting;
+
+  /// 36 Questions: button that sends the short answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit anyway'**
+  String get games_thirtySix_submitAnyway;
+
+  /// 36 Questions: title of the skip question dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this question?'**
+  String get games_thirtySix_skipTitle;
+
+  /// 36 Questions: body of the skip dialog; {left} is how many skips remain.
+  ///
+  /// In en, this message translates to:
+  /// **'A replacement question will be selected. You have {left, plural, =1{1 skip} other{{left} skips}} remaining.'**
+  String games_thirtySix_skipBody(int left);
+
+  /// 36 Questions: cancel button of the dialogs in this game.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get games_thirtySix_cancel;
+
+  /// 36 Questions: confirm button of the skip dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get games_thirtySix_skip;
+
+  /// 36 Questions: first step of the tutorial on the question screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the question. There is no clock.'**
+  String get games_thirtySix_coach1;
+
+  /// 36 Questions: second step of the tutorial on the question screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your answer. A sentence or two is enough.'**
+  String get games_thirtySix_coach2;
+
+  /// 36 Questions: third step of the tutorial on the question screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} answers the same question. You see each other\'s answers once you have each answered.'**
+  String games_thirtySix_coach3(String partner);
+
+  /// 36 Questions: shown when a skip failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The question could not be skipped. Try again.'**
+  String get games_thirtySix_skipFailed;
+
+  /// 36 Questions: shown when an answer failed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer could not be sent. Try again.'**
+  String get games_thirtySix_sendFailed;
+
+  /// 36 Questions: shown when the chapter has no skips left.
+  ///
+  /// In en, this message translates to:
+  /// **'No skips left. You share two per chapter.'**
+  String get games_thirtySix_noSkipsLeft;
+
+  /// 36 Questions: shown when the partner answered the question the viewer wanted to skip.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} has already answered this one.'**
+  String games_thirtySix_partnerAlready(String partner);
+
+  /// 36 Questions: shown when the question changed under the typed answer.
+  ///
+  /// In en, this message translates to:
+  /// **'This question was swapped. Your words are still here.'**
+  String get games_thirtySix_questionSwapped;
+
+  /// 36 Questions: hint in the empty answer field.
+  ///
+  /// In en, this message translates to:
+  /// **'A sentence or two is enough...'**
+  String get games_thirtySix_answerHint;
+
+  /// 36 Questions: line under the answer field.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} sees your answer once you have each answered.'**
+  String games_thirtySix_partnerSeesAfter(String partner);
+
+  /// 36 Questions: line under the answer field once the partner answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} has answered this one.'**
+  String games_thirtySix_partnerAnsweredThis(String partner);
+
+  /// 36 Questions: button that sends the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit answer'**
+  String get games_thirtySix_submitAnswer;
+
+  /// 36 Questions: button that skips the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip question'**
+  String get games_thirtySix_skipQuestion;
+
+  /// 36 Questions: header of the question screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}'**
+  String games_thirtySix_questionOf(int number, int total);
+
+  /// 36 Questions: the big word on the completion screens; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get games_thirtySix_completeWord;
+
+  /// 36 Questions: line on the chapter completion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {partner} showed up for {chapterName}.'**
+  String games_thirtySix_chapterShowedUp(String partner, String chapterName);
+
+  /// 36 Questions: label over the chapter reflection.
+  ///
+  /// In en, this message translates to:
+  /// **'One thread in your answers'**
+  String get games_thirtySix_reflectionThread;
+
+  /// 36 Questions: button that opens the chapter's answers.
+  ///
+  /// In en, this message translates to:
+  /// **'View answers'**
+  String get games_thirtySix_viewAnswers;
+
+  /// 36 Questions: button on the last chapter completion.
+  ///
+  /// In en, this message translates to:
+  /// **'See your journey'**
+  String get games_thirtySix_seeYourJourney;
+
+  /// 36 Questions: button that invites the partner to the next chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Chapter {number}'**
+  String games_thirtySix_startChapter(int number);
+
+  /// 36 Questions: button that opens the chapter already in play.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Chapter {number}'**
+  String games_thirtySix_continueChapter(int number);
+
+  /// 36 Questions: shown when closing a finished chapter failed.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter could not be closed.'**
+  String get games_thirtySix_chapterNotClosed;
+
+  /// 36 Questions: first summary line of the journey completion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'36 questions. 3 chapters.'**
+  String get games_thirtySix_journeySummary;
+
+  /// 36 Questions: second summary line of the journey completion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {partner} showed up for all of it.'**
+  String games_thirtySix_journeyShowedUp(String partner);
+
+  /// 36 Questions: label over the journey reflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey reflection'**
+  String get games_thirtySix_journeyReflection;
+
+  /// 36 Questions: shown when removing the answer failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer could not be removed. Try again.'**
+  String get games_thirtySix_removeFailed;
+
+  /// 36 Questions: said in place of an answer not given yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered yet.'**
+  String get games_thirtySix_notAnswered;
+
+  /// 36 Questions: said in place of a partner answer that is not revealed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown once you have each answered.'**
+  String get games_thirtySix_shownOnceEach;
+
+  /// 36 Questions: tooltip of the bin button on an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your answer'**
+  String get games_thirtySix_removeYourAnswer;
+
+  /// 36 Questions: screen reader label of the bin button.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your answer to question {number}'**
+  String games_thirtySix_removeYourAnswerSemantics(int number);
+
+  /// 36 Questions: title of the dialog before an answer is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your answer?'**
+  String get games_thirtySix_removeTitle;
+
+  /// 36 Questions: body of the remove answer dialog; {removed} is the line the partner sees.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from here. {partner} sees \"{removed}\"'**
+  String games_thirtySix_removeBody(String partner, String removed);
+
+  /// 36 Questions: confirm button of the remove answer dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get games_thirtySix_remove;
+
+  /// 36 Questions: shown when the chapter has no answers to show.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers yet.'**
+  String get games_thirtySix_noAnswersYet;
+
+  /// 36 Questions: heading over an answered question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}'**
+  String games_thirtySix_questionNumber(int number);
+
+  /// 36 Questions: shown when the journey cannot be found.
+  ///
+  /// In en, this message translates to:
+  /// **'This journey could not be found.'**
+  String get games_thirtySix_journeyNotFound;
+
+  /// 36 Questions: line on the journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This journey has ended'**
+  String get games_thirtySix_journeyEnded;
+
+  /// 36 Questions: line on the journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey complete'**
+  String get games_thirtySix_journeyComplete;
+
+  /// 36 Questions: line on the journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number} of {total}'**
+  String games_thirtySix_journeyChapterOf(int number, int total);
+
+  /// 36 Questions: action at the end of a finished chapter row.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get games_thirtySix_view;
+
+  /// This or That: name of the Connecting mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get games_thisOrThat_tone_connecting;
+
+  /// This or That: name of the Romantic mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get games_thisOrThat_tone_romantic;
+
+  /// This or That: name of the Playful mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get games_thisOrThat_tone_playful;
+
+  /// This or That: name of the Spicy mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicy'**
+  String get games_thisOrThat_tone_spicy;
+
+  /// This or That: name of the Intimate mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Intimate'**
+  String get games_thisOrThat_tone_intimate;
+
+  /// This or That: line under the Connecting mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy questions that bring you closer'**
+  String get games_thisOrThat_toneDesc_connecting;
+
+  /// This or That: line under the Romantic mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft, affectionate, and a little dreamy'**
+  String get games_thisOrThat_toneDesc_romantic;
+
+  /// This or That: line under the Playful mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Silly choices and surprising debates'**
+  String get games_thisOrThat_toneDesc_playful;
+
+  /// This or That: line under the Spicy mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Flirty choices with extra heat'**
+  String get games_thisOrThat_toneDesc_spicy;
+
+  /// This or That: line under the Intimate mood. Safety: adult questions need consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Deeper adult questions, with consent'**
+  String get games_thisOrThat_toneDesc_intimate;
+
+  /// This or That: first rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap THIS or THAT to answer each of the ten questions.'**
+  String get games_thisOrThat_howToPlay1;
+
+  /// This or That: second rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your answers, then lock them in.'**
+  String get games_thisOrThat_howToPlay2;
+
+  /// This or That: third rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers stay hidden until you have both locked in.'**
+  String get games_thisOrThat_howToPlay3;
+
+  /// This or That: fourth rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Then every answer turns over, one question at a time.'**
+  String get games_thisOrThat_howToPlay4;
+
+  /// This or That: fifth rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no wrong answers.'**
+  String get games_thisOrThat_howToPlay5;
+
+  /// This or That: caption on the landing page once the viewer locked in their answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are locked in'**
+  String get games_thisOrThat_captionLockedIn;
+
+  /// This or That: caption on the landing page while the viewer answers.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String games_thisOrThat_captionAnswered(int answered, int total);
+
+  /// This or That: snackbar after a reminder was sent; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge was sent to {name}.'**
+  String games_thisOrThat_nudgeSent(String name);
+
+  /// This or That: snackbar when a reminder could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder could not be sent yet.'**
+  String get games_thisOrThat_nudgeFailed;
+
+  /// This or That: row on the landing page that opens the couple's own questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions'**
+  String get games_thisOrThat_yourQuestions;
+
+  /// This or That: row on the landing page and title of the history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get games_thisOrThat_pastGames;
+
+  /// This or That: row on the landing page that opens questions shared by the community.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get games_thisOrThat_fromCommunity;
+
+  /// This or That: screen reader label of the two big words on the landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'THIS or THAT'**
+  String get games_thisOrThat_heroSemantics;
+
+  /// This or That: the small word between THIS and THAT on the landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get games_thisOrThat_heroOr;
+
+  /// This or That: the name of the first side. Shown in capitals on the cards.
+  ///
+  /// In en, this message translates to:
+  /// **'This'**
+  String get games_thisOrThat_sideThis;
+
+  /// This or That: the name of the second side. Shown in capitals on the cards.
+  ///
+  /// In en, this message translates to:
+  /// **'That'**
+  String get games_thisOrThat_sideThat;
+
+  /// This or That: snackbar when a game could not be started.
+  ///
+  /// In en, this message translates to:
+  /// **'The game could not start. Try again.'**
+  String get games_thisOrThat_couldNotStart;
+
+  /// This or That: snackbar when there is no active relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'This game unlocks when a relationship is active.'**
+  String get games_thisOrThat_needsRelationship;
+
+  /// This or That: title of the dialog before starting an Intimate game.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Intimate together'**
+  String get games_thisOrThat_intimateDialogTitle;
+
+  /// This or That: body of the dialog before starting an Intimate game. Safety: adult content and consent.
+  ///
+  /// In en, this message translates to:
+  /// **'This tone includes adult questions for committed couples. Your partner will also be asked before the game begins.'**
+  String get games_thisOrThat_intimateDialogBody;
+
+  /// This or That: button that closes a dialog without acting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get games_thisOrThat_notNow;
+
+  /// This or That: button that confirms starting an Intimate game.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get games_thisOrThat_continue;
+
+  /// This or That: heading when the viewer is signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep playing'**
+  String get games_thisOrThat_signInTitle;
+
+  /// This or That: line under the sign-in heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game is waiting safely for you.'**
+  String get games_thisOrThat_signInBody;
+
+  /// This or That: heading when the game could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the game'**
+  String get games_thisOrThat_loadFailedTitle;
+
+  /// This or That: line under the load failed heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try once more.'**
+  String get games_thisOrThat_loadFailedBody;
+
+  /// This or That: button that reads a failed screen again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get games_thisOrThat_tryAgain;
+
+  /// This or That: heading when the game no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This game has ended'**
+  String get games_thisOrThat_endedTitle;
+
+  /// This or That: line under the game has ended heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a fresh round whenever you are both ready.'**
+  String get games_thisOrThat_endedBody;
+
+  /// This or That: button that returns to the games list.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to games'**
+  String get games_thisOrThat_backToGames;
+
+  /// This or That: heading when the partner could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find your partner'**
+  String get games_thisOrThat_partnerNotFoundTitle;
+
+  /// This or That: line under the partner not found heading.
+  ///
+  /// In en, this message translates to:
+  /// **'The game will be ready when your connection returns.'**
+  String get games_thisOrThat_partnerNotFoundBody;
+
+  /// This or That: heading when the couple could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The game is out of reach'**
+  String get games_thisOrThat_outOfReachTitle;
+
+  /// This or That: line under the out of reach heading.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not reconnect both players just yet.'**
+  String get games_thisOrThat_outOfReachBody;
+
+  /// This or That: heading when the game was abandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'This round has ended'**
+  String get games_thisOrThat_roundEndedTitle;
+
+  /// This or That: line under the round has ended heading.
+  ///
+  /// In en, this message translates to:
+  /// **'No score to settle. Start another whenever the mood is right.'**
+  String get games_thisOrThat_roundEndedBody;
+
+  /// This or That: heading when the rounds could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds could not sync'**
+  String get games_thisOrThat_roundsSyncTitle;
+
+  /// This or That: line under the rounds could not sync heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe. Try loading it again.'**
+  String get games_thisOrThat_roundsSyncBody;
+
+  /// This or That: error under the Cancel invitation button.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation could not be cancelled. Try once more.'**
+  String get games_thisOrThat_cancelFailed;
+
+  /// This or That: status pill on the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get games_thisOrThat_invitationSent;
+
+  /// This or That: heading of the invitation the viewer sent; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has the next move'**
+  String games_thisOrThat_partnerHasMove(String name);
+
+  /// This or That: line on the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'We will bring you back here as soon as they join. You can leave safely in the meantime.'**
+  String get games_thisOrThat_inviteSentBody;
+
+  /// This or That: button that cancels the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_thisOrThat_cancelInvitation;
+
+  /// This or That: error under the buttons of the invitation the viewer received.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not go through. Check your connection and try again.'**
+  String get games_thisOrThat_notGoneThrough;
+
+  /// This or That: status pill on the invitation the viewer received.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_thisOrThat_waitingForYou;
+
+  /// This or That: heading of the invitation the viewer received; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} picked a game for you'**
+  String games_thisOrThat_pickedGameForYou(String name);
+
+  /// This or That: line on the invitation the viewer received.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers stay hidden until both of you pick. Then you get the reveal together.'**
+  String get games_thisOrThat_inviteBody;
+
+  /// This or That: chip on the invitation naming the mood; {mood} is the mood name.
+  ///
+  /// In en, this message translates to:
+  /// **'{mood} mood'**
+  String games_thisOrThat_moodFact(String mood);
+
+  /// This or That: chip on the invitation: roughly how long a game takes.
+  ///
+  /// In en, this message translates to:
+  /// **'About 5 minutes'**
+  String get games_thisOrThat_minutesFact;
+
+  /// This or That: note on the invitation to an Intimate game. Safety: asks the invited partner for consent to adult content.
+  ///
+  /// In en, this message translates to:
+  /// **'This mood includes adult questions. Join only if it feels comfortable; choosing Spicy will simply soften the game.'**
+  String get games_thisOrThat_intimateNote;
+
+  /// This or That: button that accepts an invitation to an Intimate game.
+  ///
+  /// In en, this message translates to:
+  /// **'I am in'**
+  String get games_thisOrThat_iAmIn;
+
+  /// This or That: button that accepts an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s play'**
+  String get games_thisOrThat_letsPlay;
+
+  /// This or That: button that declines an Intimate invitation and plays the Spicy mood instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Play at Spicy instead'**
+  String get games_thisOrThat_playAtSpicy;
+
+  /// This or That: button that declines an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get games_thisOrThat_maybeLater;
+
+  /// This or That: line under the loading mark.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting the cards'**
+  String get games_thisOrThat_settingCards;
+
+  /// This or That: title of the recap screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Game recap'**
+  String get games_thisOrThat_recapTitle;
+
+  /// This or That: heading when the recap could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recap unavailable'**
+  String get games_thisOrThat_recapUnavailable;
+
+  /// This or That: line under the recap unavailable heading.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load this game just yet.'**
+  String get games_thisOrThat_recapLoadBody;
+
+  /// This or That: heading when the game was removed from the viewer's history.
+  ///
+  /// In en, this message translates to:
+  /// **'Game not found'**
+  String get games_thisOrThat_gameNotFound;
+
+  /// This or That: line under the game not found heading.
+  ///
+  /// In en, this message translates to:
+  /// **'This recap may have been removed from your view.'**
+  String get games_thisOrThat_gameNotFoundBody;
+
+  /// This or That: line when the recap cannot tell who the two players are.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not identify both players.'**
+  String get games_thisOrThat_recapPlayersBody;
+
+  /// This or That: heading when the recap rounds could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds unavailable'**
+  String get games_thisOrThat_roundsUnavailable;
+
+  /// This or That: line under the rounds unavailable heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game is safe. Try loading the recap again.'**
+  String get games_thisOrThat_roundsUnavailableBody;
+
+  /// This or That: recap heading with how many picks matched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 shared pick} other{{count} shared picks}}'**
+  String games_thisOrThat_sharedPicks(int count);
+
+  /// This or That: recap heading when few picks matched.
+  ///
+  /// In en, this message translates to:
+  /// **'A game worth talking about'**
+  String get games_thisOrThat_gameWorthTalking;
+
+  /// This or That: recap line with the match percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% matched across {count, plural, =1{1 round} other{{count} rounds}}'**
+  String games_thisOrThat_matchedAcross(int percent, int count);
+
+  /// This or That: recap line when few picks matched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round, with plenty to discover in the differences} other{{count} rounds, with plenty to discover in the differences}}'**
+  String games_thisOrThat_roundsDifferences(int count);
+
+  /// This or That: line when a recap has no finished rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed rounds to show.'**
+  String get games_thisOrThat_noCompletedRounds;
+
+  /// This or That: label of a game by its mood; {tone} is the mood name.
+  ///
+  /// In en, this message translates to:
+  /// **'{tone} game'**
+  String games_thisOrThat_toneGame(String tone);
+
+  /// This or That: label of a game that has no mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get games_thisOrThat_game;
+
+  /// This or That: heading of a recap round card. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {number}'**
+  String games_thisOrThat_roundNumber(int number);
+
+  /// This or That: caption over the viewer's card.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_thisOrThat_ownerYou;
+
+  /// This or That: caption over the partner's card in a recap.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get games_thisOrThat_ownerPartner;
+
+  /// This or That: shown on a card when the player gave no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get games_thisOrThat_noAnswer;
+
+  /// This or That: error on the history screen when the list could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your past games could not be loaded. Check your connection.'**
+  String get games_thisOrThat_historyLoadFailed;
+
+  /// This or That: snackbar when older games could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'More games could not be loaded yet.'**
+  String get games_thisOrThat_moreGamesFailed;
+
+  /// This or That: title of the dialog that asks before hiding a game from history.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this game?'**
+  String get games_thisOrThat_hideTitle;
+
+  /// This or That: body of the hide dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears from your history only. Your partner keeps their copy.'**
+  String get games_thisOrThat_hideBody;
+
+  /// This or That: button that closes a dialog without deleting or hiding.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get games_thisOrThat_keepIt;
+
+  /// This or That: button that confirms hiding a game.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get games_thisOrThat_hide;
+
+  /// This or That: snackbar after a game was hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Game hidden from your view.'**
+  String get games_thisOrThat_gameHidden;
+
+  /// This or That: snackbar when hiding a game failed.
+  ///
+  /// In en, this message translates to:
+  /// **'That game could not be hidden yet.'**
+  String get games_thisOrThat_hideFailed;
+
+  /// This or That: heading when the history could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'History is out of reach'**
+  String get games_thisOrThat_historyOutOfReach;
+
+  /// This or That: heading of the empty history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reveals will live here'**
+  String get games_thisOrThat_historyEmptyTitle;
+
+  /// This or That: line under the empty history heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a game together, then return to the picks that started a conversation.'**
+  String get games_thisOrThat_historyEmptyBody;
+
+  /// This or That: button on the empty history screen that returns to the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Play This or That'**
+  String get games_thisOrThat_playThisOrThat;
+
+  /// This or That: line over the history list.
+  ///
+  /// In en, this message translates to:
+  /// **'Revisit a game without changing anything your partner sees.'**
+  String get games_thisOrThat_historyIntro;
+
+  /// This or That: tooltip of the menu button on a history card.
+  ///
+  /// In en, this message translates to:
+  /// **'Game options'**
+  String get games_thisOrThat_gameOptions;
+
+  /// This or That: menu item that hides a game from the viewer's history.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from my view'**
+  String get games_thisOrThat_hideFromView;
+
+  /// This or That: history card heading when few picks matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Different perspectives'**
+  String get games_thisOrThat_differentPerspectives;
+
+  /// This or That: history card count of rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String games_thisOrThat_roundsCount(int count);
+
+  /// This or That: snackbar when a pick could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pick was not saved. Try again.'**
+  String get games_thisOrThat_pickNotSaved;
+
+  /// This or That: shown when the question has no text for its first option.
+  ///
+  /// In en, this message translates to:
+  /// **'Option A'**
+  String get games_thisOrThat_optionA;
+
+  /// This or That: shown when the question has no text for its second option.
+  ///
+  /// In en, this message translates to:
+  /// **'Option B'**
+  String get games_thisOrThat_optionB;
+
+  /// This or That: shown when a round has no question text.
+  ///
+  /// In en, this message translates to:
+  /// **'Question unavailable'**
+  String get games_thisOrThat_questionUnavailable;
+
+  /// This or That: error under the lock-in button when some answers were not saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Some answers have not reached us yet. Check your connection and try again.'**
+  String get games_thisOrThat_answersNotReached;
+
+  /// This or That: word on the tick after the viewer locked in.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked in'**
+  String get games_thisOrThat_lockedIn;
+
+  /// This or That: button that locks in all ten answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock in my answers'**
+  String get games_thisOrThat_lockInAnswers;
+
+  /// This or That: note under the lock-in button.
+  ///
+  /// In en, this message translates to:
+  /// **'Once they are locked in, your answers cannot be changed.'**
+  String get games_thisOrThat_lockInNote;
+
+  /// This or That: heading of the review screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ten answers'**
+  String get games_thisOrThat_yourTenAnswers;
+
+  /// This or That: line under the review heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a question to change your pick.'**
+  String get games_thisOrThat_tapToChange;
+
+  /// This or That: shown on the review screen for a question with no pick.
+  ///
+  /// In en, this message translates to:
+  /// **'No pick yet'**
+  String get games_thisOrThat_noPickYet;
+
+  /// This or That: screen reader label of a row on the review screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}: {question}. Your pick: {pick}.'**
+  String games_thisOrThat_reviewRowSemantics(int number, String question, String pick);
+
+  /// This or That: button and title of the screen for writing a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a question'**
+  String get games_thisOrThat_writeQuestion;
+
+  /// This or That: button that saves the written question.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my deck'**
+  String get games_thisOrThat_addToDeck;
+
+  /// This or That: snackbar when saving a question failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question could not be saved. Try again.'**
+  String get games_thisOrThat_questionNotSaved;
+
+  /// This or That: title of the emoji picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this choice a face'**
+  String get games_thisOrThat_giveFace;
+
+  /// This or That: small label at the top of the create screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get games_thisOrThat_makeItYours;
+
+  /// This or That: heading of the create screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What should you both choose between?'**
+  String get games_thisOrThat_chooseBetween;
+
+  /// This or That: line under the create heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it clear, specific, and fun to reveal together.'**
+  String get games_thisOrThat_keepItClear;
+
+  /// This or That: example in the empty first option box.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay home'**
+  String get games_thisOrThat_hintThis;
+
+  /// This or That: example in the empty second option box.
+  ///
+  /// In en, this message translates to:
+  /// **'Head outside'**
+  String get games_thisOrThat_hintThat;
+
+  /// This or That: heading over the mood choices. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get games_thisOrThat_sectionMood;
+
+  /// This or That: heading over the question box. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get games_thisOrThat_sectionQuestion;
+
+  /// This or That: example in the empty question box.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect Sunday: stay home or head outside?'**
+  String get games_thisOrThat_hintQuestion;
+
+  /// This or That: tooltip of the emoji button.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an emoji'**
+  String get games_thisOrThat_chooseEmoji;
+
+  /// This or That: label of a question only its writer can use.
+  ///
+  /// In en, this message translates to:
+  /// **'Only me'**
+  String get games_thisOrThat_onlyMe;
+
+  /// This or That: label of a question the partner can use too.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with my partner'**
+  String get games_thisOrThat_shareWithPartner;
+
+  /// This or That: line under the Only me label.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still use it when choosing a card.'**
+  String get games_thisOrThat_onlyMeHint;
+
+  /// This or That: line under the Share with my partner label.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears in both of your question decks.'**
+  String get games_thisOrThat_sharedHint;
+
+  /// This or That: snackbar when the waiting screen reminder failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder could not be sent yet.'**
+  String get games_thisOrThat_reminderFailed;
+
+  /// This or That: heading of the waiting screen; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String games_thisOrThat_waitingFor(String name);
+
+  /// This or That: line on the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The reveal opens as soon as they lock theirs in.'**
+  String get games_thisOrThat_revealOpens;
+
+  /// This or That: label of the nudge button while it is sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get games_thisOrThat_sending;
+
+  /// This or That: button that sends a reminder; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {name}'**
+  String games_thisOrThat_nudge(String name);
+
+  /// This or That: title of the dialog that asks before leaving the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave for now?'**
+  String get games_thisOrThat_leaveForNowTitle;
+
+  /// This or That: body of the leave-for-now dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are locked in. You can come back when your partner has answered theirs.'**
+  String get games_thisOrThat_leaveForNowBody;
+
+  /// This or That: button that stays on the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get games_thisOrThat_keepWaiting;
+
+  /// This or That: button that leaves the waiting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave game'**
+  String get games_thisOrThat_leaveGame;
+
+  /// This or That: snackbar when the next round could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The next round is not ready yet. Try again.'**
+  String get games_thisOrThat_nextNotReady;
+
+  /// This or That: button after the last reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'See our result'**
+  String get games_thisOrThat_seeOurResult;
+
+  /// This or That: button after a reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Next round'**
+  String get games_thisOrThat_nextRound;
+
+  /// This or That: button in the reveal reel that shows the next answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Next answer'**
+  String get games_thisOrThat_nextAnswer;
+
+  /// This or That: button that skips the rest of the reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to our result'**
+  String get games_thisOrThat_skipToResult;
+
+  /// This or That: the word You over the viewer's card. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_thisOrThat_you;
+
+  /// This or That: line in the reveal reel before any match.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches so far'**
+  String get games_thisOrThat_noMatchesSoFar;
+
+  /// This or That: line in the reveal reel with the matches so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 match so far} other{{count} matches so far}}'**
+  String games_thisOrThat_matchesSoFar(int count);
+
+  /// This or That: small label over the reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'The reveal'**
+  String get games_thisOrThat_theReveal;
+
+  /// This or That: the big word on the end screen. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get games_thisOrThat_endWord;
+
+  /// This or That: end screen line with how many questions matched.
+  ///
+  /// In en, this message translates to:
+  /// **'You matched on {count} of {total}.'**
+  String games_thisOrThat_matchedOn(int count, int total);
+
+  /// This or That: end screen headline when most picks matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Very much in sync'**
+  String get games_thisOrThat_endHeadlineSync;
+
+  /// This or That: end screen headline when about half matched.
+  ///
+  /// In en, this message translates to:
+  /// **'More alike than not'**
+  String get games_thisOrThat_endHeadlineAlike;
+
+  /// This or That: end screen headline when few matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Full of surprises'**
+  String get games_thisOrThat_endHeadlineSurprises;
+
+  /// This or That: end screen line when most picks matched.
+  ///
+  /// In en, this message translates to:
+  /// **'You found the same side {count, plural, =1{1 time} other{{count} times}}. That deserves a rematch.'**
+  String games_thisOrThat_endSubSync(int count);
+
+  /// This or That: end screen line when about half matched.
+  ///
+  /// In en, this message translates to:
+  /// **'A little alignment, a little discovery. Exactly the good stuff.'**
+  String get games_thisOrThat_endSubAlike;
+
+  /// This or That: end screen line when few matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Different answers are not misses. They are invitations to know each other better.'**
+  String get games_thisOrThat_endSubSurprises;
+
+  /// This or That: small label over the most memorable question on the end screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about this one'**
+  String get games_thisOrThat_talkAboutThis;
+
+  /// This or That: button that goes back to the previous question.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get games_thisOrThat_previous;
+
+  /// This or That: line under the question cards.
+  ///
+  /// In en, this message translates to:
+  /// **'No wrong answer. Pick the one that feels true first.'**
+  String get games_thisOrThat_noWrongAnswer;
+
+  /// This or That: small line under the question cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers stay hidden until you have both locked in.'**
+  String get games_thisOrThat_answersHidden;
+
+  /// This or That: banner when the phone is offline while answering.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to connect. Your picks are saved on this device.'**
+  String get games_thisOrThat_waitingToConnect;
+
+  /// This or That: first step of the tutorial bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the THIS card or the THAT card to choose.'**
+  String get games_thisOrThat_coach1;
+
+  /// This or That: second step of the tutorial bubble; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer all ten, then lock them in. {name} sees nothing until you have both locked in.'**
+  String games_thisOrThat_coach2(String name);
+
+  /// This or That: third step of the tutorial bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'When you have both locked in, every answer turns over.'**
+  String get games_thisOrThat_coach3;
+
+  /// This or That: title of the screen with the couple's own questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Our question decks'**
+  String get games_thisOrThat_decksTitle;
+
+  /// This or That: line at the top of the questions screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the game sound more like the two of you.'**
+  String get games_thisOrThat_decksIntro;
+
+  /// This or That: tab with the viewer's own questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get games_thisOrThat_mine;
+
+  /// This or That: heading of the empty list of the viewer's questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your deck is waiting'**
+  String get games_thisOrThat_deckWaiting;
+
+  /// This or That: line under the empty list heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a choice that only the two of you could answer.'**
+  String get games_thisOrThat_deckWaitingBody;
+
+  /// This or That: heading of the empty partner list; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not shared a question yet'**
+  String games_thisOrThat_noSharedYet(String name);
+
+  /// This or That: line under the empty partner list heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared questions will appear here when they are ready.'**
+  String get games_thisOrThat_noSharedYetBody;
+
+  /// This or That: heading when a list of questions could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This deck could not load'**
+  String get games_thisOrThat_deckLoadFailed;
+
+  /// This or That: line under the deck load failed heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get games_thisOrThat_deckLoadFailedBody;
+
+  /// This or That: pill showing the partner locked in; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is done'**
+  String games_thisOrThat_partnerIsDone(String name);
+
+  /// This or That: screen reader hint to tap the reveal opening.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the reveal'**
+  String get games_thisOrThat_showReveal;
+
+  /// This or That: heading of the reveal opening.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re both locked in'**
+  String get games_thisOrThat_bothLockedIn;
+
+  /// This or That: line under the reveal opening heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Here comes the reveal'**
+  String get games_thisOrThat_hereComesReveal;
+
+  /// This or That: snackbar when a change to a question failed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change did not go through. Try again.'**
+  String get games_thisOrThat_changeFailed;
+
+  /// This or That: title of the delete dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this question?'**
+  String get games_thisOrThat_deleteThisTitle;
+
+  /// This or That: body of the delete dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'It will disappear from both question decks. Past game reveals stay unchanged.'**
+  String get games_thisOrThat_deleteThisBody;
+
+  /// This or That: button and menu item that deletes a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get games_thisOrThat_delete;
+
+  /// This or That: title of the dialog before sharing a question with the community.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymously?'**
+  String get games_thisOrThat_shareAnonTitle;
+
+  /// This or That: body of the share dialog. Safety: sharing is anonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Attune couples may see this question. Your identity is never attached.'**
+  String get games_thisOrThat_shareAnonBody;
+
+  /// This or That: button that confirms sharing a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get games_thisOrThat_share;
+
+  /// This or That: title of the report sheet. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this?'**
+  String get games_thisOrThat_reportWhy;
+
+  /// This or That: report reason. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content'**
+  String get games_thisOrThat_reportInappropriate;
+
+  /// This or That: report reason. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Hate speech'**
+  String get games_thisOrThat_reportHate;
+
+  /// This or That: report reason. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Too explicit for its tone'**
+  String get games_thisOrThat_reportExplicit;
+
+  /// This or That: report reason. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get games_thisOrThat_reportOther;
+
+  /// This or That: badge on a question the partner can use.
+  ///
+  /// In en, this message translates to:
+  /// **'With partner'**
+  String get games_thisOrThat_withPartner;
+
+  /// This or That: badge on a question shared with the community.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get games_thisOrThat_community;
+
+  /// This or That: tooltip of the menu button on a question card.
+  ///
+  /// In en, this message translates to:
+  /// **'Question actions'**
+  String get games_thisOrThat_questionActions;
+
+  /// This or That: menu item that lets the partner use a private question.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with partner'**
+  String get games_thisOrThat_shareWithPartnerItem;
+
+  /// This or That: menu item that makes a shared question private.
+  ///
+  /// In en, this message translates to:
+  /// **'Make private'**
+  String get games_thisOrThat_makePrivate;
+
+  /// This or That: menu item that stops sharing a question with the community.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from community'**
+  String get games_thisOrThat_removeFromCommunity;
+
+  /// This or That: menu item that shares a question with the community.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymously'**
+  String get games_thisOrThat_shareAnonymously;
+
+  /// This or That: menu item and dialog title that reports the partner's question.
+  ///
+  /// In en, this message translates to:
+  /// **'Report question'**
+  String get games_thisOrThat_reportQuestion;
+
+  /// This or That: how often a question was played.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Played 1 time} other{Played {count} times}}'**
+  String games_thisOrThat_playedTimes(int count);
+
+  /// This or That: title of the delete dialog on the older question card.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete question?'**
+  String get games_thisOrThat_deleteQuestionTitle;
+
+  /// This or That: body of the delete dialog on the older question card.
+  ///
+  /// In en, this message translates to:
+  /// **'This question will be removed for both you and your partner.'**
+  String get games_thisOrThat_deleteQuestionBody;
+
+  /// This or That: button that closes a dialog without acting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get games_thisOrThat_cancel;
+
+  /// This or That: menu item on the older question card that toggles sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with partner / Make private'**
+  String get games_thisOrThat_shareOrPrivate;
+
+  /// This or That: body of the report dialog on the older question card. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this question?'**
+  String get games_thisOrThat_reportBody;
+
+  /// This or That: report reason button on the older question card. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate'**
+  String get games_thisOrThat_inappropriate;
+
+  /// This or That: report reason button on the older question card. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive'**
+  String get games_thisOrThat_offensive;
+
+  /// This or That: menu item on the older question card.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get games_thisOrThat_report;
+
+  /// This or That: how often a question was used, on the older question card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Used 1 time} other{Used {count} times}}'**
+  String games_thisOrThat_usedTimes(int count);
+
+  /// This or That: heading under a reveal when both picked the same side.
+  ///
+  /// In en, this message translates to:
+  /// **'Same wavelength'**
+  String get games_thisOrThat_matchTitleSame;
+
+  /// This or That: heading under a reveal when the picks differed.
+  ///
+  /// In en, this message translates to:
+  /// **'A new thing to know'**
+  String get games_thisOrThat_matchTitleDifferent;
+
+  /// This or That: line under a match heading.
+  ///
+  /// In en, this message translates to:
+  /// **'You both reached for the same side.'**
+  String get games_thisOrThat_matchLineSame;
+
+  /// This or That: line under a different-picks heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Different picks make the best conversations.'**
+  String get games_thisOrThat_matchLineDifferent;
+
+  /// This or That: screen reader label when both picked the same side.
+  ///
+  /// In en, this message translates to:
+  /// **'You matched. You both chose the same answer.'**
+  String get games_thisOrThat_matchSemanticsSame;
+
+  /// This or That: screen reader label when the picks differed.
+  ///
+  /// In en, this message translates to:
+  /// **'Different picks. You chose different answers.'**
+  String get games_thisOrThat_matchSemanticsDifferent;
+
+  /// This or That: screen reader label of a card; {side} is a or b.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, a{This} other{That}}: {answer}'**
+  String games_thisOrThat_cardSemantics(String side, String answer);
+
+  /// This or That: screen reader label of the card the viewer locked in; {side} is a or b.
+  ///
+  /// In en, this message translates to:
+  /// **'Your locked pick. {side, select, a{This} other{That}}: {answer}'**
+  String games_thisOrThat_cardSemanticsLocked(String side, String answer);
+
+  /// This or That: screen reader label of a card in the reveal; {owner} is whose pick it is.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner}: {answer}'**
+  String games_thisOrThat_pickSemantics(String owner, String answer);
+
+  /// This or That: the word on the round seal between the two cards.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get games_thisOrThat_cardOr;
+
+  /// Truth or Dare: name of the Connecting tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get games_truthOrDare_tone_connecting;
+
+  /// Truth or Dare: name of the Romantic tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get games_truthOrDare_tone_romantic;
+
+  /// Truth or Dare: name of the Playful tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get games_truthOrDare_tone_playful;
+
+  /// Truth or Dare: name of the Spicy tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicy'**
+  String get games_truthOrDare_tone_spicy;
+
+  /// Truth or Dare: name of the Intimate tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Intimate'**
+  String get games_truthOrDare_tone_intimate;
+
+  /// Truth or Dare: line under the Connecting tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm questions and gentle dares'**
+  String get games_truthOrDare_toneDesc_connecting;
+
+  /// Truth or Dare: line under the Romantic tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft, close and affectionate'**
+  String get games_truthOrDare_toneDesc_romantic;
+
+  /// Truth or Dare: line under the Playful tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Silly truths and sillier dares'**
+  String get games_truthOrDare_toneDesc_playful;
+
+  /// Truth or Dare: line under the Spicy tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Flirty, with extra heat'**
+  String get games_truthOrDare_toneDesc_spicy;
+
+  /// Truth or Dare: line under the Intimate tone. Safety: it says each partner is asked before an adult game starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult prompts, and each of you is asked first'**
+  String get games_truthOrDare_toneDesc_intimate;
+
+  /// Truth or Dare: first rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns. Whoever accepted the invite goes first.'**
+  String get games_truthOrDare_howToPlay1;
+
+  /// Truth or Dare: second rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'On your turn, choose an envelope: Truth or Dare. It opens to your question or your dare.'**
+  String get games_truthOrDare_howToPlay2;
+
+  /// Truth or Dare: third rule in the how-to-play sheet; Done is the button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the truth, or do the dare and tap Done. Your partner confirms it before the next round.'**
+  String get games_truthOrDare_howToPlay3;
+
+  /// Truth or Dare: fourth rule in the how-to-play sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten rounds. There is no score.'**
+  String get games_truthOrDare_howToPlay4;
+
+  /// Truth or Dare: row on the landing page and title of the screen with the couple's own questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prompts'**
+  String get games_truthOrDare_yourPrompts;
+
+  /// Truth or Dare: row on the landing page and title of the history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get games_truthOrDare_pastGames;
+
+  /// Truth or Dare: row on the landing page that opens questions shared by the community.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get games_truthOrDare_fromCommunity;
+
+  /// Truth or Dare: screen reader label of the two big words on the landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'TRUTH or DARE'**
+  String get games_truthOrDare_heroSemantics;
+
+  /// Truth or Dare: the small word between TRUTH and DARE on the landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get games_truthOrDare_heroOr;
+
+  /// Truth or Dare: the Truth kind of round. Shown in capitals on the landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth'**
+  String get games_truthOrDare_kindTruth;
+
+  /// Truth or Dare: the Dare kind of round. Shown in capitals on the landing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Dare'**
+  String get games_truthOrDare_kindDare;
+
+  /// Truth or Dare: title of the dialog that asks before ending the game for both.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this game?'**
+  String get games_truthOrDare_leaveTitle;
+
+  /// Truth or Dare: body of the leave dialog; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'The game ends for you and {name}.'**
+  String games_truthOrDare_leaveBody(String name);
+
+  /// Truth or Dare: shown when the game cannot be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Session not found.'**
+  String get games_truthOrDare_sessionNotFound;
+
+  /// Truth or Dare: heading when the game is no longer active.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get games_truthOrDare_sessionExpired;
+
+  /// Truth or Dare: line under the session expired heading.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is no longer active. Start a new game whenever you like.'**
+  String get games_truthOrDare_sessionExpiredBody;
+
+  /// Truth or Dare: status pill on the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not joined yet'**
+  String get games_truthOrDare_notJoinedYet;
+
+  /// Truth or Dare: heading of the invitation the viewer sent; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent to {name}'**
+  String games_truthOrDare_invitationSentTo(String name);
+
+  /// Truth or Dare: button that cancels the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_truthOrDare_cancelInvitation;
+
+  /// Truth or Dare: status pill on the invitation the viewer received.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get games_truthOrDare_waitingForYou;
+
+  /// Truth or Dare: heading of the invitation the viewer received; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to play'**
+  String games_truthOrDare_invitedYou(String name);
+
+  /// Truth or Dare: note on the invitation to an Intimate game. Safety: asks the invited partner for consent to adult content.
+  ///
+  /// In en, this message translates to:
+  /// **'This tone contains adult content. Do you want to play at this level?'**
+  String get games_truthOrDare_intimateNote;
+
+  /// Truth or Dare: button that accepts an invitation to an Intimate game.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I’m in'**
+  String get games_truthOrDare_yesImIn;
+
+  /// Truth or Dare: button that accepts an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s play!'**
+  String get games_truthOrDare_letsPlay;
+
+  /// Truth or Dare: button that declines an Intimate invitation and plays the Spicy tone instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline — play at Spicy instead'**
+  String get games_truthOrDare_declineSpicy;
+
+  /// Truth or Dare: button that declines an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get games_truthOrDare_maybeLater;
+
+  /// Truth or Dare: chip on the invitation naming the tone; {tone} is the tone name.
+  ///
+  /// In en, this message translates to:
+  /// **'{tone} tone'**
+  String games_truthOrDare_toneFact(String tone);
+
+  /// Truth or Dare: chip on the invitation: roughly how long a game takes.
+  ///
+  /// In en, this message translates to:
+  /// **'~15 minutes'**
+  String get games_truthOrDare_minutesFact;
+
+  /// Truth or Dare: chip on the invitation: how many rounds a game has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String games_truthOrDare_roundsFact(int count);
+
+  /// Truth or Dare: the word You, standing for the viewer in a sentence or a list.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_truthOrDare_you;
+
+  /// Truth or Dare: heading once the partner confirmed the dare was done; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} confirmed your dare'**
+  String games_truthOrDare_confirmedDare(String name);
+
+  /// Truth or Dare: line under the confirmed dare heading.
+  ///
+  /// In en, this message translates to:
+  /// **'On to the next round.'**
+  String get games_truthOrDare_nextRoundNote;
+
+  /// Truth or Dare: screen reader announcement when the partner picks an envelope; {who} is the partner name or Your partner, {kind} is truth or dare.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} chose {kind, select, truth{Truth} other{Dare}}'**
+  String games_truthOrDare_announceChose(String who, String kind);
+
+  /// Truth or Dare: title of the dialog that asks before leaving a wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave for now?'**
+  String get games_truthOrDare_leaveForNowTitle;
+
+  /// Truth or Dare: body of the leave-for-now dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is saved. The game stays in your chat, and you can pick it up from there.'**
+  String get games_truthOrDare_leaveForNowBody;
+
+  /// Truth or Dare: button that leaves the game screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get games_truthOrDare_leave;
+
+  /// Truth or Dare: wait line while the partner writes a truth; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}\'s answer'**
+  String games_truthOrDare_waitingAnswer(String name);
+
+  /// Truth or Dare: question to the watcher once the partner marked the dare done; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says the dare is done. Did they do it?'**
+  String games_truthOrDare_saysDareDone(String name);
+
+  /// Truth or Dare: error when an answer or a confirmation did not go through.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer could not be sent. Try again.'**
+  String get games_truthOrDare_answerNotSent;
+
+  /// Truth or Dare: button that confirms the partner did the dare.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, they did it'**
+  String get games_truthOrDare_yesTheyDidIt;
+
+  /// Truth or Dare: button that says the partner has not done the dare yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get games_truthOrDare_notYet;
+
+  /// Truth or Dare: wait line while the partner does the dare; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to do the dare'**
+  String games_truthOrDare_waitingDoDare(String name);
+
+  /// Truth or Dare: line while the partner picks an envelope; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is choosing…'**
+  String games_truthOrDare_isChoosing(String name);
+
+  /// Truth or Dare: line under the envelopes while the partner picks; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s {name}\'s turn to choose'**
+  String games_truthOrDare_theirTurnToChoose(String name);
+
+  /// Truth or Dare: error when the picked envelope did not open.
+  ///
+  /// In en, this message translates to:
+  /// **'Your envelope could not be opened.'**
+  String get games_truthOrDare_envelopeNotOpened;
+
+  /// Truth or Dare: button that sends the written answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it'**
+  String get games_truthOrDare_sendIt;
+
+  /// Truth or Dare: reassurance under the answer paper; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees this once you send it.'**
+  String games_truthOrDare_seesOnceSent(String name);
+
+  /// Truth or Dare: wait line after the viewer marked the dare done; {name} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to confirm'**
+  String games_truthOrDare_waitingConfirm(String name);
+
+  /// Truth or Dare: error when marking the dare done did not go through.
+  ///
+  /// In en, this message translates to:
+  /// **'Done could not be sent. Try again.'**
+  String get games_truthOrDare_doneNotSent;
+
+  /// Truth or Dare: button that marks the dare done, and the word on the tick after it was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get games_truthOrDare_done;
+
+  /// Truth or Dare: word on the tick after a truth was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get games_truthOrDare_sent;
+
+  /// Truth or Dare: line when the partner has not confirmed the dare yet; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn\'t confirmed it yet'**
+  String games_truthOrDare_notConfirmedYet(String name);
+
+  /// Truth or Dare: line before the viewer taps Done; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} confirms it once you tap Done.'**
+  String games_truthOrDare_confirmsOnDone(String name);
+
+  /// Truth or Dare: line over the two envelopes on the viewer's turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an envelope'**
+  String get games_truthOrDare_chooseEnvelope;
+
+  /// Truth or Dare: hint on the empty answer paper.
+  ///
+  /// In en, this message translates to:
+  /// **'Say it how you would say it out loud...'**
+  String get games_truthOrDare_answerHint;
+
+  /// Truth or Dare: button after the last round.
+  ///
+  /// In en, this message translates to:
+  /// **'See how it went'**
+  String get games_truthOrDare_seeHowItWent;
+
+  /// Truth or Dare: button after a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Next round'**
+  String get games_truthOrDare_nextRound;
+
+  /// Truth or Dare: result line when the dare was done; {name} is You, the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} did it.'**
+  String games_truthOrDare_didIt(String name);
+
+  /// Truth or Dare: result line when the viewer chose not to answer.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept this one to yourself.'**
+  String get games_truthOrDare_keptYours;
+
+  /// Truth or Dare: result line when the partner chose not to answer; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} kept this one to themselves.'**
+  String games_truthOrDare_keptTheirs(String name);
+
+  /// Truth or Dare: wait line while the partner reads the answer; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is reading it.'**
+  String games_truthOrDare_isReading(String name);
+
+  /// Truth or Dare: headline of the end screen.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the game'**
+  String get games_truthOrDare_endHeadline;
+
+  /// Truth or Dare: the big word on the end screen. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get games_truthOrDare_endWord;
+
+  /// Truth or Dare: end screen line with how many truths and dares one player had; {who} is You or the partner name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who}: {truths}, {dares}.'**
+  String games_truthOrDare_tally(String who, String truths, String dares);
+
+  /// Truth or Dare: number of truths a player had.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 truth} other{{count} truths}}'**
+  String games_truthOrDare_truthsCount(int count);
+
+  /// Truth or Dare: number of dares a player had.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dare} other{{count} dares}}'**
+  String games_truthOrDare_daresCount(int count);
+
+  /// Truth or Dare: line under the most memorable round when it was a dare; {name} is You or the partner name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} did the dare'**
+  String games_truthOrDare_dareDoneBy(String name);
+
+  /// Truth or Dare: small label over the most memorable round on the end screen.
+  ///
+  /// In en, this message translates to:
+  /// **'the one that stayed with us'**
+  String get games_truthOrDare_stayedWithUs;
+
+  /// Truth or Dare: error on the history and question screens when a list could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Go back and try again.'**
+  String get games_truthOrDare_wentWrongGoBack;
+
+  /// Truth or Dare: heading of the empty history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No game history yet'**
+  String get games_truthOrDare_noHistory;
+
+  /// Truth or Dare: line under the empty history heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a game of Truth or Dare to see your history here.'**
+  String get games_truthOrDare_noHistoryBody;
+
+  /// Truth or Dare: history chip with the number of truths.
+  ///
+  /// In en, this message translates to:
+  /// **'Truths: {count}'**
+  String games_truthOrDare_truthsChip(int count);
+
+  /// Truth or Dare: history chip with the number of dares.
+  ///
+  /// In en, this message translates to:
+  /// **'Dares: {count}'**
+  String games_truthOrDare_daresChip(int count);
+
+  /// Truth or Dare: history chip with the number of rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds: {count}'**
+  String games_truthOrDare_roundsChip(int count);
+
+  /// Truth or Dare: snackbar after the viewer saved a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question saved!'**
+  String get games_truthOrDare_questionSaved;
+
+  /// Truth or Dare: snackbar when saving a question failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question could not be saved. Try again.'**
+  String get games_truthOrDare_questionNotSaved;
+
+  /// Truth or Dare: button and title of the screen for writing a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a question'**
+  String get games_truthOrDare_writeQuestion;
+
+  /// Truth or Dare: button that saves the written question.
+  ///
+  /// In en, this message translates to:
+  /// **'Save question'**
+  String get games_truthOrDare_saveQuestion;
+
+  /// Truth or Dare: heading over the Truth and Dare choice when writing a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get games_truthOrDare_sectionType;
+
+  /// Truth or Dare: choice for a truth question, with its emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'🗣 Truth'**
+  String get games_truthOrDare_typeTruth;
+
+  /// Truth or Dare: choice for a dare, with its emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'🎯 Dare'**
+  String get games_truthOrDare_typeDare;
+
+  /// Truth or Dare: label of the text box when writing a truth.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get games_truthOrDare_questionLabel;
+
+  /// Truth or Dare: label of the text box when writing a dare.
+  ///
+  /// In en, this message translates to:
+  /// **'Dare instruction'**
+  String get games_truthOrDare_dareInstruction;
+
+  /// Truth or Dare: example shown in the empty text box when writing a truth.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., What is something you have never told anyone?'**
+  String get games_truthOrDare_hintTruth;
+
+  /// Truth or Dare: example shown in the empty text box when writing a dare.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Send a voice note saying three things you love about your partner'**
+  String get games_truthOrDare_hintDare;
+
+  /// Truth or Dare: heading over the tone choices when writing a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone'**
+  String get games_truthOrDare_sectionTone;
+
+  /// Truth or Dare: label of a question only its writer can use, on the create screen and the question card.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get games_truthOrDare_private;
+
+  /// Truth or Dare: label of a question the partner can use too.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with your partner'**
+  String get games_truthOrDare_sharedWithPartner;
+
+  /// Truth or Dare: line under the Private label.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see and use this question'**
+  String get games_truthOrDare_privateHint;
+
+  /// Truth or Dare: line under the Shared with your partner label.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner can see and use this question'**
+  String get games_truthOrDare_sharedHint;
+
+  /// Truth or Dare: tab with the viewer's own questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get games_truthOrDare_mine;
+
+  /// Truth or Dare: heading of the empty list of the viewer's questions.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom questions yet'**
+  String get games_truthOrDare_noCustom;
+
+  /// Truth or Dare: line under the empty list heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your own Truth or Dare questions for you and your partner.'**
+  String get games_truthOrDare_noCustomBody;
+
+  /// Truth or Dare: heading of the empty list of the partner's questions.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared questions yet'**
+  String get games_truthOrDare_noShared;
+
+  /// Truth or Dare: line under the empty partner list heading; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not shared a question yet.'**
+  String games_truthOrDare_noSharedBody(String name);
+
+  /// Truth or Dare: snackbar after the viewer reported the partner's question. Safety: a report was received.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for reporting. We will review it.'**
+  String get games_truthOrDare_reportThanks;
+
+  /// Truth or Dare: snackbar when a change to a question failed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change did not go through. Try again.'**
+  String get games_truthOrDare_changeFailed;
+
+  /// Truth or Dare: title of the delete dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete question?'**
+  String get games_truthOrDare_deleteTitle;
+
+  /// Truth or Dare: body of the delete dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This question will be removed for you and your partner.'**
+  String get games_truthOrDare_deleteBody;
+
+  /// Truth or Dare: button that closes a dialog without acting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get games_truthOrDare_cancel;
+
+  /// Truth or Dare: button and menu item that deletes a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get games_truthOrDare_delete;
+
+  /// Truth or Dare: title of the report dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Report question'**
+  String get games_truthOrDare_reportTitle;
+
+  /// Truth or Dare: body of the report dialog. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this question?'**
+  String get games_truthOrDare_reportBody;
+
+  /// Truth or Dare: report reason button. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate'**
+  String get games_truthOrDare_inappropriate;
+
+  /// Truth or Dare: report reason button. Safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive'**
+  String get games_truthOrDare_offensive;
+
+  /// Truth or Dare: tooltip of the menu button on a question card.
+  ///
+  /// In en, this message translates to:
+  /// **'Question actions'**
+  String get games_truthOrDare_questionActions;
+
+  /// Truth or Dare: menu item that lets the partner use a private question.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with your partner'**
+  String get games_truthOrDare_shareWithPartner;
+
+  /// Truth or Dare: menu item that makes a shared question private.
+  ///
+  /// In en, this message translates to:
+  /// **'Make private'**
+  String get games_truthOrDare_makePrivate;
+
+  /// Truth or Dare: menu item that reports the partner's question.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get games_truthOrDare_report;
+
+  /// Truth or Dare: how often a question has been used.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Used 1 time} other{Used {count} times}}'**
+  String games_truthOrDare_usedTimes(int count);
+
+  /// Truth or Dare: small line on a paper holding a question the partner wrote; {author} is the partner name or your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {author}'**
+  String games_truthOrDare_writtenBy(String author);
+
+  /// Truth or Dare: small label over the answer lines on the paper.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get games_truthOrDare_yourAnswer;
+
+  /// Truth or Dare: screen reader label of the character counter under the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} characters'**
+  String games_truthOrDare_characterCount(int count, int max);
+
+  /// Truth or Dare: screen reader hint of the Truth envelope.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a truth question'**
+  String get games_truthOrDare_opensTruth;
+
+  /// Truth or Dare: screen reader hint of the Dare envelope.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a dare'**
+  String get games_truthOrDare_opensDare;
+
+  /// Truth or Dare: snackbar when a game could not be started.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start Truth or Dare right now.'**
+  String get games_truthOrDare_couldNotStart;
+
+  /// Truth or Dare: snackbar when there is no active relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Games unlock only for an active relationship.'**
+  String get games_truthOrDare_needsRelationship;
+
+  /// Truth or Dare: title of the dialog before starting an Intimate game.
+  ///
+  /// In en, this message translates to:
+  /// **'Intimate tone'**
+  String get games_truthOrDare_intimateDialogTitle;
+
+  /// Truth or Dare: body of the dialog before starting an Intimate game. Safety: adult content and consent.
+  ///
+  /// In en, this message translates to:
+  /// **'This tone contains adult content intended for committed couples. Your partner will need to confirm before the game starts.'**
+  String get games_truthOrDare_intimateDialogBody;
+
+  /// Truth or Dare: button that confirms starting an Intimate game.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, set Intimate'**
+  String get games_truthOrDare_yesSetIntimate;
+
+  /// Paint Ball: title of the battle screen; {round} is the round number.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball - Round {round}'**
+  String games_paintBall_battleTitle(int round);
+
+  /// Paint Ball: note on the battle screen once the game is over.
+  ///
+  /// In en, this message translates to:
+  /// **'This session has ended.'**
+  String get games_paintBall_sessionEnded;
+
+  /// Paint Ball: the word shown over the field when a player loses the last life. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Knockout'**
+  String get games_paintBall_knockout;
+
+  /// Paint Ball: title of the how-to-play dialog on the battle screen.
+  ///
+  /// In en, this message translates to:
+  /// **'How to Play'**
+  String get games_paintBall_howToTitle;
+
+  /// Paint Ball: the rules shown in the how-to-play dialog, in three short paragraphs.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one shield to hide behind, then choose where you think your partner hid. Both choices are sent together.\n\nA correct read removes one life. After each shot, you learn where your partner really was. The first move is a free opening because nobody has hidden yet.\n\nAt zero lives, one optional Truth or Dare prompt closes the game.'**
+  String get games_paintBall_howToBody;
+
+  /// Paint Ball: button that tries a failed action again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get games_paintBall_retry;
+
+  /// Paint Ball: screen reader label of the error banner; {message} is the error sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{message}. Retry available.'**
+  String games_paintBall_retryAvailable(String message);
+
+  /// Paint Ball: tooltip of the button that closes the error banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss error'**
+  String get games_paintBall_dismissError;
+
+  /// Paint Ball: hint under the field before a target is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a target.'**
+  String get games_paintBall_tapTarget;
+
+  /// Paint Ball: hint under the field once a target is chosen; tapping your own figure fires.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap yourself to fire.'**
+  String get games_paintBall_tapYourself;
+
+  /// Paint Ball: error when the player tries to move out of turn.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s not your turn.'**
+  String get games_paintBall_errorNotYourTurn;
+
+  /// Paint Ball: error when the player tries to move after the game is over.
+  ///
+  /// In en, this message translates to:
+  /// **'This game has already ended.'**
+  String get games_paintBall_errorGameEnded;
+
+  /// Paint Ball: error when a turn could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send that turn. Please try again.'**
+  String get games_paintBall_errorCouldNotSend;
+
+  /// Paint Ball: error when the player tries to settle a Truth or Dare prompt that does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending penalty to resolve.'**
+  String get games_paintBall_errorNoPenalty;
+
+  /// Paint Ball: general error when no more specific message is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get games_paintBall_errorGeneric;
+
+  /// Paint Ball: screen reader label of the lives bar; {theirs} is the partner name or Your partner, {turn} is the sentence about whose turn it is.
+  ///
+  /// In en, this message translates to:
+  /// **'{theirs} has {opponentLives, plural, =1{1 lives} other{{opponentLives} lives}}. You have {myLives, plural, =1{1 lives} other{{myLives} lives}}. {turn}'**
+  String games_paintBall_livesSemantics(String theirs, int opponentLives, int myLives, String turn);
+
+  /// Paint Ball: part of the lives bar screen reader label when it is the viewer's turn.
+  ///
+  /// In en, this message translates to:
+  /// **'It is your turn.'**
+  String get games_paintBall_turnYours;
+
+  /// Paint Ball: part of the lives bar screen reader label when it is the partner's turn; {name} is the partner name or Your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'It is {name}\'s turn.'**
+  String games_paintBall_turnTheirs(String name);
+
+  /// Paint Ball: label over the opponent's lives when the partner name is not known. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Them'**
+  String get games_paintBall_them;
+
+  /// Paint Ball: label over the viewer's lives. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get games_paintBall_you;
+
+  /// Paint Ball: centre label when it is the partner's turn and the name is not known. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Their move'**
+  String get games_paintBall_theirMove;
+
+  /// Paint Ball: caption of the viewer's row on the field. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cover'**
+  String get games_paintBall_yourCover;
+
+  /// Paint Ball: caption of the opponent's row when the name is not known. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Their cover'**
+  String get games_paintBall_theirCover;
+
+  /// Paint Ball: caption over the opponent's row when they stayed in the same spot for several rounds; {count} is how many times. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'SAME SPOT x{count}'**
+  String games_paintBall_sameSpot(int count);
+
+  /// Paint Ball: screen reader label of one of the three targets in the opponent's row.
+  ///
+  /// In en, this message translates to:
+  /// **'{position, select, left{Left target} middle{Middle target} right{Right target} other{Unknown target}}'**
+  String games_paintBall_targetLabel(String position);
+
+  /// Paint Ball: screen reader label of one of the three covers in the viewer's row.
+  ///
+  /// In en, this message translates to:
+  /// **'{position, select, left{Left cover} middle{Middle cover} right{Right cover} other{Unknown cover}}'**
+  String games_paintBall_coverLabel(String position);
+
+  /// Paint Ball: screen reader label of the knockout mark when the viewer lost.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no lives remaining'**
+  String get games_paintBall_noLivesYou;
+
+  /// Paint Ball: screen reader label of the knockout mark when the partner lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner has no lives remaining'**
+  String get games_paintBall_noLivesPartner;
+
+  /// Paint Ball: knockout mark for the player who lost. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Knocked out'**
+  String get games_paintBall_knockedOut;
+
+  /// Paint Ball: knockout mark for the player who won. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Final hit'**
+  String get games_paintBall_finalHit;
+
+  /// Paint Ball: the Truth kind of closing prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth'**
+  String get games_paintBall_penaltyTruth;
+
+  /// Paint Ball: the Dare kind of closing prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Dare'**
+  String get games_paintBall_penaltyDare;
+
+  /// Paint Ball: heading of the closing prompt screen.
+  ///
+  /// In en, this message translates to:
+  /// **'One last moment'**
+  String get games_paintBall_oneLastMoment;
+
+  /// Paint Ball: line under the heading of the closing prompt screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete it if it feels fun, or skip it freely.'**
+  String get games_paintBall_completeOrSkip;
+
+  /// Paint Ball: shown in place of the closing prompt when it could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This prompt could not be loaded. You can skip and finish the game.'**
+  String get games_paintBall_promptMissing;
+
+  /// Paint Ball: button that marks the closing prompt as done.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get games_paintBall_complete;
+
+  /// Paint Ball: button that skips the closing prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this one'**
+  String get games_paintBall_skipThisOne;
+
+  /// Paint Ball: reassurance under the closing prompt buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping changes nothing between you and is never recorded as something owed.'**
+  String get games_paintBall_skipNote;
+
+  /// Paint Ball: heading for the winner while the partner settles the closing prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'You read them right.'**
+  String get games_paintBall_youReadRight;
+
+  /// Paint Ball: explains to the winner what the partner is doing; {kind} is dare or truth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner has a {kind, select, dare{dare} other{truth}} prompt they can complete or skip. Both choices are completely fine.'**
+  String games_paintBall_partnerHasPrompt(String kind);
+
+  /// Paint Ball: waiting line for the winner while the partner settles the prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for them to wrap up'**
+  String get games_paintBall_waitingWrapUp;
+
+  /// Paint Ball: heading of the end recap.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice read.'**
+  String get games_paintBall_niceRead;
+
+  /// Paint Ball: end recap line when the viewer won.
+  ///
+  /// In en, this message translates to:
+  /// **'You landed the final hit.'**
+  String get games_paintBall_finalHitYou;
+
+  /// Paint Ball: end recap line when the partner won.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner landed the final hit.'**
+  String get games_paintBall_finalHitPartner;
+
+  /// Paint Ball: recap row label for the viewer's hit count.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hits'**
+  String get games_paintBall_yourHits;
+
+  /// Paint Ball: recap row label for the partner's hit count; {name} is the partner name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s hits'**
+  String games_paintBall_partnerHits(String name);
+
+  /// Paint Ball: recap value when the closing prompt was skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get games_paintBall_skipped;
+
+  /// Paint Ball: recap value when the closing prompt was completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get games_paintBall_completed;
+
+  /// Paint Ball: button on the end recap that opens the games list.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another game'**
+  String get games_paintBall_tryAnotherGame;
+
+  /// Paint Ball: privacy note under the end recap.
+  ///
+  /// In en, this message translates to:
+  /// **'This recap belongs only to this game. Attune does not keep a running score.'**
+  String get games_paintBall_recapNote;
+
+  /// Paint Ball: error on the history screen when the list could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Paint Ball history.'**
+  String get games_paintBall_historyLoadFailed;
+
+  /// Paint Ball: title of the dialog that asks before hiding a game from history.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this game?'**
+  String get games_paintBall_hideTitle;
+
+  /// Paint Ball: body of the hide-from-history dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'It will disappear only from your history. Your partner keeps their copy.'**
+  String get games_paintBall_hideBody;
+
+  /// Paint Ball: button that closes the hide dialog without hiding.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get games_paintBall_cancel;
+
+  /// Paint Ball: button that confirms hiding a game from history.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get games_paintBall_hide;
+
+  /// Paint Ball: snackbar when hiding a game failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not hide that game. Try again.'**
+  String get games_paintBall_hideFailed;
+
+  /// Paint Ball: title of the history screen and tooltip of the history button.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball history'**
+  String get games_paintBall_historyTitle;
+
+  /// Paint Ball: heading of the empty history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished games yet'**
+  String get games_paintBall_noFinished;
+
+  /// Paint Ball: line under the heading of the empty history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed matches will appear here, one game at a time.'**
+  String get games_paintBall_noFinishedBody;
+
+  /// Paint Ball: button at the end of the history list that loads older games.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get games_paintBall_loadMore;
+
+  /// Paint Ball: history row title when the viewer won.
+  ///
+  /// In en, this message translates to:
+  /// **'You landed the final hit'**
+  String get games_paintBall_historyWon;
+
+  /// Paint Ball: history row title when the partner won.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner won'**
+  String get games_paintBall_historyLost;
+
+  /// Paint Ball: second line of a history row: the tone, the closing prompt and what happened to it, and the date; {kind} is dare or truth, {outcome} is skipped or completed.
+  ///
+  /// In en, this message translates to:
+  /// **'{tone, select, connecting{Connecting} romantic{Romantic} other{Playful}} - {kind, select, dare{Dare} other{Truth}} {outcome, select, skipped{skipped} other{completed}} - {date}'**
+  String games_paintBall_historyLine(String tone, String kind, String outcome, String date);
+
+  /// Paint Ball: tooltip of the menu button on a history row.
+  ///
+  /// In en, this message translates to:
+  /// **'Game options'**
+  String get games_paintBall_gameOptions;
+
+  /// Paint Ball: menu item that hides a game from the viewer's history.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from my history'**
+  String get games_paintBall_hideFromHistory;
+
+  /// Paint Ball: line under the title on the lobby screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick read on the person you know best'**
+  String get games_paintBall_lobbyTagline;
+
+  /// Paint Ball: heading of the rules card on the lobby screen.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get games_paintBall_howItWorks;
+
+  /// Paint Ball: short rules on the lobby screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to hide and where you think your partner hid. A correct read removes one life; every reveal gives you a clue for the next turn.'**
+  String get games_paintBall_howItWorksBody;
+
+  /// Paint Ball: caption under the number 3 on the lobby rules card.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives'**
+  String get games_paintBall_featureLives;
+
+  /// Paint Ball: caption under the number 2 on the lobby rules card.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get games_paintBall_featureChoices;
+
+  /// Paint Ball: caption under the number 1 on the lobby rules card.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt'**
+  String get games_paintBall_featurePrompt;
+
+  /// Paint Ball: heading above the tone chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your tone'**
+  String get games_paintBall_chooseTone;
+
+  /// Paint Ball: tone chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get games_paintBall_tonePlayful;
+
+  /// Paint Ball: tone chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get games_paintBall_toneConnecting;
+
+  /// Paint Ball: tone chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get games_paintBall_toneRomantic;
+
+  /// Paint Ball: switch label on the lobby screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Include shared partner prompts'**
+  String get games_paintBall_includePartnerPrompts;
+
+  /// Paint Ball: hint under the shared partner prompts switch.
+  ///
+  /// In en, this message translates to:
+  /// **'If none fit this tone, Attune uses its own prompt instead.'**
+  String get games_paintBall_includePartnerPromptsHint;
+
+  /// Paint Ball: status card when the partner invited the viewer; {tone} is playful, connecting or romantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner invited you to play at the {tone, select, connecting{connecting} romantic{romantic} other{playful}} tone.'**
+  String games_paintBall_invitedAtTone(String tone);
+
+  /// Paint Ball: status card after the viewer sent an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent. Your partner can answer whenever they are ready.'**
+  String get games_paintBall_invitationSent;
+
+  /// Paint Ball: status card when the closing prompt is waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty is ready.'**
+  String get games_paintBall_penaltyReady;
+
+  /// Paint Ball: status card while the game is under way.
+  ///
+  /// In en, this message translates to:
+  /// **'Game in progress.'**
+  String get games_paintBall_gameInProgress;
+
+  /// Paint Ball: status card once the game is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete.'**
+  String get games_paintBall_sessionComplete;
+
+  /// Paint Ball: button that cancels the invitation the viewer sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get games_paintBall_cancelInvitation;
+
+  /// Paint Ball: button that starts a new game.
+  ///
+  /// In en, this message translates to:
+  /// **'Start game'**
+  String get games_paintBall_startGame;
+
+  /// Paint Ball: button that returns to a game in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume game'**
+  String get games_paintBall_resumeGame;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

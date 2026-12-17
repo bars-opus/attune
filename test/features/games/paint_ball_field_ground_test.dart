@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 
+import 'support/en.dart';
+
 void main() {
   group('the far row’s words', () {
     test('a known partner is named rather than called an opponent', () {
@@ -12,6 +14,7 @@ void main() {
       // says who.
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: 'Ama',
           isReplaying: false,
           theirStreak: 1,
@@ -25,6 +28,7 @@ void main() {
       // still read as a board.
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: null,
           isReplaying: false,
           theirStreak: 1,
@@ -36,6 +40,7 @@ void main() {
     test('a streak is called out, but only while the replay is on screen', () {
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: 'Ama',
           isReplaying: true,
           theirStreak: 3,
@@ -49,6 +54,7 @@ void main() {
       // up, it would be the same free clue as a paint trail.
       expect(
         fieldRowLabelText(
+          l: en,
           partnerName: 'Ama',
           isReplaying: false,
           theirStreak: 3,
@@ -64,6 +70,7 @@ void main() {
       for (final streak in [0, 1]) {
         expect(
           fieldRowLabelText(
+            l: en,
             partnerName: 'Ama',
             isReplaying: true,
             theirStreak: streak,

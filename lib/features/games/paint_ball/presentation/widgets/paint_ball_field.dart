@@ -4,6 +4,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/ui/neon/attune_neon_quality.dart';
 import 'package:attune/core/ui/neon/bloom_flash.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -196,6 +197,7 @@ class PaintBallField extends StatelessWidget {
                     right: 0,
                     child: FieldRowLabel(
                       label: fieldRowLabelText(
+                        l: AppLocalizations.of(context)!,
                         partnerName: partnerName,
                         isReplaying: isReplaying,
                         theirStreak: theirStreak,
@@ -225,8 +227,11 @@ class PaintBallField extends StatelessWidget {
                     bottom: height * 0.035,
                     left: 0,
                     right: 0,
-                    child: const FieldRowLabel(
-                      label: 'YOUR COVER',
+                    child: FieldRowLabel(
+                      label:
+                          AppLocalizations.of(
+                            context,
+                          )!.games_paintBall_yourCover.toUpperCase(),
                       color: PaintBallPalette.mine,
                     ),
                   ),
@@ -366,11 +371,12 @@ class PaintBallField extends StatelessWidget {
   }
 }
 
-String paintBallPositionName(int position) => switch (position) {
-  0 => 'Left',
-  1 => 'Middle',
-  2 => 'Right',
-  _ => 'Unknown',
+/// The position as the word the target and cover labels select on.
+String paintBallPositionKey(int position) => switch (position) {
+  0 => 'left',
+  1 => 'middle',
+  2 => 'right',
+  _ => 'other',
 };
 
 /// The paintball in flight, with a short trail behind it.

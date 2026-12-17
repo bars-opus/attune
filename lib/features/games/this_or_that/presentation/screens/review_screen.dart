@@ -6,6 +6,7 @@ import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The player's ten answers before they lock them in (all at once, owner
@@ -99,10 +100,6 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
     );
   }
 
-  static const String _notReached =
-      'Some answers have not reached us yet. Check your connection and try '
-      'again.';
-
   bool _busy = false;
   bool _failed = false;
 
@@ -116,6 +113,7 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
     setState(() => _failed = false);
     // Taken now: the game can move on to waiting as soon as the lock-in
     // lands, and this screen goes with it.
+    final lockedInLabel = AppLocalizations.of(context)!.games_thisOrThat_lockedIn;
     final stage =
         MediaQuery.disableAnimationsOf(context)
             ? null
@@ -131,7 +129,7 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
           stage,
           over: buttonAt,
           accent: accent,
-          label: 'Locked in',
+          label: lockedInLabel,
           key: const Key('tot-locked-tick'),
         );
         // On this screen, start to end (owner 2026-12-14), before the wait
@@ -152,6 +150,7 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     final textTheme = Theme.of(context).textTheme;
     return ThisOrThatGameScaffold(
@@ -163,18 +162,18 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
           GameWriteStatus(
             working: false,
             failed: _failed,
-            failureText: _notReached,
+            failureText: l.games_thisOrThat_answersNotReached,
           ),
           GamePrimaryButton(
             key: _lockInButton,
-            label: 'Lock in my answers',
+            label: l.games_thisOrThat_lockInAnswers,
             icon: Icons.lock_rounded,
             busy: _busy,
             onTap: _busy ? null : _lockIn,
           ),
           const SizedBox(height: 10),
           Text(
-            'Once they are locked in, your answers cannot be changed.',
+            l.games_thisOrThat_lockInNote,
             textAlign: TextAlign.center,
             style: textTheme.bodySmall?.copyWith(
               color: palette.mutedInk,
@@ -192,7 +191,7 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Your ten answers',
+                  l.games_thisOrThat_yourTenAnswers,
                   textAlign: TextAlign.center,
                   style: textTheme.headlineSmall?.copyWith(
                     color: GameTheme.onGround,
@@ -202,7 +201,7 @@ class _ThisOrThatReviewScreenState extends State<ThisOrThatReviewScreen>
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Tap a question to change your pick.',
+                  l.games_thisOrThat_tapToChange,
                   textAlign: TextAlign.center,
                   style: textTheme.bodyMedium?.copyWith(
                     color: GameTheme.onGround,
@@ -252,13 +251,14 @@ class _ReviewRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     final answer =
         pick == 'a'
-            ? (round.optionA ?? 'Option A')
+            ? (round.optionA ?? l.games_thisOrThat_optionA)
             : pick == 'b'
-            ? (round.optionB ?? 'Option B')
-            : 'No pick yet';
+            ? (round.optionB ?? l.games_thisOrThat_optionB)
+            : l.games_thisOrThat_noPickYet;
     final emoji =
         pick == 'a'
             ? round.emojiA
@@ -276,9 +276,11 @@ class _ReviewRow extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      label:
-          'Question ${round.roundNumber}: ${round.displayQuestionText}. '
-          'Your pick: $answer.',
+      label: l.games_thisOrThat_reviewRowSemantics(
+        round.roundNumber,
+        round.displayQuestionTextIn(l),
+        answer,
+      ),
       excludeSemantics: true,
       child: Material(
         color: palette.panel,
@@ -323,7 +325,7 @@ class _ReviewRow extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        round.displayQuestionText,
+                        round.displayQuestionTextIn(l),
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           color: palette.ink,
                           fontWeight: FontWeight.w700,

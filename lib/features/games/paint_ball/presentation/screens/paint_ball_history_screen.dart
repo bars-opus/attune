@@ -6,6 +6,7 @@ import 'package:attune/features/games/paint_ball/models/paint_ball_models.dart';
 import 'package:attune/features/games/paint_ball/presentation/state/paint_ball_provider.dart';
 import 'package:attune/features/games/paint_ball/presentation/widgets/paint_ball_field.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 class PaintBallHistoryScreen extends ConsumerStatefulWidget {
   const PaintBallHistoryScreen({super.key, required this.relationshipId});
@@ -59,7 +60,7 @@ class _PaintBallHistoryScreenState
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Could not load Paint Ball history.';
+        _error = AppLocalizations.of(context)!.games_paintBall_historyLoadFailed;
       });
     }
   }
@@ -69,18 +70,16 @@ class _PaintBallHistoryScreenState
       context: context,
       builder:
           (context) => AlertDialog(
-            title: const Text('Hide this game?'),
-            content: const Text(
-              'It will disappear only from your history. Your partner keeps their copy.',
-            ),
+            title: Text(AppLocalizations.of(context)!.games_paintBall_hideTitle),
+            content: Text(AppLocalizations.of(context)!.games_paintBall_hideBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context)!.games_paintBall_cancel),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Hide'),
+                child: Text(AppLocalizations.of(context)!.games_paintBall_hide),
               ),
             ],
           ),
@@ -96,7 +95,9 @@ class _PaintBallHistoryScreenState
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not hide that game. Try again.')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.games_paintBall_hideFailed),
+        ),
       );
     }
   }
@@ -117,7 +118,9 @@ class _PaintBallHistoryScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Paint Ball history')),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.games_paintBall_historyTitle),
+      ),
       body: RefreshIndicator(
         onRefresh: () => _load(reset: true),
         child: _buildBody(context),
@@ -129,6 +132,7 @@ class _PaintBallHistoryScreenState
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final currentUserId = ref.watch(paintBallCurrentUserIdProvider);
+    final l = AppLocalizations.of(context)!;
 
     if (_items.isEmpty && _loading) {
       return const Center(child: CircularProgressIndicator());
@@ -148,7 +152,7 @@ class _PaintBallHistoryScreenState
           Text(_error!, textAlign: TextAlign.center),
           Gap(Spacing.md.h),
           AppButton(
-            label: 'Retry',
+            label: l.games_paintBall_retry,
             onPressed: _load,
             size: ButtonSize.small,
             width: double.infinity,
@@ -170,13 +174,13 @@ class _PaintBallHistoryScreenState
           ),
           Gap(Spacing.md.h),
           Text(
-            'No finished games yet',
+            l.games_paintBall_noFinished,
             textAlign: TextAlign.center,
             style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           Gap(Spacing.xs.h),
           Text(
-            'Completed matches will appear here, one game at a time.',
+            l.games_paintBall_noFinishedBody,
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.58),
@@ -201,7 +205,10 @@ class _PaintBallHistoryScreenState
           return Padding(
             padding: EdgeInsets.only(top: Spacing.sm.h),
             child: AppButton(
-              label: _error != null ? 'Retry' : 'Load more',
+              label:
+                  _error != null
+                      ? l.games_paintBall_retry
+                      : l.games_paintBall_loadMore,
               onPressed: _loading ? null : _load,
               size: ButtonSize.small,
               width: double.infinity,
@@ -213,7 +220,7 @@ class _PaintBallHistoryScreenState
 
         final entry = _items[index];
         final won = entry.winnerUserId == currentUserId;
-        final penalty = entry.penaltyType == 'dare' ? 'Dare' : 'Truth';
+        final penalty = entry.penaltyType == 'dare' ? 'dare' : 'truth';
         final outcome =
             entry.penaltyStatus == 'declined' ? 'skipped' : 'completed';
 
@@ -243,14 +250,21 @@ class _PaintBallHistoryScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      won ? 'You landed the final hit' : 'Your partner won',
+                      won
+                          ? l.games_paintBall_historyWon
+                          : l.games_paintBall_historyLost,
                       style: textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Gap(Spacing.xs.h),
                     Text(
-                      '${_toneLabel(entry.tone)} - $penalty $outcome - ${_dateLabel(entry.completedAt)}',
+                      l.games_paintBall_historyLine(
+                        entry.tone,
+                        penalty,
+                        outcome,
+                        _dateLabel(context, entry.completedAt),
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: textTheme.bodySmall?.copyWith(
@@ -261,17 +275,17 @@ class _PaintBallHistoryScreenState
                 ),
               ),
               PopupMenuButton<String>(
-                tooltip: 'Game options',
+                tooltip: l.games_paintBall_gameOptions,
                 onSelected: (_) => unawaited(_hide(entry)),
                 itemBuilder:
-                    (_) => const [
+                    (_) => [
                       PopupMenuItem(
                         value: 'hide',
                         child: Row(
                           children: [
-                            Icon(Icons.visibility_off_outlined),
-                            SizedBox(width: 12),
-                            Text('Hide from my history'),
+                            const Icon(Icons.visibility_off_outlined),
+                            const SizedBox(width: 12),
+                            Text(l.games_paintBall_hideFromHistory),
                           ],
                         ),
                       ),
@@ -285,27 +299,8 @@ class _PaintBallHistoryScreenState
   }
 }
 
-String _toneLabel(String tone) => switch (tone) {
-  'connecting' => 'Connecting',
-  'romantic' => 'Romantic',
-  _ => 'Playful',
-};
-
-String _dateLabel(DateTime value) {
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  final local = value.toLocal();
-  return '${months[local.month - 1]} ${local.day}, ${local.year}';
+String _dateLabel(BuildContext context, DateTime value) {
+  return DateFormat.yMMMd(
+    Localizations.localeOf(context).toString(),
+  ).format(value.toLocal());
 }

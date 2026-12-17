@@ -126,10 +126,10 @@ void main() {
       build:
           () => GameLandingScreen(
             definition: demoGame(color: GameColors.truthOrDare),
-            state: const GameLandingState(
+            state: GameLandingState(
               status: GameLandingStatus.waiting,
               partnerName: 'Ama',
-              caption: 'Round 3 of 10',
+              captionOf: (_) => 'Round 3 of 10',
               canRemind: true,
             ),
             entries: demoEntries,

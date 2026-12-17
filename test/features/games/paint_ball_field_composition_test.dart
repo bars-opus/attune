@@ -187,7 +187,7 @@ void main() {
     expect(kPaintBallPositions, 3);
     expect(kPaintBallCoverWidth, greaterThan(0));
     expect(kPaintBallTargetScale, greaterThan(1));
-    expect(paintBallPositionName(1), 'Middle');
+    expect(paintBallPositionKey(1), 'middle');
     expect(PaintBallPalette.mine, isA<Color>());
     expect(
       PaintBallPalette.player,

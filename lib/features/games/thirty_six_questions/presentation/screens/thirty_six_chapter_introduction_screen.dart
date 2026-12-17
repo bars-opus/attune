@@ -6,6 +6,7 @@ import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_cha
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -51,16 +52,17 @@ class _ThirtySixChapterIntroductionScreenState
     // Opened by its older route: about to hand over to the session router,
     // which shows whatever the chapter calls for.
     if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
-    final description = thirtySixChapterDescription(widget.chapter);
+    final l = AppLocalizations.of(context)!;
+    final description = thirtySixChapterDescription(l, widget.chapter);
     return ThirtySixScaffold(
       chapter: widget.chapter,
       bottom: SizedBox(
         width: double.infinity,
-        child: GamePrimaryButton(label: 'Begin', onTap: _begin),
+        child: GamePrimaryButton(label: l.games_thirtySix_begin, onTap: _begin),
       ),
       child: GameMessage(
         icon: Icons.forum_rounded,
-        title: thirtySixChapterTitle(widget.chapter),
+        title: thirtySixChapterTitle(l, widget.chapter),
         message: description.isEmpty ? null : description,
         below: const ThirtySixChapterLength(),
       ),
@@ -75,7 +77,9 @@ class ThirtySixChapterLength extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      '$thirtySixQuestionsPerChapter questions · about 20 minutes',
+      AppLocalizations.of(
+        context,
+      )!.games_thirtySix_chapterLength(thirtySixQuestionsPerChapter),
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.titleSmall?.copyWith(
         // White: this is still on the game's colour.

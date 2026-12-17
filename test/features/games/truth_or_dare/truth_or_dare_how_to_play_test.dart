@@ -1,13 +1,16 @@
 import 'dart:io';
 
+import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/en.dart';
 
 /// The words for the envelope game (2026-12-13): how to play, and the
 /// manual no longer describing the removed swap, card flip or random type.
 void main() {
   test('how to play describes envelopes and the partner\'s confirm', () {
-    expect(truthOrDareGame.howToPlay, const [
+    expect(truthOrDareGame.howToPlayIn(en), const [
       'Take turns. Whoever accepted the invite goes first.',
       'On your turn, choose an envelope: Truth or Dare. It opens to your '
           'question or your dare.',

@@ -33,7 +33,7 @@ void main() {
     ),
     '36 Questions': (
       definition: thirtySixGame,
-      label: thirtySixEndJourneyLabel,
+      label: thirtySixEndJourneyLabel(en),
     ),
     'Truth or Dare': (
       definition: truthOrDareGame,

@@ -4,6 +4,7 @@ import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,10 +35,11 @@ class _TruthOrDareHistoryScreenState
   Widget build(BuildContext context) {
     final palette = TruthOrDarePalette.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     final historyAsync = ref.watch(truthOrDareSessionHistoryProvider);
 
     return TruthOrDareScaffold(
-      title: 'Past games',
+      title: l.games_truthOrDare_pastGames,
       child: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(truthOrDareSessionHistoryProvider);
@@ -50,17 +52,16 @@ class _TruthOrDareHistoryScreenState
                 child: TruthOrDareWaitingMark(color: palette.ink),
               ),
           error:
-              (_, __) => const _HistoryMessage(
+              (_, __) => _HistoryMessage(
                 icon: Icons.cloud_off_rounded,
-                title: 'Something went wrong. Go back and try again.',
+                title: l.games_truthOrDare_wentWrongGoBack,
               ),
           data: (sessions) {
             if (sessions.isEmpty) {
-              return const _HistoryMessage(
+              return _HistoryMessage(
                 icon: Icons.history_outlined,
-                title: 'No game history yet',
-                message:
-                    'Play a game of Truth or Dare to see your history here.',
+                title: l.games_truthOrDare_noHistory,
+                message: l.games_truthOrDare_noHistoryBody,
               );
             }
 
@@ -97,7 +98,7 @@ class _TruthOrDareHistoryScreenState
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Truth or Dare',
+                              l.games_platform_name_truthOrDare,
                               style: textTheme.titleSmall?.copyWith(
                                 color: palette.ink,
                                 fontWeight: FontWeight.w700,
@@ -106,7 +107,7 @@ class _TruthOrDareHistoryScreenState
                           ),
                           // Tone badge
                           _Chip(
-                            label: truthOrDareToneLabel(tone),
+                            label: truthOrDareToneLabel(l, tone),
                             color:
                                 TruthOrDarePalette.of(
                                   context,
@@ -129,12 +130,15 @@ class _TruthOrDareHistoryScreenState
                         runSpacing: 8,
                         children: [
                           _Chip(
-                            label: 'Truths: $truthsCount',
+                            label: l.games_truthOrDare_truthsChip(truthsCount),
                             color: palette.truth,
                           ),
-                          _Chip(label: 'Dares: $daresCount', color: palette.dare),
                           _Chip(
-                            label: 'Rounds: $totalRounds',
+                            label: l.games_truthOrDare_daresChip(daresCount),
+                            color: palette.dare,
+                          ),
+                          _Chip(
+                            label: l.games_truthOrDare_roundsChip(totalRounds),
                             color: palette.ink,
                           ),
                         ],

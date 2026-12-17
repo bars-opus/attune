@@ -24,18 +24,25 @@ class PaintBallLivesDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     // Named where we know it. "Them" turns the person you are playing
     // into an opponent; their name keeps them the person.
-    final them = partnerName?.toUpperCase() ?? 'THEM';
-    final theirs = partnerName ?? 'Your partner';
+    final them =
+        partnerName?.toUpperCase() ?? l.games_paintBall_them.toUpperCase();
+    final theirs = partnerName ?? l.games_platform_partnerLabelStart;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
       child: Semantics(
         container: true,
-        label:
-            '$theirs has $opponentLives lives. You have $myLives lives. '
-            '${isMyTurn ? 'It is your turn.' : 'It is $theirs\'s turn.'}',
+        label: l.games_paintBall_livesSemantics(
+          theirs,
+          opponentLives,
+          myLives,
+          isMyTurn
+              ? l.games_paintBall_turnYours
+              : l.games_paintBall_turnTheirs(theirs),
+        ),
         child: ExcludeSemantics(
           child: Row(
             children: [
@@ -58,11 +65,12 @@ class PaintBallLivesDisplay extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
                 child: Text(
-                  isMyTurn
-                      ? 'YOUR MOVE'
-                      : partnerName == null
-                      ? 'THEIR MOVE'
-                      : '$them\'S MOVE',
+                  (isMyTurn
+                          ? l.games_platform_cardYourMove
+                          : partnerName == null
+                          ? l.games_paintBall_theirMove
+                          : l.games_platform_cardTheirMove(partnerName!))
+                      .toUpperCase(),
                   style: textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: Colors.white.withValues(alpha: 0.62),
@@ -75,7 +83,7 @@ class PaintBallLivesDisplay extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      'YOU  $myLives',
+                      '${l.games_paintBall_you.toUpperCase()}  $myLives',
                       style: textTheme.labelMedium?.copyWith(
                         color: PaintBallPalette.mine,
                         fontWeight: FontWeight.w700,

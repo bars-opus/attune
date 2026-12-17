@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -108,7 +109,8 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: _getErrorMessage(e),
+        errorMessage: _serverMessage(e),
+        errorKind: _kindFor(e),
       );
     }
   }
@@ -124,7 +126,8 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: _getErrorMessage(e),
+        errorMessage: _serverMessage(e),
+        errorKind: _kindFor(e),
       );
     }
   }
@@ -145,7 +148,8 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: _getErrorMessage(e),
+        errorMessage: _serverMessage(e),
+        errorKind: _kindFor(e),
       );
     }
   }
@@ -159,7 +163,8 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: _getErrorMessage(e),
+        errorMessage: _serverMessage(e),
+        errorKind: _kindFor(e),
       );
     }
   }
@@ -188,7 +193,8 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: _getErrorMessage(e),
+        errorMessage: _serverMessage(e),
+        errorKind: _kindFor(e),
       );
     }
   }
@@ -310,12 +316,18 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     if (hide == null || shot == null) return;
 
     if (!session.isCurrentUserTurn(_ref.read(paintBallCurrentUserIdProvider))) {
-      state = state.copyWith(errorMessage: 'It\'s not your turn.');
+      state = state.copyWith(
+        errorMessage: null,
+        errorKind: PaintBallErrorKind.notYourTurn,
+      );
       return;
     }
 
     if (session.isCompleted || session.isAbandoned) {
-      state = state.copyWith(errorMessage: 'This game has already ended.');
+      state = state.copyWith(
+        errorMessage: null,
+        errorKind: PaintBallErrorKind.gameEnded,
+      );
       return;
     }
 
@@ -436,7 +448,7 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
       state = state.copyWith(
         isSubmitting: false,
         phase: PaintBallGamePhase.playing,
-        errorMessage: 'Could not send that turn. Please try again.',
+        errorKind: PaintBallErrorKind.couldNotSendTurn,
       );
     }
   }
@@ -464,7 +476,10 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     if (session == null) return;
 
     if (!session.hasPendingPenalty) {
-      state = state.copyWith(errorMessage: 'No pending penalty to resolve.');
+      state = state.copyWith(
+        errorMessage: null,
+        errorKind: PaintBallErrorKind.noPendingPenalty,
+      );
       return;
     }
 
@@ -497,7 +512,8 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     } catch (e) {
       state = state.copyWith(
         isSubmitting: false,
-        errorMessage: _getErrorMessage(e),
+        errorMessage: _serverMessage(e),
+        errorKind: _kindFor(e),
       );
     }
   }
@@ -533,12 +549,13 @@ class PaintBallSessionNotifier extends StateNotifier<PaintBallUiState> {
     return PaintBallGamePhase.lobby;
   }
 
-  String _getErrorMessage(dynamic error) {
-    if (error is PaintBallApiError) {
-      return error.message;
-    }
-    return 'Something went wrong. Please try again.';
-  }
+  /// The server's own message, when it sent one.
+  String? _serverMessage(dynamic error) =>
+      error is PaintBallApiError ? error.message : null;
+
+  /// The local failure, when there is no server message.
+  PaintBallErrorKind? _kindFor(dynamic error) =>
+      error is PaintBallApiError ? null : PaintBallErrorKind.generic;
 
   void reset() {
     _realtimeChannel?.unsubscribe();
@@ -592,3 +609,25 @@ final paintBallLivesProvider = Provider<({int myLives, int opponentLives})>((
     opponentLives: session.opponentLivesForUser(userId),
   );
 });
+
+
+/// The error sentence for the screen: the server's own message when it sent
+/// one, otherwise the words for what went wrong on this device.
+String? paintBallErrorText(AppLocalizations l, PaintBallUiState state) {
+  final message = state.errorMessage;
+  if (message != null) return message;
+  switch (state.errorKind) {
+    case PaintBallErrorKind.notYourTurn:
+      return l.games_paintBall_errorNotYourTurn;
+    case PaintBallErrorKind.gameEnded:
+      return l.games_paintBall_errorGameEnded;
+    case PaintBallErrorKind.couldNotSendTurn:
+      return l.games_paintBall_errorCouldNotSend;
+    case PaintBallErrorKind.noPendingPenalty:
+      return l.games_paintBall_errorNoPenalty;
+    case PaintBallErrorKind.generic:
+      return l.games_paintBall_errorGeneric;
+    case null:
+      return null;
+  }
+}

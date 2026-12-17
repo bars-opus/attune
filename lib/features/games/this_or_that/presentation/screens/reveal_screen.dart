@@ -11,6 +11,7 @@ import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/match_indicator.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_pick_cards.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -156,8 +157,10 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('The next round is not ready yet. Try again.'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_nextNotReady,
+          ),
         ),
       );
     } finally {
@@ -167,6 +170,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final isLast = widget.roundNumber == widget.totalRounds;
     final screen = ThisOrThatGameScaffold(
       roundNumber: widget.roundNumber,
@@ -177,7 +181,10 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
         children: [
           GamePrimaryButton(
             label:
-                widget.nextLabel ?? (isLast ? 'See our result' : 'Next round'),
+                widget.nextLabel ??
+                (isLast
+                    ? l.games_thisOrThat_seeOurResult
+                    : l.games_thisOrThat_nextRound),
             icon:
                 isLast
                     ? Icons.emoji_events_rounded
@@ -188,7 +195,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
           if (widget.onSkip != null) ...[
             const SizedBox(height: 10),
             GameSecondaryButton(
-              label: 'Skip to our result',
+              label: l.games_thisOrThat_skipToResult,
               onTap: _isAdvancing ? null : widget.onSkip,
             ),
           ],
@@ -240,6 +247,8 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
   /// smaller question, smaller picks, closer gaps. Only content that cannot
   /// fit even then, such as two long options, scrolls.
   Widget _body(BuildContext context, BoxConstraints room) {
+    final l = AppLocalizations.of(context)!;
+    final stage = l.games_thisOrThat_theReveal;
     final palette = ThisOrThatPalette.of(context);
     final headline = Theme.of(context).textTheme.headlineSmall?.copyWith(
       color: palette.ink,
@@ -251,14 +260,14 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     // The label and the verdict, measured as they will be drawn: the app's
     // text theme sets taller lines than a plain one, and a guess fitted to
     // one theme ran the verdict past the fold under the other.
-    final soFar = _soFarText;
+    final soFar = _soFarText(l);
     final soFarStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
       color: GameTheme.onGround,
       fontWeight: FontWeight.w700,
       letterSpacing: 0,
     );
     final drawn =
-        ThisOrThatStageLabel.heightFor(context, _stage) +
+        ThisOrThatStageLabel.heightFor(context, stage) +
         MatchIndicator.heightFor(
           context,
           isMatch: widget.isMatch,
@@ -294,7 +303,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
       children: [
         const SizedBox(height: 4),
         ThisOrThatStageLabel(
-          text: _stage,
+          text: stage,
           icon: Icons.visibility_rounded,
           // On the game's orange, where only white reads.
           color: palette.ink,
@@ -320,10 +329,14 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
                     // right on its tile.
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const Expanded(child: _PickCaption(text: 'YOU')),
+                      Expanded(
+                        child: _PickCaption(
+                          text: l.games_thisOrThat_you.toUpperCase(),
+                        ),
+                      ),
                       const SizedBox(width: _gap),
                       Expanded(
-                        child: _PickCaption(text: _partner.toUpperCase()),
+                        child: _PickCaption(text: _partner(l).toUpperCase()),
                       ),
                     ],
                   ),
@@ -337,7 +350,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
                   maxCardHeight: pickHeight + (compact ? 26 : 42),
                   left: ThisOrThatCardPick(
                     key: const ValueKey('this-or-that-reveal-you'),
-                    owner: 'You',
+                    owner: l.games_thisOrThat_you,
                     side: widget.userChoice,
                     answer: widget.userChoiceText,
                     emoji: widget.userChoiceEmoji,
@@ -345,6 +358,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
                   right: ThisOrThatCardPick(
                     key: const ValueKey('this-or-that-reveal-partner'),
                     owner: thisOrThatPartnerLabel(
+                      l,
                       widget.partnerName,
                       sentenceStart: true,
                     ),
@@ -399,17 +413,16 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
   static const double _soFarGap = 10;
 
   /// "2 matches so far", in the reel; null on its own.
-  String? get _soFarText {
+  String? _soFarText(AppLocalizations l) {
     final count = widget.matchesSoFar;
     if (count == null) return null;
-    if (count == 0) return 'No matches so far';
-    return count == 1 ? '1 match so far' : '$count matches so far';
+    if (count == 0) return l.games_thisOrThat_noMatchesSoFar;
+    return l.games_thisOrThat_matchesSoFar(count);
   }
 
-  static const String _stage = 'The reveal';
-
   /// Who the second pick belongs to, as a caption says it.
-  String get _partner => thisOrThatPartnerLabel(widget.partnerName);
+  String _partner(AppLocalizations l) =>
+      thisOrThatPartnerLabel(l, widget.partnerName);
 
   static const double _gap = 12;
 }

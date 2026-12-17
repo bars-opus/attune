@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_artwork.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// A question and its two answers, as two playing cards (owner
@@ -444,7 +445,7 @@ class _ThisOrThatPickCardsState extends State<ThisOrThatPickCards>
                           emoji: isThis ? widget.emojiA : widget.emojiB,
                           picked: true,
                           upright: true,
-                          labelPrefix: 'Your locked pick. ',
+                          lockedPick: true,
                           answerStyle: shape.answerStyle,
                           emojiSize: shape.emojiSize,
                           onTap: null,
@@ -543,7 +544,7 @@ class ThisOrThatCard extends StatelessWidget {
     required this.emojiSize,
     required this.onTap,
     this.upright = false,
-    this.labelPrefix = '',
+    this.lockedPick = false,
     this.semanticLabel,
     this.lift = true,
   });
@@ -551,8 +552,8 @@ class ThisOrThatCard extends StatelessWidget {
   /// Standing straight, not leaning: a card on its own.
   final bool upright;
 
-  /// Read before the card's own label.
-  final String labelPrefix;
+  /// Read as "Your locked pick." before the card's own label.
+  final bool lockedPick;
 
   /// Read in place of "This: answer" (a pick says whose it is).
   final String? semanticLabel;
@@ -573,9 +574,15 @@ class ThisOrThatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     final isThis = side == 'a';
-    final word = side == null ? '' : (isThis ? 'THIS' : 'THAT');
+    final word =
+        side == null
+            ? ''
+            : (isThis
+                ? l.games_thisOrThat_sideThis
+                : l.games_thisOrThat_sideThat).toUpperCase();
     final colour = isThis ? palette.thisColor : palette.thatColor;
     final coloured = picked && side != null;
     final face = coloured ? colour : thisOrThatCardPaper;
@@ -698,7 +705,15 @@ class ThisOrThatCard extends StatelessWidget {
           enabled: upright ? null : onTap != null,
           label:
               semanticLabel ??
-              '$labelPrefix${isThis ? 'This' : 'That'}: $answer',
+              (lockedPick
+                  ? l.games_thisOrThat_cardSemanticsLocked(
+                    isThis ? 'a' : 'b',
+                    answer,
+                  )
+                  : l.games_thisOrThat_cardSemantics(
+                    isThis ? 'a' : 'b',
+                    answer,
+                  )),
           onTap: onTap,
           child: ExcludeSemantics(
             child: GestureDetector(
@@ -798,7 +813,9 @@ class ThisOrThatCardRow extends StatelessWidget {
               picked: true,
               upright: true,
               lift: false,
-              semanticLabel: '${pick.owner}: ${pick.answer}',
+              semanticLabel: AppLocalizations.of(
+                context,
+              )!.games_thisOrThat_pickSemantics(pick.owner, pick.answer),
               answerStyle: fit.answerStyle,
               emojiSize: fit.emojiSize,
               onTap: null,
@@ -891,6 +908,7 @@ class _Or extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {},
@@ -912,7 +930,7 @@ class _Or extends StatelessWidget {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              'OR',
+              l.games_thisOrThat_cardOr,
               maxLines: 1,
               style: DefaultTextStyle.of(context).style.merge(
                 const TextStyle(

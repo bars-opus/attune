@@ -4,6 +4,7 @@ import 'package:attune/features/games/this_or_that/data/models/this_or_that_sess
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/session_history_card.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,8 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Your past games could not be loaded. Check your connection.';
+        _error =
+            AppLocalizations.of(context)!.games_thisOrThat_historyLoadFailed;
       });
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -88,7 +90,11 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('More games could not be loaded yet.')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_moreGamesFailed,
+          ),
+        ),
       );
     } finally {
       if (mounted) setState(() => _isLoadingMore = false);
@@ -105,28 +111,30 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
   Future<void> _hideSession(String sessionId) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder:
-          (dialogContext) => thisOrThatDarkTheme(
-            dialogContext,
-            child: AlertDialog(
-              icon: const Icon(Icons.visibility_off_outlined),
-              title: const Text('Hide this game?'),
-              content: const Text(
-                'It disappears from your history only. Your partner keeps their copy.',
-                textAlign: TextAlign.center,
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Keep it'),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Hide'),
-                ),
-              ],
+      builder: (dialogContext) {
+        final l = AppLocalizations.of(dialogContext)!;
+        return thisOrThatDarkTheme(
+          dialogContext,
+          child: AlertDialog(
+            icon: const Icon(Icons.visibility_off_outlined),
+            title: Text(l.games_thisOrThat_hideTitle),
+            content: Text(
+              l.games_thisOrThat_hideBody,
+              textAlign: TextAlign.center,
             ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(l.games_thisOrThat_keepIt),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(l.games_thisOrThat_hide),
+              ),
+            ],
           ),
+        );
+      },
     );
 
     if (confirmed != true || !mounted) return;
@@ -138,12 +146,20 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
         () => _sessions.removeWhere((session) => session.id == sessionId),
       );
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Game hidden from your view.')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_gameHidden,
+          ),
+        ),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That game could not be hidden yet.')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_hideFailed,
+          ),
+        ),
       );
     }
   }
@@ -151,9 +167,10 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
+    final l = AppLocalizations.of(context)!;
 
     return ThisOrThatGameScaffold(
-      title: 'Past games',
+      title: l.games_thisOrThat_pastGames,
       child:
           _isLoading
               ? const Center(
@@ -173,9 +190,9 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
                         hasScrollBody: false,
                         child: _HistoryStatus(
                           icon: Icons.cloud_off_rounded,
-                          title: 'History is out of reach',
+                          title: l.games_thisOrThat_historyOutOfReach,
                           message: _error!,
-                          actionLabel: 'Try again',
+                          actionLabel: l.games_thisOrThat_tryAgain,
                           onAction: _loadInitialSessions,
                         ),
                       )
@@ -184,10 +201,9 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
                         hasScrollBody: false,
                         child: _HistoryStatus(
                           icon: Icons.style_rounded,
-                          title: 'Your reveals will live here',
-                          message:
-                              'Finish a game together, then return to the picks that started a conversation.',
-                          actionLabel: 'Play This or That',
+                          title: l.games_thisOrThat_historyEmptyTitle,
+                          message: l.games_thisOrThat_historyEmptyBody,
+                          actionLabel: l.games_thisOrThat_playThisOrThat,
                           onAction: () => Navigator.pop(context),
                         ),
                       )
@@ -196,7 +212,7 @@ class _SessionHistoryScreenState extends ConsumerState<SessionHistoryScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: 14),
                           child: Text(
-                            'Revisit a game without changing anything your partner sees.',
+                            l.games_thisOrThat_historyIntro,
                             textAlign: TextAlign.center,
                             style: Theme.of(
                               context,

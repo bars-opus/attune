@@ -8,6 +8,7 @@ import 'package:attune/features/games/this_or_that/data/models/this_or_that_play
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/question_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/review_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -243,7 +244,11 @@ class _ThisOrThatAnswerFlowState extends ConsumerState<ThisOrThatAnswerFlow> {
         }
       });
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(content: Text('Your pick was not saved. Try again.')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_pickNotSaved,
+          ),
+        ),
       );
       throw const _NotSent();
     }
@@ -334,13 +339,14 @@ class _ThisOrThatAnswerFlowState extends ConsumerState<ThisOrThatAnswerFlow> {
       );
     }
 
+    final l = AppLocalizations.of(context)!;
     final round = rounds[_index];
     return QuestionScreen(
       key: ValueKey('tot-question-${round.id}'),
       roundId: round.id,
-      questionText: round.displayQuestionText,
-      optionA: round.optionA ?? 'Option A',
-      optionB: round.optionB ?? 'Option B',
+      questionText: round.displayQuestionTextIn(l),
+      optionA: round.optionA ?? l.games_thisOrThat_optionA,
+      optionB: round.optionB ?? l.games_thisOrThat_optionB,
       emojiA: round.emojiA,
       emojiB: round.emojiB,
       roundNumber: round.roundNumber,

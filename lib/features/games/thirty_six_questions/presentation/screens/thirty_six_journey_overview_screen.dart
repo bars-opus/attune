@@ -22,6 +22,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/start_th
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_end_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -174,6 +175,7 @@ class _ThirtySixJourneyOverviewScreenState
     // Watched here, so the invitation's question names the partner. Never
     // waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    final l = AppLocalizations.of(context)!;
 
     // The gate holds the rules of the reads: read again when this screen
     // opens, whenever one of the couple's sessions changes (the partner
@@ -191,9 +193,9 @@ class _ThirtySixJourneyOverviewScreenState
       signedIn: true,
       loading: (_) => const ThirtySixLoadingScreen(),
       signIn:
-          (_) => const ThirtySixStatusScreen(
+          (_) => ThirtySixStatusScreen(
             icon: Icons.lock_outline_rounded,
-            title: GameStrings.signInToContinue,
+            title: GameText.signInToContinue(l),
           ),
       error: (_, retry, busy) => _failed(retry, busy),
       builder: (_, gate) => _gated(gate, partnerName),
@@ -201,13 +203,16 @@ class _ThirtySixJourneyOverviewScreenState
   }
 
   /// The error with Try again.
-  Widget _failed(VoidCallback retry, bool busy) => ThirtySixStatusScreen(
-    icon: Icons.cloud_off_rounded,
-    title: GameStrings.somethingWentWrong,
-    actionLabel: GameStrings.tryAgain,
-    onAction: retry,
-    busy: busy,
-  );
+  Widget _failed(VoidCallback retry, bool busy) {
+    final l = AppLocalizations.of(context)!;
+    return ThirtySixStatusScreen(
+      icon: Icons.cloud_off_rounded,
+      title: GameText.somethingWentWrong(l),
+      actionLabel: GameText.tryAgain(l),
+      onAction: retry,
+      busy: busy,
+    );
+  }
 
   Widget _gated(GameGate gate, String? partnerName) {
     final journeyId = widget.journeyId;
@@ -245,6 +250,7 @@ class _ThirtySixJourneyOverviewScreenState
     String? partnerName,
   ) {
     final journeyId = widget.journeyId;
+    final l = AppLocalizations.of(context)!;
     // Ended from here: quiet until every read is back with data.
     if (_ending) {
       final reads = [
@@ -265,14 +271,14 @@ class _ThirtySixJourneyOverviewScreenState
     if (journey == null) {
       return ThirtySixStatusScreen(
         icon: Icons.search_off_rounded,
-        title: 'This journey could not be found.',
-        actionLabel: GameStrings.backToGames,
+        title: l.games_thirtySix_journeyNotFound,
+        actionLabel: GameText.backToGames(l),
         onAction: () => backToGames(context),
       );
     }
 
     final screen = ThirtySixScaffold(
-      title: 'Your journey',
+      title: l.games_thirtySix_yourJourney,
       child: _journey(journey, chapters, completed, partnerName),
     );
     final inProgress = journey.isInProgress && !journey.isFullyCompleted;
@@ -281,7 +287,7 @@ class _ThirtySixJourneyOverviewScreenState
     if (!inProgress || _ending) return screen;
     return GameLeaveScope(
       onLeave: () => _leaveGame(chapters, partnerName),
-      label: thirtySixEndJourneyLabel,
+      label: thirtySixEndJourneyLabel(l),
       child: screen,
     );
   }
@@ -292,6 +298,7 @@ class _ThirtySixJourneyOverviewScreenState
     Map<int, String> completed,
     String? partnerName,
   ) {
+    final l = AppLocalizations.of(context)!;
     final quiet = _invite.quiet || _ending;
     final inProgress = journey.isInProgress && !journey.isFullyCompleted;
     final inPlay =
@@ -300,26 +307,29 @@ class _ThirtySixJourneyOverviewScreenState
             : const <ThirtySixQuestionChapter>[];
     final String line;
     if (journey.isAbandoned) {
-      line = 'This journey has ended';
+      line = l.games_thirtySix_journeyEnded;
     } else if (journey.isCompleted || journey.isFullyCompleted) {
-      line = 'Journey complete';
+      line = l.games_thirtySix_journeyComplete;
     } else {
-      line = 'Chapter ${journey.nextChapter} of ${thirtySixChapters.length}';
+      line = l.games_thirtySix_journeyChapterOf(
+        journey.nextChapter,
+        thirtySixChapters.length,
+      );
     }
 
     _ChapterRow row(int number) {
-      final title = thirtySixChapterTitle(number);
+      final title = thirtySixChapterTitle(l, number);
       final finishedAt = _completedAt(journey, number);
       if (finishedAt != null) {
         final sessionId = completed[number];
         return _ChapterRow(
           title: title,
           subtitle: MyDateFormat.join([
-            'Completed',
+            l.games_thirtySix_completed,
             MyDateFormat.toDate(finishedAt.toLocal()),
           ]),
           mark: _Mark.done,
-          action: sessionId == null ? null : 'View',
+          action: sessionId == null ? null : l.games_thirtySix_view,
           onTap:
               sessionId == null || quiet
                   ? null
@@ -331,7 +341,7 @@ class _ThirtySixJourneyOverviewScreenState
         final sessionId = playing.first.sessionId;
         return _ChapterRow(
           title: title,
-          subtitle: 'In progress',
+          subtitle: l.games_thirtySix_inProgress,
           mark: _Mark.current,
           number: number,
           onTap: quiet ? null : () => _openChapter(sessionId),
@@ -340,7 +350,9 @@ class _ThirtySixJourneyOverviewScreenState
       if (inProgress && inPlay.isEmpty && number == journey.nextChapter) {
         return _ChapterRow(
           title: title,
-          subtitle: 'Invite ${GameStrings.partnerLabel(partnerName)}',
+          subtitle: l.games_thirtySix_invitePartner(
+            GameText.partnerLabel(l, partnerName),
+          ),
           mark: _Mark.current,
           number: number,
           onTap: quiet ? null : () => _inviteTo(number),
@@ -350,10 +362,10 @@ class _ThirtySixJourneyOverviewScreenState
         title: title,
         subtitle:
             !journey.isInProgress
-                ? 'Ended'
+                ? l.games_thirtySix_ended
                 : number > 1
-                ? 'After Chapter ${number - 1}'
-                : 'Next',
+                ? l.games_thirtySix_afterChapter(number - 1)
+                : l.games_thirtySix_next,
         mark: _Mark.later,
         number: number,
       );
@@ -383,8 +395,8 @@ class _ThirtySixJourneyOverviewScreenState
           failed: _invite.failed,
           failureText:
               _invite.failed
-                  ? thirtySixStartFailureText(_invite.error!)
-                  : GameStrings.notThrough,
+                  ? thirtySixStartFailureText(l, _invite.error!)
+                  : GameText.notThrough(l),
         ),
       ],
     );

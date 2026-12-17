@@ -3,6 +3,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 
 /// The questions in a chapter: each session is made with twelve rounds.
@@ -467,13 +468,15 @@ GameLandingState thirtySixLandingState(
   // ended in between is no chapter in play.
   final ended = open?.status == 'completed' || open?.status == 'abandoned';
   final sessionId = ended ? null : standing.openSessionId;
-  GameLandingState state(GameLandingStatus status, [String? caption]) =>
-      GameLandingState(
-        status: status,
-        sessionId: sessionId,
-        partnerName: name,
-        caption: caption,
-      );
+  GameLandingState state(
+    GameLandingStatus status, [
+    String Function(AppLocalizations l)? caption,
+  ]) => GameLandingState(
+    status: status,
+    sessionId: sessionId,
+    partnerName: name,
+    captionOf: caption,
+  );
 
   final journey = standing.journey;
   if (journey == null) {
@@ -489,19 +492,23 @@ GameLandingState thirtySixLandingState(
     // to name.
     return state(
       GameLandingStatus.fresh,
-      next <= thirtySixChapters.length ? 'Chapter $next is next' : null,
+      next <= thirtySixChapters.length
+          ? (l) => l.games_thirtySix_captionNext(next)
+          : null,
     );
   }
   if (open == null) return state(GameLandingStatus.yourTurn);
 
-  final chapter = 'Chapter ${open.chapter}';
+  final number = open.chapter;
   const total = thirtySixQuestionsPerChapter;
   if (open.status == 'invited' && !open.viewerStarted) {
     // A chapter with no rounds read may not have twelve questions to
     // promise.
     return state(
       GameLandingStatus.invited,
-      open.rounds.isEmpty ? chapter : '$chapter · $total questions',
+      open.rounds.isEmpty
+          ? (l) => l.games_thirtySix_captionChapter(number)
+          : (l) => l.games_thirtySix_captionQuestions(number, total),
     );
   }
   // Answer ahead: answers that revealed while the viewer was elsewhere are
@@ -510,23 +517,27 @@ GameLandingState thirtySixLandingState(
   if (toRead > 0) {
     return state(
       GameLandingStatus.yourTurn,
-      toRead == 1
-          ? '$chapter · 1 answer to read'
-          : '$chapter · $toRead answers to read',
+      (l) => l.games_thirtySix_captionAnswersToRead(number, toRead),
     );
   }
   final question = open.openRound;
   if (question != null) {
     return state(
       GameLandingStatus.yourTurn,
-      '$chapter · Question ${question.number} of $total',
+      (l) => l.games_thirtySix_captionQuestionOf(number, question.number, total),
     );
   }
   if (open.waitingRound != null) {
-    return state(GameLandingStatus.waiting, '$chapter · All $total answered');
+    return state(
+      GameLandingStatus.waiting,
+      (l) => l.games_thirtySix_captionAllAnswered(number, total),
+    );
   }
   if (open.allRevealed) {
-    return state(GameLandingStatus.yourTurn, '$chapter · Ready to finish');
+    return state(
+      GameLandingStatus.yourTurn,
+      (l) => l.games_thirtySix_captionReady(number),
+    );
   }
   // No rounds read: the chapter opens on its own screen.
   return state(GameLandingStatus.yourTurn);

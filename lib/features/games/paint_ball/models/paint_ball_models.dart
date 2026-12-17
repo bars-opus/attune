@@ -814,7 +814,8 @@ class PaintBallApiError implements Exception {
     return PaintBallApiError(
       error: _asBool(data, 'error', true),
       code: _asString(data, 'code') ?? 'INTERNAL_ERROR',
-      message: _asString(data, 'message') ?? 'Something went wrong.',
+      // The server's own words; this fallback is never shown (screens branch on the code).
+      message: _asString(data, 'message') ?? 'Something went wrong.', // i18n-ignore
     );
   }
 
@@ -866,11 +867,24 @@ class PaintBallReplay {
   final int theirStreak;
 }
 
+/// What went wrong on this device, said by the screen in the reader's
+/// language. A server-built message travels as [PaintBallUiState.errorMessage].
+enum PaintBallErrorKind {
+  notYourTurn,
+  gameEnded,
+  couldNotSendTurn,
+  noPendingPenalty,
+  generic,
+}
+
 class PaintBallUiState {
   final PaintBallGamePhase phase;
   final bool isLoading;
   final bool isSubmitting;
   final String? errorMessage;
+
+  /// A local failure, when there is no server message to show.
+  final PaintBallErrorKind? errorKind;
   final PaintBallSessionState? session;
   final bool showHitFeedback;
   final bool showMissFeedback;
@@ -920,6 +934,7 @@ class PaintBallUiState {
     this.isLoading = false,
     this.isSubmitting = false,
     this.errorMessage,
+    this.errorKind,
     this.session,
     this.awaitingPartner = false,
     this.pendingReplay,
@@ -940,6 +955,7 @@ class PaintBallUiState {
     bool? isLoading,
     bool? isSubmitting,
     Object? errorMessage = _unset,
+    Object? errorKind = _unset,
     Object? session = _unset,
     bool? showHitFeedback,
     bool? showMissFeedback,
@@ -962,6 +978,11 @@ class PaintBallUiState {
           identical(errorMessage, _unset)
               ? this.errorMessage
               : errorMessage as String?,
+      // Changing the message clears the kind unless one is given with it.
+      errorKind:
+          identical(errorKind, _unset)
+              ? (identical(errorMessage, _unset) ? this.errorKind : null)
+              : errorKind as PaintBallErrorKind?,
       session:
           identical(session, _unset)
               ? this.session
@@ -1014,5 +1035,5 @@ class PaintBallUiState {
       phase == PaintBallGamePhase.playing ||
       phase == PaintBallGamePhase.shotAnimating;
   bool get isInKnockout => phase == PaintBallGamePhase.knockout;
-  bool get hasError => errorMessage != null;
+  bool get hasError => errorMessage != null || errorKind != null;
 }

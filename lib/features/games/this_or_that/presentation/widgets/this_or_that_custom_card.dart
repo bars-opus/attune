@@ -1,6 +1,8 @@
 import 'package:attune/features/games/this_or_that/data/models/custom_this_or_that_question.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_custom_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
+import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -44,8 +46,10 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('That change did not go through. Try again.'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.games_thisOrThat_changeFailed,
+          ),
         ),
       );
     } finally {
@@ -54,22 +58,21 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
   }
 
   Future<void> _delete() async {
+    final l = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder:
           (dialogContext) => AlertDialog(
-            title: const Text('Delete this question?'),
-            content: const Text(
-              'It will disappear from both question decks. Past game reveals stay unchanged.',
-            ),
+            title: Text(l.games_thisOrThat_deleteThisTitle),
+            content: Text(l.games_thisOrThat_deleteThisBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, false),
-                child: const Text('Keep it'),
+                child: Text(l.games_thisOrThat_keepIt),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(dialogContext, true),
-                child: const Text('Delete'),
+                child: Text(l.games_thisOrThat_delete),
               ),
             ],
           ),
@@ -95,23 +98,22 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
   }
 
   Future<void> _toggleCommunity() async {
+    final l = AppLocalizations.of(context)!;
     if (!question.sharedToCommunity) {
       final confirmed = await showDialog<bool>(
         context: context,
         builder:
             (dialogContext) => AlertDialog(
-              title: const Text('Share anonymously?'),
-              content: const Text(
-                'Other Attune couples may see this question. Your identity is never attached.',
-              ),
+              title: Text(l.games_thisOrThat_shareAnonTitle),
+              content: Text(l.games_thisOrThat_shareAnonBody),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Not now'),
+                  child: Text(l.games_thisOrThat_notNow),
                 ),
                 FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Share'),
+                  child: Text(l.games_thisOrThat_share),
                 ),
               ],
             ),
@@ -130,6 +132,7 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
   }
 
   Future<void> _report() async {
+    final l = AppLocalizations.of(context)!;
     final reason = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
@@ -142,15 +145,15 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Why are you reporting this?',
+                    l.games_thisOrThat_reportWhy,
                     style: Theme.of(sheetContext).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 10),
-                  for (final reason in const <(String, String)>[
-                    ('inappropriate', 'Inappropriate content'),
-                    ('hate_speech', 'Hate speech'),
-                    ('wrong_tone', 'Too explicit for its tone'),
-                    ('other', 'Something else'),
+                  for (final reason in <(String, String)>[
+                    ('inappropriate', l.games_thisOrThat_reportInappropriate),
+                    ('hate_speech', l.games_thisOrThat_reportHate),
+                    ('wrong_tone', l.games_thisOrThat_reportExplicit),
+                    ('other', l.games_thisOrThat_reportOther),
                   ])
                     ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -177,6 +180,7 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final palette = ThisOrThatPalette.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
@@ -197,25 +201,25 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
                   children: [
                     _StatusLabel(
                       icon: _toneIcon(question.tone),
-                      text: _toneLabel(question.tone),
+                      text: thisOrThatToneName(l, question.tone),
                       color: palette.thatColor,
                     ),
                     if (question.isPrivate)
                       _StatusLabel(
                         icon: Icons.lock_outline_rounded,
-                        text: 'Only me',
+                        text: l.games_thisOrThat_onlyMe,
                         color: palette.mutedInk,
                       )
                     else
                       _StatusLabel(
                         icon: Icons.people_outline_rounded,
-                        text: 'With partner',
+                        text: l.games_thisOrThat_withPartner,
                         color: palette.thisColor,
                       ),
                     if (question.sharedToCommunity)
                       _StatusLabel(
                         icon: Icons.public_rounded,
-                        text: 'Community',
+                        text: l.games_thisOrThat_community,
                         color: palette.thisColor,
                       ),
                   ],
@@ -231,7 +235,7 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
                 )
               else
                 PopupMenuButton<_QuestionAction>(
-                  tooltip: 'Question actions',
+                  tooltip: l.games_thisOrThat_questionActions,
                   onSelected: (action) {
                     switch (action) {
                       case _QuestionAction.privacy:
@@ -256,28 +260,28 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
                                   value: _QuestionAction.privacy,
                                   child: Text(
                                     question.isPrivate
-                                        ? 'Share with partner'
-                                        : 'Make private',
+                                        ? l.games_thisOrThat_shareWithPartnerItem
+                                        : l.games_thisOrThat_makePrivate,
                                   ),
                                 ),
                                 PopupMenuItem(
                                   value: _QuestionAction.community,
                                   child: Text(
                                     question.sharedToCommunity
-                                        ? 'Remove from community'
-                                        : 'Share anonymously',
+                                        ? l.games_thisOrThat_removeFromCommunity
+                                        : l.games_thisOrThat_shareAnonymously,
                                   ),
                                 ),
                                 const PopupMenuDivider(),
-                                const PopupMenuItem(
+                                PopupMenuItem(
                                   value: _QuestionAction.delete,
-                                  child: Text('Delete'),
+                                  child: Text(l.games_thisOrThat_delete),
                                 ),
                               ]
-                              : const [
+                              : [
                                 PopupMenuItem(
                                   value: _QuestionAction.report,
-                                  child: Text('Report question'),
+                                  child: Text(l.games_thisOrThat_reportQuestion),
                                 ),
                               ],
                 ),
@@ -298,7 +302,7 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
             children: [
               Expanded(
                 child: _QuestionOption(
-                  side: 'THIS',
+                  side: l.games_thisOrThat_sideThis.toUpperCase(),
                   text: question.optionA,
                   emoji: question.emojiA,
                   color: palette.thisColor,
@@ -308,7 +312,7 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
               const SizedBox(width: 8),
               Expanded(
                 child: _QuestionOption(
-                  side: 'THAT',
+                  side: l.games_thisOrThat_sideThat.toUpperCase(),
                   text: question.optionB,
                   emoji: question.emojiB,
                   color: palette.thatColor,
@@ -319,7 +323,7 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
           ),
           const SizedBox(height: 10),
           Text(
-            'Played ${question.timesUsed} ${question.timesUsed == 1 ? 'time' : 'times'}',
+            l.games_thisOrThat_playedTimes(question.timesUsed),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: palette.mutedInk,
               letterSpacing: 0,
@@ -329,11 +333,6 @@ class _ThisOrThatCustomCardState extends ConsumerState<ThisOrThatCustomCard> {
       ),
     );
   }
-
-  String _toneLabel(String tone) =>
-      tone.isEmpty
-          ? 'Connecting'
-          : '${tone[0].toUpperCase()}${tone.substring(1)}';
 
   IconData _toneIcon(String tone) {
     switch (tone) {

@@ -16,6 +16,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/provider
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -44,16 +45,6 @@ class ThirtySixChapterHistoryScreen extends ConsumerStatefulWidget {
   ConsumerState<ThirtySixChapterHistoryScreen> createState() =>
       _ThirtySixChapterHistoryScreenState();
 }
-
-/// Said in place of an answer that was taken back.
-const String _removed = 'This answer was removed.';
-const String _notAnswered = 'Not answered yet.';
-
-/// A partner's answer on a round not yet revealed: never shown, never
-/// guessed at.
-const String _shownOnceEach = 'Shown once you have each answered.';
-const String _removeFailed = 'Your answer could not be removed. Try again.';
-const String _binLabel = 'Remove your answer';
 
 class _ThirtySixChapterHistoryScreenState
     extends ConsumerState<ThirtySixChapterHistoryScreen>
@@ -106,7 +97,8 @@ class _ThirtySixChapterHistoryScreenState
   /// would be light in a light app.
   Future<bool> _askToRemove(String? partnerName) async {
     if (!mounted) return false;
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, partnerName, sentenceStart: true);
     var answered = false;
     void answer(BuildContext dialogContext, bool remove) {
       if (answered) return;
@@ -121,18 +113,21 @@ class _ThirtySixChapterHistoryScreenState
             dialogContext,
             thirtySixTheme,
             child: AlertDialog(
-              title: const Text('Remove your answer?'),
+              title: Text(l.games_thirtySix_removeTitle),
               content: Text(
-                'It is removed from here. $partner sees "$_removed"',
+                l.games_thirtySix_removeBody(
+                  partner,
+                  l.games_thirtySix_answerRemoved,
+                ),
               ),
               actions: [
                 TextButton(
                   onPressed: () => answer(dialogContext, false),
-                  child: const Text('Cancel'),
+                  child: Text(l.games_thirtySix_cancel),
                 ),
                 TextButton(
                   onPressed: () => answer(dialogContext, true),
-                  child: const Text('Remove'),
+                  child: Text(l.games_thirtySix_remove),
                 ),
               ],
             ),
@@ -149,6 +144,7 @@ class _ThirtySixChapterHistoryScreenState
     // The gate holds the rules of the reads: read again when this screen
     // opens, on every live update of the chapter, and by Try again; and
     // after a removal, a re-read that fails is the error screen.
+    final l = AppLocalizations.of(context)!;
     return GameSessionGate(
       sessionId: sessionId,
       // The router's read of the chapter: the gate drops it after its
@@ -161,15 +157,15 @@ class _ThirtySixChapterHistoryScreenState
       signedIn: userId != null,
       loading: (_) => const ThirtySixLoadingScreen(),
       signIn:
-          (_) => const ThirtySixStatusScreen(
+          (_) => ThirtySixStatusScreen(
             icon: Icons.lock_outline_rounded,
-            title: GameStrings.signInToContinue,
+            title: GameText.signInToContinue(l),
           ),
       error:
           (_, retry, busy) => ThirtySixStatusScreen(
             icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
+            title: GameText.somethingWentWrong(l),
+            actionLabel: GameText.tryAgain(l),
             onAction: retry,
             busy: busy,
           ),
@@ -178,6 +174,7 @@ class _ThirtySixChapterHistoryScreenState
   }
 
   Widget _answers(GameGate gate) {
+    final l = AppLocalizations.of(context)!;
     // Never waited for: no name is "your partner".
     final partnerName = gate.watch(partnerNameProvider).valueOrNull;
     return gate.when(
@@ -190,8 +187,8 @@ class _ThirtySixChapterHistoryScreenState
         if (chapter == null) {
           return ThirtySixStatusScreen(
             icon: Icons.search_off_rounded,
-            title: 'This chapter could not be found.',
-            actionLabel: GameStrings.backToGames,
+            title: l.games_thirtySix_chapterNotFound,
+            actionLabel: GameText.backToGames(l),
             onAction: () => backToGames(context),
           );
         }
@@ -203,13 +200,14 @@ class _ThirtySixChapterHistoryScreenState
         ];
         return ThirtySixScaffold(
           title: thirtySixChapterTitle(
+            l,
             chapter.chapter > 0 ? chapter.chapter : widget.chapter,
           ),
           child:
               rounds.isEmpty
-                  ? const GameMessage(
+                  ? GameMessage(
                     icon: Icons.forum_outlined,
-                    title: 'No answers yet.',
+                    title: l.games_thirtySix_noAnswersYet,
                   )
                   : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -226,7 +224,10 @@ class _ThirtySixChapterHistoryScreenState
   }
 
   Widget _round(ThirtySixRoundView round, String? partnerName) {
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final removedText = l.games_thirtySix_answerRemoved;
+    final binLabel = l.games_thirtySix_removeYourAnswer;
+    final partner = GameText.partnerLabel(l, partnerName, sentenceStart: true);
     final mine = round.myAnswer;
     final myId = round.myAnswerId;
     final theirs = round.partnerAnswer;
@@ -241,11 +242,11 @@ class _ThirtySixChapterHistoryScreenState
 
     final String partnerText;
     if (round.partnerAnswerRemoved) {
-      partnerText = _removed;
+      partnerText = removedText;
     } else if (!round.bothAnswered) {
-      partnerText = _shownOnceEach;
+      partnerText = l.games_thirtySix_shownOnceEach;
     } else {
-      partnerText = theirs ?? _notAnswered;
+      partnerText = theirs ?? l.games_thirtySix_notAnswered;
     }
 
     return Column(
@@ -253,7 +254,7 @@ class _ThirtySixChapterHistoryScreenState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Question ${round.number}',
+          l.games_thirtySix_questionNumber(round.number),
           style: const TextStyle(
             color: GameTheme.onGround,
             fontSize: 15,
@@ -264,18 +265,22 @@ class _ThirtySixChapterHistoryScreenState
         ThirtySixQuestionCard(question: round.question, compact: true),
         const SizedBox(height: 12),
         ThirtySixAnswerPanel(
-          label: 'You',
-          text: round.myAnswerRemoved ? _removed : mine ?? _notAnswered,
+          label: l.games_thirtySix_you,
+          text:
+              round.myAnswerRemoved
+                  ? removedText
+                  : mine ?? l.games_thirtySix_notAnswered,
           muted: round.myAnswerRemoved || mine == null,
           trailing:
               canRemove
                   ? Tooltip(
-                    message: _binLabel,
+                    message: binLabel,
                     excludeFromSemantics: true,
                     child: GameRoundButton(
                       icon: Icons.delete_outline_rounded,
-                      semanticLabel:
-                          '$_binLabel to question ${round.number}',
+                      semanticLabel: l.games_thirtySix_removeYourAnswerSemantics(
+                        round.number,
+                      ),
                       // Every bin is quiet while a removal runs, and after
                       // one until the chapter is back.
                       onTap:
@@ -297,7 +302,7 @@ class _ThirtySixChapterHistoryScreenState
           GameWriteStatus(
             working: workingHere,
             failed: failedHere,
-            failureText: _removeFailed,
+            failureText: l.games_thirtySix_removeFailed,
           ),
         ],
       ],

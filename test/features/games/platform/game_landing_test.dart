@@ -192,11 +192,11 @@ void main() {
             tester,
             surface: size,
             theme: theme,
-            state: const GameLandingState(
+            state: GameLandingState(
               status: GameLandingStatus.yourTurn,
               sessionId: 's1',
               partnerName: 'Bartholomew-James',
-              caption: 'Round 3 of 10',
+              captionOf: (_) => 'Round 3 of 10',
               moveKnown: false,
             ),
             onPrimary: () => pressed++,
@@ -225,11 +225,11 @@ void main() {
             tester,
             surface: size,
             theme: theme,
-            state: const GameLandingState(
+            state: GameLandingState(
               status: GameLandingStatus.yourTurn,
               sessionId: 's1',
               partnerName: 'Bartholomew-James',
-              caption: 'Round 3 of 10',
+              captionOf: (_) => 'Round 3 of 10',
             ),
             onPrimary: () {},
           );
@@ -517,10 +517,10 @@ void main() {
     ) async {
       await pump(
         tester,
-        state: const GameLandingState(
+        state: GameLandingState(
           status: GameLandingStatus.waiting,
           partnerName: 'Ama',
-          caption: 'Round 3 of 10',
+          captionOf: (_) => 'Round 3 of 10',
           canRemind: true,
         ),
         onRemind: () {},
@@ -624,9 +624,9 @@ void main() {
     testWidgets('the caption says where the game stands', (tester) async {
       await pump(
         tester,
-        state: const GameLandingState(
+        state: GameLandingState(
           status: GameLandingStatus.yourTurn,
-          caption: 'Round 3 of 10',
+          captionOf: (_) => 'Round 3 of 10',
         ),
       );
 

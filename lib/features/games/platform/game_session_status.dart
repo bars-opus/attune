@@ -31,10 +31,6 @@ GameLandingState landingStateFromCard({
     status: status,
     sessionId: sessionId,
     partnerName: partnerName,
-    // English as well, for a game whose own state reads `caption` (its words
-    // move to the language files in a later wave); the page reads
-    // captionFor, which prefers the translated one.
-    caption: round > 0 && total > 1 ? GameStrings.roundOf(round, total) : null,
     captionOf:
         round > 0 && total > 1 ? (l) => GameText.roundOf(l, round, total) : null,
     moveKnown: moveKnown,

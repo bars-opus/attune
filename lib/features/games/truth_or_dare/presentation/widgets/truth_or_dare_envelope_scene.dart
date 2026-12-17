@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_crumple.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_envelope.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -829,15 +830,18 @@ class _TruthOrDareEnvelopeSceneState
     TruthOrDareEnvelopePart part = TruthOrDareEnvelopePart.whole,
   }) {
     final truth = kind == TruthOrDareKind.truth;
+    final l = AppLocalizations.of(context)!;
     return KeyedSubtree(
       key: Key('tod-envelope-${kind.wire}'),
       child: Semantics(
         container: true,
         button: interactive,
-        label: truth ? 'Truth' : 'Dare',
+        label: truth ? l.games_truthOrDare_kindTruth : l.games_truthOrDare_kindDare,
         hint:
             interactive
-                ? (truth ? 'Opens a truth question' : 'Opens a dare')
+                ? (truth
+                    ? l.games_truthOrDare_opensTruth
+                    : l.games_truthOrDare_opensDare)
                 : null,
         onTap: interactive ? () => _pick(kind) : null,
         child: GestureDetector(

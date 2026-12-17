@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_artwork.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -94,6 +95,7 @@ class _ThisOrThatRevealOpeningState
   Widget build(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
 
     Widget rise(Animation<double> part, Widget child) => AnimatedBuilder(
       animation: part,
@@ -138,7 +140,7 @@ class _ThisOrThatRevealOpeningState
         behavior: HitTestBehavior.opaque,
         onTap: _finish,
         child: Semantics(
-          onTapHint: 'Show the reveal',
+          onTapHint: l.games_thisOrThat_showReveal,
           child: ThisOrThatCentredBody(
             builder:
                 (context, _) => Column(
@@ -180,7 +182,7 @@ class _ThisOrThatRevealOpeningState
                     rise(
                       _title,
                       Text(
-                        "You're both locked in",
+                        l.games_thisOrThat_bothLockedIn,
                         textAlign: TextAlign.center,
                         style: text.headlineSmall?.copyWith(
                           color: palette.ink,
@@ -193,7 +195,7 @@ class _ThisOrThatRevealOpeningState
                     rise(
                       _line,
                       Text(
-                        'Here comes the reveal',
+                        l.games_thisOrThat_hereComesReveal,
                         textAlign: TextAlign.center,
                         style: text.titleMedium?.copyWith(
                           color: GameTheme.onGround,

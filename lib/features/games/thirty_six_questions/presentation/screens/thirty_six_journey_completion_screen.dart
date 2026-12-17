@@ -10,6 +10,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/screens/
 import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -95,15 +96,16 @@ class _ThirtySixJourneyCompletionScreenState
   Widget build(BuildContext context) {
     // Never waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final partner = GameStrings.partnerLabel(partnerName);
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, partnerName);
     final failure =
-        _again.failed ? thirtySixStartFailureText(_again.error!) : null;
+        _again.failed ? thirtySixStartFailureText(l, _again.error!) : null;
 
     return GameCompleteScreen(
       theme: thirtySixTheme,
-      headline: '36 Questions',
-      word: 'COMPLETE',
-      names: ['You', partner],
+      headline: l.games_platform_name_thirtySix,
+      word: l.games_thirtySix_completeWord.toUpperCase(),
+      names: [l.games_thirtySix_you, partner],
       onPlayAgain: _playAgain,
       busy: _again.quiet,
       onBackToGames: () => backToGames(context),
@@ -112,21 +114,21 @@ class _ThirtySixJourneyCompletionScreenState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            '36 questions. 3 chapters.',
+          Text(
+            l.games_thirtySix_journeySummary,
             textAlign: TextAlign.center,
             style: thirtySixSummaryStyle,
           ),
           const SizedBox(height: 4),
           Text(
-            'You and $partner showed up for all of it.',
+            l.games_thirtySix_journeyShowedUp(partner),
             textAlign: TextAlign.center,
             style: thirtySixSummaryStyle,
           ),
           if (_reflection != null) ...[
             const SizedBox(height: 24),
             ThirtySixReflectionTile(
-              label: 'Your journey reflection',
+              label: l.games_thirtySix_journeyReflection,
               text: _reflection!,
             ),
           ],

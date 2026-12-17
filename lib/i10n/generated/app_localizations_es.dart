@@ -8828,4 +8828,2051 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get games_wordHunt_inviteWaitingForYou => 'Waiting for you';
+
+  @override
+  String get games_thirtySix_howToPlay1 => 'Three chapters of twelve questions. Each chapter goes a little deeper.';
+
+  @override
+  String get games_thirtySix_howToPlay2 => 'You each answer the same question, in your own words.';
+
+  @override
+  String get games_thirtySix_howToPlay3 => 'Answers are shown once you have each answered, never before.';
+
+  @override
+  String get games_thirtySix_howToPlay4 => 'Answer at your own pace: you never wait to go on to the next question.';
+
+  @override
+  String get games_thirtySix_howToPlay5 => 'A chapter has two skips between you.';
+
+  @override
+  String get games_thirtySix_howToPlay6 => 'There is no clock. A chapter can wait for days.';
+
+  @override
+  String get games_thirtySix_yourJourney => 'Your journey';
+
+  @override
+  String get games_thirtySix_fromCommunity => 'From the community';
+
+  @override
+  String games_thirtySix_afterChapter(int number) {
+    return 'After Chapter $number';
+  }
+
+  @override
+  String get games_thirtySix_startHere => 'Start here';
+
+  @override
+  String get games_thirtySix_completed => 'Completed';
+
+  @override
+  String get games_thirtySix_inProgress => 'In progress';
+
+  @override
+  String get games_thirtySix_next => 'Next';
+
+  @override
+  String get games_thirtySix_ended => 'Ended';
+
+  @override
+  String games_thirtySix_invitePartner(String name) {
+    return 'Invite $name';
+  }
+
+  @override
+  String get games_thirtySix_chapterName1 => 'Warm Up';
+
+  @override
+  String get games_thirtySix_chapterName2 => 'Deeper';
+
+  @override
+  String get games_thirtySix_chapterName3 => 'Vulnerable';
+
+  @override
+  String get games_thirtySix_chapterDesc1 => 'The conversation starts here. Let\'s get comfortable together.';
+
+  @override
+  String get games_thirtySix_chapterDesc2 => 'You have warmed up together. Chapter 2 goes deeper.';
+
+  @override
+  String get games_thirtySix_chapterDesc3 => 'You have gone deeper than most couples do. Chapter 3 is the most vulnerable.';
+
+  @override
+  String games_thirtySix_chapterNumbered(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String games_thirtySix_chapterTitle(int number, String name) {
+    return 'Chapter $number: $name';
+  }
+
+  @override
+  String games_thirtySix_captionNext(int number) {
+    return 'Chapter $number is next';
+  }
+
+  @override
+  String games_thirtySix_captionChapter(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String games_thirtySix_captionQuestions(int number, int total) {
+    return 'Chapter $number · $total questions';
+  }
+
+  @override
+  String games_thirtySix_captionAnswersToRead(int number, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers to read',
+      one: '1 answer to read',
+    );
+    return 'Chapter $number · $_temp0';
+  }
+
+  @override
+  String games_thirtySix_captionQuestionOf(int number, int question, int total) {
+    return 'Chapter $number · Question $question of $total';
+  }
+
+  @override
+  String games_thirtySix_captionAllAnswered(int number, int total) {
+    return 'Chapter $number · All $total answered';
+  }
+
+  @override
+  String games_thirtySix_captionReady(int number) {
+    return 'Chapter $number · Ready to finish';
+  }
+
+  @override
+  String get games_thirtySix_startNeedsRelationship => 'Games unlock only for an active relationship.';
+
+  @override
+  String get games_thirtySix_startNoChapterLeft => 'This journey has no chapter left to start.';
+
+  @override
+  String get games_thirtySix_startInvitationNotSent => 'The invitation could not be sent. Try again.';
+
+  @override
+  String get games_thirtySix_startNewJourneyTitle => 'Start a new journey?';
+
+  @override
+  String games_thirtySix_startNewJourneyBody(String partner, String partnerStart) {
+    return 'You and $partner begin again at Chapter 1. $partnerStart gets an invitation.';
+  }
+
+  @override
+  String get games_thirtySix_startYes => 'Start';
+
+  @override
+  String games_thirtySix_inviteTitle(String partner, int number) {
+    return 'Invite $partner to Chapter $number?';
+  }
+
+  @override
+  String games_thirtySix_inviteBody(String chapterTitle, int count) {
+    return '$chapterTitle. $count questions, about 20 minutes.';
+  }
+
+  @override
+  String get games_thirtySix_sendInvitation => 'Send invitation';
+
+  @override
+  String get games_thirtySix_notNow => 'Not now';
+
+  @override
+  String get games_thirtySix_endJourney => 'End journey';
+
+  @override
+  String get games_thirtySix_endJourneyTitle => 'End this journey?';
+
+  @override
+  String games_thirtySix_endJourneyBodyInPlay(String partner) {
+    return 'The journey ends for you and $partner, and the chapter in play with it. A new journey starts again from Chapter 1.';
+  }
+
+  @override
+  String games_thirtySix_endJourneyBodyBetween(String partner) {
+    return 'The journey ends for you and $partner. A new journey starts again from Chapter 1.';
+  }
+
+  @override
+  String get games_thirtySix_keepGoing => 'Keep going';
+
+  @override
+  String get games_thirtySix_chapterNotFound => 'This chapter could not be found.';
+
+  @override
+  String get games_thirtySix_invitationEnded => 'This invitation has ended';
+
+  @override
+  String get games_thirtySix_chapterEnded => 'This chapter has ended';
+
+  @override
+  String get games_thirtySix_invitationEndedBody => 'Invitations last 48 hours. Start the chapter again from 36 Questions.';
+
+  @override
+  String get games_thirtySix_chapterEndedBody => 'Start again from 36 Questions whenever you like.';
+
+  @override
+  String get games_thirtySix_waitingForYou => 'Waiting for you';
+
+  @override
+  String games_thirtySix_invitedYouTo(String partner, String chapterTitle) {
+    return '$partner invited you to $chapterTitle';
+  }
+
+  @override
+  String get games_thirtySix_invitationSent => 'Invitation sent';
+
+  @override
+  String games_thirtySix_invitationSentTo(String partner) {
+    return 'Invitation sent to $partner';
+  }
+
+  @override
+  String games_thirtySix_invitationSentBody(String chapterTitle) {
+    return '$chapterTitle. This invitation expires in 48 hours. You can start answering now.';
+  }
+
+  @override
+  String get games_thirtySix_startAnswering => 'Start answering';
+
+  @override
+  String get games_thirtySix_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String games_thirtySix_alreadyJoined(String partner) {
+    return '$partner had already joined. The chapter has started.';
+  }
+
+  @override
+  String games_thirtySix_factQuestions(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get games_thirtySix_factMinutes => 'About 20 minutes';
+
+  @override
+  String get games_thirtySix_begin => 'Begin';
+
+  @override
+  String games_thirtySix_chapterLength(int count) {
+    return '$count questions · about 20 minutes';
+  }
+
+  @override
+  String get games_thirtySix_leaveForNowTitle => 'Leave for now?';
+
+  @override
+  String get games_thirtySix_leaveForNowBody => 'Your progress is saved. The game stays in your chat, and you can pick it up from there.';
+
+  @override
+  String get games_thirtySix_leave => 'Leave';
+
+  @override
+  String get games_thirtySix_nextQuestion => 'Next question';
+
+  @override
+  String get games_thirtySix_seeTheAnswers => 'See the answers';
+
+  @override
+  String get games_thirtySix_seeAnswersSoFar => 'See answers so far';
+
+  @override
+  String get games_thirtySix_yourAnswer => 'Your answer';
+
+  @override
+  String games_thirtySix_partnerHasAnswered(String partner) {
+    return '$partner has answered';
+  }
+
+  @override
+  String get games_thirtySix_answersReady => 'Your answers are ready.';
+
+  @override
+  String games_thirtySix_partnerSeesOnceAnswered(String partner) {
+    return '$partner sees your answer once they have answered.';
+  }
+
+  @override
+  String get games_thirtySix_you => 'You';
+
+  @override
+  String get games_thirtySix_answerRemoved => 'This answer was removed.';
+
+  @override
+  String games_thirtySix_partnerNotAnsweredYet(String partner) {
+    return '$partner has not answered yet.';
+  }
+
+  @override
+  String get games_thirtySix_shortAnswerTitle => 'Short answer';
+
+  @override
+  String get games_thirtySix_shortAnswerBody => 'Your answer is quite short. A sentence or two is enough.\n\nDo you want to submit it anyway?';
+
+  @override
+  String get games_thirtySix_keepWriting => 'Keep writing';
+
+  @override
+  String get games_thirtySix_submitAnyway => 'Submit anyway';
+
+  @override
+  String get games_thirtySix_skipTitle => 'Skip this question?';
+
+  @override
+  String games_thirtySix_skipBody(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left skips',
+      one: '1 skip',
+    );
+    return 'A replacement question will be selected. You have $_temp0 remaining.';
+  }
+
+  @override
+  String get games_thirtySix_cancel => 'Cancel';
+
+  @override
+  String get games_thirtySix_skip => 'Skip';
+
+  @override
+  String get games_thirtySix_coach1 => 'Read the question. There is no clock.';
+
+  @override
+  String get games_thirtySix_coach2 => 'Write your answer. A sentence or two is enough.';
+
+  @override
+  String games_thirtySix_coach3(String partner) {
+    return '$partner answers the same question. You see each other\'s answers once you have each answered.';
+  }
+
+  @override
+  String get games_thirtySix_skipFailed => 'The question could not be skipped. Try again.';
+
+  @override
+  String get games_thirtySix_sendFailed => 'Your answer could not be sent. Try again.';
+
+  @override
+  String get games_thirtySix_noSkipsLeft => 'No skips left. You share two per chapter.';
+
+  @override
+  String games_thirtySix_partnerAlready(String partner) {
+    return '$partner has already answered this one.';
+  }
+
+  @override
+  String get games_thirtySix_questionSwapped => 'This question was swapped. Your words are still here.';
+
+  @override
+  String get games_thirtySix_answerHint => 'A sentence or two is enough...';
+
+  @override
+  String games_thirtySix_partnerSeesAfter(String partner) {
+    return '$partner sees your answer once you have each answered.';
+  }
+
+  @override
+  String games_thirtySix_partnerAnsweredThis(String partner) {
+    return '$partner has answered this one.';
+  }
+
+  @override
+  String get games_thirtySix_submitAnswer => 'Submit answer';
+
+  @override
+  String get games_thirtySix_skipQuestion => 'Skip question';
+
+  @override
+  String games_thirtySix_questionOf(int number, int total) {
+    return 'Question $number of $total';
+  }
+
+  @override
+  String get games_thirtySix_completeWord => 'Complete';
+
+  @override
+  String games_thirtySix_chapterShowedUp(String partner, String chapterName) {
+    return 'You and $partner showed up for $chapterName.';
+  }
+
+  @override
+  String get games_thirtySix_reflectionThread => 'One thread in your answers';
+
+  @override
+  String get games_thirtySix_viewAnswers => 'View answers';
+
+  @override
+  String get games_thirtySix_seeYourJourney => 'See your journey';
+
+  @override
+  String games_thirtySix_startChapter(int number) {
+    return 'Start Chapter $number';
+  }
+
+  @override
+  String games_thirtySix_continueChapter(int number) {
+    return 'Continue Chapter $number';
+  }
+
+  @override
+  String get games_thirtySix_chapterNotClosed => 'This chapter could not be closed.';
+
+  @override
+  String get games_thirtySix_journeySummary => '36 questions. 3 chapters.';
+
+  @override
+  String games_thirtySix_journeyShowedUp(String partner) {
+    return 'You and $partner showed up for all of it.';
+  }
+
+  @override
+  String get games_thirtySix_journeyReflection => 'Your journey reflection';
+
+  @override
+  String get games_thirtySix_removeFailed => 'Your answer could not be removed. Try again.';
+
+  @override
+  String get games_thirtySix_notAnswered => 'Not answered yet.';
+
+  @override
+  String get games_thirtySix_shownOnceEach => 'Shown once you have each answered.';
+
+  @override
+  String get games_thirtySix_removeYourAnswer => 'Remove your answer';
+
+  @override
+  String games_thirtySix_removeYourAnswerSemantics(int number) {
+    return 'Remove your answer to question $number';
+  }
+
+  @override
+  String get games_thirtySix_removeTitle => 'Remove your answer?';
+
+  @override
+  String games_thirtySix_removeBody(String partner, String removed) {
+    return 'It is removed from here. $partner sees \"$removed\"';
+  }
+
+  @override
+  String get games_thirtySix_remove => 'Remove';
+
+  @override
+  String get games_thirtySix_noAnswersYet => 'No answers yet.';
+
+  @override
+  String games_thirtySix_questionNumber(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get games_thirtySix_journeyNotFound => 'This journey could not be found.';
+
+  @override
+  String get games_thirtySix_journeyEnded => 'This journey has ended';
+
+  @override
+  String get games_thirtySix_journeyComplete => 'Journey complete';
+
+  @override
+  String games_thirtySix_journeyChapterOf(int number, int total) {
+    return 'Chapter $number of $total';
+  }
+
+  @override
+  String get games_thirtySix_view => 'View';
+
+  @override
+  String get games_thisOrThat_tone_connecting => 'Connecting';
+
+  @override
+  String get games_thisOrThat_tone_romantic => 'Romantic';
+
+  @override
+  String get games_thisOrThat_tone_playful => 'Playful';
+
+  @override
+  String get games_thisOrThat_tone_spicy => 'Spicy';
+
+  @override
+  String get games_thisOrThat_tone_intimate => 'Intimate';
+
+  @override
+  String get games_thisOrThat_toneDesc_connecting => 'Easy questions that bring you closer';
+
+  @override
+  String get games_thisOrThat_toneDesc_romantic => 'Soft, affectionate, and a little dreamy';
+
+  @override
+  String get games_thisOrThat_toneDesc_playful => 'Silly choices and surprising debates';
+
+  @override
+  String get games_thisOrThat_toneDesc_spicy => 'Flirty choices with extra heat';
+
+  @override
+  String get games_thisOrThat_toneDesc_intimate => 'Deeper adult questions, with consent';
+
+  @override
+  String get games_thisOrThat_howToPlay1 => 'Tap THIS or THAT to answer each of the ten questions.';
+
+  @override
+  String get games_thisOrThat_howToPlay2 => 'Check your answers, then lock them in.';
+
+  @override
+  String get games_thisOrThat_howToPlay3 => 'Your answers stay hidden until you have both locked in.';
+
+  @override
+  String get games_thisOrThat_howToPlay4 => 'Then every answer turns over, one question at a time.';
+
+  @override
+  String get games_thisOrThat_howToPlay5 => 'There are no wrong answers.';
+
+  @override
+  String get games_thisOrThat_captionLockedIn => 'Your answers are locked in';
+
+  @override
+  String games_thisOrThat_captionAnswered(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String games_thisOrThat_nudgeSent(String name) {
+    return 'A gentle nudge was sent to $name.';
+  }
+
+  @override
+  String get games_thisOrThat_nudgeFailed => 'The reminder could not be sent yet.';
+
+  @override
+  String get games_thisOrThat_yourQuestions => 'Your questions';
+
+  @override
+  String get games_thisOrThat_pastGames => 'Past games';
+
+  @override
+  String get games_thisOrThat_fromCommunity => 'From the community';
+
+  @override
+  String get games_thisOrThat_heroSemantics => 'THIS or THAT';
+
+  @override
+  String get games_thisOrThat_heroOr => 'or';
+
+  @override
+  String get games_thisOrThat_sideThis => 'This';
+
+  @override
+  String get games_thisOrThat_sideThat => 'That';
+
+  @override
+  String get games_thisOrThat_couldNotStart => 'The game could not start. Try again.';
+
+  @override
+  String get games_thisOrThat_needsRelationship => 'This game unlocks when a relationship is active.';
+
+  @override
+  String get games_thisOrThat_intimateDialogTitle => 'Choose Intimate together';
+
+  @override
+  String get games_thisOrThat_intimateDialogBody => 'This tone includes adult questions for committed couples. Your partner will also be asked before the game begins.';
+
+  @override
+  String get games_thisOrThat_notNow => 'Not now';
+
+  @override
+  String get games_thisOrThat_continue => 'Continue';
+
+  @override
+  String get games_thisOrThat_signInTitle => 'Sign in to keep playing';
+
+  @override
+  String get games_thisOrThat_signInBody => 'Your game is waiting safely for you.';
+
+  @override
+  String get games_thisOrThat_loadFailedTitle => 'Could not load the game';
+
+  @override
+  String get games_thisOrThat_loadFailedBody => 'Check your connection and try once more.';
+
+  @override
+  String get games_thisOrThat_tryAgain => 'Try again';
+
+  @override
+  String get games_thisOrThat_endedTitle => 'This game has ended';
+
+  @override
+  String get games_thisOrThat_endedBody => 'Start a fresh round whenever you are both ready.';
+
+  @override
+  String get games_thisOrThat_backToGames => 'Back to games';
+
+  @override
+  String get games_thisOrThat_partnerNotFoundTitle => 'Could not find your partner';
+
+  @override
+  String get games_thisOrThat_partnerNotFoundBody => 'The game will be ready when your connection returns.';
+
+  @override
+  String get games_thisOrThat_outOfReachTitle => 'The game is out of reach';
+
+  @override
+  String get games_thisOrThat_outOfReachBody => 'We could not reconnect both players just yet.';
+
+  @override
+  String get games_thisOrThat_roundEndedTitle => 'This round has ended';
+
+  @override
+  String get games_thisOrThat_roundEndedBody => 'No score to settle. Start another whenever the mood is right.';
+
+  @override
+  String get games_thisOrThat_roundsSyncTitle => 'Rounds could not sync';
+
+  @override
+  String get games_thisOrThat_roundsSyncBody => 'Your progress is safe. Try loading it again.';
+
+  @override
+  String get games_thisOrThat_cancelFailed => 'The invitation could not be cancelled. Try once more.';
+
+  @override
+  String get games_thisOrThat_invitationSent => 'Invitation sent';
+
+  @override
+  String games_thisOrThat_partnerHasMove(String name) {
+    return '$name has the next move';
+  }
+
+  @override
+  String get games_thisOrThat_inviteSentBody => 'We will bring you back here as soon as they join. You can leave safely in the meantime.';
+
+  @override
+  String get games_thisOrThat_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_thisOrThat_notGoneThrough => 'That did not go through. Check your connection and try again.';
+
+  @override
+  String get games_thisOrThat_waitingForYou => 'Waiting for you';
+
+  @override
+  String games_thisOrThat_pickedGameForYou(String name) {
+    return '$name picked a game for you';
+  }
+
+  @override
+  String get games_thisOrThat_inviteBody => 'Your answers stay hidden until both of you pick. Then you get the reveal together.';
+
+  @override
+  String games_thisOrThat_moodFact(String mood) {
+    return '$mood mood';
+  }
+
+  @override
+  String get games_thisOrThat_minutesFact => 'About 5 minutes';
+
+  @override
+  String get games_thisOrThat_intimateNote => 'This mood includes adult questions. Join only if it feels comfortable; choosing Spicy will simply soften the game.';
+
+  @override
+  String get games_thisOrThat_iAmIn => 'I am in';
+
+  @override
+  String get games_thisOrThat_letsPlay => 'Let\'s play';
+
+  @override
+  String get games_thisOrThat_playAtSpicy => 'Play at Spicy instead';
+
+  @override
+  String get games_thisOrThat_maybeLater => 'Maybe later';
+
+  @override
+  String get games_thisOrThat_settingCards => 'Setting the cards';
+
+  @override
+  String get games_thisOrThat_recapTitle => 'Game recap';
+
+  @override
+  String get games_thisOrThat_recapUnavailable => 'Recap unavailable';
+
+  @override
+  String get games_thisOrThat_recapLoadBody => 'We could not load this game just yet.';
+
+  @override
+  String get games_thisOrThat_gameNotFound => 'Game not found';
+
+  @override
+  String get games_thisOrThat_gameNotFoundBody => 'This recap may have been removed from your view.';
+
+  @override
+  String get games_thisOrThat_recapPlayersBody => 'We could not identify both players.';
+
+  @override
+  String get games_thisOrThat_roundsUnavailable => 'Rounds unavailable';
+
+  @override
+  String get games_thisOrThat_roundsUnavailableBody => 'Your game is safe. Try loading the recap again.';
+
+  @override
+  String games_thisOrThat_sharedPicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shared picks',
+      one: '1 shared pick',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_gameWorthTalking => 'A game worth talking about';
+
+  @override
+  String games_thisOrThat_matchedAcross(int percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$percent% matched across $_temp0';
+  }
+
+  @override
+  String games_thisOrThat_roundsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds, with plenty to discover in the differences',
+      one: '1 round, with plenty to discover in the differences',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_noCompletedRounds => 'No completed rounds to show.';
+
+  @override
+  String games_thisOrThat_toneGame(String tone) {
+    return '$tone game';
+  }
+
+  @override
+  String get games_thisOrThat_game => 'Game';
+
+  @override
+  String games_thisOrThat_roundNumber(int number) {
+    return 'Round $number';
+  }
+
+  @override
+  String get games_thisOrThat_ownerYou => 'You';
+
+  @override
+  String get games_thisOrThat_ownerPartner => 'Partner';
+
+  @override
+  String get games_thisOrThat_noAnswer => 'No answer';
+
+  @override
+  String get games_thisOrThat_historyLoadFailed => 'Your past games could not be loaded. Check your connection.';
+
+  @override
+  String get games_thisOrThat_moreGamesFailed => 'More games could not be loaded yet.';
+
+  @override
+  String get games_thisOrThat_hideTitle => 'Hide this game?';
+
+  @override
+  String get games_thisOrThat_hideBody => 'It disappears from your history only. Your partner keeps their copy.';
+
+  @override
+  String get games_thisOrThat_keepIt => 'Keep it';
+
+  @override
+  String get games_thisOrThat_hide => 'Hide';
+
+  @override
+  String get games_thisOrThat_gameHidden => 'Game hidden from your view.';
+
+  @override
+  String get games_thisOrThat_hideFailed => 'That game could not be hidden yet.';
+
+  @override
+  String get games_thisOrThat_historyOutOfReach => 'History is out of reach';
+
+  @override
+  String get games_thisOrThat_historyEmptyTitle => 'Your reveals will live here';
+
+  @override
+  String get games_thisOrThat_historyEmptyBody => 'Finish a game together, then return to the picks that started a conversation.';
+
+  @override
+  String get games_thisOrThat_playThisOrThat => 'Play This or That';
+
+  @override
+  String get games_thisOrThat_historyIntro => 'Revisit a game without changing anything your partner sees.';
+
+  @override
+  String get games_thisOrThat_gameOptions => 'Game options';
+
+  @override
+  String get games_thisOrThat_hideFromView => 'Hide from my view';
+
+  @override
+  String get games_thisOrThat_differentPerspectives => 'Different perspectives';
+
+  @override
+  String games_thisOrThat_roundsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_pickNotSaved => 'Your pick was not saved. Try again.';
+
+  @override
+  String get games_thisOrThat_optionA => 'Option A';
+
+  @override
+  String get games_thisOrThat_optionB => 'Option B';
+
+  @override
+  String get games_thisOrThat_questionUnavailable => 'Question unavailable';
+
+  @override
+  String get games_thisOrThat_answersNotReached => 'Some answers have not reached us yet. Check your connection and try again.';
+
+  @override
+  String get games_thisOrThat_lockedIn => 'Locked in';
+
+  @override
+  String get games_thisOrThat_lockInAnswers => 'Lock in my answers';
+
+  @override
+  String get games_thisOrThat_lockInNote => 'Once they are locked in, your answers cannot be changed.';
+
+  @override
+  String get games_thisOrThat_yourTenAnswers => 'Your ten answers';
+
+  @override
+  String get games_thisOrThat_tapToChange => 'Tap a question to change your pick.';
+
+  @override
+  String get games_thisOrThat_noPickYet => 'No pick yet';
+
+  @override
+  String games_thisOrThat_reviewRowSemantics(int number, String question, String pick) {
+    return 'Question $number: $question. Your pick: $pick.';
+  }
+
+  @override
+  String get games_thisOrThat_writeQuestion => 'Write a question';
+
+  @override
+  String get games_thisOrThat_addToDeck => 'Add to my deck';
+
+  @override
+  String get games_thisOrThat_questionNotSaved => 'Your question could not be saved. Try again.';
+
+  @override
+  String get games_thisOrThat_giveFace => 'Give this choice a face';
+
+  @override
+  String get games_thisOrThat_makeItYours => 'Make it yours';
+
+  @override
+  String get games_thisOrThat_chooseBetween => 'What should you both choose between?';
+
+  @override
+  String get games_thisOrThat_keepItClear => 'Keep it clear, specific, and fun to reveal together.';
+
+  @override
+  String get games_thisOrThat_hintThis => 'Stay home';
+
+  @override
+  String get games_thisOrThat_hintThat => 'Head outside';
+
+  @override
+  String get games_thisOrThat_sectionMood => 'Mood';
+
+  @override
+  String get games_thisOrThat_sectionQuestion => 'Question';
+
+  @override
+  String get games_thisOrThat_hintQuestion => 'Perfect Sunday: stay home or head outside?';
+
+  @override
+  String get games_thisOrThat_chooseEmoji => 'Choose an emoji';
+
+  @override
+  String get games_thisOrThat_onlyMe => 'Only me';
+
+  @override
+  String get games_thisOrThat_shareWithPartner => 'Share with my partner';
+
+  @override
+  String get games_thisOrThat_onlyMeHint => 'You can still use it when choosing a card.';
+
+  @override
+  String get games_thisOrThat_sharedHint => 'It appears in both of your question decks.';
+
+  @override
+  String get games_thisOrThat_reminderFailed => 'The reminder could not be sent yet.';
+
+  @override
+  String games_thisOrThat_waitingFor(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String get games_thisOrThat_revealOpens => 'The reveal opens as soon as they lock theirs in.';
+
+  @override
+  String get games_thisOrThat_sending => 'Sending…';
+
+  @override
+  String games_thisOrThat_nudge(String name) {
+    return 'Nudge $name';
+  }
+
+  @override
+  String get games_thisOrThat_leaveForNowTitle => 'Leave for now?';
+
+  @override
+  String get games_thisOrThat_leaveForNowBody => 'Your answers are locked in. You can come back when your partner has answered theirs.';
+
+  @override
+  String get games_thisOrThat_keepWaiting => 'Keep waiting';
+
+  @override
+  String get games_thisOrThat_leaveGame => 'Leave game';
+
+  @override
+  String get games_thisOrThat_nextNotReady => 'The next round is not ready yet. Try again.';
+
+  @override
+  String get games_thisOrThat_seeOurResult => 'See our result';
+
+  @override
+  String get games_thisOrThat_nextRound => 'Next round';
+
+  @override
+  String get games_thisOrThat_nextAnswer => 'Next answer';
+
+  @override
+  String get games_thisOrThat_skipToResult => 'Skip to our result';
+
+  @override
+  String get games_thisOrThat_you => 'You';
+
+  @override
+  String get games_thisOrThat_noMatchesSoFar => 'No matches so far';
+
+  @override
+  String games_thisOrThat_matchesSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches so far',
+      one: '1 match so far',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_theReveal => 'The reveal';
+
+  @override
+  String get games_thisOrThat_endWord => 'Complete';
+
+  @override
+  String games_thisOrThat_matchedOn(int count, int total) {
+    return 'You matched on $count of $total.';
+  }
+
+  @override
+  String get games_thisOrThat_endHeadlineSync => 'Very much in sync';
+
+  @override
+  String get games_thisOrThat_endHeadlineAlike => 'More alike than not';
+
+  @override
+  String get games_thisOrThat_endHeadlineSurprises => 'Full of surprises';
+
+  @override
+  String games_thisOrThat_endSubSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'You found the same side $_temp0. That deserves a rematch.';
+  }
+
+  @override
+  String get games_thisOrThat_endSubAlike => 'A little alignment, a little discovery. Exactly the good stuff.';
+
+  @override
+  String get games_thisOrThat_endSubSurprises => 'Different answers are not misses. They are invitations to know each other better.';
+
+  @override
+  String get games_thisOrThat_talkAboutThis => 'Talk about this one';
+
+  @override
+  String get games_thisOrThat_previous => 'Previous';
+
+  @override
+  String get games_thisOrThat_noWrongAnswer => 'No wrong answer. Pick the one that feels true first.';
+
+  @override
+  String get games_thisOrThat_answersHidden => 'Your answers stay hidden until you have both locked in.';
+
+  @override
+  String get games_thisOrThat_waitingToConnect => 'Waiting to connect. Your picks are saved on this device.';
+
+  @override
+  String get games_thisOrThat_coach1 => 'Tap the THIS card or the THAT card to choose.';
+
+  @override
+  String games_thisOrThat_coach2(String name) {
+    return 'Answer all ten, then lock them in. $name sees nothing until you have both locked in.';
+  }
+
+  @override
+  String get games_thisOrThat_coach3 => 'When you have both locked in, every answer turns over.';
+
+  @override
+  String get games_thisOrThat_decksTitle => 'Our question decks';
+
+  @override
+  String get games_thisOrThat_decksIntro => 'Make the game sound more like the two of you.';
+
+  @override
+  String get games_thisOrThat_mine => 'Mine';
+
+  @override
+  String get games_thisOrThat_deckWaiting => 'Your deck is waiting';
+
+  @override
+  String get games_thisOrThat_deckWaitingBody => 'Write a choice that only the two of you could answer.';
+
+  @override
+  String games_thisOrThat_noSharedYet(String name) {
+    return '$name has not shared a question yet';
+  }
+
+  @override
+  String get games_thisOrThat_noSharedYetBody => 'Shared questions will appear here when they are ready.';
+
+  @override
+  String get games_thisOrThat_deckLoadFailed => 'This deck could not load';
+
+  @override
+  String get games_thisOrThat_deckLoadFailedBody => 'Check your connection and try again.';
+
+  @override
+  String games_thisOrThat_partnerIsDone(String name) {
+    return '$name is done';
+  }
+
+  @override
+  String get games_thisOrThat_showReveal => 'Show the reveal';
+
+  @override
+  String get games_thisOrThat_bothLockedIn => 'You\'re both locked in';
+
+  @override
+  String get games_thisOrThat_hereComesReveal => 'Here comes the reveal';
+
+  @override
+  String get games_thisOrThat_changeFailed => 'That change did not go through. Try again.';
+
+  @override
+  String get games_thisOrThat_deleteThisTitle => 'Delete this question?';
+
+  @override
+  String get games_thisOrThat_deleteThisBody => 'It will disappear from both question decks. Past game reveals stay unchanged.';
+
+  @override
+  String get games_thisOrThat_delete => 'Delete';
+
+  @override
+  String get games_thisOrThat_shareAnonTitle => 'Share anonymously?';
+
+  @override
+  String get games_thisOrThat_shareAnonBody => 'Other Attune couples may see this question. Your identity is never attached.';
+
+  @override
+  String get games_thisOrThat_share => 'Share';
+
+  @override
+  String get games_thisOrThat_reportWhy => 'Why are you reporting this?';
+
+  @override
+  String get games_thisOrThat_reportInappropriate => 'Inappropriate content';
+
+  @override
+  String get games_thisOrThat_reportHate => 'Hate speech';
+
+  @override
+  String get games_thisOrThat_reportExplicit => 'Too explicit for its tone';
+
+  @override
+  String get games_thisOrThat_reportOther => 'Something else';
+
+  @override
+  String get games_thisOrThat_withPartner => 'With partner';
+
+  @override
+  String get games_thisOrThat_community => 'Community';
+
+  @override
+  String get games_thisOrThat_questionActions => 'Question actions';
+
+  @override
+  String get games_thisOrThat_shareWithPartnerItem => 'Share with partner';
+
+  @override
+  String get games_thisOrThat_makePrivate => 'Make private';
+
+  @override
+  String get games_thisOrThat_removeFromCommunity => 'Remove from community';
+
+  @override
+  String get games_thisOrThat_shareAnonymously => 'Share anonymously';
+
+  @override
+  String get games_thisOrThat_reportQuestion => 'Report question';
+
+  @override
+  String games_thisOrThat_playedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Played $count times',
+      one: 'Played 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_deleteQuestionTitle => 'Delete question?';
+
+  @override
+  String get games_thisOrThat_deleteQuestionBody => 'This question will be removed for both you and your partner.';
+
+  @override
+  String get games_thisOrThat_cancel => 'Cancel';
+
+  @override
+  String get games_thisOrThat_shareOrPrivate => 'Share with partner / Make private';
+
+  @override
+  String get games_thisOrThat_reportBody => 'Why are you reporting this question?';
+
+  @override
+  String get games_thisOrThat_inappropriate => 'Inappropriate';
+
+  @override
+  String get games_thisOrThat_offensive => 'Offensive';
+
+  @override
+  String get games_thisOrThat_report => 'Report';
+
+  @override
+  String games_thisOrThat_usedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used $count times',
+      one: 'Used 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_thisOrThat_matchTitleSame => 'Same wavelength';
+
+  @override
+  String get games_thisOrThat_matchTitleDifferent => 'A new thing to know';
+
+  @override
+  String get games_thisOrThat_matchLineSame => 'You both reached for the same side.';
+
+  @override
+  String get games_thisOrThat_matchLineDifferent => 'Different picks make the best conversations.';
+
+  @override
+  String get games_thisOrThat_matchSemanticsSame => 'You matched. You both chose the same answer.';
+
+  @override
+  String get games_thisOrThat_matchSemanticsDifferent => 'Different picks. You chose different answers.';
+
+  @override
+  String games_thisOrThat_cardSemantics(String side, String answer) {
+    String _temp0 = intl.Intl.selectLogic(
+      side,
+      {
+        'a': 'This',
+        'other': 'That',
+      },
+    );
+    return '$_temp0: $answer';
+  }
+
+  @override
+  String games_thisOrThat_cardSemanticsLocked(String side, String answer) {
+    String _temp0 = intl.Intl.selectLogic(
+      side,
+      {
+        'a': 'This',
+        'other': 'That',
+      },
+    );
+    return 'Your locked pick. $_temp0: $answer';
+  }
+
+  @override
+  String games_thisOrThat_pickSemantics(String owner, String answer) {
+    return '$owner: $answer';
+  }
+
+  @override
+  String get games_thisOrThat_cardOr => 'OR';
+
+  @override
+  String get games_truthOrDare_tone_connecting => 'Connecting';
+
+  @override
+  String get games_truthOrDare_tone_romantic => 'Romantic';
+
+  @override
+  String get games_truthOrDare_tone_playful => 'Playful';
+
+  @override
+  String get games_truthOrDare_tone_spicy => 'Spicy';
+
+  @override
+  String get games_truthOrDare_tone_intimate => 'Intimate';
+
+  @override
+  String get games_truthOrDare_toneDesc_connecting => 'Warm questions and gentle dares';
+
+  @override
+  String get games_truthOrDare_toneDesc_romantic => 'Soft, close and affectionate';
+
+  @override
+  String get games_truthOrDare_toneDesc_playful => 'Silly truths and sillier dares';
+
+  @override
+  String get games_truthOrDare_toneDesc_spicy => 'Flirty, with extra heat';
+
+  @override
+  String get games_truthOrDare_toneDesc_intimate => 'Adult prompts, and each of you is asked first';
+
+  @override
+  String get games_truthOrDare_howToPlay1 => 'Take turns. Whoever accepted the invite goes first.';
+
+  @override
+  String get games_truthOrDare_howToPlay2 => 'On your turn, choose an envelope: Truth or Dare. It opens to your question or your dare.';
+
+  @override
+  String get games_truthOrDare_howToPlay3 => 'Answer the truth, or do the dare and tap Done. Your partner confirms it before the next round.';
+
+  @override
+  String get games_truthOrDare_howToPlay4 => 'Ten rounds. There is no score.';
+
+  @override
+  String get games_truthOrDare_yourPrompts => 'Your prompts';
+
+  @override
+  String get games_truthOrDare_pastGames => 'Past games';
+
+  @override
+  String get games_truthOrDare_fromCommunity => 'From the community';
+
+  @override
+  String get games_truthOrDare_heroSemantics => 'TRUTH or DARE';
+
+  @override
+  String get games_truthOrDare_heroOr => 'or';
+
+  @override
+  String get games_truthOrDare_kindTruth => 'Truth';
+
+  @override
+  String get games_truthOrDare_kindDare => 'Dare';
+
+  @override
+  String get games_truthOrDare_leaveTitle => 'Leave this game?';
+
+  @override
+  String games_truthOrDare_leaveBody(String name) {
+    return 'The game ends for you and $name.';
+  }
+
+  @override
+  String get games_truthOrDare_sessionNotFound => 'Session not found.';
+
+  @override
+  String get games_truthOrDare_sessionExpired => 'Session expired';
+
+  @override
+  String get games_truthOrDare_sessionExpiredBody => 'This session is no longer active. Start a new game whenever you like.';
+
+  @override
+  String get games_truthOrDare_notJoinedYet => 'Not joined yet';
+
+  @override
+  String games_truthOrDare_invitationSentTo(String name) {
+    return 'Invitation sent to $name';
+  }
+
+  @override
+  String get games_truthOrDare_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_truthOrDare_waitingForYou => 'Waiting for you';
+
+  @override
+  String games_truthOrDare_invitedYou(String name) {
+    return '$name invited you to play';
+  }
+
+  @override
+  String get games_truthOrDare_intimateNote => 'This tone contains adult content. Do you want to play at this level?';
+
+  @override
+  String get games_truthOrDare_yesImIn => 'Yes, I’m in';
+
+  @override
+  String get games_truthOrDare_letsPlay => 'Let’s play!';
+
+  @override
+  String get games_truthOrDare_declineSpicy => 'Decline — play at Spicy instead';
+
+  @override
+  String get games_truthOrDare_maybeLater => 'Maybe later';
+
+  @override
+  String games_truthOrDare_toneFact(String tone) {
+    return '$tone tone';
+  }
+
+  @override
+  String get games_truthOrDare_minutesFact => '~15 minutes';
+
+  @override
+  String games_truthOrDare_roundsFact(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_truthOrDare_you => 'You';
+
+  @override
+  String games_truthOrDare_confirmedDare(String name) {
+    return '$name confirmed your dare';
+  }
+
+  @override
+  String get games_truthOrDare_nextRoundNote => 'On to the next round.';
+
+  @override
+  String games_truthOrDare_announceChose(String who, String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'truth': 'Truth',
+        'other': 'Dare',
+      },
+    );
+    return '$who chose $_temp0';
+  }
+
+  @override
+  String get games_truthOrDare_leaveForNowTitle => 'Leave for now?';
+
+  @override
+  String get games_truthOrDare_leaveForNowBody => 'Your progress is saved. The game stays in your chat, and you can pick it up from there.';
+
+  @override
+  String get games_truthOrDare_leave => 'Leave';
+
+  @override
+  String games_truthOrDare_waitingAnswer(String name) {
+    return 'Waiting for $name\'s answer';
+  }
+
+  @override
+  String games_truthOrDare_saysDareDone(String name) {
+    return '$name says the dare is done. Did they do it?';
+  }
+
+  @override
+  String get games_truthOrDare_answerNotSent => 'Your answer could not be sent. Try again.';
+
+  @override
+  String get games_truthOrDare_yesTheyDidIt => 'Yes, they did it';
+
+  @override
+  String get games_truthOrDare_notYet => 'Not yet';
+
+  @override
+  String games_truthOrDare_waitingDoDare(String name) {
+    return 'Waiting for $name to do the dare';
+  }
+
+  @override
+  String games_truthOrDare_isChoosing(String name) {
+    return '$name is choosing…';
+  }
+
+  @override
+  String games_truthOrDare_theirTurnToChoose(String name) {
+    return 'It\'s $name\'s turn to choose';
+  }
+
+  @override
+  String get games_truthOrDare_envelopeNotOpened => 'Your envelope could not be opened.';
+
+  @override
+  String get games_truthOrDare_sendIt => 'Send it';
+
+  @override
+  String games_truthOrDare_seesOnceSent(String name) {
+    return '$name sees this once you send it.';
+  }
+
+  @override
+  String games_truthOrDare_waitingConfirm(String name) {
+    return 'Waiting for $name to confirm';
+  }
+
+  @override
+  String get games_truthOrDare_doneNotSent => 'Done could not be sent. Try again.';
+
+  @override
+  String get games_truthOrDare_done => 'Done';
+
+  @override
+  String get games_truthOrDare_sent => 'Sent';
+
+  @override
+  String games_truthOrDare_notConfirmedYet(String name) {
+    return '$name hasn\'t confirmed it yet';
+  }
+
+  @override
+  String games_truthOrDare_confirmsOnDone(String name) {
+    return '$name confirms it once you tap Done.';
+  }
+
+  @override
+  String get games_truthOrDare_chooseEnvelope => 'Choose an envelope';
+
+  @override
+  String get games_truthOrDare_answerHint => 'Say it how you would say it out loud...';
+
+  @override
+  String get games_truthOrDare_seeHowItWent => 'See how it went';
+
+  @override
+  String get games_truthOrDare_nextRound => 'Next round';
+
+  @override
+  String games_truthOrDare_didIt(String name) {
+    return '$name did it.';
+  }
+
+  @override
+  String get games_truthOrDare_keptYours => 'You kept this one to yourself.';
+
+  @override
+  String games_truthOrDare_keptTheirs(String name) {
+    return '$name kept this one to themselves.';
+  }
+
+  @override
+  String games_truthOrDare_isReading(String name) {
+    return '$name is reading it.';
+  }
+
+  @override
+  String get games_truthOrDare_endHeadline => 'That was the game';
+
+  @override
+  String get games_truthOrDare_endWord => 'Complete';
+
+  @override
+  String games_truthOrDare_tally(String who, String truths, String dares) {
+    return '$who: $truths, $dares.';
+  }
+
+  @override
+  String games_truthOrDare_truthsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count truths',
+      one: '1 truth',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_truthOrDare_daresCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dares',
+      one: '1 dare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_truthOrDare_dareDoneBy(String name) {
+    return '$name did the dare';
+  }
+
+  @override
+  String get games_truthOrDare_stayedWithUs => 'the one that stayed with us';
+
+  @override
+  String get games_truthOrDare_wentWrongGoBack => 'Something went wrong. Go back and try again.';
+
+  @override
+  String get games_truthOrDare_noHistory => 'No game history yet';
+
+  @override
+  String get games_truthOrDare_noHistoryBody => 'Play a game of Truth or Dare to see your history here.';
+
+  @override
+  String games_truthOrDare_truthsChip(int count) {
+    return 'Truths: $count';
+  }
+
+  @override
+  String games_truthOrDare_daresChip(int count) {
+    return 'Dares: $count';
+  }
+
+  @override
+  String games_truthOrDare_roundsChip(int count) {
+    return 'Rounds: $count';
+  }
+
+  @override
+  String get games_truthOrDare_questionSaved => 'Question saved!';
+
+  @override
+  String get games_truthOrDare_questionNotSaved => 'Your question could not be saved. Try again.';
+
+  @override
+  String get games_truthOrDare_writeQuestion => 'Write a question';
+
+  @override
+  String get games_truthOrDare_saveQuestion => 'Save question';
+
+  @override
+  String get games_truthOrDare_sectionType => 'Type';
+
+  @override
+  String get games_truthOrDare_typeTruth => '🗣 Truth';
+
+  @override
+  String get games_truthOrDare_typeDare => '🎯 Dare';
+
+  @override
+  String get games_truthOrDare_questionLabel => 'Question';
+
+  @override
+  String get games_truthOrDare_dareInstruction => 'Dare instruction';
+
+  @override
+  String get games_truthOrDare_hintTruth => 'e.g., What is something you have never told anyone?';
+
+  @override
+  String get games_truthOrDare_hintDare => 'e.g., Send a voice note saying three things you love about your partner';
+
+  @override
+  String get games_truthOrDare_sectionTone => 'Tone';
+
+  @override
+  String get games_truthOrDare_private => 'Private';
+
+  @override
+  String get games_truthOrDare_sharedWithPartner => 'Shared with your partner';
+
+  @override
+  String get games_truthOrDare_privateHint => 'Only you can see and use this question';
+
+  @override
+  String get games_truthOrDare_sharedHint => 'Your partner can see and use this question';
+
+  @override
+  String get games_truthOrDare_mine => 'Mine';
+
+  @override
+  String get games_truthOrDare_noCustom => 'No custom questions yet';
+
+  @override
+  String get games_truthOrDare_noCustomBody => 'Create your own Truth or Dare questions for you and your partner.';
+
+  @override
+  String get games_truthOrDare_noShared => 'No shared questions yet';
+
+  @override
+  String games_truthOrDare_noSharedBody(String name) {
+    return '$name has not shared a question yet.';
+  }
+
+  @override
+  String get games_truthOrDare_reportThanks => 'Thank you for reporting. We will review it.';
+
+  @override
+  String get games_truthOrDare_changeFailed => 'That change did not go through. Try again.';
+
+  @override
+  String get games_truthOrDare_deleteTitle => 'Delete question?';
+
+  @override
+  String get games_truthOrDare_deleteBody => 'This question will be removed for you and your partner.';
+
+  @override
+  String get games_truthOrDare_cancel => 'Cancel';
+
+  @override
+  String get games_truthOrDare_delete => 'Delete';
+
+  @override
+  String get games_truthOrDare_reportTitle => 'Report question';
+
+  @override
+  String get games_truthOrDare_reportBody => 'Why are you reporting this question?';
+
+  @override
+  String get games_truthOrDare_inappropriate => 'Inappropriate';
+
+  @override
+  String get games_truthOrDare_offensive => 'Offensive';
+
+  @override
+  String get games_truthOrDare_questionActions => 'Question actions';
+
+  @override
+  String get games_truthOrDare_shareWithPartner => 'Share with your partner';
+
+  @override
+  String get games_truthOrDare_makePrivate => 'Make private';
+
+  @override
+  String get games_truthOrDare_report => 'Report';
+
+  @override
+  String games_truthOrDare_usedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used $count times',
+      one: 'Used 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_truthOrDare_writtenBy(String author) {
+    return 'Written by $author';
+  }
+
+  @override
+  String get games_truthOrDare_yourAnswer => 'Your answer';
+
+  @override
+  String games_truthOrDare_characterCount(int count, int max) {
+    return '$count of $max characters';
+  }
+
+  @override
+  String get games_truthOrDare_opensTruth => 'Opens a truth question';
+
+  @override
+  String get games_truthOrDare_opensDare => 'Opens a dare';
+
+  @override
+  String get games_truthOrDare_couldNotStart => 'Could not start Truth or Dare right now.';
+
+  @override
+  String get games_truthOrDare_needsRelationship => 'Games unlock only for an active relationship.';
+
+  @override
+  String get games_truthOrDare_intimateDialogTitle => 'Intimate tone';
+
+  @override
+  String get games_truthOrDare_intimateDialogBody => 'This tone contains adult content intended for committed couples. Your partner will need to confirm before the game starts.';
+
+  @override
+  String get games_truthOrDare_yesSetIntimate => 'Yes, set Intimate';
+
+  @override
+  String games_paintBall_battleTitle(int round) {
+    return 'Paint Ball - Round $round';
+  }
+
+  @override
+  String get games_paintBall_sessionEnded => 'This session has ended.';
+
+  @override
+  String get games_paintBall_knockout => 'Knockout';
+
+  @override
+  String get games_paintBall_howToTitle => 'How to Play';
+
+  @override
+  String get games_paintBall_howToBody => 'Choose one shield to hide behind, then choose where you think your partner hid. Both choices are sent together.\n\nA correct read removes one life. After each shot, you learn where your partner really was. The first move is a free opening because nobody has hidden yet.\n\nAt zero lives, one optional Truth or Dare prompt closes the game.';
+
+  @override
+  String get games_paintBall_retry => 'Retry';
+
+  @override
+  String games_paintBall_retryAvailable(String message) {
+    return '$message. Retry available.';
+  }
+
+  @override
+  String get games_paintBall_dismissError => 'Dismiss error';
+
+  @override
+  String get games_paintBall_tapTarget => 'Tap a target.';
+
+  @override
+  String get games_paintBall_tapYourself => 'Tap yourself to fire.';
+
+  @override
+  String get games_paintBall_errorNotYourTurn => 'It\'s not your turn.';
+
+  @override
+  String get games_paintBall_errorGameEnded => 'This game has already ended.';
+
+  @override
+  String get games_paintBall_errorCouldNotSend => 'Could not send that turn. Please try again.';
+
+  @override
+  String get games_paintBall_errorNoPenalty => 'No pending penalty to resolve.';
+
+  @override
+  String get games_paintBall_errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String games_paintBall_livesSemantics(String theirs, int opponentLives, int myLives, String turn) {
+    String _temp0 = intl.Intl.pluralLogic(
+      opponentLives,
+      locale: localeName,
+      other: '$opponentLives lives',
+      one: '1 lives',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      myLives,
+      locale: localeName,
+      other: '$myLives lives',
+      one: '1 lives',
+    );
+    return '$theirs has $_temp0. You have $_temp1. $turn';
+  }
+
+  @override
+  String get games_paintBall_turnYours => 'It is your turn.';
+
+  @override
+  String games_paintBall_turnTheirs(String name) {
+    return 'It is $name\'s turn.';
+  }
+
+  @override
+  String get games_paintBall_them => 'Them';
+
+  @override
+  String get games_paintBall_you => 'You';
+
+  @override
+  String get games_paintBall_theirMove => 'Their move';
+
+  @override
+  String get games_paintBall_yourCover => 'Your cover';
+
+  @override
+  String get games_paintBall_theirCover => 'Their cover';
+
+  @override
+  String games_paintBall_sameSpot(int count) {
+    return 'SAME SPOT x$count';
+  }
+
+  @override
+  String games_paintBall_targetLabel(String position) {
+    String _temp0 = intl.Intl.selectLogic(
+      position,
+      {
+        'left': 'Left target',
+        'middle': 'Middle target',
+        'right': 'Right target',
+        'other': 'Unknown target',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String games_paintBall_coverLabel(String position) {
+    String _temp0 = intl.Intl.selectLogic(
+      position,
+      {
+        'left': 'Left cover',
+        'middle': 'Middle cover',
+        'right': 'Right cover',
+        'other': 'Unknown cover',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get games_paintBall_noLivesYou => 'You have no lives remaining';
+
+  @override
+  String get games_paintBall_noLivesPartner => 'Your partner has no lives remaining';
+
+  @override
+  String get games_paintBall_knockedOut => 'Knocked out';
+
+  @override
+  String get games_paintBall_finalHit => 'Final hit';
+
+  @override
+  String get games_paintBall_penaltyTruth => 'Truth';
+
+  @override
+  String get games_paintBall_penaltyDare => 'Dare';
+
+  @override
+  String get games_paintBall_oneLastMoment => 'One last moment';
+
+  @override
+  String get games_paintBall_completeOrSkip => 'Complete it if it feels fun, or skip it freely.';
+
+  @override
+  String get games_paintBall_promptMissing => 'This prompt could not be loaded. You can skip and finish the game.';
+
+  @override
+  String get games_paintBall_complete => 'Complete';
+
+  @override
+  String get games_paintBall_skipThisOne => 'Skip this one';
+
+  @override
+  String get games_paintBall_skipNote => 'Skipping changes nothing between you and is never recorded as something owed.';
+
+  @override
+  String get games_paintBall_youReadRight => 'You read them right.';
+
+  @override
+  String games_paintBall_partnerHasPrompt(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'dare': 'dare',
+        'other': 'truth',
+      },
+    );
+    return 'Your partner has a $_temp0 prompt they can complete or skip. Both choices are completely fine.';
+  }
+
+  @override
+  String get games_paintBall_waitingWrapUp => 'Waiting for them to wrap up';
+
+  @override
+  String get games_paintBall_niceRead => 'Nice read.';
+
+  @override
+  String get games_paintBall_finalHitYou => 'You landed the final hit.';
+
+  @override
+  String get games_paintBall_finalHitPartner => 'Your partner landed the final hit.';
+
+  @override
+  String get games_paintBall_yourHits => 'Your hits';
+
+  @override
+  String games_paintBall_partnerHits(String name) {
+    return '$name\'s hits';
+  }
+
+  @override
+  String get games_paintBall_skipped => 'Skipped';
+
+  @override
+  String get games_paintBall_completed => 'Completed';
+
+  @override
+  String get games_paintBall_tryAnotherGame => 'Try another game';
+
+  @override
+  String get games_paintBall_recapNote => 'This recap belongs only to this game. Attune does not keep a running score.';
+
+  @override
+  String get games_paintBall_historyLoadFailed => 'Could not load Paint Ball history.';
+
+  @override
+  String get games_paintBall_hideTitle => 'Hide this game?';
+
+  @override
+  String get games_paintBall_hideBody => 'It will disappear only from your history. Your partner keeps their copy.';
+
+  @override
+  String get games_paintBall_cancel => 'Cancel';
+
+  @override
+  String get games_paintBall_hide => 'Hide';
+
+  @override
+  String get games_paintBall_hideFailed => 'Could not hide that game. Try again.';
+
+  @override
+  String get games_paintBall_historyTitle => 'Paint Ball history';
+
+  @override
+  String get games_paintBall_noFinished => 'No finished games yet';
+
+  @override
+  String get games_paintBall_noFinishedBody => 'Completed matches will appear here, one game at a time.';
+
+  @override
+  String get games_paintBall_loadMore => 'Load more';
+
+  @override
+  String get games_paintBall_historyWon => 'You landed the final hit';
+
+  @override
+  String get games_paintBall_historyLost => 'Your partner won';
+
+  @override
+  String games_paintBall_historyLine(String tone, String kind, String outcome, String date) {
+    String _temp0 = intl.Intl.selectLogic(
+      tone,
+      {
+        'connecting': 'Connecting',
+        'romantic': 'Romantic',
+        'other': 'Playful',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      kind,
+      {
+        'dare': 'Dare',
+        'other': 'Truth',
+      },
+    );
+    String _temp2 = intl.Intl.selectLogic(
+      outcome,
+      {
+        'skipped': 'skipped',
+        'other': 'completed',
+      },
+    );
+    return '$_temp0 - $_temp1 $_temp2 - $date';
+  }
+
+  @override
+  String get games_paintBall_gameOptions => 'Game options';
+
+  @override
+  String get games_paintBall_hideFromHistory => 'Hide from my history';
+
+  @override
+  String get games_paintBall_lobbyTagline => 'A quick read on the person you know best';
+
+  @override
+  String get games_paintBall_howItWorks => 'How it works';
+
+  @override
+  String get games_paintBall_howItWorksBody => 'Choose where to hide and where you think your partner hid. A correct read removes one life; every reveal gives you a clue for the next turn.';
+
+  @override
+  String get games_paintBall_featureLives => 'Lives';
+
+  @override
+  String get games_paintBall_featureChoices => 'Choices';
+
+  @override
+  String get games_paintBall_featurePrompt => 'Prompt';
+
+  @override
+  String get games_paintBall_chooseTone => 'Choose your tone';
+
+  @override
+  String get games_paintBall_tonePlayful => 'Playful';
+
+  @override
+  String get games_paintBall_toneConnecting => 'Connecting';
+
+  @override
+  String get games_paintBall_toneRomantic => 'Romantic';
+
+  @override
+  String get games_paintBall_includePartnerPrompts => 'Include shared partner prompts';
+
+  @override
+  String get games_paintBall_includePartnerPromptsHint => 'If none fit this tone, Attune uses its own prompt instead.';
+
+  @override
+  String games_paintBall_invitedAtTone(String tone) {
+    String _temp0 = intl.Intl.selectLogic(
+      tone,
+      {
+        'connecting': 'connecting',
+        'romantic': 'romantic',
+        'other': 'playful',
+      },
+    );
+    return 'Your partner invited you to play at the $_temp0 tone.';
+  }
+
+  @override
+  String get games_paintBall_invitationSent => 'Invitation sent. Your partner can answer whenever they are ready.';
+
+  @override
+  String get games_paintBall_penaltyReady => 'Penalty is ready.';
+
+  @override
+  String get games_paintBall_gameInProgress => 'Game in progress.';
+
+  @override
+  String get games_paintBall_sessionComplete => 'Session complete.';
+
+  @override
+  String get games_paintBall_cancelInvitation => 'Cancel invitation';
+
+  @override
+  String get games_paintBall_startGame => 'Start game';
+
+  @override
+  String get games_paintBall_resumeGame => 'Resume game';
 }

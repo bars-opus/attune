@@ -25,6 +25,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -79,13 +80,14 @@ class _TruthOrDareSessionRouterScreenState
   Future<void> _leaveGame(String partnerName) async {
     if (!mounted) return;
     final container = ProviderScope.containerOf(context, listen: false);
+    final l = AppLocalizations.of(context)!;
     final result = await _leave.run(
       context,
       theme: truthOrDareTheme,
-      title: 'Leave this game?',
-      message:
-          'The game ends for you and '
-          '${GameStrings.partnerLabel(partnerName)}.',
+      title: l.games_truthOrDare_leaveTitle,
+      message: l.games_truthOrDare_leaveBody(
+        GameText.partnerLabel(l, partnerName),
+      ),
       end: () async {
         final end = abandonTruthOrDareSessionProvider(sessionId);
         // Cached for the app run: dropped first, so a leave that failed
@@ -101,7 +103,7 @@ class _TruthOrDareSessionRouterScreenState
         // Nothing here is read again: the game stays as it is on screen.
         if (mounted) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            const SnackBar(content: Text(GameStrings.notThrough)),
+            SnackBar(content: Text(GameText.notThrough(l))),
           );
         }
       case GameLeaveResult.left:
@@ -144,9 +146,9 @@ class _TruthOrDareSessionRouterScreenState
       signedIn: userId != null,
       loading: (_) => const _LoadingScreen(),
       signIn:
-          (_) => const _StatusScreen(
+          (_) => _StatusScreen(
             icon: Icons.lock_outline_rounded,
-            title: GameStrings.signInToContinue,
+            title: GameText.signInToContinue(AppLocalizations.of(context)!),
           ),
       error: (_, retry, busy) => _ErrorScreen(onRetry: retry, busy: busy),
       builder: (_, gate) => _game(gate, userId!),
@@ -161,9 +163,9 @@ class _TruthOrDareSessionRouterScreenState
           userId,
         ).note(finished: session != null && _truthOrDareOver(session));
         if (session == null) {
-          return const _StatusScreen(
+          return _StatusScreen(
             icon: Icons.search_off_rounded,
-            title: 'Session not found.',
+            title: AppLocalizations.of(context)!.games_truthOrDare_sessionNotFound,
           );
         }
 
@@ -287,10 +289,17 @@ class _TruthOrDareSessionRouterScreenState
                 if (session.status == 'abandoned') {
                   return _StatusScreen(
                     icon: Icons.hourglass_disabled_outlined,
-                    title: 'Session expired',
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        )!.games_truthOrDare_sessionExpired,
                     message:
-                        'This session is no longer active. Start a new game whenever you like.',
-                    actionLabel: 'Back to games',
+                        AppLocalizations.of(
+                          context,
+                        )!.games_truthOrDare_sessionExpiredBody,
+                    actionLabel: GameText.backToGames(
+                      AppLocalizations.of(context)!,
+                    ),
                     onAction: () => backToGames(context),
                   );
                 }
@@ -543,12 +552,13 @@ class _TruthOrDareSessionRouterScreenState
     final pick = const TruthOrDareScoringService().mostInterestingPick(rounds);
     final doer = pick['doer'];
     if (doer == null) return pick;
+    final l = AppLocalizations.of(context)!;
     return {
       ...pick,
       'dareBy':
           doer == userId
-              ? 'You'
-              : GameStrings.partnerLabel(partnerName, sentenceStart: true),
+              ? l.games_truthOrDare_you
+              : GameText.partnerLabel(l, partnerName, sentenceStart: true),
     };
   }
 }
@@ -674,11 +684,14 @@ class _InviteSentScreenState extends State<_InviteSentScreen>
   @override
   Widget build(BuildContext context) {
     final partnerName = widget.partnerName;
+    final l = AppLocalizations.of(context)!;
     final quiet = _cancel.quiet;
     return _InviteFrame(
       tone: widget.tone,
-      status: 'Not joined yet',
-      heading: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
+      status: l.games_truthOrDare_notJoinedYet,
+      heading: l.games_truthOrDare_invitationSentTo(
+        GameText.partnerLabel(l, partnerName),
+      ),
       totalRounds: widget.totalRounds,
       actions: Column(
         mainAxisSize: MainAxisSize.min,
@@ -686,7 +699,7 @@ class _InviteSentScreenState extends State<_InviteSentScreen>
         children: [
           GameWriteStatus(working: quiet, failed: _cancel.failed),
           GameSecondaryButton(
-            label: 'Cancel invitation',
+            label: l.games_truthOrDare_cancelInvitation,
             onTap: quiet ? null : () => _cancel.run(widget.onCancel),
           ),
         ],
@@ -738,20 +751,19 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen>
   Widget build(BuildContext context) {
     final tone = widget.tone;
     final isIntimate = tone == 'intimate';
-    final partner = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(
+      l,
       widget.partnerName,
       sentenceStart: true,
     );
     final idle = !_answer.quiet;
     return _InviteFrame(
       tone: tone,
-      status: 'Waiting for you',
-      heading: '$partner invited you to play',
+      status: l.games_truthOrDare_waitingForYou,
+      heading: l.games_truthOrDare_invitedYou(partner),
       totalRounds: widget.totalRounds,
-      note:
-          isIntimate
-              ? 'This tone contains adult content. Do you want to play at this level?'
-              : null,
+      note: isIntimate ? l.games_truthOrDare_intimateNote : null,
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -761,7 +773,10 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen>
             failed: _answer.failed,
           ),
           TruthOrDarePrimaryAction(
-            label: isIntimate ? 'Yes, I’m in' : 'Let’s play!',
+            label:
+                isIntimate
+                    ? l.games_truthOrDare_yesImIn
+                    : l.games_truthOrDare_letsPlay,
             icon: Icons.play_arrow_rounded,
             // After an answer went through, whichever it was, the primary
             // shows the game is on its way.
@@ -774,7 +789,9 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen>
           const SizedBox(height: 12),
           GameSecondaryButton(
             label:
-                isIntimate ? 'Decline — play at Spicy instead' : 'Maybe later',
+                isIntimate
+                    ? l.games_truthOrDare_declineSpicy
+                    : l.games_truthOrDare_maybeLater,
             onTap:
                 idle
                     ? () => _run(_InvitationAction.decline, widget.onDecline)
@@ -810,6 +827,7 @@ class _InviteFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final intimate = tone == 'intimate';
+    final l = AppLocalizations.of(context)!;
     return TruthOrDareToneScope(
       tone: tone,
       child: Builder(
@@ -824,12 +842,17 @@ class _InviteFrame extends StatelessWidget {
                       intimate
                           ? Icons.nights_stay_rounded
                           : Icons.local_fire_department_rounded,
-                  label: '${truthOrDareToneLabel(tone)} tone',
+                  label: l.games_truthOrDare_toneFact(
+                    truthOrDareToneLabel(l, tone),
+                  ),
                 ),
-                (icon: Icons.schedule_rounded, label: '~15 minutes'),
+                (
+                  icon: Icons.schedule_rounded,
+                  label: l.games_truthOrDare_minutesFact,
+                ),
                 (
                   icon: Icons.layers_rounded,
-                  label: totalRounds == 1 ? '1 round' : '$totalRounds rounds',
+                  label: l.games_truthOrDare_roundsFact(totalRounds),
                 ),
               ],
               note: note,
@@ -877,16 +900,17 @@ class _ErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return TruthOrDareScaffold(
       bottom: TruthOrDarePrimaryAction(
-        label: GameStrings.tryAgain,
+        label: GameText.tryAgain(l),
         icon: Icons.refresh_rounded,
         busy: busy,
         onPressed: onRetry,
       ),
-      child: const GameMessage(
+      child: GameMessage(
         icon: Icons.cloud_off_rounded,
-        title: GameStrings.somethingWentWrong,
+        title: GameText.somethingWentWrong(l),
       ),
     );
   }
@@ -958,7 +982,9 @@ class _DareConfirmedMomentState extends State<_DareConfirmedMoment> {
 
   @override
   Widget build(BuildContext context) {
-    final partner = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(
+      l,
       widget.partnerName,
       sentenceStart: true,
     );
@@ -975,8 +1001,8 @@ class _DareConfirmedMomentState extends State<_DareConfirmedMoment> {
         child: GameMessage(
           key: const Key('tod-dare-confirmed'),
           icon: Icons.check_circle_rounded,
-          title: '$partner confirmed your dare',
-          message: 'On to the next round.',
+          title: l.games_truthOrDare_confirmedDare(partner),
+          message: l.games_truthOrDare_nextRoundNote,
         ),
       ),
     );

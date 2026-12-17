@@ -72,6 +72,7 @@ class _PaintBallKnockoutScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final state = ref.watch(paintBallSessionProvider);
     final session = state.session;
 
@@ -89,11 +90,15 @@ class _PaintBallKnockoutScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isResolved ? 'Paint Ball' : 'Truth or Dare'),
+        title: Text(
+          isResolved
+              ? l.games_platform_name_paintBall
+              : l.games_platform_name_truthOrDare,
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          tooltip: 'Close',
+          tooltip: l.games_platform_close,
           icon: const Icon(Icons.close_rounded),
           onPressed:
               () => Navigator.of(context).pop(PaintBallExitAction.backToChat),
@@ -127,7 +132,7 @@ class _PaintBallKnockoutScreenState
                       session: session,
                       isLoser: isLoser,
                       isSubmitting: state.isSubmitting,
-                      errorMessage: state.errorMessage,
+                      errorMessage: paintBallErrorText(l, state),
                     ),
           ),
         ),
@@ -145,12 +150,13 @@ class _KnockoutMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final color = loser ? PaintBallPalette.theirs : PaintBallPalette.mine;
+    final l = AppLocalizations.of(context)!;
 
     return Semantics(
       label:
           loser
-              ? 'You have no lives remaining'
-              : 'Your partner has no lives remaining',
+              ? l.games_paintBall_noLivesYou
+              : l.games_paintBall_noLivesPartner,
       child: ExcludeSemantics(
         child: Column(
           children: [
@@ -174,7 +180,10 @@ class _KnockoutMark extends StatelessWidget {
             ),
             Gap(Spacing.sm.h),
             Text(
-              loser ? 'KNOCKED OUT' : 'FINAL HIT',
+              (loser
+                      ? l.games_paintBall_knockedOut
+                      : l.games_paintBall_finalHit)
+                  .toUpperCase(),
               style: textTheme.headlineSmall?.copyWith(
                 color: color,
                 fontWeight: FontWeight.w800,
@@ -205,7 +214,10 @@ class _PenaltyView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final penaltyType = session.penaltyType == 'dare' ? 'Dare' : 'Truth';
+    final l = AppLocalizations.of(context)!;
+    final isTruth = session.penaltyType != 'dare';
+    final penaltyType =
+        isTruth ? l.games_paintBall_penaltyTruth : l.games_paintBall_penaltyDare;
     final prompt = session.penaltyPromptSnapshot?.trim() ?? '';
 
     return ListView(
@@ -219,13 +231,13 @@ class _PenaltyView extends ConsumerWidget {
         const _KnockoutMark(loser: true),
         Gap(Spacing.xl.h),
         Text(
-          'One last moment',
+          l.games_paintBall_oneLastMoment,
           textAlign: TextAlign.center,
           style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         Gap(Spacing.xs.h),
         Text(
-          'Complete it if it feels fun, or skip it freely.',
+          l.games_paintBall_completeOrSkip,
           textAlign: TextAlign.center,
           style: textTheme.bodyMedium?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.62),
@@ -248,7 +260,7 @@ class _PenaltyView extends ConsumerWidget {
                 penaltyType.toUpperCase(),
                 style: textTheme.labelLarge?.copyWith(
                   color:
-                      penaltyType == 'Truth'
+                      isTruth
                           ? PaintBallPalette.mine
                           : PaintBallPalette.theirs,
                   fontWeight: FontWeight.w800,
@@ -258,7 +270,7 @@ class _PenaltyView extends ConsumerWidget {
               Gap(Spacing.md.h),
               Text(
                 prompt.isEmpty
-                    ? 'This prompt could not be loaded. You can skip and finish the game.'
+                    ? l.games_paintBall_promptMissing
                     : prompt,
                 textAlign: TextAlign.center,
                 style: textTheme.titleMedium?.copyWith(height: 1.35),
@@ -272,7 +284,7 @@ class _PenaltyView extends ConsumerWidget {
             const Center(child: CircularProgressIndicator())
           else ...[
             AppButton(
-              label: 'Complete',
+              label: l.games_paintBall_complete,
               onPressed:
                   prompt.isEmpty
                       ? null
@@ -285,7 +297,7 @@ class _PenaltyView extends ConsumerWidget {
             ),
             Gap(Spacing.sm.h),
             AppButton(
-              label: 'Skip this one',
+              label: l.games_paintBall_skipThisOne,
               onPressed:
                   () => ref
                       .read(paintBallSessionProvider.notifier)
@@ -306,7 +318,7 @@ class _PenaltyView extends ConsumerWidget {
         ],
         Gap(Spacing.xl.h),
         Text(
-          'Skipping changes nothing between you and is never recorded as something owed.',
+          l.games_paintBall_skipNote,
           textAlign: TextAlign.center,
           style: textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.48),
@@ -326,6 +338,7 @@ class _WinnerWaitingView extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     final type = session.penaltyType == 'dare' ? 'dare' : 'truth';
 
     return Padding(
@@ -336,12 +349,12 @@ class _WinnerWaitingView extends StatelessWidget {
           const _KnockoutMark(loser: false),
           Gap(Spacing.xl.h),
           Text(
-            'You read them right.',
+            l.games_paintBall_youReadRight,
             style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           Gap(Spacing.sm.h),
           Text(
-            'Your partner has a $type prompt they can complete or skip. Both choices are completely fine.',
+            l.games_paintBall_partnerHasPrompt(type),
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.64),
@@ -351,14 +364,14 @@ class _WinnerWaitingView extends StatelessWidget {
           const BreathingDots(size: 7),
           Gap(Spacing.sm.h),
           Text(
-            'Waiting for them to wrap up',
+            l.games_paintBall_waitingWrapUp,
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.52),
             ),
           ),
           const Spacer(),
           AppButton(
-            label: 'Back to chat',
+            label: l.games_platform_backToChat,
             onPressed:
                 () => Navigator.of(context).pop(PaintBallExitAction.backToChat),
             variant: ButtonVariant.outline,
@@ -382,6 +395,7 @@ class _PaintBallEndView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     final iWon = session.winnerUserId == currentUserId;
     final myHits = _hitsFor(currentUserId);
     final partnerId =
@@ -404,15 +418,15 @@ class _PaintBallEndView extends ConsumerWidget {
         ),
         Gap(Spacing.md.h),
         Text(
-          'Nice read.',
+          l.games_paintBall_niceRead,
           textAlign: TextAlign.center,
           style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
         ),
         Gap(Spacing.xs.h),
         Text(
           iWon
-              ? 'You landed the final hit.'
-              : 'Your partner landed the final hit.',
+              ? l.games_paintBall_finalHitYou
+              : l.games_paintBall_finalHitPartner,
           textAlign: TextAlign.center,
           style: textTheme.bodyMedium?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.62),
@@ -430,23 +444,29 @@ class _PaintBallEndView extends ConsumerWidget {
           ),
           child: Column(
             children: [
-              _RecapRow(label: 'Your hits', value: '$myHits'),
+              _RecapRow(label: l.games_paintBall_yourHits, value: '$myHits'),
               Gap(Spacing.md.h),
               _RecapRow(
-                label: '${partnerNameOr(ref)}\'s hits',
+                label: l.games_paintBall_partnerHits(partnerNameOr(ref)),
                 value: '$partnerHits',
               ),
               Gap(Spacing.md.h),
               _RecapRow(
-                label: session.penaltyType == 'dare' ? 'Dare' : 'Truth',
-                value: skipped ? 'Skipped' : 'Completed',
+                label:
+                    session.penaltyType == 'dare'
+                        ? l.games_paintBall_penaltyDare
+                        : l.games_paintBall_penaltyTruth,
+                value:
+                    skipped
+                        ? l.games_paintBall_skipped
+                        : l.games_paintBall_completed,
               ),
             ],
           ),
         ),
         Gap(Spacing.xl.h),
         AppButton(
-          label: 'Play again',
+          label: l.games_platform_playAgain,
           onPressed: () {
             Navigator.of(context).pop(PaintBallExitAction.playAgain);
           },
@@ -456,7 +476,7 @@ class _PaintBallEndView extends ConsumerWidget {
         ),
         Gap(Spacing.sm.h),
         AppButton(
-          label: 'Try another game',
+          label: l.games_paintBall_tryAnotherGame,
           onPressed: () {
             ref.read(paintBallSessionProvider.notifier).reset();
             Navigator.of(context).pop(PaintBallExitAction.openGames);
@@ -468,7 +488,7 @@ class _PaintBallEndView extends ConsumerWidget {
         ),
         Gap(Spacing.md.h),
         Text(
-          'This recap belongs only to this game. Attune does not keep a running score.',
+          l.games_paintBall_recapNote,
           textAlign: TextAlign.center,
           style: textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.46),

@@ -12,6 +12,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_o
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -245,18 +246,20 @@ class _TruthOrDareRoundResultScreenState
 
   /// Next round, or See how it went on the last; a failure said above it.
   Widget _next({required bool isLast}) {
+    final l = AppLocalizations.of(context)!;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (_advancing.failed) ...[
-          const GameFailureLine(
-            text: 'That did not go through. Try again.',
-          ),
+          GameFailureLine(text: GameText.notThrough(l)),
           const SizedBox(height: 10),
         ],
         TruthOrDarePrimaryAction(
-          label: isLast ? 'See how it went' : 'Next round',
+          label:
+              isLast
+                  ? l.games_truthOrDare_seeHowItWent
+                  : l.games_truthOrDare_nextRound,
           icon: Icons.arrow_forward_rounded,
           busy: _advancing.quiet,
           onPressed: _advance,
@@ -346,8 +349,15 @@ class _TruthOrDareRoundResultScreenState
   /// Whoever answered, and what they said or did. Its ink comes up a beat
   /// after the paper.
   TruthOrDarePaperSaid _said() {
-    final who = widget.byYou ? 'You' : widget.partnerName;
-    final name = GameStrings.partnerLabel(who, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final name =
+        widget.byYou
+            ? l.games_truthOrDare_you
+            : GameText.partnerLabel(
+              l,
+              widget.partnerName,
+              sentenceStart: true,
+            );
     final answer = _answer;
     final hasAnswer = answer != null;
     final didDare = _didDare;
@@ -356,11 +366,12 @@ class _TruthOrDareRoundResultScreenState
       who: name,
       text:
           didDare
-              ? '$name did it.'
+              ? l.games_truthOrDare_didIt(name)
               : hasAnswer
               ? answer
-              : '$name kept this one to '
-                  '${widget.byYou ? 'yourself' : 'themselves'}.',
+              : widget.byYou
+              ? l.games_truthOrDare_keptYours
+              : l.games_truthOrDare_keptTheirs(name),
       aside: !hasAnswer && !didDare,
       reveal: _reveal,
       written: _writing && !_write.isCompleted ? _write : null,
@@ -378,14 +389,15 @@ class _Reading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, partnerName, sentenceStart: true);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         const TruthOrDareWaitingMark(color: GameTheme.onGround),
         const SizedBox(height: 12),
         Text(
-          '$partner is reading it.',
+          l.games_truthOrDare_isReading(partner),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: GameTheme.onGround,

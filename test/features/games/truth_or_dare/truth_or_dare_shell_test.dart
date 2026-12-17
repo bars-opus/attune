@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/game_test_support.dart';
+import '../support/en.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
@@ -422,9 +423,9 @@ void main() {
       if (name == 'past_games' || name == 'prompt_list') {
         for (final tone in truthOrDareTones) {
           expect(
-            all.where((piece) => piece.text.endsWith(tone.label)),
+            all.where((piece) => piece.text.endsWith(tone.label(en))),
             isNotEmpty,
-            reason: '${tone.label} chip',
+            reason: '${tone.label(en)} chip',
           );
         }
       }
@@ -744,7 +745,7 @@ void main() {
       final labels = [
         '🗣 Truth',
         '🎯 Dare',
-        for (final tone in truthOrDareTones) '${tone.emoji} ${tone.label}',
+        for (final tone in truthOrDareTones) '${tone.emoji} ${tone.label(en)}',
       ];
       expect(labels, isNotEmpty);
       for (final label in labels) {

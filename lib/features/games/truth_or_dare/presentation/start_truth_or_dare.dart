@@ -1,6 +1,7 @@
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
@@ -21,6 +22,7 @@ Future<String?> startTruthOrDare(
   required String tone,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l = AppLocalizations.of(context)!;
   final String? relationshipId;
   try {
     relationshipId = await ref.read(currentRelationshipIdProvider.future);
@@ -30,9 +32,7 @@ Future<String?> startTruthOrDare(
     ref.invalidate(currentRelationshipIdProvider);
     if (context.mounted) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not start Truth or Dare right now.'),
-        ),
+        SnackBar(content: Text(l.games_truthOrDare_couldNotStart)),
       );
     }
     return null;
@@ -41,9 +41,7 @@ Future<String?> startTruthOrDare(
   if (relationshipId == null) {
     if (!context.mounted) return null;
     messenger.showSnackBar(
-      const SnackBar(
-        content: Text('Games unlock only for an active relationship.'),
-      ),
+      SnackBar(content: Text(l.games_truthOrDare_needsRelationship)),
     );
     return null;
   }
@@ -65,18 +63,16 @@ Future<String?> startTruthOrDare(
           (dialogContext) => Theme(
             data: gameMaterialTheme(dialogContext, truthOrDareTheme),
             child: AlertDialog(
-              title: const Text('Intimate tone'),
-              content: const Text(
-                'This tone contains adult content intended for committed couples. Your partner will need to confirm before the game starts.',
-              ),
+              title: Text(l.games_truthOrDare_intimateDialogTitle),
+              content: Text(l.games_truthOrDare_intimateDialogBody),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Cancel'),
+                  child: Text(l.games_truthOrDare_cancel),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Yes, set Intimate'),
+                  child: Text(l.games_truthOrDare_yesSetIntimate),
                 ),
               ],
             ),
@@ -103,9 +99,7 @@ Future<String?> startTruthOrDare(
     }
     if (context.mounted) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not start Truth or Dare right now.'),
-        ),
+        SnackBar(content: Text(l.games_truthOrDare_couldNotStart)),
       );
     }
     return null;

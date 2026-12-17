@@ -7,6 +7,7 @@ import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_cha
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
@@ -39,18 +40,18 @@ class ThirtySixInvitationNotSent implements Exception {
 /// retry); 'The invitation could not be sent. Try again.' only for
 /// [ThirtySixInvitationNotSent]; otherwise -- a read of where the couple
 /// stands or of the relationship that failed, a journey not made -- nothing
-/// was sent: GameStrings.notThrough.
-String thirtySixStartFailureText(Object error) {
+/// was sent: GameText.notThrough.
+String thirtySixStartFailureText(AppLocalizations l, Object error) {
   if (error is ThirtySixNeedsRelationship) {
-    return 'Games unlock only for an active relationship.';
+    return l.games_thirtySix_startNeedsRelationship;
   }
   if (error is ThirtySixNoChapterLeft) {
-    return 'This journey has no chapter left to start.';
+    return l.games_thirtySix_startNoChapterLeft;
   }
   if (error is ThirtySixInvitationNotSent) {
-    return 'The invitation could not be sent. Try again.';
+    return l.games_thirtySix_startInvitationNotSent;
   }
-  return GameStrings.notThrough;
+  return GameText.notThrough(l);
 }
 
 /// Starts a journey and invites the partner to Chapter 1. Returns the
@@ -115,15 +116,16 @@ Future<String> startThirtySixJourney(
   // whose own read failed cannot have known, and this read does.
   if (confirmNewJourney || standing.lastJourney?.isCompleted == true) {
     if (!context.mounted) throw const GameWriteDeclined();
-    final partner = GameStrings.partnerLabel(partnerName);
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, partnerName);
     final yes = await _ask(
       context,
-      title: 'Start a new journey?',
-      message:
-          'You and $partner begin again at Chapter 1. '
-          '${GameStrings.partnerLabel(partnerName, sentenceStart: true)} '
-          'gets an invitation.',
-      yes: 'Start',
+      title: l.games_thirtySix_startNewJourneyTitle,
+      message: l.games_thirtySix_startNewJourneyBody(
+        partner,
+        GameText.partnerLabel(l, partnerName, sentenceStart: true),
+      ),
+      yes: l.games_thirtySix_startYes,
     );
     if (!yes) throw const GameWriteDeclined();
   }
@@ -189,15 +191,18 @@ Future<String> _invite(
   required String journeyId,
   required int chapter,
 }) async {
+  final l = AppLocalizations.of(context)!;
   final yes = await _ask(
     context,
-    title:
-        'Invite ${GameStrings.partnerLabel(partnerName)} to Chapter '
-        '$chapter?',
-    message:
-        '${thirtySixChapterTitle(chapter)}. $thirtySixQuestionsPerChapter '
-        'questions, about 20 minutes.',
-    yes: 'Send invitation',
+    title: l.games_thirtySix_inviteTitle(
+      GameText.partnerLabel(l, partnerName),
+      chapter,
+    ),
+    message: l.games_thirtySix_inviteBody(
+      thirtySixChapterTitle(l, chapter),
+      thirtySixQuestionsPerChapter,
+    ),
+    yes: l.games_thirtySix_sendInvitation,
   );
   if (!yes) throw const GameWriteDeclined();
   return _send(container, journeyId: journeyId, chapter: chapter);
@@ -238,6 +243,7 @@ Future<bool> _ask(
   required String yes,
 }) async {
   if (!context.mounted) return false;
+  final notNow = AppLocalizations.of(context)!.games_thirtySix_notNow;
   final answer = await showDialog<bool>(
     context: context,
     builder:
@@ -250,7 +256,7 @@ Future<bool> _ask(
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, false),
-                child: const Text('Not now'),
+                child: Text(notNow),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, true),

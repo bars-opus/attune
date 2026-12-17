@@ -16,6 +16,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_o
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_envelope_scene.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -281,8 +282,10 @@ class _TruthOrDarePlayerTurnScreenState
       }
     });
     final kind = round?.kind ?? (_pickFailed ? null : _picked);
-    final partner = GameStrings.partnerLabel(widget.partnerName);
-    final partnerFirst = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, widget.partnerName);
+    final partnerFirst = GameText.partnerLabel(
+      l,
       widget.partnerName,
       sentenceStart: true,
     );
@@ -298,11 +301,12 @@ class _TruthOrDarePlayerTurnScreenState
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const GameFailureLine(
-                    text: 'Your envelope could not be opened.',
-                  ),
+                  GameFailureLine(text: l.games_truthOrDare_envelopeNotOpened),
                   const SizedBox(height: 10),
-                  GameSecondaryButton(label: 'Try again', onTap: _tryAgain),
+                  GameSecondaryButton(
+                    label: GameText.tryAgain(l),
+                    onTap: _tryAgain,
+                  ),
                 ],
               )
               : null;
@@ -314,14 +318,12 @@ class _TruthOrDarePlayerTurnScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_send.failed) ...[
-            const GameFailureLine(
-              text: 'Your answer could not be sent. Try again.',
-            ),
+            GameFailureLine(text: l.games_truthOrDare_answerNotSent),
             const SizedBox(height: 10),
           ],
           TruthOrDarePrimaryAction(
             key: _sendButton,
-            label: 'Send it',
+            label: l.games_truthOrDare_sendIt,
             icon: Icons.send_rounded,
             busy: quiet,
             onPressed:
@@ -334,14 +336,14 @@ class _TruthOrDarePlayerTurnScreenState
         const SizedBox(height: 16),
         _Line(
           icon: Icons.lock_outline_rounded,
-          text: '$partnerFirst sees this once you send it.',
+          text: l.games_truthOrDare_seesOnceSent(partnerFirst),
         ),
       ];
     } else if (round.dareDoneAt != null) {
       bottom = null;
       below = [
         const SizedBox(height: 24),
-        _Waiting(text: 'Waiting for $partner to confirm'),
+        _Waiting(text: l.games_truthOrDare_waitingConfirm(partner)),
       ];
     } else {
       bottom = Column(
@@ -349,12 +351,12 @@ class _TruthOrDarePlayerTurnScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_done.failed) ...[
-            const GameFailureLine(text: 'Done could not be sent. Try again.'),
+            GameFailureLine(text: l.games_truthOrDare_doneNotSent),
             const SizedBox(height: 10),
           ],
           TruthOrDarePrimaryAction(
             key: _doneButton,
-            label: 'Done',
+            label: l.games_truthOrDare_done,
             icon: Icons.check_rounded,
             kind: 'dare',
             busy: _done.quiet,
@@ -371,8 +373,8 @@ class _TruthOrDarePlayerTurnScreenState
                   : Icons.visibility_outlined,
           text:
               round.dareNotYetAt != null
-                  ? "$partnerFirst hasn't confirmed it yet"
-                  : '$partnerFirst confirms it once you tap Done.',
+                  ? l.games_truthOrDare_notConfirmedYet(partnerFirst)
+                  : l.games_truthOrDare_confirmsOnDone(partnerFirst),
         ),
       ];
     }
@@ -394,7 +396,10 @@ class _TruthOrDarePlayerTurnScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TruthOrDareTurnLine(text: 'Choose an envelope', shown: kind == null),
+          TruthOrDareTurnLine(
+            text: l.games_truthOrDare_chooseEnvelope,
+            shown: kind == null,
+          ),
           Visibility(
             key: const Key('tod-turn-paper'),
             visible: !_thrownOut,
@@ -423,7 +428,7 @@ class _TruthOrDarePlayerTurnScreenState
                                     ? TruthOrDarePaperAnswer(
                                       controller: _answer,
                                       readOnly: _send.quiet,
-                                      hint: 'Say it how you would say it out loud...',
+                                      hint: l.games_truthOrDare_answerHint,
                                       maxLength: 1000,
                                       onChanged: (_) => setState(() {}),
                                     )

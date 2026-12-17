@@ -18,6 +18,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_o
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_paper.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_sent.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,13 +92,18 @@ class _TruthOrDareWatcherTurnScreenState
     // a screen reader is told in words.
     final kind = widget.round?.kind;
     if (old.round == null && kind != null) {
-      final who = GameStrings.partnerLabel(
+      final l = AppLocalizations.of(context)!;
+      final who = GameText.partnerLabel(
+        l,
         widget.partnerName,
         sentenceStart: true,
       );
-      final what = kind == TruthOrDareKind.truth ? 'Truth' : 'Dare';
+      final what = kind == TruthOrDareKind.truth ? 'truth' : 'dare';
       unawaited(
-        SemanticsService.announce('$who chose $what', Directionality.of(context)),
+        SemanticsService.announce(
+          l.games_truthOrDare_announceChose(who, what),
+          Directionality.of(context),
+        ),
       );
     }
   }
@@ -153,19 +159,17 @@ class _TruthOrDareWatcherTurnScreenState
     showDialog<void>(
       context: context,
       // In the game's dark theme: this context is above the backdrop.
-      builder:
-          (dialogContext) => truthOrDareDarkTheme(
+      builder: (dialogContext) {
+        final dialogL = AppLocalizations.of(dialogContext)!;
+        return truthOrDareDarkTheme(
             dialogContext,
             child: AlertDialog(
-              title: const Text('Leave for now?'),
-              content: const Text(
-                'Your progress is saved. The game stays in your chat, and you '
-                'can pick it up from there.',
-              ),
+              title: Text(dialogL.games_truthOrDare_leaveForNowTitle),
+              content: Text(dialogL.games_truthOrDare_leaveForNowBody),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Stay'),
+                  child: Text(GameText.stay(dialogL)),
                 ),
                 TextButton(
                   onPressed: () {
@@ -173,19 +177,22 @@ class _TruthOrDareWatcherTurnScreenState
                     final from = mounted ? context : routeContext;
                     if (from != null) leaveGameScreen(from);
                   },
-                  child: const Text('Leave'),
+                  child: Text(dialogL.games_truthOrDare_leave),
                 ),
               ],
             ),
-          ),
+          );
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final round = widget.round;
-    final partner = GameStrings.partnerLabel(widget.partnerName);
-    final partnerFirst = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(l, widget.partnerName);
+    final partnerFirst = GameText.partnerLabel(
+      l,
       widget.partnerName,
       sentenceStart: true,
     );
@@ -196,7 +203,7 @@ class _TruthOrDareWatcherTurnScreenState
     if (round == null) {
       waitingFor = null;
     } else if (round.kind == TruthOrDareKind.truth) {
-      waitingFor = "Waiting for $partner's answer";
+      waitingFor = l.games_truthOrDare_waitingAnswer(partner);
     } else if (round.dareAwaitingConfirm) {
       final quiet = _confirm.quiet;
       bottom = Column(
@@ -206,7 +213,7 @@ class _TruthOrDareWatcherTurnScreenState
           // The question, large, just above the answers (owner
           // 2026-12-14).
           Text(
-            '$partnerFirst says the dare is done. Did they do it?',
+            l.games_truthOrDare_saysDareDone(partnerFirst),
             textAlign: TextAlign.center,
             style: textTheme.headlineSmall?.copyWith(
               color: GameTheme.onGround,
@@ -218,27 +225,25 @@ class _TruthOrDareWatcherTurnScreenState
           ),
           const SizedBox(height: 16),
           if (_confirm.failed) ...[
-            const GameFailureLine(
-              text: 'Your answer could not be sent. Try again.',
-            ),
+            GameFailureLine(text: l.games_truthOrDare_answerNotSent),
             const SizedBox(height: 10),
           ],
           GamePrimaryButton(
             key: _yesButton,
-            label: 'Yes, they did it',
+            label: l.games_truthOrDare_yesTheyDidIt,
             icon: Icons.check_rounded,
             busy: quiet,
             onTap: quiet ? null : () => _answer(true),
           ),
           const SizedBox(height: 10),
           GameSecondaryButton(
-            label: 'Not yet',
+            label: l.games_truthOrDare_notYet,
             onTap: quiet ? null : () => _answer(false),
           ),
         ],
       );
     } else if (round.dareConfirmedAt == null) {
-      waitingFor = 'Waiting for $partner to do the dare';
+      waitingFor = l.games_truthOrDare_waitingDoDare(partner);
     }
     // Confirmed, the game a moment from the next round: nothing to ask or
     // wait for (owner 2026-12-14).
@@ -263,7 +268,7 @@ class _TruthOrDareWatcherTurnScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TruthOrDareTurnLine(
-            text: '$partnerFirst is choosing…',
+            text: l.games_truthOrDare_isChoosing(partnerFirst),
             shown: round == null,
           ),
           Visibility(
@@ -309,7 +314,7 @@ class _TruthOrDareWatcherTurnScreenState
               child: Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(
-                  "It's $partner's turn to choose",
+                  l.games_truthOrDare_theirTurnToChoose(partner),
                   textAlign: TextAlign.center,
                   style: textTheme.bodyMedium?.copyWith(
                     color: GameTheme.onGround,

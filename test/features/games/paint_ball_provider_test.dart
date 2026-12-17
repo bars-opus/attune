@@ -286,13 +286,10 @@ void main() {
     await notifier.takeTurn();
 
     expect(
-      container.read(paintBallSessionProvider).errorMessage,
-      'Could not send that turn. Please try again.',
+      container.read(paintBallSessionProvider).errorKind,
+      PaintBallErrorKind.couldNotSendTurn,
     );
-    expect(
-      container.read(paintBallSessionProvider).errorMessage,
-      isNot(contains('postgres')),
-    );
+    expect(container.read(paintBallSessionProvider).errorMessage, isNull);
   });
 
   test(

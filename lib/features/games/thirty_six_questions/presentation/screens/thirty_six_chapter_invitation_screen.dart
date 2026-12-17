@@ -11,6 +11,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/provider
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -110,7 +111,9 @@ class _ThirtySixChapterInvitationScreenState
   Future<void> _cancel() async {
     final container = ProviderScope.containerOf(context, listen: false);
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final partner = GameStrings.partnerLabel(
+    final l = AppLocalizations.of(context)!;
+    final partner = GameText.partnerLabel(
+      l,
       ref.read(partnerNameProvider).valueOrNull,
       sentenceStart: true,
     );
@@ -139,9 +142,7 @@ class _ThirtySixChapterInvitationScreenState
       // (never a return as if the invitation had been cancelled).
       messenger?.showSnackBar(
         SnackBar(
-          content: Text(
-            '$partner had already joined. The chapter has started.',
-          ),
+          content: Text(l.games_thirtySix_alreadyJoined(partner)),
         ),
       );
       refreshThirtySixChapter(container, sessionId);
@@ -193,16 +194,19 @@ class _ThirtySixChapterInvitationScreenState
   }
 
   Widget _invited(String? partnerName) {
+    final l = AppLocalizations.of(context)!;
     final quiet = _write.quiet;
-    final description = thirtySixChapterDescription(widget.chapter);
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final description = thirtySixChapterDescription(l, widget.chapter);
+    final partner = GameText.partnerLabel(l, partnerName, sentenceStart: true);
     return GameInviteScreen(
       definition: thirtySixGame,
-      status: 'Waiting for you',
-      heading:
-          '$partner invited you to ${thirtySixChapterTitle(widget.chapter)}',
+      status: l.games_thirtySix_waitingForYou,
+      heading: l.games_thirtySix_invitedYouTo(
+        partner,
+        thirtySixChapterTitle(l, widget.chapter),
+      ),
       message: description.isEmpty ? null : description,
-      facts: _chapterFacts,
+      facts: _chapterFacts(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -213,14 +217,14 @@ class _ThirtySixChapterInvitationScreenState
             failed: _write.failed || _joinFailedBefore,
           ),
           GamePrimaryButton(
-            label: GameStrings.join,
+            label: GameText.join(l),
             // In, and the chapter being read again: the game is on its way.
             busy: _write.busy == _Write.join || _write.written,
             onTap: quiet ? null : _join,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: 'Not now',
+            label: l.games_thirtySix_notNow,
             onTap: quiet ? null : () => leaveGameScreen(context),
           ),
         ],
@@ -229,15 +233,18 @@ class _ThirtySixChapterInvitationScreenState
   }
 
   Widget _sent(String? partnerName) {
+    final l = AppLocalizations.of(context)!;
     final quiet = _write.quiet;
     return GameInviteScreen(
       definition: thirtySixGame,
-      status: 'Invitation sent',
-      heading: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
-      message:
-          '${thirtySixChapterTitle(widget.chapter)}. This invitation '
-          'expires in 48 hours. You can start answering now.',
-      facts: _chapterFacts,
+      status: l.games_thirtySix_invitationSent,
+      heading: l.games_thirtySix_invitationSentTo(
+        GameText.partnerLabel(l, partnerName),
+      ),
+      message: l.games_thirtySix_invitationSentBody(
+        thirtySixChapterTitle(l, widget.chapter),
+      ),
+      facts: _chapterFacts(l),
       actions: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -245,12 +252,12 @@ class _ThirtySixChapterInvitationScreenState
           // Cancel invitation is the quieter button: the ring is here.
           GameWriteStatus(working: quiet, failed: _write.failed),
           GamePrimaryButton(
-            label: 'Start answering',
+            label: l.games_thirtySix_startAnswering,
             onTap: quiet ? null : _startAnswering,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
-            label: 'Cancel invitation',
+            label: l.games_thirtySix_cancelInvitation,
             onTap: quiet ? null : _cancel,
           ),
         ],
@@ -259,11 +266,11 @@ class _ThirtySixChapterInvitationScreenState
   }
 
   /// A chapter's length, as chips: how many questions, how long.
-  static const List<GameInviteFact> _chapterFacts = [
+  static List<GameInviteFact> _chapterFacts(AppLocalizations l) => [
     (
       icon: Icons.forum_outlined,
-      label: '$thirtySixQuestionsPerChapter questions',
+      label: l.games_thirtySix_factQuestions(thirtySixQuestionsPerChapter),
     ),
-    (icon: Icons.schedule_rounded, label: 'About 20 minutes'),
+    (icon: Icons.schedule_rounded, label: l.games_thirtySix_factMinutes),
   ];
 }
