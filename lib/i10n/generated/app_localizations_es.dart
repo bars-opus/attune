@@ -6753,4 +6753,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get app_couplesJournalOpen => 'Open our journal';
+
+  @override
+  String get core_tagsTitle => 'Tags';
 }

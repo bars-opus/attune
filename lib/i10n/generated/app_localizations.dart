@@ -12408,6 +12408,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open our journal'**
   String get app_couplesJournalOpen;
+
+  /// Title of the row in the tag picker that shows how many tags are chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get core_tagsTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
