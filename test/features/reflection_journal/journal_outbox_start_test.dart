@@ -62,7 +62,7 @@ class _CountingSignOut extends AuthOperations {
   Future<void> signOut() async => calls++;
 }
 
-Widget _app(Widget home) => ScreenUtilInit(designSize: const Size(390, 844), builder: (_, __) => MaterialApp(home: home));
+Widget _app(Widget home) => ScreenUtilInit(designSize: const Size(390, 844), builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home));
 
 void main() {
   for (final on in [true, false]) {

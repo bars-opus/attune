@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/conflict_style_quiz_screen.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:convert';
 import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
@@ -96,15 +97,15 @@ class _ConflictStyleQuizScreenState
       barrierDismissible: false,
       builder:
           (context) => AlertDialog(
-            title: const Text('Continue where you left off?'),
-            content: const Text('You have a conflict style quiz in progress.'),
+            title: Text(AppLocalizations.of(context)!.quiz_resumeTitle),
+            content: Text(AppLocalizations.of(context)!.quiz_resumeConflict),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                   _startFresh();
                 },
-                child: const Text('Start over'),
+                child: Text(AppLocalizations.of(context)!.quiz_startOver),
               ),
               TextButton(
                 onPressed: () {
@@ -114,7 +115,7 @@ class _ConflictStyleQuizScreenState
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.primary,
                 ),
-                child: const Text('Continue'),
+                child: Text(AppLocalizations.of(context)!.commonContinue),
               ),
             ],
           ),
@@ -202,9 +203,9 @@ class _ConflictStyleQuizScreenState
     final exit = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Exit quiz?',
-      message: 'Your progress will be saved. You can continue later.',
-      confirmText: 'Exit',
+      title: AppLocalizations.of(context)!.quiz_exitTitle,
+      message: AppLocalizations.of(context)!.quiz_exitBody,
+      confirmText: AppLocalizations.of(context)!.quiz_exitConfirm,
     );
     if (!exit || !mounted) return;
     _saveProgress();
@@ -215,8 +216,8 @@ class _ConflictStyleQuizScreenState
     const totalQuestions = 18;
     if (_answers.length != totalQuestions) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please answer all questions before submitting.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.quiz_answerAll),
         ),
       );
       return;
@@ -227,8 +228,8 @@ class _ConflictStyleQuizScreenState
       final value = _answers[i];
       if (value == null || value < 1 || value > 7) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Invalid answer detected. Please retry.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quiz_invalidAnswer),
           ),
         );
         return;
@@ -276,7 +277,7 @@ class _ConflictStyleQuizScreenState
       itemBuilder: (context, index) {
         final questions = _screens[index];
         return QuestionScreen(
-          title: 'Conflict style',
+          title: AppLocalizations.of(context)!.quiz_conflictStyleTitle,
           screenIndex: index,
           totalScreens: _screens.length,
           totalQuestionCount: ConflictStyleQuestions.getAllQuestions().length,

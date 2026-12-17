@@ -19,29 +19,41 @@ import '../widgets/healing_support.dart';
 /// constants file: unlike the onboarding anchors (reused across
 /// AnchorsStep, Ask2Flow, and FAQ copy), these prompts have exactly one
 /// call site.
-const _reflectionPrompts = <String>[
-  'What do you want to understand about what happened?',
-  'What did you learn about yourself?',
-  'What would you like to carry forward?',
-];
+const _reflectionPromptCount = 3;
 
-const _reflectionExamples = <List<String>>[
-  [
-    'Whether it ended because of something fixable or something fundamental',
-    'My part in how things went, not just theirs',
-    'Why I stayed as long as I did',
-  ],
-  [
-    'I go quiet instead of saying what I actually need',
-    'I mistook intensity for closeness',
-    'I\'m more capable of being alone than I thought',
-  ],
-  [
-    'Speaking up earlier instead of waiting until I\'m resentful',
-    'That it\'s okay to need reassurance sometimes',
-    'A clearer sense of what I won\'t compromise on next time',
-  ],
-];
+String _reflectionPrompt(AppLocalizations loc, int index) {
+  switch (index) {
+    case 0:
+      return loc.healing_reflectionQ1;
+    case 1:
+      return loc.healing_reflectionQ2;
+    default:
+      return loc.healing_reflectionQ3;
+  }
+}
+
+List<String> _reflectionExamplesFor(AppLocalizations loc, int index) {
+  switch (index) {
+    case 0:
+      return [
+        loc.healing_reflectionEx1a,
+        loc.healing_reflectionEx1b,
+        loc.healing_reflectionEx1c,
+      ];
+    case 1:
+      return [
+        loc.healing_reflectionEx2a,
+        loc.healing_reflectionEx2b,
+        loc.healing_reflectionEx2c,
+      ];
+    default:
+      return [
+        loc.healing_reflectionEx3a,
+        loc.healing_reflectionEx3b,
+        loc.healing_reflectionEx3c,
+      ];
+  }
+}
 
 class HealingReflectionScreen extends ConsumerStatefulWidget {
   final HealingJourney journey;
@@ -59,7 +71,7 @@ class _HealingReflectionScreenState
   // TextEditingController per prompt, same index order as
   // _reflectionPrompts/_reflectionExamples.
   final _controllers = List.generate(
-    _reflectionPrompts.length,
+    _reflectionPromptCount,
     (_) => TextEditingController(),
   );
   bool _isSaving = false;
@@ -108,13 +120,21 @@ class _HealingReflectionScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Progress saved')));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.healing_reflectionSaved),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to save: $e')));
+        ).showSnackBar(SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.healing_saveFailed('$e'),
+            ),
+          ),);
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -144,7 +164,11 @@ class _HealingReflectionScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to complete: $e')));
+        ).showSnackBar(SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.healing_completeFailed('$e'),
+            ),
+          ),);
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -155,6 +179,7 @@ class _HealingReflectionScreenState
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     return GestureDetector(
       onTap: FocusScope.of(context).unfocus,
@@ -162,7 +187,7 @@ class _HealingReflectionScreenState
         appBar: CircleAppBar(
           backgroundColor: Colors.transparent,
           title: Text(
-            'Reflection',
+            loc.healing_reflectionTitle,
             style: textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface.withOpacity(0.8),
@@ -175,7 +200,7 @@ class _HealingReflectionScreenState
             Padding(
               padding: EdgeInsets.only(right: Spacing.md.w),
               child: PillTextButton(
-                label: 'Save',
+                label: loc.healing_reflectionSave,
                 onPressed: _isSaving ? () {} : _saveProgress,
               ),
             ),
@@ -185,9 +210,8 @@ class _HealingReflectionScreenState
           padding: EdgeInsets.all(Spacing.lg.w),
           children: [
             InfoRowWidget(
-              subtitle:
-                  'This is private to you. Your answers will not be shared.',
-              title: 'Take a moment to reflect on what you learned.',
+              subtitle: loc.healing_reflectionPrivateNote,
+              title: loc.healing_reflectionIntro,
               icon: Icons.psychology,
               iconSize: 40.h,
               avatarRadius: 25.h,
@@ -225,7 +249,7 @@ class _HealingReflectionScreenState
             // provides, and this is a standalone pushed route with no such
             // ancestor. Reusing it here throws
             // "OnboardingDeckScope.of() called with no scope above it".
-            ...List.generate(_reflectionPrompts.length, (index) {
+            ...List.generate(_reflectionPromptCount, (index) {
               return CardInkWell(
                 child: Column(
                   children: [
@@ -237,17 +261,17 @@ class _HealingReflectionScreenState
                       child: AppTextFormField(
                         fillColor: colorScheme.neutral,
                         controller: _controllers[index],
-                        label: "${_reflectionPrompts[index]}\n",
+                        label: "${_reflectionPrompt(loc, index)}\n", // i18n-ignore: the question from the ARB
                         // The label carries the actual question text here
                         // (see AnchorsStep-matching layout above), not a
                         // short field name — sized up from the default
                         // 14sp so it reads as a heading over the field.
                         labelFontSize: 18.sp,
-                        hintText: 'Type your answer',
+                        hintText: loc.healing_reflectionHint,
                         maxLines: 4,
                         maxLength: 500,
                         textInputAction:
-                            index == _reflectionPrompts.length - 1
+                            index == _reflectionPromptCount - 1
                                 ? TextInputAction.done
                                 : TextInputAction.next,
                       ),
@@ -258,7 +282,7 @@ class _HealingReflectionScreenState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Examples',
+                            loc.healing_reflectionExamples,
                             style: textTheme.labelSmall?.copyWith(
                               color: colorScheme.onSurface.withValues(
                                 alpha: 0.5,
@@ -267,7 +291,7 @@ class _HealingReflectionScreenState
                             ),
                           ),
                           Gap(Spacing.xs.h),
-                          ..._reflectionExamples[index].map(
+                          ..._reflectionExamplesFor(loc, index).map(
                             (example) => Padding(
                               padding: EdgeInsets.only(bottom: Spacing.xs.h),
                               child: Row(
@@ -314,7 +338,7 @@ class _HealingReflectionScreenState
               children: [
                 Expanded(
                   child: AppButton(
-                    label: 'Skip for now',
+                    label: loc.healing_skipForNow,
                     onPressed: () => Navigator.pop(context),
                     size: ButtonSize.small,
                     height: 40.h,
@@ -325,7 +349,7 @@ class _HealingReflectionScreenState
                 Gap(Spacing.md.w),
                 Expanded(
                   child: AppButton(
-                    label: 'Complete reflection →',
+                    label: loc.healing_reflectionComplete,
                     onPressed: _isSaving ? null : _completeStage,
                     size: ButtonSize.small,
                     height: 40.h,

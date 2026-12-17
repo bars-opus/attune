@@ -1,5 +1,7 @@
 // lib/features/healing/domain/services/readiness_scoring_service.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// Healing's readiness check-in: Healing's own private reflection. Spec 2
 /// W2 (§2.1): it never decides anything about Dating.
 class ReadinessScoringService {
@@ -37,12 +39,39 @@ class ReadinessScoringService {
     return lastAttemptAt.add(const Duration(days: 7));
   }
 
+  /// submit_healing_readiness's two result lines, word for word. The
+  /// server stays the source of truth: the app matches these to their ARB
+  /// keys (i18n wave 6, Opus check).
+  static const String serverMoreToExplore =
+      'Your answers suggest there may be more you want to explore. Go at your own pace.';
+  static const String serverComplete =
+      'Your check-in is complete. Healing stays here whenever you want it.';
+
+  /// The result screen's words, from the server's `message`: a known line
+  /// is shown in the person's language; an unknown one exactly as the
+  /// server sent it; none, nothing. Never re-derived from the score.
+  static String resultMessageFor(
+    AppLocalizations loc,
+    Map<String, dynamic>? result,
+  ) {
+    final message = result?['message'];
+    if (message is! String) return '';
+    switch (message) {
+      case serverMoreToExplore:
+        return loc.healing_resultMoreToExplore;
+      case serverComplete:
+        return loc.healing_resultComplete;
+      default:
+        return message;
+    }
+  }
+
   /// The words after a check-in: never a Dating date (Spec 2 W2).
-  static String getResultMessage(int score) {
+  static String getResultMessage(AppLocalizations loc, int score) {
     if (score < minimumScore) {
-      return 'Your answers suggest there may be more you want to explore. Go at your own pace.';
+      return loc.healing_resultMoreToExplore;
     }
 
-    return 'Your check-in is complete. Healing stays here whenever you want it.';
+    return loc.healing_resultComplete;
   }
 }

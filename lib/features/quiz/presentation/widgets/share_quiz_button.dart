@@ -57,7 +57,9 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Result shared with partner')),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.quiz_shareDone),
+          ),
         );
       }
     } catch (e) {
@@ -65,7 +67,9 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to share: $e')));
+        ).showSnackBar(SnackBar(
+            content: Text(AppLocalizations.of(context)!.quiz_shareFailed('$e')),
+          ),);
       }
     }
   }
@@ -81,32 +85,35 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
       });
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Result is private again')));
+      ).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.quiz_sharePrivateAgain),
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _isSharing = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not stop sharing. Try again.')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.quiz_shareStopFailed),
+        ),
       );
     }
   }
 
   Future<void> _showShareConfirmation() async {
-    final partnerName =
-        ref.read(partnerNameProvider).valueOrNull ?? 'your partner';
-    final visibleData = switch (widget.quizType) {
-      'conflict' => 'your five tendency scores and summary',
-      'communication' => 'your four tendency scores and summary',
-      _ => 'your current quiz result and summary',
-    };
+    final loc = AppLocalizations.of(context)!;
+    final partnerName = ref.read(partnerNameProvider).valueOrNull;
 
     final share = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Share with $partnerName?',
-      message:
-          'They will see $visibleData. They will not see your individual answers or previous results. You can stop sharing at any time.',
-      confirmText: 'Yes, share it',
+      title: loc.quiz_shareConfirmTitle(
+        partnerName == null ? 'unnamed' : 'named',
+        partnerName ?? '',
+      ),
+      message: loc.quiz_shareConfirmBody(widget.quizType),
+      confirmText: loc.quiz_shareConfirmYes,
     );
     if (share && mounted) _shareWithPartner();
   }
@@ -136,7 +143,7 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
                 Icon(Icons.check_circle, size: 20, color: colorScheme.primary),
                 Gap(Spacing.sm.w),
                 Text(
-                  'Shared with partner',
+                  AppLocalizations.of(context)!.quiz_shareSharedLabel,
                   style: TextStyle(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.w500,
@@ -147,14 +154,14 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
           ),
           TextButton(
             onPressed: _isSharing ? null : _stopSharing,
-            child: const Text('Stop sharing'),
+            child: Text(AppLocalizations.of(context)!.quiz_shareStop),
           ),
         ],
       );
     }
 
     return AppButton(
-      label: 'Share with partner',
+      label: AppLocalizations.of(context)!.quiz_shareButton,
       onPressed: _isSharing ? null : _showShareConfirmation,
       size: ButtonSize.large,
       width: double.infinity,

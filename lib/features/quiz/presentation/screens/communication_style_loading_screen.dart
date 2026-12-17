@@ -60,24 +60,22 @@ class _CommunicationStyleLoadingScreenState
           context: context,
           barrierDismissible: false,
           builder: (context) => AlertDialog(
-            title: const Text('Could not save your result'),
-            content: Text(
-              'Your answers are still saved on this device. You can try again now or go back and resume later.',
-            ),
+            title: Text(AppLocalizations.of(context)!.quiz_saveFailedTitle),
+            content: Text(AppLocalizations.of(context)!.quiz_saveFailedBody),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
-                child: const Text('Back'),
+                child: Text(AppLocalizations.of(context)!.quiz_back),
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                   _saveResult();
                 },
-                child: const Text('Try again'),
+                child: Text(AppLocalizations.of(context)!.quiz_tryAgain),
               ),
             ],
           ),
@@ -87,8 +85,11 @@ class _CommunicationStyleLoadingScreenState
   }
 
   @override
-  Widget build(BuildContext context) => const QuizProcessingView(
-    caption: 'Understanding how you communicate',
-    semanticsLabel: 'Saving your communication style result',
-  );
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return QuizProcessingView(
+      caption: loc.quiz_loadingCommunication,
+      semanticsLabel: loc.quiz_loadingCommunicationSemantics,
+    );
+  }
 }

@@ -8,17 +8,17 @@ class CheckinCompleteScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Check-in complete')),
+      appBar: CircleAppBar(title: Text(loc.pulse_checkinCompleteTitle)),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(Spacing.lg.w),
           child: Center(
             child: SemanticContainerWidget(
-              title: 'Check-in saved',
-              content:
-                  'Your weekly reflection has been saved. Only you can see your answers; they show in Your week on Pulse.',
+              title: loc.pulse_checkinSavedTitle,
+              content: loc.pulse_checkinSavedBody,
               icon: Icons.favorite,
               backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
               borderColor: colorScheme.primary,
@@ -27,7 +27,7 @@ class CheckinCompleteScreen extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.only(top: Spacing.md.h),
                 child: AppButton(
-                  label: 'Back to chat',
+                  label: loc.pulse_backToChat,
                   onPressed: () => context.go(RouteNames.home),
                 ),
               ),

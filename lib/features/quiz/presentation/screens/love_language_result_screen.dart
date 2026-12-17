@@ -33,14 +33,14 @@ class LoveLanguageResultScreen extends ConsumerWidget {
           padding: EdgeInsets.all(Spacing.lg.w),
           children: [
             Text(
-              'What feels loving to me right now',
+              AppLocalizations.of(context)!.quiz_loveResultTitle,
               style: textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             Gap(Spacing.sm.h),
             Text(
-              LoveLanguageResult.frameworkNote,
+              AppLocalizations.of(context)!.quiz_frameworkNote,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -48,7 +48,7 @@ class LoveLanguageResultScreen extends ConsumerWidget {
             if (result.fromEarlierVersion) ...[
               Gap(Spacing.sm.h),
               Text(
-                'From your earlier answers. Change them any time.',
+                AppLocalizations.of(context)!.quiz_loveEarlier,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -57,14 +57,14 @@ class LoveLanguageResultScreen extends ConsumerWidget {
             Gap(Spacing.lg.h),
             ...LovingWayGroups(result: result).build(context),
             if (result.moments.isNotEmpty) ...[
-              Text('Especially', style: textTheme.titleMedium),
+              Text(AppLocalizations.of(context)!.quiz_especially, style: textTheme.titleMedium),
               Gap(Spacing.sm.h),
               Wrap(
                 spacing: Spacing.sm.w,
                 runSpacing: Spacing.sm.h,
                 children: [
                   for (final m in LovingMoment.values)
-                    if (result.moments.contains(m)) Chip(label: Text(m.label)),
+                    if (result.moments.contains(m)) Chip(label: Text(m.labelFor(AppLocalizations.of(context)!))),
                 ],
               ),
               Gap(Spacing.lg.h),
@@ -75,7 +75,7 @@ class LoveLanguageResultScreen extends ConsumerWidget {
               Gap(Spacing.md.h),
             ],
             AppButton(
-              label: 'Change',
+              label: AppLocalizations.of(context)!.quiz_loveChange,
               onPressed:
                   () => context.pushReplacementNamed(
                     'loveLanguageQuiz',
@@ -104,10 +104,13 @@ class LovingWayGroups {
     return [
       for (final rating in LovingRating.values.reversed)
         if (result.rated(rating).isNotEmpty) ...[
-          Text(rating.label, style: textTheme.titleMedium),
+          Text(rating.labelFor(AppLocalizations.of(context)!), style: textTheme.titleMedium),
           Gap(Spacing.xs.h),
           Text(
-            result.rated(rating).map((w) => w.label).join(', '),
+            result
+                .rated(rating)
+                .map((w) => w.labelFor(AppLocalizations.of(context)!))
+                .join(', '),
             style: textTheme.bodyLarge,
           ),
           Gap(Spacing.lg.h),

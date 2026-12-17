@@ -77,7 +77,7 @@ class RingChart extends StatelessWidget {
               ),
               Gap(Spacing.xs.h),
               Text(
-                'out of 100',
+                AppLocalizations.of(context)!.pulse_ringOutOf,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withOpacity(0.6),
                 ),

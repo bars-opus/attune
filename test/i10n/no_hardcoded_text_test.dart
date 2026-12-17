@@ -25,6 +25,11 @@ const doneAreas = <String>[
 ];
 const doneAreas = <String>['features/together', 'features/reminders', 'features/appreciation', 'features/wins'];
 const doneAreas = <String>['features/planning'];
+  'features/healing',
+  'features/pulse',
+  'features/quiz',
+  'features/reflection_journal',
+];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
 const allowed = <String, List<String>>{};

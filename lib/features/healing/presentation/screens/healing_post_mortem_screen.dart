@@ -26,12 +26,20 @@ class HealingPostMortemScreen extends ConsumerStatefulWidget {
 /// Rotating micro-copy shown while the reflection generates. These describe
 /// work actually happening upstream, so the wait reads as consideration rather
 /// than as a stalled request.
-const _kAnticipationLines = [
-  'Reading back through what you shared...',
-  'Noticing patterns...',
-  'Looking for what this revealed...',
-  'Putting it into words...',
-];
+const _kAnticipationLineCount = 4;
+
+String _anticipationText(AppLocalizations loc, int index) {
+  switch (index) {
+    case 0:
+      return loc.healing_anticipation1;
+    case 1:
+      return loc.healing_anticipation2;
+    case 2:
+      return loc.healing_anticipation3;
+    default:
+      return loc.healing_anticipation4;
+  }
+}
 
 class _HealingPostMortemScreenState
     extends ConsumerState<HealingPostMortemScreen>
@@ -159,7 +167,7 @@ class _HealingPostMortemScreenState
       }
       // Hold on the final line rather than looping, so a long wait never looks
       // like the same four lines cycling forever.
-      if (_anticipationLine >= _kAnticipationLines.length - 1) {
+      if (_anticipationLine >= _kAnticipationLineCount - 1) {
         timer.cancel();
         return;
       }
@@ -260,7 +268,13 @@ class _HealingPostMortemScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(healingGenerationErrorText(e))));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(
+              healingGenerationErrorText(AppLocalizations.of(context)!, e),
+            ),
+          ),
+        );
       }
     }
   }
@@ -288,6 +302,7 @@ class _HealingPostMortemScreenState
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     // Spec 1 W9e: the crisis check's card for this stage, this run.
     final supportOffered = ref.watch(
       healingSupportProvider.select((s) => s.offered.contains(_supportKey)),
@@ -295,7 +310,7 @@ class _HealingPostMortemScreenState
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Relationship reflection'),
+        title: Text(loc.healing_stageTitleRelationshipReflection),
         centerTitle: true,
       ),
       body: Padding(
@@ -305,7 +320,7 @@ class _HealingPostMortemScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Stage 2 of 5',
+              loc.healing_stageOfFive(2),
               style: textTheme.labelSmall?.copyWith(
                 color: colorScheme.primary,
                 fontWeight: FontWeight.w600,
@@ -313,7 +328,7 @@ class _HealingPostMortemScreenState
             ),
             Gap(Spacing.md.h),
             Text(
-              'Relationship reflection',
+              loc.healing_stageTitleRelationshipReflection,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -338,7 +353,7 @@ class _HealingPostMortemScreenState
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 600),
                       child: Text(
-                        _kAnticipationLines[_anticipationLine],
+                        _anticipationText(loc, _anticipationLine),
                         key: ValueKey(_anticipationLine),
                         style: textTheme.bodyMedium?.copyWith(
                           color: colorScheme.onSurface.withValues(alpha: 0.7),
@@ -376,7 +391,7 @@ class _HealingPostMortemScreenState
                     _RevealStep(
                       animation: _labelFade,
                       child: Text(
-                        'One pattern that surfaced:',
+                        loc.healing_postMortemPattern,
                         style: textTheme.labelSmall?.copyWith(
                           color: colorScheme.primary,
                           fontWeight: FontWeight.w600,
@@ -406,8 +421,8 @@ class _HealingPostMortemScreenState
                       animation: _footnoteFade,
                       child: Text(
                         _confidence != null && _confidence != 'none'
-                            ? 'Confidence: ${_confidence?.toUpperCase()}'
-                            : 'Based on available data',
+                            ? loc.healing_confidence(_confidence!)
+                            : loc.healing_basedOnAvailableData,
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurface.withValues(alpha: 0.6),
                         ),
@@ -418,7 +433,7 @@ class _HealingPostMortemScreenState
               ),
               Gap(Spacing.md.h),
               Text(
-                'This is based on shared data. It is not a judgment.',
+                loc.healing_postMortemNotJudgment,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
@@ -436,7 +451,7 @@ class _HealingPostMortemScreenState
                     ),
                     Gap(Spacing.md.h),
                     Text(
-                      'There is not enough information for a grounded reflection yet.',
+                      loc.healing_postMortemNotEnough,
                       style: textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -450,13 +465,13 @@ class _HealingPostMortemScreenState
                 child: Column(
                   children: [
                     Text(
-                      'Ready for a grounded reflection on the relationship dynamic?',
+                      loc.healing_postMortemReady,
                       style: textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
                     Gap(Spacing.md.h),
                     Text(
-                      'This analysis is private and based on shared data.',
+                      loc.healing_postMortemPrivate,
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -475,7 +490,7 @@ class _HealingPostMortemScreenState
                 if (!_isComplete)
                   Expanded(
                     child: AppButton(
-                      label: 'Skip',
+                      label: loc.healing_skip,
                       onPressed: _isGenerating ? null : _skipStage,
                       size: ButtonSize.medium,
                       customColor: colorScheme.surfaceContainerHighest,
@@ -492,7 +507,10 @@ class _HealingPostMortemScreenState
                     opacity: _isWaitingOnReveal ? 0.4 : 1.0,
                     duration: const Duration(milliseconds: 400),
                     child: AppButton(
-                      label: _isComplete ? 'Continue →' : 'Generate reflection',
+                      label:
+                          _isComplete
+                              ? loc.healing_continueArrow
+                              : loc.healing_postMortemGenerate,
                       onPressed:
                           _isGenerating || _isWaitingOnReveal
                               ? null

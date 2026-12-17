@@ -47,15 +47,16 @@ class _CommunicationStyleResultScreenState
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final primaryDisplay = widget.result.getPrimaryDisplay();
-    final secondaryDisplay = widget.result.getSecondaryDisplay();
-    final summary = widget.result.getSummary();
-    final description = widget.result.getDescription();
+    final loc = AppLocalizations.of(context)!;
+    final primaryDisplay = widget.result.getPrimaryDisplay(loc);
+    final secondaryDisplay = widget.result.getSecondaryDisplay(loc);
+    final summary = widget.result.getSummary(loc);
+    final description = widget.result.getDescription(loc);
     final sortedData = widget.result.spectrumData;
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Your communication snapshot'),
+        title: Text(loc.quiz_commSnapshotTitle),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -86,7 +87,7 @@ class _CommunicationStyleResultScreenState
                           Column(
                             children: [
                               Text(
-                                'Primary',
+                                loc.quiz_resultPrimary,
                                 style: textTheme.labelSmall?.copyWith(
                                   color: colorScheme.onSurface.withOpacity(0.6),
                                 ),
@@ -105,7 +106,7 @@ class _CommunicationStyleResultScreenState
                           Column(
                             children: [
                               Text(
-                                'Secondary',
+                                loc.quiz_resultSecondary,
                                 style: textTheme.labelSmall?.copyWith(
                                   color: colorScheme.onSurface.withOpacity(0.6),
                                 ),
@@ -133,7 +134,7 @@ class _CommunicationStyleResultScreenState
                 Gap(Spacing.xl.h),
                 // Spectrum bars (independent 0-100)
                 Text(
-                  'Your spectrum',
+                  loc.quiz_yourSpectrum,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -144,7 +145,7 @@ class _CommunicationStyleResultScreenState
                   return Padding(
                     padding: EdgeInsets.only(bottom: Spacing.sm.h),
                     child: SpectrumBar(
-                      label: item['label'],
+                      label: CommunicationStyleResult.displayNameOf(loc, item['key'] as String),
                       percentage: item['value'],
                       color: isPrimary
                           ? colorScheme.primary
@@ -156,7 +157,7 @@ class _CommunicationStyleResultScreenState
                 Gap(Spacing.xl.h),
                 // Description
                 Text(
-                  'What this means',
+                  loc.quiz_whatThisMeans,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -177,7 +178,7 @@ class _CommunicationStyleResultScreenState
  iconColor: colorScheme.primary,
  textTheme: textTheme,
  child: Text(
-                          'This reflects how you answered today. Communication can change with context, safety, culture, and relationship dynamics.',
+                          loc.quiz_commLimitation,
                           style: textTheme.bodySmall,
                         ),
 ),
@@ -192,7 +193,7 @@ class _CommunicationStyleResultScreenState
                   children: [
                     Expanded(
                       child: AppButton(
-                        label: 'Retake quiz',
+                        label: loc.quiz_retake,
                         onPressed: () {
                           // Navigate back to quiz entry
                           Navigator.popUntil(context, (route) => route.isFirst);
@@ -205,7 +206,7 @@ class _CommunicationStyleResultScreenState
                     Gap(Spacing.md.w),
                     Expanded(
                       child: AppButton(
-                        label: 'Back to profile',
+                        label: loc.quiz_backToProfile,
                         onPressed: () =>
                             Navigator.popUntil(context, (route) => route.isFirst),
                         size: ButtonSize.medium,

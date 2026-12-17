@@ -8,6 +8,7 @@ import 'package:attune/features/healing/data/repositories/healing_repository.dar
 import 'package:attune/features/healing/presentation/providers/healing_providers.dart';
 import 'package:attune/features/healing/presentation/widgets/healing_self_report_sheet.dart';
 import '../../helpers/tap_in_reach.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 void main() {
   testWidgets('primary button is hidden until a date is picked', (tester) async {
@@ -16,7 +17,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder: (context, child) =>
-              MaterialApp(home: Scaffold(body: HealingSelfReportSheet())),
+              MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: HealingSelfReportSheet())),
         ),
       ),
     );
@@ -37,7 +38,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder: (context, child) =>
-              MaterialApp(home: Scaffold(body: HealingSelfReportSheet())),
+              MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: HealingSelfReportSheet())),
         ),
       ),
     );

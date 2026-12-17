@@ -33,13 +33,12 @@ class _ComingSoon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CircleAppBar(),
-      body: const Center(
+      body: Center(
         child: EmptyStateWidget(
           type: EmptyStateType.custom,
           icon: Icons.hourglass_empty_rounded,
-          title: 'Coming soon',
-          subtitle:
-              'This reflection is being checked by a clinician before it opens.',
+          title: AppLocalizations.of(context)!.quiz_comingSoon,
+          subtitle: AppLocalizations.of(context)!.quiz_comingSoonBody,
         ),
       ),
     );

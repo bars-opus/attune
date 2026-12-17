@@ -81,7 +81,9 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(pulseRefreshMessage(e))));
+        ).showSnackBar(SnackBar(
+            content: Text(pulseRefreshMessage(AppLocalizations.of(context)!, e)),
+          ));
       }
     } finally {
       if (mounted) setState(() => _isRefreshing = false);
@@ -93,6 +95,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
     super.build(context); // AutomaticKeepAliveClientMixin requirement
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     final pulseAsync = ref.watch(currentPulseScoreProvider);
     final historyAsync = ref.watch(pulseHistoryProvider);
     final historyLocked =
@@ -136,7 +139,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                   // Header
                   InfoRowWidget(
                     title: _getLastUpdatedText(pulseAsync),
-                    subtitle: 'Last updated date',
+                    subtitle: loc.pulse_lastUpdatedLabel,
                     icon: Icons.trending_down,
                     iconSize: 0,
                     showAvatar: false,
@@ -171,7 +174,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                         (error, stack) => Center(
                           child: ErrorStateWidget(
                             title: '',
-                            subtitle: 'Error: $error',
+                            subtitle: loc.pulse_loadError('$error'),
                           ),
 
                           //  ErrorStateWidget(subtitle: 'Error: $error'),
@@ -204,7 +207,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Score',
+                                      loc.pulse_scoreCardTitle,
                                       style: textTheme.titleSmall?.copyWith(
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -215,7 +218,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                       child: Row(
                                         children: [
                                           Text(
-                                            'Learn more',
+                                            loc.pulse_learnMore,
                                             style: textTheme.bodySmall
                                                 ?.copyWith(
                                                   fontWeight: FontWeight.w600,
@@ -264,7 +267,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
 
                           Gap(Spacing.md.h),
                           Text(
-                            'Relationship Center',
+                            loc.pulse_relationshipCenter,
                             style: textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
@@ -286,7 +289,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Dimensions',
+                                      loc.pulse_dimensionsTitle,
                                       style: textTheme.titleSmall?.copyWith(
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -297,7 +300,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                       child: Row(
                                         children: [
                                           Text(
-                                            'Learn more',
+                                            loc.pulse_learnMore,
                                             style: textTheme.bodySmall
                                                 ?.copyWith(
                                                   fontWeight: FontWeight.w600,
@@ -324,7 +327,9 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                       bottom: Spacing.md.h,
                                     ),
                                     child: DimensionRow(
-                                      label: key,
+                                      label:
+                                          pulseDimensionByLabel(key)?.labelFor(loc) ??
+                                          key,
                                       score: dimensions[key]!,
                                       delta: deltas[key],
                                       confidence: pulse
@@ -353,8 +358,8 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                 // history needs Couples; the check-in and
                                 // this week's score stay free.
                                 if (historyLocked)
-                                  const PremiumNotice(
-                                    message: 'Pulse history is part of Plus.',
+                                  PremiumNotice(
+                                    message: loc.pulse_historyLocked,
                                   )
                                 else
                                   historyAsync.when(
@@ -413,6 +418,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
   Widget _buildConfidenceDisplay(String confidence) {
     final colorScheme = Theme.of(context).colorScheme;
     final textScheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     if (confidence == 'high') return const SizedBox.shrink();
 
@@ -421,13 +427,11 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
     String title;
     String message;
     if (confidence == 'none') {
-      title = 'No score yet';
-      message =
-          'Your first Pulse score appears once you have a little shared history — log moments, chat and play games together.';
+      title = loc.pulse_noScoreTitle;
+      message = loc.pulse_noScoreBody;
     } else if (confidence == 'low') {
-      title = 'Early days';
-      message =
-          'Based on early data. It gets more accurate as you log more moments, keep chatting and play together.';
+      title = loc.pulse_earlyTitle;
+      message = loc.pulse_earlyBody;
     } else {
       return const SizedBox.shrink();
     }
@@ -460,17 +464,17 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
 
   Widget _buildNoDataState() {
     final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     return Column(
       children: [
         EmptyStateWidget(
           icon: Icons.show_chart,
-          title: 'No pulse score yet',
-          subtitle:
-              'Log a moment together\nto start your relationship pulse.',
+          title: loc.pulse_noDataTitle,
+          subtitle: loc.pulse_noDataBody,
         ),
         Gap(Spacing.lg.h),
         AppButton(
-          label: 'Start check-in',
+          label: loc.pulse_startCheckin,
           onPressed: () {
             context.pushNamed('weeklyCheckin');
           },
@@ -485,7 +489,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
         ),
         Gap(Spacing.md.h), // Add spacing between buttons
         AppButton(
-          label: 'Log your first moment',
+          label: loc.pulse_logFirstMoment,
           onPressed: () {
             context.pushNamed('logMomentType');
           },
@@ -514,46 +518,47 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
 
   void _showDimensionTooltip(String label, int score, String confidence) {
     final dimension = pulseDimensionByLabel(label);
+    final loc = AppLocalizations.of(context)!;
 
     showDialog(
       context: context,
       builder:
           (context) => AlertDialog(
-            title: Text(label),
+            title: Text(dimension?.labelFor(loc) ?? label),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Score: $score/100',
+                  loc.pulse_scoreOutOf(score),
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                Text(dimension?.description ?? ''),
+                Text(dimension?.descriptionFor(loc) ?? ''),
                 if (dimension != null) ...[
                   const SizedBox(height: 8),
                   // F5 (3): the re-weighting is disclosed where the number is.
-                  Text(sharedWeightLine(dimension)),
+                  Text(sharedWeightLine(loc, dimension)),
                 ],
                 if (confidence == 'low')
-                  const Padding(
-                    padding: EdgeInsets.only(top: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      'Limited data — this will improve with more logged moments and time as we learn from your conversations.',
-                      style: TextStyle(fontStyle: FontStyle.italic),
+                      loc.pulse_limitedData,
+                      style: const TextStyle(fontStyle: FontStyle.italic),
                     ),
                   ),
                 const SizedBox(height: 8),
-                const Text(
-                  emotionalSafetyPrivateNote,
-                  style: TextStyle(fontStyle: FontStyle.italic),
+                Text(
+                  loc.pulse_emotionalSafetyPrivateNote,
+                  style: const TextStyle(fontStyle: FontStyle.italic),
                 ),
               ],
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
+                child: Text(loc.pulse_close),
               ),
             ],
           ),
@@ -567,7 +572,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
 
       // '${date.day}/${date.month}/${date.year}';
     }
-    return 'Not yet';
+    return AppLocalizations.of(context)!.pulse_notYet;
   }
 }
 
@@ -611,6 +616,7 @@ class _RelationshipCenterPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     final pulseAsync = ref.watch(currentPulseScoreProvider);
 
     return CardInkWell(
@@ -621,8 +627,8 @@ class _RelationshipCenterPanel extends ConsumerWidget {
           _PulseStatRow(pulseAsync: pulseAsync),
           Gap(Spacing.xl.h),
           InfoRowWidget(
-            title: 'Weekly check-in',
-            subtitle: 'Five quick questions. Takes about 60 seconds.',
+            title: loc.pulse_weeklyCheckin,
+            subtitle: loc.pulse_checkinRowSubtitle,
             icon: Icons.checklist_rtl_outlined,
             iconColor: colorScheme.info,
             circularRadius: 10,
@@ -642,8 +648,8 @@ class _RelationshipCenterPanel extends ConsumerWidget {
           // its content is live.
           if (ref.watch(outsidePerspectiveEnabledProvider))
           InfoRowWidget(
-            title: 'A trained outside perspective',
-            subtitle: 'What couples counselling is, and how to find it',
+            title: loc.pulse_outsidePerspectiveTitle,
+            subtitle: loc.pulse_outsidePerspectiveSubtitle,
             icon: Icons.support_agent_outlined,
             iconColor: colorScheme.info,
             circularRadius: 10,
@@ -654,10 +660,11 @@ class _RelationshipCenterPanel extends ConsumerWidget {
             onTap: () => context.push(OutsidePerspectiveScreen.routeName),
           ),
           InfoRowWidget(
-            title: 'Relationship tips',
+            title: loc.pulse_tipsTitle,
             // The couple by their chosen name ("couples" until then).
-            subtitle:
-                'Ideas curated for ${coupleInSentence(_coupleName(ref))}',
+            subtitle: loc.pulse_tipsSubtitle(
+              coupleInSentence(_coupleName(ref)),
+            ),
             icon: Icons.lightbulb_outline,
             iconColor: colorScheme.warning,
             circularRadius: 10,
@@ -676,9 +683,10 @@ class _RelationshipCenterPanel extends ConsumerWidget {
   }
 
   Widget _quizRow(BuildContext context, ColorScheme colorScheme) {
+    final loc = AppLocalizations.of(context)!;
     return InfoRowWidget(
-      title: 'Attachment style',
-      subtitle: 'How you tend to show up in closeness',
+      title: loc.pulse_attachmentTitle,
+      subtitle: loc.pulse_attachmentSubtitle,
       icon: Icons.favorite_outline,
       iconColor: colorScheme.primary,
       circularRadius: 10,
@@ -703,6 +711,7 @@ class _PulseStatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     final pulse = pulseAsync.valueOrNull;
 
     final overallDelta = pulse?.getDeltaForDimension('overall');
@@ -718,7 +727,7 @@ class _PulseStatRow extends StatelessWidget {
         Expanded(
           child: _StatTile(
             value: pulse == null ? '—' : '${pulse.overallScore}',
-            label: 'Pulse',
+            label: loc.pulse_statPulse,
           ),
         ),
         divider(),
@@ -728,7 +737,7 @@ class _PulseStatRow extends StatelessWidget {
             // state (first computed score) — distinct from "no movement",
             // so it shows the placeholder rather than a misleading "0".
             value: overallDelta == null ? '—' : _signed(overallDelta),
-            label: 'This week',
+            label: loc.pulse_statThisWeek,
             valueColor: switch (overallDelta) {
               null => null,
               > 0 => colorScheme.success,
@@ -740,8 +749,11 @@ class _PulseStatRow extends StatelessWidget {
         divider(),
         Expanded(
           child: _StatTile(
-            value: pulse == null ? '—' : _confidenceLabel(pulse.dataConfidence),
-            label: 'Confidence',
+            value:
+                pulse == null
+                    ? '—'
+                    : _confidenceLabel(loc, pulse.dataConfidence),
+            label: loc.pulse_statConfidence,
           ),
         ),
       ],
@@ -754,12 +766,13 @@ class _PulseStatRow extends StatelessWidget {
   /// rendered as "Early" rather than "None" — the spec's own copy for that
   /// state is encouraging ("Not enough data yet — keep using Attune"), and
   /// a bare "None" reads as a failure the couple caused.
-  static String _confidenceLabel(String confidence) => switch (confidence) {
-    'high' => 'High',
-    'medium' => 'Medium',
-    'low' => 'Low',
-    _ => 'Early',
-  };
+  static String _confidenceLabel(AppLocalizations loc, String confidence) =>
+      switch (confidence) {
+        'high' => loc.pulse_confidenceHigh,
+        'medium' => loc.pulse_confidenceMedium,
+        'low' => loc.pulse_confidenceLow,
+        _ => loc.pulse_confidenceEarly,
+      };
 }
 
 class _StatTile extends StatelessWidget {

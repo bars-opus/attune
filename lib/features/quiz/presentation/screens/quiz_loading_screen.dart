@@ -73,8 +73,11 @@ class _QuizLoadingScreenState extends ConsumerState<QuizLoadingScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => const QuizProcessingView(
-    caption: 'Understanding how you show up in relationships',
-    semanticsLabel: 'Saving your result',
-  );
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return QuizProcessingView(
+      caption: loc.quiz_loadingAttachment,
+      semanticsLabel: loc.quiz_loadingAttachmentSemantics,
+    );
+  }
 }

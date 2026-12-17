@@ -2,6 +2,7 @@
 
 import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
@@ -67,6 +68,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -100,7 +102,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
                         FadeTransition(
                           opacity: _revealController,
                           child: Text(
-                            'Your attachment style',
+                            loc.quiz_attachmentYourStyle,
                             style: textTheme.titleMedium?.copyWith(
                               color: colorScheme.onSurface.withOpacity(0.7),
                             ),
@@ -113,7 +115,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
                         FadeTransition(
                           opacity: AlwaysStoppedAnimation(1.0),
                           child: Text(
-                            widget.result.displayName,
+                            attachmentDisplayName(loc, widget.result.resultType),
                             style: textTheme.displayMedium?.copyWith(
                               fontWeight: FontWeight.w600,
                               color: colorScheme.primary,
@@ -126,7 +128,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
                         // Poetic description
                         Text(
-                          widget.result.poeticDescription,
+                          attachmentPoeticDescription(loc, widget.result.resultType),
                           style: textTheme.bodyLarge,
                         ),
 
@@ -134,7 +136,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
                         // Spectrum section
                         Text(
-                          'Your spectrum',
+                          loc.quiz_yourSpectrum,
                           style: textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
@@ -143,28 +145,28 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
                         // Spectrum bars (animated)
                         SpectrumBar(
-                          label: 'Secure',
+                          label: loc.quiz_spectrumSecure,
                           percentage: widget.result.securePercentage,
                           color: _getSpectrumColor('secure'),
                           animation: _revealController,
                         ),
                         Gap(Spacing.sm.h),
                         SpectrumBar(
-                          label: 'Anxious',
+                          label: loc.quiz_spectrumAnxious,
                           percentage: widget.result.anxiousPercentage,
                           color: _getSpectrumColor('anxious'),
                           animation: _revealController,
                         ),
                         Gap(Spacing.sm.h),
                         SpectrumBar(
-                          label: 'Avoidant',
+                          label: loc.quiz_spectrumAvoidant,
                           percentage: widget.result.avoidantPercentage,
                           color: _getSpectrumColor('avoidant'),
                           animation: _revealController,
                         ),
                         Gap(Spacing.sm.h),
                         SpectrumBar(
-                          label: 'Fearful',
+                          label: loc.quiz_spectrumFearful,
                           percentage: widget.result.fearfulPercentage,
                           color: _getSpectrumColor('fearful'),
                           animation: _revealController,
@@ -174,7 +176,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
                         // What this means in practice
                         Text(
-                          'What this means in practice',
+                          loc.quiz_attachmentInPractice,
                           style: textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
@@ -182,7 +184,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
                         Gap(Spacing.md.h),
 
                         // Practice bullets
-                        ...widget.result.practiceBullets.map(
+                        ...attachmentPracticeBullets(loc, widget.result.resultType).map(
                           (bullet) => Padding(
                             padding: EdgeInsets.only(bottom: Spacing.md.h),
                             child: Row(
@@ -217,7 +219,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
  iconColor: colorScheme.primary,
  textTheme: textTheme,
  child: Text(
-                                  'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.',
+                                  loc.quiz_attachmentSnapshot,
                                   style: textTheme.bodySmall,
                                 ),
 ),
@@ -226,7 +228,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
                         // Instrument caveat (Spec 5, research 06 §3 F9).
                         Text(
-                          AttachmentResult.caveat,
+                          loc.quiz_attachmentCaveat,
                           style: textTheme.bodySmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
@@ -268,7 +270,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
           children: [
             Expanded(
               child: AppButton(
-                label: 'Retake quiz',
+                label: AppLocalizations.of(context)!.quiz_retake,
                 onPressed: () => _retakeQuiz(),
                 size: ButtonSize.medium,
                 customColor: colorScheme.surfaceContainerHighest,
@@ -280,7 +282,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
               child: AppButton(
                 // Back to wherever the quiz or this result was opened
                 // from (journal onboarding Spec 3, fix round 1, I-3).
-                label: 'Done',
+                label: AppLocalizations.of(context)!.commonDone,
                 onPressed: () => _leave(),
                 size: ButtonSize.medium,
               ),

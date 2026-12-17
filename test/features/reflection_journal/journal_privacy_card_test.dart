@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_journal.dart';
 import 'support/journal_test_app.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 Future<List<Override>> _overrides({
   bool linked = true,
@@ -55,6 +56,7 @@ void main() {
   group('the words say only what is true', () {
     test('linked, AI on: the partner by first name, and what AI does', () {
       final s = journalPrivacyCopy(
+        AppLocalizationsEn(),
         partnerFirstName: 'Ama',
         linked: true,
         aiFlag: true,
@@ -68,6 +70,7 @@ void main() {
 
     test('AI off: no AI, and nothing is shared', () {
       final s = journalPrivacyCopy(
+        AppLocalizationsEn(),
         partnerFirstName: 'Ama',
         linked: true,
         aiFlag: false,
@@ -78,6 +81,7 @@ void main() {
 
     test('flag unknown (unreadable): no promise either way', () {
       final s = journalPrivacyCopy(
+        AppLocalizationsEn(),
         partnerFirstName: 'Ama',
         linked: true,
         aiFlag: null,
@@ -88,6 +92,7 @@ void main() {
 
     test('not linked with AI on: neither AI nor "never shared"', () {
       final s = journalPrivacyCopy(
+        AppLocalizationsEn(),
         partnerFirstName: null,
         linked: false,
         aiFlag: true,
@@ -98,6 +103,7 @@ void main() {
 
     test('not linked: no partner line', () {
       final s = journalPrivacyCopy(
+        AppLocalizationsEn(),
         partnerFirstName: null,
         linked: false,
         aiFlag: false,

@@ -48,9 +48,15 @@ class JournalEntryArgs {
 }
 
 /// What Insert offers in a journal entry.
-const journalBlockTools = <(PlanningBlockType, IconData, String)>[
-  (PlanningBlockType.text, Icons.notes_rounded, 'Text'),
-  (PlanningBlockType.photo, Icons.photo_library_outlined, 'Photo'),
+List<(PlanningBlockType, IconData, String)> journalBlockTools(
+  AppLocalizations loc,
+) => [
+  (PlanningBlockType.text, Icons.notes_rounded, loc.reflectionJournal_blockText),
+  (
+    PlanningBlockType.photo,
+    Icons.photo_library_outlined,
+    loc.reflectionJournal_blockPhoto,
+  ),
 ];
 
 enum _EntryMenu { pin, unpin, delete, support }
@@ -174,7 +180,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
         await _ctl.addBlock('text', payload: {'delta': ops});
         return true;
       } catch (_) {
-        if (mounted) context.showWarningSnackbar('That needs a connection. Your writing is kept.');
+        if (mounted) context.showWarningSnackbar(AppLocalizations.of(context)!.reflectionJournal_needsConnectionKept);
         return false;
       }
     }
@@ -204,10 +210,10 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
         theirs: c.theirsText,
         mine: mine,
         title: c.gone
-            ? 'This part was removed on another device'
+            ? AppLocalizations.of(context)!.reflectionJournal_conflictGone
             : c.kept
-            ? "This part couldn't be saved"
-            : 'You changed this on another device',
+            ? AppLocalizations.of(context)!.reflectionJournal_conflictKept
+            : AppLocalizations.of(context)!.reflectionJournal_conflictChanged,
       );
       if (choice == null) break;
       var kept = true;
@@ -216,7 +222,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
           kept = await _keepMine(sync, c);
         case ConflictChoice.copyMine:
           await Clipboard.setData(ClipboardData(text: mine));
-          if (mounted) context.showInfoSnackbar('Your text is copied.');
+          if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.reflectionJournal_textCopied);
         case ConflictChoice.useTheirs:
           break;
       }
@@ -277,11 +283,11 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
     try {
       await f();
     } on JournalLimitReached {
-      if (mounted) context.showWarningSnackbar('This entry is full (50 parts, 10 photos).');
+      if (mounted) context.showWarningSnackbar(AppLocalizations.of(context)!.reflectionJournal_entryFull(50, 10));
     } on JournalOffline {
-      if (mounted) context.showWarningSnackbar('That needs a connection. Your writing is kept.');
+      if (mounted) context.showWarningSnackbar(AppLocalizations.of(context)!.reflectionJournal_needsConnectionKept);
     } catch (_) {
-      if (mounted) context.showErrorSnackbar("Couldn't do that. Please try again.");
+      if (mounted) context.showErrorSnackbar(AppLocalizations.of(context)!.reflectionJournal_actionFailed);
     }
   }
 
@@ -295,14 +301,14 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       // Full: said before a photo is picked, never after it went up (I-5).
       final blocks = _last?.blocks ?? const <JournalBlock>[];
       if (blocks.length >= 50 || blocks.where((b) => b.isPhoto).length + _held.length >= 10) {
-        context.showWarningSnackbar('This entry is full (50 parts, 10 photos).');
+        context.showWarningSnackbar(AppLocalizations.of(context)!.reflectionJournal_entryFull(50, 10));
         return;
       }
       // A photo needs the entry on the server (one written offline is
       // created first).
       final sync = _sync;
       if (sync != null && !await sync.ensureOnServer(widget.entryId)) {
-        if (mounted) context.showWarningSnackbar('Photos need a connection.');
+        if (mounted) context.showWarningSnackbar(AppLocalizations.of(context)!.reflectionJournal_photosNeedConnection);
         return;
       }
       if (!mounted) return;
@@ -313,7 +319,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       final picked = await ref.read(planningPhotoPickerProvider)(source, 1);
       if (!mounted) return;
       if (picked.photos.isEmpty) {
-        if (picked.rejected > 0) context.showWarningSnackbar("That photo couldn't be used.");
+        if (picked.rejected > 0) context.showWarningSnackbar(AppLocalizations.of(context)!.reflectionJournal_photoRejected);
         return;
       }
       final path = await _upload(picked.photos.first);
@@ -335,7 +341,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
         // Held on the entry until Retry or Discard (audit M-4).
         ref.read(journalHeldPhotosProvider.notifier).hold(widget.entryId, jpeg);
       } else if (mounted) {
-        context.showErrorSnackbar("Couldn't add this photo — try again.", actionLabel: 'Retry', onAction: () async {
+        context.showErrorSnackbar(AppLocalizations.of(context)!.reflectionJournal_photoAddFailed, actionLabel: AppLocalizations.of(context)!.reflectionJournal_retry, onAction: () async {
           final retried = await _upload(jpeg);
           if (retried != null) await _place('photo', {'path': retried});
         });
@@ -390,14 +396,14 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       widget: ConfirmationDialog(
         type: ConfirmationType.warning,
         icon: Icons.delete,
-        title: 'Delete this entry?',
-        message: "This can't be undone. The entry, its photos and its reflection will be permanently removed.",
-        confirmText: 'Delete',
+        title: AppLocalizations.of(context)!.reflectionJournal_deleteEntryTitle,
+        message: AppLocalizations.of(context)!.reflectionJournal_deleteEntryBody,
+        confirmText: AppLocalizations.of(context)!.reflectionJournal_delete,
         onConfirm: () async {
           try {
             await _repo.purgeEntry(widget.entryId);
           } catch (_) {
-            if (mounted) context.showErrorSnackbar("Couldn't delete it. Please try again.");
+            if (mounted) context.showErrorSnackbar(AppLocalizations.of(context)!.reflectionJournal_deleteEntryFailed);
             return;
           }
           _list.forget(widget.entryId);
@@ -409,6 +415,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final async = ref.watch(journalEntryDetailProvider(widget.entryId));
     _last = async.valueOrNull ?? _last;
     if (async.hasValue && !_conflictsChecked && _sync != null) {
@@ -431,7 +438,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               actions: [
                 if (async.valueOrNull case final d?)
                   GlassMenuButton<_EntryMenu>(
-                    tooltip: 'Entry options',
+                    tooltip: loc.reflectionJournal_entryOptions,
                     circleIcon: Icons.more_vert,
                     onSelected: (m) => switch (m) {
                       _EntryMenu.pin => _guard(() => _ctl.setPinned(true)),
@@ -441,15 +448,15 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                     },
                     itemBuilder: (_) => [
                       if (d.entry.pinnedAt == null)
-                        const GlassMenuItem(value: _EntryMenu.pin, label: 'Pin')
+                        GlassMenuItem(value: _EntryMenu.pin, label: loc.reflectionJournal_pin)
                       else
-                        const GlassMenuItem(value: _EntryMenu.unpin, label: 'Unpin'),
-                      const GlassMenuItem(value: _EntryMenu.delete, label: 'Delete', destructive: true),
+                        GlassMenuItem(value: _EntryMenu.unpin, label: loc.reflectionJournal_unpin),
+                      GlassMenuItem(value: _EntryMenu.delete, label: loc.reflectionJournal_delete, destructive: true),
                       // Spec 1 W9c: always there (batch-8 ruling I-4: support
                       // never waits for journal_ai_insights).
                       GlassMenuItem(
                         value: _EntryMenu.support,
-                        label: AppLocalizations.of(context)!.support_needSupportNow,
+                        label: loc.support_needSupportNow,
                       ),
                     ],
                   ),
@@ -459,11 +466,11 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               Expanded(
                 child: async.when(
                   skipLoadingOnReload: true,
-                  loading: () => const NoteEntrySkeleton(label: 'Loading entry'),
+                  loading: () => NoteEntrySkeleton(label: loc.reflectionJournal_loadingEntry),
                   error: (e, _) => Center(
                     child: ErrorStateWidget(
-                      title: "Couldn't open this entry",
-                      primaryActionLabel: 'Try again',
+                      title: loc.reflectionJournal_entryOpenFailed,
+                      primaryActionLabel: loc.reflectionJournal_tryAgain,
                       onPrimaryAction: () => ref.invalidate(journalEntryDetailProvider(widget.entryId)),
                     ),
                   ),
@@ -479,7 +486,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   onDiscard: () => ref.read(journalHeldPhotosProvider.notifier).release(widget.entryId, jpeg),
                 ),
               if (async.hasValue)
-                PlanningRibbon(key: _ribbonKey, tools: journalBlockTools, onInsert: (t) => _insert(t)),
+                PlanningRibbon(key: _ribbonKey, tools: journalBlockTools(loc), onInsert: (t) => _insert(t)),
             ]),
           ),
         ),
@@ -512,9 +519,9 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
           // Subscriptions phase 3: a new reflection needs Solo; one already
           // written stays above.
           if (ref.watch(journalPremiumAnswersProvider).contains(widget.entryId))
-            const Padding(
-              padding: EdgeInsets.only(top: Spacing.md),
-              child: PremiumNotice(message: 'Reflections are part of Solo.', need: PremiumNeed.solo),
+            Padding(
+              padding: const EdgeInsets.only(top: Spacing.md),
+              child: PremiumNotice(message: AppLocalizations.of(context)!.reflectionJournal_reflectionsSolo, need: PremiumNeed.solo),
             ),
         ],
         const SizedBox(height: Spacing.xxl * 2),
@@ -523,9 +530,10 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       onReorder: (from, to) => _guard(() => _ctl.moveBlock(d.blocks[from].id, to > from ? to - 1 : to)),
       itemBuilder: (context, i) {
         final b = d.blocks[i];
-        final name = b.isPhoto ? 'photo' : 'text';
+        final loc = AppLocalizations.of(context)!;
+        final kind = b.isPhoto ? 'photo' : 'text';
         final menu = GlassMenuButton<_BlockMenu>(
-          tooltip: 'Options for $name',
+          tooltip: loc.reflectionJournal_blockOptions(kind),
           // PopupMenuButton's own icon and colour.
           icon: Icon(Icons.adaptive.more, color: IconTheme.of(context).color),
           // PopupMenuButton did nothing with no rows; a lone block has none.
@@ -536,9 +544,9 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
             _BlockMenu.remove => _remove(b.id),
           },
           itemBuilder: (_) => [
-            if (i > 0) const GlassMenuItem(value: _BlockMenu.up, label: 'Move up'),
-            if (i < d.blocks.length - 1) const GlassMenuItem(value: _BlockMenu.down, label: 'Move down'),
-            if (d.blocks.length > 1) const GlassMenuItem(value: _BlockMenu.remove, label: 'Remove', destructive: true),
+            if (i > 0) GlassMenuItem(value: _BlockMenu.up, label: loc.reflectionJournal_moveUp),
+            if (i < d.blocks.length - 1) GlassMenuItem(value: _BlockMenu.down, label: loc.reflectionJournal_moveDown),
+            if (d.blocks.length > 1) GlassMenuItem(value: _BlockMenu.remove, label: loc.reflectionJournal_remove, destructive: true),
           ],
         );
         final body = b.isText
@@ -548,13 +556,14 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                 delta: b.delta,
                 version: b.version,
                 autofocus: widget.isNew && b.id == firstText,
-                placeholder: 'Write what’s on your mind…',
+                placeholder: loc.reflectionJournal_placeholder,
                 saverFor: (ref) => JournalTextSaver(
                   ref,
                   widget.entryId,
                   visit: _visit,
                   titleFromFirstLine: () =>
                       b.id == firstText && (_last?.entry.title ?? '').trim().isEmpty,
+                  loc: loc,
                 ),
               )
             : JournalPhotoBlock(path: b.photoPath ?? '');
@@ -663,7 +672,7 @@ class _TitleFieldState extends ConsumerState<_TitleField> {
     } catch (_) {
       if (mounted) {
         _c.text = widget.detail.entry.title ?? '';
-        context.showErrorSnackbar("Couldn't rename it. Please try again.");
+        context.showErrorSnackbar(AppLocalizations.of(context)!.reflectionJournal_renameFailed);
       }
     }
   }
@@ -729,7 +738,7 @@ class _PromptCard extends StatelessWidget {
         Icon(Icons.lightbulb_outline_rounded, color: scheme.primary, size: 20),
         const SizedBox(width: Spacing.sm),
         Expanded(child: Text(prompt, style: Theme.of(context).textTheme.bodyMedium)),
-        IconButton(tooltip: 'Dismiss prompt', icon: const Icon(Icons.close_rounded), onPressed: onDismiss),
+        IconButton(tooltip: AppLocalizations.of(context)!.reflectionJournal_dismissPrompt, icon: const Icon(Icons.close_rounded), onPressed: onDismiss),
       ]),
     );
   }
@@ -752,7 +761,7 @@ class _ReflectionCard extends StatelessWidget {
         // Spec 1 W10a: the tone chip moves under the title when they
         // no longer fit side by side.
         Wrap(crossAxisAlignment: WrapCrossAlignment.center, runSpacing: Spacing.xs, children: [
-          Text('A reflection', style: text.titleSmall),
+          Text(AppLocalizations.of(context)!.reflectionJournal_aReflection, style: text.titleSmall),
           if (tone != null) ...[
             const SizedBox(width: Spacing.sm),
             Chip(label: Text(tone!), visualDensity: VisualDensity.compact),

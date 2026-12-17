@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_journal.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 ProviderContainer _container(FakeJournalRepository repo, {FakeJournalMedia? media}) {
   final c = ProviderContainer(overrides: [
@@ -84,10 +85,10 @@ void main() {
   test('snippets and row titles never carry more than 80 characters', () {
     expect(journalSnippet('a  b\n\nc'), 'a b c');
     expect(journalSnippet('x' * 200).length, 80);
-    expect(journalRowTitle(null), 'Start your first reflection');
+    expect(journalRowTitle(AppLocalizationsEn(), null), 'Start your first reflection');
     final e = JournalEntry(id: '1', userId: 'u', content: 'Body text', createdAt: DateTime(2026), updatedAt: DateTime(2026));
-    expect(journalRowTitle(e), 'Body text');
-    expect(journalRowTitle(e.copyWith(title: 'My title')), 'My title');
+    expect(journalRowTitle(AppLocalizationsEn(), e), 'Body text');
+    expect(journalRowTitle(AppLocalizationsEn(), e.copyWith(title: 'My title')), 'My title');
   });
 
   test('closing an entry refreshes the Conversations reflection line too', () async {

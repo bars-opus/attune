@@ -11,12 +11,20 @@ class YourWeekCard extends ConsumerWidget {
   const YourWeekCard({super.key});
 
   static const _rows = <(String, int? Function(WeeklyCheckinAnswers))>[
-    ('Communication', _communication),
-    ('Connection', _connection),
-    ('Conflict health', _conflictHealth),
-    ('Alignment', _alignment),
-    ('Emotional safety answer', _safety),
+    ('communication', _communication),
+    ('connection', _connection),
+    ('conflict_health', _conflictHealth),
+    ('alignment', _alignment),
+    ('safety', _safety),
   ];
+
+  static String _rowLabel(AppLocalizations loc, String key) => switch (key) {
+    'communication' => loc.pulse_dimCommunication,
+    'connection' => loc.pulse_dimConnection,
+    'conflict_health' => loc.pulse_conflictHealthTitle,
+    'alignment' => loc.pulse_dimAlignment,
+    _ => loc.pulse_yourWeekSafetyAnswer,
+  };
 
   static int? _communication(WeeklyCheckinAnswers a) => a.communication;
   static int? _connection(WeeklyCheckinAnswers a) => a.connection;
@@ -27,6 +35,7 @@ class YourWeekCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final weekAsync = ref.watch(yourWeekProvider);
@@ -41,25 +50,25 @@ class YourWeekCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Your week',
+                loc.pulse_yourWeekTitle,
                 style: textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
               ),
               Gap(Spacing.xs.h),
               Text(
-                'Only you can see this.',
+                loc.pulse_yourWeekPrivate,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
               Gap(Spacing.md.h),
               if (checkin == null)
-                Text('No check-in this week yet.', style: textTheme.bodyMedium)
+                Text(loc.pulse_yourWeekNone, style: textTheme.bodyMedium)
               else ...[
                 Row(
                   children: [
-                    Text('Emotional safety', style: textTheme.bodyMedium),
+                    Text(loc.pulse_dimEmotionalSafety, style: textTheme.bodyMedium),
                     const Spacer(),
                     Text(
                       week.emotionalSafety?.toString() ?? '—',
@@ -71,14 +80,14 @@ class YourWeekCard extends ConsumerWidget {
                 ),
                 Gap(Spacing.xs.h),
                 Text(
-                  'From your check-in and the moments you both logged.',
+                  loc.pulse_yourWeekSafetyNote,
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
                 Gap(Spacing.md.h),
                 Text(
-                  'Your answers',
+                  loc.pulse_yourAnswers,
                   style: textTheme.labelLarge?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -89,10 +98,10 @@ class YourWeekCard extends ConsumerWidget {
                     padding: EdgeInsets.only(bottom: Spacing.xs.h),
                     child: Row(
                       children: [
-                        Text(label, style: textTheme.bodyMedium),
+                        Text(_rowLabel(loc, label), style: textTheme.bodyMedium),
                         const Spacer(),
                         Text(switch (read(checkin)) {
-                          null => 'Not this week',
+                          null => loc.pulse_yourWeekNotThisWeek,
                           final v => '$v/10',
                         }, style: textTheme.bodyMedium),
                       ],

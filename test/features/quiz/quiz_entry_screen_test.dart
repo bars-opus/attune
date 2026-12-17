@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<void> _pump(WidgetTester tester, String type) async {
   tester.view.physicalSize = const Size(1170, 2532);
@@ -16,7 +17,7 @@ Future<void> _pump(WidgetTester tester, String type) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (_, __) => QuizEntryScreen(quizType: type),

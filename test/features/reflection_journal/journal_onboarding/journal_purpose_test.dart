@@ -10,14 +10,15 @@ import 'package:attune/features/reflection_journal/data/journal_purpose.dart';
 import 'package:attune/features/reflection_journal/data/journal_purpose_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 void main() {
   group('prompts', () {
     test('three prompts for each purpose, unique, never yes/no', () {
       final all = <String>[];
       for (final purpose in JournalPurpose.values) {
-        expect(purpose.prompts, hasLength(3), reason: purpose.name);
-        all.addAll(purpose.prompts);
+        expect(purpose.promptsFor(AppLocalizationsEn()), hasLength(3), reason: purpose.name);
+        all.addAll(purpose.promptsFor(AppLocalizationsEn()));
       }
       expect(all.toSet(), hasLength(all.length));
       for (final prompt in all) {
@@ -43,9 +44,9 @@ void main() {
       for (final purpose in JournalPurpose.values) {
         final seen = <String>{};
         for (var seed = 0; seed < 40; seed++) {
-          seen.add(journalPurposePrompt(purpose, random: Random(seed)));
+          seen.add(journalPurposePrompt(AppLocalizationsEn(), purpose, random: Random(seed)));
         }
-        expect(seen, purpose.prompts.toSet(), reason: purpose.name);
+        expect(seen, purpose.promptsFor(AppLocalizationsEn()).toSet(), reason: purpose.name);
       }
     });
 
@@ -63,7 +64,7 @@ void main() {
     });
 
     test("today's prompt bank is untouched", () {
-      expect(journalPrompts, hasLength(32));
+      expect(journalPromptsFor(AppLocalizationsEn()), hasLength(32));
     });
   });
 

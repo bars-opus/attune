@@ -7,12 +7,14 @@ import 'package:attune/features/quiz/presentation/screens/love_language_result_s
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Widget _app(Widget home) => ProviderScope(
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home),
   ),
 );
 
@@ -54,9 +56,9 @@ void main() {
     });
 
     test('the summary names what helps a lot, never a type', () {
-      expect(_v2.summary, 'A lot: words, help');
+      expect(_v2.summaryFor(AppLocalizationsEn()), 'A lot: words, help');
       final none = LoveLanguageResult(ratings: const {}, moments: const {}, updatedAt: DateTime.utc(2026));
-      expect(none.summary, 'Not set yet');
+      expect(none.summaryFor(AppLocalizationsEn()), 'Not set yet');
     });
   });
 
@@ -117,7 +119,7 @@ void main() {
     await t.pumpWidget(ProviderScope(
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(navigatorKey: nav, home: const Text('Home')),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, navigatorKey: nav, home: const Text('Home')),
       ),
     ));
     nav.currentState!.push(MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Profile'))));

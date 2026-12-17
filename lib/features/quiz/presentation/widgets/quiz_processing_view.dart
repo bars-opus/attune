@@ -79,7 +79,7 @@ class _QuizProcessingViewState extends State<QuizProcessingView>
             Semantics(
               label: widget.semanticsLabel,
               child: Text(
-                'Analysing your answers...',
+                AppLocalizations.of(context)!.quiz_analysing,
                 style: textTheme.titleMedium?.copyWith(
                   color: colorScheme.onSurface,
                 ),

@@ -8,13 +8,13 @@ class PulsePausedState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.all(Spacing.lg.w),
-      child: const EmptyStateWidget(
+      child: EmptyStateWidget(
         icon: Icons.pause_circle_outline,
-        title: 'Pulse is paused',
-        subtitle:
-            'Nothing is computed or shown while your relationship is paused.',
+        title: loc.pulse_pausedTitle,
+        subtitle: loc.pulse_pausedBody,
       ),
     );
   }

@@ -1,5 +1,10 @@
 // lib/features/quiz/providers/quiz_providers.dart
 
+import 'dart:ui' show Locale;
+
+import 'package:attune/core/providers/locale_provider.dart' show currentLocaleProvider;
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart'
     show currentUserProvider;
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
@@ -323,6 +328,17 @@ class QuizCompletionStatus {
   });
 }
 
+/// The words for the quiz status lines, in the app's language (the provider
+/// has no BuildContext). A locale the app has no words for falls back to
+/// English; it never hides the person's completed quizzes.
+AppLocalizations quizStatusLocalizations(Locale locale) {
+  try {
+    return lookupAppLocalizations(locale);
+  } catch (_) {
+    return lookupAppLocalizations(const Locale('en'));
+  }
+}
+
 // Get all quizzes status for the current user
 final userQuizzesStatusProvider = FutureProvider<
   Map<String, QuizCompletionStatus>
@@ -333,6 +349,7 @@ final userQuizzesStatusProvider = FutureProvider<
   final supabase = ref.read(supabaseClientProvider);
   final userId = supabase.auth.currentUser?.id;
   if (userId == null) return {};
+  final loc = quizStatusLocalizations(ref.watch(currentLocaleProvider));
 
   final profileRes =
       await supabase
@@ -355,8 +372,6 @@ final userQuizzesStatusProvider = FutureProvider<
       avoidanceScore: attachmentData['avoidance_score'] ?? 0,
       resultType: attachmentData['type'] ?? 'secure',
       displayName: attachmentData['display_name'] ?? 'Secure',
-      poeticDescription: '',
-      practiceBullets: [],
       securePercentage: 0,
       anxiousPercentage: 0,
       avoidantPercentage: 0,
@@ -364,7 +379,7 @@ final userQuizzesStatusProvider = FutureProvider<
     );
     result['attachment'] = QuizCompletionStatus(
       completed: true,
-      displayName: attachmentData['display_name'],
+      displayName: attachmentDisplayName(loc, attachmentResult.resultType),
       result: attachmentResult,
     );
   } else {
@@ -381,7 +396,7 @@ final userQuizzesStatusProvider = FutureProvider<
   result['love_language'] = QuizCompletionStatus(
     completed:
         completedQuizzes.contains('love_language') && loveLanguageData != null,
-    displayName: loveLanguageData?.summary,
+    displayName: loveLanguageData?.summaryFor(loc),
     loveLanguageResult: loveLanguageData,
   );
 
@@ -397,7 +412,7 @@ final userQuizzesStatusProvider = FutureProvider<
   result['communication'] = QuizCompletionStatus(
     completed:
         completedQuizzes.contains('communication') && communicationData != null,
-    displayName: communicationData?.getPrimaryDisplay(),
+    displayName: communicationData?.getPrimaryDisplay(loc),
     communicationStyleResult: communicationData,
   );
   final conflictData =
@@ -413,8 +428,8 @@ final userQuizzesStatusProvider = FutureProvider<
         conflictData == null
             ? null
             : conflictData.isTied || conflictData.isMixed
-            ? conflictData.getMixedDisplay()
-            : conflictData.getPrimaryDisplay(),
+            ? conflictData.getMixedDisplay(loc)
+            : conflictData.getPrimaryDisplay(loc),
     conflictStyleResult: conflictData,
   );
 

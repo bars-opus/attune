@@ -7,11 +7,11 @@ class CheckinBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     return SemanticContainerWidget(
-      title: 'Weekly check-in',
-      content:
-          'A private weekly check-in, just for you. It takes about 60 seconds.',
+      title: loc.pulse_weeklyCheckin,
+      content: loc.pulse_bannerBody,
       icon: Icons.schedule,
       backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
       borderColor: colorScheme.primary,
@@ -20,7 +20,7 @@ class CheckinBanner extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.only(top: Spacing.md.h),
         child: AppButton(
-          label: 'Open check-in',
+          label: loc.pulse_openCheckin,
           onPressed: () {
             context.pushNamed('weeklyCheckin');
           },

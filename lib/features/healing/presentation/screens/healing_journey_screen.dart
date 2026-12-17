@@ -20,12 +20,13 @@ class HealingJourneyScreen extends ConsumerWidget {
     final journeyAsync = ref.watch(healingJourneyProvider);
     final startContextAsync = ref.watch(healingStartContextProvider);
     final docs = HealingDocs();
+    final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         title: Text(
-          'Healing journey',
+          loc.healing_journeyTitle,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withOpacity(0.8),
@@ -35,7 +36,7 @@ class HealingJourneyScreen extends ConsumerWidget {
         actions: [
           CircleIconButton(
             icon: Icons.notes_rounded,
-            tooltip: 'Docs',
+            tooltip: loc.healing_docsTooltip,
             onPressed: () {
               BottomSheetUtils.showDocumentationBottomSheet(
                 context: context,
@@ -53,7 +54,10 @@ class HealingJourneyScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error:
             (error, stack) => Center(
-              child: ErrorStateWidget(subtitle: 'Error: $error', title: ''),
+              child: ErrorStateWidget(
+                subtitle: loc.healing_loadError('$error'),
+                title: '',
+              ),
             ),
         data: (journey) {
           if (journey == null) {
@@ -71,8 +75,8 @@ class HealingJourneyScreen extends ConsumerWidget {
                 // Progress overview
                 Text(
                   journey.isFullyComplete
-                      ? '✨ Journey complete'
-                      : 'Stage ${journey.currentStage} of 5',
+                      ? loc.healing_journeyComplete
+                      : loc.healing_stageOfFive(journey.currentStage),
                   style: textTheme.bodyMedium,
                 ),
                 Gap(Spacing.sm.h),
@@ -134,7 +138,7 @@ class HealingJourneyScreen extends ConsumerWidget {
                               ),
                               Gap(Spacing.xs.h),
                               Text(
-                                _getStageLabel(stage),
+                                _getStageLabel(loc, stage),
                                 style: textTheme.labelSmall?.copyWith(
                                   color:
                                       isComplete
@@ -157,7 +161,7 @@ class HealingJourneyScreen extends ConsumerWidget {
 
                 // Stage description and action
                 Text(
-                  _getStageTitle(journey.currentStage),
+                  _getStageTitle(loc, journey.currentStage),
                   style: textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colorScheme.onSurface,
@@ -166,7 +170,7 @@ class HealingJourneyScreen extends ConsumerWidget {
                 ),
                 // Gap(Spacing.md.h),
                 Text(
-                  _getStageDescription(journey.currentStage),
+                  _getStageDescription(loc, journey.currentStage),
                   style: textTheme.bodyMedium,
                 ),
                 const Spacer(),
@@ -179,7 +183,7 @@ class HealingJourneyScreen extends ConsumerWidget {
                 ] else ...[
                   AppButton(
                     elevation: 0,
-                    label: 'Continue →',
+                    label: loc.healing_continueArrow,
                     onPressed: () {
                       context.pushNamed(
                         'healingStage',
@@ -206,6 +210,7 @@ class HealingJourneyScreen extends ConsumerWidget {
     WidgetRef ref,
     AsyncValue<HealingStartContext?> startContextAsync,
   ) {
+    final loc = AppLocalizations.of(context)!;
     return Center(
       child: startContextAsync.when(
         loading: () => const CircularProgressIndicator(),
@@ -213,11 +218,9 @@ class HealingJourneyScreen extends ConsumerWidget {
         data: (startContext) {
           return EmptyStateWidget(
             icon: Icons.healing_outlined,
-            title:
-                'When you\'re ready, a healing journey is available. This private journey is here for you when you need it.',
-            subtitle:
-                'Healing Mode becomes available after an ended relationship or a previously saved journey.',
-            actionLabel: startContext == null ? '' : 'Start journey',
+            title: loc.healing_emptyTitle,
+            subtitle: loc.healing_emptySubtitle,
+            actionLabel: startContext == null ? '' : loc.healing_startJourney,
             onAction:
                 startContext == null
                     ? () {}
@@ -243,52 +246,52 @@ class HealingJourneyScreen extends ConsumerWidget {
     };
   }
 
-  String _getStageLabel(int stage) {
+  String _getStageLabel(AppLocalizations loc, int stage) {
     switch (stage) {
       case 1:
-        return 'Reflect';
+        return loc.healing_stageLabelReflect;
       case 2:
-        return 'Post-mortem';
+        return loc.healing_stageLabelPostMortem;
       case 3:
-        return 'Patterns';
+        return loc.healing_stageLabelPatterns;
       case 4:
-        return 'Portrait';
+        return loc.healing_stageLabelPortrait;
       case 5:
-        return 'Readiness';
+        return loc.healing_stageLabelReadiness;
       default:
         return '';
     }
   }
 
-  String _getStageTitle(int stage) {
+  String _getStageTitle(AppLocalizations loc, int stage) {
     switch (stage) {
       case 1:
-        return 'Reflection';
+        return loc.healing_stageTitleReflection;
       case 2:
-        return 'Relationship reflection';
+        return loc.healing_stageTitleRelationshipReflection;
       case 3:
-        return 'Pattern awareness';
+        return loc.healing_stageTitlePatternAwareness;
       case 4:
-        return 'Your personal pattern portrait';
+        return loc.healing_stageTitlePortrait;
       case 5:
-        return 'Readiness check-in';
+        return loc.healing_stageTitleReadiness;
       default:
         return '';
     }
   }
 
-  String _getStageDescription(int stage) {
+  String _getStageDescription(AppLocalizations loc, int stage) {
     switch (stage) {
       case 1:
-        return 'Take a moment to reflect on what you learned from this relationship.';
+        return loc.healing_stageDescReflection;
       case 2:
-        return 'A grounded, non-blaming observation about patterns that were present.';
+        return loc.healing_stageDescPostMortem;
       case 3:
-        return 'Your quiz dimensions and relationship tendencies, with clear source labels.';
+        return loc.healing_stageDescPatterns;
       case 4:
-        return 'A warm synthesis of how you show up in relationships.';
+        return loc.healing_stageDescPortrait;
       case 5:
-        return 'Seven self-reflection questions to check in with yourself.';
+        return loc.healing_stageDescReadiness;
       default:
         return '';
     }
@@ -306,6 +309,7 @@ class _RetakeReadinessButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     final attemptAsync = ref.watch(latestReadinessAttemptProvider(journey.id));
 
     final submittedAtRaw = attemptAsync.valueOrNull?['submitted_at'] as String?;
@@ -327,7 +331,7 @@ class _RetakeReadinessButton extends ConsumerWidget {
       children: [
         AppButton(
           elevation: 0,
-          label: 'Retake readiness check-in',
+          label: loc.healing_retakeButton,
           onPressed:
               canRetake
                   ? () {
@@ -348,9 +352,7 @@ class _RetakeReadinessButton extends ConsumerWidget {
         if (!canRetake && !isResolving) ...[
           Gap(Spacing.sm.h),
           Text(
-            daysRemaining == 1
-                ? 'You can retake this in 1 day.'
-                : 'You can retake this in $daysRemaining days.',
+            loc.healing_retakeInDays(daysRemaining),
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.6),
             ),

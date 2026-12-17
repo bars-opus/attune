@@ -18,7 +18,7 @@ class QuestionScreen extends StatelessWidget {
 
   const QuestionScreen({
     super.key,
-    this.title = 'Attachment style',
+    required this.title,
     required this.screenIndex,
     required this.totalScreens,
     this.totalQuestionCount,
@@ -82,7 +82,10 @@ class QuestionScreen extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerRight,
               child: Text(
-                'Screen ${screenIndex + 1} of $totalScreens',
+                AppLocalizations.of(context)!.quiz_screenCounter(
+                  screenIndex + 1,
+                  totalScreens,
+                ),
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
@@ -103,7 +106,7 @@ class QuestionScreen extends StatelessWidget {
                       return _buildQuestionCard(
                         context,
                         questionNumber: localIndex + 1 + (screenIndex * 5),
-                        questionText: question.text,
+                        questionText: question.textFor(AppLocalizations.of(context)!),
                         currentValue: currentAnswer,
                         onChanged:
                             (value) =>
@@ -128,7 +131,7 @@ class QuestionScreen extends StatelessWidget {
                 if (!isFirstScreen)
                   Expanded(
                     child: AppButton(
-                      label: '← Previous',
+                      label: AppLocalizations.of(context)!.quiz_previous,
                       onPressed: onPrevious,
                       size: ButtonSize.medium,
                       customColor: colorScheme.surfaceContainerHighest,
@@ -138,7 +141,9 @@ class QuestionScreen extends StatelessWidget {
                 if (!isFirstScreen) Gap(Spacing.md.w),
                 Expanded(
                   child: AppButton(
-                    label: isLastScreen ? 'Submit' : 'Next →',
+                    label: isLastScreen
+                        ? AppLocalizations.of(context)!.quiz_submit
+                        : AppLocalizations.of(context)!.quiz_next,
                     onPressed: _allQuestionsAnswered ? onNext : null,
                     size: ButtonSize.medium,
                   ),
@@ -173,7 +178,7 @@ class QuestionScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Q$questionNumber',
+            AppLocalizations.of(context)!.quiz_questionNumber(questionNumber),
             style: textTheme.labelMedium?.copyWith(
               color: colorScheme.primary,
               fontWeight: FontWeight.w600,
@@ -232,13 +237,13 @@ class QuestionScreen extends StatelessWidget {
                     Gap(Spacing.xs.h),
                     if (value == 1)
                       Text(
-                        'Strongly\ndisagree',
+                        AppLocalizations.of(context)!.quiz_stronglyDisagree,
                         style: textTheme.labelSmall,
                         textAlign: TextAlign.center,
                       ),
                     if (value == 7)
                       Text(
-                        'Strongly\nagree',
+                        AppLocalizations.of(context)!.quiz_stronglyAgree,
                         style: textTheme.labelSmall,
                         textAlign: TextAlign.center,
                       ),

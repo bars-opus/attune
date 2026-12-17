@@ -36,7 +36,7 @@ class PulseIdentityRow extends ConsumerWidget {
       title: conversation.name,
       subTitleFontSize: 12.h,
       textMainAxisAlignment: MainAxisAlignment.center,
-      subtitle: '"Choose a couple tag like Japerl34" or "TeamNogre".',
+      subtitle: AppLocalizations.of(context)!.pulse_identityHint,
       // InfoRowWidget's constructor asserts icon != null || imageUrl !=
       // null — a bare null (no avatar set yet, the common state for a
       // brand-new couple) would fail it, even though the ProfileAvatar
@@ -203,7 +203,10 @@ class _PulseIdentityEditSheetState
     } catch (_) {
       if (!mounted) return;
       // Checklist 5.5: generic, no internal error text surfaced.
-      setState(() => _errorMessage = "Couldn't update the name — try again.");
+      setState(
+        () =>
+            _errorMessage = AppLocalizations.of(context)!.pulse_nameUpdateFailed,
+      );
     } finally {
       if (mounted) setState(() => _isSavingName = false);
 
@@ -235,8 +238,7 @@ class _PulseIdentityEditSheetState
       if (!mounted) return;
       setState(
         () =>
-            _errorMessage =
-                "That photo couldn't be used — try a different one.",
+            _errorMessage = AppLocalizations.of(context)!.pulse_photoRejected,
       );
       return;
     }
@@ -276,7 +278,9 @@ class _PulseIdentityEditSheetState
       // avatar here stayed stale until the sheet was reopened.
       setState(() => _localAvatarPath = prepared.file.path);
       ref.read(conversationsRefreshProvider.notifier).state++;
-      context.showSuccessSnackbar('Chat photo updated.');
+      context.showSuccessSnackbar(
+        AppLocalizations.of(context)!.pulse_photoUpdated,
+      );
     } catch (error, stackTrace) {
       // diagnostic, not ChatLog.e: this is an infrastructure rejection
       // (RLS policy, storage MIME allowlist, RPC feature gate) whose
@@ -289,7 +293,11 @@ class _PulseIdentityEditSheetState
       );
       if (kDebugMode) debugPrintStack(stackTrace: stackTrace);
       if (!mounted) return;
-      setState(() => _errorMessage = "Couldn't update the photo — try again.");
+      setState(
+        () =>
+            _errorMessage =
+                AppLocalizations.of(context)!.pulse_photoUpdateFailed,
+      );
     } finally {
       if (mounted) setState(() => _isUploadingPhoto = false);
     }
@@ -298,6 +306,7 @@ class _PulseIdentityEditSheetState
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     // Only the photo's OWN upload blocks picking another photo — a name
     // autosave in flight is unrelated and must not lock the avatar (or,
     // below, the text field) while it lands.
@@ -307,7 +316,7 @@ class _PulseIdentityEditSheetState
       onTap: () => FocusScope.of(context).unfocus(),
       child: ListView(
         children: [
-          BottomSheetHeader(title: 'Edit chat identity'),
+          BottomSheetHeader(title: loc.pulse_editChatIdentity),
           Gap(Spacing.lg.h),
           GestureDetector(
             onTap: isUploading ? null : _changePhoto,
@@ -341,14 +350,14 @@ class _PulseIdentityEditSheetState
           AppTextButton(
             fontSize: 12.h,
             onPressed: isUploading ? null : _changePhoto,
-            text: 'Change photo',
+            text: loc.pulse_changePhoto,
           ),
           Gap(Spacing.md.h),
           AppTextFormField(
             fillColor: colorScheme.neutral,
             controller: _nameController,
-            label: 'Coupples name',
-            hintText: 'e.g. Japerl34',
+            label: loc.pulse_coupleNameLabel,
+            hintText: loc.pulse_coupleNameHint,
             // Deliberately NOT disabled while a save is in flight —
             // autosave fires constantly as the user types, and disabling
             // the field would steal focus and interrupt them mid-word on a
@@ -400,6 +409,7 @@ class _SaveStatusLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     final (String text, Color color, IconData? icon) = switch ((
       errorMessage,
@@ -411,10 +421,10 @@ class _SaveStatusLine extends StatelessWidget {
         colorScheme.error,
         Icons.error_outline,
       ),
-      (_, true, _) => ('Saving…', colorScheme.onSurfaceVariant, null),
-      (_, _, true) => ('Saved', colorScheme.success, Icons.check_rounded),
+      (_, true, _) => (loc.pulse_saving, colorScheme.onSurfaceVariant, null),
+      (_, _, true) => (loc.pulse_saved, colorScheme.success, Icons.check_rounded),
       _ => (
-        'Visible to both of you. Either partner can change this at any time.',
+        loc.pulse_nameVisibleToBoth,
         colorScheme.onSurfaceVariant,
         null,
       ),

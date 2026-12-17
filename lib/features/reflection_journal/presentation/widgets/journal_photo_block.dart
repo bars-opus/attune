@@ -1,4 +1,5 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,7 +26,7 @@ class JournalPhotoBlock extends ConsumerWidget {
     );
     return Semantics(
       image: true,
-      label: 'Photo',
+      label: AppLocalizations.of(context)!.reflectionJournal_blockPhoto,
       button: true,
       child: GestureDetector(
         onTap: url.hasValue

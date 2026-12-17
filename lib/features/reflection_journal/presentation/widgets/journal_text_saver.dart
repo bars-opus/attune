@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:attune/core/flags/journal_offline_search_flag.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/features/planning/presentation/widgets/note_text_block.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -31,14 +32,18 @@ class JournalVisit {
 /// server has them, never an error snackbar for no signal, long text going
 /// on in a new block. Otherwise as before.
 class JournalTextSaver extends NoteTextSaver {
-  JournalTextSaver(WidgetRef ref, this._entryId, {required this.visit, required this.titleFromFirstLine})
-    : _ctl = ref.read(journalEntryDetailProvider(_entryId).notifier),
+  JournalTextSaver(WidgetRef ref, this._entryId, {required this.visit, required this.titleFromFirstLine, required AppLocalizations loc})
+    : _loc = loc,
+      _ctl = ref.read(journalEntryDetailProvider(_entryId).notifier),
       _repo = ref.read(reflectionJournalRepositoryProvider),
       _on = ref.read(journalOfflineSearchOnProvider),
       _sync = ref.read(journalSyncProvider);
 
   final bool _on;
   final JournalSync? _sync;
+
+  /// The words this saver shows (the entry screen's language).
+  final AppLocalizations _loc;
 
   /// The outbox is used (decided per save: it may finish opening later).
   JournalSync? get _outbox => _on && (_sync?.available ?? false) ? _sync : null;
@@ -60,9 +65,9 @@ class JournalTextSaver extends NoteTextSaver {
   @override
   int get maxPayloadBytes => _outbox != null ? 1000000 : 16384;
   @override
-  String goneMessage(AppLocalizations l) => 'This part was removed on another device.';
+  String goneMessage(AppLocalizations l) => l.reflectionJournal_partRemovedSnack;
   @override
-  String conflictTitle(AppLocalizations l) => 'You changed this on another device';
+  String conflictTitle(AppLocalizations l) => l.reflectionJournal_conflictChanged;
 
   /// Tracked by the visit too: leaving while this is on its way waits for
   /// it before reflecting (otherwise the reflection reads the old text).
@@ -192,7 +197,11 @@ class JournalTextSaver extends NoteTextSaver {
 
   @override
   void showError(BuildContext context, Object error) =>
-      context.showErrorSnackbar(error is JournalTooLong ? 'That text is too long to save.' : "Couldn't save. We'll try again.");
+      context.showErrorSnackbar(
+        error is JournalTooLong
+            ? AppLocalizations.of(context)!.reflectionJournal_textTooLong
+            : AppLocalizations.of(context)!.reflectionJournal_saveRetrying,
+      );
 
   static String _plain(List<Map<String, dynamic>> ops) => [for (final op in ops) if (op['insert'] is String) op['insert'] as String].join();
 

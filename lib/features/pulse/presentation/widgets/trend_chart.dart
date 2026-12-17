@@ -34,7 +34,7 @@ class TrendChart extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              '4-week trend',
+              AppLocalizations.of(context)!.pulse_trendTitle,
               style: textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -45,7 +45,7 @@ class TrendChart extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'Learn more',
+                    AppLocalizations.of(context)!.pulse_learnMore,
                     style: textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: colorScheme.primary,
@@ -103,7 +103,7 @@ class TrendChart extends StatelessWidget {
                   ),
                   Gap(Spacing.sm.h),
                   Text(
-                    _getWeekLabel(index, week),
+                    _getWeekLabel(AppLocalizations.of(context)!, index, week),
                     style: textTheme.labelSmall?.copyWith(
                       color: colorScheme.onSurface.withOpacity(0.6),
                     ),
@@ -117,19 +117,23 @@ class TrendChart extends StatelessWidget {
     );
   }
 
-  String _getWeekLabel(int index, PulseScore? week) {
+  String _getWeekLabel(
+    AppLocalizations loc,
+    int index,
+    PulseScore? week,
+  ) {
     if (week != null) {
       return '${week.weekEnding.day}/${week.weekEnding.month}';
     }
     switch (index) {
       case 0:
-        return 'Week 1';
+        return loc.pulse_trendWeek1;
       case 1:
-        return 'Week 2';
+        return loc.pulse_trendWeek2;
       case 2:
-        return 'Week 3';
+        return loc.pulse_trendWeek3;
       case 3:
-        return 'Current';
+        return loc.pulse_trendCurrent;
       default:
         return '';
     }

@@ -73,24 +73,22 @@ class _ConflictStyleLoadingScreenState
           barrierDismissible: false,
           builder:
               (context) => AlertDialog(
-                title: const Text('Could not save your result'),
-                content: const Text(
-                  'Your answers are still saved on this device. You can try again now or go back and resume later.',
-                ),
+                title: Text(AppLocalizations.of(context)!.quiz_saveFailedTitle),
+                content: Text(AppLocalizations.of(context)!.quiz_saveFailedBody),
                 actions: [
                   TextButton(
                     onPressed: () {
                       Navigator.pop(context);
                       Navigator.pop(context);
                     },
-                    child: const Text('Back'),
+                    child: Text(AppLocalizations.of(context)!.quiz_back),
                   ),
                   TextButton(
                     onPressed: () {
                       Navigator.pop(context);
                       _saveResult();
                     },
-                    child: const Text('Try again'),
+                    child: Text(AppLocalizations.of(context)!.quiz_tryAgain),
                   ),
                 ],
               ),
@@ -100,8 +98,11 @@ class _ConflictStyleLoadingScreenState
   }
 
   @override
-  Widget build(BuildContext context) => const QuizProcessingView(
-    caption: 'Understanding how you respond to conflict',
-    semanticsLabel: 'Saving your conflict style result',
-  );
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return QuizProcessingView(
+      caption: loc.quiz_loadingConflict,
+      semanticsLabel: loc.quiz_loadingConflictSemantics,
+    );
+  }
 }

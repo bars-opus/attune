@@ -25,11 +25,11 @@ class VisualisationSwitcher extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildOption('ring', Icons.circle_outlined, 'Ring', context),
+          _buildOption('ring', Icons.circle_outlined, AppLocalizations.of(context)!.pulse_viewRing, context),
           Gap(Spacing.xs.w),
-          _buildOption('radar', Icons.auto_awesome, 'Radar', context),
+          _buildOption('radar', Icons.auto_awesome, AppLocalizations.of(context)!.pulse_viewRadar, context),
           Gap(Spacing.xs.w),
-          _buildOption('number', Icons.numbers, 'Number', context),
+          _buildOption('number', Icons.numbers, AppLocalizations.of(context)!.pulse_viewNumber, context),
         ],
       ),
     );
