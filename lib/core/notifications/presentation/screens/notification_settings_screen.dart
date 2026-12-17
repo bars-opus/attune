@@ -11,6 +11,7 @@ import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// Opens Attune's notifications page in the phone's settings (owner
 /// 2026-12-02): straight there on iOS 16+ and Android; elsewhere, or if that
@@ -106,13 +107,13 @@ class _NotificationSettingsScreenState
       // A switch that couldn't be saved has gone back to where it was.
       if (_loaded && next.error != null && next.error != previous?.error) {
         context.showErrorSnackbar(
-          AppLocalizations.of(context)!.core_notifSaveFailed,
+          l10nOf(context).core_notifSaveFailed,
         );
       }
     });
     return Scaffold(
       appBar: CircleAppBar(
-        title: Text(AppLocalizations.of(context)!.notificationsItemTitle),
+        title: Text(l10nOf(context).notificationsItemTitle),
       ),
       body:
           _loaded
@@ -122,15 +123,13 @@ class _NotificationSettingsScreenState
                     state.error == null
                         ? const CircularLoadingIndicator()
                         : ErrorStateWidget(
-                          title: AppLocalizations.of(context)!.core_notifLoadFailedTitle,
+                          title: l10nOf(context).core_notifLoadFailedTitle,
                           // Debug builds show the real reason (owner
                           // 2026-12-02); release keeps the plain words.
                           subtitle:
                               kDebugMode
                                   ? '${state.error}'
-                                  : AppLocalizations.of(
-                                    context,
-                                  )!.core_notifLoadFailedMessage,
+                                  : l10nOf(context).core_notifLoadFailedMessage,
                           onPrimaryAction: _load,
                         ),
               ),
@@ -139,7 +138,7 @@ class _NotificationSettingsScreenState
 
   Widget _settings(NotificationSettingsState state) {
     final notifier = ref.read(notificationSettingsProvider.notifier);
-    final l = AppLocalizations.of(context)!;
+    final l = l10nOf(context);
     return ListView(
       children: [
         NoteSection(

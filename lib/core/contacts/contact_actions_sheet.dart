@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// One more thing a place can do with a contact, below the shared actions
 /// (Planning's "Send in chat", later phases). [onTap] runs after the sheet
@@ -100,7 +101,7 @@ Future<void> openContactLink(
     opened = false;
   }
   if (!opened && context.mounted) {
-    _say(context, failure.message(AppLocalizations.of(context)!));
+    _say(context, failure.message(l10nOf(context)));
   }
 }
 
@@ -147,7 +148,7 @@ class ContactActionsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BottomSheetHeader(title: AppLocalizations.of(context)!.core_contactSheetTitle, close: true),
+        BottomSheetHeader(title: l10nOf(context).core_contactSheetTitle, close: true),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.xl),
@@ -190,7 +191,7 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-call-$i'),
                       icon: Icons.call_outlined,
-                      tooltip: AppLocalizations.of(context)!.core_contactCallTooltip(card.phones[i]),
+                      tooltip: l10nOf(context).core_contactCallTooltip(card.phones[i]),
                       onPressed:
                           () => _open(
                             context,
@@ -201,7 +202,7 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-text-$i'),
                       icon: Icons.sms_outlined,
-                      tooltip: AppLocalizations.of(context)!.core_contactTextTooltip(card.phones[i]),
+                      tooltip: l10nOf(context).core_contactTextTooltip(card.phones[i]),
                       onPressed:
                           () => _open(
                             context,
@@ -214,7 +215,7 @@ class ContactActionsView extends StatelessWidget {
                       _RowAction(
                         key: ValueKey('contact-whatsapp-$i'),
                         icon: Icons.chat_outlined,
-                        tooltip: AppLocalizations.of(context)!.core_contactWhatsAppTooltip(card.phones[i]),
+                        tooltip: l10nOf(context).core_contactWhatsAppTooltip(card.phones[i]),
                         onPressed:
                             () => _open(
                               context,
@@ -225,12 +226,12 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-copy-phone-$i'),
                       icon: Icons.copy_rounded,
-                      tooltip: AppLocalizations.of(context)!.core_contactCopyTooltip(card.phones[i]),
+                      tooltip: l10nOf(context).core_contactCopyTooltip(card.phones[i]),
                       onPressed:
                           () => _copy(
                             context,
                             card.phones[i],
-                            AppLocalizations.of(context)!.core_contactNumberCopied,
+                            l10nOf(context).core_contactNumberCopied,
                           ),
                     ),
                   ],
@@ -244,7 +245,7 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-send-email-$i'),
                       icon: Icons.send_outlined,
-                      tooltip: AppLocalizations.of(context)!.core_contactEmailTooltip(card.emails[i]),
+                      tooltip: l10nOf(context).core_contactEmailTooltip(card.emails[i]),
                       onPressed:
                           () => _open(
                             context,
@@ -255,12 +256,12 @@ class ContactActionsView extends StatelessWidget {
                     _RowAction(
                       key: ValueKey('contact-copy-email-$i'),
                       icon: Icons.copy_rounded,
-                      tooltip: AppLocalizations.of(context)!.core_contactCopyTooltip(card.emails[i]),
+                      tooltip: l10nOf(context).core_contactCopyTooltip(card.emails[i]),
                       onPressed:
                           () => _copy(
                             context,
                             card.emails[i],
-                            AppLocalizations.of(context)!.core_contactEmailCopied,
+                            l10nOf(context).core_contactEmailCopied,
                           ),
                     ),
                   ],
@@ -268,7 +269,7 @@ class ContactActionsView extends StatelessWidget {
               _ActionRow(
                 key: const ValueKey('contact-save'),
                 icon: Icons.person_add_alt_outlined,
-                label: AppLocalizations.of(context)!.core_contactSaveToPhone,
+                label: l10nOf(context).core_contactSaveToPhone,
                 onTap: () => saveContactToPhone(context, card),
               ),
               for (final extra in extraActions)
@@ -328,7 +329,7 @@ Future<void> saveContactToPhone(BuildContext context, ContactCard card) async {
     );
   } catch (_) {
     if (context.mounted) {
-      _say(context, AppLocalizations.of(context)!.core_contactSaveFailed);
+      _say(context, l10nOf(context).core_contactSaveFailed);
     }
   }
 }

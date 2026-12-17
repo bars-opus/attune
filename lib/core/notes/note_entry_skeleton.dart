@@ -4,6 +4,7 @@ import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// A note page on its way (owner 2026-12-06): a title, its date line, a few
 /// lines of writing and a block card, where the real page will appear. One
@@ -19,7 +20,7 @@ class NoteEntrySkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: label ?? AppLocalizations.of(context)!.core_loading,
+    label: label ?? l10nOf(context).core_loading,
     liveRegion: true,
     child: ExcludeSemantics(
       child: ListView(

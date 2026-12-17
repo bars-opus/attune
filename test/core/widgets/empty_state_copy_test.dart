@@ -37,6 +37,6 @@ void main() {
   testWidgets('the new wording is translated too, not left to English', (tester) async {
     await tester.pumpWidget(_app(EmptyStateType.noData, locale: const Locale('de')));
     await tester.pumpAndSettle();
-    expect(find.text('Noch nichts hier'), findsOneWidget);
+    expect(find.text('Hier ist noch nichts'), findsOneWidget);
   });
 }

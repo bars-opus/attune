@@ -6,7 +6,7 @@ import 'package:attune/app/documentations/user_manual/data/reflection_journal_do
 import 'package:attune/core/intro/data/seen_feature_intro_store.dart';
 import 'package:attune/core/intro/presentation/widgets/feature_intro_flow_gate.dart';
 import 'package:flutter/widgets.dart';
-import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// The personal (Reflection) journal.
 Widget personalJournalIntroGate({
@@ -16,8 +16,8 @@ Widget personalJournalIntroGate({
   builder:
       (context) => FeatureIntroFlowGate(
         module: ReflectionJournalDocs(),
-        briefParagraph: AppLocalizations.of(context)!.app_personalJournalBrief,
-        launchLabel: AppLocalizations.of(context)!.app_personalJournalOpen,
+        briefParagraph: l10nOf(context).app_personalJournalBrief,
+        launchLabel: l10nOf(context).app_personalJournalOpen,
         buildFeature: buildFeature,
         storeOverride: storeOverride,
       ),
@@ -31,8 +31,8 @@ Widget couplesJournalIntroGate({
   builder:
       (context) => FeatureIntroFlowGate(
         module: CouplesJournalDocs(),
-        briefParagraph: AppLocalizations.of(context)!.app_couplesJournalBrief,
-        launchLabel: AppLocalizations.of(context)!.app_couplesJournalOpen,
+        briefParagraph: l10nOf(context).app_couplesJournalBrief,
+        launchLabel: l10nOf(context).app_couplesJournalOpen,
         buildFeature: buildFeature,
         storeOverride: storeOverride,
       ),

@@ -3,6 +3,7 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/create_content_chooser.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// The "+" FAB shared by the Opinions sub-tabs (Following, Discover): one
 /// shared button and behaviour instead of each feed owning its own.
@@ -42,7 +43,7 @@ class CreateContentFab extends StatelessWidget {
       icon: Icons.add,
       onPressed: () {
         if (!isAuthenticated) {
-          context.showErrorSnackbar(AppLocalizations.of(context)!.core_signInRequired);
+          context.showErrorSnackbar(l10nOf(context).core_signInRequired);
           return;
         }
         CreateContentChooser.show(

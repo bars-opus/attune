@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 
 class ModerationUnavailableWidget extends StatelessWidget {
@@ -29,23 +30,23 @@ class ModerationUnavailableWidget extends StatelessWidget {
 
     switch (type) {
       case 'profile':
-        title = AppLocalizations.of(context)!.core_moderationProfileUnavailableTitle;
-        message = AppLocalizations.of(context)!.core_moderationProfileUnavailableMessage;
+        title = l10nOf(context).core_moderationProfileUnavailableTitle;
+        message = l10nOf(context).core_moderationProfileUnavailableMessage;
         icon = Icons.block_outlined;
         break;
       case 'content':
-        title = AppLocalizations.of(context)!.core_moderationContentUnavailableTitle;
-        message = AppLocalizations.of(context)!.core_moderationContentUnavailableMessage;
+        title = l10nOf(context).core_moderationContentUnavailableTitle;
+        message = l10nOf(context).core_moderationContentUnavailableMessage;
         icon = Icons.visibility_off_outlined;
         break;
       case 'chat':
-        title = AppLocalizations.of(context)!.core_moderationChatUnavailableTitle;
-        message = AppLocalizations.of(context)!.core_moderationChatUnavailableMessage;
+        title = l10nOf(context).core_moderationChatUnavailableTitle;
+        message = l10nOf(context).core_moderationChatUnavailableMessage;
         icon = Icons.chat_bubble_outline;
         break;
       default:
-        title = AppLocalizations.of(context)!.core_moderationUnavailableTitle;
-        message = AppLocalizations.of(context)!.core_moderationUnavailableMessage;
+        title = l10nOf(context).core_moderationUnavailableTitle;
+        message = l10nOf(context).core_moderationUnavailableMessage;
         icon = Icons.error_outline;
     }
 
@@ -71,7 +72,7 @@ class ModerationUnavailableWidget extends StatelessWidget {
             if (onGoBack != null) ...[
               Gap(Spacing.xl.h),
               AppButton(
-                label: AppLocalizations.of(context)!.errorGoBack,
+                label: l10nOf(context).errorGoBack,
                 onPressed: onGoBack,
                 // size: ButtonSize.medium,
               ),

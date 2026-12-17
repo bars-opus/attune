@@ -1,5 +1,6 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 class AppTextButton extends StatelessWidget {
   final String? text;
@@ -55,7 +56,7 @@ class AppTextButton extends StatelessWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         child: Text(
-          text ?? AppLocalizations.of(context)!.commonDone,
+          text ?? l10nOf(context).commonDone,
           style: effectiveStyle,
         ),
       ),

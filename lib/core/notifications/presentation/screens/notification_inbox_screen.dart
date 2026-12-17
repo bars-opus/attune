@@ -12,6 +12,7 @@ import 'package:attune/core/notifications/presentation/providers/notification_st
 import 'package:attune/core/notifications/presentation/widgets/notification_list_tile.dart';
 import 'package:attune/core/widgets/feedback/circular_loading_indicator.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 class NotificationInboxScreen extends ConsumerStatefulWidget {
   const NotificationInboxScreen({super.key});
@@ -41,7 +42,7 @@ class _NotificationInboxScreenState
     return Scaffold(
       appBar: CircleAppBar(
         title: Text(
-          AppLocalizations.of(context)!.notificationsItemTitle,
+          l10nOf(context).notificationsItemTitle,
           style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
         actions: [
@@ -49,7 +50,7 @@ class _NotificationInboxScreenState
             TextButton(
               onPressed: () => notifier.markAllAsRead(),
               child: Text(
-                AppLocalizations.of(context)!.core_notifMarkAllRead,
+                l10nOf(context).core_notifMarkAllRead,
                 style: textTheme.labelMedium?.copyWith(
                   color: colorScheme.primary,
                 ),
@@ -88,7 +89,7 @@ class _NotificationInboxScreenState
             Gap(Spacing.md.h),
             ElevatedButton(
               onPressed: () => notifier.loadNotifications(),
-              child: Text(AppLocalizations.of(context)!.commonRetry),
+              child: Text(l10nOf(context).commonRetry),
             ),
           ],
         ),
@@ -107,7 +108,7 @@ class _NotificationInboxScreenState
             ),
             Gap(Spacing.md.h),
             Text(
-              AppLocalizations.of(context)!.core_notifInboxEmptyTitle,
+              l10nOf(context).core_notifInboxEmptyTitle,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: Theme.of(
                   context,
@@ -116,7 +117,7 @@ class _NotificationInboxScreenState
             ),
             Gap(Spacing.sm.h),
             Text(
-              AppLocalizations.of(context)!.core_notifInboxEmptyMessage,
+              l10nOf(context).core_notifInboxEmptyMessage,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(
                   context,

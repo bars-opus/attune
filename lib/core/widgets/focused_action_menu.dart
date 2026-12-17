@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// One emoji in the focused menu's quick-reaction row.
 class ReactionQuickOption {
@@ -52,7 +53,7 @@ Future<void> showFocusedActionMenu({
     context: context,
     barrierDismissible: true,
     barrierColor: Colors.transparent,
-    barrierLabel: AppLocalizations.of(context)!.core_messageActions,
+    barrierLabel: l10nOf(context).core_messageActions,
     // This governs only the backdrop blur/dim and the bubble snapshot's
     // own scale-up below — the menu, reaction row, and per-emoji ripple
     // each run their own independent AnimatedScaleFade with its own
@@ -375,7 +376,7 @@ class _FocusedActionMenuOverlayState extends State<_FocusedActionMenuOverlay> {
                         height: 44,
                         child: Center(
                           child: Semantics(
-                            label: AppLocalizations.of(context)!.core_moreReactions,
+                            label: l10nOf(context).core_moreReactions,
                             button: true,
                             child: Icon(
                               Icons.add,

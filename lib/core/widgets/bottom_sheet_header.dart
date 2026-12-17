@@ -4,6 +4,7 @@ import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// Half of what the 44 dp target adds over the label's own height.
 const double _tapSlack = 10;
@@ -105,7 +106,7 @@ class BottomSheetHeader extends StatelessWidget {
             trailing ?? const SizedBox(height: 44)
           else if (showAction)
             PillTextButton(
-              label: actionLabel ?? AppLocalizations.of(context)!.commonDone,
+              label: actionLabel ?? l10nOf(context).commonDone,
               enabled: actionEnabled,
               onPressed: onPressed ?? () => Navigator.pop(context),
             )

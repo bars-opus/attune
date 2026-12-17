@@ -4,6 +4,7 @@ import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// The app's line chart over time (fl_chart): one stepped line in the
 /// primary colour with a light fill under it, and an optional dashed target.
@@ -164,7 +165,7 @@ class _AppLineChartState extends State<AppLineChart>
                 show: true,
                 alignment: Alignment.topRight,
                 style: labelStyle?.copyWith(fontSize: scaler.scale(fontSize)),
-                labelResolver: (_) => widget.targetLabel ?? AppLocalizations.of(context)!.core_chartTarget,
+                labelResolver: (_) => widget.targetLabel ?? l10nOf(context).core_chartTarget,
               ),
             ),
         ],

@@ -9,6 +9,7 @@ import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/circular_documentation_container.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// Confirmation dialog types for different risk levels
 enum ConfirmationType {
@@ -150,7 +151,7 @@ class _ConfirmationDialogState extends State<ConfirmationDialog> {
     if (_busy) return;
     setState(() => _busy = true);
     SemanticsService.announce(
-      AppLocalizations.of(context)!.core_oneMoment,
+      l10nOf(context).core_oneMoment,
       Directionality.of(context),
     );
     try {

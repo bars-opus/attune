@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// Opens the contact form (Contacts design 2026-12-11): a name, a role,
 /// up to three phone numbers and two email addresses. Empty for a contact
@@ -173,7 +174,7 @@ class _ContactFormSheetState extends ConsumerState<ContactFormSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = l10nOf(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final card = _card;

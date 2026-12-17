@@ -2,6 +2,7 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter/services.dart' show TextInputFormatter;
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/localization/l10n_of.dart';
 
 /// Universal search field with FormField benefits (validation, form integration)
 class SearchFormField extends FormField<String> {
@@ -58,7 +59,7 @@ class SearchFormField extends FormField<String> {
              onFormFieldChanged: field.didChange,
              hintText:
                  hintText ??
-                 AppLocalizations.of(field.context)!.searchAppBarSearchHint,
+                 l10nOf(field.context).searchAppBarSearchHint,
              autofocus: autofocus,
              showClearButton: showClearButton,
              showSearchIcon: showSearchIcon,
@@ -83,7 +84,7 @@ class SearchFormField extends FormField<String> {
              errorText: field.errorText,
              decoration: decoration,
              cancelLabel:
-                 cancelLabel ?? AppLocalizations.of(field.context)!.commonCancel,
+                 cancelLabel ?? l10nOf(field.context).commonCancel,
              privateKeyboard: privateKeyboard,
              inputFormatters: inputFormatters,
            );
@@ -450,7 +451,7 @@ class FilterableSearchFormField extends StatelessWidget {
           controller: controller,
           onCancelPressed: onCancelPressed,
           hintText:
-              hintText ?? AppLocalizations.of(context)!.core_searchAndFilterHint,
+              hintText ?? l10nOf(context).core_searchAndFilterHint,
           onChanged: onSearchChanged,
           onFieldSubmitted: onSearchSubmitted,
           onSaved: onSaved,
