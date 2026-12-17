@@ -10,17 +10,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class CoupleMapDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Your map';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_coupleMapTitle;
 
   @override
   String get id => 'coupleMap';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'How far apart you are, and the stories you chose to pin — never your address';
+      AppLocalizations.of(context)!.manual_coupleMapSubtitle;
 
   @override
   IconData get icon => Icons.map_outlined;
@@ -32,129 +33,129 @@ class CoupleMapDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'map_area',
-      title: 'Sharing your area',
-      subtitle: 'Your neighbourhood, never your address',
+      title: AppLocalizations.of(context)!.manual_mapAreaTitle,
+      subtitle: AppLocalizations.of(context)!.manual_mapAreaSubtitle,
       icon: Icons.location_searching,
       category: 'Map',
       order: 1,
       contents: [
         ManualContent(
           id: 'map_area_how',
-          title: 'Both of you choose',
+          title: AppLocalizations.of(context)!.manual_mapAreaHowTitle,
           numberPrefix: '1',
           content:
-              'Tap the chip at the top left of the map and turn on "Share my approximate area". You each see the other only when you have both turned it on.',
+              AppLocalizations.of(context)!.manual_mapAreaHowContent,
         ),
         ManualContent(
           id: 'map_area_rough',
-          title: 'Rough on purpose',
+          title: AppLocalizations.of(context)!.manual_mapAreaRoughTitle,
           numberPrefix: '2',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Your area shows as a soft circle about a kilometre or more across — never a dot or a street.',
-            'It updates only when you open Attune. Nothing tracks you in the background.',
-            'After a few hours it fades; after 8 hours it disappears until you open the app again.',
+            AppLocalizations.of(context)!.manual_mapAreaRoughBullet1,
+            AppLocalizations.of(context)!.manual_mapAreaRoughBullet2,
+            AppLocalizations.of(context)!.manual_mapAreaRoughBullet3,
           ],
         ),
         ManualContent(
           id: 'map_area_distance',
-          title: 'How far apart',
+          title: AppLocalizations.of(context)!.manual_mapAreaDistanceTitle,
           numberPrefix: '3',
           content:
-              'A card shows roughly how far apart you are, the time where they are, and the days until you\'re together if you\'ve planned it. When you\'re close it just says "Together".',
+              AppLocalizations.of(context)!.manual_mapAreaDistanceContent,
         ),
       ],
     ),
     ManualSection(
       id: 'map_pause',
-      title: 'Pausing and stopping',
-      subtitle: 'Silent, and both ways',
+      title: AppLocalizations.of(context)!.manual_mapPauseTitle,
+      subtitle: AppLocalizations.of(context)!.manual_mapPauseSubtitle,
       icon: Icons.pause_circle_outline,
       category: 'Map',
       order: 2,
       contents: [
         ManualContent(
           id: 'map_pause_how',
-          title: 'Pause for a while',
+          title: AppLocalizations.of(context)!.manual_mapPauseHowTitle,
           numberPrefix: '1',
           content:
-              'Pause for 1 hour, 8 hours or until you resume. While either of you is paused, neither sees the other.',
+              AppLocalizations.of(context)!.manual_mapPauseHowContent,
         ),
         ManualContent(
           id: 'map_pause_silent',
           title: '',
           content:
-              'Nobody is told. When one of you pauses or stops, the other just sees "Just you on the map right now" — the same as when an area is simply out of date.',
+              AppLocalizations.of(context)!.manual_mapPauseSilentContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'map_pins',
-      title: 'Story pins',
-      subtitle: 'Only the places you choose',
+      title: AppLocalizations.of(context)!.manual_mapPinsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_mapPinsSubtitle,
       icon: Icons.push_pin_outlined,
       category: 'Map',
       order: 3,
       contents: [
         ManualContent(
           id: 'map_pins_how',
-          title: 'Pin a story when you post it',
+          title: AppLocalizations.of(context)!.manual_mapPinsHowTitle,
           numberPrefix: '1',
           content:
-              'Turn on "Pin to our map" in the camera before posting. It starts off the first time, then remembers your last choice. Older stories are never pinned for you.',
+              AppLocalizations.of(context)!.manual_mapPinsHowContent,
         ),
         ManualContent(
           id: 'map_pins_remove',
-          title: 'Remove a pin any time',
+          title: AppLocalizations.of(context)!.manual_mapPinsRemoveTitle,
           numberPrefix: '2',
           content:
-              'Open your story and tap "Remove from map" — the story stays, its place is gone for good. Or use "Remove all my places" in the sharing sheet.',
+              AppLocalizations.of(context)!.manual_mapPinsRemoveContent,
         ),
         ManualContent(
           id: 'map_pins_home',
-          title: 'Warn me near home',
+          title: AppLocalizations.of(context)!.manual_mapPinsHomeTitle,
           numberPrefix: '3',
           content:
-              'Set your home area and pins near it start off, so you don\'t pin your front door by accident. Your home area is kept on this phone only.',
+              AppLocalizations.of(context)!.manual_mapPinsHomeContent,
         ),
       ],
     ),
     ManualSection(
       id: 'map_widget',
-      title: 'On your home screen',
-      subtitle: 'Distance, discreetly',
+      title: AppLocalizations.of(context)!.manual_mapWidgetTitle,
+      subtitle: AppLocalizations.of(context)!.manual_mapWidgetSubtitle,
       icon: Icons.widgets_outlined,
       category: 'Map',
       order: 4,
       contents: [
         ManualContent(
           id: 'map_widget_how',
-          title: 'An optional widget',
+          title: AppLocalizations.of(context)!.manual_mapWidgetHowTitle,
           numberPrefix: '1',
           content:
-              'Turn on "Show distance on my home screen" in the sharing sheet, then add the Attune widget from your phone\'s widget list. It shows roughly how far apart you are — no names or places — and quick exit clears it.',
+              AppLocalizations.of(context)!.manual_mapWidgetHowContent,
         ),
       ],
     ),
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_map_history',
-      question: 'Can my partner see where I\'ve been?',
+      question: AppLocalizations.of(context)!.manual_faqMapHistoryQuestion,
       answer:
-          'No. Only your current rough area is kept, and it is replaced each time you open the app. There is no history, no "last seen" and no arrive or leave alerts.',
-      category: 'Map',
+          AppLocalizations.of(context)!.manual_faqMapHistoryAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryMap,
       order: 1,
     ),
     FAQModel(
       id: 'faq_map_end',
-      question: 'What happens to the map if our relationship ends?',
-      answer: 'Both areas and every story pin are removed from the shared map.',
-      category: 'Map',
+      question: AppLocalizations.of(context)!.manual_faqMapEndQuestion,
+      answer: AppLocalizations.of(context)!.manual_faqMapEndAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryMap,
       order: 2,
     ),
   ];

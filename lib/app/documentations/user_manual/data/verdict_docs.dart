@@ -9,20 +9,21 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class VerdictDocs implements DocumentationModule {
   @override
   int get order => 6;
 
   @override
-  String getTitle(BuildContext context) => 'Monthly readout';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_verdictTitle;
 
   @override
   String get id => 'verdict';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'A monthly, sourced summary of your relationship — never a judgment';
+      AppLocalizations.of(context)!.manual_verdictSubtitle;
 
   @override
   IconData get icon => Icons.summarize_outlined;
@@ -31,32 +32,32 @@ class VerdictDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'verdict_what_it_is',
-      title: 'What the monthly readout is',
-      subtitle: 'A summary, not a grade',
+      title: AppLocalizations.of(context)!.manual_verdictWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_verdictWhatItIsSubtitle,
       icon: Icons.fact_check_outlined,
       category: 'Monthly readout',
       order: 1,
       contents: [
         ManualContent(
           id: 'verdict_intro',
-          title: 'What your data actually shows',
+          title: AppLocalizations.of(context)!.manual_verdictIntroTitle,
           numberPrefix: '1',
           content:
-              'Once a month, the monthly readout pulls together everything already known about your relationship — your Pulse history, shared patterns, and recent activity — into a short, sourced summary. It tells you what the data shows, offers one conversation starter, and stops there.',
+              AppLocalizations.of(context)!.manual_verdictIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'verdict_not_judgment',
           title: '',
           content:
-              'The monthly readout never judges, diagnoses, scores, or ranks your relationship. It never tells you whether to stay together, and it\'s never compared against other couples.',
+              AppLocalizations.of(context)!.manual_verdictNotJudgmentContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'verdict_shared',
-          title: 'Shared, and only about the relationship',
+          title: AppLocalizations.of(context)!.manual_verdictSharedTitle,
           content:
-              'Both of you see the same readout. It only ever describes relationship-level patterns — never which of you specifically did what. If it mentions a pattern like pursuing and withdrawing, it won\'t say who was doing which.',
+              AppLocalizations.of(context)!.manual_verdictSharedContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -64,8 +65,8 @@ class VerdictDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'verdict_contents',
-      title: 'What\'s inside a monthly readout',
-      subtitle: 'Headline, strengths, one thing to watch',
+      title: AppLocalizations.of(context)!.manual_verdictContentsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_verdictContentsSubtitle,
       icon: Icons.article_outlined,
       category: 'Monthly readout',
       order: 2,
@@ -76,42 +77,42 @@ class VerdictDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**A headline** — a short, factual observation about the month.',
-            '**Strengths** — one to three things that went well, each backed by specific evidence.',
-            '**Watch areas** — one to three things worth paying attention to, also evidence-backed.',
-            '**One action** — a single optional conversation starter, phrased as an invitation, never an instruction.',
+            AppLocalizations.of(context)!.manual_verdictStructureBullet1,
+            AppLocalizations.of(context)!.manual_verdictStructureBullet2,
+            AppLocalizations.of(context)!.manual_verdictStructureBullet3,
+            AppLocalizations.of(context)!.manual_verdictStructureBullet4,
           ],
         ),
         ManualContent(
           id: 'verdict_sources',
           title: '',
           content:
-              'Every claim in a monthly readout links back to something specific — a Pulse score trend, a pattern that showed up in shared sessions, or a logged event. You can always tap to see exactly what a claim is based on.',
+              AppLocalizations.of(context)!.manual_verdictSourcesContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'verdict_confidence',
-      title: 'How confidence works',
-      subtitle: 'Always labeled, never hidden',
+      title: AppLocalizations.of(context)!.manual_verdictConfidenceTitle,
+      subtitle: AppLocalizations.of(context)!.manual_verdictConfidenceSubtitle,
       icon: Icons.verified_outlined,
       category: 'Monthly readout',
       order: 3,
       contents: [
         ManualContent(
           id: 'verdict_confidence_visible',
-          title: 'Confidence is always shown',
+          title: AppLocalizations.of(context)!.manual_verdictConfidenceVisibleTitle,
           content:
-              'Every readout shows how much data it\'s based on — for example, "Based on 9 weeks of data." This is never hidden, so you always know how much to weigh a given month\'s summary.',
+              AppLocalizations.of(context)!.manual_verdictConfidenceVisibleContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'verdict_hedging',
-          title: 'Language matches the evidence',
+          title: AppLocalizations.of(context)!.manual_verdictHedgingTitle,
           content:
-              'Stronger claims are only stated directly when there\'s genuinely strong evidence behind them. Weaker evidence gets hedged language, like "some patterns suggest" — the monthly readout is always honest about how sure it actually is.',
+              AppLocalizations.of(context)!.manual_verdictHedgingContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -119,17 +120,17 @@ class VerdictDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'verdict_eligibility',
-      title: 'When you\'ll get one',
-      subtitle: 'Only when there\'s enough real data',
+      title: AppLocalizations.of(context)!.manual_verdictEligibilityTitle,
+      subtitle: AppLocalizations.of(context)!.manual_verdictEligibilitySubtitle,
       icon: Icons.calendar_month_outlined,
       category: 'Monthly readout',
       order: 4,
       contents: [
         ManualContent(
           id: 'verdict_eligibility_explain',
-          title: 'A real minimum, not a guess',
+          title: AppLocalizations.of(context)!.manual_verdictEligibilityExplainTitle,
           content:
-              'A monthly readout is only generated once your relationship has built up enough history — several weeks of Pulse scores and a handful of analyzed sessions. Below that threshold, you\'ll see an honest empty state rather than a monthly readout stretched thin from too little data.',
+              AppLocalizations.of(context)!.manual_verdictEligibilityExplainContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -137,14 +138,14 @@ class VerdictDocs implements DocumentationModule {
           id: 'verdict_once_per_month',
           title: '',
           content:
-              'One readout is generated per calendar month, at the start of the following month. You can\'t regenerate or create multiple versions of the same month\'s readout.',
+              AppLocalizations.of(context)!.manual_verdictOncePerMonthContent,
           type: ManualContentType.tip,
         ),
         ManualContent(
           id: 'verdict_no_safety',
           title: '',
           content:
-              'The monthly readout never includes anything related to safety detections or crisis resources — that\'s handled entirely separately, and independently accessible whenever you need it.',
+              AppLocalizations.of(context)!.manual_verdictNoSafetyContent,
           type: ManualContentType.important,
         ),
       ],
@@ -156,50 +157,50 @@ class VerdictDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_verdict_grade',
-        question: 'Is the monthly readout a score or grade for our relationship?',
+        question: AppLocalizations.of(context)!.manual_faqVerdictGradeQuestion,
         answer:
-            'No. There\'s no overall score, ranking, or grade — the monthly readout describes specific, sourced patterns from your data and stops there. It never scores your relationship\'s worth or health.',
-        category: 'Monthly readout',
+            AppLocalizations.of(context)!.manual_faqVerdictGradeAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryMonthlyReadout,
         order: 1,
       ),
       FAQModel(
         id: 'faq_verdict_who_did_what',
-        question: 'Does the monthly readout say which of us did something specific?',
+        question: AppLocalizations.of(context)!.manual_faqVerdictWhoDidWhatQuestion,
         answer:
-            'No. It only ever describes relationship-level patterns, never attributing a specific behavior to one partner by name. That kind of personal detail stays in your own private insights, never the shared readout.',
-        category: 'Monthly readout',
+            AppLocalizations.of(context)!.manual_faqVerdictWhoDidWhatAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryMonthlyReadout,
         order: 2,
       ),
       FAQModel(
         id: 'faq_verdict_no_verdict',
-        question: 'Why haven\'t we gotten a monthly readout yet?',
+        question: AppLocalizations.of(context)!.manual_faqVerdictNoVerdictQuestion,
         answer:
-            'A monthly readout requires a minimum amount of relationship history — several weeks of Pulse scores and analyzed sessions. Until that threshold is reached, you\'ll see an honest empty state instead of a thin, unreliable summary.',
-        category: 'Monthly readout',
+            AppLocalizations.of(context)!.manual_faqVerdictNoVerdictAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryMonthlyReadout,
         order: 3,
       ),
       FAQModel(
         id: 'faq_verdict_regenerate',
-        question: 'Can we regenerate this month\'s readout?',
+        question: AppLocalizations.of(context)!.manual_faqVerdictRegenerateQuestion,
         answer:
-            'No — one readout exists per calendar month, generated once. It reflects a fixed snapshot of your data from that period rather than being regenerable on demand.',
-        category: 'Monthly readout',
+            AppLocalizations.of(context)!.manual_faqVerdictRegenerateAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryMonthlyReadout,
         order: 4,
       ),
       FAQModel(
         id: 'faq_verdict_evidence',
-        question: 'Can I see what a monthly readout claim is actually based on?',
+        question: AppLocalizations.of(context)!.manual_faqVerdictEvidenceQuestion,
         answer:
-            'Yes — every claim links to specific evidence, and you can tap it to see the source, the time window, and how much data supports it.',
-        category: 'Monthly readout',
+            AppLocalizations.of(context)!.manual_faqVerdictEvidenceAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryMonthlyReadout,
         order: 5,
       ),
       FAQModel(
         id: 'faq_verdict_tells_decide',
-        question: 'Will the monthly readout tell us whether to stay together?',
+        question: AppLocalizations.of(context)!.manual_faqVerdictTellsDecideQuestion,
         answer:
-            'No, never. The monthly readout describes what the data shows and offers one optional conversation starter — it never tells you what to decide about your relationship.',
-        category: 'Monthly readout',
+            AppLocalizations.of(context)!.manual_faqVerdictTellsDecideAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryMonthlyReadout,
         order: 6,
       ),
     ];

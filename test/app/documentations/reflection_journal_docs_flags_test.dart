@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 1 W3c (B7 ruling M-3): the journal topic is listed for everyone, so
 // its reminder sentences only appear while the reminder exists
 // (flow_signin_v2 and flow_paths_v2); with them off it reads as before.
@@ -15,8 +16,7 @@ Future<String> _journalText(WidgetTester tester, Set<String> flags) async {
       overrides: [
         documentationFlagsProvider.overrideWith((ref) async => flags),
       ],
-      child: MaterialApp(
-        home: Consumer(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Consumer(
           builder: (c, ref, _) {
             ref.watch(documentationFlagsProvider);
             context = c;

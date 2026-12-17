@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Every manual topic is well formed: unique ids, no empty sections, balanced
 // **bold**, no clinician-pending [DRAFT] wording, and every related or gated
 // id points at a registered topic.

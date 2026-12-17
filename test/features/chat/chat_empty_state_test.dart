@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // An empty chat greets the partner and shows what the chat can do: one card
 // per feature that is switched on, opening its manual page. It goes away
 // with the first message.

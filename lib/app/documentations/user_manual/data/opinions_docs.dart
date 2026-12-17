@@ -11,17 +11,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class OpinionsDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Opinions';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_opinionsTitle;
 
   @override
   String get id => 'opinions';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Anonymous, honest thoughts from people navigating the same things';
+      AppLocalizations.of(context)!.manual_opinionsSubtitle;
 
   @override
   IconData get icon => Icons.forum_outlined;
@@ -33,25 +34,25 @@ class OpinionsDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'opinions_what_it_is',
-      title: 'What it is',
-      subtitle: 'A public, text-only feed — fully anonymous',
+      title: AppLocalizations.of(context)!.manual_opinionsWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_opinionsWhatItIsSubtitle,
       icon: Icons.chat_bubble_outline,
       category: 'Opinions',
       order: 1,
       contents: [
         ManualContent(
           id: 'opinions_intro',
-          title: 'Say what you actually think, anonymously',
+          title: AppLocalizations.of(context)!.manual_opinionsIntroTitle,
           numberPrefix: '1',
           content:
-              'Opinions is a public, text-only feed where you can share honest thoughts about relationships, dating, and everything in between — completely anonymously. No name, no photo, no username appears anywhere.',
+              AppLocalizations.of(context)!.manual_opinionsIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'opinions_status_only',
-          title: 'The only identity shown',
+          title: AppLocalizations.of(context)!.manual_opinionsStatusOnlyTitle,
           content:
-              'Every post shows just your relationship status (like "Single" or "Taken") and how long ago it was posted — nothing else that could identify you. If you change your status later, your older posts still show the status you had when you wrote them.',
+              AppLocalizations.of(context)!.manual_opinionsStatusOnlyContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -59,32 +60,32 @@ class OpinionsDocs implements DocumentationModule {
           id: 'opinions_internal_only',
           title: '',
           content:
-              'Your account is still linked to your posts internally, purely for moderation and spam prevention — but this link is never exposed to other users, in any screen or any way.',
+              AppLocalizations.of(context)!.manual_opinionsInternalOnlyContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'opinions_feed',
-      title: 'The feed',
-      subtitle: 'Following and Discover',
+      title: AppLocalizations.of(context)!.manual_opinionsFeedTitle,
+      subtitle: AppLocalizations.of(context)!.manual_opinionsFeedSubtitle,
       icon: Icons.dynamic_feed_outlined,
       category: 'Opinions',
       order: 2,
       contents: [
         ManualContent(
           id: 'opinions_following_tab',
-          title: 'Following',
+          title: AppLocalizations.of(context)!.manual_opinionsFollowingTabTitle,
           content:
-              'Shows posts from the anonymous accounts you\'ve chosen to follow, newest first. It starts empty for new users — head to Discover to find voices you connect with.',
+              AppLocalizations.of(context)!.manual_opinionsFollowingTabContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'opinions_discover_tab',
-          title: 'Discover',
+          title: AppLocalizations.of(context)!.manual_opinionsDiscoverTabTitle,
           content:
-              'Shows posts from everyone, with posts from people sharing your relationship status surfaced a bit higher — otherwise ordered by genuine engagement, not by any hidden AI targeting. There\'s no algorithm trying to keep you scrolling; it\'s simple, rule-based ordering.',
+              AppLocalizations.of(context)!.manual_opinionsDiscoverTabContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -92,33 +93,33 @@ class OpinionsDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'opinions_posting',
-      title: 'Posting and interacting',
-      subtitle: 'Text only, up to 5,000 characters',
+      title: AppLocalizations.of(context)!.manual_opinionsPostingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_opinionsPostingSubtitle,
       icon: Icons.edit_note,
       category: 'Opinions',
       order: 3,
       contents: [
         ManualContent(
           id: 'opinions_post_rules',
-          title: 'Writing a post',
+          title: AppLocalizations.of(context)!.manual_opinionsPostRulesTitle,
           content:
-              'Posts are text-only — no images, video, or link previews — up to 5,000 characters. You\'ll always be asked to confirm before it goes live.',
+              AppLocalizations.of(context)!.manual_opinionsPostRulesContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'opinions_edit_delete',
-          title: 'Editing and deleting',
+          title: AppLocalizations.of(context)!.manual_opinionsEditDeleteTitle,
           content:
-              'You can edit a post within 15 minutes of posting it; after that, it\'s permanently fixed. You can delete any of your own posts at any time, with no time limit.',
+              AppLocalizations.of(context)!.manual_opinionsEditDeleteContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'opinions_reactions',
-          title: 'Likes, dislikes, and comments',
+          title: AppLocalizations.of(context)!.manual_opinionsReactionsTitle,
           content:
-              'You can like or dislike a post (never both at once), and leave comments up to 5,000 characters. Comments can\'t be edited after posting, only deleted.',
+              AppLocalizations.of(context)!.manual_opinionsReactionsContent,
           numberPrefix: '3',
           type: ManualContentType.text,
         ),
@@ -126,7 +127,7 @@ class OpinionsDocs implements DocumentationModule {
           id: 'opinions_no_own_like',
           title: '',
           content:
-              'You can\'t like or dislike your own posts — that\'s intentional, not a bug.',
+              AppLocalizations.of(context)!.manual_opinionsNoOwnLikeContent,
           type: ManualContentType.tip,
         ),
         // Spec 1 W9b: only while Opinions safety is on.
@@ -136,9 +137,9 @@ class OpinionsDocs implements DocumentationModule {
         ))
           ManualContent(
             id: 'opinions_safety',
-            title: 'Keeping Opinions safe',
+            title: AppLocalizations.of(context)!.manual_opinionsSafetyTitle,
             content:
-                "Posts, comments and edits can't include phone numbers, emails, links or usernames, words that attack people for who they are, or sexual content. If something is held back, you'll see why, and your words stay there for you to change. \"Need support now?\" is in compose and in every post and comment menu. If you're worried about someone, report it with \"Someone may be at risk\": a person on our team looks at it, and it never hides the post or comment.",
+                AppLocalizations.of(context)!.manual_opinionsSafetyContent,
             numberPrefix: '4',
             type: ManualContentType.text,
           ),
@@ -146,17 +147,17 @@ class OpinionsDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'opinions_following_profiles',
-      title: 'Following and profiles',
-      subtitle: 'Anonymous-to-anonymous',
+      title: AppLocalizations.of(context)!.manual_opinionsFollowingProfilesTitle,
+      subtitle: AppLocalizations.of(context)!.manual_opinionsFollowingProfilesSubtitle,
       icon: Icons.person_outline,
       category: 'Opinions',
       order: 4,
       contents: [
         ManualContent(
           id: 'opinions_follow',
-          title: 'Following someone',
+          title: AppLocalizations.of(context)!.manual_opinionsFollowTitle,
           content:
-              'You can follow any anonymous account from their post — this simply follows their anonymous identity, never their real one. Tap anywhere on a post card to open their anonymous profile, showing just their status, follower count, and their posts — nothing that could reveal who they really are.',
+              AppLocalizations.of(context)!.manual_opinionsFollowContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -169,44 +170,44 @@ class OpinionsDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_opinions_who_sees_name',
-        question: 'Can anyone see my name or photo on Opinions?',
+        question: AppLocalizations.of(context)!.manual_faqOpinionsWhoSeesNameQuestion,
         answer:
-            'No, never. Opinions is fully anonymous — no name, photo, or username appears anywhere in the feed, comments, or profiles.',
-        category: 'Opinions',
+            AppLocalizations.of(context)!.manual_faqOpinionsWhoSeesNameAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryOpinions,
         order: 1,
       ),
       FAQModel(
         id: 'faq_opinions_identifiable',
         question:
-            'Is there any way someone could figure out who I am from my posts?',
+            AppLocalizations.of(context)!.manual_faqOpinionsIdentifiableQuestion,
         answer:
-            'Your posts show only your relationship status and post time — nothing else. Your account is linked internally only for moderation purposes and is never exposed to other users.',
-        category: 'Opinions',
+            AppLocalizations.of(context)!.manual_faqOpinionsIdentifiableAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryOpinions,
         order: 2,
       ),
       FAQModel(
         id: 'faq_opinions_edit_window',
-        question: 'Can I edit a post after I\'ve shared it?',
+        question: AppLocalizations.of(context)!.manual_faqOpinionsEditWindowQuestion,
         answer:
-            'Yes, within 15 minutes of posting. After that window, the post is permanently fixed — though you can always delete it entirely, with no time limit.',
-        category: 'Opinions',
+            AppLocalizations.of(context)!.manual_faqOpinionsEditWindowAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryOpinions,
         order: 3,
       ),
       FAQModel(
         id: 'faq_opinions_status_change',
         question:
-            'If I change my relationship status, do my old posts update too?',
+            AppLocalizations.of(context)!.manual_faqOpinionsStatusChangeQuestion,
         answer:
-            'No — each post keeps the status you had at the moment you posted it, so your history stays accurate to how things were at the time.',
-        category: 'Opinions',
+            AppLocalizations.of(context)!.manual_faqOpinionsStatusChangeAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryOpinions,
         order: 4,
       ),
       FAQModel(
         id: 'faq_opinions_algorithm',
-        question: 'Is Discover using AI to target what I see?',
+        question: AppLocalizations.of(context)!.manual_faqOpinionsAlgorithmQuestion,
         answer:
-            'No. Discover uses simple, rule-based ordering — favoring posts from people who share your relationship status and genuine engagement — never AI-driven targeting or hidden personalization.',
-        category: 'Opinions',
+            AppLocalizations.of(context)!.manual_faqOpinionsAlgorithmAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryOpinions,
         order: 5,
       ),
     ];

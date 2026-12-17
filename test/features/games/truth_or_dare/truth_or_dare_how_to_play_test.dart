@@ -1,3 +1,4 @@
+import '../../../helpers/manual_text.dart';
 import 'dart:io';
 
 import 'package:attune/features/games/platform/game_definition.dart';
@@ -23,9 +24,7 @@ void main() {
   test('the manual\'s Truth or Dare topic has no swap, face-down card or '
       '50/50', () {
     final text =
-        File(
-          'lib/app/documentations/user_manual/data/truth_or_dare_docs.dart',
-        ).readAsStringSync().toLowerCase();
+        manualSource('lib/app/documentations/user_manual/data/truth_or_dare_docs.dart').toLowerCase();
     for (final gone in ['swap', 'face-down', '50/50', 'randomly']) {
       expect(text.contains(gone), isFalse, reason: gone);
     }

@@ -1,6 +1,7 @@
 // lib/features/documentation/presentation/widgets/faq_widget.dart
 import 'dart:math' as math;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/documentations/user_manual/widgets/drawer_section.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
@@ -73,7 +74,9 @@ class _FAQWidgetState extends State<FAQWidget> {
             Padding(
               padding: EdgeInsets.only(bottom: 16.h, top: 8.h),
               child: Text(
-                category,
+                category == 'General'
+                    ? AppLocalizations.of(context)!.manual_faqCategoryGeneral
+                    : category,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: colorScheme.onBackground,
                   fontWeight: FontWeight.w600,

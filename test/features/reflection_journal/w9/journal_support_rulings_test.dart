@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 1 W9c, the coordinator's rulings and carries on the writer's card:
 // - hide (B7 R-1): once the crisis check answers support_offered for an
 //   entry, no reflection for it shows this run: not from the provider's

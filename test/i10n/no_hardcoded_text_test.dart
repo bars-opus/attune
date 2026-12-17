@@ -71,6 +71,7 @@ const doneAreas = <String>['features/chat'];
   'app/app_info',
   'app/theme',
 ];
+const doneAreas = <String>['app/documentations'];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
 const allowed = <String, List<String>>{

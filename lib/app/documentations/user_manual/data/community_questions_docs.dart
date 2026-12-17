@@ -9,17 +9,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class CommunityQuestionsDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Community Questions';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_communityQuestionsTitle;
 
   @override
   String get id => 'communityQuestions';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Borrow a great game question from the community, or share your own';
+      AppLocalizations.of(context)!.manual_communityQuestionsSubtitle;
 
   @override
   IconData get icon => Icons.public_outlined;
@@ -31,50 +32,50 @@ class CommunityQuestionsDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'community_what_it_is',
-      title: 'What it is',
-      subtitle: 'A shared bank of custom game questions',
+      title: AppLocalizations.of(context)!.manual_communityWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_communityWhatItIsSubtitle,
       icon: Icons.public_outlined,
       category: 'Community Questions',
       order: 1,
       contents: [
         ManualContent(
           id: 'community_intro',
-          title: 'Questions other users chose to share',
+          title: AppLocalizations.of(context)!.manual_communityIntroTitle,
           numberPrefix: '1',
           content:
-              'When you write a custom Truth, Dare, or This or That question, you can choose to share it with the wider Attune community instead of keeping it private to you and your partner. Community Questions is where you can browse everyone\'s shared questions and save the ones you like into your own bank.',
+              AppLocalizations.of(context)!.manual_communityIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'community_optional',
           title: '',
           content:
-              'Sharing to the community is entirely your choice — custom questions default to private, and sharing them further with the whole community is a separate, deliberate step beyond just sharing with your partner.',
+              AppLocalizations.of(context)!.manual_communityOptionalContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'community_browsing',
-      title: 'Finding a question',
-      subtitle: 'Search, filter, and save',
+      title: AppLocalizations.of(context)!.manual_communityBrowsingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_communityBrowsingSubtitle,
       icon: Icons.search,
       category: 'Community Questions',
       order: 2,
       contents: [
         ManualContent(
           id: 'community_filters',
-          title: 'Filtering by type and tone',
+          title: AppLocalizations.of(context)!.manual_communityFiltersTitle,
           content:
-              'You can filter the community feed by question type (Truth, Dare, or This or That) and by tone, or search directly for something specific.',
+              AppLocalizations.of(context)!.manual_communityFiltersContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'community_save',
-          title: 'Saving a question',
+          title: AppLocalizations.of(context)!.manual_communitySaveTitle,
           content:
-              'Each question shows how many times it\'s been used across the community. Tap "Save" to add a question you like into your own personal bank, ready to come up in your own games.',
+              AppLocalizations.of(context)!.manual_communitySaveContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -87,35 +88,35 @@ class CommunityQuestionsDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_community_who_wrote',
-        question: 'Can I see who wrote a community question?',
+        question: AppLocalizations.of(context)!.manual_faqCommunityWhoWroteQuestion,
         answer:
-            'No — shared community questions don\'t show who wrote them, consistent with how custom questions work everywhere else in the app.',
-        category: 'Community Questions',
+            AppLocalizations.of(context)!.manual_faqCommunityWhoWroteAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunityQuestions,
         order: 1,
       ),
       FAQModel(
         id: 'faq_community_share_default',
         question:
-            'Are my custom questions shared with the community automatically?',
+            AppLocalizations.of(context)!.manual_faqCommunityShareDefaultQuestion,
         answer:
-            'No. Custom questions start private to you, and sharing to the wider community is a separate, deliberate choice beyond just sharing with your partner.',
-        category: 'Community Questions',
+            AppLocalizations.of(context)!.manual_faqCommunityShareDefaultAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunityQuestions,
         order: 2,
       ),
       FAQModel(
         id: 'faq_community_save_effect',
-        question: 'What happens when I save a community question?',
+        question: AppLocalizations.of(context)!.manual_faqCommunitySaveEffectQuestion,
         answer:
-            'It\'s added to your own personal question bank, so it can come up during your own future game sessions — just like a question you wrote yourself.',
-        category: 'Community Questions',
+            AppLocalizations.of(context)!.manual_faqCommunitySaveEffectAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunityQuestions,
         order: 3,
       ),
       FAQModel(
         id: 'faq_community_report',
-        question: 'What if I see an inappropriate community question?',
+        question: AppLocalizations.of(context)!.manual_faqCommunityReportQuestion,
         answer:
-            'You can report it the same way you\'d report any custom question elsewhere in the app — reported questions are pulled from circulation for review.',
-        category: 'Community Questions',
+            AppLocalizations.of(context)!.manual_faqCommunityReportAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunityQuestions,
         order: 4,
       ),
     ];

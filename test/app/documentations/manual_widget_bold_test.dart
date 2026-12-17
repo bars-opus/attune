@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // The manual's bullet and text blocks render **bold** spans instead of
 // showing the asterisks to the reader.
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
@@ -23,8 +24,7 @@ void main() {
       ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
-              theme: AppTheme.lightTheme,
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,               theme: AppTheme.lightTheme,
               home: Scaffold(
                 body: ManualWidget(
                   sections: const [

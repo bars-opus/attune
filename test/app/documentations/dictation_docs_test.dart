@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Dictation (plan 2026-12-03, Task 15): the manual explains the mic in
 // Planning and the Reflection Journal only while the `dictation` flag is
 // on, discloses how speech becomes text, and never says "you both".

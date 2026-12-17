@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // The guides list's sections (2026-11-26): a closed section shows only its
 // heading (nothing for a screen reader either), opens and closes on a tap,
 // and a search opens every section with a match.

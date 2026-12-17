@@ -9,17 +9,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class CommunicationStyleQuizDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Communication Style Quiz';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_communicationQuizTitle;
 
   @override
   String get id => 'communicationQuiz';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'How you tend to communicate when it matters most';
+      AppLocalizations.of(context)!.manual_communicationQuizSubtitle;
 
   @override
   IconData get icon => Icons.record_voice_over_outlined;
@@ -31,42 +32,42 @@ class CommunicationStyleQuizDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'comm_what_it_is',
-      title: 'What it is',
-      subtitle: 'Noticing your patterns under pressure',
+      title: AppLocalizations.of(context)!.manual_commWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_commWhatItIsSubtitle,
       icon: Icons.record_voice_over_outlined,
       category: 'Communication Quiz',
       order: 1,
       contents: [
         ManualContent(
           id: 'comm_intro',
-          title: '20 questions, about 4 minutes',
+          title: AppLocalizations.of(context)!.manual_commIntroTitle,
           numberPrefix: '1',
           content:
-              'This quiz helps you notice how you tend to report communicating — especially when expressing needs, facing disagreement, or feeling pressure. It measures four familiar tendencies: assertive, passive, aggressive, and passive-aggressive.',
+              AppLocalizations.of(context)!.manual_commIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'comm_self_report',
           title: '',
           content:
-              'This is a self-report snapshot, not a diagnosis, fixed identity, or moral judgment. It reflects how you see yourself, which naturally shifts depending on the relationship, the setting, and how safe you feel.',
+              AppLocalizations.of(context)!.manual_commSelfReportContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'comm_result',
-      title: 'Your result',
-      subtitle: 'All four tendencies, honestly framed',
+      title: AppLocalizations.of(context)!.manual_commResultTitle,
+      subtitle: AppLocalizations.of(context)!.manual_commResultSubtitle,
       icon: Icons.bar_chart_outlined,
       category: 'Communication Quiz',
       order: 2,
       contents: [
         ManualContent(
           id: 'comm_result_shape',
-          title: 'Four independent scores',
+          title: AppLocalizations.of(context)!.manual_commResultShapeTitle,
           content:
-              'You\'ll see a score for each of the four tendencies — they don\'t need to add up to 100%, because it\'s entirely normal to lean toward more than one depending on the situation. Your primary and secondary tendencies are highlighted.',
+              AppLocalizations.of(context)!.manual_commResultShapeContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -74,24 +75,24 @@ class CommunicationStyleQuizDocs implements DocumentationModule {
           id: 'comm_no_accusation',
           title: '',
           content:
-              'You\'ll never see your result phrased as an accusation, like "you are passive-aggressive." Instead it\'s framed gently: "your answers suggest you may lean toward direct communication in many situations."',
+              AppLocalizations.of(context)!.manual_commNoAccusationContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'comm_where_used',
-      title: 'Where this result is (and isn\'t) used',
-      subtitle: 'Only where it genuinely helps',
+      title: AppLocalizations.of(context)!.manual_commWhereUsedTitle,
+      subtitle: AppLocalizations.of(context)!.manual_commWhereUsedSubtitle,
       icon: Icons.rule_outlined,
       category: 'Communication Quiz',
       order: 3,
       contents: [
         ManualContent(
           id: 'comm_translator_use',
-          title: 'A gentle assist for the Conflict Translator',
+          title: AppLocalizations.of(context)!.manual_commTranslatorUseTitle,
           content:
-              'Your Conflict Translator suggestions may lean on your current tendency as soft, optional context — never a diagnosis, and the tool works perfectly fine even if you\'ve never taken this quiz.',
+              AppLocalizations.of(context)!.manual_commTranslatorUseContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -99,7 +100,7 @@ class CommunicationStyleQuizDocs implements DocumentationModule {
           id: 'comm_not_used_elsewhere',
           title: '',
           content:
-              'This result is never used to compute your Pulse Score or generate a couple-level compatibility verdict — it stays a personal self-awareness tool.',
+              AppLocalizations.of(context)!.manual_commNotUsedElsewhereContent,
           type: ManualContentType.important,
         ),
       ],
@@ -111,35 +112,35 @@ class CommunicationStyleQuizDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_comm_add_up',
-        question: 'Should my four scores add up to 100%?',
+        question: AppLocalizations.of(context)!.manual_faqCommAddUpQuestion,
         answer:
-            'No — each of the four tendencies is scored independently, since it\'s completely normal to lean toward more than one depending on the situation.',
-        category: 'Communication Quiz',
+            AppLocalizations.of(context)!.manual_faqCommAddUpAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunicationQuiz,
         order: 1,
       ),
       FAQModel(
         id: 'faq_comm_pulse',
-        question: 'Does this result affect my Pulse Score?',
+        question: AppLocalizations.of(context)!.manual_faqCommPulseQuestion,
         answer:
-            'No — this quiz result is never used in Pulse Score calculations or any couple-level compatibility summary. It\'s strictly a personal self-awareness tool.',
-        category: 'Communication Quiz',
+            AppLocalizations.of(context)!.manual_faqCommPulseAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunicationQuiz,
         order: 2,
       ),
       FAQModel(
         id: 'faq_comm_accusation',
-        question: 'Will my result label me as "aggressive" or similar?',
+        question: AppLocalizations.of(context)!.manual_faqCommAccusationQuestion,
         answer:
-            'No. Result copy is always framed gently and non-accusatorially — for example, "your answers suggest you may lean toward direct communication" rather than a blunt label.',
-        category: 'Communication Quiz',
+            AppLocalizations.of(context)!.manual_faqCommAccusationAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunicationQuiz,
         order: 3,
       ),
       FAQModel(
         id: 'faq_comm_translator_required',
         question:
-            'Do I need to take this quiz for the Conflict Translator to work?',
+            AppLocalizations.of(context)!.manual_faqCommTranslatorRequiredQuestion,
         answer:
-            'No — the Conflict Translator works perfectly well without it. This quiz only adds soft, optional personalization if you\'ve taken it.',
-        category: 'Communication Quiz',
+            AppLocalizations.of(context)!.manual_faqCommTranslatorRequiredAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryCommunicationQuiz,
         order: 4,
       ),
     ];

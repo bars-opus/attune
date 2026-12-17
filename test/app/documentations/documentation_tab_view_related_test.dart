@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,8 +18,7 @@ void main() {
     return ProviderScope(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
-        builder: (_, __) => MaterialApp(
-          home: Scaffold(body: DocumentationTabView(module: module)),
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,           home: Scaffold(body: DocumentationTabView(module: module)),
         ),
       ),
     );
@@ -44,8 +44,7 @@ void main() {
     return ProviderScope(
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
-        builder: (_, __) => MaterialApp(
-          home: Scaffold(
+        builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(
                 onPressed: () => BottomSheetUtils.showDocumentationBottomSheet<void>(

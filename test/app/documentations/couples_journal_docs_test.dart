@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // The Couples journal topic: what Planning's help button opens. It names
 // every related topic in its own text with a link, so someone who never
 // finds the Related tab still gets there.
@@ -19,8 +20,7 @@ Widget _app(Set<String> flags) => ProviderScope(
   child: ScreenUtilInit(
     designSize: const Size(375, 812),
     builder:
-        (_, __) => MaterialApp(
-          home: Scaffold(
+        (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,           home: Scaffold(
             body: DocumentationTabView(module: CouplesJournalDocs()),
           ),
         ),
@@ -54,8 +54,7 @@ void main() {
   testWidgets('its own text links every related topic', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      MaterialApp(
-        home: Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Builder(
           builder: (c) {
             context = c;
             return const SizedBox();
@@ -88,8 +87,7 @@ void main() {
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
-              (_, __) => MaterialApp(
-                home: Scaffold(
+              (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,                 home: Scaffold(
                   body: Builder(
                     builder:
                         (context) => TextButton(
@@ -139,7 +137,7 @@ void main() {
 
   testWidgets('it says how to search your plans', (t) async {
     late BuildContext context;
-    await t.pumpWidget(MaterialApp(home: Builder(builder: (c) {
+    await t.pumpWidget(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(builder: (c) {
       context = c;
       return const SizedBox();
     })));

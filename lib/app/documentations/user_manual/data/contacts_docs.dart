@@ -14,17 +14,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ContactsDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Contacts';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_contactsTitle;
 
   @override
   String get id => 'contacts';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Keep the people your plans need, like the caterer or the hotel, where you can both reach them';
+      AppLocalizations.of(context)!.manual_contactsSubtitle;
 
   @override
   IconData get icon => Icons.contact_phone_outlined;
@@ -49,121 +50,121 @@ class ContactsDocs implements DocumentationModule {
   @override
   List<ManualSection> getSections(BuildContext context) => [
     if (_chat(context))
-      const ManualSection(
+      ManualSection(
         id: 'contacts_chat',
-        title: 'Sharing a contact in the chat',
-        subtitle: 'A name and a number your partner can use straight away',
+        title: AppLocalizations.of(context)!.manual_contactsChatTitle,
+        subtitle: AppLocalizations.of(context)!.manual_contactsChatSubtitle,
         icon: Icons.person_outline,
         category: 'Contacts',
         order: 1,
         contents: [
           ManualContent(
             id: 'contacts_chat_send',
-            title: 'Send a contact',
+            title: AppLocalizations.of(context)!.manual_contactsChatSendTitle,
             numberPrefix: '1',
             content:
-                'In your chat, tap the attachments button next to where you type and choose Contact. You can type the name and number yourself, or tap Choose from my contacts to fill them in from your phone, and then tap Send.',
+                AppLocalizations.of(context)!.manual_contactsChatSendContent,
           ),
           ManualContent(
             id: 'contacts_chat_card',
-            title: 'What your partner sees',
+            title: AppLocalizations.of(context)!.manual_contactsChatCardTitle,
             numberPrefix: '2',
             content:
-                'Your partner sees a card with the name, what the person does if you added it, and the first number. When either of you taps the card, you can call, text, send a WhatsApp message, email, copy a number or save the person to your phone\'s contacts. WhatsApp is offered for a number written with its country code, such as +233 24 123 4567.',
+                AppLocalizations.of(context)!.manual_contactsChatCardContent,
           ),
           ManualContent(
             id: 'contacts_chat_edit',
             title: '',
             content:
-                'A contact you sent cannot be edited, so if a number was wrong, delete the message and send the contact again.',
+                AppLocalizations.of(context)!.manual_contactsChatEditContent,
             type: ManualContentType.tip,
           ),
         ],
       ),
     ManualSection(
       id: 'contacts_block',
-      title: 'The Contacts block in a plan',
-      subtitle: 'Everyone a plan needs, one tap away',
+      title: AppLocalizations.of(context)!.manual_contactsBlockTitle,
+      subtitle: AppLocalizations.of(context)!.manual_contactsBlockSubtitle,
       icon: Icons.contact_phone_outlined,
       category: 'Contacts',
       order: 2,
       contents: [
-        const ManualContent(
+        ManualContent(
           id: 'contacts_block_add',
-          title: 'Add a Contacts block',
+          title: AppLocalizations.of(context)!.manual_contactsBlockAddTitle,
           numberPrefix: '1',
           content:
-              'In a plan, tap Insert in the bar at the bottom and choose Contacts. New Events, Trips, Baby, Family and Home & bills plans already have one, called Suppliers, Trip contacts, Midwife & hospital, Who to call and Useful numbers.',
+              AppLocalizations.of(context)!.manual_contactsBlockAddContent,
         ),
-        const ManualContent(
+        ManualContent(
           id: 'contacts_block_people',
-          title: 'Add the people',
+          title: AppLocalizations.of(context)!.manual_contactsBlockPeopleTitle,
           numberPrefix: '2',
           content:
-              'Tap Add a contact, then type a name, what they do (such as Caterer) and up to three numbers and two email addresses, or tap Choose from my contacts to fill them in from your phone.',
+              AppLocalizations.of(context)!.manual_contactsBlockPeopleContent,
         ),
         ManualContent(
           id: 'contacts_block_use',
-          title: 'Call, text or share',
+          title: AppLocalizations.of(context)!.manual_contactsBlockUseTitle,
           numberPrefix: '3',
           content:
               _chat(context)
-                  ? 'A contact with a number has Call and Text buttons on its row. Tap the row for everything else, including Send in chat, which sends the contact to your chat, and Edit contact.'
-                  : 'A contact with a number has Call and Text buttons on its row. Tap the row for everything else, including Edit contact.',
+                  ? AppLocalizations.of(context)!.manual_contactsBlockUseContentOn
+                  : AppLocalizations.of(context)!.manual_contactsBlockUseContentOff,
         ),
-        const ManualContent(
+        ManualContent(
           id: 'contacts_block_remove',
-          title: 'Remove a contact',
+          title: AppLocalizations.of(context)!.manual_contactsBlockRemoveTitle,
           numberPrefix: '4',
           content:
-              'Swipe a contact to the right, or tap it and choose Remove from this plan, and tap Undo straight away if you change your mind.',
+              AppLocalizations.of(context)!.manual_contactsBlockRemoveContent,
         ),
       ],
     ),
     ManualSection(
       id: 'contacts_tables_todos',
-      title: 'Contacts in tables and to-dos',
-      subtitle: 'The right person next to the right thing',
+      title: AppLocalizations.of(context)!.manual_contactsTablesTodosTitle,
+      subtitle: AppLocalizations.of(context)!.manual_contactsTablesTodosSubtitle,
       icon: Icons.table_chart_outlined,
       category: 'Contacts',
       order: 3,
       contents: [
-        const ManualContent(
+        ManualContent(
           id: 'contacts_table_column',
-          title: 'A Contact column',
+          title: AppLocalizations.of(context)!.manual_contactsTableColumnTitle,
           numberPrefix: '1',
           content:
-              'In a table, tap Edit columns, then Add column, and choose Contact. Each row then has a place for one person, such as the supplier for each booking, and you tap the name to call, text or edit them. A table can have up to 3 Contact columns.',
+              AppLocalizations.of(context)!.manual_contactsTableColumnContent,
         ),
         if (_todo(context))
-          const ManualContent(
+          ManualContent(
             id: 'contacts_todo',
-            title: 'A contact on a to-do',
+            title: AppLocalizations.of(context)!.manual_contactsTodoTitle,
             numberPrefix: '2',
             content:
-                'Open a checklist item or a to-do, choose Edit details and add a contact under Contact. If the contact has a number, a call button shows on the to-do until it is ticked off.',
+                AppLocalizations.of(context)!.manual_contactsTodoContent,
           ),
       ],
     ),
-    const ManualSection(
+    ManualSection(
       id: 'contacts_privacy',
-      title: 'Your contacts stay private',
-      subtitle: 'Only the person you pick, and only for the two of you',
+      title: AppLocalizations.of(context)!.manual_contactsPrivacyTitle,
+      subtitle: AppLocalizations.of(context)!.manual_contactsPrivacySubtitle,
       icon: Icons.lock_outline,
       category: 'Contacts',
       order: 4,
       contents: [
         ManualContent(
           id: 'contacts_privacy_points',
-          title: 'What Attune does and does not do',
+          title: AppLocalizations.of(context)!.manual_contactsPrivacyPointsTitle,
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Attune never asks to read your phone\'s contacts. When you tap Choose from my contacts, your phone opens its own list, and Attune only gets the one person you pick.',
-            'A contact is shared only with your partner, in your chat or in your plans.',
-            'Numbers and email addresses never appear in notifications, which say only that a contact was shared.',
-            'Search looks only at a contact\'s name and what they do, never at a number or an email address.',
-            'Contacts are part of Download my data, and they are deleted with the plan, the message or your account.',
+            AppLocalizations.of(context)!.manual_contactsPrivacyPointsBullet1,
+            AppLocalizations.of(context)!.manual_contactsPrivacyPointsBullet2,
+            AppLocalizations.of(context)!.manual_contactsPrivacyPointsBullet3,
+            AppLocalizations.of(context)!.manual_contactsPrivacyPointsBullet4,
+            AppLocalizations.of(context)!.manual_contactsPrivacyPointsBullet5,
           ],
         ),
       ],
@@ -171,29 +172,29 @@ class ContactsDocs implements DocumentationModule {
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_contacts_permission',
-      question: 'Why doesn\'t Attune ask for access to my contacts?',
+      question: AppLocalizations.of(context)!.manual_faqContactsPermissionQuestion,
       answer:
-          'It doesn\'t need it, because your phone shows its own list and hands Attune only the person you choose, so nothing else in your contacts is ever read.',
-      category: 'Contacts',
+          AppLocalizations.of(context)!.manual_faqContactsPermissionAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryContacts,
       order: 1,
     ),
     FAQModel(
       id: 'faq_contacts_existing_plan',
-      question: 'Why doesn\'t my older plan have a Contacts block?',
+      question: AppLocalizations.of(context)!.manual_faqContactsExistingPlanQuestion,
       answer:
-          'Only new plans start with one, so in a plan you already have, tap Insert and choose Contacts to add it.',
-      category: 'Contacts',
+          AppLocalizations.of(context)!.manual_faqContactsExistingPlanAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryContacts,
       order: 2,
     ),
     FAQModel(
       id: 'faq_contacts_partner',
-      question: 'Can my partner change a contact I added to a plan?',
+      question: AppLocalizations.of(context)!.manual_faqContactsPartnerQuestion,
       answer:
-          'Yes, plans are shared, so either of you can add, edit or remove a contact.',
-      category: 'Contacts',
+          AppLocalizations.of(context)!.manual_faqContactsPartnerAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryContacts,
       order: 3,
     ),
   ];

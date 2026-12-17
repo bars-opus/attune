@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 1 W7a (§3.6 X1, §3.10 Healing, §5.2, §5.4): where Support resources
 // v2 is reached from. X1's "Support for young people" opens the youth view
 // for this phone's country; the Healing row asks "A breakup" or "Someone I
@@ -244,7 +245,7 @@ void main() {
           overrides: [
             documentationFlagsProvider.overrideWith((ref) async => flags),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Consumer(
               builder: (c, ref, _) {
                 ref.watch(documentationFlagsProvider);

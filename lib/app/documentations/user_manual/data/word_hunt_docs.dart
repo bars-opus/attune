@@ -10,20 +10,21 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class WordHuntDocs implements DocumentationModule {
   @override
   int get order => 17;
 
   @override
-  String getTitle(BuildContext context) => 'Word Hunt';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_wordHuntTitle;
 
   @override
   String get id => 'wordHunt';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'One hidden word. Find it your own way.';
+      AppLocalizations.of(context)!.manual_wordHuntSubtitle;
 
   @override
   IconData get icon => Icons.grid_on_outlined;
@@ -32,134 +33,134 @@ class WordHuntDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'wh_what_it_is',
-      title: 'What a hunt is',
-      subtitle: 'One word, one grid, two hunters',
+      title: AppLocalizations.of(context)!.manual_whWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_whWhatItIsSubtitle,
       icon: Icons.grid_on_outlined,
       category: 'Word Hunt',
       order: 1,
       contents: [
         ManualContent(
           id: 'wh_intro',
-          title: 'One hidden word',
+          title: AppLocalizations.of(context)!.manual_whIntroTitle,
           numberPrefix: '1',
           content:
-              'One word is hidden in a grid of letters. It can run in any direction, backwards and diagonally too. To mark it, drag across its letters.',
+              AppLocalizations.of(context)!.manual_whIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_alone',
-          title: 'Each of you hunts alone',
+          title: AppLocalizations.of(context)!.manual_whAloneTitle,
           numberPrefix: '2',
           content:
-              'You and your partner hunt for the same word in the same grid, each on your own and whenever you like. Your clock starts when you tap Start, and you each have 10 minutes. You see nothing of your partner\'s hunt until you have both finished.',
+              AppLocalizations.of(context)!.manual_whAloneContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_no_score',
           title: '',
           content:
-              'Nothing is scored either way, and a wrong guess costs nothing.',
+              AppLocalizations.of(context)!.manual_whNoScoreContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'wh_playing',
-      title: 'Playing a hunt',
-      subtitle: 'From the invitation to the result',
+      title: AppLocalizations.of(context)!.manual_whPlayingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_whPlayingSubtitle,
       icon: Icons.play_circle_outline,
       category: 'Word Hunt',
       order: 2,
       contents: [
         ManualContent(
           id: 'wh_invite',
-          title: 'Starting a hunt',
+          title: AppLocalizations.of(context)!.manual_whInviteTitle,
           numberPrefix: '1',
           content:
-              'Tap Play on Word Hunt\'s page to invite your partner; a card for the hunt appears in your chat. Your partner can join the hunt or tap Not now, and until they join you can cancel the invitation.',
+              AppLocalizations.of(context)!.manual_whInviteContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_start',
-          title: 'Start',
+          title: AppLocalizations.of(context)!.manual_whStartTitle,
           numberPrefix: '2',
           content:
-              'Once the hunt is joined, the Start step tells you how long the word is. Nothing is timed until you tap Start, so you can begin whenever you are ready.',
+              AppLocalizations.of(context)!.manual_whStartContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_clock',
-          title: 'The clock',
+          title: AppLocalizations.of(context)!.manual_whClockTitle,
           numberPrefix: '3',
           content:
-              'In the last minute the clock counts down. At zero the board locks and "Time is up." shows.',
+              AppLocalizations.of(context)!.manual_whClockContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_wait',
-          title: 'Waiting for your partner',
+          title: AppLocalizations.of(context)!.manual_whWaitTitle,
           numberPrefix: '4',
           content:
-              'When you find the word, or your time runs out, you wait for your partner. The wait shows nothing of theirs, and becomes the result by itself once they have finished.',
+              AppLocalizations.of(context)!.manual_whWaitContent,
           type: ManualContentType.text,
         ),
       ],
     ),
     ManualSection(
       id: 'wh_result',
-      title: 'The result',
-      subtitle: 'Shared, never ranked',
+      title: AppLocalizations.of(context)!.manual_whResultTitle,
+      subtitle: AppLocalizations.of(context)!.manual_whResultSubtitle,
       icon: Icons.flag_outlined,
       category: 'Word Hunt',
       order: 3,
       contents: [
         ManualContent(
           id: 'wh_result_what',
-          title: 'What the result shows',
+          title: AppLocalizations.of(context)!.manual_whResultWhatTitle,
           numberPrefix: '1',
           content:
-              'When each of you has finished, the result opens: the word, your two times side by side, and where the word was on the board, also for whoever did not find it.',
+              AppLocalizations.of(context)!.manual_whResultWhatContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_result_again',
-          title: 'Play again and Past games',
+          title: AppLocalizations.of(context)!.manual_whResultAgainTitle,
           numberPrefix: '2',
           content:
-              'Play again starts a new hunt. On Word Hunt\'s page, See the last hunt opens the latest result, and Past games lists your finished hunts.',
+              AppLocalizations.of(context)!.manual_whResultAgainContent,
           type: ManualContentType.text,
         ),
       ],
     ),
     ManualSection(
       id: 'wh_leaving',
-      title: 'Leaving a hunt',
-      subtitle: 'What each way out ends',
+      title: AppLocalizations.of(context)!.manual_whLeavingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_whLeavingSubtitle,
       icon: Icons.logout,
       category: 'Word Hunt',
       order: 4,
       contents: [
         ManualContent(
           id: 'wh_stop_looking',
-          title: 'Stop looking',
+          title: AppLocalizations.of(context)!.manual_whStopLookingTitle,
           numberPrefix: '1',
           content:
-              'During your hunt, Stop looking in the settings (the gear) asks first, then ends only your own looking. Back, while your clock runs, asks the same question. You see where the word was when your partner has finished too.',
+              AppLocalizations.of(context)!.manual_whStopLookingContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_end_hunt',
-          title: 'End this hunt',
+          title: AppLocalizations.of(context)!.manual_whEndHuntTitle,
           numberPrefix: '2',
           content:
-              'On the Start step, while nobody has started looking, End this hunt in the settings asks first, then ends the hunt for you and your partner.',
+              AppLocalizations.of(context)!.manual_whEndHuntContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'wh_end_refused',
           title: '',
           content:
-              'If your partner has already started, the hunt can no longer be ended, and you see "This hunt could not be ended. It may already have begun."',
+              AppLocalizations.of(context)!.manual_whEndRefusedContent,
           type: ManualContentType.important,
         ),
       ],
@@ -171,34 +172,34 @@ class WordHuntDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_wh_together',
-        question: 'Do we have to play at the same time?',
+        question: AppLocalizations.of(context)!.manual_faqWhTogetherQuestion,
         answer:
-            'No. You each hunt on your own, whenever you like. Your clock starts only when you tap Start.',
-        category: 'Word Hunt',
+            AppLocalizations.of(context)!.manual_faqWhTogetherAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWordHunt,
         order: 1,
       ),
       FAQModel(
         id: 'faq_wh_partner_progress',
-        question: 'Can I see how my partner is doing?',
+        question: AppLocalizations.of(context)!.manual_faqWhPartnerProgressQuestion,
         answer:
-            'No. The wait shows nothing of your partner\'s hunt. You see both times, and where the word was, once each of you has finished.',
-        category: 'Word Hunt',
+            AppLocalizations.of(context)!.manual_faqWhPartnerProgressAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWordHunt,
         order: 2,
       ),
       FAQModel(
         id: 'faq_wh_stop',
-        question: 'Does Stop looking end the hunt for my partner?',
+        question: AppLocalizations.of(context)!.manual_faqWhStopQuestion,
         answer:
-            'No. Stop looking ends only your own looking. Your partner can still finish theirs, and the result opens when they have.',
-        category: 'Word Hunt',
+            AppLocalizations.of(context)!.manual_faqWhStopAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWordHunt,
         order: 3,
       ),
       FAQModel(
         id: 'faq_wh_ended_unplayed',
-        question: 'What does "This hunt ended before it was played." mean?',
+        question: AppLocalizations.of(context)!.manual_faqWhEndedUnplayedQuestion,
         answer:
-            'The invitation was cancelled, declined, or ran out before the hunt was played. You can start a new one from Word Hunt whenever you like.',
-        category: 'Word Hunt',
+            AppLocalizations.of(context)!.manual_faqWhEndedUnplayedAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWordHunt,
         order: 4,
       ),
     ];

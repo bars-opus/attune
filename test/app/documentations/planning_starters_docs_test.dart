@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Planning personalised starters (plan 2026-12-03, Phase 2): the manual says
 // the starter categories fit About us (stage, how you live, children) and
 // names the To-dos category. "you both" / "both of you" is guarded for the
@@ -10,8 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 Future<BuildContext> _context(WidgetTester tester) async {
   late BuildContext context;
   await tester.pumpWidget(
-    MaterialApp(
-      home: Builder(
+    MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,       home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();

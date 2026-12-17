@@ -319,7 +319,7 @@ void main() {
           overrides: [
             documentationFlagsProvider.overrideWith((ref) async => flags),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Consumer(
               builder: (c, ref, _) {
                 ref.watch(documentationFlagsProvider);

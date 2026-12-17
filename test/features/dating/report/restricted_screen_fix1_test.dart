@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W7a Task 4 fix round 1 (task-4-review.md): K-1 a report sheet the
 // lock or quick exit closes mid-send (closeDatingSheets) still hands the
 // chat its outcome; K-2 (R-53) a hold leaves the chats open: the hold card
@@ -205,12 +206,12 @@ void main() {
   testWidgets('M-2: the manual says what the server does', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     final report =
         DatingModeDocs()

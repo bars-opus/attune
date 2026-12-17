@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Spec 2 W6c Task 10 rulings (§3.6 meeting kit and check-in, §3.15 Meeting
 // kit; D8, D20; R-46): a refused check-in says why (invalid, rate_limited,
 // closed and anything else); offline, Share and Send still work and Check
@@ -539,12 +540,12 @@ void main() {
       'server words it', (t) async {
     late BuildContext context;
     await t.pumpWidget(
-      Builder(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Builder(
         builder: (c) {
           context = c;
           return const SizedBox();
         },
-      ),
+      )),
     );
     String content(String id) =>
         DatingModeDocs()

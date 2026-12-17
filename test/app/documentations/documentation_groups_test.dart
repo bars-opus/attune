@@ -16,7 +16,7 @@ void main() {
 
   test('every section has at least one guide', () {
     for (final g in DocumentationGroup.values) {
-      expect(documentationGroupOf.values, contains(g), reason: g.title);
+      expect(documentationGroupOf.values, contains(g), reason: g.name);
     }
   });
 }

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Contacts phase 4 (docs/superpowers/specs/2026-12-11-contacts-design.md):
 // the Contacts topic is always listed (the block has no flag); sharing in
 // the chat shows only while chat_contact_sharing is on, a contact on a to-do
@@ -18,8 +19,7 @@ Future<BuildContext> _context(WidgetTester tester, Set<String> flags) async {
       overrides: [
         documentationFlagsProvider.overrideWith((ref) async => flags),
       ],
-      child: MaterialApp(
-        home: Consumer(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales,         home: Consumer(
           builder: (c, ref, _) {
             ref.watch(documentationFlagsProvider);
             context = c;

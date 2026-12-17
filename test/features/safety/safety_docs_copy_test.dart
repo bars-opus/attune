@@ -1,3 +1,4 @@
+import '../../helpers/manual_text.dart';
 // Spec 2 (review I9): the manual describes the PIN and quick exit as built.
 import 'dart:io';
 
@@ -5,9 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final src =
-      File(
-        'lib/app/documentations/user_manual/data/safety_docs.dart',
-      ).readAsStringSync();
+      manualSource('lib/app/documentations/user_manual/data/safety_docs.dart');
 
   test('no promise the PIN cannot honestly keep', () {
     expect(src, isNot(contains('cannot be bypassed')));

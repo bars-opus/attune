@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 // Chess plan Task 22: the Chess topic is listed with the games, says what
 // the game does in full sentences, and its numbers are the ones the
 // referee uses (supabase/migrations/2027011310080*_chess_*.sql).

@@ -10,17 +10,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class QuietStatesDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Quiet for a while';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_quietStatesTitle;
 
   @override
   String get id => 'quietStates';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'When celebrations feel like too much, Attune can go quiet for you';
+      AppLocalizations.of(context)!.manual_quietStatesSubtitle;
 
   @override
   IconData get icon => Icons.spa_outlined;
@@ -32,84 +33,84 @@ class QuietStatesDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'quiet_what',
-      title: 'What it does',
-      subtitle: 'Fewer celebrations, for you only',
+      title: AppLocalizations.of(context)!.manual_quietWhatTitle,
+      subtitle: AppLocalizations.of(context)!.manual_quietWhatSubtitle,
       icon: Icons.spa_outlined,
       category: 'Quiet',
       order: 1,
       contents: [
         ManualContent(
           id: 'quiet_where',
-          title: 'Turning it on',
+          title: AppLocalizations.of(context)!.manual_quietWhereTitle,
           numberPrefix: '1',
           content:
-              'Go to Settings → Quiet for a while and choose "Having a hard time" or "Going through a loss". It ends on its own after 14 days, or tap "End now" any time.',
+              AppLocalizations.of(context)!.manual_quietWhereContent,
         ),
         ManualContent(
           id: 'quiet_effects',
-          title: 'What goes quiet',
+          title: AppLocalizations.of(context)!.manual_quietEffectsTitle,
           numberPrefix: '2',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'No sparkles or goal-reached celebrations.',
-            'A plainer daily summary.',
-            'No "On this day" memories or memory prompts.',
-            'No celebration cards for wins.',
-            'Gentler Love map questions and date ideas.',
+            AppLocalizations.of(context)!.manual_quietEffectsBullet1,
+            AppLocalizations.of(context)!.manual_quietEffectsBullet2,
+            AppLocalizations.of(context)!.manual_quietEffectsBullet3,
+            AppLocalizations.of(context)!.manual_quietEffectsBullet4,
+            AppLocalizations.of(context)!.manual_quietEffectsBullet5,
           ],
         ),
         ManualContent(
           id: 'quiet_private',
           title: '',
           content:
-              'Only you can see that it is on. Your partner\'s app doesn\'t change, and they are not told.',
+              AppLocalizations.of(context)!.manual_quietPrivateContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'quiet_line',
-          title: 'If you want to tell them',
+          title: AppLocalizations.of(context)!.manual_quietLineTitle,
           numberPrefix: '3',
           content:
-              'When you turn it on, Attune offers you one optional message you can send: "I\'m in a heavy patch. I may be quieter; it isn\'t about you." You can send it or not — it\'s only offered once.',
+              AppLocalizations.of(context)!.manual_quietLineContent,
         ),
       ],
     ),
     ManualSection(
       id: 'quiet_support',
-      title: 'Ask for support',
-      subtitle: 'Say what would help, without having to find the words',
+      title: AppLocalizations.of(context)!.manual_quietSupportTitle,
+      subtitle: AppLocalizations.of(context)!.manual_quietSupportSubtitle,
       icon: Icons.volunteer_activism_outlined,
       category: 'Quiet',
       order: 2,
       contents: [
         ManualContent(
           id: 'quiet_support_how',
-          title: 'A few ready lines',
+          title: AppLocalizations.of(context)!.manual_quietSupportHowTitle,
           numberPrefix: '1',
           content:
-              'In Chat, tap the heart at the top to open Quick actions and choose "Ask for support". Pick what would help — for example "I need to vent. Can you just listen for a bit?" — and it is added to your message for you to edit or send.',
+              AppLocalizations.of(context)!.manual_quietSupportHowContent,
         ),
       ],
     ),
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_quiet_partner',
-      question: 'Will my partner notice anything?',
+      question: AppLocalizations.of(context)!.manual_faqQuietPartnerQuestion,
       answer:
-          'Nothing in their app changes, and they are never told. The only way they know is if you send the optional message or tell them yourself.',
-      category: 'Quiet',
+          AppLocalizations.of(context)!.manual_faqQuietPartnerAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryQuiet,
       order: 1,
     ),
     FAQModel(
       id: 'faq_quiet_longer',
-      question: 'Can I keep it on for longer than 14 days?',
+      question: AppLocalizations.of(context)!.manual_faqQuietLongerQuestion,
       answer:
-          'Turn it on again when it ends. It stops on its own so that the app never stays quiet without you choosing it.',
-      category: 'Quiet',
+          AppLocalizations.of(context)!.manual_faqQuietLongerAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryQuiet,
       order: 2,
     ),
   ];
