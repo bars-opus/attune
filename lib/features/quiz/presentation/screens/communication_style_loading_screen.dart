@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/communication_style_loading_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_save_failed_dialog.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,33 +55,13 @@ class _CommunicationStyleLoadingScreenState
       if (mounted) {
         widget.onComplete(savedResult);
       }
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
-        await showDialog<void>(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => AlertDialog(
-            title: const Text('Could not save your result'),
-            content: Text(
-              'Your answers are still saved on this device. You can try again now or go back and resume later.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                },
-                child: const Text('Back'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _saveResult();
-                },
-                child: const Text('Try again'),
-              ),
-            ],
-          ),
+        await showQuizSaveFailedDialog(
+          context,
+          error: e,
+          onBack: () => Navigator.pop(context),
+          onRetry: _saveResult,
         );
       }
     }

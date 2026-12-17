@@ -156,9 +156,11 @@ export async function processMessage(
     const relationshipId = String(message.relationship_id);
     const senderId = String(message.sender_id);
 
-    const [relationship, senderProfile, priorMessages] = await Promise.all([
+    // Owner 2026-12-16: no quiz result is read here. These columns feed the
+    // couple's shared session analysis, and quiz results reach shared
+    // analysis only when shared (quiz_privacy.test.ts).
+    const [relationship, priorMessages] = await Promise.all([
       loadRelationshipContext(supabase, relationshipId),
-      loadSenderProfile(supabase, senderId),
       loadPriorMessages(
         supabase,
         relationshipId,
@@ -186,7 +188,6 @@ export async function processMessage(
       senderName,
       content,
       priorMessages,
-      profile: senderProfile,
     });
 
     const parsed = await callGeminiJson({
@@ -247,19 +248,6 @@ async function loadRelationshipContext(
   };
 }
 
-async function loadSenderProfile(
-  supabase: ReturnType<typeof serviceRoleClient>,
-  senderId: string,
-) {
-  const { data, error } = await supabase
-    .from("psych_profiles")
-    .select("attachment_style, communication_style")
-    .eq("user_id", senderId)
-    .maybeSingle();
-  if (error) throw error;
-  return data ?? {};
-}
-
 // Sync audit I-1: the model's context is ordinary text only (no pause,
 // note, notice, Assist output, media or deleted row), the same rule the
 // assistant loaders use. Over-fetched so ten ordinary lines survive.
@@ -309,7 +297,6 @@ function buildLayerOnePrompt(input: {
   senderName: string;
   content: string;
   priorMessages: Array<Record<string, unknown>>;
-  profile: Record<string, unknown>;
 }) {
   return `
 You are a relationship intelligence system. Analyse this single message.
@@ -319,10 +306,6 @@ ${JSON.stringify(input.priorMessages)}
 
 NEW MESSAGE (from ${input.senderName}):
 "${input.content}"
-
-SENDER PROFILE:
-- Attachment style: ${JSON.stringify(input.profile.attachment_style ?? {})}
-- Communication style: ${JSON.stringify(input.profile.communication_style ?? {})}
 
 Return ONLY valid JSON:
 {

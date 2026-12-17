@@ -9,7 +9,6 @@ import 'package:attune/features/onboarding/data/ask2_submission_service.dart';
 import 'package:attune/features/onboarding/domain/onboarding_models.dart';
 import 'package:attune/features/onboarding/presentation/widgets/anchors_step.dart';
 import 'package:attune/features/onboarding/presentation/widgets/ask2_reveal_step.dart';
-import 'package:attune/features/onboarding/presentation/widgets/attachment_quiz_step.dart';
 import 'package:attune/features/onboarding/presentation/widgets/intelligence_intro_step.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_card.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_scope.dart';
@@ -28,18 +27,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// Ask 2's server write: the answers, then complete_ask2 (batch-6 review
 /// M-3: replaceable in tests).
 typedef Ask2Finish =
-    Future<void> Function(
-      String relationshipId,
-      List<int> answers,
-      List<String> anchors,
-    );
+    Future<void> Function(String relationshipId, List<String> anchors);
 
 final ask2FinishProvider = Provider<Ask2Finish>(
-  (ref) => (relationshipId, answers, anchors) async {
-    await Ask2SubmissionService().submit(
-      attachmentAnswers: answers,
-      anchors: anchors,
-    );
+  (ref) => (relationshipId, anchors) async {
+    await Ask2SubmissionService().submit(anchors: anchors);
     // ask2_state has no client UPDATE grant (Task 3's migration) — writes go
     // through this SECURITY DEFINER RPC only. Handles both 'prompted' and
     // 'reminded' source states in one call (its WHERE clause covers both).
@@ -67,16 +59,15 @@ class Ask2Flow extends ConsumerStatefulWidget {
 }
 
 class _Ask2FlowState extends ConsumerState<Ask2Flow> {
+  // Owner 2026-12-16: intro, the three anchors, then them reflected back;
+  // the 25 unscored questions are gone (Know yourself has the quiz).
   static const int _introStep = 0;
-  static const int _quizStep = 1;
-  static const int _anchorsStep = 2;
-  static const int _revealStep = 3;
+  static const int _anchorsStep = 1;
+  static const int _revealStep = 2;
 
   final _anchorControllers = List.generate(3, (_) => TextEditingController());
-  final _quizAnswers = List<int?>.filled(attachmentQuestions.length, null);
 
   int _step = _introStep;
-  int _questionIndex = 0;
 
   /// Null when there's no account or no SharedPreferences (nothing saved).
   Ask2ProgressStore? _progress;
@@ -92,19 +83,14 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
     super.initState();
     _progress = _progressStore();
     final saved = _progress?.read(
-      questionCount: attachmentQuestions.length,
+      questionCount: 0,
       anchorCount: _anchorControllers.length,
     );
     if (saved != null) {
-      for (var i = 0; i < saved.answers.length; i++) {
-        _quizAnswers[i] = saved.answers[i];
-      }
       for (var i = 0; i < saved.anchors.length; i++) {
         _anchorControllers[i].text = saved.anchors[i];
       }
-      final next = saved.firstUnanswered;
-      _step = next == null ? _anchorsStep : _quizStep;
-      _questionIndex = next ?? attachmentQuestions.length - 1;
+      _step = _anchorsStep;
     }
     for (final controller in _anchorControllers) {
       controller.addListener(_save);
@@ -129,7 +115,7 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
     final progress = _progress;
     if (progress == null || _finished) return;
     final next = Ask2Progress(
-      answers: List<int?>.of(_quizAnswers),
+      answers: const [],
       anchors: [for (final c in _anchorControllers) c.text],
     );
     final shape = jsonEncode([next.answers, next.anchors]);
@@ -149,16 +135,11 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
   void _next() => setState(() => _step++);
 
   Future<void> _finish() async {
-    final answers = _quizAnswers.whereType<int>().toList();
     final anchors =
         _anchorControllers.map((controller) => controller.text.trim()).toList();
 
     try {
-      await ref.read(ask2FinishProvider)(
-        widget.relationshipId,
-        answers,
-        anchors,
-      );
+      await ref.read(ask2FinishProvider)(widget.relationshipId, anchors);
       // Done: nothing is owed any more (§3.8 R5). A failure keeps it, so
       // reopening resumes with every answer.
       _finished = true;
@@ -181,23 +162,6 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
   Widget build(BuildContext context) {
     final screen = switch (_step) {
       _introStep => IntelligenceIntroStep(onNext: _next),
-      _quizStep => AttachmentQuizStep(
-        questionIndex: _questionIndex,
-        answers: _quizAnswers,
-        onChanged: (value) {
-          setState(() => _quizAnswers[_questionIndex] = value);
-          _save();
-        },
-        onBack:
-            _questionIndex == 0 ? null : () => setState(() => _questionIndex--),
-        onNext: () {
-          if (_questionIndex == attachmentQuestions.length - 1) {
-            _next();
-          } else {
-            setState(() => _questionIndex++);
-          }
-        },
-      ),
       _anchorsStep => AnchorsStep(
         mode: OnboardingMode.couples,
         controllers: _anchorControllers,
@@ -213,17 +177,18 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
         },
         onLoveMap: () => context.push(RouteNames.loveMap),
         onThisOrThat: () => context.pushNamed('gameLanding', pathParameters: const {'gameType': 'this_or_that'}),
+        onAttachmentQuiz: () => context.pushNamed('quizEntry', extra: 'attachment'),
       ),
     };
 
-    final cardKey = _step == _quizStep ? _quizStep * 1000 + _questionIndex : _step;
+    final cardKey = _step;
 
     return Scaffold(
       body: SafeArea(
         child: OnboardingDeckScope(
           cardKey: cardKey,
           accent: OnboardingDeckAccent.couples,
-          enableDeck: _step == _quizStep,
+          enableDeck: false,
           child: screen,
         ),
       ),

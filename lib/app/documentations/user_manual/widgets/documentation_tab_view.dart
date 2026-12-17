@@ -111,24 +111,31 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
         label: 'Guide',
         icon: Icons.article,
         // Links in the text open the same related topics the tab lists.
-        content: ManualWidget(
-          sections: _currentModule.getSections(context),
-          linkTargets: {for (final m in relatedModules) m.id: m},
-          onOpenLink: _openRelated,
+        // The platform's scrollbar while it scrolls (owner 2026-12-17).
+        content: Scrollbar(
+          child: ManualWidget(
+            sections: _currentModule.getSections(context),
+            linkTargets: {for (final m in relatedModules) m.id: m},
+            onOpenLink: _openRelated,
+          ),
         ),
       ),
       AppTabItem(
         label: 'FAQs',
         icon: Icons.help_outline,
-        content: FAQWidget(faqs: _currentModule.getFAQs(context)),
+        content: Scrollbar(
+          child: FAQWidget(faqs: _currentModule.getFAQs(context)),
+        ),
       ),
       if (relatedModules.isNotEmpty)
         AppTabItem(
           label: 'Related',
           icon: Icons.apps_outlined,
-          content: _RelatedModulesList(
-            modules: relatedModules,
-            onTap: _openRelated,
+          content: Scrollbar(
+            child: _RelatedModulesList(
+              modules: relatedModules,
+              onTap: _openRelated,
+            ),
           ),
         ),
     ];

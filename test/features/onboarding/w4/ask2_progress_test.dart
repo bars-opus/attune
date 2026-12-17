@@ -1,11 +1,11 @@
-// Spec 1 W4b (§3.8 R5, §5.8): Ask 2 saves as it goes; reopening resumes at
-// the first unanswered item; the progress is wiped at sign-out and on
-// quick exit, and never names Dating.
+// Spec 1 W4b (§3.8 R5, §5.8): Ask 2 saves as it goes; reopening resumes on
+// the anchors; the progress is wiped at sign-out and on quick exit, and
+// never names Dating. Owner 2026-12-16: Ask 2 is the three anchors only
+// (its 25 unscored questions are gone; Know yourself has the attachment quiz).
 import 'package:attune/app/device_wipes.dart';
 import 'package:attune/core/device/device_wipe_registry.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/onboarding/data/ask2_progress_store.dart';
-import 'package:attune/features/onboarding/domain/onboarding_models.dart';
 import 'package:attune/features/onboarding/presentation/screens/ask2_flow.dart';
 import 'package:attune/home/home_seams.dart';
 import 'package:flutter/material.dart';
@@ -66,68 +66,56 @@ void main() {
     expect(_key.toLowerCase(), isNot(contains('dating')));
   });
 
-  testWidgets('an answer is saved as it is given', (tester) async {
+  testWidgets('an anchor is saved as it is written', (tester) async {
     final prefs = await _pump(tester);
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.descendant(
-        of: find.byType(SegmentedButton<int>),
-        matching: find.text('3'),
-      ),
-    );
+    expect(find.text('Relationship anchors'), findsOneWidget);
+    expect(find.text('Relationship reflection quiz'), findsNothing);
+    await tester.enterText(find.byType(TextField).first, 'Their patience');
     await tester.pumpAndSettle();
     final saved = Ask2ProgressStore(
       prefs,
       userId: _uid,
       relationshipId: _rel,
-    ).read(questionCount: attachmentQuestions.length, anchorCount: 3);
+    ).read(questionCount: 0, anchorCount: 3);
     expect(saved, isNotNull);
-    expect(saved!.answers.first, 3);
+    expect(saved!.anchors.first, 'Their patience');
+    expect(saved.answers, isEmpty);
   });
 
-  testWidgets('reopening resumes at the first unanswered question', (
+  testWidgets('reopening resumes on the anchors', (tester) async {
+    await _pump(tester, {_key: '{"answers":[],"anchors":["a","",""]}'});
+    expect(find.text('A closer look'), findsNothing);
+    expect(find.text('Relationship anchors'), findsOneWidget);
+  });
+
+  // Review M-3 (§3.8 R5, P-18): finishing clears the saved anchors; a
+  // failed server write keeps every one of them.
+  final everyAnchor = {_key: '{"answers":[],"anchors":["a","b","c"]}'};
+
+  testWidgets('finishing sends the anchors only and clears the progress', (
     tester,
   ) async {
-    final answers = List<int?>.filled(attachmentQuestions.length, null);
-    answers[0] = 1;
-    answers[1] = 2;
-    await _pump(tester, {
-      _key:
-          '{"answers":${answers.map((a) => a ?? 'null').toList()},"anchors":["","",""]}',
-    });
-    expect(find.text('A closer look'), findsNothing);
-    expect(find.text('Relationship reflection quiz'), findsOneWidget);
-    expect(find.textContaining('3 of'), findsWidgets);
-  });
-
-  // Review M-3 (§3.8 R5, P-18): finishing clears the saved answers; a
-  // failed server write keeps every one of them.
-  final everyAnswer = {
-    _key:
-        '{"answers":${List.filled(attachmentQuestions.length, 1)},'
-        '"anchors":["a","b","c"]}',
-  };
-
-  testWidgets('finishing clears the saved progress', (tester) async {
-    final finished = <String>[];
-    final prefs = await _pump(tester, everyAnswer, [
-      ask2FinishProvider.overrideWithValue((relationshipId, _, __) async {
-        finished.add(relationshipId);
+    final finished = <(String, List<String>)>[];
+    final prefs = await _pump(tester, everyAnchor, [
+      ask2FinishProvider.overrideWithValue((relationshipId, anchors) async {
+        finished.add((relationshipId, anchors));
       }),
     ]);
     await tester.ensureVisible(find.text('Continue'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    expect(finished, [_rel]);
+    expect(finished.single.$1, _rel);
+    expect(finished.single.$2, ['a', 'b', 'c']);
     expect(prefs.containsKey(_key), isFalse);
   });
 
-  testWidgets('a failed finish keeps every answer', (tester) async {
+  testWidgets('a failed finish keeps every anchor', (tester) async {
     var attempts = 0;
-    final prefs = await _pump(tester, everyAnswer, [
-      ask2FinishProvider.overrideWithValue((_, __, ___) async {
+    final prefs = await _pump(tester, everyAnchor, [
+      ask2FinishProvider.overrideWithValue((_, __) async {
         attempts++;
         throw Exception('offline');
       }),
@@ -141,10 +129,9 @@ void main() {
       prefs,
       userId: _uid,
       relationshipId: _rel,
-    ).read(questionCount: attachmentQuestions.length, anchorCount: 3);
+    ).read(questionCount: 0, anchorCount: 3);
     expect(kept, isNotNull);
-    expect(kept!.answers, everyElement(1));
-    expect(kept.anchors, ['a', 'b', 'c']);
+    expect(kept!.anchors, ['a', 'b', 'c']);
   });
 
   test('wiped at sign-out and on quick exit, for every account', () async {

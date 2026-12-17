@@ -1,16 +1,17 @@
 // lib/features/quiz/presentation/screens/attachment_quiz_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/features/quiz/data/attachment_questions.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
 import 'package:attune/features/quiz/domain/models/question_data.dart';
 import 'package:attune/features/quiz/domain/models/saved_quiz_progress.dart';
-import 'package:attune/features/quiz/presentation/widgets/question_screen.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_deck_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/core/providers/shared_prefs_provider.dart';
 
 class AttachmentQuizScreen extends ConsumerStatefulWidget {
   final String quizType;
@@ -24,15 +25,15 @@ class AttachmentQuizScreen extends ConsumerStatefulWidget {
 
 class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     with WidgetsBindingObserver {
-  late PageController _pageController;
   late QuizProgressStore _progressStore;
   Map<int, int?> _answers = {};
-  int _currentScreen = 0;
-  bool _isResuming = false;
-  bool _isFirstFrame = true;
 
-  final int _questionsPerScreen = 5;
-  late List<List<QuestionData>> _screens;
+  /// The question on the card (0-based). Saved as the progress's
+  /// currentScreen (owner 2026-12-16: one question per card, was 5 a page).
+  int _index = 0;
+  bool _isResuming = false;
+
+  late final List<QuestionData> _questions;
 
   @override
   void initState() {
@@ -46,7 +47,6 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _pageController.dispose();
     super.dispose();
   }
 
@@ -59,25 +59,14 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     }
   }
 
-  Future<void> _initializeProgressStore() async {
-    final prefs = await SharedPreferences.getInstance();
-    _progressStore = QuizProgressStore(prefs);
+  // The app's preferences, there from the start: the first frame reads
+  // the store (owner 2026-12-16: fetching it here crashed Start quiz).
+  void _initializeProgressStore() {
+    _progressStore = QuizProgressStore(ref.read(sharedPreferencesProvider));
   }
 
   void _initializeQuestions() {
-    final allQuestions = AttachmentQuestions.getAllQuestions();
-    _screens = [];
-    for (var i = 0; i < allQuestions.length; i += _questionsPerScreen) {
-      _screens.add(
-        allQuestions.sublist(
-          i,
-          i + _questionsPerScreen > allQuestions.length
-              ? allQuestions.length
-              : i + _questionsPerScreen,
-        ),
-      );
-    }
-    _pageController = PageController();
+    _questions = AttachmentQuestions.getAllQuestions();
   }
 
   void _checkForSavedProgress() {
@@ -138,39 +127,29 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   }
 
   void _resumeQuiz(SavedQuizProgress saved) {
+    // The first question not yet answered (older saves counted pages of 5).
+    final firstOpen = _questions.indexWhere(
+      (q) => saved.answers[q.globalIndex] == null,
+    );
     setState(() {
-      _answers = saved.answers;
-      _currentScreen = saved.currentScreen;
-      _isResuming = true;
-    });
-
-    // Jump to the saved screen after layout
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_pageController.hasClients) {
-        _pageController.jumpToPage(_currentScreen);
-      }
-      setState(() {
-        _isResuming = false;
-      });
+      _answers = Map<int, int?>.from(saved.answers);
+      _index = firstOpen == -1 ? _questions.length - 1 : firstOpen;
     });
   }
 
   void _startFresh() {
     setState(() {
       _answers = {};
-      _currentScreen = 0;
+      _index = 0;
     });
     _progressStore.clearProgress(widget.quizType);
-    if (_pageController.hasClients) {
-      _pageController.jumpToPage(0);
-    }
   }
 
   void _saveProgress() {
     if (_answers.isNotEmpty && !_isResuming) {
       _progressStore.saveProgress(
         quizType: widget.quizType,
-        currentScreen: _currentScreen,
+        currentScreen: _index,
         answers: _answers,
       );
     }
@@ -184,35 +163,19 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     _saveProgress();
   }
 
-  void _nextScreen() {
-    if (_currentScreen < _screens.length - 1) {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-      );
-      setState(() {
-        _currentScreen++;
-      });
+  void _next() {
+    if (_index < _questions.length - 1) {
+      setState(() => _index++);
       _saveProgress();
-    } else if (_currentScreen == _screens.length - 1) {
+    } else {
       _submitQuiz();
     }
   }
 
-  void _previousScreen() {
-    if (_currentScreen > 0) {
-      _pageController.previousPage(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-      );
-      setState(() {
-        _currentScreen--;
-      });
-      _saveProgress();
-    } else {
-      // On first screen, confirm exit
-      _showExitConfirmation();
-    }
+  void _previous() {
+    if (_index == 0) return;
+    setState(() => _index--);
+    _saveProgress();
   }
 
   Future<void> _showExitConfirmation() async {
@@ -229,8 +192,7 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   }
 
   Future<void> _submitQuiz() async {
-    final totalQuestions = _screens.length * _questionsPerScreen;
-    if (_answers.length != totalQuestions) {
+    if (_questions.any((q) => _answers[q.globalIndex] == null)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please answer all questions before submitting.'),
@@ -239,19 +201,21 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
       return;
     }
 
-    // Clear saved progress on successful submission
-    await _progressStore.clearProgress(widget.quizType);
-
     if (!mounted) return;
 
+    // Saved progress is cleared only once the result is saved: a failed
+    // save keeps the answers on this device (owner 2026-12-16).
+    final progressStore = _progressStore;
     context.pushNamed(
       'attachmentQuizLoading',
       extra: (
         answers: Map<int, int?>.from(_answers),
         quizType: widget.quizType,
         onComplete: (AttachmentResult result) {
+          progressStore.clearProgress(widget.quizType);
           context.pushReplacementNamed(
             'attachmentQuizResult',
+            queryParameters: quizRevealParams,
             extra: (result: result, quizType: widget.quizType),
           );
         },
@@ -269,39 +233,19 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (_screens.isEmpty || _pageController == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    if (_isResuming) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    return PageView.builder(
-      controller: _pageController,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: _screens.length,
-      onPageChanged: (index) {
-        setState(() {
-          _currentScreen = index;
-        });
-      },
-      itemBuilder: (context, index) {
-        final questions = _screens[index];
-        return QuestionScreen(
-          title: 'Attachment style',
-          screenIndex: index,
-          totalScreens: _screens.length,
-          questions: questions,
-          answers: _answers,
-          onAnswerChanged: _onAnswerChanged,
-          onNext: _nextScreen,
-          onPrevious: _previousScreen,
-          isFirstScreen: index == 0,
-          isLastScreen: index == _screens.length - 1,
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => QuizDeckBody(
+    title: 'Attachment style',
+    quizType: widget.quizType,
+    about:
+        'How you feel about closeness, distance and reassurance with a partner.',
+    icon: Icons.all_inclusive,
+    questions: _questions,
+    index: _index,
+    answers: _answers,
+    onAnswer: _onAnswerChanged,
+    onNext: _next,
+    onPrevious: _previous,
+    onClose: _showExitConfirmation,
+    heroPrefix: 'know-attachment',
+  );
 }

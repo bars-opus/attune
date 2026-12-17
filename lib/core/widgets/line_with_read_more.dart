@@ -16,7 +16,17 @@ class LineWithReadMore extends StatefulWidget {
     this.lineInLabel = false,
     this.ownLine = false,
     this.style,
+    this.linkLabel,
+    this.linkColor,
   });
+
+  /// The link's words; "Read more" when null (owner 2026-12-16: the
+  /// attachment note's "How your attachment result is used").
+  final String? linkLabel;
+
+  /// The link's colour; the app's green (primary) when null (owner
+  /// 2026-12-17: inside an info note, the note's info blue).
+  final Color? linkColor;
 
   /// The line's text style; bodyMedium when null (owner 2026-12-16: a
   /// sheet's smaller subtitle).
@@ -54,7 +64,9 @@ class _LineWithReadMoreState extends State<LineWithReadMore> {
   @override
   Widget build(BuildContext context) {
     // English when no translations are loaded (a sheet in a test host).
-    final readMore = AppLocalizations.of(context)?.flow_readMore ?? 'Read more';
+    final readMore = widget.linkLabel ??
+        AppLocalizations.of(context)?.flow_readMore ??
+        'Read more';
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final text = Text.rich(
@@ -68,10 +80,10 @@ class _LineWithReadMoreState extends State<LineWithReadMore> {
             text: readMore,
             recognizer: _tap,
             style: TextStyle(
-              color: colorScheme.primary,
+              color: widget.linkColor ?? colorScheme.primary,
               fontWeight: FontWeight.w600,
               decoration: TextDecoration.underline,
-              decorationColor: colorScheme.primary,
+              decorationColor: widget.linkColor ?? colorScheme.primary,
             ),
           ),
         ],

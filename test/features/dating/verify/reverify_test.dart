@@ -141,6 +141,11 @@ void main() {
   group('before a passed check: start again here', () {
     testWidgets('the section says so; Start again leaves (keeping the list) '
         'and opens D1', (t) async {
+      // D1 is the shared intro now; its circle holds still under reduce
+      // motion so the opened step settles (owner 2026-12-16).
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
       final (s, _) = await _shell(t, home: _restart);
       expect(
         find.text(

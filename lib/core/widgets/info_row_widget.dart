@@ -2,6 +2,7 @@
 
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/image_container.dart';
+import 'package:attune/core/widgets/icon_hero.dart';
 import 'package:attune/core/widgets/profile_avatar.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
@@ -199,6 +200,10 @@ class InfoRowWidget extends StatelessWidget {
   /// or `24.h` when [showAvatar] is `false`. Uses `ScreenUtil` for scaling.
   final double? iconSize;
 
+  /// Set when the previous screen shows the same [icon] (a quiz intro): the
+  /// icon flies in from there. Icon rows only; null = no flight.
+  final Object? iconHeroTag;
+
   /// Whether to show a divider line below the row.
   ///
   /// Defaults to `true`. Set to `false` for seamless rows in grouped lists
@@ -282,6 +287,7 @@ class InfoRowWidget extends StatelessWidget {
     this.subtitleStyle,
     this.subtitleLeading,
     this.iconSize,
+    this.iconHeroTag,
     this.showDivider = true,
     // NEW parameters
     this.isToggleItem = false,
@@ -590,14 +596,24 @@ class InfoRowWidget extends StatelessWidget {
               circularRadius: circularRadius ?? 100.r,
             );
 
-    if (onAvatarTap == null) return avatar;
+    final leading =
+        imageUrl == null && iconHeroTag != null
+            ? IconHero(
+              tag: iconHeroTag!,
+              icon: icon ?? Icons.person,
+              color: icoColor,
+              child: avatar,
+            )
+            : avatar;
+
+    if (onAvatarTap == null) return leading;
 
     // Own GestureDetector so the avatar's tap is captured before it can
     // bubble to the row-level InkWell/onTap wrapping the whole row.
     return GestureDetector(
       onTap: onAvatarTap,
       behavior: HitTestBehavior.opaque,
-      child: avatar,
+      child: leading,
     );
   }
 }

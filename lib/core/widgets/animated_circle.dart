@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
 class AnimatedCircle extends StatefulWidget {
@@ -36,8 +37,21 @@ class _AnimatedCircleState extends State<AnimatedCircle>
     _controller = AnimationController(
       duration: const Duration(seconds: 2),
       vsync: this,
-    )..repeat(reverse: true);
+    );
     _buildAnimations();
+  }
+
+  // Reduce motion: the circle holds still at full size (owner 2026-12-16).
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotionOf(context)) {
+      _controller
+        ..stop()
+        ..value = 1;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
   }
 
   @override

@@ -8,7 +8,16 @@ class FAQWidget extends StatefulWidget {
   final List<FAQModel> faqs;
   final bool groupByCategory;
 
-  const FAQWidget({super.key, required this.faqs, this.groupByCategory = true});
+  /// Sits inside a page that scrolls (the attachment result): the list
+  /// takes its own height and doesn't scroll by itself.
+  final bool shrinkWrap;
+
+  const FAQWidget({
+    super.key,
+    required this.faqs,
+    this.groupByCategory = true,
+    this.shrinkWrap = false,
+  });
 
   @override
   State<FAQWidget> createState() => _FAQWidgetState();
@@ -101,6 +110,9 @@ class _FAQWidgetState extends State<FAQWidget> {
 
   Widget _buildSimpleFAQs(BuildContext context, List<FAQModel> faqs) {
     return ListView.builder(
+      shrinkWrap: widget.shrinkWrap,
+      physics: widget.shrinkWrap ? const NeverScrollableScrollPhysics() : null,
+      padding: widget.shrinkWrap ? EdgeInsets.zero : null,
       itemCount: faqs.length,
       itemBuilder: (context, index) {
         return _buildFAQItem(

@@ -3,6 +3,7 @@
 // loading step, the result) and lands wherever the person came from: the
 // journal, the relationship space, or Me (the first route, as today).
 // Retake leaves the quiz flow and starts it again on top of the opener.
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:attune/features/quiz/presentation/screens/quiz_result_screen.dart';
@@ -152,6 +153,11 @@ Future<GoRouter> _pump(WidgetTester t) async {
   return router;
 }
 
+Future<void> _close(WidgetTester t) async {
+  await t.tap(find.byTooltip('Close'));
+  await t.pumpAndSettle();
+}
+
 Future<void> _tap(WidgetTester t, String text) async {
   await t.tap(find.text(text));
   await t.pumpAndSettle();
@@ -172,49 +178,41 @@ Future<void> _revealed(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('journal → See more → Done: back on the journal', (t) async {
-    await _pump(t);
-    await _tap(t, 'Open journal');
-    await _tap(t, 'See more');
-    await _revealed(t);
-    expect(find.text('Back to profile'), findsNothing);
-    await _tap(t, 'Done');
-    expect(find.text('Journal screen'), findsOneWidget);
-  });
-
   testWidgets('journal → See more → close: back on the journal', (t) async {
     await _pump(t);
     await _tap(t, 'Open journal');
     await _tap(t, 'See more');
     await _revealed(t);
-    await t.tap(find.byTooltip('Close'));
-    await t.pumpAndSettle();
+    expect(find.text('Back to profile'), findsNothing);
+    // Owner 2026-12-17: no Done button; the close icon leaves.
+    expect(find.widgetWithText(AppButton, 'Done'), findsNothing);
+    await _close(t);
     expect(find.text('Journal screen'), findsOneWidget);
   });
 
-  testWidgets('journal → quiz → Done: back on the journal', (t) async {
+  testWidgets('journal → quiz → close: back on the journal', (t) async {
     await _pump(t);
     await _tap(t, 'Open journal');
     await _tap(t, 'Take quiz from journal');
     await _finishQuiz(t);
-    await _tap(t, 'Done');
+    await _close(t);
     expect(find.text('Journal screen'), findsOneWidget);
   });
 
-  testWidgets('relationship space → quiz → Done: back on the space', (t) async {
+  testWidgets('relationship space → quiz → close: back on the space', (t) async {
     await _pump(t);
     await _tap(t, 'Open space');
     await _tap(t, 'Take quiz from space');
     await _finishQuiz(t);
-    await _tap(t, 'Done');
+    await _close(t);
     expect(find.text('Space screen'), findsOneWidget);
   });
 
-  testWidgets('Me → quiz → Done: back on Me, as today', (t) async {
+  testWidgets('Me → quiz → close: back on Me, as today', (t) async {
     await _pump(t);
     await _tap(t, 'Take quiz from Me');
     await _finishQuiz(t);
-    await _tap(t, 'Done');
+    await _close(t);
     expect(find.text('Me screen'), findsOneWidget);
   });
 
@@ -224,6 +222,9 @@ void main() {
     await _tap(t, 'See more');
     await _revealed(t);
     await _tap(t, 'Retake quiz');
+    // Asks first (owner 2026-12-17).
+    expect(find.text('Quiz entry screen: attachment'), findsNothing);
+    await _tap(t, 'Retake');
     expect(find.text('Quiz entry screen: attachment'), findsOneWidget);
     router.pop();
     await t.pumpAndSettle();

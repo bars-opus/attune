@@ -9,6 +9,8 @@ import 'package:attune/features/healing/presentation/providers/healing_providers
 import 'package:attune/features/safety/domain/services/quick_exit_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/core/ui/text/large_text.dart';
+import 'package:attune/features/healing/presentation/widgets/healing_stage_notes.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_count.dart';
 
 class HealingJourneyScreen extends ConsumerWidget {
   const HealingJourneyScreen({super.key});
@@ -68,14 +70,45 @@ class HealingJourneyScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Progress overview
-                Text(
-                  journey.isFullyComplete
-                      ? '✨ Journey complete'
-                      : 'Stage ${journey.currentStage} of 5',
-                  style: textTheme.bodyMedium,
+                // Scrolls when the notes run long; the button stays put.
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                // The quizzes' header row (owner 2026-12-17): the stage's
+                // icon, title and description, and where you are.
+                InfoRowWidget(
+                  title:
+                      journey.isFullyComplete
+                          ? 'Journey complete'
+                          : _getStageTitle(currentStage),
+                  subtitle:
+                      journey.isFullyComplete
+                          ? 'You have been through every stage. Take your '
+                              'time with what you found.'
+                          : _getStageDescription(currentStage),
+                  icon:
+                      journey.isFullyComplete
+                          ? Icons.check_circle_outline
+                          : healingStageIcon(currentStage),
+                  iconSize: 40.h,
+                  avatarRadius: 25.h,
+                  onTap: () {},
+                  subTitleFontSize: 14,
+                  iconHeroTag:
+                      journey.isFullyComplete
+                          ? null
+                          : healingStageIconHeroTag(currentStage),
+                  trailing: QuizCount(
+                    current: journey.isFullyComplete ? 5 : currentStage,
+                    total: 5,
+                    noun: 'Stage',
+                  ),
+                  showAvatar: false,
+                  showDivider: false,
+                  showTrailingArrow: false,
                 ),
-                Gap(Spacing.sm.h),
+                Gap(Spacing.lg.h),
                 CardInkWell(
                   borderRadius: BorderRadiusTokens.floatingNavAll,
                   child: Column(
@@ -153,23 +186,18 @@ class HealingJourneyScreen extends ConsumerWidget {
                   ),
                 ),
 
-                Gap(Spacing.xl.h),
-
-                // Stage description and action
-                Text(
-                  _getStageTitle(journey.currentStage),
-                  style: textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colorScheme.onSurface,
-                    fontSize: FontSizeTokens.xxl.sp,
+                Gap(Spacing.lg.h),
+                // What this stage involves (owner 2026-12-17).
+                for (final note in healingStageNotes(
+                  journey.isFullyComplete ? 0 : currentStage,
+                )) ...[
+                  HealingStageNoteView(note: note),
+                  Gap(Spacing.sm.h),
+                ],
+                    ],
                   ),
                 ),
-                // Gap(Spacing.md.h),
-                Text(
-                  _getStageDescription(journey.currentStage),
-                  style: textTheme.bodyMedium,
-                ),
-                const Spacer(),
+                Gap(Spacing.md.h),
 
                 // Spec 2 W2 (§2.1): a finished journey offers no Dating
                 // outcome; Healing never decides when someone can date.
@@ -179,7 +207,7 @@ class HealingJourneyScreen extends ConsumerWidget {
                 ] else ...[
                   AppButton(
                     elevation: 0,
-                    label: 'Continue →',
+                    label: 'Continue',
                     onPressed: () {
                       context.pushNamed(
                         'healingStage',

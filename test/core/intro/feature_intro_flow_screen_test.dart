@@ -223,22 +223,21 @@ void main() {
     });
   }
 
-  // Owner 2026-12-16: the pages glide like the stepped sheet's: quick off
-  // the mark, a long soft landing (650 ms, easeOutQuart). Reduce motion:
-  // they jump.
+  // Owner 2026-12-16: a plain slide, quick and even (300 ms, easeInOut),
+  // no long soft landing. Reduce motion: they jump.
   double page(WidgetTester tester) =>
       tester.widget<PageView>(find.byType(PageView)).controller!.page!;
 
-  testWidgets('the page switch glides over 650 ms', (tester) async {
+  testWidgets('the page switch is a plain 300 ms slide', (tester) async {
     await tester.pumpWidget(buildTestable(onComplete: () {}));
     await tester.pump(const Duration(milliseconds: 600));
     await tester.tap(find.text('Continue'), warnIfMissed: false);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
-    // easeOutQuart at 250/650: well past half, not there yet.
-    expect(page(tester), greaterThan(0.75));
-    expect(page(tester), lessThan(0.99));
-    await tester.pump(const Duration(milliseconds: 420));
+    await tester.pump(const Duration(milliseconds: 150));
+    // Even at the midpoint: about half way, not a front-loaded glide.
+    expect(page(tester), greaterThan(0.4));
+    expect(page(tester), lessThan(0.6));
+    await tester.pump(const Duration(milliseconds: 160));
     expect(page(tester), 1.0);
   });
 
@@ -262,23 +261,18 @@ void main() {
     expect(title.style?.fontWeight, FontWeight.bold);
   });
 
-  // Owner 2026-12-16: the bar's "Docs" / "FAQs" roll over with the page,
-  // as the stepped sheets' titles do (the one shared RollingTitles).
-  testWidgets('the bar title rolls with the page', (tester) async {
+  // Owner 2026-12-16: the bar's "Docs" / "FAQs" just swap (no roll).
+  testWidgets('the bar title swaps with the page', (tester) async {
     await tester.pumpWidget(buildTestable(onComplete: () {}));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.byType(RollingTitles), findsOneWidget);
+    expect(find.byType(RollingTitles), findsNothing);
     await tester.tap(find.text('Continue'), warnIfMissed: false);
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(find.text('Docs'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 600));
     await tester.tap(find.text('Continue'), warnIfMissed: false);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 60));
-    // Mid-roll: Docs on its way out, FAQs on its way in, apart.
-    final docs = tester.getCenter(find.text('Docs'));
-    final faqs = tester.getCenter(find.text('FAQs'));
-    expect(docs.dy, isNot(faqs.dy));
-    await tester.pump(const Duration(milliseconds: 700));
+    // At once: FAQs in, Docs gone, no moment with both.
     expect(find.text('Docs'), findsNothing);
     expect(find.text('FAQs'), findsOneWidget);
   });

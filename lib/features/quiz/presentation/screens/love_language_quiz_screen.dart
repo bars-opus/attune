@@ -4,11 +4,18 @@
 // ratings and optional moments; it can be changed at any time, so there is
 // no quiz progress to resume.
 
+import 'dart:async';
+import 'package:attune/features/quiz/presentation/widgets/quiz_save_failed_dialog.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/love_language_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_deck_body.dart';
+import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class LoveLanguageQuizScreen extends ConsumerStatefulWidget {
@@ -41,6 +48,10 @@ class _LoveLanguageQuizScreenState
   late final Set<LovingMoment> _moments = {...?widget.initial?.moments};
   bool _saving = false;
 
+  /// Changing answers already saved: nothing is analysed, so no analysing
+  /// screen and straight back to the result (owner 2026-12-17).
+  bool get _changing => widget.initial != null;
+
   Future<void> _save() async {
     final result = LoveLanguageResult(
       ratings: Map.of(_ratings),
@@ -48,6 +59,7 @@ class _LoveLanguageQuizScreenState
       updatedAt: DateTime.now().toUtc(),
     );
     setState(() => _saving = true);
+    final started = DateTime.now();
     try {
       final save = widget.save;
       if (save != null) {
@@ -61,12 +73,32 @@ class _LoveLanguageQuizScreenState
       if (onSaved != null) {
         onSaved(result);
       } else {
-        context.pushReplacementNamed('loveLanguageResult', extra: result);
+        if (!_changing) {
+          // As long on the analysing screen as the other quizzes (2.5 s).
+          final left =
+              const Duration(milliseconds: 2500) -
+              DateTime.now().difference(started);
+          if (left > Duration.zero) await Future<void>.delayed(left);
+          if (!mounted) return;
+        }
+        // The first time, the result is revealed; a change opens it as is.
+        context.pushReplacementNamed(
+          'loveLanguageResult',
+          queryParameters: _changing ? const {} : quizRevealParams,
+          extra: result,
+        );
       }
-    } catch (_) {
+    } catch (e) {
+      // The dialog every quiz shows, with the technical detail (owner
+      // 2026-12-17). Not awaited: the editor comes back underneath it.
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't save. Try again.")),
+        unawaited(
+          showQuizSaveFailedDialog(
+            context,
+            error: e,
+            onBack: () {},
+            onRetry: _save,
+          ),
         );
       }
     } finally {
@@ -76,30 +108,71 @@ class _LoveLanguageQuizScreenState
 
   @override
   Widget build(BuildContext context) {
+    // Saving: the analysing screen every quiz shows (owner 2026-12-17).
+    if (_saving && !_changing) {
+      return const QuizProcessingView(
+        caption: 'Understanding how you give and receive love',
+        semanticsLabel: 'Saving your love language result',
+      );
+    }
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    // The app's neutral, so the answers' white card shows (owner
+    // 2026-12-16).
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('What feels loving')),
+      backgroundColor: colorScheme.neutral,
+      // The title lives in the header below, as the other quizzes.
+      appBar: CircleAppBar(backgroundColor: colorScheme.neutral),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(Spacing.lg.w),
           children: [
-            Text(
-              'What feels loving to you right now? Rate each one. You can '
-              'change it any time.',
-              style: textTheme.bodyLarge,
+            // The other quizzes' header: icon, title, what it is about
+            // (owner 2026-12-17).
+            InfoRowWidget(
+              title: 'What feels loving',
+              subtitle:
+                  'What feels loving to you right now? Rate each one. You can '
+                  'change it any time.',
+              icon: Icons.volunteer_activism_outlined,
+              iconSize: 40.h,
+              avatarRadius: 25.h,
+              onTap: () {},
+              subTitleFontSize: 14,
+              iconHeroTag: quizIconHeroTag('love_language'),
+              disableTrailing: true,
+              showAvatar: false,
+              showDivider: false,
+              showTrailingArrow: false,
             ),
-            Gap(Spacing.sm.h),
+            // Centred and close to the card, which it is about (owner
+            // 2026-12-17).
+            Gap(Spacing.lg.h),
             Text(
               LoveLanguageResult.frameworkNote,
+              textAlign: TextAlign.center,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
-            Gap(Spacing.lg.h),
+            Gap(Spacing.xs.h),
+            // Every answer, Words to Especially, in one card (owner
+            // 2026-12-16).
+            CardInkWell(
+              padding: EdgeInsets.all(Spacing.md.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
             for (final way in LovingWay.values) ...[
               Text(way.label, style: textTheme.titleMedium),
+              Gap(Spacing.xs.h),
+              Text(
+                way.example,
+                style: textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
               Gap(Spacing.sm.h),
               SizedBox(
                 width: double.infinity,
@@ -122,7 +195,9 @@ class _LoveLanguageQuizScreenState
                       _ratings[way] == null
                           ? const <LovingRating>{}
                           : {_ratings[way]!},
-                  onSelectionChanged:
+                  // The app's light tap on each choice, as the chips below
+                  // (owner 2026-12-16).
+                  onSelectionChanged: withSelectionHaptic(
                       (s) => setState(() {
                         if (s.isEmpty) {
                           _ratings.remove(way);
@@ -130,6 +205,7 @@ class _LoveLanguageQuizScreenState
                           _ratings[way] = s.first;
                         }
                       }),
+                  ),
                 ),
               ),
               Gap(Spacing.lg.h),
@@ -151,6 +227,9 @@ class _LoveLanguageQuizScreenState
                   ),
               ],
             ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -162,10 +241,28 @@ class _LoveLanguageQuizScreenState
           Spacing.lg.w,
           Spacing.lg.h,
         ),
-        child: AppButton(
-          label: 'Save',
-          onPressed: _saving || _ratings.isEmpty ? null : _save,
-          size: ButtonSize.medium,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Why Save waits, then how far along (owner 2026-12-17).
+            Text(
+              _ratings.isEmpty
+                  ? 'Rate at least one to save'
+                  : '${_ratings.length} of ${LovingWay.values.length} rated',
+              textAlign: TextAlign.center,
+              style: textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+            Gap(Spacing.sm.h),
+            AppButton(
+              label: 'Save',
+              onPressed: _saving || _ratings.isEmpty ? null : _save,
+              // Changing answers saves in place, busy on the button.
+              isLoading: _saving && _changing,
+              size: ButtonSize.medium,
+            ),
+          ],
         ),
       ),
     );

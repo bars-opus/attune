@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/quiz_loading_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_save_failed_dialog.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
 import 'dart:async';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -43,12 +44,28 @@ class _QuizLoadingScreenState extends ConsumerState<QuizLoadingScreen> {
     final result = AttachmentScoringService.calculateScore(widget.answers);
     _result = result;
 
-    // Step 2: Save to database
-    await ref.read(saveQuizResultProvider((
+    // Step 2: Save to database. A failure asks, as the conflict quiz does
+    // (owner 2026-12-16: a failed save used to leave this screen up forever).
+    final params = (
       quizType: widget.quizType,
       answers: widget.answers,
       result: result,
-    )).future);
+    );
+    try {
+      await ref.read(saveQuizResultProvider(params).future);
+    } catch (e) {
+      // A failed family entry stays failed; read it fresh on Try again.
+      ref.invalidate(saveQuizResultProvider(params));
+      if (mounted) {
+        await showQuizSaveFailedDialog(
+          context,
+          error: e,
+          onBack: () => Navigator.pop(context),
+          onRetry: _processQuiz,
+        );
+      }
+      return;
+    }
 
     // Step 3: Ensure minimum 2.5 second loading time (gift sequence anticipation)
     final elapsed = DateTime.now().difference(startTime).inMilliseconds;

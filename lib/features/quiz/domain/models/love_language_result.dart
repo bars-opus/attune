@@ -9,15 +9,35 @@
 import 'package:equatable/equatable.dart';
 
 enum LovingWay {
-  words('words', 'Words'),
-  time('time', 'Time together'),
-  help('help', 'Help'),
-  touch('touch', 'Touch'),
-  gifts('gifts', 'Small gifts');
+  words(
+    'words',
+    'Words',
+    'Hearing "thank you", "I\'m proud of you" or "I missed you".',
+  ),
+  time(
+    'time',
+    'Time together',
+    'Full attention: a walk, a meal, phones put away.',
+  ),
+  help(
+    'help',
+    'Help',
+    'Someone taking a task off your plate without being asked.',
+  ),
+  touch('touch', 'Touch', 'A hug, holding hands, sitting close.'),
+  gifts(
+    'gifts',
+    'Small gifts',
+    'Something small that says "I thought of you", like your favourite snack.',
+  );
 
-  const LovingWay(this.key, this.label);
+  const LovingWay(this.key, this.label, this.example);
   final String key;
   final String label;
+
+  /// A short example under the way in the editor, so each one means the
+  /// same thing to everyone (owner 2026-12-17).
+  final String example;
 }
 
 enum LovingRating {
@@ -39,6 +59,26 @@ enum LovingMoment {
   const LovingMoment(this.key, this.label);
   final String key;
   final String label;
+}
+
+/// The chosen moments as one sentence, in the editor's order: "Especially
+/// when stressed, when celebrating and every day." (owner 2026-12-17).
+String lovingMomentsSentence(Set<LovingMoment> moments) {
+  final parts = [
+    for (final m in LovingMoment.values)
+      if (moments.contains(m))
+        switch (m) {
+          LovingMoment.stressed => 'when stressed',
+          LovingMoment.sad => 'when sad',
+          LovingMoment.celebrating => 'when celebrating',
+          LovingMoment.everyday => 'every day',
+        },
+  ];
+  if (parts.isEmpty) return '';
+  final list = parts.length == 1
+      ? parts.single
+      : '${parts.sublist(0, parts.length - 1).join(', ')} and ${parts.last}';
+  return 'Especially $list.';
 }
 
 class LoveLanguageResult extends Equatable {

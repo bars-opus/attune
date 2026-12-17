@@ -405,9 +405,11 @@ class _DatingSectionState extends ConsumerState<DatingSection>
               label: loc.flow_slotSetUp,
               onPressed: () => context.push(DatingPaths.step('how')),
             ),
-            // The outlined twin of the button above (owner 2026-12-15).
+            // The twin of the button above, without its outline (owner
+            // 2026-12-17; outlined since 2026-12-15).
             FlowSecondaryButton(
               label: loc.flow_slotNotReady,
+              outlined: false,
               textStyle: Theme.of(context).textTheme.labelLarge,
               onPressed: _notReady,
             ),
@@ -885,11 +887,11 @@ class _SectionCard extends StatelessWidget {
                   child: Text(
                     title,
                     textAlign: centered ? TextAlign.center : null,
-                    // Centred, it is 34 (owner 2026-12-16; was the Me
-                    // title's size, 2026-12-15).
+                    // Centred, it is 26 (owner 2026-12-17; was 30, then
+                    // 34, and before that the Me title's size).
                     style: (centered
                             ? theme.textTheme.headlineSmall?.copyWith(
-                              fontSize: 34,
+                              fontSize: 26,
                               height: 1.1,
                             )
                             : theme.textTheme.titleMedium)

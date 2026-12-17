@@ -42,7 +42,7 @@ Deno.test("the handler authenticates the caller, checks membership and claims th
 Deno.test("the private pass runs whether or not the shared row is recomputed", () => {
   const calls = shared.match(/await _computePrivateScores\(/g) ?? [];
   assertEquals(calls.length, 2, "once on the early return, once after the shared upsert");
-  assert(shared.indexOf("await _computePrivateScores(") < shared.indexOf("// 3. Attachment quiz"));
+  assert(shared.indexOf("await _computePrivateScores(") < shared.indexOf("// 4. Previous WEEK"));
   assertStringIncludes(shared, "shouldComputeShared(opts.isService, opts.force");
 });
 
@@ -55,4 +55,12 @@ Deno.test("private scores go only to pulse_private_scores", () => {
 Deno.test("compute-pulse still reads only shared moments", () => {
   const query = shared.slice(shared.indexOf(".from('timeline_events')"));
   assertMatch(query.slice(0, query.indexOf("// 2.")), /\.eq\('visibility', 'shared'\)/);
+});
+
+// Owner 2026-12-16: the attachment quiz is self-facing. Whether a partner
+// took it must not move the shared Pulse (a +20 Alignment jump told the
+// other person they had), so the shared computation never reads it.
+Deno.test("the shared computation never reads psych_profiles or the attachment quiz", () => {
+  assert(!shared.includes("psych_profiles"));
+  assert(!/attachment/i.test(shared));
 });

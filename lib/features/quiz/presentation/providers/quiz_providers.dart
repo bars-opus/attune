@@ -9,6 +9,7 @@ import 'package:attune/features/quiz/domain/models/communication_style_result.da
 import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
 import 'package:attune/features/quiz/domain/models/love_language_result.dart';
 import 'package:attune/features/quiz/domain/models/shared_quiz_result.dart';
+import 'package:attune/features/quiz/domain/services/attachment_scoring_service.dart';
 import 'package:attune/features/quiz/domain/services/quiz_notification_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -21,13 +22,6 @@ final quizRepositoryProvider = Provider<QuizRepository>((ref) {
   final supabase = ref.read(supabaseClientProvider);
   return QuizRepository(supabase);
 });
-
-List<String> _stringList(dynamic value) {
-  if (value is List) {
-    return value.whereType<String>().toList();
-  }
-  return const [];
-}
 
 // Current user ID provider
 final currentUserIdProvider = Provider<String?>((ref) {
@@ -343,28 +337,51 @@ final userQuizzesStatusProvider = FutureProvider<
           .eq('user_id', userId)
           .maybeSingle();
 
-  final completedQuizzes = profileRes?['completed_quizzes'] as List? ?? [];
+  return quizStatusesFrom(profileRes);
+});
+
+/// The nine result types the attachment quiz gives (attachment_scoring_service).
+const _attachmentTypes = {
+  'secure',
+  'anxious',
+  'avoidant',
+  'fearful',
+  'anxious_secure',
+  'secure_avoidant',
+  'anxious_avoidant',
+  'avoidant_anxious',
+  'fearful_secure',
+};
+
+/// Each quiz's status from the psych_profiles row. A quiz is done only when
+/// its result is really there, so a tap opens a full result or the quiz's
+/// start, never an empty result (owner 2026-12-17).
+Map<String, QuizCompletionStatus> quizStatusesFrom(Map<String, dynamic>? row) {
+  final completedQuizzes = row?['completed_quizzes'] as List? ?? [];
   final result = <String, QuizCompletionStatus>{};
 
+  // Done only with a type the quiz knows and both scores, as
+  // save_attachment_quiz_result stores them; the words, the practice and
+  // the bars are rebuilt from those, as when the quiz was taken (owner
+  // 2026-12-17: an incomplete row opened an empty result page).
+  final attachmentData = row?['attachment_style'];
+  final type = attachmentData is Map ? attachmentData['type'] : null;
+  final anxiety = attachmentData is Map ? attachmentData['anxiety_score'] : null;
+  final avoidance =
+      attachmentData is Map ? attachmentData['avoidance_score'] : null;
   if (completedQuizzes.contains('attachment') &&
-      profileRes?['attachment_style'] != null) {
-    final attachmentData =
-        profileRes!['attachment_style'] as Map<String, dynamic>;
-    final attachmentResult = AttachmentResult(
-      anxietyScore: attachmentData['anxiety_score'] ?? 0,
-      avoidanceScore: attachmentData['avoidance_score'] ?? 0,
-      resultType: attachmentData['type'] ?? 'secure',
-      displayName: attachmentData['display_name'] ?? 'Secure',
-      poeticDescription: '',
-      practiceBullets: [],
-      securePercentage: 0,
-      anxiousPercentage: 0,
-      avoidantPercentage: 0,
-      fearfulPercentage: 0,
+      type is String &&
+      _attachmentTypes.contains(type) &&
+      anxiety is num &&
+      avoidance is num) {
+    final attachmentResult = AttachmentScoringService.fromSaved(
+      type: type,
+      anxietyScore: anxiety.round(),
+      avoidanceScore: avoidance.round(),
     );
     result['attachment'] = QuizCompletionStatus(
       completed: true,
-      displayName: attachmentData['display_name'],
+      displayName: attachmentResult.displayName,
       result: attachmentResult,
     );
   } else {
@@ -372,43 +389,59 @@ final userQuizzesStatusProvider = FutureProvider<
   }
 
   final loveLanguageData =
-      profileRes?['love_languages'] != null
+      row?['love_languages'] != null
           ? LoveLanguageResult.fromJson(
-            Map<String, dynamic>.from(profileRes!['love_languages'] as Map),
+            Map<String, dynamic>.from(row!['love_languages'] as Map),
           )
           : null;
 
   result['love_language'] = QuizCompletionStatus(
     completed:
-        completedQuizzes.contains('love_language') && loveLanguageData != null,
+        completedQuizzes.contains('love_language') &&
+        loveLanguageData != null &&
+        loveLanguageData.ratings.isNotEmpty,
     displayName: loveLanguageData?.summary,
     loveLanguageResult: loveLanguageData,
   );
 
   final communicationData =
-      profileRes?['communication_style'] != null
+      row?['communication_style'] != null
           ? CommunicationStyleResult.fromJson(
             Map<String, dynamic>.from(
-              profileRes!['communication_style'] as Map,
+              row!['communication_style'] as Map,
             ),
           )
           : null;
 
   result['communication'] = QuizCompletionStatus(
     completed:
-        completedQuizzes.contains('communication') && communicationData != null,
+        completedQuizzes.contains('communication') &&
+        communicationData != null &&
+        communicationData.assertive +
+                communicationData.passive +
+                communicationData.aggressive +
+                communicationData.passiveAggressive >
+            0,
     displayName: communicationData?.getPrimaryDisplay(),
     communicationStyleResult: communicationData,
   );
   final conflictData =
-      profileRes?['conflict_style'] is Map
+      row?['conflict_style'] is Map
           ? ConflictStyleResult.fromJson(
-            Map<String, dynamic>.from(profileRes!['conflict_style'] as Map),
+            Map<String, dynamic>.from(row!['conflict_style'] as Map),
           )
           : null;
 
   result['conflict'] = QuizCompletionStatus(
-    completed: completedQuizzes.contains('conflict') && conflictData != null,
+    completed:
+        completedQuizzes.contains('conflict') &&
+        conflictData != null &&
+        conflictData.collaborating +
+                conflictData.competing +
+                conflictData.avoiding +
+                conflictData.accommodating +
+                conflictData.compromising >
+            0,
     displayName:
         conflictData == null
             ? null
@@ -419,7 +452,8 @@ final userQuizzesStatusProvider = FutureProvider<
   );
 
   return result;
-});
+}
+
 
 
 // Spec 5 (research 06 §3 F9): no pairing or compatibility statement about the
@@ -462,75 +496,20 @@ final saveCommunicationQuizResultProvider = FutureProvider.family<
     formattedAnswers['Q${key + 1}'] = value;
   });
 
-  final existing =
-      await supabase
-          .from('quiz_responses')
-          .select('version, result_type, completed_at')
-          .eq('user_id', userId)
-          .eq('quiz_type', 'communication')
-          .order('version', ascending: false)
-          .limit(1)
-          .maybeSingle();
+  // Saved by the server, checked, as the next version (owner 2026-12-17:
+  // the tables are read-only to the app, so the old direct writes were
+  // refused and every save failed).
+  final saved = await supabase.rpc(
+    'save_communication_quiz_result',
+    params: {
+      'p_answers': formattedAnswers,
+      'p_result': params.result.toJson()..remove('completed_at'),
+    },
+  );
+  if (saved is! Map) throw Exception('The server did not return the result');
 
-  final nextVersion = (existing != null ? (existing['version'] as int) + 1 : 1);
-
-  if (existing != null) {
-    await supabase.from('psych_profile_history').insert({
-      'user_id': userId,
-      'quiz_type': 'communication',
-      'result_type': existing['result_type'] ?? '',
-      'version': existing['version'],
-      'recorded_at': existing['completed_at'],
-    });
-  }
-
-  final completedAt = DateTime.now().toUtc();
-  final resultJson = params.result.copyWith(completedAt: completedAt).toJson();
-
-  await supabase.from('quiz_responses').insert({
-    'user_id': userId,
-    'quiz_type': 'communication',
-    'responses': formattedAnswers,
-    'result_type': params.result.primary,
-    // What a partner reads once it is shared (they cannot read psych_profiles).
-    'result_data': resultJson,
-    'version': nextVersion,
-  });
-
-  final existingProfile =
-      await supabase
-          .from('psych_profiles')
-          .select('completed_quizzes')
-          .eq('user_id', userId)
-          .maybeSingle();
-
-  final currentQuizzes = _stringList(existingProfile?['completed_quizzes']);
-  if (!currentQuizzes.contains('communication')) {
-    currentQuizzes.add('communication');
-  }
-
-  if (existingProfile == null) {
-    await supabase.from('psych_profiles').insert({
-      'user_id': userId,
-      'communication_style': resultJson,
-      'completed_quizzes': currentQuizzes,
-      'last_updated': completedAt.toIso8601String(),
-    });
-  } else {
-    await supabase
-        .from('psych_profiles')
-        .update({
-          'communication_style': resultJson,
-          'completed_quizzes': currentQuizzes,
-          'last_updated': completedAt.toIso8601String(),
-        })
-        .eq('user_id', userId);
-  }
-
-  // Invalidate caches
   ref.invalidate(userQuizzesStatusProvider);
-
-  return params.result.copyWith(completedAt: completedAt);
+  return CommunicationStyleResult.fromJson(Map<String, dynamic>.from(saved));
 });
 
 // Save conflict quiz result

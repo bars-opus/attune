@@ -57,7 +57,12 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const HomeSnapshot(tab: AppTab.me));
-    expect(find.text('Journal'), findsOneWidget);
+    // The skeleton first while the path is unknown (owner 2026-12-16);
+    // with no answer, the page after its 4 s cap.
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump();
+    // The Personal journal card always shows (owner 2026-12-17).
+    expect(find.text('Personal journal'), findsOneWidget);
     expect(find.text('More ways to use Attune'), findsNothing);
   });
 
@@ -105,13 +110,14 @@ void main() {
     );
   });
 
-  testWidgets('J1 waits while its inputs are unknown', (tester) async {
+  testWidgets('J1 shows while its inputs are unknown; no celebration yet '
+      '(owner 2026-12-17: the card always shows)', (tester) async {
     await _pump(
       tester,
       snapshotOf(homeJson(path: 'just_me')),
       first: (hasNote: null, hasQuiz: false),
     );
-    expect(find.text('Personal journal'), findsNothing);
+    expect(find.text('Personal journal'), findsOneWidget);
     expect(find.text('Saved, just for you.'), findsNothing);
   });
 }

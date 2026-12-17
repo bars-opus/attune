@@ -19,6 +19,8 @@ import 'package:attune/features/stories/presentation/providers/story_providers.d
 import 'package:attune/home/home_seams.dart' show homeAuthProvider;
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/gestures.dart' show kTouchSlop;
+import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/core/widgets/glow_sheet_scroll.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,6 +68,7 @@ Future<FakeCoupleProfileServer> _pump(
   List<TogetherItem> together = const [],
   List<Override> extra = const [],
   List<DateTime> stories = const [],
+  ThemeData? theme,
 }) async {
   final server = FakeCoupleProfileServer(
     profiles: {
@@ -109,6 +112,8 @@ Future<FakeCoupleProfileServer> _pump(
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp(
+              // The tests below describe the dark page unless told.
+              theme: theme ?? AppTheme.darkTheme,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               builder:
@@ -128,6 +133,47 @@ Future<FakeCoupleProfileServer> _pump(
 }
 
 void main() {
+  testWidgets('light mode: the page stays dark with its green glow; only '
+      'the rounded sheet is light (owner 2026-12-17)', (t) async {
+    await _pump(t, theme: AppTheme.lightTheme);
+    final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, GlowPalette.darkPalette.ink);
+    final count = t.widget<Text>(
+      find.descendant(
+        of: find.byKey(const ValueKey('together-days')),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(count.style!.color, GlowPalette.darkPalette.text);
+    final sheet = t.widget<Container>(
+      find
+          .descendant(of: find.byType(GlowSheet), matching: find.byType(Container))
+          .first,
+    );
+    expect((sheet.decoration! as BoxDecoration).color, Colors.white);
+  });
+
+  testWidgets('dark mode: the rounded sheet and its cards follow the theme '
+      '(owner 2026-12-17)', (t) async {
+    final dark = AppTheme.darkTheme;
+    await _pump(t, theme: dark);
+    final sheet = t.widget<Container>(
+      find
+          .descendant(of: find.byType(GlowSheet), matching: find.byType(Container))
+          .first,
+    );
+    final color = (sheet.decoration! as BoxDecoration).color;
+    expect(color, isNot(Colors.white));
+    expect(color, dark.colorScheme.surface);
+    // The cards read in the app's own (dark) theme: their text is light.
+    final sinceText = find.descendant(
+      of: find.byType(TogetherLoveNote),
+      matching: find.byType(Text),
+    );
+    final style = t.widget<Text>(sinceText.first).style!;
+    expect(style.color!.computeLuminance(), greaterThan(0.5));
+  });
+
   Color bar(WidgetTester t, int i) =>
       ((t.widget<DecoratedBox>(find.byKey(ValueKey('together-bar-$i'))).decoration) as BoxDecoration).color!;
   final strip = find.byKey(const ValueKey('together-strip'));
@@ -410,7 +456,7 @@ void main() {
     // In the app's own theme, as on the calendar: not this page's dark one.
     final sheetTheme = Theme.of(t.element(find.byType(CalendarDaySheet)));
     final appTheme = Theme.of(t.element(find.byType(TogetherSinceScreen)));
-    expect(sheetTheme.brightness, Brightness.light);
+    expect(sheetTheme.brightness, appTheme.brightness);
     expect(sheetTheme.colorScheme, appTheme.colorScheme);
   });
 

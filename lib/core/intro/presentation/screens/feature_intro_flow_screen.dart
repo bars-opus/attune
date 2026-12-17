@@ -2,8 +2,6 @@
 
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
-import 'package:attune/core/widgets/rolling_titles.dart';
-import 'package:attune/core/widgets/stepped_sheet.dart' show SteppedSheet;
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart';
 import 'package:attune/app/documentations/user_manual/widgets/faq_widget.dart';
 import 'package:attune/app/documentations/user_manual/widgets/manual_widget.dart';
@@ -27,12 +25,18 @@ class FeatureIntroFlowScreen extends StatefulWidget {
     required this.briefParagraph,
     required this.launchLabel,
     required this.onComplete,
+    this.onClose,
   });
 
   final DocumentationModule module;
   final String briefParagraph;
   final String launchLabel;
   final VoidCallback onComplete;
+
+  /// What the top close does when the intro is a step of a flow rather than
+  /// a pushed page (Dating setup's first step, owner 2026-12-16). Null: the
+  /// close shows only when there is a page to pop to.
+  final VoidCallback? onClose;
 
   @override
   State<FeatureIntroFlowScreen> createState() => _FeatureIntroFlowScreenState();
@@ -57,12 +61,12 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
       _pageController.jumpToPage(index);
       return;
     }
-    // The stepped sheet's glide (owner 2026-12-16): quick off the mark,
-    // then a long soft landing.
+    // A plain slide, quick and even (owner 2026-12-16; was the stepped
+    // sheet's long soft glide).
     _pageController.animateToPage(
       index,
-      duration: SteppedSheet.duration,
-      curve: SteppedSheet.curve,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
     );
   }
 
@@ -78,32 +82,24 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
         // A close at the top leaves the intro; going back a page is the
         // arrow beside the bottom button (owner 2026-12-16).
         leading:
-            Navigator.of(context).canPop() ? const CircleCloseButton() : null,
+            widget.onClose != null
+                ? CircleCloseButton(onPressed: widget.onClose)
+                : Navigator.of(context).canPop()
+                ? const CircleCloseButton()
+                : null,
         // Blank on the brief page (index 0) — that page already carries the
         // feature's name via FeatureIntroBriefPage's own "Welcome To
         // ${module.getTitle(context)}" heading, so repeating it here would
         // be redundant. Docs/FAQs instead label which of the other two
         // pages is showing, since neither carries its own heading the way
         // the brief page does.
-        // Rolls over with the page, as the stepped sheets' titles do
-        // (owner 2026-12-16).
-        title: AnimatedBuilder(
-          animation: _pageController,
-          builder:
-              (context, _) => RollingTitles(
-                titles: const ['', 'Docs', 'FAQs'],
-                position:
-                    _pageController.hasClients &&
-                            _pageController.position.hasContentDimensions
-                        ? _pageController.page ?? _pageIndex.toDouble()
-                        : _pageIndex.toDouble(),
-                textAlign: TextAlign.start,
-                alignment: AlignmentDirectional.centerStart,
-                style: textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.onSurface.withValues(alpha: 0.8),
-                ),
-              ),
+        // Swaps with the page, no roll (owner 2026-12-16).
+        title: Text(
+          const ['', 'Docs', 'FAQs'][_pageIndex],
+          style: textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: colorScheme.onSurface.withValues(alpha: 0.8),
+          ),
         ),
         centerTitle: false,
         actions: [

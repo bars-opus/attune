@@ -510,22 +510,29 @@ class _PatternsTab extends ConsumerWidget {
         );
       },
       data: (patterns) {
-        if (patterns.status == 'insufficient_evidence') {
-          final empty = EmptyStateWidget(
-            icon: Icons.pattern,
-            title: 'Not enough entries yet',
-            subtitle:
-                'Once you\'ve written a few entries, patterns across them will show up here.',
-          );
-          // Journal onboarding Spec 3: "Where you're starting" above it.
-          if (!ref.watch(journalOnboardingOnProvider)) return empty;
+        // Journal onboarding Spec 3: "Where you're starting" above what
+        // Patterns shows. For everyone, whatever the patterns say (owner
+        // 2026-12-17), so the quiz results are always reachable here.
+        Widget withStart(Widget body) {
+          if (!ref.watch(journalOnboardingOnProvider)) return body;
           return ListView(
             // Room for the new-entry button, as the Entries list has.
             padding: AppContentWidth.padded(
               context,
               EdgeInsets.fromLTRB(Spacing.md.w, Spacing.md.w, Spacing.md.w, 96),
             ),
-            children: [const JournalStartingPointCard(), empty],
+            children: [const JournalStartingPointCard(), body],
+          );
+        }
+
+        if (patterns.status == 'insufficient_evidence') {
+          return withStart(
+            EmptyStateWidget(
+              icon: Icons.pattern,
+              title: 'Not enough entries yet',
+              subtitle:
+                  'Once you\'ve written a few entries, patterns across them will show up here.',
+            ),
           );
         }
         // Spec 1 W9c: the newest entry read as a crisis: support, no
@@ -552,6 +559,14 @@ class _PatternsTab extends ConsumerWidget {
         // say so rather than showing a blank page.
         // Subscriptions phase 3: patterns are new AI output and need Solo.
         if (patterns.status == 'premium') {
+          if (ref.watch(journalOnboardingOnProvider)) {
+            return withStart(
+              const PremiumNotice(
+                message: 'Patterns are part of Solo.',
+                need: PremiumNeed.solo,
+              ),
+            );
+          }
           return SingleChildScrollView(
             padding: EdgeInsets.all(Spacing.md.w),
             child: const PremiumNotice(
@@ -561,17 +576,25 @@ class _PatternsTab extends ConsumerWidget {
           );
         }
         if (patterns.status == 'paused') {
-          return EmptyStateWidget(
-            icon: Icons.pattern,
-            title: 'Patterns are paused for now',
-            subtitle: 'Your entries are saved and stay private to you.',
+          return withStart(
+            EmptyStateWidget(
+              icon: Icons.pattern,
+              title: 'Patterns are paused for now',
+              subtitle: 'Your entries are saved and stay private to you.',
+            ),
           );
         }
 
-        return Padding(
-          padding: EdgeInsets.all(Spacing.md.w),
-          child: Text(patterns.summary ?? '', style: textTheme.bodyMedium),
+        final summary = Text(
+          patterns.summary ?? '',
+          style: textTheme.bodyMedium,
         );
+        if (ref.watch(journalOnboardingOnProvider)) {
+          return withStart(
+            Padding(padding: EdgeInsets.only(top: Spacing.md.h), child: summary),
+          );
+        }
+        return Padding(padding: EdgeInsets.all(Spacing.md.w), child: summary);
       },
     );
   }

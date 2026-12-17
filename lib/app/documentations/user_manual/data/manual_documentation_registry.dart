@@ -19,6 +19,7 @@ import 'package:attune/app/documentations/user_manual/data/share_a_win_docs.dart
 import 'package:attune/app/documentations/user_manual/data/streaks_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/together_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/attachment_style_quiz_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/attachment_styles_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/chat_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/communication_style_quiz_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/community_questions_docs.dart';
@@ -42,7 +43,6 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
 import 'package:attune/features/dating/domain/services/dating_feature_flags.dart';
 import 'package:attune/features/onboarding/presentation/data/anchors_docs.dart';
-import 'package:attune/features/onboarding/presentation/data/attachment_quiz_docs.dart';
 
 /// Every manual topic, registered once. A topic that explains a feature
 /// behind a feature flag declares it in [_requiredFlags] and is listed only
@@ -182,6 +182,12 @@ class DocumentationRegistry {
         return const ['together', 'coupleMap', 'contacts'];
       case 'contacts':
         return const ['planning', 'chat', 'privacyData'];
+      // The attachment deep dive (owner 2026-12-17): the quiz guide points
+      // to it, and it points to Safety ("help is here").
+      case 'attachmentStyleQuiz':
+        return const ['attachmentStyles'];
+      case 'attachmentStyles':
+        return const ['attachmentStyleQuiz', 'safety'];
       default:
         return const [];
     }
@@ -212,12 +218,12 @@ class DocumentationRegistry {
       VerdictDocs(),
       ConflictTranslatorDocs(),
       SafetyDocs(),
-      AttachmentQuizDocs(),
       AnchorsDocs(),
       DatingModeDocs(),
       OpinionsDocs(),
       CommunityQuestionsDocs(),
       AttachmentStyleQuizDocs(),
+      AttachmentStylesDocs(),
       CommunicationStyleQuizDocs(),
       ConflictStyleQuizDocs(),
       LoveLanguageQuizDocs(),

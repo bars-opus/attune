@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/communication_style_quiz_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:convert';
 import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
@@ -7,9 +8,9 @@ import 'package:attune/features/quiz/domain/models/question_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import '../widgets/question_screen.dart';
+import 'package:attune/core/providers/shared_prefs_provider.dart';
+import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
+import '../widgets/quiz_deck_body.dart';
 import '../../data/communication_style_questions.dart';
 import '../../domain/services/communication_style_scoring_service.dart';
 
@@ -23,52 +24,29 @@ class CommunicationStyleQuizScreen extends ConsumerStatefulWidget {
 
 class _CommunicationStyleQuizScreenState
     extends ConsumerState<CommunicationStyleQuizScreen> {
-  late PageController _pageController;
   Map<int, int?> _answers = {};
-  int _currentScreen = 0;
-  bool _isResuming = false;
 
-  static const int _questionsPerScreen = 5;
-  late List<List<QuestionData>> _screens;
+  /// The question on the card (0-based); saved as currentScreen (owner
+  /// 2026-12-16: one question per card, was 5 a page).
+  int _index = 0;
+  late final List<QuestionData> _questions = CommunicationStyleQuestions.getAllQuestions();
 
   String get _progressKey {
-    final userId = Supabase.instance.client.auth.currentUser?.id ?? 'anonymous';
+    final userId = ref.read(currentUserIdProvider) ?? 'anonymous';
     return 'communication_style_quiz_progress_${CommunicationStyleQuestions.instrumentVersion}_$userId';
   }
 
   @override
   void initState() {
     super.initState();
-    _initializeQuestions();
-    _checkForSavedProgress();
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  void _initializeQuestions() {
-    final allQuestions = CommunicationStyleQuestions.getAllQuestions();
-    _screens = [];
-    for (var i = 0; i < allQuestions.length; i += _questionsPerScreen) {
-      _screens.add(
-        allQuestions.sublist(
-          i,
-          i + _questionsPerScreen > allQuestions.length
-              ? allQuestions.length
-              : i + _questionsPerScreen,
-        ),
-      );
-    }
-    _pageController = PageController();
-    _answers = {};
+    // After the first frame: the resume question is a dialog.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _checkForSavedProgress();
+    });
   }
 
   Future<void> _checkForSavedProgress() async {
-    final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString(_progressKey);
+    final saved = ref.read(sharedPreferencesProvider).getString(_progressKey);
     if (saved != null) {
       try {
         final data = jsonDecode(saved) as Map<String, dynamic>;
@@ -125,37 +103,34 @@ class _CommunicationStyleQuizScreenState
   }
 
   void _resumeQuiz(Map<int, int?> savedAnswers, int savedScreen) {
+    // The first question not yet answered (older saves counted pages of 5).
+    final firstOpen = _questions.indexWhere(
+      (q) => savedAnswers[q.globalIndex] == null,
+    );
     setState(() {
-      _answers = savedAnswers;
-      _currentScreen = savedScreen;
-      _isResuming = true;
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_pageController.hasClients) {
-        _pageController.jumpToPage(savedScreen);
-      }
-      setState(() => _isResuming = false);
+      _answers = Map<int, int?>.from(savedAnswers);
+      _index = firstOpen == -1 ? _questions.length - 1 : firstOpen;
     });
   }
 
-  void _startFresh() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_progressKey);
+  Future<void> _startFresh() async {
+    await ref.read(sharedPreferencesProvider).remove(_progressKey);
+    if (!mounted) return;
     setState(() {
       _answers = {};
-      _currentScreen = 0;
+      _index = 0;
     });
-    _pageController.jumpToPage(0);
   }
 
   Future<void> _saveProgress() async {
     if (_answers.isEmpty) return;
-    final prefs = await SharedPreferences.getInstance();
     final data = {
       'answers': _answers.map((k, v) => MapEntry(k.toString(), v)),
-      'currentScreen': _currentScreen,
+      'currentScreen': _index,
     };
-    await prefs.setString(_progressKey, jsonEncode(data));
+    await ref
+        .read(sharedPreferencesProvider)
+        .setString(_progressKey, jsonEncode(data));
   }
 
   void _onAnswerChanged(int globalIndex, int value) {
@@ -165,34 +140,19 @@ class _CommunicationStyleQuizScreenState
     _saveProgress();
   }
 
-  void _nextScreen() {
-    if (_currentScreen < _screens.length - 1) {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-      );
-      setState(() {
-        _currentScreen++;
-      });
+  void _next() {
+    if (_index < _questions.length - 1) {
+      setState(() => _index++);
       _saveProgress();
-    } else if (_currentScreen == _screens.length - 1) {
+    } else {
       _submitQuiz();
     }
   }
 
-  void _previousScreen() {
-    if (_currentScreen > 0) {
-      _pageController.previousPage(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-      );
-      setState(() {
-        _currentScreen--;
-      });
-      _saveProgress();
-    } else {
-      _showExitConfirmation();
-    }
+  void _previous() {
+    if (_index == 0) return;
+    setState(() => _index--);
+    _saveProgress();
   }
 
   Future<void> _showExitConfirmation() async {
@@ -214,7 +174,7 @@ class _CommunicationStyleQuizScreenState
   }
 
   Future<void> _submitQuiz() async {
-    final totalQuestions = _screens.length * _questionsPerScreen;
+    final totalQuestions = _questions.length;
     if (_answers.length != totalQuestions) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -251,6 +211,7 @@ class _CommunicationStyleQuizScreenState
         onComplete: (CommunicationStyleResult savedResult) {
           context.pushReplacementNamed(
             'communicationStyleResult',
+            queryParameters: quizRevealParams,
             extra: savedResult,
           );
         },
@@ -259,37 +220,19 @@ class _CommunicationStyleQuizScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (_screens.isEmpty) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    if (_isResuming) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    return PageView.builder(
-      controller: _pageController,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: _screens.length,
-      onPageChanged: (index) {
-        setState(() => _currentScreen = index);
-      },
-      itemBuilder: (context, index) {
-        final questions = _screens[index];
-        return QuestionScreen(
-          title: 'Communication style',
-          screenIndex: index,
-          totalScreens: _screens.length,
-          questions: questions,
-          answers: _answers,
-          onAnswerChanged: _onAnswerChanged,
-          onNext: _nextScreen,
-          onPrevious: _previousScreen,
-          isFirstScreen: index == 0,
-          isLastScreen: index == _screens.length - 1,
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => QuizDeckBody(
+    title: 'Communication style',
+    quizType: 'communication',
+    about:
+        'How you say what you need, and how you listen when it matters.',
+    icon: Icons.forum_outlined,
+    questions: _questions,
+    index: _index,
+    answers: _answers,
+    onAnswer: _onAnswerChanged,
+    onNext: _next,
+    onPrevious: _previous,
+    onClose: _showExitConfirmation,
+    heroPrefix: 'know-communication',
+  );
 }

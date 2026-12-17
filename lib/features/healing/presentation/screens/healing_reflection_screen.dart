@@ -5,9 +5,14 @@ import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:attune/features/quiz/presentation/widgets/number_badge.dart';
+import 'package:attune/features/onboarding/presentation/widgets/answer_prompt_card.dart';
+import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_card.dart';
+import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_scope.dart';
+import 'package:attune/features/onboarding/presentation/widgets/onboarding_step_frame.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_count.dart';
 
 import '../providers/healing_providers.dart';
+import '../widgets/healing_stage_notes.dart';
 import '../widgets/healing_support.dart';
 
 /// Same index order as [_reflectionPrompts]. Mirrors onboarding's
@@ -63,6 +68,17 @@ class _HealingReflectionScreenState
     (_) => TextEditingController(),
   );
   bool _isSaving = false;
+
+  /// The prompt on the card (0-based): one at a time, as Know yourself's
+  /// quizzes (owner 2026-12-17).
+  int _index = 0;
+
+  bool get _isLast => _index == _reflectionPrompts.length - 1;
+
+  void _go(int to) {
+    FocusScope.of(context).unfocus();
+    setState(() => _index = to);
+  }
 
   @override
   void initState() {
@@ -154,185 +170,99 @@ class _HealingReflectionScreenState
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final total = _reflectionPrompts.length;
 
-    return GestureDetector(
-      onTap: FocusScope.of(context).unfocus,
-      child: Scaffold(
-        appBar: CircleAppBar(
-          backgroundColor: Colors.transparent,
-          title: Text(
-            'Reflection',
-            style: textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: colorScheme.onSurface.withOpacity(0.8),
-            ),
-          ),
-          centerTitle: false,
-          actions: [
-            // The round white pill, as every Save (owner 2026-12-06);
-            // a second tap while saving does nothing.
-            Padding(
-              padding: EdgeInsets.only(right: Spacing.md.w),
-              child: PillTextButton(
-                label: 'Save',
-                onPressed: _isSaving ? () {} : _saveProgress,
+    return PopScope(
+      // Back goes a prompt back; what was written stays in its field.
+      canPop: _index == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _go(_index - 1);
+      },
+      child: GestureDetector(
+        onTap: FocusScope.of(context).unfocus,
+        child: Scaffold(
+          appBar: CircleAppBar(
+            backgroundColor: Colors.transparent,
+            actions: [
+              // The round white pill, as every Save (owner 2026-12-06);
+              // a second tap while saving does nothing.
+              Padding(
+                padding: EdgeInsets.only(right: Spacing.md.w),
+                child: PillTextButton(
+                  label: 'Save',
+                  onPressed: _isSaving ? () {} : _saveProgress,
+                ),
               ),
-            ),
-          ],
-        ),
-        body: ListView(
-          padding: EdgeInsets.all(Spacing.lg.w),
-          children: [
-            InfoRowWidget(
-              subtitle:
-                  'This is private to you. Your answers will not be shared.',
-              title: 'Take a moment to reflect on what you learned.',
-              icon: Icons.psychology,
-              iconSize: 40.h,
-              avatarRadius: 25.h,
-              onTap: () {},
-              disableTrailing: true,
-              showAvatar: false,
-              showDivider: false,
-              showTrailingArrow: false,
-            ),
-
-            // Text(
-            //   'Take a moment to reflect on what you learned.',
-            //   style: textTheme.headlineSmall?.copyWith(
-            //     fontWeight: FontWeight.w600,
-            //   ),
-            // ),
-            // Gap(Spacing.sm.h),
-            // Text(
-            //   'This is private to you. Your answers will not be shared.',
-            //   style: textTheme.bodySmall?.copyWith(
-            //     color: colorScheme.onSurface.withValues(alpha: 0.6),
-            //   ),
-            // ),
-            Gap(Spacing.lg.h),
-            // AppDivider(),
-
-            // Same per-field shape as onboarding's AnchorsStep (heading,
-            // prompt-as-label, field, examples underneath) — see the doc on
-            // _reflectionPrompts for why every free-text "answer in your own
-            // words" step in the app now looks like this. Unlike
-            // OnboardingStepFrame (which AnchorsStep itself uses), this
-            // screen builds its own plain Scaffold/ListView rather than the
-            // card-deck shell — OnboardingStepFrame requires an ancestor
-            // OnboardingDeckScope that only onboarding's own PageView
-            // provides, and this is a standalone pushed route with no such
-            // ancestor. Reusing it here throws
-            // "OnboardingDeckScope.of() called with no scope above it".
-            ...List.generate(_reflectionPrompts.length, (index) {
-              return CardInkWell(
-                child: Column(
-                  children: [
-                    Gap(Spacing.md.h),
-                    NumberBadge(number: index + 1, tag: index.toString()),
-                    Gap(Spacing.md.h),
-                    Padding(
-                      padding: EdgeInsets.only(bottom: Spacing.sm.h),
-                      child: AppTextFormField(
-                        fillColor: colorScheme.neutral,
-                        controller: _controllers[index],
-                        label: "${_reflectionPrompts[index]}\n",
-                        // The label carries the actual question text here
-                        // (see AnchorsStep-matching layout above), not a
-                        // short field name — sized up from the default
-                        // 14sp so it reads as a heading over the field.
-                        labelFontSize: 18.sp,
-                        hintText: 'Type your answer',
-                        maxLines: 4,
-                        maxLength: 500,
-                        textInputAction:
-                            index == _reflectionPrompts.length - 1
-                                ? TextInputAction.done
-                                : TextInputAction.next,
+            ],
+          ),
+          body: SafeArea(
+            top: false,
+            child: OnboardingDeckScope(
+              cardKey: _index,
+              accent: OnboardingDeckAccent.single,
+              enableDeck: true,
+              // Free text, nothing scored: the quizzes' frame and count,
+              // with the shared prompt card (owner 2026-12-17).
+              child: OnboardingStepFrame(
+                title: 'Reflection',
+                subtitle:
+                    'Take a moment to reflect on what you learned. This is '
+                    'private to you, and your answers are never shared.',
+                subtitleFontSize: 14,
+                icon: healingStageIcon(1),
+                iconHeroTag: healingStageIconHeroTag(1),
+                totalSegments: total,
+                progressValue: (_index + 1) / total,
+                trailing: QuizCount(current: _index + 1, total: total),
+                child: AnswerPromptCard(
+                  key: ValueKey(_index),
+                  number: _index + 1,
+                  prompt: _reflectionPrompts[_index],
+                  examples: _reflectionExamples[_index],
+                  controller: _controllers[_index],
+                  maxLength: 500,
+                  framed: false,
+                  textInputAction: TextInputAction.done,
+                  footer: Column(
+                    children: [
+                      Gap(Spacing.xl.h),
+                      AppButton(
+                        animateButton: false,
+                        textColor: colorScheme.surface,
+                        label: _isLast ? 'Complete reflection' : 'Next',
+                        onPressed:
+                            _isLast
+                                ? (_isSaving ? null : _completeStage)
+                                : () => _go(_index + 1),
+                        isLoading: _isLast && _isSaving,
+                        size: ButtonSize.small,
+                        elevation: 0,
+                        height: OnboardingTokens.actionButtonHeight.h,
                       ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(left: Spacing.sm.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Examples',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurface.withValues(
-                                alpha: 0.5,
-                              ),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Gap(Spacing.xs.h),
-                          ..._reflectionExamples[index].map(
-                            (example) => Padding(
-                              padding: EdgeInsets.only(bottom: Spacing.xs.h),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '•  ',
-                                    style: textTheme.headlineLarge?.copyWith(
-                                      color: colorScheme.onSurface.withValues(
-                                        alpha: 0.5,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      example,
-                                      style: textTheme.bodySmall?.copyWith(
-                                        color: colorScheme.onSurface.withValues(
-                                          alpha: 0.5,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
+                      if (_index > 0) ...[
+                        Gap(Spacing.sm.h),
+                        AppTextButton(
+                          alignment: Alignment.center,
+                          text: 'Back',
+                          fontSize: 12,
+                          onPressed: () => _go(_index - 1),
+                        ),
+                      ],
+                      Gap(Spacing.sm.h),
+                      AppTextButton(
+                        alignment: Alignment.center,
+                        text: 'Skip for now',
+                        fontSize: 12,
+                        onPressed: () => Navigator.pop(context),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }),
-            // Spec 1 W9e: always here, whatever healing_ai_insights says.
-            Gap(Spacing.md.h),
-            const HealingNeedSupportLink(),
-          ],
-        ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(Spacing.md),
-            child: Row(
-              children: [
-                Expanded(
-                  child: AppButton(
-                    label: 'Skip for now',
-                    onPressed: () => Navigator.pop(context),
-                    size: ButtonSize.small,
-                    height: 40.h,
-                    customColor: colorScheme.surfaceContainerHighest,
-                    textColor: colorScheme.onSurface,
+                      // Spec 1 W9e: always here, whatever
+                      // healing_ai_insights says.
+                      Gap(Spacing.md.h),
+                      const HealingNeedSupportLink(),
+                    ],
                   ),
                 ),
-                Gap(Spacing.md.w),
-                Expanded(
-                  child: AppButton(
-                    label: 'Complete reflection →',
-                    onPressed: _isSaving ? null : _completeStage,
-                    size: ButtonSize.small,
-                    height: 40.h,
-                    isLoading: _isSaving,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

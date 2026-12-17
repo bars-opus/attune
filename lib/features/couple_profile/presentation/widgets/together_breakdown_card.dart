@@ -29,7 +29,8 @@ import 'package:intl/intl.dart' show NumberFormat;
   );
 }
 
-/// The sheet's ink: always a white sheet, whatever the app's theme.
+/// The sheet's ink on the white sheet; in dark mode the divider comes from
+/// the theme (owner 2026-12-17). The grey label reads on both.
 const Color _label = Color(0xFF8A8A8E);
 const Color _divider = Color(0xFFEDEDED);
 
@@ -83,7 +84,15 @@ class _TogetherBreakdownCardState extends State<TogetherBreakdownCard> {
     return Column(
       children: [
         for (var i = 0; i < rows.length; i++) ...[
-          if (i > 0) const Divider(height: 1, thickness: 1, color: _divider),
+          if (i > 0)
+            Divider(
+              height: 1,
+              thickness: 1,
+              color:
+                  Theme.of(context).brightness == Brightness.dark
+                      ? Theme.of(context).colorScheme.outlineVariant
+                      : _divider,
+            ),
           _Row(
             key: ValueKey('together-breakdown-${rows[i].$1}'),
             label: rows[i].$2,

@@ -6,6 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart'
     show DocumentationModule;
+import 'package:attune/app/documentations/user_manual/data/attachment_styles_docs.dart'
+    show attachmentStylesDocsId;
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
@@ -66,7 +68,7 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
           id: 'attach_result_shows',
           title: 'What you\'ll see',
           content:
-              'Your result includes a named type (like "Secure" or "Anxious-secure") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.',
+              'Your result includes a named type (like "Secure" or "Secure, leaning anxious") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -90,10 +92,29 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
         ManualContent(
           id: 'attach_private_default',
           title: 'Private by default',
+          // An attachment result can't be shared (Spec 5, F9 (3)); the
+          // old line offered sharing (corrected 2026-12-17).
           content:
-              'Your result is private and stays that way unless you explicitly choose to share it with your partner. Nothing is shared automatically, ever.',
+              'Your result is private to you. Your partner never sees it, and it can\'t be shared, even by mistake.',
           numberPrefix: '1',
           type: ManualContentType.text,
+        ),
+      ],
+    ),
+    ManualSection(
+      id: 'attach_learn_more',
+      title: 'Learn more',
+      subtitle: 'What attachment styles are',
+      icon: Icons.menu_book_outlined,
+      category: 'Attachment Quiz',
+      order: 4,
+      contents: [
+        ManualContent(
+          id: 'attach_link_styles',
+          title: '',
+          content: 'The four styles, how they meet, and how they change',
+          type: ManualContentType.link,
+          linkedModuleId: attachmentStylesDocsId,
         ),
       ],
     ),
@@ -114,7 +135,7 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
         id: 'faq_attach_partner_sees',
         question: 'Can my partner see my result without my permission?',
         answer:
-            'No — your result is private by default. It\'s only ever visible to your partner if you explicitly choose to share it.',
+            'No. Your attachment result is private to you, and it can\'t be shared.',
         category: 'Attachment Quiz',
         order: 2,
       ),
@@ -122,7 +143,7 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
         id: 'faq_attach_retake',
         question: 'Can I retake the quiz?',
         answer:
-            'Yes, any time. Your new result replaces the old one, and past results are kept so you can track how you\'ve changed over time.',
+            'Yes, any time. Your new result replaces the old one.',
         category: 'Attachment Quiz',
         order: 3,
       ),

@@ -17,6 +17,7 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/widgets/glow_sheet_scroll.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/features/couple_profile/data/couple_profile_service.dart'
     show AboutUsTarget;
@@ -48,20 +49,15 @@ import 'package:attune/core/widgets/pull_to_grow.dart';
 import 'package:attune/core/widgets/count_up_number.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart' show FrictionSimulation;
-import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
-// The page's own palette: dark whatever the app's theme, as the reference.
-const Color _ink = Color(0xFF0B0C0B);
-const Color _inkLow = Color(0xFF151715);
-const Color _glow = Color(0xFF2B5A1E);
-const Color _grey = Color(0xFF9A9A9A);
-const Color _pill = Color(0xFF262626);
-const Color _off = Color(0xFF3A3A3A);
+// The page's own palette: dark whatever the app's theme, as the reference
+// ([GlowPalette.darkPalette]); only the rounded sheet follows the theme.
 const Color _green = Color(0xFF6CC94B);
 const Color _heart = Color(0xFFE5484D);
-const Color _sheet = Colors.white;
+
+GlowPalette _p(BuildContext context) => GlowPalette.darkPalette;
 
 /// The strip's bars, as the reference.
 const int togetherBars = 19;
@@ -81,41 +77,28 @@ class TogetherSinceScreen extends ConsumerWidget {
   /// Today, for tests; the clock otherwise.
   final DateTime? now;
 
-  /// The app's theme turned dark for this page: the back button, the
-  /// skeleton and the text all read on the dark page.
-  static ThemeData _dark(ThemeData base) => base.copyWith(
-    brightness: Brightness.dark,
-    colorScheme: base.colorScheme.copyWith(
-      brightness: Brightness.dark,
-      surface: _pill,
-      onSurface: Colors.white,
-      onSurfaceVariant: _grey,
-    ),
-    textTheme: base.textTheme.apply(
-      bodyColor: Colors.white,
-      displayColor: Colors.white,
-    ),
-  );
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final target = AboutUsTarget.shared(relationshipId);
     final profile = ref.watch(coupleProfileProvider(target));
+    final appTheme = Theme.of(context);
+    const palette = GlowPalette.darkPalette;
     return Theme(
-      data: _dark(Theme.of(context)),
+      data: palette.topTheme(appTheme, surface: palette.pill),
       // A see-through bar over the page: the hearts rise behind it, and the
       // page scrolls under it. The app bar stays put; only what's under it
       // waits.
       child: Scaffold(
-        backgroundColor: _ink,
+        backgroundColor: palette.ink,
         extendBodyBehindAppBar: true,
-        appBar: const CircleAppBar(
+        appBar: CircleAppBar(
           surfaceTintColor: Colors.transparent,
           elevation: 0,
-          systemOverlayStyle: SystemUiOverlayStyle.light,
+          systemOverlayStyle: palette.overlay,
         ),
         body: switch (profile) {
           AsyncValue(:final CoupleProfile value) => _Body(
+            appTheme: appTheme,
             profile: value,
             target: target,
             now: now ?? DateTime.now(),
@@ -136,8 +119,12 @@ class _Body extends StatelessWidget {
     required this.profile,
     required this.target,
     required this.now,
+    required this.appTheme,
     this.fixedNow,
   });
+
+  /// The app's own theme, from above the page's dark one.
+  final ThemeData appTheme;
 
   final CoupleProfile profile;
   final AboutUsTarget target;
@@ -174,7 +161,12 @@ class _Body extends StatelessWidget {
       plays: today ? 2 : 1,
       onAsk: canAsk ? () => _ask(context) : null,
     );
-    return _Collapsing(
+    return GlowSheetScroll(
+      // The rounded sheet follows the app's theme (owner 2026-12-17).
+      sheetTheme: appTheme,
+      scrollKey: const ValueKey('together-since-scroll'),
+      glowKey: const ValueKey('together-glow'),
+      wrapHeader: (scroll, header) => _Pull(scroll: scroll, child: header),
       header: header,
       sheet:
           since.hasDay
@@ -188,124 +180,6 @@ class _Body extends StatelessWidget {
               )
               : null,
       bottom: media.padding.bottom,
-    );
-  }
-}
-
-/// The page's scroll (owner 2026-12-08): the dark part stays where it is
-/// and draws back (fading, a little smaller) as the white sheet slides up
-/// over it, until the sheet meets the bar. The sheet is at least that tall,
-/// so the dark part can always go all the way.
-class _Collapsing extends StatefulWidget {
-  const _Collapsing({
-    required this.header,
-    required this.sheet,
-    required this.bottom,
-  });
-
-  final Widget header;
-
-  /// The white sheet's rows; null: no sheet (no full date yet).
-  final Widget? sheet;
-
-  /// The phone's bottom inset.
-  final double bottom;
-
-  @override
-  State<_Collapsing> createState() => _CollapsingState();
-}
-
-class _CollapsingState extends State<_Collapsing> {
-  final _scroll = ScrollController();
-
-  /// How far the page scrolls while the dark part draws back.
-  static const double _drawBack = 360;
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final sheet = widget.sheet;
-    final top = MediaQuery.paddingOf(context).top;
-    return LayoutBuilder(
-      builder: (context, box) {
-        // Fully up, the sheet's (raised) top meets the bar's foot.
-        final sheetMin = box.maxHeight - top - _Sheet.overlap;
-        return Stack(
-          children: [
-            // Under the sheet, white to the foot of the page, so pulling
-            // past the end never shows the dark page below it.
-            if (sheet != null)
-              const Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 400,
-                child: ColoredBox(color: _sheet),
-              ),
-            ListView(
-              key: const ValueKey('together-since-scroll'),
-              controller: _scroll,
-              // Elastic at the top on every phone: the pull grows the heart.
-              physics: const BouncingScrollPhysics(
-                parent: AlwaysScrollableScrollPhysics(),
-              ),
-              padding: EdgeInsets.zero,
-              children: [
-                AnimatedBuilder(
-                  animation: _scroll,
-                  child: _Pull(scroll: _scroll, child: widget.header),
-                  builder: (context, header) {
-                    final offset =
-                        _scroll.hasClients && _scroll.offset > 0
-                            ? _scroll.offset
-                            : 0.0;
-                    final p = (offset / _drawBack).clamp(0.0, 1.0);
-                    // Held in place while the list moves under it, so the
-                    // sheet comes up over it. Only what's on the dark fades
-                    // and draws back; the dark and its green glow stay
-                    // exactly as they are (owner 2026-12-08).
-                    return Transform.translate(
-                      offset: Offset(0, offset),
-                      child: DecoratedBox(
-                        key: const ValueKey('together-glow'),
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [_ink, _inkLow, _glow],
-                            stops: [0, 0.6, 1],
-                          ),
-                        ),
-                        child: Opacity(
-                          opacity: 1 - p,
-                          child: Transform.scale(
-                            scale: 1 - 0.08 * p,
-                            alignment: Alignment.topCenter,
-                            child: header,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                if (sheet != null)
-                  _Sheet(
-                    bottom: widget.bottom,
-                    minHeight: sheetMin,
-                    child: sheet,
-                  )
-                else
-                  SizedBox(height: widget.bottom + Spacing.xl),
-              ],
-            ),
-          ],
-        );
-      },
     );
   }
 }
@@ -396,7 +270,7 @@ class _Header extends StatelessWidget {
               Text(
                 'Days together',
                 textAlign: TextAlign.center,
-                style: text.titleMedium?.copyWith(color: _grey),
+                style: text.titleMedium?.copyWith(color: _p(context).muted),
               ),
               const SizedBox(height: Spacing.xs),
               Center(
@@ -419,7 +293,7 @@ class _Header extends StatelessWidget {
                     // the FittedBox keeps a long count on one line.
                     style: text.displayLarge?.copyWith(
                       fontSize: 55,
-                      color: Colors.white,
+                      color: _p(context).text,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -1.5,
                       fontFeatures: const [FontFeature.tabularFigures()],
@@ -451,7 +325,7 @@ class _Header extends StatelessWidget {
                           sinceText(since),
                           key: const ValueKey('together-since-date'),
                           style: text.bodyLarge?.copyWith(
-                            color: _green,
+                            color: _p(context).accent,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -791,7 +665,7 @@ class _StripState extends ConsumerState<_Strip>
         Icons.cake_rounded,
         key: ValueKey('together-cake-$i'),
         size: _markRow,
-        color: _green,
+        color: _p(context).accent,
       );
     }
     // The day it began, and each anniversary since: a small heart.
@@ -817,7 +691,7 @@ class _StripState extends ConsumerState<_Strip>
         width: focused ? _dotFocused : _dot,
         height: focused ? _dotFocused : _dot,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: focused ? 1 : 0.85),
+          color: _p(context).text.withValues(alpha: focused ? 1 : 0.85),
           shape: BoxShape.circle,
         ),
       );
@@ -838,7 +712,7 @@ class _StripState extends ConsumerState<_Strip>
           children: [
             for (var i = 0; i < togetherBars; i++) ...[
               if (i > 0) const SizedBox(width: _barGap),
-              Expanded(child: _bar(i, _off)),
+              Expanded(child: _bar(i, _p(context).off)),
             ],
           ],
         ),
@@ -876,17 +750,17 @@ class _StripState extends ConsumerState<_Strip>
                   key: const ValueKey('together-strip-label'),
                   maxLines: 1,
                   style: text.bodyMedium?.copyWith(
-                    color: Colors.white,
+                    color: _p(context).text,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ),
           ),
-          const Icon(
+          Icon(
             Icons.arrow_drop_down_rounded,
             size: 22,
-            color: Colors.white,
+            color: _p(context).text,
           ),
           SizedBox(
             height: _focusHeight + Spacing.sm + _dotFocused,
@@ -937,10 +811,10 @@ class _StripState extends ConsumerState<_Strip>
                       itemBuilder: (context, i) {
                         final color =
                             i == _centre
-                                ? Colors.white
+                                ? _p(context).text
                                 : i <= days && i < through
                                 ? _green
-                                : _off;
+                                : _p(context).off;
                         final mark = _mark(i, anniversaries, busy);
                         return GestureDetector(
                           behavior: HitTestBehavior.opaque,
@@ -1037,14 +911,17 @@ class _Trailing extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = Theme.of(
       context,
-    ).textTheme.bodyLarge?.copyWith(color: _green, fontWeight: FontWeight.w600);
+    ).textTheme.bodyLarge?.copyWith(
+      color: _p(context).accent,
+      fontWeight: FontWeight.w600,
+    );
     // Long words or large text wrap, never overflow.
     final row = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Flexible(child: Text(text, style: style, textAlign: TextAlign.end)),
         const SizedBox(width: Spacing.sm),
-        Icon(icon, color: _green, size: 24),
+        Icon(icon, color: _p(context).accent, size: 24),
       ],
     );
     if (onTap == null) return Flexible(child: row);
@@ -1055,57 +932,6 @@ class _Trailing extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(8),
           child: Padding(padding: const EdgeInsets.all(4), child: row),
-        ),
-      ),
-    );
-  }
-}
-
-/// The white sheet: rounded top, a handle, then [child].
-class _Sheet extends StatelessWidget {
-  const _Sheet({required this.child, required this.bottom, this.minHeight = 0});
-
-  /// How far the sheet comes up over the glow's foot.
-  static const double overlap = 28;
-
-  final Widget child;
-  final double bottom;
-
-  /// At least this tall: up to the bar, so the dark part can draw back
-  /// all the way.
-  final double minHeight;
-
-  @override
-  Widget build(BuildContext context) {
-    return Transform.translate(
-      // Over the glow's foot, as the reference.
-      offset: const Offset(0, -overlap),
-      child: Container(
-        constraints: BoxConstraints(minHeight: minHeight),
-        alignment: Alignment.topCenter,
-        decoration: const BoxDecoration(
-          color: _sheet,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-        ),
-        padding: EdgeInsets.only(top: Spacing.md, bottom: bottom + Spacing.lg),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: ContentWidth.form),
-            child: Column(
-              children: [
-                Container(
-                  width: 40,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD9D9D9),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                ),
-                const SizedBox(height: Spacing.sm),
-                child,
-              ],
-            ),
-          ),
         ),
       ),
     );
@@ -1175,14 +1001,15 @@ class _Message extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+              style: theme.textTheme.bodyLarge?.copyWith(color: _p(context).text),
             ),
             if (action != null) ...[
               const SizedBox(height: Spacing.lg),
               FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: _green,
-                  foregroundColor: _ink,
+                  backgroundColor: _p(context).accent,
+                  foregroundColor:
+                      _p(context).dark ? GlowSheetColors.ink : Colors.white,
                 ),
                 onPressed: onAction,
                 child: Text(action!),

@@ -35,7 +35,7 @@ Future<FakeHealingRepository> _pumpAma(WidgetTester t) async {
       healingAccountProvider.overrideWith((ref) => ref.watch(_signedIn)),
     ],
   );
-  expect(find.text('Stage 2 of 5'), findsOneWidget);
+  expect(find.bySemanticsLabel('Stage 2 of 5'), findsOneWidget);
   return repo;
 }
 
@@ -51,13 +51,13 @@ void main() {
       // Frame by frame while Kofi's read is out: never Ama's journey.
       for (var i = 0; i < 5; i++) {
         await t.pump(const Duration(milliseconds: 100));
-        expect(find.text('Stage 2 of 5'), findsNothing, reason: 'frame $i');
+        expect(find.bySemanticsLabel('Stage 2 of 5'), findsNothing, reason: 'frame $i');
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
       }
       repo.hold!.complete();
       await t.pumpAndSettle();
-      expect(find.text('Stage 4 of 5'), findsOneWidget);
-      expect(find.text('Stage 2 of 5'), findsNothing);
+      expect(find.bySemanticsLabel('Stage 4 of 5'), findsOneWidget);
+      expect(find.bySemanticsLabel('Stage 2 of 5'), findsNothing);
     },
   );
 
@@ -73,7 +73,7 @@ void main() {
     hold.completeError(Exception('offline'));
     await t.pump();
     await t.pump();
-    expect(find.text('Stage 2 of 5'), findsNothing);
+    expect(find.bySemanticsLabel('Stage 2 of 5'), findsNothing);
     expect(find.textContaining('offline'), findsOneWidget);
   });
 
@@ -86,7 +86,7 @@ void main() {
     repo.account = 'kofi';
     _container(t).read(_signedIn.notifier).state = 'kofi';
     await t.pumpAndSettle();
-    expect(find.text('Stage 2 of 5'), findsNothing);
+    expect(find.bySemanticsLabel('Stage 2 of 5'), findsNothing);
     expect(
       find.textContaining('a healing journey is available'),
       findsOneWidget,

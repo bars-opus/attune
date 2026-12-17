@@ -1,15 +1,21 @@
 // lib/features/quiz/presentation/screens/quiz_result_screen.dart
 
 import 'package:attune/home/widgets/semantic_container_widget.dart';
-import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/app/theme/app_colors.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/widgets/line_with_read_more.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
-import 'package:attune/features/quiz/presentation/widgets/spectrum_bar.dart';
+import 'package:attune/features/quiz/presentation/widgets/attachment_data_use.dart';
+import 'package:attune/features/quiz/presentation/widgets/attachment_deep_dive.dart';
+import 'package:attune/features/quiz/presentation/widgets/attachment_result_deep_dive.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_result_page.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_result_reveal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../widgets/confirm_retake.dart';
 
 class QuizResultScreen extends ConsumerStatefulWidget {
   final AttachmentResult result;
@@ -19,7 +25,11 @@ class QuizResultScreen extends ConsumerStatefulWidget {
     super.key,
     required this.result,
     required this.quizType,
+    this.reveal = false,
   });
+
+  /// True right after finishing: the result card is revealed first.
+  final bool reveal;
 
   @override
   ConsumerState<QuizResultScreen> createState() => _QuizResultScreenState();
@@ -28,7 +38,6 @@ class QuizResultScreen extends ConsumerStatefulWidget {
 class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _revealController;
-  bool _showTypeName = false;
   bool _showDetails = false;
 
   @override
@@ -38,25 +47,13 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
       duration: const Duration(milliseconds: 1000),
       vsync: this,
     );
+  }
 
-    // Stage 1: Type name fades in after 100ms
-    Future.delayed(const Duration(milliseconds: 100), () {
-      if (mounted) {
-        setState(() {
-          _showTypeName = true;
-        });
-      }
-    });
-
-    // Stage 1 holds for 1.5 seconds
-    Future.delayed(const Duration(milliseconds: 1600), () {
-      if (mounted) {
-        setState(() {
-          _showDetails = true;
-        });
-        _revealController.forward();
-      }
-    });
+  /// The card is face up: the rest of the result follows.
+  void _onRevealed() {
+    if (!mounted) return;
+    setState(() => _showDetails = true);
+    _revealController.forward();
   }
 
   @override
@@ -67,225 +64,111 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      appBar: CircleAppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: CircleCloseButton(
-          onPressed:
-              () => _leave(),
+    final r = widget.result;
+    final shares = {
+      'Secure': r.securePercentage,
+      'Anxious': r.anxiousPercentage,
+      'Avoidant': r.avoidantPercentage,
+      'Fearful': r.fearfulPercentage,
+    };
+    final top = shares.values.reduce((a, b) => a > b ? a : b);
+    return QuizResultPage(
+      onClose: _leave,
+      header: [
+        // Your card (owner 2026-12-16).
+        QuizResultReveal(
+          icon: Icons.all_inclusive,
+          eyebrow: 'Your attachment style',
+          title: r.displayName,
+          subtitle: r.poeticDescription,
+          reveal: widget.reveal,
+          onRevealed: _onRevealed,
         ),
-      ),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            // Background (always visible)
-            Container(
-              width: double.infinity,
-              height: double.infinity,
-              child: SingleChildScrollView(
-                physics:
-                    _showDetails ? null : const NeverScrollableScrollPhysics(),
-                child: Padding(
-                  padding: EdgeInsets.all(Spacing.lg.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Title (fades in with details)
-                      if (_showDetails)
-                        FadeTransition(
-                          opacity: _revealController,
-                          child: Text(
-                            'Your attachment style',
-                            style: textTheme.titleMedium?.copyWith(
-                              color: colorScheme.onSurface.withOpacity(0.7),
-                            ),
-                          ),
-                        ),
-                      if (_showDetails) Gap(Spacing.md.h),
-
-                      // Type name (large, Attune green)
-                      if (_showTypeName)
-                        FadeTransition(
-                          opacity: AlwaysStoppedAnimation(1.0),
-                          child: Text(
-                            widget.result.displayName,
-                            style: textTheme.displayMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: colorScheme.primary,
-                            ),
-                          ),
-                        ),
-
-                      if (_showDetails) ...[
-                        Gap(Spacing.xl.h),
-
-                        // Poetic description
-                        Text(
-                          widget.result.poeticDescription,
-                          style: textTheme.bodyLarge,
-                        ),
-
-                        Gap(Spacing.xl.h),
-
-                        // Spectrum section
-                        Text(
-                          'Your spectrum',
-                          style: textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Gap(Spacing.md.h),
-
-                        // Spectrum bars (animated)
-                        SpectrumBar(
-                          label: 'Secure',
-                          percentage: widget.result.securePercentage,
-                          color: _getSpectrumColor('secure'),
-                          animation: _revealController,
-                        ),
-                        Gap(Spacing.sm.h),
-                        SpectrumBar(
-                          label: 'Anxious',
-                          percentage: widget.result.anxiousPercentage,
-                          color: _getSpectrumColor('anxious'),
-                          animation: _revealController,
-                        ),
-                        Gap(Spacing.sm.h),
-                        SpectrumBar(
-                          label: 'Avoidant',
-                          percentage: widget.result.avoidantPercentage,
-                          color: _getSpectrumColor('avoidant'),
-                          animation: _revealController,
-                        ),
-                        Gap(Spacing.sm.h),
-                        SpectrumBar(
-                          label: 'Fearful',
-                          percentage: widget.result.fearfulPercentage,
-                          color: _getSpectrumColor('fearful'),
-                          animation: _revealController,
-                        ),
-
-                        Gap(Spacing.xl.h),
-
-                        // What this means in practice
-                        Text(
-                          'What this means in practice',
-                          style: textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Gap(Spacing.md.h),
-
-                        // Practice bullets
-                        ...widget.result.practiceBullets.map(
-                          (bullet) => Padding(
-                            padding: EdgeInsets.only(bottom: Spacing.md.h),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Icon(
-                                  Icons.check_circle_outline,
-                                  size: 18,
-                                  color: colorScheme.primary,
-                                ),
-                                Gap(Spacing.sm.w),
-                                Expanded(
-                                  child: Text(
-                                    bullet,
-                                    style: textTheme.bodyMedium,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        Gap(Spacing.xl.h),
-
-                        // Snapshot disclaimer
-                        SemanticContainerWidget(
- title: '',
- content: '',
- icon: Icons.info_outline,
- backgroundColor: colorScheme.primary.withValues(alpha: 0.05),
- borderColor: Colors.transparent,
- iconColor: colorScheme.primary,
- textTheme: textTheme,
- child: Text(
-                                  'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.',
-                                  style: textTheme.bodySmall,
-                                ),
-),
-
-                        Gap(Spacing.md.h),
-
-                        // Instrument caveat (Spec 5, research 06 §3 F9).
-                        Text(
-                          AttachmentResult.caveat,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-
-                        Gap(Spacing.xl.h),
-
-                        // Action buttons
-                        _buildActionButtons(context),
-
-                        Gap(Spacing.lg.h),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            // Loading overlay during reveal (prevents interaction)
-            if (!_showDetails)
-              Container(
-                color: colorScheme.surface,
-                child: const Center(child: SizedBox.shrink()),
-              ),
+        Gap(Spacing.xl.h),
+        QuizSpectrumStrip(
+          animation: _revealController,
+          items: [
+            for (final MapEntry(:key, :value) in shares.entries)
+              QuizSpectrumItem(label: key, value: value, main: value == top),
           ],
         ),
-      ),
+        // Teach what the styles are (owner 2026-12-17).
+        Gap(Spacing.md.h),
+        const AttachmentDeepDiveLink(),
+      ],
+      sheet: _showDetails
+          ? FadeTransition(
+              opacity: _revealController,
+              child: _details(context),
+            )
+          : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _details(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final info = AppColors(
+      Theme.of(context).brightness == Brightness.dark,
+    ).info;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Snapshot disclaimer
+        SemanticContainerWidget(
+          title: '',
+          content: '',
+          // The app's info note (owner 2026-12-16).
+          icon: Icons.info_outline,
+          backgroundColor: info.withValues(alpha: 0.1),
+          borderColor: info,
+          iconColor: info,
+          textTheme: textTheme,
+          // The link opens what happens to this result (owner
+          // 2026-12-16), in place of a Read more.
+          child: LineWithReadMore(
+            line:
+                'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.',
+            linkLabel: attachmentDataUseTitle,
+            linkColor: info,
+            ownLine: true,
+            style: textTheme.bodySmall,
+            color: colorScheme.onSurface,
+            onReadMore: () => showAttachmentDataUse(context),
+          ),
+        ),
+        Gap(Spacing.md.h),
+        // Instrument caveat (Spec 5, research 06 §3 F9).
+        Text(
+          AttachmentResult.caveat,
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
+        ),
+        Gap(Spacing.xl.h),
+        _buildActionButtons(context),
+        // A deep dive into this result, in place of What this means in
+        // practice, after the buttons (owner 2026-12-17).
+        Gap(Spacing.xl.h),
+        AttachmentResultDeepDiveSection(type: widget.result.resultType),
+      ],
     );
   }
 
   Widget _buildActionButtons(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     // No share action: an attachment result is about you (Spec 5, F9 (3)).
     return Column(
       children: [
-        // Retake and Back buttons
-        Row(
-          children: [
-            Expanded(
-              child: AppButton(
-                label: 'Retake quiz',
-                onPressed: () => _retakeQuiz(),
-                size: ButtonSize.medium,
-                customColor: colorScheme.surfaceContainerHighest,
-                textColor: colorScheme.onSurface,
-              ),
-            ),
-            Gap(Spacing.md.w),
-            Expanded(
-              child: AppButton(
-                // Back to wherever the quiz or this result was opened
-                // from (journal onboarding Spec 3, fix round 1, I-3).
-                label: 'Done',
-                onPressed: () => _leave(),
-                size: ButtonSize.medium,
-              ),
-            ),
-          ],
+        // Retake only; the close icon leaves (owner 2026-12-17).
+        SizedBox(
+          width: double.infinity,
+          child: AppButton(
+            label: 'Retake quiz',
+            onPressed: () => _retakeQuiz(),
+            size: ButtonSize.medium,
+            variant: ButtonVariant.outline,
+          ),
         ),
       ],
     );
@@ -307,6 +190,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
   );
 
   void _retakeQuiz() async {
+    if (!await confirmRetake(context)) return;
     // Clear any saved progress for this quiz
     final prefs = await SharedPreferences.getInstance();
     final progressStore = QuizProgressStore(prefs);
@@ -319,21 +203,5 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
     final router = GoRouter.of(context);
     _leave();
     router.pushNamed('quizEntry', extra: 'attachment');
-  }
-
-  Color _getSpectrumColor(String type) {
-    final colorScheme = Theme.of(context).colorScheme;
-    switch (type) {
-      case 'secure':
-        return colorScheme.primary;
-      case 'anxious':
-        return Colors.orange;
-      case 'avoidant':
-        return Colors.blue;
-      case 'fearful':
-        return Colors.purple;
-      default:
-        return colorScheme.primary;
-    }
   }
 }

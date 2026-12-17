@@ -46,9 +46,11 @@ class _FirstActionCardState extends ConsumerState<FirstActionCard> {
     final store = _store();
     final hasNote = inputs.hasNote;
     final hasQuiz = inputs.hasQuiz;
-    if (store == null || hasNote == null || hasQuiz == null) {
-      return const SizedBox.shrink();
-    }
+    if (store == null) return const SizedBox.shrink();
+    // The Personal journal card always shows (owner 2026-12-17): it was
+    // hidden after the first note or quiz, and Journal moved to the grid;
+    // now it stays, and the grid has no Journal row.
+    if (hasNote == null || hasQuiz == null) return const _StartHere();
     final stage = store.firstAction;
     if (!hasNote && !hasQuiz) {
       if (stage == FirstActionStage.none) _record(FirstActionStage.started);
@@ -59,20 +61,24 @@ class _FirstActionCardState extends ConsumerState<FirstActionCard> {
         _celebrating = true;
         _record(FirstActionStage.celebrated);
       }
-      return const _SavedForYou();
+      // Once, above the card.
+      return const Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [_SavedForYou(), _StartHere()],
+      );
     }
     if (stage != FirstActionStage.celebrated) {
       _record(FirstActionStage.celebrated);
     }
-    return const SizedBox.shrink();
+    return const _StartHere();
   }
 }
 
-class _StartHere extends StatelessWidget {
+class _StartHere extends ConsumerWidget {
   const _StartHere();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     // The couples journal card's spacing and dividers (owner 2026-12-15).
@@ -94,19 +100,13 @@ class _StartHere extends StatelessWidget {
                 ),
               ),
               SizedBox(height: Spacing.md.h),
+              // Only the journal here; the quizzes have their own Know
+              // yourself card below (owner 2026-12-17).
               SpaceRow(
                 title: loc.flow_firstWriteNote,
                 subtitle: loc.flow_firstWriteNoteLine,
                 icon: Icons.edit_note_outlined,
-                divider: true,
                 onTap: () => context.pushNamed('reflectionJournal'),
-              ),
-              SpaceRow(
-                title: loc.flow_firstQuiz,
-                subtitle: loc.flow_firstQuizLine,
-                icon: Icons.psychology_outlined,
-                onTap:
-                    () => context.pushNamed('quizEntry', extra: 'attachment'),
               ),
               SizedBox(height: Spacing.sm.h),
             ],

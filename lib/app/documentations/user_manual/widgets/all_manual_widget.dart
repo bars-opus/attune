@@ -169,7 +169,10 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                     ),
                   ),
                 )
-              : ListView(
+              // The platform's scrollbar while it scrolls (owner
+              // 2026-12-17).
+              : Scrollbar(
+                child: ListView(
                   // No controller of its own: inside the guides sheet this
                   // takes the sheet's (PrimaryScrollController), which is
                   // what lets a pull down at the top dismiss the sheet.
@@ -247,6 +250,7 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                     ],
                   ],
                 ),
+              ),
         ),
       ],
       ),

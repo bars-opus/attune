@@ -1,7 +1,13 @@
-import 'package:attune/features/onboarding/domain/onboarding_models.dart';
-import 'package:attune/features/onboarding/presentation/widgets/attachment_quiz_step.dart';
+// The shared deck card (owner 2026-12-16): moved from Ask 2's quiz step,
+// whose card Know yourself's quizzes now use. Driven here with the
+// attachment quiz's statements and Read more stories.
+import 'package:attune/features/quiz/data/attachment_questions.dart';
+import 'package:attune/features/quiz/domain/models/question_data.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_deck_question.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_card.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_scope.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_count.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +34,7 @@ Future<({bool nextEnabled, List<int> changes})> _pumpStep(
                 cardKey: questionIndex,
                 accent: OnboardingDeckAccent.neutral,
                 enableDeck: true,
-                  child: AttachmentQuizStep(
+                  child: _Step(
                     questionIndex: questionIndex,
                     answers: answers,
                     onChanged: changes.add,
@@ -57,7 +63,7 @@ Future<({bool nextEnabled, List<int> changes})> _pumpStep(
 
 void main() {
   testWidgets('an unanswered question cannot be advanced past', (tester) async {
-    final answers = List<int?>.filled(attachmentQuestions.length, null);
+    final answers = List<int?>.filled(_questions.length, null);
 
     final result = await _pumpStep(tester, answers: answers);
 
@@ -67,7 +73,7 @@ void main() {
   });
 
   testWidgets('an answered question can be advanced past', (tester) async {
-    final answers = List<int?>.filled(attachmentQuestions.length, null);
+    final answers = List<int?>.filled(_questions.length, null);
     answers[0] = 4;
 
     final result = await _pumpStep(tester, answers: answers);
@@ -78,7 +84,7 @@ void main() {
   testWidgets('no Likert value is pre-selected on an untouched question', (
     tester,
   ) async {
-    final answers = List<int?>.filled(attachmentQuestions.length, null);
+    final answers = List<int?>.filled(_questions.length, null);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -91,7 +97,7 @@ void main() {
                   cardKey: 0,
                   accent: OnboardingDeckAccent.neutral,
                 enableDeck: true,
-                    child: AttachmentQuizStep(
+                    child: _Step(
                       questionIndex: 0,
                       answers: answers,
                       onChanged: (_) {},
@@ -117,7 +123,7 @@ void main() {
   testWidgets('tapping the description expands to the full detail view', (
     tester,
   ) async {
-    final answers = List<int?>.filled(attachmentQuestions.length, null);
+    final answers = List<int?>.filled(_questions.length, null);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -130,7 +136,7 @@ void main() {
                     cardKey: 0,
                     accent: OnboardingDeckAccent.neutral,
                     enableDeck: true,
-                    child: AttachmentQuizStep(
+                    child: _Step(
                       questionIndex: 0,
                       answers: answers,
                       onChanged: (_) {},
@@ -157,14 +163,14 @@ void main() {
 
     // Expanded: full description reachable, and the scale came with it so the
     // user can answer while reading.
-    expect(find.text('Done'), findsOneWidget);
+    expect(find.byType(CircleCloseButton), findsOneWidget);
     expect(find.byType(SegmentedButton<int>), findsWidgets);
   });
 
   testWidgets('answering inside the detail view reports to the parent', (
     tester,
   ) async {
-    final answers = List<int?>.filled(attachmentQuestions.length, null);
+    final answers = List<int?>.filled(_questions.length, null);
     final changes = <int>[];
 
     await tester.pumpWidget(
@@ -178,7 +184,7 @@ void main() {
                     cardKey: 0,
                     accent: OnboardingDeckAccent.neutral,
                     enableDeck: true,
-                    child: AttachmentQuizStep(
+                    child: _Step(
                       questionIndex: 0,
                       answers: answers,
                       onChanged: changes.add,
@@ -211,7 +217,7 @@ void main() {
   testWidgets(
     'Next is inert while the detail view\'s close flight is still in progress',
     (tester) async {
-      final answers = List<int?>.filled(attachmentQuestions.length, null);
+      final answers = List<int?>.filled(_questions.length, null);
       answers[0] = 3;
       var advanced = false;
 
@@ -226,7 +232,7 @@ void main() {
                       cardKey: 0,
                       accent: OnboardingDeckAccent.neutral,
                       enableDeck: true,
-                      child: AttachmentQuizStep(
+                      child: _Step(
                         questionIndex: 0,
                         answers: answers,
                         onChanged: (_) {},
@@ -251,7 +257,7 @@ void main() {
       // window where the Hero return flight is still reparented into the
       // Overlay. Tapping Next here previously raced the deck's own
       // transition against that flight and crashed layout.
-      await tester.tap(find.text('Done'));
+      await tester.tap(find.byType(CircleCloseButton));
       await tester.pump();
 
       final nextFinder = find.text('Next');
@@ -300,7 +306,7 @@ void main() {
       // Begin closing it, then advance while the deck transition is live —
       // pumping frame-by-frame through the whole crossfade so the frame where
       // _outgoing is nulled (and its scroll view disposed) is exercised.
-      await tester.tap(find.text('Done'));
+      await tester.tap(find.byType(CircleCloseButton));
       await tester.pumpAndSettle();
 
       final next = find.text('Next');
@@ -320,7 +326,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       // The advance actually landed on the next question.
-      expect(find.text('Question 2 of ${attachmentQuestions.length}'),
+      expect(_at(2, _questions.length),
           findsOneWidget);
     },
   );
@@ -339,7 +345,7 @@ class _AdvancingDeckHarness extends StatefulWidget {
 class _AdvancingDeckHarnessState extends State<_AdvancingDeckHarness> {
   int _index = 0;
   late final List<int?> _answers =
-      List<int?>.filled(attachmentQuestions.length, null)
+      List<int?>.filled(_questions.length, null)
         ..[0] = 4
         ..[1] = 4;
 
@@ -358,7 +364,7 @@ class _AdvancingDeckHarnessState extends State<_AdvancingDeckHarness> {
                   cardKey: _index,
                   accent: OnboardingDeckAccent.neutral,
                   enableDeck: true,
-                  child: AttachmentQuizStep(
+                  child: _Step(
                     questionIndex: _index,
                     answers: _answers,
                     onChanged: (v) => setState(() => _answers[_index] = v),
@@ -372,3 +378,47 @@ class _AdvancingDeckHarnessState extends State<_AdvancingDeckHarness> {
     );
   }
 }
+
+final List<QuestionData> _questions = AttachmentQuestions.getAllQuestions();
+
+/// The old step's shape, over the shared card.
+class _Step extends StatelessWidget {
+  const _Step({
+    required this.questionIndex,
+    required this.answers,
+    required this.onChanged,
+    required this.onBack,
+    required this.onNext,
+  });
+
+  final int questionIndex;
+  final List<int?> answers;
+  final ValueChanged<int> onChanged;
+  final VoidCallback? onBack;
+  final VoidCallback onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _questions[questionIndex];
+    return QuizDeckQuestion(
+      title: 'Attachment style',
+      about: 'How you feel about closeness, distance and reassurance.',
+      icon: Icons.all_inclusive,
+      questionIndex: questionIndex,
+      totalQuestions: _questions.length,
+      prompt: q.text,
+      description: q.description,
+      value: answers[questionIndex],
+      onChanged: onChanged,
+      onBack: onBack,
+      onNext: onNext,
+      heroPrefix: 'attachment',
+    );
+  }
+}
+
+/// Which question the card is on: the header's count (was the subtitle
+/// "Question n of N" before 2026-12-16).
+Finder _at(int current, int total) => find.byWidgetPredicate(
+  (w) => w is QuizCount && w.current == current && w.total == total,
+);

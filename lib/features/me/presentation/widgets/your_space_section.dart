@@ -7,7 +7,8 @@ import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/features/healing/presentation/providers/healing_providers.dart';
 import 'package:attune/features/healing/presentation/widgets/healing_self_report_sheet.dart';
 import 'package:attune/features/me/presentation/widgets/healing_choice_sheet.dart';
-import 'package:attune/features/planning/presentation/planning_ui.dart' show planningTone;
+import 'package:attune/features/planning/presentation/planning_ui.dart'
+    show planningCategoryFill;
 import 'package:attune/features/profile/widgets/know_yourself_section.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -54,9 +55,14 @@ class YourSpaceSection extends ConsumerWidget {
     super.key,
     this.extraRows = const [],
     this.showJournal = true,
+    this.showQuizzes = true,
   });
 
   final List<Widget> extraRows;
+
+  /// Me has its own Know yourself card above (owner 2026-12-17): no
+  /// Quizzes tile, and Healing spans the top of the grid.
+  final bool showQuizzes;
 
   /// Me has its own Personal journal card above (owner 2026-12-15).
   final bool showJournal;
@@ -67,6 +73,7 @@ class YourSpaceSection extends ConsumerWidget {
     // A grid of cards, one per item (owner 2026-12-15): each the tinted
     // circle the calendar and the kinds of day use, its name, its line.
     return SpaceGrid(
+      wideFirst: !showJournal && !showQuizzes,
       children: [
         if (showJournal)
           SpaceRow(
@@ -76,13 +83,14 @@ class YourSpaceSection extends ConsumerWidget {
           tone: 'green',
           onTap: () => context.pushNamed('reflectionJournal'),
         ),
-        SpaceRow(
-          title: loc.flow_spaceQuizzes,
-          subtitle: loc.flow_spaceQuizzesLine,
-          icon: Icons.psychology_outlined,
-          tone: 'violet',
-          onTap: () => openQuizzes(context),
-        ),
+        if (showQuizzes)
+          SpaceRow(
+            title: loc.flow_spaceQuizzes,
+            subtitle: loc.flow_spaceQuizzesLine,
+            icon: Icons.psychology_outlined,
+            tone: 'violet',
+            onTap: () => openQuizzes(context),
+          ),
         SpaceRow(
           title: loc.flow_spaceHealing,
           subtitle: loc.flow_spaceHealingLine,
@@ -101,9 +109,13 @@ class YourSpaceSection extends ConsumerWidget {
 /// text or on a narrow screen; a row's cards share its height. A
 /// [SpaceRow] inside draws itself as a card.
 class SpaceGrid extends StatelessWidget {
-  const SpaceGrid({super.key, required this.children});
+  const SpaceGrid({super.key, required this.children, this.wideFirst = false});
 
   final List<Widget> children;
+
+  /// The first card spans the whole top row (owner 2026-12-17: Healing on
+  /// Me); the rest follow two across.
+  final bool wideFirst;
 
   /// The corners inside the group, and the gap between its cards.
   static const double _inner = 6;
@@ -115,16 +127,26 @@ class SpaceGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final across = big || box.maxWidth < 320 ? 1 : 2;
-        final count = (children.length / across).ceil();
+        // Each row's children, by index: the wide one alone first.
+        final layout = <List<int>>[
+          if (wideFirst && children.isNotEmpty) [0],
+          for (
+            var i = wideFirst && children.isNotEmpty ? 1 : 0;
+            i < children.length;
+            i += across
+          )
+            [for (var j = i; j < i + across && j < children.length; j++) j],
+        ];
+        final count = layout.length;
         const outer = Radius.circular(BorderRadiusTokens.xl);
         const inner = Radius.circular(_inner);
         // Only the group's own corners are round (owner 2026-12-15): it
         // reads as one card cut into pieces.
-        BorderRadius cornersOf(int row, int col) {
+        BorderRadius cornersOf(int row, int col, int width) {
           final top = row == 0;
           final bottom = row == count - 1;
           final start = col == 0;
-          final end = col == across - 1;
+          final end = col == width - 1;
           return BorderRadius.only(
             topLeft: top && start ? outer : inner,
             topRight: top && end ? outer : inner,
@@ -135,6 +157,9 @@ class SpaceGrid extends StatelessWidget {
 
         final rows = <Widget>[];
         for (var r = 0; r < count; r++) {
+          final wide = wideFirst && r == 0;
+          final width = wide ? 1 : across;
+          final cells = layout[r];
           rows.add(
             Padding(
               padding: EdgeInsets.only(
@@ -144,14 +169,14 @@ class SpaceGrid extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var c = 0; c < across; c++) ...[
+                    for (var c = 0; c < width; c++) ...[
                       if (c > 0) const SizedBox(width: _gap),
                       Expanded(
                         child:
-                            r * across + c < children.length
+                            c < cells.length
                                 ? _SpaceTiles(
-                                  corners: cornersOf(r, c),
-                                  child: children[r * across + c],
+                                  corners: cornersOf(r, c, width),
+                                  child: children[cells[c]],
                                 )
                                 : const SizedBox.shrink(),
                       ),
@@ -195,9 +220,13 @@ class SpaceRow extends StatelessWidget {
     this.divider = false,
     this.padding = EdgeInsets.zero,
     this.tone = 'slate',
+    this.subtitleMaxLines = 4,
   });
 
-  /// Its colour in a [SpaceGrid]: a Planning colour token (planningTone).
+  /// The line under the title wraps to at most this many lines.
+  final int subtitleMaxLines;
+
+  /// Its colour in a [SpaceGrid]: a Planning colour token (planningCategoryFill).
   final String tone;
 
   /// Around the row. None in a card, as the couples journal card's rows;
@@ -232,16 +261,16 @@ class SpaceRow extends StatelessWidget {
         showDivider: divider,
         showTrailingArrow: true,
         titleMaxLines: 3,
-        subTitleMaxLines: 4,
+        subTitleMaxLines: subtitleMaxLines,
         padding: padding,
       ),
     );
   }
 
-  /// Its own card in a [SpaceGrid]: the tinted circle, the name, the line.
+  /// Its own card in a [SpaceGrid]: the icon in its colour, the name, the
+  /// line. No circle behind the icon (owner 2026-12-16).
   Widget _tile(BuildContext context, BorderRadius corners) {
     final theme = Theme.of(context);
-    final colours = planningTone(context, tone);
     return CardInkWell(
       margin: EdgeInsets.zero,
       borderRadius: corners,
@@ -256,20 +285,15 @@ class SpaceRow extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: colours.container,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 22, color: colours.onContainer),
-            ),
+            // The tone's bright colour, deepened only as far as a bare icon
+            // needs to stay readable (3:1) on the card.
+            Icon(icon, size: 36, color: planningCategoryFill(context, tone)),
             const SizedBox(height: Spacing.sm),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleSmall?.copyWith(
+              // Larger, with the larger icon (owner 2026-12-16).
+              style: theme.textTheme.titleMedium?.copyWith(
                 color: theme.colorScheme.onSurface,
                 fontWeight: FontWeight.w600,
               ),
@@ -279,7 +303,7 @@ class SpaceRow extends StatelessWidget {
               Text(
                 subtitle,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall?.copyWith(
+                style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -292,10 +316,30 @@ class SpaceRow extends StatelessWidget {
 }
 
 /// The quizzes, in a sheet: "Know yourself" (today's list, same gates).
-Future<void> openQuizzes(BuildContext context) =>
+/// The quiz sheet's height (16 more for the gap over its title): four
+/// pills, or one (86) fewer without the
+/// attachment row (owner 2026-12-17).
+double quizzesSheetMaxHeight({required bool showAttachment}) =>
+    showAttachment ? 536 : 450;
+
+/// [showAttachment] off from Me's Know yourself card (owner 2026-12-17).
+Future<void> openQuizzes(
+  BuildContext context, {
+  bool showAttachment = true,
+}) =>
     BottomSheetUtils.showDocumentationBottomSheet<void>(
       context: context,
-      widget: const SingleChildScrollView(child: KnowYourselfSection()),
+      // Shorter, its pills' height (owner 2026-12-16); it grows with large
+      // text and scrolls past that.
+      maxHeight: quizzesSheetMaxHeight(showAttachment: showAttachment),
+      // 16 at the sides, not the sheet's 24 (owner 2026-12-16).
+      padding: Spacing.md,
+      widget: SingleChildScrollView(
+        child: KnowYourselfSection(
+          inSheet: true,
+          showAttachment: showAttachment,
+        ),
+      ),
     );
 
 /// Healing, as today's personal-mode entry does it (ChatCouplesLockedScreen):
@@ -318,7 +362,7 @@ Future<void> openHealing(BuildContext context, WidgetRef ref) async {
   }
 }
 
-/// A [SpaceGrid] card while the screen loads: the tile's circle and its two
+/// A [SpaceGrid] card while the screen loads: the tile's icon and its two
 /// lines in grey, at the real tile's padding, in its corners of the group.
 class SpaceTileSkeleton extends StatelessWidget {
   const SpaceTileSkeleton({super.key});
@@ -337,7 +381,7 @@ class SpaceTileSkeleton extends StatelessWidget {
     child: const Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SchimmerSkeleton(width: 44, height: 44, shape: BoxShape.circle),
+        SchimmerSkeleton(width: 36, height: 36, raduis: 8),
         SizedBox(height: Spacing.sm),
         FractionallySizedBox(
           widthFactor: 0.5,

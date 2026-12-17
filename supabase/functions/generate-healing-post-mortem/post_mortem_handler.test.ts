@@ -171,3 +171,11 @@ Deno.test("every read and write is the caller's own: profile, ending snapshot, t
   const job = admin.calls[3].payload as Record<string, unknown>;
   assertEquals([job.user_id, job.journey_id, job.stage], ["u1", "j1", "post_mortem"]);
 });
+
+// Owner 2026-12-16: the attachment quiz saves attachment_style.type (never
+// "primary"), so the fallback read nothing and dropped the style.
+Deno.test("the fallback reads the attachment style's type", async () => {
+  const handler = await Deno.readTextFile(new URL(import.meta.url.replace(/\.test\.ts$/, ".ts")));
+  if (!handler.includes("attachment_style?.type")) throw new Error("fallback ignores attachment_style.type");
+  if (handler.includes("attachment_style?.primary")) throw new Error("fallback still reads attachment_style.primary");
+});

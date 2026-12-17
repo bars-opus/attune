@@ -22,8 +22,9 @@ enum SignUpStepId {
   name,
   birthDate,
 
-  /// A2b · Notifications (owner 2026-11-28): shown by the flow between A2
-  /// and A3 when the OS can still ask; nothing is saved for it.
+  /// A2b · Notifications (owner 2026-11-28): shown by the flow after the
+  /// terms, once the account is made (owner 2026-12-16; was between A2 and
+  /// A3), when the OS can still ask; nothing is saved for it.
   notifications,
   phone,
   code,

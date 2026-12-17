@@ -1,14 +1,26 @@
 // lib/features/profile/presentation/widgets/know_yourself_section.dart
 
 import 'package:attune/core/utils/exports/export_screens.dart';
-import 'package:attune/features/quiz/domain/models/attachment_result.dart';
-import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
-import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
+import 'package:attune/features/quiz/presentation/open_quiz.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class KnowYourselfSection extends ConsumerWidget {
-  const KnowYourselfSection({super.key});
+  const KnowYourselfSection({
+    super.key,
+    this.inSheet = false,
+    this.showAttachment = true,
+  });
+
+  /// Off from Me's Know yourself card, which has the attachment quiz as
+  /// its own row just above (owner 2026-12-17).
+  final bool showAttachment;
+
+  /// Me's quiz sheet (owner 2026-12-16): the title above with a divider,
+  /// no card, and each quiz as the Healing "What happened?" pill. The
+  /// profile keeps its card.
+  final bool inSheet;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -16,6 +28,8 @@ class KnowYourselfSection extends ConsumerWidget {
     // Spec 5 (R5-6): communication and conflict wait for clinical sign-off.
     final signedOff =
         ref.watch(quizClinicalSignoffProvider).valueOrNull ?? false;
+
+    if (inSheet) return _sheet(context, ref, quizStatusAsync, signedOff);
 
     return Container(
       padding: EdgeInsets.all(Spacing.md.w),
@@ -49,12 +63,7 @@ class KnowYourselfSection extends ConsumerWidget {
                       isCompleted: quizStatus['attachment']?.completed ?? false,
                       resultType: quizStatus['attachment']?.displayName,
                       onTap:
-                          () => _navigateToQuiz(
-                            context,
-                            ref,
-                            'attachment',
-                            attachmentResult: quizStatus['attachment']?.result,
-                          ),
+                          () => openQuiz(context, 'attachment', quizStatus['attachment']),
                     ),
                     AppDivider(
                       height: 32,
@@ -71,18 +80,11 @@ class KnowYourselfSection extends ConsumerWidget {
                       resultType: quizStatus['love_language']?.displayName,
                       // Spec 5 (R5-5): no quiz intro; it is a short editor
                       // that can be changed any time.
-                      onTap: () {
-                        final current =
-                            quizStatus['love_language']?.loveLanguageResult;
-                        if (current != null) {
-                          context.pushNamed(
-                            'loveLanguageResult',
-                            extra: current,
-                          );
-                        } else {
-                          context.pushNamed('loveLanguageQuiz');
-                        }
-                      },
+                      onTap: () => openQuiz(
+                      context,
+                      'love_language',
+                      quizStatus['love_language'],
+                    ),
                     ),
                     AppDivider(
                       height: 32,
@@ -98,14 +100,7 @@ class KnowYourselfSection extends ConsumerWidget {
                           quizStatus['communication']?.completed ?? false,
                       resultType: quizStatus['communication']?.displayName,
                       onTap:
-                          () => _navigateToQuiz(
-                            context,
-                            ref,
-                            'communication',
-                            communicationStyleResult:
-                                quizStatus['communication']
-                                    ?.communicationStyleResult,
-                          ),
+                          () => openQuiz(context, 'communication', quizStatus['communication']),
                     ),
                     AppDivider(
                       height: 32,
@@ -120,19 +115,126 @@ class KnowYourselfSection extends ConsumerWidget {
                       isCompleted: quizStatus['conflict']?.completed ?? false,
                       resultType: quizStatus['conflict']?.displayName,
                       onTap:
-                          () => _navigateToQuiz(
-                            context,
-                            ref,
-                            'conflict',
-                            conflictStyleResult:
-                                quizStatus['conflict']?.conflictStyleResult,
-                          ),
+                          () => openQuiz(context, 'conflict', quizStatus['conflict']),
                     ),
                   ],
                 ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _sheet(
+    BuildContext context,
+    WidgetRef ref,
+    AsyncValue<Map<String, QuizCompletionStatus>> quizStatusAsync,
+    bool signedOff,
+  ) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    Widget pill({
+      required String title,
+      required IconData icon,
+      required bool isCompleted,
+      required VoidCallback onTap,
+      bool comingSoon = false,
+      String startLabel = 'Start quiz',
+    }) => AppChoiceCard(
+      label: title,
+      helper:
+          comingSoon
+              ? 'Coming soon'
+              : isCompleted
+              ? 'View your result'
+              : startLabel,
+      // Small under the words (owner 2026-12-16).
+      helperStyle: theme.textTheme.bodySmall,
+      selected: false,
+      pill: true,
+      centered: true,
+      large: true,
+      indicator: false,
+      enabled: !comingSoon,
+      // The arrow's colour, not primary (owner 2026-12-16).
+      leading: Icon(icon, size: 24, color: scheme.onSurfaceVariant),
+      // The platform's own forward arrow (owner 2026-12-16).
+      trailing: Icon(
+        Icons.adaptive.arrow_forward,
+        size: 22,
+        color: scheme.onSurfaceVariant,
+      ),
+      onTap: onTap,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Room above the title (owner 2026-12-17).
+        Gap(Spacing.md.h),
+        // Centred in the Quizzes sheet (owner 2026-12-17).
+        Text(
+          'Know yourself',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        // A smaller gap to the first option (owner 2026-12-16).
+        AppDivider(
+          height: 16,
+          padding: EdgeInsets.zero,
+          color: scheme.outline.withValues(alpha: 0.1),
+        ),
+        quizStatusAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => Center(child: ErrorStateWidget.from(error)),
+          data:
+              // No inset of their own; the sheet's 16 sides are enough
+              // (owner 2026-12-16).
+              (quizStatus) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (showAttachment)
+                  pill(
+                    title: 'Attachment style',
+                    icon: Icons.all_inclusive,
+                    isCompleted: quizStatus['attachment']?.completed ?? false,
+                    onTap:
+                        () => openQuiz(context, 'attachment', quizStatus['attachment']),
+                  ),
+                  pill(
+                    title: 'What feels loving',
+                    icon: Icons.volunteer_activism_outlined,
+                    startLabel: 'Add yours',
+                    isCompleted:
+                        quizStatus['love_language']?.completed ?? false,
+                    onTap: () => openQuiz(
+                      context,
+                      'love_language',
+                      quizStatus['love_language'],
+                    ),
+                  ),
+                  pill(
+                    title: 'Communication style',
+                    icon: Icons.forum_outlined,
+                    comingSoon: !signedOff,
+                    isCompleted:
+                        quizStatus['communication']?.completed ?? false,
+                    onTap:
+                        () => openQuiz(context, 'communication', quizStatus['communication']),
+                  ),
+                  pill(
+                    title: 'Conflict style',
+                    icon: Icons.handshake_outlined,
+                    comingSoon: !signedOff,
+                    isCompleted: quizStatus['conflict']?.completed ?? false,
+                    onTap:
+                        () => openQuiz(context, 'conflict', quizStatus['conflict']),
+                  ),
+                ],
+              ),
+        ),
+      ],
     );
   }
 
@@ -225,94 +327,5 @@ class KnowYourselfSection extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  void _navigateToQuiz(
-    BuildContext context,
-    WidgetRef ref,
-    String quizType, {
-    AttachmentResult? attachmentResult,
-    CommunicationStyleResult? communicationStyleResult,
-    ConflictStyleResult? conflictStyleResult,
-  }) {
-    if (attachmentResult != null) {
-      // Show existing result with option to retake
-      showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        builder:
-            (context) => Container(
-              padding: EdgeInsets.all(Spacing.lg.w),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Your attachment style',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  Gap(Spacing.md.h),
-                  Text(
-                    attachmentResult.displayName,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                  Gap(Spacing.md.h),
-                  Text(
-                    attachmentResult.poeticDescription,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  // Every attachment result carries it (Spec 5, R5-4).
-                  Gap(Spacing.md.h),
-                  Text(
-                    AttachmentResult.caveat,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  Gap(Spacing.xl.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppButton(
-                          label: 'Retake quiz',
-                          onPressed: () {
-                            Navigator.pop(context);
-                            context.pushNamed('quizEntry', extra: quizType);
-                          },
-                          size: ButtonSize.medium,
-                          customColor:
-                              Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerHighest,
-                          textColor: Theme.of(context).colorScheme.onSurface,
-                        ),
-                      ),
-                      Gap(Spacing.md.w),
-                      Expanded(
-                        child: AppButton(
-                          label: 'Close',
-                          onPressed: () => Navigator.pop(context),
-                          size: ButtonSize.medium,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-      );
-    } else if (communicationStyleResult != null) {
-      context.pushNamed(
-        'communicationStyleResult',
-        extra: communicationStyleResult,
-      );
-    } else if (conflictStyleResult != null) {
-      context.pushNamed('conflictStyleResult', extra: conflictStyleResult);
-    } else {
-      // Start new quiz
-      context.pushNamed('quizEntry', extra: quizType);
-    }
   }
 }

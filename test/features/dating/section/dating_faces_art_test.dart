@@ -665,16 +665,22 @@ void main() {
     await _pump(tester, width: 390);
     var size = tester.getSize(_paint);
     expect(size.height, DatingFacesArt.maxHeight);
-    // Smaller again (owner 2026-12-16, later): 124, was 148.
-    expect(size.height, 124);
+    // Smaller again (owner 2026-12-17): 104, was 124, and 148 before.
+    expect(size.height, 104);
     expect(size.width / size.height, closeTo(ratio, 0.01));
     // Centred in the width it is given.
     expect(tester.getCenter(_paint).dx, 195);
 
-    // A 320 px phone, less the section's and the page's padding.
+    // A 320 px phone, less the section's and the page's padding: at 104
+    // tall (owner 2026-12-17) the faces fit at full size.
     await _pump(tester, width: 232);
     size = tester.getSize(_paint);
-    expect(size.width, 232);
+    expect(size.height, DatingFacesArt.maxHeight);
+    expect(size.width / size.height, closeTo(ratio, 0.01));
+    // Narrower than its shape: it shrinks to the width.
+    await _pump(tester, width: 180);
+    size = tester.getSize(_paint);
+    expect(size.width, 180);
     expect(size.width / size.height, closeTo(ratio, 0.01));
     expect(tester.takeException(), isNull);
 

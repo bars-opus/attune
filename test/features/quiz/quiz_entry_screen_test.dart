@@ -55,8 +55,10 @@ void main() {
     expect(find.text('Docs'), findsNothing);
     expect(find.text('FAQs'), findsNothing);
     // The button sits under the page, at the bottom.
-    final button = find.widgetWithText(AppButton, 'Start quiz →');
+    // No arrow on the button (owner 2026-12-16).
+    final button = find.widgetWithText(AppButton, 'Start quiz');
     expect(button, findsOneWidget);
+    expect(find.textContaining('→'), findsNothing);
     expect(
       tester.getTopLeft(button).dy,
       greaterThan(tester.getBottomLeft(find.text('Attachment style')).dy),

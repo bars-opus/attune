@@ -13,12 +13,17 @@ class Ask2RevealStep extends StatelessWidget {
     required this.onDone,
     required this.onLoveMap,
     required this.onThisOrThat,
+    required this.onAttachmentQuiz,
   });
 
   final List<String> anchors;
   final VoidCallback onDone;
   final VoidCallback onLoveMap;
   final VoidCallback onThisOrThat;
+
+  /// Know yourself's attachment quiz (owner 2026-12-16: Ask 2 no longer
+  /// asks its own questions).
+  final VoidCallback onAttachmentQuiz;
 
   String? _anchor(int i) {
     if (i >= anchors.length) return null;
@@ -61,6 +66,13 @@ class Ask2RevealStep extends StatelessWidget {
           OutlinedButton(onPressed: onLoveMap, child: const Text('A Love map round')),
           Gap(Spacing.sm.h),
           OutlinedButton(onPressed: onThisOrThat, child: const Text('This or That')),
+          Gap(Spacing.lg.h),
+          Text('Just for you', style: text.titleSmall),
+          Gap(Spacing.sm.h),
+          OutlinedButton(
+            onPressed: onAttachmentQuiz,
+            child: const Text('Take the attachment quiz'),
+          ),
           Gap(Spacing.xl.h),
           AppButton(
             textColor: colorScheme.surface,

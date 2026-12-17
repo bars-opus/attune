@@ -4,6 +4,7 @@ import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/intro/presentation/widgets/intro_brief_layout.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/quiz/presentation/widgets/quiz_deck_body.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class QuizEntryScreen extends ConsumerWidget {
@@ -110,6 +111,7 @@ class QuizEntryScreen extends ConsumerWidget {
           Expanded(
             child: IntroBriefLayout(
               icon: _icon,
+              iconHeroTag: quizIconHeroTag(quizType),
               title: _title,
               subtitle: _questionCount,
               subtitleColor: colorScheme.primary,
@@ -145,7 +147,7 @@ class QuizEntryScreen extends ConsumerWidget {
             child: Padding(
               padding: EdgeInsets.all(Spacing.lg.w),
               child: AppButton(
-                label: 'Start quiz →',
+                label: 'Start quiz',
                 onPressed: () => _start(context),
                 size: ButtonSize.large,
                 width: double.infinity,

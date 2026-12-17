@@ -165,16 +165,19 @@ class AttachmentScoringService {
         return 'Avoidant';
       case 'fearful':
         return 'Fearful-avoidant';
+      // A middle-range score is one of the four recognised styles with a
+      // lean, never a blended name (owner 2026-12-17: "Secure-avoidant"
+      // read like a pairing). The saved type keys stay as they are.
       case 'anxious_secure':
-        return 'Anxious-secure';
+        return 'Secure, leaning anxious';
       case 'secure_avoidant':
-        return 'Secure-avoidant';
+        return 'Secure, leaning avoidant';
       case 'anxious_avoidant':
-        return 'Anxious-avoidant';
+        return 'Anxious, leaning fearful-avoidant';
       case 'avoidant_anxious':
-        return 'Avoidant-anxious';
+        return 'Avoidant, leaning fearful-avoidant';
       case 'fearful_secure':
-        return 'Cautiously secure';
+        return 'Between all four styles';
       default:
         return 'Secure';
     }
@@ -260,7 +263,9 @@ class AttachmentScoringService {
         return [
           'You may find yourself wanting closeness and then pulling away when it arrives',
           'Trust builds very slowly for you and that is valid — it needs to be earned over time',
-          'Therapy or structured self-reflection tends to produce the most meaningful shifts for this style',
+          // Softened to what the research supports (owner 2026-12-17; sources
+          // §5.2, §5.4, §5.5).
+          'A steady, caring relationship and support such as therapy can both help trust grow over time',
         ];
       case 'anxious_secure':
         return [
@@ -278,7 +283,8 @@ class AttachmentScoringService {
         return [
           'You may find yourself frustrated by wanting more while also feeling overwhelmed when you get it',
           'Naming this dynamic out loud to a partner can reduce a lot of confusion between you',
-          'Self-compassion is more useful here than self-analysis — this pattern usually has deep roots',
+          // Softened (owner 2026-12-17; sources §5.1, §5.4).
+          'Be patient and kind with yourself — patterns like this can ease over time, especially with a partner who responds with care',
         ];
       case 'avoidant_anxious':
         return [

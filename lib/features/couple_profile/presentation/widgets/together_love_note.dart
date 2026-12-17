@@ -29,7 +29,8 @@ const List<String> togetherLoveNotes = [
 String togetherLoveNote(int day) =>
     togetherLoveNotes[day % togetherLoveNotes.length];
 
-// The sheet's ink: always a white sheet.
+// The sheet's ink on the white sheet; in dark mode the sheet is dark and
+// the ink comes from the theme (owner 2026-12-17).
 const Color _title = Color(0xFF1C1C1E);
 const Color _body = Color(0xFF6E6E73);
 
@@ -49,7 +50,9 @@ class TogetherLoveNote extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(isQuietProvider)) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
-    final text = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
+    final dark = theme.brightness == Brightness.dark;
     return Padding(
       key: const ValueKey('together-love-note'),
       padding: const EdgeInsets.fromLTRB(32, 28, 32, 8),
@@ -59,7 +62,7 @@ class TogetherLoveNote extends ConsumerWidget {
             timeTogetherCheer(loc, since, today),
             textAlign: TextAlign.center,
             style: text.titleMedium?.copyWith(
-              color: _title,
+              color: dark ? theme.colorScheme.onSurface : _title,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -68,7 +71,7 @@ class TogetherLoveNote extends ConsumerWidget {
             togetherLoveNote(days),
             textAlign: TextAlign.center,
             style: text.bodyLarge?.copyWith(
-              color: _body,
+              color: dark ? theme.colorScheme.onSurfaceVariant : _body,
               height: 1.4,
             ),
           ),

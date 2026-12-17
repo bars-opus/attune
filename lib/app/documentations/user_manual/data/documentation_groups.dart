@@ -40,8 +40,8 @@ const Map<String, DocumentationGroup> documentationGroupOf = {
   // Understanding yourselves
   'pulse': DocumentationGroup.understanding,
   'verdict': DocumentationGroup.understanding,
-  'attachmentQuiz': DocumentationGroup.understanding,
   'attachmentStyleQuiz': DocumentationGroup.understanding,
+  'attachmentStyles': DocumentationGroup.understanding,
   'communicationQuiz': DocumentationGroup.understanding,
   'conflictStyleQuiz': DocumentationGroup.understanding,
   'loveLanguageQuiz': DocumentationGroup.understanding,

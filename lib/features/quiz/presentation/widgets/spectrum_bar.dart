@@ -45,13 +45,18 @@ class SpectrumBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Animated bar
-              ClipRRect(
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.sm.r),
-                child: LinearProgressIndicator(
-                  value: animation.value,
-                  minHeight: 24,
-                  backgroundColor: colorScheme.surfaceContainerHighest,
-                  color: color,
+              // Fills to the share as the reveal runs (it showed the
+              // animation's progress, once, before: an empty bar).
+              AnimatedBuilder(
+                animation: animation,
+                builder: (context, _) => ClipRRect(
+                  borderRadius: BorderRadius.circular(BorderRadiusTokens.sm.r),
+                  child: LinearProgressIndicator(
+                    value: percentage.clamp(0, 100) / 100 * animation.value,
+                    minHeight: 24,
+                    backgroundColor: colorScheme.surfaceContainerHighest,
+                    color: color,
+                  ),
                 ),
               ),
               Gap(Spacing.xs.h),

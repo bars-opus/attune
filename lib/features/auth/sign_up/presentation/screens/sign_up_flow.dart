@@ -299,27 +299,41 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
   /// The account behind the verified number, once it is known to exist.
   VerifiedExisting? _returning;
 
-  /// After A2: the notifications screen first when a new account's phone
-  /// can still be asked (owner 2026-11-28), then A3.
+  /// After A2: A3. The notifications screen comes after the terms now,
+  /// once the account is made (owner 2026-12-16), not before the number.
   Future<void> _goAfterBirthDate() async {
-    final next = _c.afterBirthDate;
-    if (next == SignUpStepId.phone &&
-        !_pushAsked &&
-        _c.draft.entry != SignUpEntry.returning) {
-      bool asks;
+    if (mounted && _step == SignUpStepId.birthDate) _go(_c.afterBirthDate);
+  }
+
+  /// Where the notifications screen goes on to, set when it is shown after
+  /// the terms ("You're in", or the path's own place).
+  VoidCallback? _afterPush;
+
+  /// After the terms (the account made): the notifications screen first
+  /// when this phone can still be asked and it wasn't answered this run
+  /// (owner 2026-12-16), then [onward]. Never on the returning way, which
+  /// has its own (returningNotifications).
+  Future<void> _pushAskThen(VoidCallback onward) async {
+    var asks = false;
+    if (!_pushAsked) {
       try {
         asks = await ref.read(signUpPushAskNeededProvider.future);
       } catch (_) {
         asks = false;
       }
-      // Back pressed while this was asked (review B2): stay where they went.
-      if (!mounted || _step != SignUpStepId.birthDate) return;
-      if (asks) {
-        _go(SignUpStepId.notifications);
-        return;
-      }
     }
-    if (mounted && _step == SignUpStepId.birthDate) _go(next);
+    if (!mounted) return;
+    if (!asks) return onward();
+    _afterPush = onward;
+    _busy = false;
+    _go(SignUpStepId.notifications);
+  }
+
+  void _leavePushAsk() {
+    _pushAsked = true;
+    final onward = _afterPush;
+    _afterPush = null;
+    onward?.call();
   }
 
   void _go(SignUpStepId step, {bool forward = true}) {
@@ -422,8 +436,6 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
             : _leave();
       case SignUpStepId.birthDate:
         _go(SignUpStepId.name, forward: false);
-      case SignUpStepId.notifications:
-        _go(SignUpStepId.birthDate, forward: false);
       case SignUpStepId.dormant:
         // W6a fix round 1 (ruling I-2): DM1 leaves neutrally, nothing kept
         // and nothing parked; it never says whether an account exists.
@@ -438,6 +450,8 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
       case SignUpStepId.code:
       case SignUpStepId.consent:
       case SignUpStepId.consentUpdate:
+      // After the terms (owner 2026-12-16): the account is made.
+      case SignUpStepId.notifications:
       case SignUpStepId.noAccount:
       case SignUpStepId.returningNotifications:
       case SignUpStepId.accountCheck:
@@ -860,18 +874,22 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         // invite joins a partner: the partner's tools. Only once the
         // account exists: one only queued offline goes straight on (review
         // M5), so the welcome never promises what a later refusal undoes.
-        if (mounted && outcome == CompleteOutcome.queued) {
-          context.go(next);
-        } else if (mounted) {
-          context.go(
-            YoureInScreen.location(
-              next: next,
-              path: path ?? (invited ? AppPath.relationship : null),
-            ),
-            // The name off the location (checklist 1.11).
-            extra: name,
-          );
-        }
+        if (!mounted) return;
+        await _pushAskThen(() {
+          if (!mounted) return;
+          if (outcome == CompleteOutcome.queued) {
+            context.go(next);
+          } else {
+            context.go(
+              YoureInScreen.location(
+                next: next,
+                path: path ?? (invited ? AppPath.relationship : null),
+              ),
+              // The name off the location (checklist 1.11).
+              extra: name,
+            );
+          }
+        });
       case CompleteOutcome.notEligible:
         ref.read(routingNotifierProvider).setUnderAgeBlocked(true);
         context.go('${RouteNames.ageStop}?from=server');
@@ -1085,22 +1103,18 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
           },
         );
       case SignUpStepId.notifications:
+        // After the terms (owner 2026-12-16): signed in, so no Back.
         return NotificationsStep(
           path: draft.path,
-          onBack: _back,
           onAsk: () async {
             await ref.read(signUpPushAskProvider).askBeforeSignIn();
-            _pushAsked = true;
             // Asked: a later sign-up in this run reads the phone afresh.
             ref.invalidate(signUpPushAskNeededProvider);
             if (mounted && _step == SignUpStepId.notifications) {
-              _go(SignUpStepId.phone);
+              _leavePushAsk();
             }
           },
-          onNotNow: () {
-            _pushAsked = true;
-            _go(SignUpStepId.phone);
-          },
+          onNotNow: _leavePushAsk,
         );
       case SignUpStepId.phone:
         final birthDate = draft.birthDate;
