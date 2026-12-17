@@ -186,7 +186,7 @@ void main() {
     expect(at, orderedEquals([...at]..sort()), reason: seen.join('\n'));
     expect(
       PoolStrings.replayCount(en, mine: false, name: 'Ama', index: 2, total: 3),
-      "This is Ama's shot number 2 of 3.",
+      "This is Ama's second shot of three.",
     );
     expect(asleepWhilePlaying, isTrue, reason: 'the band sleeps');
     expect(_awake(tester), isTrue);

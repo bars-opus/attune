@@ -7638,13 +7638,91 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String games_pool_replayNumberMine(int index, int total) {
-    return 'This is your shot number $index of $total.';
+  String games_pool_replayOrdinalMine(String index, String total) {
+    String _temp0 = intl.Intl.selectLogic(
+      index,
+      {
+        '1': 'first',
+        '2': 'second',
+        '3': 'third',
+        '4': 'fourth',
+        '5': 'fifth',
+        '6': 'sixth',
+        '7': 'seventh',
+        '8': 'eighth',
+        '9': 'ninth',
+        '10': 'tenth',
+        '11': 'eleventh',
+        '12': 'twelfth',
+        'other': '${index}th',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      total,
+      {
+        '1': 'one',
+        '2': 'two',
+        '3': 'three',
+        '4': 'four',
+        '5': 'five',
+        '6': 'six',
+        '7': 'seven',
+        '8': 'eight',
+        '9': 'nine',
+        '10': 'ten',
+        '11': 'eleven',
+        '12': 'twelve',
+        '13': 'thirteen',
+        '14': 'fourteen',
+        '15': 'fifteen',
+        'other': '$total',
+      },
+    );
+    return 'This is your $_temp0 shot of $_temp1.';
   }
 
   @override
-  String games_pool_replayNumberTheirs(String name, int index, int total) {
-    return 'This is $name\'s shot number $index of $total.';
+  String games_pool_replayOrdinalTheirs(String name, String index, String total) {
+    String _temp0 = intl.Intl.selectLogic(
+      index,
+      {
+        '1': 'first',
+        '2': 'second',
+        '3': 'third',
+        '4': 'fourth',
+        '5': 'fifth',
+        '6': 'sixth',
+        '7': 'seventh',
+        '8': 'eighth',
+        '9': 'ninth',
+        '10': 'tenth',
+        '11': 'eleventh',
+        '12': 'twelfth',
+        'other': '${index}th',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      total,
+      {
+        '1': 'one',
+        '2': 'two',
+        '3': 'three',
+        '4': 'four',
+        '5': 'five',
+        '6': 'six',
+        '7': 'seven',
+        '8': 'eight',
+        '9': 'nine',
+        '10': 'ten',
+        '11': 'eleven',
+        '12': 'twelve',
+        '13': 'thirteen',
+        '14': 'fourteen',
+        '15': 'fifteen',
+        'other': '$total',
+      },
+    );
+    return 'This is $name\'s $_temp0 shot of $_temp1.';
   }
 
   @override
@@ -7666,23 +7744,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get games_pool_tableYourShotInHand => 'It\'s your shot, and you have the cue ball in hand.';
 
   @override
-  String games_pool_tableBreak(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
+  String games_pool_tableBreak(String count) {
+    String _temp0 = intl.Intl.selectLogic(
       count,
-      locale: localeName,
-      other: '$count balls are',
-      one: '1 ball is',
+      {
+        '1': 'one ball is',
+        '2': 'two balls are',
+        '3': 'three balls are',
+        '4': 'four balls are',
+        '5': 'five balls are',
+        '6': 'six balls are',
+        '7': 'seven balls are',
+        '8': 'eight balls are',
+        '9': 'nine balls are',
+        '10': 'ten balls are',
+        '11': 'eleven balls are',
+        '12': 'twelve balls are',
+        '13': 'thirteen balls are',
+        '14': 'fourteen balls are',
+        '15': 'fifteen balls are',
+        'other': '$count balls are',
+      },
     );
     return 'The balls are racked for the break, and $_temp0 on the table.';
   }
 
   @override
-  String games_pool_tableOpen(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
+  String games_pool_tableOpen(String count) {
+    String _temp0 = intl.Intl.selectLogic(
       count,
-      locale: localeName,
-      other: '$count balls are',
-      one: '1 ball is',
+      {
+        '1': 'One ball is',
+        '2': 'Two balls are',
+        '3': 'Three balls are',
+        '4': 'Four balls are',
+        '5': 'Five balls are',
+        '6': 'Six balls are',
+        '7': 'Seven balls are',
+        '8': 'Eight balls are',
+        '9': 'Nine balls are',
+        '10': 'Ten balls are',
+        '11': 'Eleven balls are',
+        '12': 'Twelve balls are',
+        '13': 'Thirteen balls are',
+        '14': 'Fourteen balls are',
+        '15': 'Fifteen balls are',
+        'other': '$count balls are',
+      },
     );
     return 'The table is open, so nobody has solids or stripes yet. $_temp0 on the table besides the cue ball.';
   }
@@ -7691,12 +7799,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get games_pool_tableNoneLeft => 'None of your balls are left, so you are on the 8 ball.';
 
   @override
-  String games_pool_tableMyLeft(int count, String balls) {
-    String _temp0 = intl.Intl.pluralLogic(
+  String games_pool_tableMyLeft(String count, String balls) {
+    String _temp0 = intl.Intl.selectLogic(
       count,
-      locale: localeName,
-      other: '$count of your balls are left',
-      one: '1 of your balls is left',
+      {
+        '1': 'One of your ball is left',
+        '2': 'Two of your balls are left',
+        '3': 'Three of your balls are left',
+        '4': 'Four of your balls are left',
+        '5': 'Five of your balls are left',
+        '6': 'Six of your balls are left',
+        '7': 'Seven of your balls are left',
+        'other': '$count of your balls are left',
+      },
     );
     return '$_temp0: $balls.';
   }
@@ -7707,8 +7822,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String games_pool_tableTheirLeft(String name, int count) {
-    return '$name has $count left.';
+  String games_pool_tableTheirLeft(String name, String count) {
+    String _temp0 = intl.Intl.selectLogic(
+      count,
+      {
+        '1': 'one',
+        '2': 'two',
+        '3': 'three',
+        '4': 'four',
+        '5': 'five',
+        '6': 'six',
+        '7': 'seven',
+        'other': '$count',
+      },
+    );
+    return '$name has $_temp0 left.';
   }
 
   @override

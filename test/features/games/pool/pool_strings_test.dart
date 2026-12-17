@@ -341,8 +341,8 @@ void main() {
     final said = PoolStrings.tableSaid(en, _session(), 'me', name: 'Ama');
     expect(
       said,
-      "It's your shot. You are solids, and Ama is stripes. 4 of your "
-      'balls are left: 1, 3, 5 and 6. Ama has 2 left.',
+      "It's your shot. You are solids, and Ama is stripes. Four of your "
+      'balls are left: 1, 3, 5 and 6. Ama has two left.',
     );
     _expectSentence(said);
     expect(
@@ -352,7 +352,7 @@ void main() {
       ),
       "It's your partner's shot. You are solids, and your partner is "
       'stripes. None of your balls are left, so you are on the 8 ball. Your '
-      'partner has 1 left.',
+      'partner has one left.',
     );
     expect(
       PoolStrings.tableSaid(en, 
@@ -361,8 +361,33 @@ void main() {
         name: 'Ama',
       ),
       "It's your shot, and you have the cue ball in hand. The table is "
-      'open, so nobody has solids or stripes yet. 7 balls are on the '
+      'open, so nobody has solids or stripes yet. Seven balls are on the '
       'table besides the cue ball.',
+    );
+    expect(
+      PoolStrings.tableSaid(en, _session(balls: const [0, 3, 8, 9, 10]), 'me'),
+      "It's your shot. You are solids, and your partner is stripes. One of "
+      'your ball is left: 3. Your partner has two left.',
+    );
+    expect(
+      PoolStrings.tableSaid(en,
+        _session(
+          phase: 'break',
+          solids: null,
+          balls: const [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+        ),
+        'me',
+      ),
+      "It's your shot. The balls are racked for the break, and fifteen balls "
+      'are on the table.',
+    );
+    expect(
+      PoolStrings.tableSaid(en,
+        _session(phase: 'open', solids: null, balls: const [0, 8]),
+        'me',
+      ),
+      "It's your shot. The table is open, so nobody has solids or stripes "
+      'yet. One ball is on the table besides the cue ball.',
     );
     for (final s in [
       _session(phase: 'break', solids: null, ballInHand: true),
@@ -405,7 +430,15 @@ void main() {
   test('the replay counts the shots in words', () {
     expect(
       PoolStrings.replayCount(en, mine: false, name: 'Ama', index: 2, total: 3),
-      "This is Ama's shot number 2 of 3.",
+      "This is Ama's second shot of three.",
+    );
+    expect(
+      PoolStrings.replayCount(en, mine: true, index: 3, total: 3),
+      'This is your third shot of three.',
+    );
+    expect(
+      PoolStrings.replayCount(en, mine: false, name: 'Ama', index: 13, total: 16),
+      "This is Ama's 13th shot of 16.",
     );
     expect(
       PoolStrings.replayCount(en, mine: true, index: 1, total: 1),

@@ -326,8 +326,9 @@ abstract final class PoolStrings {
     return parts.join(' ');
   }
 
-  /// Over a replay: "This is Ama's shot number 2 of 3." ([index] counts
-  /// from 1.)
+  /// Over a replay: "This is Ama's second shot of three." ([index] counts
+  /// from 1. The numbers go to the ARB as digits; its select cases say
+  /// them in words.)
   static String replayCount(
     AppLocalizations l, {
     required bool mine,
@@ -341,8 +342,12 @@ abstract final class PoolStrings {
           : l.games_pool_replaySingleTheirs(_name(l, name));
     }
     return mine
-        ? l.games_pool_replayNumberMine(index, total)
-        : l.games_pool_replayNumberTheirs(_name(l, name), index, total);
+        ? l.games_pool_replayOrdinalMine('$index', '$total')
+        : l.games_pool_replayOrdinalTheirs(
+          _name(l, name),
+          '$index',
+          '$total',
+        );
   }
 
   static String skip(AppLocalizations l) => GameText.skip(l);
@@ -379,9 +384,9 @@ abstract final class PoolStrings {
     final mine = s.groupOf(me);
     final objectBalls = s.balls.where((b) => b.id != poolCue).length;
     if (s.phase == 'break') {
-      parts.add(l.games_pool_tableBreak(objectBalls));
+      parts.add(l.games_pool_tableBreak('$objectBalls'));
     } else if (mine == null) {
-      parts.add(l.games_pool_tableOpen(objectBalls));
+      parts.add(l.games_pool_tableOpen('$objectBalls'));
     } else {
       final theirs = _other(mine);
       parts.add(
@@ -397,7 +402,7 @@ abstract final class PoolStrings {
       } else {
         parts.add(
           l.games_pool_tableMyLeft(
-            myLeft.length,
+            '${myLeft.length}',
             _list(l, [for (final b in myLeft) '$b']),
           ),
         );
@@ -406,7 +411,7 @@ abstract final class PoolStrings {
       parts.add(
         theirLeft == 0
             ? l.games_pool_tableTheirNone(_startName(l, name))
-            : l.games_pool_tableTheirLeft(_startName(l, name), theirLeft),
+            : l.games_pool_tableTheirLeft(_startName(l, name), '$theirLeft'),
       );
     }
     return parts.join(' ');

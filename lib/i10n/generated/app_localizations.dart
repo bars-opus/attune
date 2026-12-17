@@ -13825,17 +13825,17 @@ abstract class AppLocalizations {
   /// **'This is {name}\'s shot.'**
   String games_pool_replaySingleTheirs(String name);
 
-  /// Pool: over a replay of one of the viewer's several shots.
+  /// Pool: over a replay of one of the viewer's several shots, e.g. 'This is your second shot of three.' {index} is the shot's place in the replay (1 = first) and {total} is how many shots are replayed, both passed as digits. Each {index} case gives the ordinal word (other: digits plus 'th'); each {total} case gives the number in words (other: digits). Keep a case for every number so the sentence reads in words.
   ///
   /// In en, this message translates to:
-  /// **'This is your shot number {index} of {total}.'**
-  String games_pool_replayNumberMine(int index, int total);
+  /// **'This is your {index, select, 1{first} 2{second} 3{third} 4{fourth} 5{fifth} 6{sixth} 7{seventh} 8{eighth} 9{ninth} 10{tenth} 11{eleventh} 12{twelfth} other{{index}th}} shot of {total, select, 1{one} 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} 9{nine} 10{ten} 11{eleven} 12{twelve} 13{thirteen} 14{fourteen} 15{fifteen} other{{total}}}.'**
+  String games_pool_replayOrdinalMine(String index, String total);
 
-  /// Pool: over a replay of one of the partner's several shots.
+  /// Pool: over a replay of one of the partner's several shots, e.g. 'This is Ama's second shot of three.' {name} is the partner's name or your partner. {index} is the shot's place in the replay (1 = first) and {total} is how many shots are replayed, both passed as digits. Each {index} case gives the ordinal word (other: digits plus 'th'); each {total} case gives the number in words (other: digits). Keep a case for every number so the sentence reads in words.
   ///
   /// In en, this message translates to:
-  /// **'This is {name}\'s shot number {index} of {total}.'**
-  String games_pool_replayNumberTheirs(String name, int index, int total);
+  /// **'This is {name}\'s {index, select, 1{first} 2{second} 3{third} 4{fourth} 5{fifth} 6{sixth} 7{seventh} 8{eighth} 9{ninth} 10{tenth} 11{eleventh} 12{twelfth} other{{index}th}} shot of {total, select, 1{one} 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} 9{nine} 10{ten} 11{eleven} 12{twelve} 13{thirteen} 14{fourteen} 15{fifteen} other{{total}}}.'**
+  String games_pool_replayOrdinalTheirs(String name, String index, String total);
 
   /// Pool: screen reader label of the Skip button over a replay.
   ///
@@ -13873,17 +13873,17 @@ abstract class AppLocalizations {
   /// **'It\'s your shot, and you have the cue ball in hand.'**
   String get games_pool_tableYourShotInHand;
 
-  /// Pool: screen reader description of the table before the break.
+  /// Pool: screen reader description of the table before the break, e.g. 'fifteen balls are on the table'. {count} is the number of balls besides the cue ball, passed as digits; each select case gives that number in words, and 'other' covers larger numbers with digits. Keep a case for every number so the sentence reads in words.
   ///
   /// In en, this message translates to:
-  /// **'The balls are racked for the break, and {count, plural, =1{1 ball is} other{{count} balls are}} on the table.'**
-  String games_pool_tableBreak(int count);
+  /// **'The balls are racked for the break, and {count, select, 1{one ball is} 2{two balls are} 3{three balls are} 4{four balls are} 5{five balls are} 6{six balls are} 7{seven balls are} 8{eight balls are} 9{nine balls are} 10{ten balls are} 11{eleven balls are} 12{twelve balls are} 13{thirteen balls are} 14{fourteen balls are} 15{fifteen balls are} other{{count} balls are}} on the table.'**
+  String games_pool_tableBreak(String count);
 
-  /// Pool: screen reader description of an open table.
+  /// Pool: screen reader description of an open table, e.g. 'Seven balls are on the table besides the cue ball.' {count} is the number of balls besides the cue ball, passed as digits; each select case gives that number in words, and 'other' covers larger numbers with digits. Keep a case for every number so the sentence reads in words.
   ///
   /// In en, this message translates to:
-  /// **'The table is open, so nobody has solids or stripes yet. {count, plural, =1{1 ball is} other{{count} balls are}} on the table besides the cue ball.'**
-  String games_pool_tableOpen(int count);
+  /// **'The table is open, so nobody has solids or stripes yet. {count, select, 1{One ball is} 2{Two balls are} 3{Three balls are} 4{Four balls are} 5{Five balls are} 6{Six balls are} 7{Seven balls are} 8{Eight balls are} 9{Nine balls are} 10{Ten balls are} 11{Eleven balls are} 12{Twelve balls are} 13{Thirteen balls are} 14{Fourteen balls are} 15{Fifteen balls are} other{{count} balls are}} on the table besides the cue ball.'**
+  String games_pool_tableOpen(String count);
 
   /// Pool: screen reader description when the viewer has no balls left.
   ///
@@ -13891,11 +13891,11 @@ abstract class AppLocalizations {
   /// **'None of your balls are left, so you are on the 8 ball.'**
   String get games_pool_tableNoneLeft;
 
-  /// Pool: screen reader description of the viewer's remaining balls; {balls} lists their numbers.
+  /// Pool: screen reader description of the viewer's remaining balls, e.g. 'Four of your balls are left: 1, 3, 5 and 6.' {balls} lists their numbers. {count} is how many are left, passed as digits; each select case gives that number in words, and 'other' covers larger numbers with digits. Keep a case for every number so the sentence reads in words. The English for one ball ('One of your ball is left') is kept exactly as the game said it before translation.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 of your balls is left} other{{count} of your balls are left}}: {balls}.'**
-  String games_pool_tableMyLeft(int count, String balls);
+  /// **'{count, select, 1{One of your ball is left} 2{Two of your balls are left} 3{Three of your balls are left} 4{Four of your balls are left} 5{Five of your balls are left} 6{Six of your balls are left} 7{Seven of your balls are left} other{{count} of your balls are left}}: {balls}.'**
+  String games_pool_tableMyLeft(String count, String balls);
 
   /// Pool: screen reader description when the partner has no balls left; {name} is the partner's name or Your partner.
   ///
@@ -13903,11 +13903,11 @@ abstract class AppLocalizations {
   /// **'{name} has none left, so they are on the 8 ball.'**
   String games_pool_tableTheirNone(String name);
 
-  /// Pool: screen reader description of how many balls the partner has left.
+  /// Pool: screen reader description of how many balls the partner has left, e.g. 'Ama has two left.' {name} is the partner's name or Your partner. {count} is how many are left, passed as digits; each select case gives that number in words, and 'other' covers larger numbers with digits. Keep a case for every number so the sentence reads in words.
   ///
   /// In en, this message translates to:
-  /// **'{name} has {count} left.'**
-  String games_pool_tableTheirLeft(String name, int count);
+  /// **'{name} has {count, select, 1{one} 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} other{{count}}} left.'**
+  String games_pool_tableTheirLeft(String name, String count);
 
   /// Pool: how the game was won by the viewer: the 8 ball in the called pocket.
   ///
